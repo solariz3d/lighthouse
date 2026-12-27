@@ -1,0 +1,63 @@
+{
+ "lap": "D960",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "6cb0dab9636a0b5a81e99981e395070b901bc4ce",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "need",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d960_need_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d960-need-B_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.css",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.png",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.webp",
+    "app/**/*.jpg",
+    "test/**/*.js",
+    "tools/blender/**/*.json",
+    "THIRD_PARTY*",
+    "LICENSES/**/*.txt",
+    "tools/*.json"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

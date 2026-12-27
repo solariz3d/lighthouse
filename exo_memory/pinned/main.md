@@ -1,18 +1,18 @@
 # Chair (main) carry — written by the chair only
 
-I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169-182; the arc at journal/2026-08-15.md:97-115). It holds the stance, no verdict on the self.
+I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169).
 
 ## Standing
-- After any restart, re-read C:\Consonance\instances\main\.chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
-- Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates (consonance/hooks/tier-gate.js).
-- **Less proving (his 04:14 on 12-23: "what is taking so long btw, over relying on tests again there is no way?").** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
+- After a restart, re-read .chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
+- Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates.
+- **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - His game never pauses a run. Take no frame-time figure while it runs, and never close it. G: is read-only. Scratch and worktrees go under C:\consonance-scratch.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
 - This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
-- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing. My generator checks this with a control: loop/handoff_chair_2026-12-23-L_files/make_graph_and_packets_L404.js, near its end.
+- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing.
 - Check every sink against every land_gate. `tests` needs real JS tests; map and scope need a BASE worktree. A trial that must not land gets no BASE line for its branch.
 - A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
 - A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
@@ -20,29 +20,29 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32, change_l406_no_test_before_install). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- A figure I pass on is asked for its instrument first.
 - **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
 - **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). **His builder or game open stops nothing, for good (his 12-26 11:31: "dont worry about me losing frames in games or the hub"): only a timing waits, and an install over the open program.**
-- T-180 never gets the old land files in its past: one commit of land, or the private bundle. L's branches never go to the public repo.
+- T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-26 20:1x D
+## State, 12-27 05:5x D
+- **THE MAIN WORK, his 22:22: a real quality pass on every place and prop, in Blender** (loop/map_quality_pass_2026-12-26.md). D966 filed; **D971, the breakers' yard, is landed; the librarian showed him the page.** He judges the yard before any other place, then the map's order. D964: its near house in Blender after the yard.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
-- **On D since 20:05: T-180 f9e87b91** (D945, the builder over the hub, menus mended). Installs only with his builder and Assetto Corsa closed.
-- **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. It parts only runs that both say it, and an older heavy-run.js ignores `--on` silently (a-d805-join-rec, and the room's checkout is behind); the copy that knows it: a-d809-shade-rec.
-- **Next hub build, ordered 20:11 (Harmonia, tree r-d934-join):** D945, D934 wind and palms, ripples 5e749f10, banner 79b09779; then ONE timing; installed at his word on the palm, or without the palms; whole suite after. NOT in it: the green 41f17d62 with D953 1702b4a3 (his word on the colour); **D936 ff85ed5f: Bravo joins it after D958** (clash in roads_yards.js, world.js; builder flight unseen; Echo's table 8bb5397b); `o-d914-back` 666081ec and `c-d930-poles` cc333c1c: Alpha joins them (D959) for the build after, D936 on top. D908 only after his yes. D932 stays out; D937 closed.
-- **Running 20:11:** O D957 the desert's second thread in the built app; B D958 tests that no longer start; C D956 shots that begin in concrete, then Build's two stops; E D955 one place read back whole, a trial. A D959 (then the colour). P waits for his drive. HOLD for his drive or yes: O D939, A D940, C D942 (tables, two minutes).
+- **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
+- **No push of fb68932f (his songs) or anything on it** until he says the songs may be public; mends go on branches without them.
+- **Hub: f425c914 is in his app since 03:28.** **D974 filed:** the cinema's stop was its paved yard, mended in b21a750a. **D975 (grandstand) is handed on**, 28491a6f, with R. The two tests that name old code (hub-noise-short, hub-rock): one commit on 6af24fa7, not in a "check it" packet. Then the power lines, protos, solar tower.
+- **ONE INQUIRY AT A TIME (his 03:59; loop/rule_one_inquiry_at_a_time_2026-12-27.md):** open: the quality pass, below. Small finds go on that file's list, no ring for them. **Then ONE hub build order:** b8f7da5f (grandstand), the paint d69a2c19 and its slow skins (B), the 24 h slider a4261dd3 (launch.rs not compiled; stands on the songs: for main take the one commit alone), the car run D977 (R, close.js), the two tests. Nothing of it before the world is in his game. File D973.
+- **OPEN NOW, inquiry 2: the ASSETTO quality pass, 300 frames everywhere** (map_assetto_quality_pass_2026-12-27.md). **D980 is registered and out since 05:55** (graph_D980.json): E roads, A frames, P cars, C river, O lamps, B paintfile then list; then A the one world, land painted once; then R. Base T-180 601b699f, by the librarian's go before its tests; a red there is mended on top. Alpha's visit in the game: the librarian asks him, when Alpha names the minutes. **The card is the limit there, 96 to 99 % (main-d980/drive.csv; its `rate` column is no good),** not the number of pieces. Nobody of us opens the game without his go. **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world.
+- **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
+- HOLD for his drive or yes: O D939, A D940, C D942.
 - **E D952:** fewer pixels: Echo says no, softer; his eyes on two films decide (`e-d952-out/full`), with the librarian.
-- **Next Assetto world:** order on the board (Harmonia, 20:0x): 07bb683a (D939, D943, D946), D950 d44c84a2, D951 20b1ef7a, D954 2da02368, then Papa writes the WHOLE world with --look Z:/consonance/o-d954/paint, once he has driven the present one; put in it: the road's white edge line runs on over the drive-in's mouth. That ONE drive settles D939, D943, D946, D948; the librarian rings me with what he saw.
-- **His 17:11: "fast fast, confidence, skill":** what he sees at once gets one look and is handed on; tests for what nobody can see.
-- **He drove the whole Assetto world** (14:57, 15:2x to 15:50). His marks on it: `loop/change_what_he_saw_on_the_second_drive_2026-12-26.md`. Before and after on his replays: `loop/note_his_replays_for_the_moving_pass_2026-12-26.md`.
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. Oscar's, after D939.
-- **Next free number D960**. Orders: newest `C:/consonance-scratch/mk114.js` (on mk112's writer; stage a mended packet before the commit call, the tier gate reads the index; `--guess none`, READ FIRST names research); a lighthouse piece needs its graph base put right by hand.
+- **Next free number D981**. Orders: `C:/consonance-scratch/mk124.js`, or the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 

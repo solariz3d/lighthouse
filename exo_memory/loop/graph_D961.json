@@ -1,0 +1,31 @@
+{
+ "lap": "D961",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "749c10ad92cd478c6232751e17ae0de5482bf52e"
+ },
+ "nodes": [
+  {
+   "id": "benchrow",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d961_benchrow_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d961-benchrow-A_2026-12-26.md",
+   "allow": [
+    "consonance/benches/world/there-and-back/*.js",
+    "consonance/benches/world/map-stills/*.js",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

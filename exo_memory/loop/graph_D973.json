@@ -1,0 +1,69 @@
+{
+ "lap": "D973",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "c9572878308bf489cb278b0c734e8eecd481fe4f",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "twice",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d973_twice_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d973-twice-B_2026-12-27.md",
+   "allow": [
+    "exo_memory/handback/*.md",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "exo_memory/loop/read_d973_twice_2026-12-27.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "start",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d973_start_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d973-start-O_2026-12-27.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "exo_memory/loop/read_d973_start_2026-12-27.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "long",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d973_long_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d973-long-A_2026-12-27.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "exo_memory/loop/read_d973_long_2026-12-27.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
