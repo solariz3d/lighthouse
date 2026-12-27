@@ -15,12 +15,12 @@ TOUCHES: src/export/ — seen at once: what is written on the signs and walls; c
 
 READ FIRST:
 1. C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md
-2. Papa's list, `p-d976-list-P_2026-12-27.md` in his records tree, for the files of each; its early form is below
+2. Papa's list, C:/consonance-scratch/p-d769-small-rec/exo_memory/handback/p-d976-list-P_2026-12-27.md: points 3 to 5, and their rows in the table
 3. the research: C:/Users/nname/Desktop/lighthouse/exo_memory/research/world_into_assetto_2026-12-23.md
 
 ## Known
 Papa, from the code, nothing run:
-- Every road sign and turn board goes over as a blank painted plate. `app/home/world/roadside/signs.js` draws them all in one picture (`sheet()`, painted once in a page), and the uv is there.
+- Every road sign and turn board goes over as a blank painted plate. `app/home/world/roadside/signs.js` draws them all in one picture (`sheet()`, painted once in a page). The hub has the uv; the exporter sets it to nought in `worldroads.js` `sidePieces`, and must carry it.
 - The painted walls go over in plain colour and the dam's stains as plain concrete; each is one picture already.
 - Oil, drips, tyre prints and the town's tyre marks are left out. One see-through material would serve all of them.
 

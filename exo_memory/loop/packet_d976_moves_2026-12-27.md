@@ -14,7 +14,7 @@ TOUCHES: src/export/ — seen at once: windows lit or dark, things that move or 
 - 27 December, 03:06: "make all current for the next build"
 
 READ FIRST:
-1. Your own list, `p-d976-list-P_2026-12-27.md`, rows 6 and 7 of its early form
+1. Your own list, C:/consonance-scratch/p-d769-small-rec/exo_memory/handback/p-d976-list-P_2026-12-27.md, the lines on what stands still and what is dark by night
 2. C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md
 3. the research: C:/Users/nname/Desktop/lighthouse/exo_memory/research/world_into_assetto_2026-12-23.md
 

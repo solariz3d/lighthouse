@@ -15,7 +15,7 @@ TOUCHES: src/export/ — seen at once: how the wrecks and small things look; che
 
 READ FIRST:
 1. C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_next_world_has_all_2026-12-27.md
-2. Papa's list, `p-d976-list-P_2026-12-27.md` in his records tree, its row on these; its early form is below
+2. Papa's list, C:/consonance-scratch/p-d769-small-rec/exo_memory/handback/p-d976-list-P_2026-12-27.md: point 2, where the write stops and why
 3. the research: C:/Users/nname/Desktop/lighthouse/exo_memory/research/world_into_assetto_2026-12-23.md
 
 ## Known
