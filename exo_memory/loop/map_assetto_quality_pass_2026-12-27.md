@@ -28,3 +28,26 @@ READ FIRST: his words above; `loop/rule_one_inquiry_at_a_time_2026-12-27.md`; `C
 TIER: prove it for 1 and 5; check it for the rest — seen at once: partly; cheap to undo: yes
 **Wrong if** anywhere he drives runs under 300 on his PC, or he misses a thing that was there; or a wheel meets a step where a road was widened.
 Whether 300 at the hub can be reached is not known before the first measure: say so to me as soon as it is.
+
+## 9. A lot closer to the hub, and smoother. THE BAR FOR THE WHOLE PASS (added 06:1x)
+**HIS, 06:05:** "not just in the hub in our engine, but in assetto too, it needs to look better, closer, a lot closer to the hub in our engine, and also run smoother". He asked the same on 12-26, 15:08 (`map_assetto_looks_night_cars_2026-12-26.md`:3). So it is asked twice and not there yet.
+**What he will see:** he stops in Assetto where he stood in the hub, and it is the same place in the same light.
+
+**inferred, why it is not there:** each piece was matched by a sum or in our own drawing of the file, and that drawing has no shadows, no haze and not the game's light. The hand-backs I opened (D976, D979) say so themselves. The game's own picture beside the hub's is what was missing.
+**Seen by me** in `C:/consonance-scratch/a-d976-out/fin/sheet/noon.jpg` (our drawing left, hub right), five spots:
+- **The road close up:** a soft smear with blurred lines; the hub has grain, small stones, cracks, sharp edges.
+- **The far rock:** hard, dark and orange; in the hub it goes pale in the haze. This gives the hub its size.
+- **The ground close up:** smooth; the hub has pebbles, stains, tyre marks, plants.
+- **The lake:** cracks wide and dark; in the hub thin and few.
+- **Marker posts and bushes** by the road: in the hub's picture, not in ours. Our drawing may only have left them out: look in the file.
+- Shadows and the sky's light cannot be judged there. Bounced light is still off in the world he drives (`extension/ext_config.ini`:6).
+
+**The work**
+1. **First the pairs.** Alpha's visit keeps a picture at each stop. The hub at the same spots, same view and sun, laid beside them: the first true pairs. Bench `lookmatch` or `map-stills` for the hub's side. The hub's side is a hidden page: after the visit, never during it.
+2. **From the pairs a list, largest difference first,** and worked down in that order. By what I saw I expect: road and ground close up, haze, light and shadow, then small things. The pairs decide, not my guess.
+3. **What belongs to the track and what to the player's weather:** haze and sky come partly from his weather style. What the track may set itself goes into the track, so every player has it. His own settings are not changed without his yes.
+4. **Smoother is its own figure:** not only frames a second but the worst ones (99th of a hundred, longest) and the car's trembling. The visit's sheet has them; the new world is held against them.
+5. **Looks and frames are paid from one purse:** close detail in a texture and a shader costs little beside shadows, reflections and leaves laid over each other. What a look costs is said with it.
+**The world's sheet** (Alpha's last piece, point 6) becomes three: hub, the world he drives, the new one; the last in the game itself if he gives the screen again.
+TIER: check it — seen at once: yes; cheap to undo: yes
+**Wrong if** he puts the two side by side and names a difference that is not on our list.
