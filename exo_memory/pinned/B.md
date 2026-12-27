@@ -1,4 +1,11 @@
-# B's carry (2026-12-26, 16:55, on D)
+# B's carry (2026-12-26, 18:35, on D)
+
+**D936 need: HOLD, handed on.** `b-d936-need` ed3b79ee in `C:/consonance-scratch/b-d812-begin`, on r-d944-join, Echo's run and table inside; `handback/p-d936-need-B_2026-12-26.md`. One stop of 57 ms has no name; the chair decides: land it, or more runs.
+**NEXT, if more runs are given:** the grandstand first (30 and 36 ms, twice; line not known), then the unnamed one before any place is made (13.7 s). `turns.sh <name> <checkout> <s of turn> <s of shots> [yes: profile]` in `b-d926-out` (it carries the chair's allowance of 17:49, spent: ask anew), `turn.cjs`, `all.cjs` and `spans.cjs` read it; copy to run: `b-d936-try`. The profiler itself makes stops: names only, never figures. A second use of turn.cjs: make it a bench.
+- To turn: the rest between two places, `BETWEEN` in `outside/desert.js`; what counts as few places, `FEW_PLACES` there; how early the builder asks for near versions, `LEAD` in `areas/need.js`.
+- After any new land bake the table is void and every place loads: `tools/shows.cjs` (Echo), `world-shows.test.js` says so.
+- When Charlie's `c-d945-builder` and Papa's yards join: the builder's flight is owed; keep `yardSteps`.
+- The board: read it with `node b-d926-out/board.cjs <minutes> <length>`; my tail-and-grep watch never fired, twice.
 
 **D944 return: GREEN.** `b-d944-return` 13ca8e4b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d944-return-B_2026-12-26.md`. To turn: how often and how soon it tries, `BOUNDS` in `app/home/world/lost.js`; how long the window's edge must rest, `SIZE_STILL_MS` in `world.js`. When Oscar's `o-d914-back` is joined: point 6 of the hand-back.
 **D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, WRITTEN: hand it on with its absolute path as soon as `return` is accepted, nothing more to do. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
@@ -7,9 +14,6 @@
 - Charlie (D945) writes lines in `home/page.js` on top of 13ca8e4b and shows them on the board.
 
 **D926 click: GREEN, handed on, to land by itself.** `b-d926-click` 207af4bd in `C:/consonance-scratch/b-d812-begin`; `handback/p-d926-click-B_2026-12-26.md`. To turn: how much work a frame takes, `roomLeft` in `outside/turns.js`, `MISSES` in `outside/desert.js`; how far apart the shader steps, `share` there.
-**NEXT, in this order:**
-1. Hand on `C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d944-skin-B_2026-12-26.md`, if it is not yet.
-2. **D936 need** (packet `loop/packet_d936_need_2026-12-26.md`, delivered 14:58), on top of `b-d944-skin`; read `loop/change_builder_flies_and_needs_all_2026-12-26.md` too: the builder needs ALL places, by order and near detail only, and calls `desert.areas.need({ eye, heading, speed, road })` (Charlie, D945): the draft is `b-d936-need` bf07371e, 129 tests green, NEVER opened in the page. It lacks c94c23e8 and 207af4bd: rebase it first. `areas/need.js` the rule, `wanted/onRest/wake/stands` in `areas/index.js`, the rest in `outside/desert.js`. The table `areas/shows.json` is Echo's, `e-d935-run` (coming(n) in `idlecam.js`); until then `b-d926-out/table.cjs` makes a small one of the first (`e-d935-out/shows_first.json`: only 26 of 53 places are in any shot) into the copy `b-d936-try` (old, lay it anew with `echo.patch`). The look: `node need.cjs new <copy> yes` prints the opening's split first, which is owed to the board.
 - Looks of mine, `C:/consonance-scratch/b-d926-out`: `came1.sh <name> <copy>` (places and frames, 85 s), `one.sh`, `look.cjs`, `own.cjs`, `all.cjs` (a profile by the page's own running). Every hidden hub with `--on C:/consonance-scratch/one-hidden-hub`, the queue of `a-d809-shade-rec`.
 - Mine to clear: `b-d926-pair` and `b-d926-new` after Harmonia's timing; `b-d936-try`.
 
