@@ -44,7 +44,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. Oscar's, after D939.
 - **Next free number D957** . Orders: newest `C:/consonance-scratch/mk112.js` (D953 to D956; `--guess none`, READ FIRST names research); a lighthouse piece needs its graph base put right by hand.
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight need not be (his 14:09).
-- **His 11:28: "stop taking so long ... why do we test so much, taking hours".** First thing to see in 15 minutes, one look.
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
 ## Waiting on his word (not routed)
