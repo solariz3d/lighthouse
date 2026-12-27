@@ -1,4 +1,11 @@
-# B's carry (2026-12-26, 23:05, on D)
+# B's carry (2026-12-27, 00:30, on D)
+
+**D968 stops: GREEN, handed on; the stops are fewer, not gone.** `b-d968-stops` 8ce2c9c0 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d968-stops-B_2026-12-26.md`. The cause: shaders being built hold up the browser's own threads.
+- To turn: how many at once, `atOnce` and `awaited` in `outside/desert.js`; the camera's word, `flight` there; how evenly the idle shots come, `DRAWS` in `idlecam.js`.
+- If his next record still stops: smaller or fewer shaders, the longest first (names: `page.json` of a run, `lines`; the one of 5.4 s is a MeshBasicNodeMaterial begun 3 s after the hub shows, not named yet).
+- Tools in `C:/consonance-scratch/b-d968-out`: `rec.sh <name> <checkout> <s> [hit=<ms>] [load=6] [patch=pair.cjs]` opens as HIS app draws (`--in-process-gpu`; every hidden run without it is another program), `say.cjs`, `lock.cjs`, `often.cjs` (idle shots by seed). A second use: a setting of `frame-times`. The pair before and after stands ready, `patch=pair.cjs`, 80 s.
+- The lock gives a "check it" piece two runs and one for a named fault: plan the comparison into ONE opening, by turns (`turnabout.cjs`).
+**NEXT: nothing in hand; wait for an order.**
 
 **D960 need: GREEN, handed on.** `b-d960-need` a6531725 in `C:/consonance-scratch/b-d812-begin`, D936 joined on 6cb0dab9; `handback/p-d960-need-B_2026-12-26.md`.
 - The whole path on the hub's own page (idle shots, race, the builder's flight, back): `C:/consonance-scratch/b-d960-out`, `short.sh <name> <checkout> <s> <race|fly>` (under 90 s), `whole.sh`. A second use: make it a bench.
