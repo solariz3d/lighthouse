@@ -1,0 +1,5 @@
+// for the page's slow frames and the others: the gap on the card's clock before that same picture ended
+const md=(l,q=.5)=>{l=[...l].sort((a,b)=>a-b);return l.length?l[Math.floor(q*(l.length-1))].toFixed(2):'-'};
+for(const f of process.argv.slice(2)){const j=JSON.parse(require('fs').readFileSync('C:/consonance-scratch/e-d962-out/'+f+'.json'));for(const s of j.spells){const by=new Map();for(const [a,b,k] of s.spans)if(b>a){const c=by.get(k)||[a,b];by.set(k,[Math.min(a,c[0]),Math.max(b,c[1])])}
+const m=md(s.rows.map(r=>r[0]));const S=[],R=[];let W=[[],[]];for(const r of s.rows){const a=by.get(r[13]-1),b=by.get(r[13]);const slow=r[0]>1.3*m;W[slow?0:1].push(r[15]||0);if(!a||!b)continue;(slow?S:R).push(b[1]-a[1])}
+console.log(f,s.view.slice(0,14).padEnd(14),String(s.way).padEnd(8),`page slow ${(100*s.rows.filter(r=>r[0]>1.3*m).length/s.rows.length).toFixed(0)}% | card gap at the slow: mid ${md(S)} p95 ${md(S,.95)} (${S.length}); at the others: mid ${md(R)} p95 ${md(R,.95)} (${R.length})`)}}

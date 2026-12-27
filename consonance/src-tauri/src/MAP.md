@@ -408,6 +408,7 @@ the answer to a specific failure, and the comment above the function usually nam
   was doing.
 - `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
+- `consonance/benches/world/frame-times/slowwhat.js` (D962): what the slow frames of a shot are: each frame beside the card's own clock, the draws from records by turns, a profile by turn.
 - `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
 - `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/frame-times/surfaces.js` (D850): a list for `tour.js --tries`: each large surface of the hub in flat paint by turns, fewer pixels, and nothing drawn: which one the card's time goes to.
