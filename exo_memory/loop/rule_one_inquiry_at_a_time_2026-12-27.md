@@ -14,5 +14,7 @@ What runs now outside 1 ends at its next commit, writes where it stands, and sto
 
 ## Collected, for the inquiry named
 - 1: the split second in which the whole world shifts: looked for on his drive of the new world, no search before it.
+- 1: HIS, 04:16: "the headlights are way too brigtht at pitch black night ... the nighttime ambience looks good, but then the headlights blow it up". Oscar's new sun factor (0.35 to 0.225, D979) should leave 0.38 of a headlight's light on ground and walls, by the same sum; it is in the join. So: nothing more to build before the world. The night's own look stays as it is. His eye on it in the new world; still too bright, then one more figure, for the land alone.
+- 1: from Echo's hand-back, no owner: bushes like dark cups, no yellow dashes on the roads, two black lines at the airfield. Into the list he gets with the world.
 - 2: whatever he says about the hub from here on.
 **Wrong if** two inquiries are open at once, or he gets word of a small part by itself.
