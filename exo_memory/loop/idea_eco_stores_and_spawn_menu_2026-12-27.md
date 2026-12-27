@@ -22,3 +22,7 @@ Which places; which garage he means; alone, with friends on a server, or both.
 - Open from the start: the hub, the circuit, the drift track. One switch opens all (my proposal; not yet his yes).
 - The name must be read at 300 km/h: high in the view, never over the road, gone in some 4 seconds, no key needed.
 - One look for the animation, the menu and the stores' signs. Shown to him as a moving mock before it is built.
+
+## Added 05:10: which places
+**HIS:** "but think the hub is a spawn, the racing circuit is a spawn, the drift circuit is a spawn, all gas stations placed in aware locations that make sense for having it distributed."
+- Fixed: hub, racing circuit, drift circuit. The gas stations fill the rest, spread by the roads and set where one would stand (a crossing, the town's edge, before a long empty stretch), not by a grid. Placed on the road map from above, his pen on it, before any is drawn.
