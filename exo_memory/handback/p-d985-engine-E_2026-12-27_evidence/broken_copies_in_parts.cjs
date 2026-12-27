@@ -1,0 +1,3 @@
+const {spawn}=require('child_process');const parts=process.argv.slice(2);let bad=0,left=parts.length;
+for(const p of parts){const c=spawn(process.execPath,['--test','--test-reporter=spec','--test-name-pattern='+p,'test/layers_mutation.test.js'],{cwd:'C:/consonance-scratch/e-d797-seams'});let o='';c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>o+=d);
+c.on('close',k=>{if(k)bad=1;console.log('PART',p,'exit',k);console.log(o.replace(/\x1b\[[0-9;]*m/g,'').split('\n').filter(l=>/^(✖|✔)|ℹ (tests|pass|fail|skipped)|NOT /.test(l.trim())).map(l=>l.trim().slice(0,230)).join('\n'));if(!--left)process.exit(bad)})}
