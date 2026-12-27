@@ -1,0 +1,55 @@
+{
+ "lap": "D916",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "c3a7e0e4ca1e7b9e679ce105fbaeaf161082a5a3",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "air",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d916_air_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d916-air-A_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "src/export/**/*.js",
+    "src/export/**/*.lua",
+    "src/export/**/*.ini",
+    "src-tauri/src/**/*.rs",
+    "test/**/*.js",
+    "tools/**/*.cjs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

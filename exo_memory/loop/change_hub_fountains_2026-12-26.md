@@ -1,0 +1,11 @@
+# The hub's fountains and all water: white and still (librarian, D, 2026-12-26 16:5x)
+**HIS, 16:45:** "also the fountains at the hub, all water is just a still png or it looks white and nothing moving"
+For Oscar (D939, point 2). FILES: `src/export/worldfx.js` · `src/export/look/fx.js` · `src/export/look/index.js` · `src/export/fxlay.js`
+He drives the world of 14:05: the see-through part of running water (69edf091, 15:13) is not in it. So the white is the known fault, mended and not yet seen in the game. What that commit does NOT reach, read in the code and in `Z:/consonance/p-d924/w1`:
+1. **Nothing happens where a fountain lands.** Foam and froth are laid only for the dam's `thrown` water (`dressFx`), not for the ring's `jets`: 18 pieces of rope round the hub fall into a flat sheet. They need rings, froth and splash at the foot, single drops and a little mist: `table.js` says drops and mist are left out.
+2. **The still copy stays under the moving one at the ring's loop.** `found.wet` is filled for falls and thrown water of places only, so `ring.kn5` is not dried: `fx.json` lists dam, farms, nuclear, hidden, well. The ring's file holds 11,476 triangles of still, solid water, up to 33 m high, where the moving film lies on it to be seen through. Let the still film go or be the clear body under it, never both solid.
+3. **The pools do not move:** the ring's, the hub garden's own and all others are the patch's water as LAKE with its own ripple pictures, untuned. Why it reads as still is not known (its waves may follow the wind, and his weather was calm: a guess). Read the patch's page on water (LAKE, POND, POOL), and give a small pool ripples of its own that run without wind, stronger near a jet.
+4. One picture that runs over a smooth shape still reads as a picture. Two that run at unlike paces, broken into drops toward the end, is the usual way.
+A real fountain's photograph and the hub's own fountain beside ours, and a film, since movement is the question: a still cannot answer it.
+In the first visit of D939: a jet, a pool and the loop, five seconds each, with the camera still.
+TIER: check it; what is taken out of a world file (2) prove it. **Wrong if** he stops at the ring and any water is white, or stands still; or two waters shimmer in one place; or the frame there is dearer than D940 won.

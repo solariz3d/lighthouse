@@ -1,0 +1,55 @@
+{
+ "lap": "D937",
+ "base": {
+  "C:/Users/nname/Downloads/t180-fresh": "9883f3848643a280db6d23fa3ed0fd660dc065ba",
+  "C:/Users/nname/Desktop/lighthouse": "54f29599d8e5067d93ec65b062abb216b1643d7c"
+ },
+ "nodes": [
+  {
+   "id": "sand",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d937_sand_2026-12-26.md",
+   "handback": "exo_memory/handback/p-d937-sand-O_2026-12-26.md",
+   "allow": [
+    "app/home/world/**/*.js",
+    "app/test/*.js",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json",
+    "app/home/**/*.js",
+    "app/home/**/*.json",
+    "app/home/**/*.bin",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "app/home/**/*.webp",
+    "app/home/**/*.png",
+    "app/home/**/*.jpg",
+    "app/home/**/*.ktx2",
+    "tools/**/*.mjs",
+    "app/core/worldground.js",
+    "app/home/**/*.glb",
+    "tools/blender/**/*.py",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "test/**/*.js",
+    "tools/**/*.js",
+    "tools/**/*.cjs"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}

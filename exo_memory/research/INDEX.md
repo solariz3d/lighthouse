@@ -14,6 +14,8 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `api_credit_lane_2026-12-21.md`: The monthly $200 API credit: what each seat costs at API rates, what the Agent SDK can carry, pacing to the reset, and the Settings switch (librarian, 2026-12-21)
 - `assetto_big_map_by_patch_2026-12-24.md`: A mod that lets Assetto carry our world: what the shader patch already allows (web research, 2026-12-24)
 - `assetto_big_maps_and_baked_light_2026-12-24.md`: Big open maps in Assetto, light baked for one hour, and what his own patch has: the three gaps before the first test (web and his installed files, 2026-12-24)
+- `assetto_smooth_frames_what_we_know_2026-12-26.md`: Smooth frames in Assetto with the whole world: draws, the passes that repeat them, and the hiding boxes nobody has tried alone (librarian, D, 2026-12-26)
+- `assetto_whole_world_and_deeper_mod_2026-12-26.md`: The whole world in Assetto, and how deep a mod of ours can go: cheap copies by the patch's trees, blockers, a script, an app, a DLL (web and his installed patch, 2026-12-26)
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
 - `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it
@@ -44,6 +46,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `fountains_drives_and_dams_2026-12-23.md`: Grand drives, fountains and Hoover Dam: what real ones do, for the hub's Ring and the dam (2026-12-23)
 - `four_builders_archetypes_2026-12-25.md`: Four builders, which archetypes (librarian, L, 2026-12-25 02:55)
 - `frame_rate_standards_and_beyond_2026-12-23.md`: Above 360 frames: the field's standards, held against what we measured, and what goes past them (librarian, L, 2026-12-23)
+- `free_plant_scans_grass_and_desert_shrubs_2026-12-26.md`: Free plant scans for the grass and the desert's shrubs, looked at, and how to keep them right from afar (librarian, D, 2026-12-26)
 - `graphs_vs_hub_loop_2026-12-14.md`: Graph workflow vs hub loop — research agent for the librarian, L, 2026-12-14
 - `haiku_helper_prior_art_2026-12-21.md`: How others use a small model beside a big one in coding agents: masking, extractive line keepers, summaries, cascades, Haiku 5.5 behaviour (reader H1, 2026-12-21)
 - `haiku_seams_claude_code_2026-12-21.md`: Where a cheap Haiku call can shrink what a Claude Code seat sees: PostToolUse updatedToolOutput, output limits, status-line token counts (reader H2, 2026-12-21)
