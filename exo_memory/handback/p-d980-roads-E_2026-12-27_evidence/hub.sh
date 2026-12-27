@@ -1,0 +1,4 @@
+# hub.sh <out> <eyes>: both hubs from the same cameras, short lane, one hidden hub at a time, muted; not while the game is open
+tasklist | grep -qi "acs.exe" && { echo "the game is open: not run"; exit 3; }
+export CONSONANCE_PUPPETEER=C:/consonance-scratch/.tools/node_modules/puppeteer-core; W=C:/consonance-scratch/e-d797-seams
+cd C:/Users/nname/Desktop/lighthouse; LAP=D980 node C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js --run --short --reads $W --priority belownormal --on C:/consonance-scratch/one-hidden-hub --cmd "E D980 roads: the hub's wider roads beside today's, stills" -- node C:/consonance-scratch/r-d927-land/consonance/benches/bench.js use map-stills --checkout $W --before C:/consonance-scratch/e-d980-base --areas ${AREAS:-rim_notch} --seat E --out C:/consonance-scratch/e-d980-out/$1 --lights noon --eyes "$2" 2>&1 | grep -v "WARN\|capped" | tail -14 | cut -c1-300

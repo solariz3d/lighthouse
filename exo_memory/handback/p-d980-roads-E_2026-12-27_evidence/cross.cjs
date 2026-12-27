@@ -1,0 +1,6 @@
+// the drawn bed across a road, row by row: old and new. node cross.cjs "<road>" from to
+const fs=require('fs'),z=require('zlib');(async()=>{const [name,f,t]=[process.argv[2],+process.argv[3],+process.argv[4]];const out={};
+for(const [k,R] of [['old','C:/consonance-scratch/e-d980-base/'],['new','C:/consonance-scratch/e-d797-seams/']]){globalThis.self=globalThis;const N=await import('file:///'+R+'app/home/world/outside/network.js'),D=await import('file:///'+R+'app/home/world/outside/landdraw.js'),J=await import('file:///'+R+'app/home/world/hub/roads_joins.js'),L=require(R+'app/home/world/outside/land.js');
+const land=k==='old'?require(R+'app/test/landfile.js').openedLand():(()=>{const u=z.gunzipSync(fs.readFileSync('land_wide.bin'));return L.parseLand(u.buffer.slice(u.byteOffset,u.byteOffset+u.length))})();const r=N.ROADS.find(q=>q.name===name),b=D.roadBed(r,{land,roads:[...N.ROADS,...J.JOINS]});
+console.log(k,r.w);for(const q of b.rows.filter(q=>q.s>=f&&q.s<=t))console.log(q.s.toFixed(1),q.x.toFixed(1)+','+q.z.toFixed(1),'y',q.y.toFixed(2),[-1,-.9,-.5,0,.5,.9,1].map(c=>(b.height(q.s,c*r.w/2)-q.y).toFixed(2)+'('+(land.at(q.x-q.tz*c*r.w/2,q.z+q.tx*c*r.w/2)-q.y).toFixed(2)+')').join(' '))}
+const N=await import('file:///C:/consonance-scratch/e-d797-seams/app/home/world/outside/network.js');process.exit(0)})();

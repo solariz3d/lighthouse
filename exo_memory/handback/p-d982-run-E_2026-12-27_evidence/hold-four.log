@@ -1,0 +1,42 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+11:14:44
+   3.3 before it opens: processor 6 % busy, the card (use, MB, of) 0, 1140, 16303
+  13.0 the hub stands, 14 cars in the ring
+  48.0 places in and quiet for 4 s: {"n":48,"failed":0,"all":{"in":53,"of":53},"making":"visitors"}; the card 99, 5233, 16303
+  48.0 pictures and shapes {"texMB":626,"geoMB":59,"sharp":3,"cars":14,"widest":4096}
+  53.7 near, cars, still                      middle 2.8  p95 3.4  longest 5.2  over 25: 0 of 1438; 230 draws, 2.41 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5219, 16303
+  59.3 near, cars, turning                    middle 3.2  p95 4  longest 34.7  over 25: 4 of 1201; 475 draws, 5.35 M tris; page 3 ms; world look; places 48>48 visitors; card 100, 4526, 16303
+  59.3     late: 33.4 ms at 2.4 s, 33.9 ms at 2.4 s, 34.7 ms at 2.5 s, 32.9 ms at 2.5 s
+  66.2 near, NO cars (14 hidden), still       middle 1.4  p95 2.1  longest 30.3  over 25: 2 of 2690; 335 draws, 3.88 M tris; page 1.2 ms; world fill; places 48>48 visitors; card 100, 5228, 16303
+  66.2     late: 28.4 ms at 5.3 s, 30.3 ms at 5.4 s
+  71.8 near, NO cars, turning                 middle 2.5  p95 2.7  longest 10.4  over 25: 0 of 1628; 363 draws, 4.27 M tris; page 2.3 ms; world look; places 48>48 visitors; card 100, 4542, 16303
+  78.2 near, cars, still                      middle 2.9  p95 3.5  longest 34.4  over 25: 2 of 1358; 231 draws, 2.42 M tris; page 2.7 ms; world held; places 48>48 visitors; card 100, 5297, 16303
+  78.2     late: 34.4 ms at 3.4 s, 27.8 ms at 3.6 s
+  83.8 near, cars, turning                    middle 3.3  p95 3.9  longest 21.5  over 25: 0 of 1199; 470 draws, 5.31 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4538, 16303
+  85.0 near view: from [10.1,4.2] m
+  85.0 page faults 2 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+   3.3 before it opens: processor 5 % busy, the card (use, MB, of) 0, 1134, 16303
+  14.6 the hub stands, 14 cars in the ring
+  63.5 places in and quiet for 4 s: {"n":48,"failed":0,"all":{"in":53,"of":53},"making":"visitors"}; the card 74, 4447, 16303
+  63.5 pictures and shapes {"texMB":928,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+  69.1 near, cars, still                      middle 1.8  p95 3  longest 5.9  over 25: 0 of 1994; 225 draws, 2.40 M tris; page 1.7 ms; world held; places 48>48 visitors; card 73, 4508, 16303
+  74.8 near, cars, turning                    middle 2.1  p95 2.6  longest 3.9  over 25: 0 of 1850; 497 draws, 5.39 M tris; page 2 ms; world look; places 48>48 visitors; card 97, 4341, 16303
+  80.4 near, NO cars (18 hidden), still       middle 1.3  p95 2  longest 12  over 25: 0 of 2846; 160 draws, 1.69 M tris; page 1.2 ms; world held; places 48>48 visitors; card 72, 4488, 16303
+  86.0 near, NO cars, turning                 middle 1.5  p95 2.3  longest 16  over 25: 0 of 2437; 376 draws, 4.32 M tris; page 1.4 ms; world look; places 48>48 visitors; card 100, 4296, 16303
+  91.6 near, cars, still                      middle 1.9  p95 2.9  longest 5.1  over 25: 0 of 1929; 228 draws, 2.40 M tris; page 1.8 ms; world held; places 48>48 visitors; card 59, 4478, 16303
+  97.2 near, cars, turning                    middle 2.1  p95 3  longest 4.8  over 25: 0 of 1798; 499 draws, 5.42 M tris; page 2.1 ms; world look; places 48>48 visitors; card 99, 4291, 16303
+  97.2 near view: from [10.1,4.2] m
+  97.2 page faults 2 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+   3.3 before it opens: processor 3 % busy, the card (use, MB, of) 0, 1130, 16303
+  13.4 the hub stands, 14 cars in the ring
+  49.3 places in and quiet for 4 s: {"n":48,"failed":0,"all":{"in":53,"of":53},"making":"visitors"}; the card 99, 5481, 16303
+  49.3 pictures and shapes {"texMB":928,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+  55.0 near, cars, still                      middle 2.8  p95 3.6  longest 22.6  over 25: 0 of 1391; 237 draws, 2.41 M tris; page 2.6 ms; world held; places 48>48 visitors; card 100, 5483, 16303
+  60.8 near, cars, turning                    middle 3.3  p95 4  longest 6.1  over 25: 0 of 1193; 524 draws, 5.66 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4853, 16303
+  67.6 near, NO cars (18 hidden), still       middle 1.4  p95 1.7  longest 4  over 25: 0 of 2816; 160 draws, 1.69 M tris; page 1.2 ms; world held; places 48>48 visitors; card 99, 5562, 16303
+  73.2 near, NO cars, turning                 middle 2.5  p95 2.8  longest 4.9  over 25: 0 of 1623; 376 draws, 4.29 M tris; page 2.3 ms; world look; places 48>48 visitors; card 100, 4798, 16303
+  79.8 near, cars, still                      middle 2.9  p95 3.5  longest 22.5  over 25: 0 of 1364; 244 draws, 2.43 M tris; page 2.7 ms; world held; places 48>48 visitors; card 100, 5490, 16303
+  85.4 near, cars, turning                    middle 3.4  p95 4.1  longest 6.9  over 25: 0 of 1192; 516 draws, 5.65 M tris; page 3.1 ms; world look; places 48>48 visitors; card 100, 4802, 16303
+  86.2 near view: from [10.1,4.2] m
+  86.2 page faults 2 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden)
+four rc 0 11:19:13

@@ -1,0 +1,4 @@
+old 1575 5 at 20, 35 at 10, 151 at 5, 632 at 2.5, 752 at 1.25
+new 1581 5 at 20, 35 at 10, 151 at 5, 630 at 2.5, 760 at 1.25
+changed by over 2 cm: 4.7 % of the map; over 1 m: 0.98 %; most [ -3095, -2025, -67.58000183105469 ]
+over 0.5 m, by metres from a road (points, most): 20: 2177, 4.4 | 50: 3496, 9.7 | 100: 2404, 24.1 | 200: 1839, 26.9 | 400: 236, 33.9
