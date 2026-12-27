@@ -1,0 +1,4 @@
+// node ray.cjs <kn5> ex,ey,ez dx,dy,dz [n]: what a ray meets, nearest first, by mesh, stuff and which side it shows
+const [f,e,d]=process.argv.slice(2),E=e.split(',').map(Number),D0=d.split(',').map(Number),l=Math.hypot(...D0),D=D0.map(v=>v/l),hit=[];
+for(const m of require('C:/consonance-scratch/p-d769-small/tools/kn5.cjs').readKn5(f).meshes)for(let t=0;t<m.idx.length;t+=3){const p=[0,1,2].map(k=>[0,1,2].map(c=>m.pos[3*m.idx[t+k]+c])),x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],s=(a,b)=>a.map((v,k)=>v-b[k]),o=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],u=s(p[1],p[0]),w=s(p[2],p[0]),h=x(D,w),a=o(u,h);if(Math.abs(a)<1e-9)continue;const q=s(E,p[0]),A=o(q,h)/a,r=x(q,u),B=o(D,r)/a,T=o(w,r)/a;if(A<0||B<0||A+B>1||T<0)continue;hit.push([T,m.name,m.material,a>0?'front':'back'])}
+hit.sort((a,b)=>a[0]-b[0]);for(const h of hit.slice(0,9))console.log(h[0].toFixed(2),...h.slice(1));

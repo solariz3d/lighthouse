@@ -1,0 +1,24 @@
+heavy-run: WARNING: C:\ has 47.8 GB free, under 50 GB; run node consonance/tools/janitor.js
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+13:50:34
+718 s: the settings and the soft dark
+GREY, 2:
+14:02:34
+Z:\consonance\p-d924\w1\t180b_world_look: whole
+120 boxes of 2488 that fit, clear of 19890 squares with something under them; from 190 points of the roads, looking all round, they spare 34.7% of the meshes that are there (715 of 2060)
+Z:/consonance/p-d924/w1/t180b_world_light: 78 models, the same files; 77 of them streamed, 120 boxes
+14:05:24
+laid into Z:\consonance\p-d924\w1\t180b_world_light: fx_water.kn5, fx_air.kn5, fx_wires.kn5
+laid into Z:\consonance\p-d924\w1\t180b_world_look: fx_water.kn5, fx_air.kn5, fx_wires.kn5
+14:05:53
+1575 land meshes of 2595 12911688 triangles; 123 grid points with no ground (mouths, or a hole)
+else that is hit past 6.5 km: 1ROAD_ROADS 96846, 1WALL_ROADS 11, 1WALL_SIDE_stone 548, 1WALL_SIDE_steel 9612, 1ROAD_grandstand 1998, 1WALL_grandstand 3877, 1ROAD_circuit_pits 8, 1WALL_circuit_pits 30, 1ROAD_circuit_bridge 2328, 1WALL_circuit_bridge 13068, 1ROAD_circuit 375225, 1WALL_circuit 2080082, 1ROAD_circuit_needle 3029, 1WALL_circuit_needle 11810, 1ROAD_circuit_view 16308, 1WALL_circuit_view
+45 degrees: SHUT
+50 degrees: OPEN, out at -7640/228/6; the way back in: -7640/228/6 -7540/228/6 -7440/228/5 -7340/228/6 -7240/228/6 -7140/228/6 -7040/228/6 -6940/228/5 -6840/228/5 -6740/228/3 -6640/228/4 -6540/228/4 -6440/228/4 -6340/228/4 -6240/228/5 -6140/228/5 -6040/228/5 -5940/228/6 -5840/228/4 -5740/228/11 -5640/228/16 -5592/176/59 -5592/76/256 -5584/-16/317
+54 degrees: OPEN, out at -7640/-564/6; the way back in: -7640/-564/6 -7540/-564/6 -7440/-564/5 -7340/-564/5 -7240/-564/4 -7140/-564/3 -7040/-564/3 -6940/-564/4 -6840/-564/5 -6740/-564/5 -6640/-564/6 -6540/-564/7 -6440/-564/5 -6340/-564/3 -6240/-564/4 -6140/-564/4 -6040/-564/15 -5944/-568/73 -5844/-568/307
+a lane cut through the south wall: found, out at -2524/-7640/5
+ALL: 81 files, 11167.3 MB on the disk; drawn 16711 meshes, 129.17 M triangles, 162.72 M points; hit 2595 meshes, 22.61 M triangles, 23.60 M points; most points in one mesh 32768
+from the hub                 1033 meshes (most in any view 1033), 8.74 M triangles, 13.31 M points; the land's part 271 and 3.39; all round 2589 and 20.87
+from worst spot 1600,1920    1933 meshes (most in any view 1933), 18.50 M triangles, 32.74 M points; the land's part 364 and 4.24; all round 2834 and 25.40
+120 boxes, all flat: true; 9057219 points asked, the least rock over one: 5.71 m
+14:06:40

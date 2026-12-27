@@ -1,6 +1,6 @@
 'use strict';
 /* run.js: a checkout's road network, read for bad joints before anything is baked: where one road breaks where another begins, or inside itself.
- * Only the rows of roads are read (and the ground, for a road with no heights of its own that meets one that has them). Nothing is written but the results.
+ * Only the rows of roads are read (and the ground, for a road with no heights of its own that meets one that has them; for paint, the checkout's own modules make its roads). Nothing is written but the results.
  *
  *   sharp    a sharp point inside a road, with the radius that angle means at that spacing
  *   angle    two roads that meet end to end and do not go on in one line
@@ -9,6 +9,7 @@
  *   loose    an end that lies on no other road
  *   beside   the same, but another road's edge is close by: a stub
  *   slant    an end that comes on to another road's side neither square nor along it
+ *   paint    the painted lines change where one road goes on into the next: another middle line, dashes out of step, an edge line that steps aside, a line that leaves off (paint.js)
  *
  * A row is a FAULT, or it is told as fair: a bend that turns the same way at the points beside it, or a loose end the network itself explains. */
 const fs = require('fs');
@@ -17,8 +18,9 @@ const { pathToFileURL } = require('url');
 const { refuse } = require('../../lib/tree.js');
 const heavy = require('../../../tools/heavy-run.js');
 const { dataDir } = require('../../../tools/state-manifest.js');
+const { readPaint, breaksAt } = require('./paint.js');
 
-const KINDS = ['sharp', 'angle', 'height', 'width', 'loose', 'beside', 'slant'];
+const KINDS = ['sharp', 'angle', 'height', 'width', 'loose', 'beside', 'slant', 'paint'];
 const NET = ['app', 'home', 'world', 'outside', 'network.js'];
 const SAME = 0.05;      // m: two points nearer than this are one point
 const ALONE = 2.5;      // a point that bends this many times more than both points beside it stands alone: a kink, however wide the spacing
@@ -100,7 +102,7 @@ function sharpIn(R, set) {
 }
 const place = (A, more) => ({ x: A.at[0], z: A.at[1], along: A.along, end: A.e ? 'last' : 'first', ...more });
 
-function jointsOf(all, flats, ground, set) {
+function jointsOf(all, flats, ground, set, paint = null) {
   const ends = all.flatMap(endsOf), rows = [], pairs = [], noHeight = new Set();
   const turnOf = (A, B) => between(A.out, [-B.out[0], -B.out[1]]);
   for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) { const A = ends[i], B = ends[j]; if (dist(A.at, B.at) <= set.meet && !(A.R === B.R && A.R.L < 4 * set.meet)) pairs.push({ A, B, deg: turnOf(A, B) }); }
@@ -122,6 +124,7 @@ function jointsOf(all, flats, ground, set) {
     if (deg > set.joint) rows.push(place(A, { kind: 'angle', fault: true, roads, deg, widths: [A.R.w, B.R.w], gap: dist(A.at, B.at), along2: B.along, score: deg / set.joint, say: f1(deg) + ' deg apart, end to end, ' + A.R.w + ' m against ' + B.R.w + ' m wide' }));
     const jump = Math.abs(A.R.w - B.R.w); if (jump > set.width) rows.push(place(A, { kind: 'width', fault: true, roads, jump, widths: [A.R.w, B.R.w], along2: B.along, score: jump / set.width, say: A.R.w + ' m wide against ' + B.R.w + ' m, ' + f1(jump / 2) + ' m at each edge, with no easing in the network' }));
     step(A, A.y, B.y, B.R.name, ', end to end');
+    const mine = paint && paint.get(A.R.name), its = paint && paint.get(B.R.name); if (deg < GOES_ON && mine && its) for (const q of breaksAt(mine[A.e], its[B.e], { dash: set.dash, edge: set.edge })) rows.push(place(A, { kind: 'paint', fault: true, roads, what: q.what, size: q.size, along2: B.along, score: 1 + q.size, say: q.say }));
   }
   for (const A of ends) {
     if (joined.has(A)) continue;
@@ -146,7 +149,7 @@ function read(inputs) {
   if (bad) throw refuse('only takes ' + KINDS.join(', ') + ', with commas between; got ' + JSON.stringify(bad));
   let near = null; if (inputs.near) { near = String(inputs.near).split(',').map((v) => (v.trim() === '' ? NaN : Number(v))); if (near.length !== 3 || !near.every(Number.isFinite) || near[2] <= 0) throw refuse('near is x,z,metres: a place, and how far round it; got ' + JSON.stringify(inputs.near)); }
   return { only: only.length ? only : KINDS, near, names: String(inputs.roads || '').split(';').map((v) => v.trim()).filter(Boolean), rows: n('rows', 1),
-    angle: n('angle', 0, 180), radius: n('radius', 0), flat: n('flat', 0.001), joint: n('joint', 0, 180), step: n('step', 0), groundStep: n('ground-step', 0), width: n('width', 0), meet: n('meet', 0.01, 50), beside: n('beside', 0), square: n('square', 0, 90), along: n('along', 0, 90) };
+    angle: n('angle', 0, 180), radius: n('radius', 0), flat: n('flat', 0.001), joint: n('joint', 0, 180), step: n('step', 0), groundStep: n('ground-step', 0), width: n('width', 0), meet: n('meet', 0.01, 50), beside: n('beside', 0), dash: n('dash', 0), edge: n('edge', 0), square: n('square', 0, 90), along: n('along', 0, 90) };
 }
 function wanted(roads, names) {
   return names.map((name) => { const low = name.toLowerCase(), R = roads.find((q) => q.name.toLowerCase() === low); if (R) return R.name; const like = roads.map((q) => q.name).filter((v) => low.split(/[^a-z0-9]+/).some((w) => w.length > 3 && v.toLowerCase().includes(w)));
@@ -163,10 +166,12 @@ async function groundOf(inputs, log) {
   try { return (await require('../land-from-above/open.js').openLand({ checkout: inputs.checkout })).at; } catch (e) { if (inputs.ground === 'yes') throw e; log('the ground was not read, so a road with no height of its own has none here: ' + e.message); return null; }
 }
 
+async function paintOf(checkout, log) { try { return await readPaint(checkout); } catch (e) { log('the paint was not read, so no painted line was looked at: ' + e.message.split('\n')[0]); return null; } }
+
 async function run({ inputs, out, log }) {
   giveWay();
-  const set = read(inputs), { roads, flats } = await network(inputs.checkout), names = wanted(roads, set.names), ground = set.only.includes('height') && roads.some((R) => !R.y) ? await groundOf(inputs, log) : null;
-  const joints = jointsOf(roads, flats, ground, set), rows = [...roads.flatMap((R) => sharpIn(R, set)), ...joints.rows]
+  const set = read(inputs), { roads, flats } = await network(inputs.checkout), names = wanted(roads, set.names), ground = set.only.includes('height') && roads.some((R) => !R.y) ? await groundOf(inputs, log) : null, paint = set.only.includes('paint') ? await paintOf(inputs.checkout, log) : null;
+  const joints = jointsOf(roads, flats, ground, set, paint), rows = [...roads.flatMap((R) => sharpIn(R, set)), ...joints.rows]
     .filter((r) => set.only.includes(r.kind) && (!names.length || r.roads.some((n) => names.includes(n))) && (!set.near || Math.hypot(r.x - set.near[0], r.z - set.near[1]) <= set.near[2]))
     .sort((a, b) => b.fault - a.fault || b.score - a.score);
   const pad = (v, n) => String(v).padEnd(n), text = rows.map((r) => pad(r.kind, 8) + pad(r.fault ? 'FAULT' : 'fair', 7) + pad(Math.round(r.x) + ',' + Math.round(r.z), 13) + pad(Math.round(r.along) + ' m', 8) + r.roads.join(' + ') + ' | ' + r.say);

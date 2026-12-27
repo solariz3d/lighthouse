@@ -1,9 +1,50 @@
-# B's carry (2026-12-26, 04:00, on D)
+# B's carry (2026-12-26, 16:55, on D)
 
-**D875 south rim road: handed on, not joined; HIS yes 01:17 to the line as drawn, so it goes into the next build.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
+**D944 return: GREEN.** `b-d944-return` 13ca8e4b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d944-return-B_2026-12-26.md`. To turn: how often and how soon it tries, `BOUNDS` in `app/home/world/lost.js`; how long the window's edge must rest, `SIZE_STILL_MS` in `world.js`. When Oscar's `o-d914-back` is joined: point 6 of the hand-back.
+**D944 skin: GREEN.** `b-d944-skin` 09264c30 on top of it; `handback/p-d944-skin-B_2026-12-26.md`, WRITTEN: hand it on with its absolute path as soon as `return` is accepted, nothing more to do. To turn: `choose` in `drive/layer.js`; a row's picture, `.pick .menu-row img` in `drive.css`.
+- A copy of the real program on a hidden desktop with a made-up game: `b-d944-out/program.cjs` (copy the exe to `his-copy.exe` first; I cleared mine).
+- The hub's own page in a hidden browser, by scene: `b-d944-out/page.sh <name> <checkout> <back|size|loop|lists>` (30 s to 40 s). A second use: make it a bench.
+- Charlie (D945) writes lines in `home/page.js` on top of 13ca8e4b and shows them on the board.
+
+**D926 click: GREEN, handed on, to land by itself.** `b-d926-click` 207af4bd in `C:/consonance-scratch/b-d812-begin`; `handback/p-d926-click-B_2026-12-26.md`. To turn: how much work a frame takes, `roomLeft` in `outside/turns.js`, `MISSES` in `outside/desert.js`; how far apart the shader steps, `share` there.
+**NEXT, in this order:**
+1. Hand on `C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d944-skin-B_2026-12-26.md`, if it is not yet.
+2. **D936 need** (packet `loop/packet_d936_need_2026-12-26.md`, delivered 14:58), on top of `b-d944-skin`; read `loop/change_builder_flies_and_needs_all_2026-12-26.md` too: the builder needs ALL places, by order and near detail only, and calls `desert.areas.need({ eye, heading, speed, road })` (Charlie, D945): the draft is `b-d936-need` bf07371e, 129 tests green, NEVER opened in the page. It lacks c94c23e8 and 207af4bd: rebase it first. `areas/need.js` the rule, `wanted/onRest/wake/stands` in `areas/index.js`, the rest in `outside/desert.js`. The table `areas/shows.json` is Echo's, `e-d935-run` (coming(n) in `idlecam.js`); until then `b-d926-out/table.cjs` makes a small one of the first (`e-d935-out/shows_first.json`: only 26 of 53 places are in any shot) into the copy `b-d936-try` (old, lay it anew with `echo.patch`). The look: `node need.cjs new <copy> yes` prints the opening's split first, which is owed to the board.
+- Looks of mine, `C:/consonance-scratch/b-d926-out`: `came1.sh <name> <copy>` (places and frames, 85 s), `one.sh`, `look.cjs`, `own.cjs`, `all.cjs` (a profile by the page's own running). Every hidden hub with `--on C:/consonance-scratch/one-hidden-hub`, the queue of `a-d809-shade-rec`.
+- Mine to clear: `b-d926-pair` and `b-d926-new` after Harmonia's timing; `b-d936-try`.
+
+**D921 sooner, holds D915: GREEN, handed on.** `b-d921-sooner` 320cf0b4 in `C:/consonance-scratch/b-d812-begin`; `handback/p-d921-sooner-B_2026-12-26.md`. (Then:) not to be switched until `b-d915-out/pair3.log` has its four lines (Harmonia runs `pair3.sh`). NEXT THERE:
+- The seconds: old beside new from `pair3.log`. Then the picture once with his cars (scratch only).
+- To turn: which place comes first, `rank` in `areas/whatnext.js`; when the Ring may come, `LOOP_SEEN`, `GREEN_SEEN` in `roadside/ring/index.js`; the paint mirrors a wrong room, `last` in `themes/solar_carpark.js`; what is asked for first, `slow` in `outside/desert.js`.
+- Tools in `b-d915-out`: `twins.cjs` + `twinread.cjs` (shaders made twice), `pair.cjs`, `race.cjs`, `watch.cjs`. Mine to clear after.
+
+**D902 whole: GREEN, handed on.** `b-d902-whole` 2dd49c88 in `C:/consonance-scratch/b-d812-begin`, holds D893, D895 and D899's join; `handback/p-d902-whole-B_2026-12-26.md`.
+- OWED: the sheet of ten, before beside now, his corner among them. Before: `C:/consonance-scratch/b-d902-out/old`; now: `last` (same names); `sheet.sh <out.jpg> <cols> <files>`. Look first at `moon` (the plant's joint, his corner at 06:01): `rest.sh` was queued for it at the hand-on; `moon.txt` says whether it ran, else run the last line of `old.sh`.
+- NOT seen in a picture: the plant's joint (39bda609), the farm without its ten rows (2dd49c88).
+- To turn: tar too old or new at a yard, `outside`'s ranks in `roadside/ring/ranks.js`; a lamp's glow near the eye, `CLOSE` in `roadside/glow.js`; the plant's joint, `APPROACH` in `areas/nuclear/layout.js`; panels by a road, `ENTRY` in `areas/solarfarm/layout.js`.
+- Flicker in a film: `node C:/consonance-scratch/b-d902-out/flick.cjs <frames folder>`; it counts moving edges too.
+- Mine to clear after the sheet: `b-d902-out` (1.2 GB).
+
+**D893 light: GREEN, inside D902.** `b-d893-light` 3bf8201d in `C:/consonance-scratch/b-d812-begin`, on `b-d886-paint`; `handback/p-d893-light-B_2026-12-26.md`. What to turn if he speaks:
+- The town colder or dimmer than it was: `REACH`, `WRAP` in `roadside/street.js`, `COLOUR` in `roadside/glow.js`. A lamp's arm: `OWN` in `roadside/skins.js`.
+- Sand near a joint: `MET` in `roadside/ring/ranks.js`. How far a mouth reaches: `overOf` in `hub/roads_joins.js`. A crossing's place: `between` in `areas/town_streets/street.js`.
+- Not seen: his corner at 06:01, for the moon's hard shadows (`b-d893-out/moon.json`, `one.sh`).
+- A look in seconds: `b-d893-out/st.sh <list> <out> <lights>`, a world that stays open; end it after.
+- The stations' floors against the sand are two materials, not a cut in the light: leave them.
+**NEXT: nothing in hand; wait for an order.**
+
+**D886 paint: `b-d886-paint`**, in the tree `b-d799-hall`; `handback/p-d886-paint-B_2026-12-26.md`. To turn: `DOUBLE`, `EITHER`, `SOLID` in `roadside/onward.js`; the line across, `BAR` in `ring/ranks.js`. When done: `b-d799-hall` back to `b-d860-pops`.
+
+
+**D884 seat: the south road from the driver's seat.** `b-d884-seat` in `C:/consonance-scratch/b-d812-begin`, on `b-d875-south` (that one is INSTALLED, main a2ce8f1f); `handback/p-d884-seat-B_2026-12-26.md`. What to turn if he speaks:
+- A corner where it meets another road too tight or too wide: `sharp`, `wide` of its row in `hub/roads_meets.js` (the rock leaves little more room). Too much or too little sand on this road: `sand` in `outside/rimsouth_line.js`; before a bridge `SWEPT` in `roadside/ring/ranks.js`.
+- The bend at a bridge: `STRAIGHT` in `rimsouth_line.js`. Its rock beside the tar looks melted, or still like a saw: `ROUND` in `tools/land/teeth.cjs`, then a bake (5 min). The same saw stands on the rim loop's north half (teeth to 19 m by `hub-ground.test.js`): `rock.worn` on its rows would do it, not asked for.
+- Pictures along a road: `b-d884-out/eyes.mjs`, `q.sh <list> <lights>`, `tile.sh`.
+**NEXT: nothing in hand; wait for an order.**
+
+**D875 south rim road: INSTALLED 04:43.** `b-d875-south` in `C:/consonance-scratch/b-d812-begin`, holds `b-d867-land` and `c-d871-steel`; `handback/p-d875-south-B_2026-12-26.md`. What to turn if he speaks:
 - The line: `RIM` in `outside/rimsouth_line.js`, then a bake (`tools/hub-land.cjs`, 6 min). How deep a bore is, or a cut instead: `ENDS`, `TUNNEL` in `areas/rim_bridges/bore.js`. The tar on the bridges: `KEPT`, `SAND` in `deck.js`. The bore's lip: `drawRoom` in `outside/landdraw.js`.
 - One queue slot for bake and pictures: `b-d875-out/queue.sh` (`nobake <views> <lights>` for pictures alone).
-**NEXT: nothing in hand; wait for an order.**
 
 **D846 shadows: GREEN, handed on, not joined.** `b-d846-shadows` b8018576; hand-back and three films: `handback/p-d846-shadows-B_2026-12-25.md`. To turn: how long a shadow creeps, `RAMP` in `outside/landdraw.js`; when a place's picture is taken, `due` in `kit/shadow.js`; the building's, `keep` in `hub/sun.js`.
 **D848 pool: GREEN, handed on, not joined.** `b-d848-pool` 2d4f041b; `handback/p-d848-pool-B_2026-12-25.md`. If he misses the shade on the spray: `sun` in `ring/jets.js`.

@@ -1,0 +1,2 @@
+copied 375 files 11.31 GB 40 s
+compared 375 names 11.31 GB 0 differ 146 s

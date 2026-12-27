@@ -5,6 +5,10 @@
 #   powershell -ExecutionPolicy Bypass -File consonance\tools\janitor-task.ps1 -Check       is it registered, and its last result
 #   powershell -ExecutionPolicy Bypass -File consonance\tools\janitor-task.ps1 -Uninstall   remove it (the one-line removal)
 #
+# TWO TASKS (D938): "Consonance Janitor", daily, the whole job; and "Consonance Janitor outputs", every 30 minutes, which runs
+# janitor.js --outputs --apply --when-due: it ends at once unless 3 hours have passed since the last run or the drive has under 100 GB,
+# then moves finished output folders to archive_dir and takes the profiles of browsers that ended. Every switch works on both.
+#
 # WHAT IT RUNS: node consonance\tools\janitor.js --apply, which appends one line per run to <data>\janitor.jsonl, and one more per worktree
 # it removes (with its HEAD and branch, so `git worktree add` undoes it; D319).
 # INSTALLED BY THE CHAIR AFTER LANDING, once the librarian has seen a dry run (exo_memory/loop/plan_clean_up_after_ourselves_2026-10-10.md).
@@ -26,26 +30,32 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $TaskName = "Consonance Janitor"
+$OutputsName = "Consonance Janitor outputs"
 
 if ($Uninstall) {
-  try {
-    Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction Stop
-    Write-Host "Unregistered '$TaskName'." -ForegroundColor Green
-  } catch {
-    Write-Host "No task named '$TaskName' to remove." -ForegroundColor Yellow
+  foreach ($n in @($TaskName, $OutputsName)) {
+    try {
+      Unregister-ScheduledTask -TaskName $n -Confirm:$false -ErrorAction Stop
+      Write-Host "Unregistered '$n'." -ForegroundColor Green
+    } catch {
+      Write-Host "No task named '$n' to remove." -ForegroundColor Yellow
+    }
   }
   exit 0
 }
 
 if ($Check) {
-  $t = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
-  if (-not $t) { Write-Host "NOT REGISTERED: $TaskName" -ForegroundColor Yellow; exit 1 }
-  $i = Get-ScheduledTaskInfo -TaskName $TaskName
-  Write-Host "Task:     $TaskName  [$($t.State)]"
-  Write-Host "Runs:     $($t.Actions[0].Execute) $($t.Actions[0].Arguments)"
-  Write-Host "LastRun:  $($i.LastRunTime)   result $($i.LastTaskResult)"
-  Write-Host "NextRun:  $($i.NextRunTime)"
-  exit 0
+  $missing = 0
+  foreach ($n in @($TaskName, $OutputsName)) {
+    $t = Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue
+    if (-not $t) { Write-Host "NOT REGISTERED: $n" -ForegroundColor Yellow; $missing = 1; continue }
+    $i = Get-ScheduledTaskInfo -TaskName $n
+    Write-Host "Task:     $n  [$($t.State)]"
+    Write-Host "Runs:     $($t.Actions[0].Execute) $($t.Actions[0].Arguments)"
+    Write-Host "LastRun:  $($i.LastRunTime)   result $($i.LastTaskResult)"
+    Write-Host "NextRun:  $($i.NextRunTime)"
+  }
+  exit $missing
 }
 
 # -- Locate the runner and node --------------------------------------------
@@ -90,6 +100,7 @@ Dim shell, fso, rc, cmd
 Set shell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 cmd = """$node"" ""$runner"" --apply"
+If WScript.Arguments.Count > 0 Then cmd = cmd & " --outputs --when-due"
 Stamp "launch"
 ' 0 = no window ever. True = WAIT, so the exit code below is the janitor's own.
 rc = shell.Run(cmd, 0, True)
@@ -113,6 +124,14 @@ $taskSettings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeL
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $taskSettings `
   -Description "janitor.js --apply (D287): removes the room's old temp test folders, idle cargo targets in scratchpads and merged worktrees, removes landed, clean, idle worktrees in the owned folders (worktrees_dirs in ~/.consonance.json; never --force) and reports the stray worktrees outside them, and moves old task-output logs to the archive_dir set in ~/.consonance.json. One line per run in <data>\janitor.jsonl, and one per removed worktree. Remove: powershell -ExecutionPolicy Bypass -File consonance\tools\janitor-task.ps1 -Uninstall" `
   -Force | Out-Null
+
+# The first run is 10 minutes from now, not at once: whoever installs it is still at the machine.
+$outAction  = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "//B //Nologo `"$vbs`" outputs"
+$outTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(10) -RepetitionInterval (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName $OutputsName -Action $outAction -Trigger $outTrigger -Settings $taskSettings `
+  -Description "janitor.js --outputs --apply --when-due (D938): moves finished output folders to archive_dir, a junction left at each old path, and removes the profiles of browsers that ended. Every 3 hours; every 30 minutes while the drive has under 100 GB. One line per run in <data>/janitor.jsonl." `
+  -Force | Out-Null
+Write-Host "Registered '$OutputsName': every 30 minutes, acting when due." -ForegroundColor Green
 
 Write-Host "Registered '$TaskName': daily at $At (machine must already be awake; WakeToRun is off)." -ForegroundColor Green
 Write-Host "Launcher:   $vbs"

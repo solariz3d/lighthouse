@@ -1,0 +1,4 @@
+// node go.cjs <name> <light> <seconds> <acts> [fps] [size]: one film of the flight, with the installed cars, through the panel's own choice
+const R='C:/consonance-scratch/e-d797-seams-rec/consonance/benches/',[,,name,light,seconds,acts,fps='60',size='1280x720']=process.argv;
+require(R+'world/film/acts.js').runActs({root:'C:/consonance-scratch/e-d803-farcars',out:__dirname.replace(/\\/g,'/'),log:console.log,name,light,seconds:+seconds,acts,fps:+fps,px:size.split('x').map(Number),installed:'G:/SteamLibrary/steamapps/common/assettocorsa',
+ before:`const end = performance.now() + 60000; while (!W.protoCars.state().done && performance.now() < end) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 1500));`}).then((x)=>process.exit(x),(e)=>{console.error(e&&e.stack);process.exit(2)});

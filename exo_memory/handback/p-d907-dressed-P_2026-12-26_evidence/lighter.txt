@@ -1,0 +1,2 @@
+120 boxes of 2468 that fit, clear of 19886 squares with something under them; from 190 points of the roads, looking all round, they spare 34.0% of the meshes that are there (652 of 1920)
+Z:/consonance/p-d907/w2/t180b_world_light: 77 models, the same files; 76 of them streamed, 120 boxes

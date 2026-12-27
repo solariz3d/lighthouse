@@ -1,0 +1,10 @@
+// node folder.js <T-180 checkout> <folder written by world-ac --world --look> "<name in the game>": what the game wants beside the models: surfaces, map, listing, pictures. It writes only into that folder, and not over what is there.
+const fs = require('fs'), path = require('path');
+const [checkout, to] = process.argv.slice(2, 4).map((p) => path.resolve(p)), called = process.argv[4], T = require(path.join(checkout, 'src/export/trackfiles.js'));
+const put = (f, d) => { const p = path.join(to, f); if (fs.existsSync(p)) throw new Error(p + ' is there already'); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, d); };
+const lost = [...fs.readFileSync(path.join(to, 'models.ini'), 'utf8').matchAll(/^FILE=(.+?)\s*$/gm)].map((m) => m[1]).filter((f) => !fs.existsSync(path.join(to, f))); if (lost.length) throw new Error('not whole: ' + lost.join(', '));
+// the map and the pictures of the list are drawn from a stretch of the drive by the start: 60 m by 8
+const { x, y: h, z, ux, uz } = JSON.parse(fs.readFileSync(path.join(to, 'start.json'), 'utf8')), c = (a, b) => [x + a * ux + b * uz, h, z + a * uz - b * ux], pit = (n) => ({ type: 'dummy', name: 'AC_PIT_' + n, matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...c(-40 + 10 * n, 1.6).map((v, i) => v + (i === 1 ? 1.5 : 0)), 1], children: [] }), road = { type: 'mesh', name: '1ROAD_DRIVE', positions: new Float32Array([...c(-30, -4), ...c(-30, 4), ...c(30, 4), ...c(30, -4)]), indices: new Uint16Array([0, 1, 2, 0, 2, 3]), children: [] };
+const scene = { root: { type: 'dummy', name: 'root', matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], children: [road, pit(0), pit(1)] } }, m = T.mapParams(scene);
+put('data/map.ini', T.mapIni(m)); put('map.png', T.mapPng(scene, m)); put('ui/outline.png', T.outlinePng(scene)); put('ui/preview.png', T.previewPng(scene));
+put('ui/ui_track.json', JSON.stringify(T.uiTrack(scene, { name: called, description: 'The land, the hub, the roads and every place, in their own look.', length: 60, width: 8, author: 't180-track-builder' }), null, 2)); console.log(to + ': whole');

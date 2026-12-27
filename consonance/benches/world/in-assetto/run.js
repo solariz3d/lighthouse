@@ -1,0 +1,47 @@
+'use strict';
+/* in-assetto: a track folder is opened once in Assetto Corsa, looked at from the stops of a list, timed, and everything is put back; or a list of folders, one after the other (list.js). visit.js says how one goes. */
+const fs = require('fs'), path = require('path'), os = require('os');
+const scratch = require('../../../tools/scratch.js');
+const { NAMED } = require('./game.js'), V = require('./visit.js'), { linesOf, tellingLines } = require('./sheet.js'), L = require('./list.js');
+const number = (v, what, lo, hi) => { const x = Number(v); if (!(x >= lo && x <= hi)) throw V.refuse(`${what} is a number from ${lo} to ${hi}; got ${v}`); return x; };
+const yes = (v, what) => { if (v !== 'yes' && v !== 'no') throw V.refuse(what + ' is yes or no'); return v === 'yes'; };
+const programOf = (v) => { if (!NAMED.test(v)) throw V.refuse('program is a bare name that ends in .exe; got ' + v); return v; };
+const point = (p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
+
+function stopsOf(file) {
+  const list = JSON.parse(fs.readFileSync(file, 'utf8')), names = new Set(); if (!Array.isArray(list) || !list.length) throw V.refuse('the list of stops is empty');
+  for (const s of list) { if (!/^[a-z0-9-]{1,40}$/.test(s.name || '') || names.has(s.name)) throw V.refuse('every stop has its own name, of small letters, digits and -: ' + s.name); names.add(s.name); if (s.eye && !(point(s.eye) && point(s.look))) throw V.refuse(s.name + ': eye and look are three numbers each'); if (s.car && !point(s.car)) throw V.refuse(s.name + ': car is three numbers'); }
+  for (const s of list) { if (s.hour !== undefined && !['noon', 'night'].includes(s.hour)) throw V.refuse(s.name + ': hour is noon or night; without it the stop is for both'); if (s.again !== undefined && !(s.again > 0 && s.again <= 60)) throw V.refuse(s.name + ': again is seconds to a second picture, 60 at most'); if (list.some((o) => o.name === s.name + '-again')) throw V.refuse(s.name + '-again is the name of its second picture'); }
+  return list;
+}
+/** the stops that belong to an hour: one that says noon is not gone to by night */
+const atHour = (stops, hour) => { const now = hour > 7 && hour < 19 ? 'noon' : 'night', l = stops.filter((s) => !s.hour || s.hour === now); if (!l.length) throw V.refuse('no stop is for this hour'); return l; };
+/** Steam's own note of where its games lie; else it must be said */
+function findGame() {
+  const roots = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles].filter(Boolean).map((p) => path.join(p, 'Steam')); for (const r of [...roots]) { const f = path.join(r, 'steamapps', 'libraryfolders.vdf'); if (fs.existsSync(f)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/"path"\s+"([^"]+)"/g)) roots.push(m[1].replace(/\\\\/g, '\\')); }
+  const at = roots.map((r) => path.join(r, 'steamapps', 'common', 'assettocorsa')).find((d) => fs.existsSync(path.join(d, 'acs.exe'))); if (!at) throw V.refuse('the game was not found through Steam; say --game <its folder>'); return at;
+}
+/** a day of the year for the game's calendar, or none: then the game takes its own */
+const dateOf = (v) => { if (!v) return null; if (!/^\d{4}-\d\d-\d\d$/.test(v) || !Number.isFinite(Date.parse(v + 'T00:00:00Z'))) throw V.refuse('date is written 2026-12-21; got ' + v); return v; };
+/** the settings of one visit, looked through */
+const specOf = (i) => ({ track: path.resolve(i.track), stops: atHour(stopsOf(i.stops), number(i.hour, 'hour', 0, 24)), hour: number(i.hour, 'hour', 0, 24), car: i.car, skin: i.skin, weather: i.weather, style: i.style ? (V.styleOf(path.resolve(i.style)), path.resolve(i.style)) : null, date: dateOf(i.date), far: number(i.far, 'far', 100, 100000), settle: number(i.settle, 'settle', 0, 60), watch: number(i.watch, 'watch', 0.1, 60), loadLimit: number(i['load-limit'], 'load-limit', 1, 1800), tourLimit: number(i['tour-limit'], 'tour-limit', 21, 1800), twice: yes(i.twice, 'twice') });
+async function run({ inputs: i, out, log }) {
+  const visits = i.visits || path.join(scratch.scratchRoot(), 'in-assetto-visits'); fs.mkdirSync(visits, { recursive: true });   // not in the station: a reset would clear the copies of his files
+  if (yes(i['put-back'], 'put-back')) return (await V.endEarlier(visits, log)) ? 0 : 1;
+  if (i.list ? i.track || i.stops : !i.track || !i.stops) throw V.refuse('say --track <folder> and --stops <list>, or --list <list of folders>, or --put-back yes');
+  if (!['yes', 'no', 'plan'].includes(i.open)) throw V.refuse('open is yes, no or plan');
+  const limit = number(i['visit-limit'], 'visit-limit', 1, L.MOST_MIN) * 60, sheet = i.sheet + '.html'; if (!/^[a-z0-9-]+$/.test(i.sheet)) throw V.refuse('sheet is a bare name, of small letters, digits and -; got ' + i.sheet); let parts = null;
+  if (i.list) { if (yes(i['keep-track'], 'keep-track')) throw V.refuse('keep-track is for one folder, not for a list'); parts = L.partsOf(i.list, (p) => specOf({ ...i, ...p })); log(L.planOf(parts, limit).join('\n')); if (i.open === 'plan') return parts.every((p) => p.spec) && L.totalOf(parts).most <= limit ? 0 : 1; }
+  else if (i.open === 'plan') throw V.refuse('open plan is for a list');
+  const place = { game: i.game || findGame(), exe: programOf(i.program), docs: i.documents || path.join(os.homedir(), 'Documents', 'Assetto Corsa'), visits, open: i.open === 'yes', keepTrack: yes(i['keep-track'], 'keep-track'), steam: yes(i.steam, 'steam'), log };
+  const one = async (spec, folder, more = {}) => {
+    const r = await V.visit({ ...spec, ...place, ...more }), logs = {}; for (const f of ['errors.txt', 'custom_shaders_patch.log', 'log.txt']) { const p = path.join(r.dir, 'logs', f); if (fs.existsSync(p)) logs[f] = fs.readFileSync(p, 'latin1'); }
+    const text = linesOf(r, logs).join('\n'); log('\n' + text); fs.writeFileSync(path.join(folder, 'visit.txt'), text + '\n'); fs.writeFileSync(path.join(folder, 'visit.json'), JSON.stringify(r, null, 1)); fs.cpSync(path.join(r.dir, 'out'), path.join(folder, 'pictures'), { recursive: true, force: true });
+    log('kept by the visit: ' + r.dir); const last = r.runs[r.runs.length - 1]; return { r, ok: r.back.ok && !r.back.strays.length && (!last || last.how === 'whole'), telling: Object.entries(logs).flatMap(([f, t]) => tellingLines(t, r.track, 12).map((x) => f + ': ' + x)) };
+  };
+  if (!parts) return (await one(specOf(i), out)).ok ? 0 : 1;
+  const end = await L.runList({ parts, limit, out, sheet, log, one }); log('\n' + parts.map((p) => p.name.padEnd(22) + ' ' + p.state + (p.why ? ': ' + p.why : '')).join('\n') + '\nthe sheet: ' + path.join(out, sheet)); return end.ok ? 0 : 1;
+}
+/** the station holds nothing of a visit; whether an earlier one is still open is asked by the visit itself */
+const leftIn = () => [];
+module.exports = { run, leftIn, stopsOf, atHour, findGame };

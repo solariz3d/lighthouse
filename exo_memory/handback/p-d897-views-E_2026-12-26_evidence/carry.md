@@ -1,0 +1,11 @@
+# E's carry (D897 views handed on, 2026-12-26). Nothing begun is waiting
+- **D897:** T-180 `e-d897-views` (`C:/consonance-scratch/e-d812-whole`), from 018e6207, WITHOUT my floor (D887) and places (D895), which ride their own branch. `app/home/world/replay.js`: a still thing's draw is recorded once and played in its own place. Switch: `W.replay.on(false)`; `W.replay.state()` says what went which way.
+- **The next wall is the card:** 33 of the 55 views over the mark have the card alone over 2.77 ms. The page cannot bring those under.
+- **Not explained:** one frame of 32 to 34 ms at "the gate, from far down the road", in both new turns and in neither old one. Look there first. And where the card holds the frame (the farms' steps) frames now come in bunches: the page runs ahead and waits.
+- **What is left in the page:** three's walk over the whole scene to find what is in view (`project`), some 0.5 ms beside other work; 40 plain draws a frame for the sweep; about 125 plants that say their count before each draw, which break the runs of bundles into some 65.
+- **The bench `on-off`:** NOT FOUND after "planted" means the check proved nothing. It said so twice before the mend did anything at all.
+- **three:** the main draw is filed under pass `null`, not `undefined`; a clipping context is always handed over, empty or not; a ModelNode holds the last thing drawn.
+- **Traps:** a limit round heavy-run counts the queue. Two free slots never come by themselves: queue the exclusive run. `--behind 60` and an opening of 62 s leave an 88 s turn room for four shots, not five.
+- **From D895, seen now:** small pale triangles of sand still stick out of the river's edge by the ferry. The drift track's grey.
+- **Older, still open:** D844's film (ten cuts and a flight round the ring), at the chair's word.
+- **Every shell command begins** with the test for `/c/Consonance/data/heavy-run.hold`.

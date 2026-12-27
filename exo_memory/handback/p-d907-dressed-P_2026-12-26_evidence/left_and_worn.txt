@@ -1,0 +1,172 @@
+LEFT OUT, 168:
+   roadside: shade: shade laid over what is there
+   roadside: light: light laid over what is there
+   roadside: the lamps' glows: glow or vapour
+   roadside: the posts' shadows: shade laid over what is there
+   roadside: the words on the signs: drawn on a canvas by the page
+   wild-creosote-0-inner: the same plants again, as one list
+   wild-creosote-0-outer: the same plants again, as one list
+   wild-creosote-1-inner: the same plants again, as one list
+   wild-creosote-1-outer: the same plants again, as one list
+   wild-creosote-2-inner: the same plants again, as one list
+   wild-creosote-2-outer: the same plants again, as one list
+   wild-bursage-0-inner: the same plants again, as one list
+   wild-bursage-0-outer: the same plants again, as one list
+   wild-bursage-1-inner: the same plants again, as one list
+   wild-bursage-1-outer: the same plants again, as one list
+   wild-bursage-2-inner: the same plants again, as one list
+   wild-bursage-2-outer: the same plants again, as one list
+   wild-grass-0-inner: the same plants again, as one list
+   wild-grass-0-outer: the same plants again, as one list
+   wild-grass-1-inner: the same plants again, as one list
+   wild-grass-1-outer: the same plants again, as one list
+   wild-joshua-0-inner: the same plants again, as one list
+   wild-joshua-0-outer: the same plants again, as one list
+   wild-joshua-1-inner: the same plants again, as one list
+   wild-joshua-1-outer: the same plants again, as one list
+   wild-joshua-2-inner: the same plants again, as one list
+   wild-joshua-2-outer: the same plants again, as one list
+   wild-joshua-3-inner: the same plants again, as one list
+   wild-joshua-3-outer: the same plants again, as one list
+   wild-near-creosote: the same plants and stones again, close to the eye
+   wild-near-bursage: the same plants and stones again, close to the eye
+   wild-near-grass: the same plants and stones again, close to the eye
+   wild-near-joshua: the same plants and stones again, close to the eye
+   wild-near-stone: the same plants and stones again, close to the eye
+   wild-near-pebble: the same plants and stones again, close to the eye
+   wild-shade: shade laid over what is there
+   desert-tower: the first plain plant, gone once the solar tower stands
+   desert-heliostats-0: the first plain plant, gone once the solar tower stands
+   desert-heliostats-1: the first plain plant, gone once the solar tower stands
+   desert-heliostats-2: the first plain plant, gone once the solar tower stands
+   desert-posts-0: the first plain plant, gone once the solar tower stands
+   desert-posts-1: the first plain plant, gone once the solar tower stands
+   desert-posts-2: the first plain plant, gone once the solar tower stands
+   desert-fence-0: the first plain plant, gone once the solar tower stands
+   desert-fence-1: the first plain plant, gone once the solar tower stands
+   desert-fence-2: the first plain plant, gone once the solar tower stands
+   desert-stars: the sky
+   ring: ring-jets-foot: stood round the eye by its own shader, 14712 triangles
+   ring: ring-jets-out: stood round the eye by its own shader, 22316 triangles
+   ring: the three cars in it: the player's own, handed out by the page
+   dam: kit-shadow-on-land: shade laid over what is there, 149058 triangles
+   dam: kit-lamps-on-land: light laid over what is there, 149058 triangles
+   dam: a card: glow or vapour, 2 triangles
+   farms: kit-shadow-on-land: shade laid over what is there, 266450 triangles
+   farms: farm-vines: stood round the eye by its own shader, 63546 triangles
+   farms: farm-alfalfa: stood round the eye by its own shader, 17304 triangles
+   solartower: receiver-air: glow or vapour, 2 triangles
+   solartower: tower-beacon: glow or vapour, 2 triangles
+   solartower: solartower-worked: shade laid over what is there, 10240 triangles
+   solartower: kit-shadow-on-land: shade laid over what is there, 40328 triangles
+   solartower: heliostat-shade: shade laid over what is there, 21514 triangles
+   solartower: heliostat-shade-rim: shade laid over what is there, 2464 triangles
+   grandstand: kit-lamps-on-land: light laid over what is there, 19602 triangles
+   grandstand: kit-shadow-on-land: shade laid over what is there, 19602 triangles
+   grandstand: kiosk-lamp: glow or vapour, 4 triangles
+   grandstand: marshal-lamp: glow or vapour, 2 triangles
+   grandstand: stand-litter-shade: shade laid over what is there, 2880 triangles
+   cliffs: cliffs-walks: shade laid over what is there, 3072 triangles
+   cliffs: cliffs-prints: shade laid over what is there, 2958 triangles
+   solarfarm: kit-shadow-on-land: shade laid over what is there, 18240 triangles
+   solarfarm: tracker-shade: shade laid over what is there, 9488 triangles
+   solarfarm: solarfarm-box-shade: shade laid over what is there, 60 triangles
+   lines: kit-shadow-on-land: shade laid over what is there, 11858 triangles
+   lines: kit-lamps-on-land: light laid over what is there, 11858 triangles
+   lines: wires: lines, which have no face
+   nuclear: plant-steam: glow or vapour, 216 triangles
+   nuclear: kit-shadow-on-land: shade laid over what is there, 186050 triangles
+   nuclear: lamp-pools: light laid over what is there, 268 triangles
+   cave: cabin-lampglass: glow or vapour, 6 triangles
+   cave: lamp-lampglass: glow or vapour, 4 triangles
+   cave: watch-lampglass: glow or vapour, 2 triangles
+   cave: cave-beam: light laid over what is there, 72 triangles
+   cave: lamp_far-lampglass: glow or vapour, 4 triangles
+   base: kit-shadow-on-land: shade laid over what is there, 35378 triangles
+   hidden: kit-shadow-on-land: shade laid over what is there, 1922 triangles
+   hidden: lots-dark: shade laid over what is there, 2972 triangles
+   hidden: kit-lamps-on-land: light laid over what is there, 1922 triangles
+   hidden: dish-glow: glow or vapour, 2 triangles
+   hidden: dish-window: glow or vapour, 2 triangles
+   town_streets: kit-shadow-on-land: shade laid over what is there, 29282 triangles
+   goose_gate: kit-shadow-on-land: shade laid over what is there, 40328 triangles
+   goose_gate: kit-lamps-on-land: light laid over what is there, 40328 triangles
+   goose_boat: kit-shadow-on-land: shade laid over what is there, 23980 triangles
+   goose_boat: kit-lamps-on-land: light laid over what is there, 23980 triangles
+   goose_plane: kit-shadow-on-land: shade laid over what is there, 36450 triangles
+   goose_plane: kit-lamps-on-land: light laid over what is there, 36450 triangles
+   loop_bridge: loop-bridge-shadow-on-tar: shade laid over what is there, 2 triangles
+   loop_bridge: kit-shadow-on-land: shade laid over what is there, 3043 triangles
+   circuit_bridge: circuit-bridge-shadow-on-tar: shade laid over what is there, 2 triangles
+   circuit_bridge: kit-shadow-on-land: shade laid over what is there, 3416 triangles
+   circuit_bridge: circuit-bridge-shadow-on-the-road-below: shade laid over what is there, 88 triangles
+   circuit_needle: kit-shadow-on-land: shade laid over what is there, 28560 triangles
+   circuit_needle: needle-arch-shadow-on-the-road-below: shade laid over what is there, 72 triangles
+   drift_hall: drift-hall-floor-shade: shade laid over what is there, 38364 triangles
+   drift_hall: drift-hall-lamps-glass: glow or vapour, 28 triangles
+   garden: kit-shadow-on-land: shade laid over what is there, 4232 triangles
+   garden: kit-lamps-on-land: light laid over what is there, 4232 triangles
+   old_race: kit-shadow-on-land: shade laid over what is there, 7200 triangles
+   old_race: kit-lamps-on-land: light laid over what is there, 7200 triangles
+   cinema: kit-shadow-on-land: shade laid over what is there, 9522 triangles
+   cinema: kit-lamps-on-land: light laid over what is there, 9522 triangles
+   sand_sofa: kit-shadow-on-land: shade laid over what is there, 924 triangles
+   sand_sofa: kit-lamps-on-land: light laid over what is there, 924 triangles
+   sand_letterbox: kit-shadow-on-land: shade laid over what is there, 2380 triangles
+   sand_tree: kit-shadow-on-land: shade laid over what is there, 968 triangles
+   sand_fence: kit-shadow-on-land: shade laid over what is there, 10658 triangles
+   sand_phone: kit-shadow-on-land: shade laid over what is there, 1200 triangles
+   sand_phone: kit-lamps-on-land: light laid over what is there, 1200 triangles
+   ears: kit-shadow-on-land: shade laid over what is there, 14112 triangles
+   ears: kit-lamps-on-land: light laid over what is there, 14112 triangles
+   listening: kit-shadow-on-land: shade laid over what is there, 800 triangles
+   dishes: kit-shadow-on-land: shade laid over what is there, 21632 triangles
+   dishes: kit-lamps-on-land: light laid over what is there, 21632 triangles
+   old_planes: kit-shadow-on-land: shade laid over what is there, 16200 triangles
+   old_planes: kit-lamps-on-land: light laid over what is there, 16200 triangles
+   cable_ferry: kit-shadow-on-land: shade laid over what is there, 8712 triangles
+   cable_ferry: kit-lamps-on-land: light laid over what is there, 8712 triangles
+   north_arch: kit-shadow-on-land: shade laid over what is there, 8712 triangles
+   north_pool: kit-shadow-on-land: shade laid over what is there, 2888 triangles
+   north_pool: kit-lamps-on-land: light laid over what is there, 2888 triangles
+   mine: kit-shadow-on-land: shade laid over what is there, 58140 triangles
+   mine: kit-lamps-on-land: light laid over what is there, 58140 triangles
+   breakers: kit-shadow-on-land: shade laid over what is there, 5100 triangles
+   breakers: kit-lamps-on-land: light laid over what is there, 5100 triangles
+   first_line: kit-shadow-on-land: shade laid over what is there, 2178 triangles
+   first_line: kit-lamps-on-land: light laid over what is there, 2178 triangles
+   pendulum: kit-lamps-on-land: light laid over what is there, 7688 triangles
+   well: a piece: light laid over what is there, 40328 triangles
+   well: farm-pools: light laid over what is there, 16480 triangles
+   well: solartower-worked: shade laid over what is there, 10240 triangles
+   well: cliffs-walks: shade laid over what is there, 3072 triangles
+   well: cliffs-prints: shade laid over what is there, 2958 triangles
+   well: solarfarm-shade: shade laid over what is there, 9488 triangles
+   well: solarfarm-box-shade: shade laid over what is there, 60 triangles
+   well: solarfarm-pool: light laid over what is there, 62 triangles
+   well: plant-steam: glow or vapour, 216 triangles
+   well: lamp-pools: light laid over what is there, 268 triangles
+   well: kit-glow: glow or vapour, 4 triangles
+   well: circuit-glare: light laid over what is there, 242 triangles
+   well: circuit-light-on-land: light laid over what is there, 30624 triangles
+   well: kit-shadow-on-land: shade laid over what is there, 9248 triangles
+   well: kit-lamps-on-land: light laid over what is there, 9248 triangles
+   gaswest: kit-shadow-on-land: shade laid over what is there, 33024 triangles
+   gaswest: kit-lamps-on-land: light laid over what is there, 33024 triangles
+   gastown: kit-shadow-on-land: shade laid over what is there, 28084 triangles
+   gastown: kit-lamps-on-land: light laid over what is there, 28084 triangles
+   gaseast: halo-air: light laid over what is there, 7680 triangles
+   gaseast: halo-wet: glow or vapour, 960 triangles
+   gaseast: halo-spill: light laid over what is there, 26080 triangles
+   gaseast: halo-water: light laid over what is there, 44 triangles
+   gaseast: halo-brush: glow or vapour, 3240 triangles
+   gaseast: kit-shadow-on-land: shade laid over what is there, 23112 triangles
+   gaseast: kit-lamps-on-land: light laid over what is there, 23112 triangles
+   motel: kit-shadow-on-land: shade laid over what is there, 41472 triangles
+   motel: kit-lamps-on-land: light laid over what is there, 41472 triangles
+   visitors: kit-shadow-on-land: shade laid over what is there, 19208 triangles
+   visitors: kit-lamps-on-land: light laid over what is there, 19208 triangles
+   wild: the smallest pebbles: drawn close to the eye only
+GREY, 2:
+   town-doorway: town-town-doorway: its shader says no one colour
+   stops-brush+both: stops-brush: its shader says no one colour

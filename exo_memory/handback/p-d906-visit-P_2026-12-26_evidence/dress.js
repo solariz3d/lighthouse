@@ -1,0 +1,16 @@
+'use strict';
+// dress.js <bench folder> <list.json> <work folder>: the real list with its real folders, gone through with the stand-in instead of the game. The game's folder is made up; its Documents
+// are a copy of this user's own settings (cfg only: setups, replays and pictures are not touched). Sums and times of every file before and after, and of the originals as well.
+const fs = require('fs'), path = require('path'), os = require('os');
+const [bench, list, top] = process.argv.slice(2).map((p) => path.resolve(p)), { walk, sumOf } = require(path.join(bench, 'keep.js')), { run } = require(path.join(bench, 'run.js')), { STAND_IN } = require(path.join(bench, 'pretend.js')), card = require(path.join(bench, 'bench.json'));
+const w = (f, t) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); }, sums = (d) => Object.fromEntries(walk(d).files.map((f) => [f, sumOf(fs.readFileSync(path.join(d, f))) + ' ' + Math.round(fs.statSync(path.join(d, f)).mtimeMs)]));
+const own = path.join(os.homedir(), 'Documents', 'Assetto Corsa', 'cfg'), game = path.join(top, 'game'), docs = path.join(top, 'docs'), out = path.join(top, 'out'); if (fs.existsSync(top)) throw new Error(top + ' is there already');
+fs.cpSync(own, path.join(docs, 'cfg'), { recursive: true, preserveTimestamps: true }); w(path.join(docs, 'logs/tries.txt'), ''); for (const f of ['content/cars/abarth500/skins/0_white_scorpion/a.txt', 'content/weather/3_clear/a.txt', 'content/tracks/his/a.kn5', 'apps/python/sol/settings/settings.ini', 'cache/a.bin']) w(path.join(game, f), 'x'); w(path.join(game, 'cache/big.bin'), Buffer.alloc(3e7, 3)); fs.copyFileSync(process.execPath, path.join(game, STAND_IN)); fs.mkdirSync(out, { recursive: true });
+const tracks = JSON.parse(fs.readFileSync(list, 'utf8')).parts.map((p) => path.basename(p.track)), how = Object.fromEntries(tracks.map((t) => [t, 'whole'])); how[tracks[0]] = 'closed'; if (process.env.DRESS) Object.assign(how, JSON.parse(process.env.DRESS));
+const procs = path.join(top, 'procs.txt'); w(procs, '1|explorer|1|\n');   // a made-up list of programs: his screen may be locked while this runs
+Object.assign(process.env, { CONSONANCE_PROC_LIST: procs, PRETEND: JSON.stringify(how), PRETEND_DOCS: docs, NODE_OPTIONS: '--require ' + JSON.stringify(path.join(bench, 'pretend.js').replace(/\\/g, '/')) });
+(async () => {
+  const before = [sums(game), sums(docs), sums(own)], t = Date.now(), inputs = { ...Object.fromEntries(Object.entries(card.inputs).filter(([, v]) => v.default !== undefined).map(([k, v]) => [k, v.default])), list, game, documents: docs, visits: path.join(top, 'visits'), steam: 'no', program: STAND_IN, 'visit-limit': '75' };
+  const exit = await run({ inputs, out, log: (x) => { if (!/^\s|ERROR|\d+ s:/.test(x)) console.log(String(x).slice(0, 400)); } }), after = [sums(game), sums(docs), sums(own)];
+  const same = before.map((b, k) => JSON.stringify(b) === JSON.stringify(after[k])); console.log(`exit ${exit}, ${((Date.now() - t) / 1000).toFixed(0)} s; the same by sums and times: made-up game ${same[0]} (${Object.keys(before[0]).length}), copy of the settings ${same[1]} (${Object.keys(before[1]).length}), the user's own ${same[2]} (${Object.keys(before[2]).length})`); process.exitCode = same.every(Boolean) ? 0 : 1;
+})();
