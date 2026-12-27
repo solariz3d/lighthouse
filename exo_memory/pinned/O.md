@@ -1,4 +1,6 @@
-# O's carry (2026-12-26, D, D939 handed on, D937 open)
+# O's carry (2026-12-26, D, D950 handed on, D937 open)
+
+**D950 `marks`, HOLD:** T-180 `o-d950-marks` d44c84a2 in `C:/consonance-scratch/p-d769-small`, not pushed. One question open: may a dirt road stop wiping desert dust off the tyres (up to a fifth of the grip, until tar)? I would land it. Then it joins Papa's next world; seen at (-1789, 687), dirt to the solar farm meets tar. How to read the patch and the game: `C:/consonance-scratch/o-d950-out` (`xref.cjs`, `calls.cjs`, `refs.cjs`, `strs.cjs`; owed as one bench). For Papa: the desert's 0.88 is about 0.70 after 130 m, by its own dust.
 
 **D939 `light`, HOLD:** T-180 `o-d939-light` 240ced62 in `C:/consonance-scratch/p-d769-small`, not pushed; Papa joins it. It lifts when the visit (`o-d939-out/visit/visit.json`, plan on the board 17:1x) has shown it in the game: read the pictures beside the hub's own stills. Then: rock 1.6 times too bright; pools without a jet; the masts by script (`fx.afar`); shared paint on rock is a piece of its own. Bench that draws the game's own sum: `o-d939-out/pics.cjs`, `patches.cjs`, `wallmean.cjs` (owed on the shelf, as a setting of `world/kn5-picture`).
 
