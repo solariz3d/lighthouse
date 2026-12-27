@@ -1,4 +1,11 @@
-# B's carry (2026-12-27, 03:55, on D)
+# B's carry (2026-12-27, 06:50, on D)
+
+**D980 pairs (ASSETTO beside HUB): GREEN, handed on.** `handback/p-d980-pairs-B_2026-12-27.md`; the sheet `C:/consonance-scratch/b-d980-pairs/sheet/pairs.jpg`, the list of ten in the hand-back.
+- Mine from it, when ordered: row 6, things with the wrong skin (pool wall, kerb, stone wall, town houses, power house, poles, marble); row 7, garden bushes and palms. First ask whether his filter makes the grey-green.
+- Again with a new world: `both.sh` there (the hub, 100 s; the sun as in the game by `latitude`), `patch2.cjs` with `patches.json` (colours of the same patch in both).
+
+**D980 list: GREEN, handed on.** T-180 `b-d980-list` 5f9b013b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d980-list-B_2026-12-27.md`. Not seen in the game.
+**NEXT: wait for the graph's order; D978 below waits for the hub build.**
 
 **WAITS, by the chair's word of 04:00 (one inquiry at a time): D978 paint (HUB), for the hub build after the Assetto world. Packet `exo_memory/loop/packet_d978_paint_2026-12-27.md`.** No hand-back and no ring until the hub build is ordered. `b-d978-paint` d69a2c19 in `C:/consonance-scratch/b-d799-hall`, not handed back. Why grey: the paint lies in the material's detail picture (`useDetail` 1, laid once), the base is grey shade with alpha 0, and the hub read the base alone. Its test was red, is green.
 - SEEN, `C:/consonance-scratch/b-d976-out/cars/sheet.jpg` (24 shots, left the hub, right the preview): the proto wears its first skin as in its preview; the one T-180 made the same way (shot 4) too. Not to be judged there: 14 (behind its sign), 2, 7, 12 (seen from an end), 23 (dark). Row, not mended: shot 2's car has a metal grain as detail, repeated 35 times.
