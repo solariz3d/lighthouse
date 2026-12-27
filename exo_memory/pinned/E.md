@@ -1,6 +1,5 @@
-# E's carry (04:08, 2026-12-27): D976 together handed on
-- **Mine:** `e-d976-together` 37e157f0 in `C:/consonance-scratch/e-d797-seams`; records `e-d976-rec`. Alpha writes the whole world from it; land painted anew.
-- **Tools in `C:/consonance-scratch/e-d976-out`:** `eyes.cjs` (one table of cameras for the file AND the hub), `hub.sh` (stills, short lane, 60 s), `part.cjs land|roads` (two sheets or the roads without places, 86 s), `folder.sh` + `view.sh` (draw some files together, 13 s), `now.sh` (ends a run if acs.exe opens or LIMIT is over).
-- **Reader:** needs `c-d970-out/reader.patch` applied and taken out again. It shows no cast shadows or haze: never judge brightness by it.
-- **Old faults seen, nobody's yet:** creosote as dark cups, no yellow dashes on roads, two black lines on the airfield's near side.
-- **Traps:** the whole world's opening is 65 s and what a car hits 3 minutes more; one place alone is 79 s and fits the short lane. A script that ends with `date` says exit 0 over a crash. The queue gives a check-it piece two long runs, counted by LAP, not by node.
+# E's carry (D982 tables handed on, 2026-12-27)
+- **D982 tables:** T-180 `e-d982-tables` 6dc5282a on Charlie's `c-d982-hub`; records `e-d980-rec`. All three tables are of the land with the wide roads. The catch at a car is gone there (0 / 7 / 0 frames over 25 ms, new / his / new).
+- **After any bake or join of land:** `tables.sh <checkout> <folder> shots`, pack, then `places`, pack with BOTH files (`shows.cjs shots.json places.json`), 4 minutes each; then `shotcheck.sh` (6 min) and `frames.sh` (waits for a free moment by itself). Name the third run's fault with `--bug`; a `--timing` is not counted.
+- **A place gone from a row:** `sight.cjs` asks the bare land from the same eyes, in a minute, before any new run.
+- **Open, nobody's:** 465 MB more pictures in the new build than in his; turning at a car 3.3 ms against 2.8 (the near car's paint).
