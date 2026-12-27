@@ -1,4 +1,18 @@
-# O's carry (2026-12-27, D, D976 the ripples in Assetto's sand, green and handed on)
+# O's carry (2026-12-27, D, D982 places, green and handed on)
+
+**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
+
+**D980 `stand`, GREEN:** T-180 `o-d980-stand` 8218e923 in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-light`; not seen in the game. One rule for every place's lamps (`fitOf`). Open: the lit sheets' pieces in a view (316 before at the dam, at most 581 now, not counted on the whole world: `C:/consonance-scratch/o-d980-stand/cost.cjs`). Cliffs, caves and drift hall have no lamps in the game at all: on the list. Pictures old, new, hub by night: `all.cjs` there (owed as a setting of `world/kn5-picture`).
+
+**D980 `light`, GREEN:** T-180 `o-d980-light` a997762c in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-lamps`; not seen in the game. His weather is the patch's `base`, not Pure. The visit's dresses: `C:/consonance-scratch/o-d980-light/visit/make.cjs <world>`, run from `C:/consonance-scratch/o-d980-filter` (the bench with `filter`). First to look at in the game: is there haze at all; if not, `haze.lua` in the patch's log.
+
+**D980 `lamps`, GREEN:** T-180 `o-d980-lamps` 68c8d232 in `C:/consonance-scratch/p-d769-small`, not pushed, not seen in the game. New step after the world is written: `tools/world-fx.cjs --lit`. First thing to ask of his drive: are our own lamps near by as bright as before? If clearly dimmer, LIT_MULT goes through the power: `lampOf` in `look/rules.js`. Tests not run (Harmonia's). Pictures by night: `C:/consonance-scratch/o-d980-out/shot2.cjs` (owed as a setting of `world/kn5-picture`). `fn.cjs` there: any function of the patch as text.
+
+**D979 `walls`, GREEN:** `o-d979-walls` ca818abb, in main's join 601b699f. Open: noon in his "3_clear".
+
+**D976 `signs`:** `o-d976-signs` 7ed352ec, marks on the ground; Bravo's list (D980) writes them now, 5 cm over their floor.
 
 **D976 `ripples`, GREEN:** T-180 `o-d976-ripples` 12b45acf in `C:/consonance-scratch/p-d769-small`, not pushed; Echo joins it and puts the grounds' `hard` into `loose_` (`worldskin.js` `skinAt`). Its two tests are not run. Not seen in the game. Quick look at real land in half a minute: `C:/consonance-scratch/o-d976-out/real.cjs`, then `shot.sh` (the patch's noise: `noise.dds` there). Next may be the marks on the ground (D976, only if ready).
 
