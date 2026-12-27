@@ -22,3 +22,16 @@ TIER: check it — seen at once: no, a figure; cheap to undo: yes
 **He judges:** each kind of car old beside new, near, by day and by night, on one page. **Wrong if** he can tell which is which, or the change is seen as he walks up.
 The run above comes first and says which of the three is worth it; 1 is likely to be worth it for the card's memory whatever it says.
 ASSETTO: the car he drives is another author's file and stays as it is; the game has its own far versions in it.
+
+## CHANGED 03:3x: close up, and whether it is the cars at all. This leads the run
+**HIS, 03:26:** "but even close up, thats when it bugs us out, it needs to be able to look straight it at close and not lag, is it even the cars causing it?"
+**From his own log** (`%APPDATA%/com.solariz3d.t180-track-builder/input-late.log`, fb68932f, 12-26, read by me):
+- The catches of 90 ms and more, 23:02 to 23:04, all fall while a place was coming in. That is not the cars standing there.
+- **But with everything in and the eye still, it is slow too:** 23:10:55, window in front, 16.8 s, nothing moving: middle frame 8.7 ms (some 115 a second), 326 draws, 2.6 M triangles, and its longest frames are the drawing itself ("render"), not loading. The still spells after it read 8.1 to 10.3.
+- Our own timing of the hub at rest, alone, 07:00 the same day: 1.8 ms (`handback/p-d889-landing-R_2026-12-26.md`). **Four to five times apart, and nobody has said why.** Suspects: our runs beside him (the suite and hidden browsers ran that evening); the protos and new cars; what was built between the two; the built app against our page. That the still view was his car from near is inferred from "still, in front", not seen.
+**So the run is, in this order, each at his car, close, still and then turning, all places in, alone:**
+1. the hub build as it is; 2. the same without any car (`felt.js --without cars`); 3. with the old set; 4. without the protos.
+Then 1 once more with an ordinary load of ours beside it, to see how much of his 8.7 is us.
+**It is the cars** if 2 is clearly quicker than 1. If 1 alone is near 2 ms, it was our work beside him, and the mend is that our runs give way while his hub is open.
+**The mark:** close at any car, still or turning, no frame over 2.8 ms in the middle and none over 25.
+Part 2's order changes with it: the middle version does nothing for a chosen car seen close; there the full one must be cheap: its draws, its see-through layers, its reflection, its full pictures coming in.
