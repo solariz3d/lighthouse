@@ -30,12 +30,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-27 14:3x D
+## State, 12-27 17:4x D
 - **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The next opens when the one before has only its join and landing left; the librarian maps it, I split. NOTHING opens on his screen meanwhile.
-- **1 = D980, ASSETTO, LANDED** (T-180 main 355c116c, no songs in it). The new world, Z:/consonance/a-d980/t180b_world_look, is seen by nobody: 28 minutes and six loadings, his go first. 300 at the hub not reached (175 at noon).
+- **1 = D980, ASSETTO, LANDED** (T-180 main 355c116c, no songs in it). 300 at the hub not reached (175 at noon).
 - **2 = D982, the HUB build, LANDED** and in his app as 121104df (songs on top, here only). Lines 132, 133 of his input-late.log are R's look. Three held-back bits: loop/update_d980_three_held_back_2026-12-27.md; each seat has its part in an order.
-- **3 = D983, the map finished**: joined (C), A writes its world, then R lands.
-- **4 = D984, stores, stations, spawns**: all pieces in; C joins (c-d984-join 9d3747d8), then A its world, then R. **The script's letters (3 TTF and licence) are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand. No opening of Assetto without his word.
+- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); R lands. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.** A's hand-on does not ring LIB: I do.
+- **4 = D984, stores, stations, spawns**: joined; A writes its world, then R. **The script's letters (3 TTF and licence) are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand. No opening of Assetto without his word.
 - **5 = D985, pages and opponents** (graph_D985, out 16:0x, on 9d3747d8): roots E engine, P where, O mock, B skin; then O paint, E textures, P content, B opponents, B sideways; C join; A visit (ready, not run). **Opponents: only on tracks made for them, never our world (his 17:16)**: B node `purpose`, C must have it in. Paint first and whole. It is the last of the five.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
