@@ -14,3 +14,11 @@
 ## To settle with him when it opens
 Which places; which garage he means; alone, with friends on a server, or both.
 **Place in the order:** an inquiry of its own, after the hub build, unless he says otherwise.
+
+## Added 05:09: places are discovered
+**HIS:** "i like the discovery idea, had the thought myself but also thought how would we implement that? Id like a cool animation when finding each location like a hud UI element saying the same of each place that is spawn."
+- He read "the same" as "the name": the place's name comes up as you find it (my reading).
+- Way: each spawn has a ring round it, sized to the place; the car inside it for the first time = found: name and animation, one sound, kept on the player's own machine, and the menu shows it from then on. Not found: on the menu as a dark shape without a name.
+- Open from the start: the hub, the circuit, the drift track. One switch opens all (my proposal; not yet his yes).
+- The name must be read at 300 km/h: high in the view, never over the road, gone in some 4 seconds, no key needed.
+- One look for the animation, the menu and the stores' signs. Shown to him as a moving mock before it is built.
