@@ -2,7 +2,7 @@
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
 
-**D983 `eleven`, GREEN:** T-180 `o-d983-eleven` 9bf98d6b in `C:/consonance-scratch/p-d769-small`, on `heat` and Papa's `parts`, not pushed; Charlie joins it. Airfield, the tower's cars, insulators, marks on the ground (`strewn()`), the land's skirt cut out of the cliffs. Never timed, not seen in the game. Left: rim bridges' feet, the cave's rock seam, two plain gatehouses. All again: `C:/consonance-scratch/o-d983-eleven` `bake.sh <area>`, `look.sh <out> <eyes.json> noon,night`.
+**D983 `eleven`, GREEN:** T-180 `o-d983-eleven` 6da52a4e in `C:/consonance-scratch/p-d769-small`, on `heat` and Papa's `parts`, not pushed; Charlie joins it. Airfield, the tower's cars, insulators, marks on the ground (`strewn()`), the land's skirt cut out of the cliffs. Never timed, not seen in the game. Left: rim bridges' feet, the cave's rock seam, two plain gatehouses. All again: `C:/consonance-scratch/o-d983-eleven` `bake.sh <area>`, `look.sh <out> <eyes.json> noon,night`.
 
 **D983 `heat`, GREEN:** T-180 `o-d983-heat` 0209e386 in `C:/consonance-scratch/p-d769-small`, on `round`, not pushed. Mist `hub/mist.js`, shimmer `outside/shimmer.js`, hours `hub/heat.js`. Never timed; its test never run; the settings box not clicked. Films: `C:/consonance-scratch/o-d983-heat/film.sh <out> <eyes> <s>` (`motion yes`, stills show no shimmer). Owed: both in the game. Next in the lap: the eleven from Blender.
 
