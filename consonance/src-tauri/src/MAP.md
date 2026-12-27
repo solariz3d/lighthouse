@@ -390,6 +390,10 @@ the answer to a specific failure, and the comment above the function usually nam
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
   alone.
+- `consonance/benches/lib/anew.js` (D980): which files of an open world changed, and putting only those in anew.
+- `consonance/benches/lib/anew.test.js` (D980): its tests.
+- `consonance/benches/lib/standing.js` (D980): one hidden world for a checkout that stays open between looks.
+- `consonance/benches/lib/standing.test.js` (D980): its tests.
 - `consonance/benches/world/clean-joints/run.js` (D825): parts that are not clean: finds, sorts into kinds, groups, tells and draws them. `bench.json`: its card.
 - `consonance/benches/world/clean-joints/parts.js` (D825): triangles taken apart into parts, and what two parts do to each other; pure.
 - `consonance/benches/world/clean-joints/open.js` (D825): a model file, a place, the hub, its bays or the roadside as triangles in node, each with the file that made it.
