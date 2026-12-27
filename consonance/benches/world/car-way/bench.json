@@ -9,7 +9,10 @@
     "cars-from": { "what": "an Assetto Corsa folder: its T-180s, protos and beginners' car, read only", "like": "game", "required": true },
     "page": { "what": "the hub's page in the checkout, from its top folder, with the made-up home asked for after its question mark (demo=ok)", "like": "page", "required": true },
     "window": { "what": "the page's size", "default": "1600x900" },
-    "slow": { "what": "a frame longer than this many ms is counted and told, with the place that was being made", "default": "25" }
+    "protos": { "what": "how many protos stand behind the hub: the game's first one is listed that often, for a folder ending in _d1 is never looked into. The others are made while the camera flies to the first. 0: as the game has them", "default": "0" },
+    "folder": { "what": "the browser's own folder: new for each opening, or one kept from the first opening of the run to its last, as an installed app keeps its own. A new one makes late frames an app does not have", "values": ["new", "kept"], "default": "new" },
+    "switches": { "what": "further switches for the browser, with spaces: --in-process-gpu draws as the built app does", "default": "" },
+    "slow": { "what": "a frame longer than this many ms is counted and told, with the place that was being made, the shaders in the making beside it and how long the page's own thread was held", "default": "25" }
   },
   "variations": [
     { "id": "round-the-kinds", "what": "beginners' car, a proto, back, another T-180, while the places are still coming in", "set": { "page": "page", "checkouts": "before,after", "cars-from": "game" }, "job": "p-d967-way-O_2026-12-26.md" },
@@ -17,7 +20,7 @@
     { "id": "film", "what": "the same as a film", "set": { "page": "page", "checkouts": "before,after", "cars-from": "game", "film": "yes" }, "job": "p-d967-way-O_2026-12-26.md" }
   ],
   "out": "The log: for each pick, ms until the camera sets off and until it rests, metres, speed, each halt on the way, the ring's cars through whose place it went, the frames and every late one with what was being made. car-way.json with all of it; a drawing of the ways from above (.svg); a picture at the end or the film (.mp4). It ends in 1 when the camera halts on a way, does not come to rest, or the page throws.",
-  "reset": "Nothing is kept: the browser and its folder go with the run.",
+  "reset": "Nothing is kept: the browser and its folder go with the run, a kept one at its end.",
   "notes": [
     "A way that is changed for its opposite passes through no speed at all for an instant; only longer than 0.12 s counts as a halt.",
     "The late frames are a hidden browser's, without a cap; say what ran beside it."
