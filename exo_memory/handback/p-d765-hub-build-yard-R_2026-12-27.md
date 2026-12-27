@@ -5,7 +5,7 @@ VERDICT: GREEN by the order of 03:19 (used folder, the hub stands, one flight, o
 **3. The whole look was at 44dfd4da** (this build plus Oscar's change; alone, second opening counted, 62.3 MB of shaders kept): set off 7.8 s after the click; three flights, one frame over 25 ms, 28.9 at 0.5 s of the first. By point 4 his change came out. The cinema coming in 26.8 ms, the yard 13.7; the yard's close version 58.2, 50.1 and 29 ms. checked: `r-d765-yard-out/look_44dfd4da/look.log`.
 **4. Places:** 32 of 53 in, none failed, the same in both openings. Of the 21 out, 14 are asked for only from the round place and 7 by nothing. checked: `app/home/world/areas/shows.json`.
 **5. Tests of the join** (on 44dfd4da): 617 plain, 12 red; 28 page tests green. Ten reds stand on main. Two are new, from 6af24fa7, and name old code: `hub-noise-short.test.js:16`, `hub-rock.test.js:36`. So 6af24fa7 is NOT on main; Bravo mends them.
-**6. For the build after:** b8f7da5f = f425c914 + the grandstand (28491a6f), joined in `r-d765-stand`, parsed by nobody yet, not built.
+**6. For the build after:** b8f7da5f = f425c914 + the grandstand (28491a6f), joined in `r-d765-stand`; every changed file parses; not built, not tested as a whole.
 **My corrections:** the four tests beside the flight, above. The join was made before I had opened the packet's READ FIRST; nothing in it changed the join. Two waiting looks of mine were ended, 0 left.
 **WEAKEST:** point 2. **Wrong if** f425c914, opened alone on a used folder, has a frame over 60 ms in its flight.
 BASE: C:/consonance-scratch/r-d765-yard f425c9145489853f4cbd8e092faf4972322c7aee
