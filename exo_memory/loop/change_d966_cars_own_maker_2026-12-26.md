@@ -5,7 +5,7 @@
 READ FIRST: C:/Users/nname/Desktop/lighthouse/exo_memory/research/how_a_car_is_designed_2026-12-26.md
 
 REPLACES: "1. **One dead car first, all the way:**", which gains a first step; the rest of it stands. Points 2, 3 and 4 stand.
-FILES: props/cars.js · areas/breakers/hulks.js · tools/blender/props_cars/ · assets/props_cars/
+FILES: app/home/world/props/cars.js · app/home/world/areas/breakers/hulks.js · app/home/world/assets/props_cars/* · tools/blender/props_cars/*.py
 
 1. **Before the first shape, a quarter of an hour:** the family of one invented maker, as small black outlines from the side and one face: saloon, coupe, pickup, van, lorry. Choose it yourself and go on; it does not wait for anybody. Lay the sheet by (`C:/consonance-scratch/p-d966-out/family.jpg`): it goes on his page.
 2. The first car is then that maker's saloon. **Same length, width, height and wheels as now** (they measure right against real ones), so nothing in the yard moves.
