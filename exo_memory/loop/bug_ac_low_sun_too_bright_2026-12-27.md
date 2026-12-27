@@ -15,3 +15,7 @@ Picture: `C:/consonance-scratch/lib-from-L-1225/dambright/so bright.png`. World 
 **Wrong if** at sun angle 80 any wall of ours is white, or noon is dull beside the hub.
 **A stopgap by this seat,** in the world he has, by its settings file alone: concrete's ksDiffuse 0.7 to 0.487, a little under half the sun. Goes in when he closes the game; the file as it was is kept beside the picture (`ext_config.before.ini`). His eye on it is the first figure for point 1. The rock is not in it: its far copy also holds the far sand.
 TIER: check it — seen at once: yes; cheap to undo: yes
+
+## Added 03:5x: the night's bright place is likely the dam as well
+Alpha's record of the layers (`C:/consonance-scratch/a-d805-join-rec/exo_memory/handback/p-d970-layers-A_2026-12-26.md`): the dam's four floods, near x 1359, z 2354, are written at 969 in `fx.lua`, where the next strongest group has 286. NOT changed in Alpha's branch, so nobody holds it. With his picture of the dam and his "thats what i meant", take it as the place, not proven.
+**4. The dam's floods** come down to what the hub's light gives on that wall, in the same piece as the concrete: with the concrete calmed alone, the night stays too bright. Looked at from the road by night, from far and from near.
