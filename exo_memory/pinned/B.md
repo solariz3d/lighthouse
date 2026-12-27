@@ -1,4 +1,15 @@
-# B's carry (2026-12-27, 03:15, on D)
+# B's carry (2026-12-27, 03:55, on D)
+
+**WAITS, by the chair's word of 04:00 (one inquiry at a time): D978 paint (HUB), for the hub build after the Assetto world. Packet `exo_memory/loop/packet_d978_paint_2026-12-27.md`.** No hand-back and no ring until the hub build is ordered. `b-d978-paint` d69a2c19 in `C:/consonance-scratch/b-d799-hall`, not handed back. Why grey: the paint lies in the material's detail picture (`useDetail` 1, laid once), the base is grey shade with alpha 0, and the hub read the base alone. Its test was red, is green.
+- SEEN, `C:/consonance-scratch/b-d976-out/cars/sheet.jpg` (24 shots, left the hub, right the preview): the proto wears its first skin as in its preview; the one T-180 made the same way (shot 4) too. Not to be judged there: 14 (behind its sign), 2, 7, 12 (seen from an end), 23 (dark). Row, not mended: shot 2's car has a metal grain as detail, repeated 35 times.
+- STILL WRONG: another skin comes late. 6.5 s after each choice shot 17 (yellow) showed the red one, 20 (red) and 21 (blue) the green one. `dress` in `protocars.js` wears nothing until the small AND the full set are on the card, and a new choice cancels the one before. No error found in the first 12 complaints; the rest was not read.
+- The timing: `bash C:/consonance-scratch/b-d976-out/skins.sh C:/consonance-scratch/b-d799-hall C:/consonance-scratch/b-d976-out/skins typer`, NEVER RUN: taken out of the line at 04:00 before it began. There are no figures yet; `b-d976-out/skins.txt` holds only the waiting. Send its output there when it runs, pictures in `skins/`. Not proven yet that the script reads the materials rightly.
+- Two guesses, neither tried: wear the small set as soon as it is there, the full one after; and if the compile is what takes long, one shared graph by `materialReference` in `pbrFor` in place of a new graph for each skin.
+- Then: the seven skins seen, hand-back, "PAINT D978:" on the board, raise_pull MAIN; delete the memory `d978-paint-look-is-open`.
+**NEXT: B wait for the hub build's order; then the timing first.**
+
+**D976 houses (ASSETTO): GREEN, handed on.** `b-d976-houses` 02eae34b in `C:/consonance-scratch/b-d812-begin`; `handback/p-d976-houses-B_2026-12-27.md`.
+- To turn: dots a metre `DOTS`, the sheet `SIDE`, the eaves' dark `SHADE`, in `src/export/look/houses.js`. The town alone in 80 s and 1.3 GB, without the world: `C:/consonance-scratch/b-d976-out/small.cjs`; its pictures `reader/go.cjs` (cuts leaves). A second use of either: a bench, or a setting of `kn5-picture`.
 
 **D975 grandstand: GREEN, handed on.** `b-d975-grandstand` in `C:/consonance-scratch/b-d812-begin`, on ae4959d3; `handback/p-d975-grandstand-B_2026-12-27.md`. The stop is a memory clean-up; the close version and the far city are made in steps.
 - Next, if asked: who holds the 2.9 GB outside the script (a clean-up begins at the browser's limit for all of it).
