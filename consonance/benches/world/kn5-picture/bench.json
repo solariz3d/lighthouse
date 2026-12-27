@@ -47,6 +47,13 @@
       "what": "yes: no sun, a weak sky, and what the settings light by night gives its light",
       "default": "no"
     },
+    "air": {
+      "what": "yes: light added up as the Shaders Patch does, in linear colour, under the hub's noon and with the hub's curve at the end",
+      "default": "no"
+    },
+    "shifts": {
+      "what": "the patch's noise picture (32 x 32, textures/common/noise.dds inside its dwrite.dll): ground with ksAlphaRef -193 is drawn with its repeat hidden as the patch does it. Without it a repeat shows that the game hides"
+    },
     "size": {
       "what": "width x height of a picture",
       "default": "960x540"
