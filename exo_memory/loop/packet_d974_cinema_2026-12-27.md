@@ -4,6 +4,10 @@ LAP: D765 — the stops that are left, the cinema coming in (graph D974)
 TIER: check it — seen at once: no; cheap to undo: yes
 SPLIT: Bravo this trace, and the mend if it lies in the cinema's own files (D974 cinema); Alpha the longest shaders (D973 long); Oscar's mend waits for Harmonia's look (D973 start); Echo the breakers' yard (D971); Harmonia the landings; Papa and Charlie not in this. The grandstand, the power lines and the stations come after, once the cause has a name
 
+**CHANGED 02:3x, this replaces the copy you have; do not start again.** T-180's main is now ae4959d3 (the breakers' yard and the wrecks), and it changed `areas/cinema/index.js`: the cinema brings the wrecks' files in too. **Your traces on c9572878 stand and go on**: that is the code of the build he has now. Only the mend's base moves:
+- When the traces are done, and whether or not you mend: `git switch -C b-d974-cinema ae4959d3`. It holds no work of yours yet; if it does by now, keep that on another name first. The gate measures from that commit, so a branch left on c9572878 goes red.
+- If you mend, do it there, with a run before and a run after, both on that code. That makes one run more than the two below.
+
 **This is the HUB.** It is the trace you offered, on one named stop: the drive-in cinema coming in.
 
 ## His words
@@ -27,13 +31,13 @@ Then the map: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d974_what_th
 ## What must come out
 1. **The cinema's stop, traced:** used folder, the screen's step on as in his app. For that stop: ms held; the page thread's clock time beside its processor time; the memory clean-up inside it; the longest work by function name.
 2. **One line: work, clean-up, or no processor.** Shares in ms if it is more than one.
-3. **If it is work in the cinema's own files:** cut in steps that let frames through, and the same run again: ms before and after. It must look the same: one picture before beside after (`world/map-stills`).
+3. **If it is work in the cinema's own files:** cut in steps that let frames through, and the same run before and after on ae4959d3: ms for each. It must look the same: one picture before beside after (`world/map-stills`).
 4. If it is anything else, change nothing; name what would have to change, and in which file.
 **Wrong if** the cinema comes in under 25 ms in both runs: then the stop does not belong to the place, and that is the finding.
 
 ## How to work
-- Code: `C:/consonance-scratch/b-d812-begin`: `git switch -c b-d974-cinema c9572878`. Yours: `app/home/world/areas/cinema/` and its test. The loader, `world.js` and the shaders are not. Records: `git switch -c b-d974-rec` in `C:/consonance-scratch/b-d799-hall-rec`. The recorder: `C:/consonance-scratch/b-d968-out/rec.cjs`.
-- Two runs that end well are the whole of it: the trace, and the one after it. The picture may go in the short lane.
+- Code: `C:/consonance-scratch/b-d812-begin`: the trace on c9572878, the mend on ae4959d3 (see CHANGED). Yours: `app/home/world/areas/cinema/` and its test. The loader, `world.js` and the shaders are not. Records: `git switch -c b-d974-rec` in `C:/consonance-scratch/b-d799-hall-rec`. The recorder: `C:/consonance-scratch/b-d968-out/rec.cjs`.
+- The runs: the trace; and only if you mend, one before and one after on ae4959d3. The picture may go in the short lane.
 - The lock starts everything at BelowNormal; it has no normal. So the processor time beside the clock time carries the answer; name what ran beside it.
 - Runs hidden, muted, through `C:/consonance-scratch/a-d809-shade-rec/consonance/tools/heavy-run.js`, with `--on C:/consonance-scratch/one-hidden-hub`. While acs.exe is open: no hidden hub, browser or Blender, nothing over 3 GB; code goes on. No helpers, no new worktree. Push nothing, put nothing on his machine; his own app's folders are only read.
 - T-180 is public: no lap ids, room paths or his words in code or commits.
@@ -43,8 +47,8 @@ LEADS: exo_memory/loop/leads_d974_page_2026-12-27.md, after your own read: exo_m
 
 ## Hand-back
 `exo_memory/handback/p-d974-cinema-B_2026-12-27.md` in `C:/consonance-scratch/b-d799-hall-rec`, headed HUB, ten lines at most: `VERDICT: GREEN`, `HOLD` or `RED`, alone on its line; `BRIEF: held` or `BRIEF: wrong: <what, and the path>`; the stop's figures with their command; the one line; before and after if you mended it, with the changelog line; what is weakest. This BASE line only:
-    BASE: C:/consonance-scratch/b-d812-begin c9572878308bf489cb278b0c734e8eecd481fe4f
+    BASE: C:/consonance-scratch/b-d812-begin ae4959d398ce1cbf3ad28fa2941df08e98f67023
 
-BASE: C:/consonance-scratch/b-d812-begin c9572878308bf489cb278b0c734e8eecd481fe4f
+BASE: C:/consonance-scratch/b-d812-begin ae4959d398ce1cbf3ad28fa2941df08e98f67023
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_d974_what_the_page_does_2026-12-27.md · C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d973-twice-B_2026-12-27.md · C:/consonance-scratch/b-d968-out/rec.cjs
 NEXT: B hand_on exo_memory/handback/p-d974-cinema-B_2026-12-27.md when the cinema's stop has a name
