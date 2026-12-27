@@ -1,5 +1,6 @@
 # The hub and the Assetto world: one land, two products (librarian, D, 2026-12-26 23:1x)
 
+> **CHANGED 03:02 (12-27), HIS:** "everything we do to the hub, it should auto go into assetto since its the hub being ported, effects and all". See `loop/rule_hub_goes_into_assetto_2026-12-27.md`.
 **HIS, 23:06:** "but also, what about the newest map in assetto too, we cant confuse the hub and the map in assetto, they are technically the same thing, but some things are done different"
 
 **Rule: every order, hand-back and word to him says which one it is about, HUB or ASSETTO. "Done" in the hub is not done in Assetto.** The hub's land and places are written out into a track by `src/export/`; nothing changes in the game until a world is written again and put in.
