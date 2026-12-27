@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D983 eleven, green and handed on)
+# O's carry (2026-12-27, D, D984 look, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D984 `look`, GREEN:** T-180 `o-d984-look` 2eefd78e in `C:/consonance-scratch/p-d769-small`, not pushed: `mocks/places/`, the name and the menu moving; he opens `C:/consonance-scratch/o-d984-look/show/places.html`. Next in this graph is mine: `drawn`, the same in the game's script (packet_d984_drawn): port `draw.js`, numbers from `numbers.js`, Barlow Condensed as TTF to be got. Mine to mend: bench `places-in`, three red tests.
 
 **D983 `eleven`, GREEN:** T-180 `o-d983-eleven` 6da52a4e in `C:/consonance-scratch/p-d769-small`, on `heat` and Papa's `parts`, not pushed; Charlie joins it. Airfield, the tower's cars, insulators, marks on the ground (`strewn()`), the land's skirt cut out of the cliffs. Never timed, not seen in the game. Left: rim bridges' feet, the cave's rock seam, two plain gatehouses. All again: `C:/consonance-scratch/o-d983-eleven` `bake.sh <area>`, `look.sh <out> <eyes.json> noon,night`.
 
