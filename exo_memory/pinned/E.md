@@ -1,7 +1,6 @@
-# E's carry (01:41, 2026-12-27): D971 yard handed on. Nothing begun is waiting
-- **D971 yard** `e-d971-yard` 02fdd748 in `C:/consonance-scratch/e-d797-seams` (holds D966 small and Papa's ca134c2e). His yes on this yard makes it the standard for every other place.
-- **Owed:** the longest step as the yard comes in, and the frame with the machine alone. The paired frame run needs one hold of 6 min by itself (`--beside checkout`, my `rough.sh` without `--quiet no`); the flight is a run of its own, and its line never reached the yard: find out why first ("NOT REACHED" in its log).
-- **Rough frame:** gate 1.35 to 1.57 ms, 216 to 313 draws. The draws are the place to save: each node of the crane and gate is one.
-- **To make a thing for a place:** `tools/blender/props_yard/yard.py`: `steel()` is worn plate, `bars()`/`bar()` lay any thin bar from strips of the sheet. In `C:/consonance-scratch/e-d971-out`: `make.sh` (bake and look, 60 s), `hub.sh <out> <eyes> <lights>` (`AREAS=`, `TREE=`), `show.sh`.
-- **Sand of a place's own** (banks, heaps): return `heaped(x, z)` from its make, or no shadow falls on it. Old race, pendulum, ears and open sand have such sheets and were not looked at.
-- **Traps:** Openverse shuts for hours after a handful of requests: Commons by category still answers. A new name in `raise` can already be taken: load the module in node before a picture run. Test files are refused on a check-it piece.
+# E's carry (04:08, 2026-12-27): D976 together handed on
+- **Mine:** `e-d976-together` 37e157f0 in `C:/consonance-scratch/e-d797-seams`; records `e-d976-rec`. Alpha writes the whole world from it; land painted anew.
+- **Tools in `C:/consonance-scratch/e-d976-out`:** `eyes.cjs` (one table of cameras for the file AND the hub), `hub.sh` (stills, short lane, 60 s), `part.cjs land|roads` (two sheets or the roads without places, 86 s), `folder.sh` + `view.sh` (draw some files together, 13 s), `now.sh` (ends a run if acs.exe opens or LIMIT is over).
+- **Reader:** needs `c-d970-out/reader.patch` applied and taken out again. It shows no cast shadows or haze: never judge brightness by it.
+- **Old faults seen, nobody's yet:** creosote as dark cups, no yellow dashes on roads, two black lines on the airfield's near side.
+- **Traps:** the whole world's opening is 65 s and what a car hits 3 minutes more; one place alone is 79 s and fits the short lane. A script that ends with `date` says exit 0 over a crash. The queue gives a check-it piece two long runs, counted by LAP, not by node.
