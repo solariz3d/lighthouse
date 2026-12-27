@@ -1,0 +1,6 @@
+## the second checkout, beside the page as it ships
+| view | running, shipped | running, changed | the change adds | slow, shipped | slow, changed | by hand: script | card | whole | draws | same view |
+|---|---|---|---|---|---|---|---|---|---|---|
+| an eye of your own | 1.35 | 1.57 | +0.21 | 1.80 | 2.00 | +0.60 | +0.20 | +1.00 | 216 to 313 | - |
+| an eye of your own | 1.52 | 1.63 | +0.11 | 1.90 | 2.10 | +0.20 | +0.09 | +0.50 | 204 to 226 | - |
+running, shipped, moved between its own spells by up to 0.11 ms
