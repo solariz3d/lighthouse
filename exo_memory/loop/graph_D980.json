@@ -458,6 +458,74 @@
     "consonance/benches/world/**/*.json"
    ],
    "tests": []
+  },
+  {
+   "id": "stand",
+   "pane": "O",
+   "packet": "exo_memory/loop/packet_d980_stand_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-stand-O_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/O.md",
+    "exo_memory/pinned/O.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
+  },
+  {
+   "id": "write",
+   "pane": "A",
+   "packet": "exo_memory/loop/packet_d980_write_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d980-write-A_2026-12-27.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.json",
+    "app/**/*.js",
+    "app/**/*.json",
+    "app/**/*.bin",
+    "app/**/*.webp",
+    "app/**/*.png",
+    "app/**/*.jpg",
+    "app/**/*.ktx2",
+    "app/**/*.dds",
+    "app/**/*.glb",
+    "app/index.html",
+    "tools/**/*.js",
+    "tools/**/*.cjs",
+    "tools/**/*.mjs",
+    "tools/**/*.py",
+    "test/**/*.js",
+    "test/**/*.json",
+    "MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/A.md",
+    "exo_memory/pinned/A.md",
+    "consonance/benches/world/**/*.js",
+    "consonance/benches/world/**/*.json"
+   ],
+   "tests": []
   }
  ],
  "edges": [
@@ -634,6 +702,30 @@
   {
    "from": "world",
    "to": "whole",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "whole",
+   "to": "write",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  },
+  {
+   "from": "stand",
+   "to": "write",
    "gates": [
     "lap",
     "digest",

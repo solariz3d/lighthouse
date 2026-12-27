@@ -51,3 +51,17 @@ Whether 300 at the hub can be reached is not known before the first measure: say
 **The world's sheet** (Alpha's last piece, point 6) becomes three: hub, the world he drives, the new one; the last in the game itself if he gives the screen again.
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** he puts the two side by side and names a difference that is not on our list.
+
+## 10. The grandstand burns white by night (added 08:3x, put right 08:4x)
+**HIS, 08:24, a picture with a ring drawn round it:** "GRAND STANDS LIGHT BUGGED TOO BRIGHT AT NIGHT" (the file's name, in `C:/Users/nname/Pictures/Screenshots/`). The roof, the upper rows and both end walls are one white band with an orange glow far round it; the desert beside it is black.
+**CORRECTED:** the first writing of this part (2fb5db088) named lamps round x -1910, z -5957. Those are the race circuit's pits (`areas/circuit_pits/index.js`:19). WRONG PLACE, mine.
+Checked in the world he drives; the stand is `areas/grandstand/`, its lamps `layout.js` NIGHT, round x -932, z 3477, and the three lit arches in his picture are its three promenade lamps:
+- **Six tubes under the roof,** power 27, reach 74 in the hub. Near by, in `world_fx.ini`: five of 12.4, one of 8.4. From afar, past 298 to 948 m, `fx.lua`: six of 124.6.
+- **They fall off too slowly.** By the sums of `src/export/look/rules.js` (hubFall, gameFall) one tube against the hub's own: at 8 m half, at 15 m 1.5 times, at 25 m 4 times, at 44 m 20 times; the script's from afar 2 and 10 times at 25 and 44 m. Six of them overlap over the seats.
+- **The new lamps give the same near by** (`C:/consonance-scratch/o-d980-out/fx2/world_fx.ini`: 20.2 with LIT_MULT 0.34 is 253, today 254). The script's go. **So near by the burning is likely to be in the next world too,** and the lit sheet seen from afar is drawn from the same lamps.
+inferred: the strength is made equal to the hub's at one distance only, how high the lamp hangs over the land; here that land is the butte some 12 m under it, while seats, roof and walls lie 10 to 70 m off. Not known: whether his picture shows the far or the near lamps. Not reckoned: cast shadows (these lamps have none, so they light through the roof), his filter's glare.
+`lamps_sheet.jpg` has dam, town and headlights; the stand is not on it.
+**What must come out:** the stand by night from afar, half way and near by, beside the hub's: planks and rock to be seen as such, no white band. Then every lamp that hangs among walls, seats or under a roof goes through the same rule: a shorter reach or a strength that fits over the whole of what it lights, not at one distance. The race circuit's masts and pits, the cliffs and the drift hall first.
+**Before the one world is written:** it touches the lamps and the lit sheets, not the land's paint.
+TIER: check it — seen at once: yes; cheap to undo: yes
+**Wrong if** he drives up to the stand by night and any part of it is plain white.
