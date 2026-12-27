@@ -1,4 +1,12 @@
-# O's carry (2026-12-27, D, D976 the ripples in Assetto's sand, green and handed on)
+# O's carry (2026-12-27, D, D980 the lamps, green and handed on)
+
+**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D980 `lamps`, GREEN:** T-180 `o-d980-lamps` 68c8d232 in `C:/consonance-scratch/p-d769-small`, not pushed, not seen in the game. New step after the world is written: `tools/world-fx.cjs --lit`. First thing to ask of his drive: are our own lamps near by as bright as before? If clearly dimmer, LIT_MULT goes through the power: `lampOf` in `look/rules.js`. Tests not run (Harmonia's). Pictures by night: `C:/consonance-scratch/o-d980-out/shot2.cjs` (owed as a setting of `world/kn5-picture`). `fn.cjs` there: any function of the patch as text.
+
+**D979 `walls`, GREEN:** `o-d979-walls` ca818abb, in main's join 601b699f. Open: noon in his "3_clear".
+
+**D976 `signs`:** `o-d976-signs` 7ed352ec, marks on the ground; Bravo's list (D980) writes them now, 5 cm over their floor.
 
 **D976 `ripples`, GREEN:** T-180 `o-d976-ripples` 12b45acf in `C:/consonance-scratch/p-d769-small`, not pushed; Echo joins it and puts the grounds' `hard` into `loose_` (`worldskin.js` `skinAt`). Its two tests are not run. Not seen in the game. Quick look at real land in half a minute: `C:/consonance-scratch/o-d976-out/real.cjs`, then `shot.sh` (the patch's noise: `noise.dds` there). Next may be the marks on the ground (D976, only if ready).
 
