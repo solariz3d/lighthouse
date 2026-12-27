@@ -1,4 +1,10 @@
-# B's carry (2026-12-27, 16:40, on D)
+# B's carry (2026-12-27, 17:10, on D)
+
+**D985 sideways (HUB): GREEN, handed on; my last node in the lap.** T-180 `b-d985-sideways` d6da43de in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-sideways-B_2026-12-27.md`; films in `C:/consonance-scratch/b-d985-out/films`.
+- To turn, in `app/home/intro/draw.js`: the bends `BENDS`, how far round `SLIDE`, the camera `eyeAt`, the spray `mist`. The source without the car's numbers: `C:/consonance-scratch/b-d985-side/draw.src.js` (`put.js` writes it in, `alts.js` makes B and C, `look.sh a out.png` draws twelve moments in 5 s).
+- The opening on film: bench `app-page`, `--film yes`.
+- Next, if asked: stands of 0.3 to 0.4 s late in the load, in the old intro as well.
+**NEXT: wait for the graph's order.**
 
 **D985 opponents (ASSETTO): GREEN, handed on.** T-180 `b-d985-opponents` eb20f8b1 in `C:/consonance-scratch/b-d799-hall`; `handback/p-d985-opponents-B_2026-12-27.md`.
 - `launch.rs` `opponents`, `raceline.rs`, `app/home/drive/session.js`; the stand-in `src/export/opponentlap.js`, and `worldrace.js`, which says our circuit does not hold.

@@ -11,7 +11,7 @@ const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); i
 
 const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
 /** "click #a; shot one" -> [{ verb, what, words? }] */
-function stepsOf(s) {
+function stepsOf(s, film = false) {
   const steps = String(s).split(';').map((x) => x.trim()).filter(Boolean).map((x) => {
     const [, verb, rest] = /^(\S+)\s*([\s\S]*)$/.exec(x);
     if (!VERBS.includes(verb)) throw refuse(`steps: there is no "${verb}"; there are ${VERBS.join(', ')}`);
@@ -25,7 +25,7 @@ function stepsOf(s) {
     if (verb === 'drag') { const at = rest.split(' to ').map(spot); if (at.length < 2) throw refuse('steps: drag <x>,<y> to <x>,<y>'); return { verb, what: rest, at }; }
     return { verb, what: rest };
   });
-  if (!steps.some((x) => ['shot', 'read', 'eval'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
+  if (!film && !steps.some((x) => ['shot', 'read', 'eval'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
   return steps;
 }
 
@@ -117,7 +117,7 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
 }
 
 async function run({ inputs, out, log }) {
-  const sizes = sizesOf(inputs.sizes), steps = stepsOf(inputs.steps), trees = [['', inputs.checkout], ...(inputs.before ? [['before_', inputs.before]] : [])].map(([pre, d]) => [pre, path.resolve(d)]);
+  const sizes = sizesOf(inputs.sizes), steps = stepsOf(inputs.steps, inputs.film === 'yes'), trees = [['', inputs.checkout], ...(inputs.before ? [['before_', inputs.before]] : [])].map(([pre, d]) => [pre, path.resolve(d)]);
   if (!sizes.length) throw refuse('sizes: at least one');
   for (const [, d] of trees) if (!fs.existsSync(path.join(d, inputs.page.replace(/[?#].*$/, '')))) throw refuse(`no ${inputs.page.replace(/[?#].*$/, '')} in ${d}`);
   fs.mkdirSync(out, { recursive: true });
