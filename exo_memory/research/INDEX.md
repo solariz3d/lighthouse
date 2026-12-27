@@ -56,6 +56,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `how_real_roads_meet_2026-12-25.md`: How real roads meet (librarian, L, 2026-12-25 05:50)
 - `other_ways_roads_meet_2026-12-25.md`: Other ways real roads meet, for our other places (librarian, L, 2026-12-25 06:34)
 - `where_a_road_belongs_2026-12-25.md`: Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:37)
+- `how_a_car_is_designed_2026-12-26.md`: How a car is designed, its proportions and surfaces, and how to make our own that people stop for; the same way for every prop (librarian, D, 2026-12-26)
 - `how_real_bridges_cross_2026-12-25.md`: How real bridges cross a canyon (librarian, L, 2026-12-25 06:10)
 - `hub_lighting_two_modes_2026-12-12.md`: The crank-it-up plan: the hub's world as a racing dimension, lit like GT7 Scapes but abstract
 - `hub_soundscape_2026-12-23.md`: The hub's sound: speakers in a concrete hall, music from another program, a car that starts and revs (web research, 2026-12-23)
