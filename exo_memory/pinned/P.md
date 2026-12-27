@@ -1,6 +1,7 @@
-# P carry (after D983 parts, on D, 2026-12-27)
+# P carry (after D983 stops, on D, 2026-12-27)
 
-- D983 PARTS GREEN: T-180 `p-d983-parts` 4b1244ca in `C:/consonance-scratch/p-d805-yard`; `p-d983-parts-P_2026-12-27.md` has the table. MINE NEXT: `packet_d983_stops_2026-12-27.md`; begin from `p-d983-out/longhaul_try.patch` (Long Haul wears them already). Scripts there: `ship.sh`, `looks.sh`, `hub.sh`, `count.mjs`. No `--stand` with map-stills.
+- D983 STOPS GREEN: T-180 `p-d983-stops` f0deeece in `C:/consonance-scratch/p-d805-yard` (parts and ground joined); `p-d983-stops-P_2026-12-27.md`. Scripts in `p-d983s-out`: `dry.mjs` (1 s), `drive.mjs` (owed: a bench), `ship.sh`, `hub.sh`, `ac.cjs`. Left: RIG SHINE, the giant, LITTLE STAR, the motel's cars, the signs. Time Long Haul at the join.
+- D983 PARTS GREEN: 4b1244ca; `p-d983-parts-P_2026-12-27.md` has the table.
 - D982 MEND GREEN: T-180 `p-d982-cars` b1a69d1b in `C:/consonance-scratch/p-d982-cars-tree`; `p-d982-mend-P_2026-12-27.md`. The 10 s catch was the land's shadow sent too fast (`SPREAD`, `landdraw.js`). Left: turning at a car 3.2 to 3.5 ms, the near car's paint, his call. What a slow frame holds: `frame-times/burst.js`.
 - D980 CLOSEUP GREEN, unseen in the game, tests not run: T-180 `p-d980-closeup` 8a9afe1b in `C:/consonance-scratch/p-d805-yard` (leave it on that branch till it lands); `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`. No pebbles, stains or tyre marks made.
 - D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d980-cars-tree`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. Until the records land, this carry lives only on `p-d980-rec`.
