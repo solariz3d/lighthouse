@@ -51,3 +51,16 @@ Whether 300 at the hub can be reached is not known before the first measure: say
 **The world's sheet** (Alpha's last piece, point 6) becomes three: hub, the world he drives, the new one; the last in the game itself if he gives the screen again.
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** he puts the two side by side and names a difference that is not on our list.
+
+## 10. The grandstand burns white by night (added 08:3x)
+**HIS, 08:24, a picture with a ring drawn round it:** "GRAND STANDS LIGHT BUGGED TOO BRIGHT AT NIGHT" (the file's name, `C:/Users/nname/Pictures/Screenshots/`, same words). The rock over the stand is one white band with an orange glow far round it; the desert beside it is black.
+Checked in the world he drives, the lamps round x -1910, z -5957:
+- **From afar** the script lights it with 12 lamps of 240, 184.6 and 138.5, reach 130 to 170 m (`extension/fx.lua`). D979 took the dam's from 969 to 3.5 and left these.
+- **Near by** the settings' lamps, 9.3, 8.6 and 8.9 (`extension/world_fx.ini`). By the power of 2.2 that is 135, 114 and 123: about half the script's.
+- **In the new lamps** (o-d980-lamps, its trial `fx2`): 15.2 with LIT_MULT 0.34, by the same sum 135 again. **So by the sum the stand gets near by what it gets today:** the script goes, the burning need not.
+inferred: the lamps' strength is reckoned for the ground far below them, and here rock and roof stand close by the lamps. Whether his picture shows the far or the near lamps: not known.
+`lamps_sheet.jpg` has dam, town and headlights; the stand is not on it.
+**What must come out:** the stand by night from afar, half way and near by, beside the hub's: planks and rock to be seen as such, no white band. Then **every place where a lamp stands close to a wall, a roof or rock** goes through the same rule: the nearest face counts, not only the ground. The race circuit's masts first (286 from afar today), the cliffs and the bay after them.
+**Before the one world is written:** it touches the lamps and the lit sheets, not the land's paint.
+TIER: check it — seen at once: yes; cheap to undo: yes
+**Wrong if** he drives up to the stand by night and any part of it is plain white.
