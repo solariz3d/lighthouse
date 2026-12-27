@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D980 the lamps, green and handed on)
+# O's carry (2026-12-27, D, D980 the light, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D980 `light`, GREEN:** T-180 `o-d980-light` a997762c in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-lamps`; not seen in the game. His weather is the patch's `base`, not Pure. The visit's dresses: `C:/consonance-scratch/o-d980-light/visit/make.cjs <world>`, run from `C:/consonance-scratch/o-d980-filter` (the bench with `filter`). First to look at in the game: is there haze at all; if not, `haze.lua` in the patch's log.
 
 **D980 `lamps`, GREEN:** T-180 `o-d980-lamps` 68c8d232 in `C:/consonance-scratch/p-d769-small`, not pushed, not seen in the game. New step after the world is written: `tools/world-fx.cjs --lit`. First thing to ask of his drive: are our own lamps near by as bright as before? If clearly dimmer, LIT_MULT goes through the power: `lampOf` in `look/rules.js`. Tests not run (Harmonia's). Pictures by night: `C:/consonance-scratch/o-d980-out/shot2.cjs` (owed as a setting of `world/kn5-picture`). `fn.cjs` there: any function of the patch as text.
 
