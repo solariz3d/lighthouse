@@ -1,6 +1,14 @@
-# O's carry (2026-12-27, D, D982 places, green and handed on)
+# O's carry (2026-12-27, D, D984 look, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D984 `look`, GREEN:** kept with the records, not in T-180 (that branch is empty): `C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d984-look-O_2026-12-27_evidence/places/`, the name and the menu moving; he opens `C:/consonance-scratch/o-d984-look/show/places.html`. Next in this graph is mine: `drawn`, the same in the game's script (packet_d984_drawn): port `draw.js`, numbers from `numbers.js`, Barlow Condensed as TTF to be got. Mine to mend: bench `places-in`, three red tests, inside the `drawn` piece. Ruled: the name comes on turning in, the rings stay; the drift place is "Drift Track".
+
+**D983 `eleven`, GREEN:** T-180 `o-d983-eleven` 6da52a4e in `C:/consonance-scratch/p-d769-small`, on `heat` and Papa's `parts`, not pushed; Charlie joins it. Airfield, the tower's cars, insulators, marks on the ground (`strewn()`), the land's skirt cut out of the cliffs. Never timed, not seen in the game. Left: rim bridges' feet, the cave's rock seam, two plain gatehouses. All again: `C:/consonance-scratch/o-d983-eleven` `bake.sh <area>`, `look.sh <out> <eyes.json> noon,night`.
+
+**D983 `heat`, GREEN:** T-180 `o-d983-heat` 0209e386 in `C:/consonance-scratch/p-d769-small`, on `round`, not pushed. Mist `hub/mist.js`, shimmer `outside/shimmer.js`, hours `hub/heat.js`. Never timed; its test never run; the settings box not clicked. Films: `C:/consonance-scratch/o-d983-heat/film.sh <out> <eyes> <s>` (`motion yes`, stills show no shimmer). Owed: both in the game. Next in the lap: the eleven from Blender.
+
+**D983 `round`, GREEN:** T-180 `o-d983-round` 96d79041 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Terraces (-440, -75) and vaults (-20, 585), one build in `areas/round`; jets at the hub's foot. All again in three minutes: `C:/consonance-scratch/o-d983-out` `bake.sh`, `look.sh <name> eyes.json noon,night`. Owed: `shows.json` measured again at the join; seen in a written world (Alpha).
 
 **D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
 
