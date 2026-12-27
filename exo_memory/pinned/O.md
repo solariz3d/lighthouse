@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D982 places, green and handed on)
+# O's carry (2026-12-27, D, D983 round, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D983 `round`, GREEN:** T-180 `o-d983-round` 96d79041 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Terraces (-440, -75) and vaults (-20, 585), one build in `areas/round`; jets at the hub's foot. All again in three minutes: `C:/consonance-scratch/o-d983-out` `bake.sh`, `look.sh <name> eyes.json noon,night`. Owed: `shows.json` measured again at the join; seen in a written world (Alpha). Next in the lap: heat (mist, shimmer), then the eleven from Blender.
 
 **D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
 
