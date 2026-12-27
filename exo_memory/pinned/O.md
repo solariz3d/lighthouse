@@ -1,4 +1,6 @@
-# O's carry (2026-12-27, D, D973 the late frame in the flight, on hold and handed on)
+# O's carry (2026-12-27, D, D976 the ripples in Assetto's sand, green and handed on)
+
+**D976 `ripples`, GREEN:** T-180 `o-d976-ripples` 12b45acf in `C:/consonance-scratch/p-d769-small`, not pushed; Echo joins it and puts the grounds' `hard` into `loose_` (`worldskin.js` `skinAt`). Its two tests are not run. Not seen in the game. Quick look at real land in half a minute: `C:/consonance-scratch/o-d976-out/real.cjs`, then `shot.sh` (the patch's noise: `noise.dds` there). Next may be the marks on the ground (D976, only if ready).
 
 **D973 `start`, HOLD:** T-180 `o-d973-start` 349bddc6 in `C:/consonance-scratch/p-d769-small`, not pushed: while the camera flies nothing is made for the other old cars. Its use is not shown. It lifts with a look in the built app with a used browser folder, or one run at the chair's word (`C:/consonance-scratch/o-d973-out/hub.sh`, `protos=3 folder=kept`). Found, not mended: a picked old car that cannot be read keeps the camera waiting for ever.
 
