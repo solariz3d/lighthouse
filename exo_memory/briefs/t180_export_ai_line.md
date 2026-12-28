@@ -385,3 +385,4 @@ stay on the laptop only. State: `loop/handoff_t180_2026-12-02-L.md`, "2026-12-03
 - 2026-12-08 06:26 D, his words: "u sure you know what ur doing, we are 20% away from using up our whole week usage till friday afternoon. So we are cooked for this week"
 - 2026-12-08 12:18 D, his words: "how does it feel to miss things that would have equated to the same mistake we made before, the worst one"
 - 2026-12-09 ~01:0x (L), watching L311 (gears vs c21, no_dogbowls): "doesnt land the jump consistently enough"
+- 2026-12-27 18:25 D, his words, UNPARKED: "ohyeahs is bad, he said so himself, so its up to us, keep the plumbing for ours in the future, remove his, and then unpark ours and make the plan to continue where we left ours". Plan: `loop/plan_our_driver_2026-12-27.md`.
