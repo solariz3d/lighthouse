@@ -6,11 +6,11 @@
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
 const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
-const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'skin-from', 'weather', 'wind', 'style', 'filter', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
+const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'skin-from', 'weather', 'wind', 'style', 'filter', 'settings', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const lengthOf = (w) => w.reduce((n, p, i) => (i ? n + Math.hypot(...p.map((v, k) => v - w[i - 1][k])) : 0), 0);
-const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0) + (x.acts || []).reduce((n, a) => n + (a.wait || (a.key ? 0.24 : a.put ? 0.5 : a.fuel ? 0.2 : a.picture ? PICTURE : 0)), 0);   // a moving pass, the groups, the passes (app.js)
+const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.set ? 2.5 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0) + (x.acts || []).reduce((n, a) => n + (a.wait || (a.key ? 0.24 : a.put ? 0.5 : a.fuel ? 0.2 : a.picture ? PICTURE : 0)), 0);   // a moving pass, the groups, the passes (app.js)
 const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + ownOf(s, x) + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE + (x.again ? x.again + PICTURE : 0), 0);
 /** { copy, tour, least, most } in seconds: least has no loading in it, for nobody knows that beforehand; most is every limit reached */
 function timeOf(s) { const tour = tourOf(s), first = s.twice ? tourOf({ ...s, stops: s.stops.slice(0, 1) }) : 0, again = s.twice ? 2 : 1, least = KEEP + s.bytes / COPY + tour + first + again * CLOSE / 2; return { copy: s.bytes / COPY, tour: tour + first, least, loads: again, most: KEEP + s.bytes / COPY_SLOW + again * ((TRIES - 1) * QUICK + s.loadLimit + CLOSE) + s.tourLimit + (s.twice ? first + 60 : 0) }; }
@@ -23,7 +23,7 @@ function partsOf(file, specOf) {
     const odd = Object.keys(p).filter((k) => !OWN.includes(k)); if (odd.length) throw V.refuse(p.name + ': not a setting of a part: ' + odd.join(', '));
     if (p['unless-opened'] !== undefined && !names.has(p['unless-opened'])) throw V.refuse(p.name + ': unless-opened names a part that comes before it; got ' + p['unless-opened']); names.add(p.name);
     const part = { name: p.name, unless: p['unless-opened'] || null, spec: null, time: null, state: 'waiting', why: null };
-    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops), ...(p.style ? { style: path.resolve(from, p.style) } : {}), ...(p['skin-from'] ? { 'skin-from': path.resolve(from, p['skin-from']) } : {}) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (tourOf(s) > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(tourOf(s))} s, more than its tour-limit leaves`); }
+    try { if (!p.track || !p.stops) throw V.refuse('it says no track or no stops'); const s = specOf({ ...p, track: path.resolve(from, p.track), stops: path.resolve(from, p.stops), ...(p.settings ? { settings: path.resolve(from, p.settings) } : {}), ...(p.style ? { style: path.resolve(from, p.style) } : {}), ...(p['skin-from'] ? { 'skin-from': path.resolve(from, p['skin-from']) } : {}) }); s.bytes = V.trackOf(s.track).bytes; if (!p['tour-limit']) s.tourLimit = Math.ceil(tourOf(s) * 1.5 + 30); part.spec = s; part.time = timeOf(s); if (tourOf(s) > s.tourLimit - 20) throw V.refuse(`its tour takes ${Math.ceil(tourOf(s))} s, more than its tour-limit leaves`); }
     catch (e) { if (!e.refused && !(e instanceof SyntaxError) && !e.code) throw e; part.state = 'not opened'; part.why = e.message; part.spec = null; }
     return part;
   });
