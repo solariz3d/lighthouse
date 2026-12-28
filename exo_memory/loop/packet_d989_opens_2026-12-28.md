@@ -2,7 +2,7 @@
 
 LAP: D765 — the hub opens with its world every time (graph D989)
 INQUIRY: the hub opens every time, lighter and even, and the map in Assetto is made whole; small finds go on its list, nobody is rung for them
-TIER: check it — seen at once: yes; cheap to undo: yes
+TIER: prove it (the program's own start, src-tauri/src/store.rs; it goes into an install) — seen at once: no; cheap to undo: no
 SPLIT: Echo the hub that opens without its world, then the first minute, then the map timed in the game; Alpha the monument and the aqueduct in the game, then the memory; Bravo the roads and the gate in the game, then the one write of the map; Charlie the lacking looks, then the hub that lays the map in; Oscar and Papa rest; Harmonia the one join, the one hub build and the map in his game
 
 ## His words
@@ -28,6 +28,13 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d988-landin
 - Runs hidden, muted, BelowNormal, in the line of `C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js`, never waiting in a loop of your own; one that opens a hub says `--on C:/consonance-scratch/one-hidden-hub`. Every run by the clock has a time limit, and you look at it before the limit. While `acs.exe` runs: no hidden hub, browser or Blender, nothing over 3 GB; code goes on.
 - One look, at the view he will have. A bench that nearly fits is widened, no loose script. Push nothing. T-180 is public: no lap ids, room paths or his words in code or commits, no car of another author, and nothing from a branch with his songs (`…NEVER-PUSH`).
 - You may refuse or change this brief: say why, with what you saw. What is not right is taken out and named; it does not hold up the join. Aim: about an hour.
+
+## Amended by the chair, 13:5x, at Echo's word
+The tier was the chair's mistake: point 4 needs a build, and the cause led into the program's start. **Two more runs, no more: one build; one run of openings, 9 minutes at most,** with the fault made on purpose once inside it.
+- The program that starts itself again is a new process: it must stay hidden and muted like the first, and the bench must find it and end it. At the end none of ours is left running, and his own hub is never touched.
+- The openings use a data folder and a browser folder of their own, never his.
+- Shown: the made fault leads to a second start with the world; with the tries used up, the page says so and the button is there; an opening without the fault starts once and no later than before.
+- Still wrong after these two: hand on as it is, with what is wrong named, or take the fix out and keep the message and the button.
 
 ## Hand-back
 `exo_memory/handback/p-d989-opens-E_2026-12-28.md` in your records checkout, headed HUB, ten lines at most: `VERDICT:` first (GREEN means the branch can be joined); one line for him; the figures with their commands; pictures' paths; branch and commit; what a later piece must know; which test files the landing should run; what is weakest. Changelog and MAP.md lines are in the branch.
