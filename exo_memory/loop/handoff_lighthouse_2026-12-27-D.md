@@ -11,7 +11,7 @@ Then read `handoff_chair_2026-12-27-D.md`: the split, the small things, the driv
 4. **The bundles, beside L's branches and not over them:** `git fetch origin`, then `git fetch <bundle> 'refs/heads/*:refs/remotes/d/*'`, the T-180 one in the T-180 checkout, the lighthouse one in lighthouse. The page's own text says `refs/heads/*`; use this instead.
 5. **The hooks of D986:** `dev/shell/install.ps1 -Only delete-gate.js,box-shapes.js,scratch.js,sessionstart-body.js`, then `-Check`; then `box-count.js --mark`. No delete box waits for him after that.
 6. **The janitor has new rules:** nothing moves on L until `janitor.js --rehearse` was read there and `--read <who>` said.
-7. **Core files** into L's release folder: `BUILDING.md`, `core/shared.md`, `core/harmonia.md`, `core/chair.md` where they differ. "One big inquiry at a time" stands first. **"What we make lands on Z:" is D's: L has no Z:.** On L it goes to scratch, and L keeps none of it.
+7. **Core files** into L's release folder: `BUILDING.md`, `core/shared.md`, `core/harmonia.md`, `core/main.md` where they differ. "One big inquiry at a time" stands first. **"What we make lands on Z:" is D's: L has no Z:.** On L it goes to scratch, and L keeps none of it.
 8. **His `~/.claude/CLAUDE.md`** changed on D 12-26 13:32 (the tests' part); the room's copy is `exo_memory/CLAUDE.global.md`. L's old one is kept beside it.
 9. **Seat memories** from the page's zip, joined line by line into each `MEMORY.md`, never laid over.
 
