@@ -27,6 +27,10 @@ test('a-part-enlarged: only the part asked for is drawn, as wide as a whole one'
   const r = await sheet({ rows: a, crop: '0.6,0.2,0.2,0.4' }), [size, mid, edge] = r.at([50, 50], [4, 4]);
   assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(size, [100, 106]); assert.ok(near(mid, GREEN) && near(edge, GREEN), 'no red in it');
 });
+test('one-shape: a wide and a square picture come out in the one shape asked for, cut and not squeezed', async () => {
+  const r = await sheet({ rows: `${a}|${b}`, shape: '1:1' }), [size, left, right, low] = r.at([25, 50], [156, 50], [156, 95]);
+  assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(size, [206, 106]); assert.ok(near(left, RED)); assert.ok(near(right, BLUE) && near(low, BLUE), 'both fill the square');
+});
 test('what cannot be drawn is refused by name: no rows, a picture that is not there, a part outside the picture', async () => {
   assert.throws(() => rowsOf(' ; '), /rows/); assert.throws(() => cropOf('0.9,0,0.2,1'), /crop/); await assert.rejects(sheet({ rows: 'nowhere.png' }), /no such picture.*nowhere/);
 });
