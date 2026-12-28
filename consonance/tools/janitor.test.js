@@ -1935,7 +1935,7 @@ test('D986 a list of laps that does not read keeps everything, and a lap registe
 });
 test('D986 a clean checkout whose unlanded work is pushed goes after three idle days with its branch kept; one not pushed stays', () => {
   const s = scratchBox([]); try {
-    const un = repoWithWorktree(s, 'q-un', false); ageWt(un.wt, 4); assert.deepEqual(J.plan(s.p()).classes.e, []);
+    const un = repoWithWorktree(s, 'q-un', false); ageWt(un.wt, 4); const no = J.plan(s.p()); assert.deepEqual([no.classes.e, no.kept.e['patches not in main']], [[], [un.wt]]);
     git(un.repo, 'update-ref', 'refs/remotes/origin/b-q-un', git(un.wt, 'rev-parse', 'HEAD')); ageWt(un.wt, 2.5); assert.deepEqual(J.plan(s.p()).classes.e, [], 'two and a half days is too soon');
     ageWt(un.wt, 4); const p = J.plan(s.p()); assert.deepEqual(paths(p.classes.e), [un.wt]);
     J.apply(p, s.p()); assert.equal(fs.existsSync(un.wt), false); assert.match(git(un.repo, 'branch', '--list', 'b-q-un'), /b-q-un/);
@@ -2013,5 +2013,12 @@ test('D986 an open order that names the shared folder keeps every visit in it', 
   const s = outputBox(); try {
     const d = path.join(s.scr, 'in-assetto-visits', 'one'); put(path.join(d, 'state.json'), '{"phase":"done"}'); age(d, 1); openLap(s, { packet: 'Look in in-assetto-visits.' });
     assert.match(whyKept(J.plan(s.o({ room: s.room })), d), /open lap/); assert.ok(has(J.plan(s.o({ room: null })), d));
+  } finally { scratch.rm(s.root); }
+});
+test('D986 the ledger names the branch a checkout stood on, not another at the same commit, and the trail\'s command brings it back', () => {
+  const s = scratchBox(['q-one']); try {
+    git(s.repos[0], 'branch', 'a-earlier-name'); const o = s.p(); J.apply(J.plan(o), o); assert.equal(fs.existsSync(s.w[0]), false);
+    assert.equal(ledger(s).find((l) => l.removed_worktree).branch, 'b-q-one'); const [, repo, at, branch] = J.whereIs('q-one', o)[0].match(/git -C "(.+?)" worktree add "(.+?)" (\S+)/);
+    git(repo, 'worktree', 'add', at, branch); assert.ok(fs.existsSync(path.join(s.w[0], 'a.txt')));
   } finally { scratch.rm(s.root); }
 });

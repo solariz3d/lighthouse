@@ -994,7 +994,7 @@ function apply(p, opts = {}) {
         const busy = usedSince(x);
         if (busy) { skip(x, busy + ' since the plan'); continue; }
         const main = f.mainCheckout || x.main;
-        const branch = git(main, ['for-each-ref', '--points-at', f.head, '--format=%(refname:short)', 'refs/heads']).out.split('\n')[0] || null;
+        const branch = git(x.path, ['branch', '--show-current']).out || git(main, ['for-each-ref', '--points-at', f.head, '--format=%(refname:short)', 'refs/heads']).out.split('\n')[0] || null;
         const facts = { head: f.head, branch, repo: main };
         ledger({ removing_worktree: x.path, ...facts });
         const r = spawnSync('git', ['-C', main, 'worktree', 'remove', x.path], { encoding: 'utf8', timeout: 60000, windowsHide: true });
