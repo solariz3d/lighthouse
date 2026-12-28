@@ -107,6 +107,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `same_shape_elsewhere_2026-11-25.md`: Programs and work with the room's shape, not its surface (librarian on L, 2026-11-25 06:4x)
 - `scratch_pads_compiled_2026-12-24.md`: One night's scratch pads, compiled: what was written again and again, and what should be a bench (2026-12-24)
 - `showroom_idle_cameras_2026-12-13.md`: Idle cameras for the car park Showroom: research (2026-12-13, D)
+- `car_photography_speedhunters_2026-12-28.md`: How Speedhunters and car films shoot a car (librarian, L, 2026-12-28; asked by him 00:48)
 - `showroom_outside_2026-12-14.md`: The Showroom's outside: a rich view through windows for little cost (L365 part 7a, pane C, L, 2026-12-14)
 - `showroom_solarpunk_brutalism_2026-12-13.md`: Showroom: solarpunk brutalism (research, 2026-12-13, D)
 - `speed_racer_ai_cars_siggraph2008.md`: "A.I. Cars for Speed Racer" (SIGGRAPH 2008 talk), saved for the T-180 AI driver

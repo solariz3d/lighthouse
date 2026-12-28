@@ -3,6 +3,7 @@
 
 **HIS, a minute later:** "we do not need to render the whole world for one little pocket bubble"
 
+**CORRECTED 00:5x by his next word: six close outside shots stay, 24 new ones come: `idea_idle_shots_near_and_new_2026-12-28.md`.**
 **My lean: yes.** REPLACES the outside shots coming once in a hundred (`idleshots.js` RARE). Goes with the stutter and the hub's memory (10 GB, `map_small_world_first_2026-12-28.md`), as the FIRST piece there: what is not loaded cannot stutter. After the map's size.
 
 **What he will see:** the hub opens sooner, runs even, takes far less memory; the idle camera stays with the cars and the building; the desert out of the gate looks as it does now. The whole map: in Assetto, and in the builder.
