@@ -29,6 +29,30 @@
       "what": "seconds without a new place after which the idle shots are left",
       "default": "180"
     },
+    "starts": {
+      "what": "not 0: only count this many openings, each on a new folder: does the world come, and if not, what does the browser say and what brings it back",
+      "default": "0"
+    },
+    "stores": {
+      "what": "with starts: the way the program opens its browser, large (drawing inside the browser's process), small (a drawing process of its own), or both by turns",
+      "default": "large"
+    },
+    "until": {
+      "what": "with starts: when an opening counts as good, card (the graphics card answered) or world (the world stands and the intro is over)",
+      "default": "world"
+    },
+    "wait": {
+      "what": "with starts: seconds an opening may take",
+      "default": "60"
+    },
+    "lose": {
+      "what": "with starts: yes takes the card away from the first page on purpose, so that the program's second start is seen to work",
+      "default": "no"
+    },
+    "args": {
+      "what": "with starts: more switches for the browser, such as --disable-gpu for a machine without a card",
+      "default": ""
+    },
     "most": {
       "what": "seconds the whole run may take",
       "default": "2100"
@@ -70,6 +94,17 @@
         "places": "breakers"
       },
       "job": "p-d971-landing-R_2026-12-27.md"
+    },
+    {
+      "id": "count-the-starts",
+      "what": "twelve openings each way on new folders, the drawing inside the browser's process and in one of its own by turns, and how many had the graphics card",
+      "set": {
+        "exe": "t180-track-builder.exe",
+        "starts": "12",
+        "stores": "large,small",
+        "until": "card"
+      },
+      "job": "p-d989-opens-E_2026-12-28.md"
     }
   ]
 }
