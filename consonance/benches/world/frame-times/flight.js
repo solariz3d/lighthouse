@@ -86,17 +86,19 @@ async function fly(page, { root, speed, stall = 0, pace = 0, rate = 'uncapped', 
     const D = window.__desert, half = (f) => (f ? f.r || Math.hypot(f.w, f.d) / 2 : 0), wait = () => new Promise((r) => requestAnimationFrame(r)), N = ps.length;
     const pose = (metres) => { const s = Math.min(N - 1.001, Math.max(0, metres / m)), i = Math.floor(s), u = s - i, mix = (k) => ps[Math.min(N - 2, k)].map((v, j) => v + (ps[Math.min(N - 1, k + 1)][j] - v) * u), a = mix(i), k = Math.min(i, N - 10), p = mix(k), q = mix(k + 8), v = [q[0] - p[0], q[1] - p[1] - m * 0.8, q[2] - p[2]], l = Math.hypot(...v); return { pos: a, dir: v.map((x) => x / l), fov: 50 }; };
     const areas = () => { const i = D && D.areas && D.areas.info && D.areas.info(); return Object.entries((i && i.areas) || {}); };
+    // the idle cameras choose near and far by a standing eye: they are ended before a pass, and kept from beginning in it, as a hand on the keys does
+    let idled = 0; const awake = () => { const I = window.__W && window.__W.idle; if (!I) return; if (I.state().state === 'run') idled++; I.input(); };
     let held = 0;   // one hold at a time: a new one, or 0, ends the one before
     window.__flight = { pace: (ms) => { const mine = ++held; let due = 0; const tick = () => { if (mine !== held) return; while (performance.now() < due); due = performance.now() + ms; requestAnimationFrame(tick); }; if (ms) requestAnimationFrame(tick); },
-      start: async () => { window.__still = { pose: pose(0), ev: 0 }; for (let k = 0; k < 30; k++) await wait(); if (D && D.areas && D.areas.settled) await D.areas.settled(); await new Promise((r) => setTimeout(r, 1500)); return areas().filter(([, a]) => a.near).map(([n]) => n); },
+      start: async () => { awake(); await new Promise((r) => setTimeout(r, 1500)); window.__still = { pose: pose(0), ev: 0 }; for (let k = 0; k < 30; k++) await wait(); if (D && D.areas && D.areas.settled) await D.areas.settled(); await new Promise((r) => setTimeout(r, 1500)); return areas().filter(([, a]) => a.near).map(([n]) => n); },
       pass: async (speed, stall) => { const long = [], eye = typeof PerformanceObserver === 'function' && (PerformanceObserver.supportedEntryTypes || []).includes('long-animation-frame') ? new PerformanceObserver((l) => { for (const e of l.getEntries()) long.push({ start: e.startTime, ms: e.duration, scripts: e.scripts.map((q) => ({ file: (q.sourceURL || '').replace(/^.*\/app\//, '').replace(/\?.*$/, ''), fn: q.sourceFunctionName, by: q.invoker, ms: q.duration })) }); }) : null; if (eye) eye.observe({ type: 'long-animation-frame' });
-        const frames = [], reached = new Set(), names = new Set(), t0 = await wait(), all = N * m / speed * 1000; let was = t0, planted = !stall;
-        for (;;) { const t = await wait(), gone = t - t0, list = areas(), log = window.__nearLog || [], asked = new Set(); for (const [n, what] of log) if (what === 'asked') asked.add(n); else asked.delete(n);
+        const frames = [], reached = new Set(), names = new Set(), t0 = await wait(), all = N * m / speed * 1000; let was = t0, planted = !stall, woke = t0; idled = 0;
+        for (;;) { const t = await wait(), gone = t - t0, list = areas(); if (t - woke > 500) { woke = t; awake(); } const log = window.__nearLog || [], asked = new Set(); for (const [n, what] of log) if (what === 'asked') asked.add(n); else asked.delete(n);
           let by = 'the open land', best = Infinity; const near = []; for (const [n, a] of list) { names.add(n); const P = plan[n]; if (!P || !Number.isFinite(a.dist)) continue; const edge = a.dist - half(P.footprint); if (edge < best) { best = edge; by = n; } if (a.side === 'near' || (a.side === null && a.dist < P.swap)) { near.push(n); reached.add(n); } }
           frames.push({ ms: t - was, end: t, at: gone / 1000, near, built: [...asked], by }); was = t; if (gone >= all) break; window.__still = { pose: pose(gone / 1000 * speed), ev: 0 };
           if (!planted && gone > all / 2) { planted = true; const s = performance.now(); while (performance.now() - s < stall); } }
         if (eye) { await new Promise((r) => setTimeout(r, 300)); eye.disconnect(); }
-        return { frames, records: eye ? long : null, reached: [...reached], missed: [...names].filter((n) => !reached.has(n)), log: (window.__nearLog || []).map(([n, what, at]) => [n, what, +((at - t0) / 1000).toFixed(1)]) }; } }; }, places, step);
+        return { frames, idled, records: eye ? long : null, reached: [...reached], missed: [...names].filter((n) => !reached.has(n)), log: (window.__nearLog || []).map(([n, what, at]) => [n, what, +((at - t0) / 1000).toFixed(1)]) }; } }; }, places, step);
   const out = { km: +(places.length * step / 1000).toFixed(1), speed, seconds: Math.round(seconds), pace, rate, passes: [] };
   await page.evaluate((ms) => window.__flight.pace(ms), pace);
   for (const k of [1, 2]) { await setPhase('rest'); const already = await page.evaluate(() => window.__flight.start()); await setPhase('flight' + k);
@@ -118,6 +120,7 @@ function text(f) {
   l.push('  THE TWO PASSES: ' + f.says); return l;
 }
 /** what of the flight is over the bar. p95: ms for the second pass, 0 for no bar */
-const over = (f, p95) => f.passes.flatMap((p, i) => [p.over ? `flight, ${i ? 'second' : 'first'} pass: ${p.over} frames over ${OVER[1]} ms` : '', i && p95 && p.p95 > p95 ? `flight, second pass: its p95 is ${p.p95} ms, over ${p95}` : '']).filter(Boolean);
+// (void: a flight that chose its near versions from one spot says nothing about flying)
+const over = (f, p95) => f.passes.flatMap((p, i) => [p.idled ? `flight, ${i ? 'second' : 'first'} pass: VOID, the idle cameras ran` : '', p.each && p.each.length > 100 && new Set(p.each.map((q) => q.by)).size < 2 ? `flight, ${i ? 'second' : 'first'} pass: VOID, the nearest place never changed` : '', p.over ? `flight, ${i ? 'second' : 'first'} pass: ${p.over} frames over ${OVER[1]} ms` : '', i && p95 && p.p95 > p95 ? `flight, second pass: its p95 is ${p.p95} ms, over ${p95}` : '']).filter(Boolean);
 
 module.exports = { fly, rateOf, figures, doing, doneIn, PIPES, verdict, text, over, path, lifted, LINE, PATCHES };
