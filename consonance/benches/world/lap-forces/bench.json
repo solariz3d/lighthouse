@@ -1,0 +1,33 @@
+{
+  "use_when": "A recorded lap, his or our driver's: who turns the car, the road or the driver; how far in is the nose, is the foot down, how high on the bank does it ride?",
+  "words": [
+    "replay telemetry of a lap: sideways g, load, speed kept or scrubbed",
+    "the geodesic, the least-steer line, how near a driver is to it",
+    "set our driver's lap beside his on the same track",
+    "bank of the road from its middle to its edge, cross-section of a track",
+    "foot flat in the corners, nose into the turn, slip angle"
+  ],
+  "inputs": {
+    "replay": { "what": "an Assetto recording, or several with commas, one table each; only read", "required": true, "like": "lap.acreplay" },
+    "reader": { "what": "the reader of recordings, from blackbox's ui folder", "required": true, "like": "acreplay.js" },
+    "car": { "what": "which car of the recording: 0 the player, 1 the first opponent; pedals are only recorded for 0", "default": "0" },
+    "bands": { "what": "the table's rows: sideways pull in g, with commas", "default": "0,2,5,9,14,100" },
+    "slow": { "what": "km/h under which a moment is left out", "default": "144" },
+    "places": { "what": "how many of the hardest places are listed", "default": "6" },
+    "track": { "what": "the track's folder or .kn5, only read: then the road is cut across under the car all along", "default": "" },
+    "track-reader": { "what": "with track: the reader of kn5 files, from the T-180 checkout's tools folder", "default": "" },
+    "road": { "what": "with track: a pattern, the names of the meshes one drives on", "default": "^\\d+(ROAD|ASPHALT|TARMAC|CONCRETE)" }
+  },
+  "out": "forces.txt. For each recording: the road's part of all the turning; for each band of sideways pull the speed, the nose, and with pedals recorded the share of the time the foot is flat or on the brake and what the speed then does; the hardest places; with a track, the bank at the high edge, in the middle and under the car.",
+  "reset": "Nothing is kept; the recordings and the track are only read.",
+  "notes": [
+    "The pull is worked out from the car's path, smoothed over 0.2 s: short knocks are flattened.",
+    "Speed change is with hills taken out; gear and boost are not held apart.",
+    "The recording and the track must be the same version of the track, or the cut finds no road."
+  ],
+  "variations": [
+    { "id": "one-lap", "what": "who does the turning on one lap", "set": { "replay": "lap.acreplay", "reader": "acreplay.js" }, "job": "his_line_the_road_and_the_foot_2026-12-28.md" },
+    { "id": "beside-him", "what": "two laps on one track, his and the driver's", "set": { "replay": "his.acreplay,ours.acreplay", "reader": "acreplay.js" }, "job": "his_line_the_road_and_the_foot_2026-12-28.md" },
+    { "id": "how-high", "what": "with the road's own shape: the bank to its edge and where the car rides", "set": { "replay": "lap.acreplay", "reader": "acreplay.js", "track": "track", "track-reader": "kn5.cjs" }, "job": "his_line_the_road_and_the_foot_2026-12-28.md" }
+  ]
+}
