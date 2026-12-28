@@ -19,3 +19,5 @@ READ FIRST: `loop/change_builder_flies_and_needs_all_2026-12-26.md` (the same wi
 
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** the figures are green and he still feels a hitch when he flies.
+
+- **HIS, 2026-12-28 06:37:** "yes for the hub itself, but see when we put the world into track builder, that is when it needs to crank into over time to work good and be optimized on the grand scale of the map". So three jobs, three ways to be light: the hub keeps only what is seen from it; the game gets the packed map; **the builder carries all of it, and is where L412's savings are owed next** (the land's lighter cut, faces nobody can see, pictures packed on the card). Mine: near him whole, far off light, and what comes in is brought before he gets there, by where he is flying to. The lighter near and far shapes the map's writer makes could be the builder's too, made once: untried.
