@@ -4,7 +4,7 @@
 
 ## State
 - **One lap ran, L412, the smaller map in Assetto.** Code on both mains (T-180 `04bf27fc`), the map in his game on L since 06:46: 15.34 -> 7.19 GB, on the drive 15.25 -> 3.47. His, on seeing it in: "Holy shit this is awesome!" Not driven, not timed, not checked whole.
-- **L412 stays OPEN** for three checks: drawn against hit, put-back, six pictures. They wait for L, where both maps and Harmonia's folders lie (`handback/p-l412-landing-R_2026-12-28.md` §3 and §8). Do not close it on D and do not write a second map to check it there.
+- **L412 stays OPEN** for three checks: drawn against hit, put-back, six pictures. **D can run them** (mended 07:4x): the new map is on the private page, the old one is written from T-180 `77b2557a`; how, in the librarian's page, "L412's long checks". Order and what is known: `handback/p-l412-landing-R_2026-12-28.md` §3; its head and §8 still say L only, that is older. Its scripts name L's folders, so set D's own paths first. A fault found in an old map written anew on D is checked for being the old map's before the new one is blamed.
 - **5 GB is settled, not open:** his 01:21, one full map PACKED on the drive; about 7 GB unpacked is accepted (`loop/update_l412_loading_time_2026-12-28.md`). Loading must be shorter than before: never timed on L.
 - Nothing runs, no seat holds a packet. All six builders' branches of tonight are in T-180's main; their hand-backs are on lighthouse main as `handback/p-l412-*`.
 - `lib-hub-tonight-2` is the one branch of tonight GitHub lacks, on purpose: his songs. It is on the private page.
