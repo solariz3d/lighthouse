@@ -1,4 +1,1 @@
-{ "parts": [
-  { "name": "all", "track": "try/t180b_stand_trial", "stops": "try/stops.json", "hour": 15, "settle": 2, "watch": 3, "load-limit": 180 },
-  { "name": "without-the-games-own", "track": "try_plain/t180b_stand_trial", "stops": "try_plain/stops.json", "hour": 15, "settle": 2, "watch": 3, "load-limit": 180, "unless-opened": "all" }
-] }
+{ "parts": [ { "name": "all", "track": "try/t180b_stand_trial", "stops": "try/stops.json", "hour": 15, "settle": 2, "watch": 3, "load-limit": 180 } ] }

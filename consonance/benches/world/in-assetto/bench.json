@@ -38,6 +38,8 @@
     "load-limit": { "what": "seconds to the first picture before it counts as hung and is closed", "default": "360" },
     "tour-limit": { "what": "seconds from the first picture to the end", "default": "300" },
     "visit-limit": { "what": "minutes for a whole list, at most 85, for a hold on the machine lapses after 90. A list that could take longer with every limit reached is refused", "default": "60" },
+    "tries": { "what": "how often a folder is opened at most when the game ends by itself within seconds. 1: one opening and never a second", "default": "3" },
+    "stop-file": { "what": "a file that is the way to say no: if it is there, nothing is opened; if it comes while the game is open, the game is closed, all is put back, and the rest of a list is not opened" },
     "sheet": { "what": "the name of the page a list's results go on", "default": "sheet" },
     "steam": { "what": "no: do not ask that Steam is running (a pretend game needs none)", "default": "yes", "values": ["yes", "no"] }
   },

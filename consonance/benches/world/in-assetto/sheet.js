@@ -2,7 +2,7 @@
 /* sheet.js: what a visit found, as lines to read. No game: what visit() returned and the logs in, text out. */
 const { mostOf } = require('./memory.js'), { limitOf } = require('./load.js'), { clock } = require('./page.js');
 const n = (v, d = 1) => (Number.isFinite(v) ? v.toFixed(d) : '?'), col = (v, w) => String(v).padStart(w);
-const HOW = { whole: 'the tour was gone through', hang: 'IT HUNG: no picture stood within the time given, and it was closed', closed: 'THE GAME CLOSED before the tour was over', byhand: 'the game was closed by hand before the tour was over', late: 'the time of the whole visit was over, and it was closed', stopped: 'the tour took too long and was stopped', quick: 'the game ended by itself within seconds' };
+const HOW = { whole: 'the tour was gone through', hang: 'IT HUNG: no picture stood within the time given, and it was closed', closed: 'THE GAME CLOSED before the tour was over', byhand: 'the game was closed by hand before the tour was over', late: 'the time of the whole visit was over, and it was closed', stopped: 'the tour took too long and was stopped', quick: 'the game ended by itself within seconds', off: 'IT WAS CALLED OFF, and the game was closed' };
 
 /** the log's lines that say something went wrong or name the track, alike ones once, at most `most` */
 function tellingLines(text, track, most = 25) {
