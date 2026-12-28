@@ -18,6 +18,14 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d988-landin
 5. The tests of what changed, once; the full suite once, this being the batch. A run by the clock has a limit, and the older version is run only for a file that is red on ours. Scan, songs check, push of T-180 main and the records.
 6. `call_librarian`.
 
+## Amended by the chair, 17:4x: the landing does not wait for the visit to the game
+His screen has been locked since 14:08 at the latest and Steam is off, so Echo's visit is OWED and comes after your landing, on the same files (`Z:/consonance/e-d989/visit.sh`, `visit1.json`, `visit2.json`; nothing in `Z:/consonance/{b,c,e}-d989` is removed). What changes for you:
+- **Nobody has seen the new map in the game, and no frame rate is known.** Say that to him in those words, in place of "the frames there", so that he does not take the figures of 27 December for this map's. The two graphics profiles are not timed either.
+- **Point 3, the map, goes in from a package** (`tools/world-package.cjs`), so that the hub may lay a newer one over it later (`handback/p-d989-laying-C`, 5). The hub's laying refuses a folder that was copied in by hand, and today's was: with the game shut, first MOVE today's folder aside under a name of its own on the same drive, check it is whole, then lay the new one in. If the laying fails, move the old one back. Nothing is deleted; no folder of the older ones is touched. The first real public package stays his word: this one goes nowhere but his own PC.
+- **From Echo's `opens`:** a dozen openings of the built hub, and the button "try again" pressed once: neither was done (1 of 12). Commands in its hand-back. The line that takes the intro off the message was never built before you.
+- **From Echo's `minute`:** the shared allowance is out; the first minute is no more even than before. Alpha's branch now fetches roadsides in flight and nobody took its frame times: your first minute on the joined build is the first look at both, a flight along a road in it.
+- **From Bravo's `write`:** two platforms are drawn and no longer hit (cave, 20 m up, 119 m2; solar farm, 6 m up, 57 m2), cause not found; one wheel's width beside the road north floats 19 cm. For him in one line; not yours to mend.
+
 **For him, one line each:** what he will see in the hub; does it open every time; memory and card before and after; what he will see in the game; the frames there, bare and with each profile, worst place named; what is not met.
 **Wrong if** the sixth song is gone after the install, a song is on anything pushed, the hub is over 4 GB or the game under 300 and nobody says so, or a wheel floats in the map that was laid in.
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/collation_d988_landing_2026-12-28.md · C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d988-landing-R_2026-12-28.md

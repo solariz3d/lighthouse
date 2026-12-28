@@ -31,6 +31,11 @@ Bravo and Charlie have one visit ready, `Z:/consonance/c-d989/visit/both.json` (
 - From it come: the "before" of today's map, the road's height from the seat and beside a tyre, and each look's ms and its picture off and on.
 - What it shows to be wrong is named by part, so that Bravo writes that part alone again before the map is laid in.
 
+## Amended by the chair, 17:4x: hand on without the visit
+He has been away since 14:08 at the latest. The landing goes first, the visit after it. Hand on GREEN with "VISIT OWED" as the first line after BRIEF, and:
+- how a stranger runs it: the rehearsal, both lists, what is looked at between them, what is written where afterwards. Its files stay where they are.
+- `graphics_profiles.json` keeps its values with `ms` null, and the page says in plain words that they are not yet timed on this map. No figure is made up.
+
 ## How to work
 - **Yours:** the bench `world/in-assetto` and the profiles' data file.
 - **Opening the game takes his screen, so he is told first.** Have the visit whole and rehearsed (`open` no, then plan), then `raise_pull`: "visit ready", how many minutes, how many openings. Go when the answer comes; work on meanwhile. Never while he plays or his hub is open. Bench `world/in-assetto`, which puts everything of his back; `heavy-run` with `--exclusive --timing`; every part with a time limit.
