@@ -1,0 +1,58 @@
+'use strict';
+// A stop with acts: what is refused, and the app itself played in Lua over a made-up game, so that a slip in it is not first seen with the game open.
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs'), path = require('path'), scratch = require('../../../tools/scratch.js');
+const { stopsOf } = require('./run.js'), { script } = require('./app.js'), { linesOf } = require('./sheet.js');
+const read = (acts, more = {}) => { const f = path.join(scratch.mkdtemp('in-assetto-acts-'), 's.json'); fs.writeFileSync(f, JSON.stringify([{ name: 'a', acts, ...more }])); return () => stopsOf(f); };
+
+// Lua is wasmoon, found in the scratch folder as the bench track-script finds it
+function lua() {
+  const root = scratch.scratchRoot(), at = process.env.CONSONANCE_WASMOON ? [process.env.CONSONANCE_WASMOON] : fs.readdirSync(root).map((d) => path.join(root, d, 'node_modules', 'wasmoon')), hit = at.find((p) => fs.existsSync(path.join(p, 'package.json')));
+  assert.ok(hit, 'wasmoon was not found under ' + root); return new (require(hit).LuaFactory)().createEngine();
+}
+// a game that keeps what it was told: M sends the car to 500, 7, 0, looking to +x; the way it is given is the tail's
+const GAME = `
+local V = {} V.__index = V V.__sub = function(a, b) return vec3(a.x - b.x, a.y - b.y, a.z - b.z) end
+function V:normalize() return self end function V:length() return math.sqrt(self.x ^ 2 + self.y ^ 2 + self.z ^ 2) end
+function vec3(x, y, z) return setmetatable({ x = x or 0, y = y or 0, z = z or 0 }, V) end
+SAID, SAVED, FRONT, LEAVE, NOW = {}, {}, true, true, 0
+local function tell(...) SAID[#SAID + 1] = table.concat({ ... }, ' ') end
+CAR = { position = vec3(0, 5, 0), look = vec3(0, 0, 1), speedKmh = 0, fuel = 30, maxFuel = 60 }
+sim = { frame = 9, isInMainMenu = false, timeTotalSeconds = 43200, lightDirection = vec3(0, -1, 0), dayOfYear = 80, isWeatherFXActive = true, fps = 60, cameraClipFar = 20000 }
+setmetatable(sim, { __index = function(_, k) if k == 'isWindowForeground' then return FRONT end end })
+os.preciseClock = function() return NOW end os.time = function() return math.floor(NOW) end math.pow = math.pow or function(a, b) return a ^ b end
+JSON = { stringify = function(t) return t end } io.save = function(name, t) SAVED[name:match('[^/]+$')] = t end
+ui = { KeyIndex = { M = 77, Return = 13 } }
+ac = { getSim = function() return sim end, dirname = function() return '.' end, log = function() end, getCar = function() return CAR end, setAudioVolume = function() end, overrideCameraClipPlanes = function() end, setAppsHidden = function() end, ScreenshotFormat = { JPG = 1 }, shutdownAssettoCorsa = function() tell('closed') end,
+  makeScreenshot = function(name, _, back) tell('picture', name:match('[^/]+$')) back() end,
+  sendKeyboardButtonEvent = function(k, down) tell('key', k, tostring(down)) if FRONT and k == 77 and down then CAR.position = vec3(500, 7, 0) CAR.look = vec3(1, 0, 0) end end }
+physics = { allowed = function() return LEAVE end, setGentleStop = function() end, setCarVelocity = function() end, setCarFuel = function(_, l) CAR.fuel = l end, setCarPosition = function(_, p, d) CAR.position = p CAR.look = vec3(-d.x, 0, -d.z) end }
+script = {}
+`;
+async function play(acts, before = '') {
+  const L = await lua(); try {
+    await L.doString(GAME + before); await L.doString(script({ stops: [{ name: 'a', acts }, { name: 'after' }], settle: 0.1, watch: 0.1, limit: 200, hour: 12, far: 20000 }));
+    return JSON.parse(await L.doString(`for _ = 1, 60000 do NOW = NOW + 0.01 script.update() if SAVED['done.json'] then break end end
+      local function j(v) if type(v) == 'table' then local l = {} if #v > 0 or next(v) == nil then for i, w in ipairs(v) do l[i] = j(w) end return '[' .. table.concat(l, ',') .. ']' end for k, w in pairs(v) do l[#l + 1] = string.format('%q', k) .. ':' .. j(w) end return '{' .. table.concat(l, ',') .. '}' end
+        if type(v) == 'string' then return '"' .. v:gsub('[\\\\"]', '\\\\%0'):gsub('%c', ' ') .. '"' end if type(v) == 'number' and v ~= v then return 'null' end return tostring(v) end
+      return j({ said = SAID, tour = SAVED['done.json'] or { why = 'never done' } })`));
+  } finally { L.global.close(); }
+}
+const linesFor = (tour) => linesOf({ track: 't180b_x', bytes: 1, hour: 12, runs: [{ how: 'whole', load: 1, tour }], back: { ok: true, files: 1, read: 1, restored: [], moved: [] } }).join('\n');
+
+test('a car that is put, filled and read back is where it belongs, its nose the way it was asked', async () => {
+  const { tour } = await play([{ put: [10, 5, 20], nose: [0, 1] }, { fuel: 6 }, { read: 'there', at: [10, 5, 20], nose: [0, 1] }]); assert.strictEqual(tour.why, 'whole', JSON.stringify(tour)); assert.deepStrictEqual(tour.notes, []);
+  const r = tour.stops[0].acts[2]; assert.ok(r.off < 0.01 && r.turned < 0.5, JSON.stringify(r)); assert.strictEqual(r.fuel, 6); assert.match(linesFor(tour), /read there .*0\.0 m from where it belongs, turned 0 degrees from it; 0\.0 km\/h; 6\.0 of 60 litres/);
+});
+test('a key goes down and up again, and a car the script moved far does not end the tour', async () => {
+  const { said, tour } = await play([{ key: 'M' }, { picture: 'menu' }, { read: 'moved', at: [500, 7, 0], nose: [0, 1] }]); assert.deepStrictEqual(said.slice(0, 3), ['key 77 true', 'key 77 false', 'picture a-menu.jpg']); assert.strictEqual(tour.why, 'whole'); assert.deepStrictEqual(tour.stops.map((s) => s.name), ['a', 'after']);
+  assert.ok(Math.abs(tour.stops[0].acts[2].turned - 90) < 0.5, 'a car that looks across is told from one that looks along');
+});
+test('a key pressed while the game is not in front is said, not taken for pressed', async () => { const { tour } = await play([{ key: 'M' }], 'FRONT = false\n'); assert.match(linesFor(tour), /key M .*NOT IN FRONT/); });
+test('a key the kit does not have is said', async () => { const { said, tour } = await play([{ key: 'Nokey' }]); assert.ok(!said.some((s) => s.startsWith('key'))); assert.match(linesFor(tour), /NO KEY OF THAT NAME/); });
+test('without leave the car is not put, and that is said', async () => { const { tour } = await play([{ put: [1, 2, 3], nose: [1, 0] }], 'LEAVE = false\n'); assert.match(linesFor(tour), /put .*NO LEAVE/); });
+test('steps that say nothing, two things, or a crooked nose are refused before the game is opened', () => {
+  for (const [acts, re] of [[[], /list of steps/], [[{}], /a step is one of/], [[{ wait: 1, key: 'M' }], /a step is one of/], [[{ key: 'M"' }], /KeyIndex/], [[{ put: [1, 2], nose: [1, 0] }], /three numbers/], [[{ put: [1, 2, 3], nose: [3, 0] }], /one long/], [[{ put: [1, 2, 3] }], /nose/], [[{ wait: 0 }], /60 at most/], [[{ picture: 'x' }, { picture: 'x' }], /twice/], [[{ wait: 1, at: [0, 0, 0] }], /not known beside/]]) assert.throws(read(acts), re, JSON.stringify(acts));
+  assert.throws(read([{ wait: 1 }], { car: [0, 0, 0] }), /no way and no car/); assert.strictEqual(read([{ key: 'M' }, { wait: 1 }, { read: 'r' }])().length, 1);
+});

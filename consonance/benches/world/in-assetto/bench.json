@@ -4,6 +4,7 @@
     "run a track in Assetto Corsa and read the frame time",
     "open our world or track in the game and take pictures from the air",
     "launch acs unattended, close it, and put every settings file back",
+    "does a track's own script work in the game: press its key, see the car moved and filled",
     "does the game switch near and far versions of a mesh, does the car shake far from the middle",
     "an unfinished visit: put his settings back",
     "several track folders in one visit to the game, one after the other",
@@ -12,7 +13,7 @@
   ],
   "inputs": {
     "track": { "what": "the track folder, named t180b_ and small letters, with its models, its surfaces and its listing for the game; it is copied in and taken out again" },
-    "stops": { "what": "a JSON list, gone through in order: name; eye and look (metres; none: the driver's own view); fov; car (where the car is put, and its trembling measured); hide, show (lists of mesh filters); paint (list of what, find, rgb over 1 for glow); hour (noon or night: only gone to at that hour); again (seconds to a second picture, for what moves) A stop with a way ([[x, y, z], ...], speed in metres a second, ahead in metres) is gone along by the camera, second by second on the sheet; clock: an hour the game is moved to there; groups ([{ name, of: [names of pieces, ? stands for any end] }], each: seconds): what a frame is shorter by without each; a group's how: hide, or cubemap (out of the reflections alone), or secondary (out of the mirrors alone); facing: which way the car that is put looks; calm: true, its trembling is not measured; shadeless: mesh filters whose shadows are taken away from this stop on, not given back; bare: true, last of all: shadows, reflections and mirrors taken off" },
+    "stops": { "what": "a JSON list, gone through in order: name; eye and look (metres; none: the driver's own view); fov; car (where the car is put, and its trembling measured); hide, show (lists of mesh filters); paint (list of what, find, rgb over 1 for glow); hour (noon or night: only gone to at that hour); again (seconds to a second picture, for what moves) A stop with a way ([[x, y, z], ...], speed in metres a second, ahead in metres) is gone along by the camera, second by second on the sheet; clock: an hour the game is moved to there; groups ([{ name, of: [names of pieces, ? stands for any end] }], each: seconds): what a frame is shorter by without each; a group's how: hide, or cubemap (out of the reflections alone), or secondary (out of the mirrors alone); facing: which way the car that is put looks; calm: true, its trembling is not measured; shadeless: mesh filters whose shadows are taken away from this stop on, not given back; acts: what is done there step by step, as the one at the wheel would, a list of { wait: s }, { key: a name of the kit's ui.KeyIndex }, { put: [x, y, z], nose: [x, z] }, { fuel: litres }, { read: name, at, nose: how far the car is from there } and { picture: name }; bare: true, last of all: shadows, reflections and mirrors taken off" },
     "list": { "what": "instead of track and stops: a JSON file { \"parts\": [...] }, gone through in order. A part: name, track, stops (paths from the list's folder), hour, unless-opened (an earlier part: only opened if that one never showed a picture), and any of car, skin, weather, style, filter, date, far, settle, watch, twice, load-limit, tour-limit (without it: by its stops)" },
     "hour": { "what": "the hour of the day in the game, 0 to 24", "default": "12" },
     "open": { "what": "no: everything but the opening, to try the rest. plan, for a list: say how long it takes and what is wrong with it, and touch nothing", "default": "yes", "values": ["yes", "no", "plan"] },
@@ -55,6 +56,7 @@
     { "id": "put-back", "what": "a visit that was stopped half way is ended", "set": { "put-back": "yes" }, "job": "p-d896-first-P_2026-12-26.md" },
     { "id": "a-list", "what": "several folders, each with its stops and its hour, in one visit", "set": { "list": "visit.json" }, "job": "p-d906-visit-P_2026-12-26.md" },
     { "id": "second-opening", "what": "a track the patch streams: timed at its second opening", "set": { "track": "t180b_world", "stops": "stops", "twice": "yes" }, "job": "p-d907-dressed-P_2026-12-26.md" },
+    { "id": "a-script", "what": "a track's own script tried by its keys, and its list looked for at a second opening", "set": { "list": "visit.json" }, "job": "p-d984-world-A_2026-12-27.md" },
     { "id": "the-plan", "what": "how long a list takes, and what is wrong with it, with nothing touched", "set": { "list": "visit.json", "open": "plan" }, "job": "p-d906-visit-P_2026-12-26.md" }
   ]
 }

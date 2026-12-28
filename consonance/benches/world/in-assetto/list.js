@@ -10,7 +10,7 @@ const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', '
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const lengthOf = (w) => w.reduce((n, p, i) => (i ? n + Math.hypot(...p.map((v, k) => v - w[i - 1][k])) : 0), 0);
-const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0);   // a moving pass, the groups, the passes (app.js)
+const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0) + (x.acts || []).reduce((n, a) => n + (a.wait || (a.key ? 0.24 : a.put ? 0.5 : a.fuel ? 0.2 : a.picture ? PICTURE : 0)), 0);   // a moving pass, the groups, the passes (app.js)
 const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + ownOf(s, x) + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE + (x.again ? x.again + PICTURE : 0), 0);
 /** { copy, tour, least, most } in seconds: least has no loading in it, for nobody knows that beforehand; most is every limit reached */
 function timeOf(s) { const tour = tourOf(s), first = s.twice ? tourOf({ ...s, stops: s.stops.slice(0, 1) }) : 0, again = s.twice ? 2 : 1, least = KEEP + s.bytes / COPY + tour + first + again * CLOSE / 2; return { copy: s.bytes / COPY, tour: tour + first, least, loads: again, most: KEEP + s.bytes / COPY_SLOW + again * ((TRIES - 1) * QUICK + s.loadLimit + CLOSE) + s.tourLimit + (s.twice ? first + 60 : 0) }; }
