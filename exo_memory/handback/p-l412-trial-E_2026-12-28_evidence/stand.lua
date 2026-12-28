@@ -4,7 +4,7 @@ local clock, sim, born = os.preciseClock, ac.getSim(), os.preciseClock()
 local function say(text) ac.log('t180b_stand_trial: ' .. text) end
 local function try(what, act) local ok, err = pcall(act); if not ok then say('FAILED ' .. what .. ': ' .. tostring(err)) end; return ok end
 local world = ac.findNodes('trackRoot:yes')
-local WRITTEN = { 'W_plant_1000_?', 'W_plant_10000_?', 'W_pump_300_?', 'W_pump_3000_?', 'I_PLANT', 'I_PUMP' }
+local WRITTEN = { 'W_plant_1000_?', 'W_plant_10000_?', 'W_pump_300_?', 'W_real_bush_?', 'W_real_pump_?', 'I_PLANT', 'I_PUMP' }
 local OF = { plant_1000 = 'plant', plant_10000 = 'plant', pump_300 = 'pump', pump_3000 = 'pump' }
 
 -- a field's list: how many squares, how many stand in each, then x, y, z, yaw, size of every one. The kit's own cast first, by hand if that is not to be had
@@ -54,6 +54,40 @@ local function made(root, field)
   local all = (clock() - t0) * 1000; say(string.format('made of %s: %d meshes, %d points, %d triangles in %.1f ms: %.1f the shape, %.1f the list, %.1f handed to the game, %.1f the rest', field, n, points, faces, all, open, read, given, all - open - read - given))
 end
 
+-- the builders' own shapes and lists (real.js says how a list lies): every distance a mesh of its own, each square, all that wear one thing welded into one. BUDGET: seconds after which it stops and says how far it came
+local BUDGET, switched = 20, nil
+local function real(root, field)
+  local t0 = clock(); local own, meshes, at = root:createNode('T180B_SHAPE', false), {}, numbers(io.load(ac.dirname() .. '/stand/' .. field .. '.list')); own:loadKN5('stand/' .. field .. '.kn5'); own:setVisible(false); local opened = (clock() - t0) * 1000
+  local o, shapes = 1, {}; for s = 1, at(0) do local parts = {}; local n = at(o); o = o + 1; for k = 1, n do parts[k] = { from = at(o), to = at(o + 1), shade = at(o + 2) == 1, name = string.format('SHAPE_%04d_%d_%d', s - 1, math.floor(at(o + 3) / 10), at(o + 3) % 10), key = at(o) .. ',' .. at(o + 1) .. ',' .. at(o + 4) }; o = o + 5 end; shapes[s] = parts end
+  local squares, total = {}, 0; local n = at(o); o = o + 1; for q = 1, n do local s = { x = at(o), z = at(o + 1), runs = {} }; local r = at(o + 2); o = o + 3; for k = 1, r do s.runs[k] = { at(o) + 1, at(o + 1) }; total = total + at(o + 1); o = o + 2 end; squares[q] = s end
+  -- by their names, in one go: the game may list them in another order than the file
+  local all, named = own:findMeshes('?'), {}; for i = 1, #all do local m = all:at(i); named[m:name()] = m end
+  for s = 1, #shapes do for _, p in ipairs(shapes[s]) do local m = named[p.name]; if not m then error('no mesh ' .. p.name) end; p.m = m; local V, I = m:getVertices(), m:getIndices(); p.V, p.I, p.nv, p.ni, p.sv, p.si = V, I, V:size(), I:size(), V.raw, I.raw end end
+  local read = (clock() - t0) * 1000 - opened; local stood, points, faces, given, made, row, done = 0, 0, 0, 0, 0, o, 0; switched = {}
+  for _, s in ipairs(squares) do
+    if clock() - t0 > BUDGET then break end
+    local open, list = {}, {}
+    for _, run in ipairs(s.runs) do for k = 1, run[2] do for _, p in ipairs(shapes[run[1]]) do local w = open[p.key]; if not w or w.nv + p.nv > 60000 then w = { nv = 0, ni = 0, p = p }; open[p.key] = w; list[#list + 1] = w end; w[#w + 1] = p; w[#w + 1] = row; w.nv, w.ni = w.nv + p.nv, w.ni + p.ni end; row = row + 13; stood = stood + 1 end end
+    for _, w in ipairs(list) do
+      local vb, ib = ac.VertexBuffer(w.nv), ac.IndicesBuffer(w.ni); local dv, di, v, x = vb.raw, ib.raw, 0, 0
+      for e = 1, #w, 2 do
+        local p, r = w[e], w[e + 1]; local px, py, pz, a, b, c, d, sx, sy, sz, pu, pv = at(r), at(r + 1), at(r + 2), at(r + 3), at(r + 4), at(r + 5), at(r + 6), at(r + 7), at(r + 8), at(r + 9), at(r + 11), at(r + 12)
+        local r0, r1, r2, r3, r4, r5, r6, r7, r8 = 1 - 2 * (b * b + c * c), 2 * (a * b - c * d), 2 * (a * c + b * d), 2 * (a * b + c * d), 1 - 2 * (a * a + c * c), 2 * (b * c - a * d), 2 * (a * c - b * d), 2 * (b * c + a * d), 1 - 2 * (a * a + b * b)
+        local sv, si = p.sv, p.si
+        for q = 0, p.nv - 1 do local f, g = sv[q], dv[v + q]; local fp, fn = f.pos, f.normal; local x1, y1, z1, nx, ny, nz = fp.x * sx, fp.y * sy, fp.z * sz, fn.x / sx, fn.y / sy, fn.z / sz
+          g.pos:set(px + r0 * x1 + r1 * y1 + r2 * z1, py + r3 * x1 + r4 * y1 + r5 * z1, pz + r6 * x1 + r7 * y1 + r8 * z1); local mx, my, mz = r0 * nx + r1 * ny + r2 * nz, r3 * nx + r4 * ny + r5 * nz, r6 * nx + r7 * ny + r8 * nz; local len = math.max(1e-9, math.sqrt(mx * mx + my * my + mz * mz)); g.normal:set(mx / len, my / len, mz / len); g.uv:set(f.uv); g.uv.x, g.uv.y = g.uv.x + pu, g.uv.y - pv end
+        for q = 0, p.ni - 1 do di[x + q] = si[q] + v end; v, x = v + p.nv, x + p.ni
+      end
+      local t = clock(); made = made + 1; local mesh = root:createMesh('T180B_REAL_' .. made, 'T180B_MADE', vb, ib, false, true); if not mesh then error('no mesh came back') end; mesh:assignMaterialFrom(w.p.m, 1); mesh:setShadows(w.p.shade); given = given + (clock() - t) * 1000; points, faces = points + w.nv, faces + w.ni / 3
+      switched[#switched + 1] = { mesh = mesh, x = s.x, z = s.z, from = w.p.from, to = w.p.to, on = true }
+    end
+    done = done + 1
+  end
+  local whole = (clock() - t0) * 1000; say(string.format('real %s: %d of %d copies, %d of %d squares, %d meshes, %d points, %d triangles in %.1f ms: %.1f the file, %.1f its points and the list, %.1f handed to the game, %.1f the rest%s', field, stood, total, done, #squares, made, points, faces, whole, opened, read, given, whole - opened - read - given, done < #squares and '; STOPPED, its time was over' or ''))
+end
+-- a made mesh knows no distances: each is shown between its two, measured to its square's middle
+local function far(e) for _, s in ipairs(switched) do local d = math.sqrt((e.x - s.x) ^ 2 + e.y ^ 2 + (e.z - s.z) ^ 2); local on = d >= s.from and d < s.to; if on ~= s.on then s.on = on; s.mesh:setVisible(on) end end end
+
 -- the row that is always there: N a copy as it comes, NS a copy that takes the world's own dressed material, M made here. The dress: red as the file has it, green as the settings want it
 local function row(root)
   for _, r in ipairs(ROW) do for i, at in ipairs(r.at) do try('row ' .. r.way, function()
@@ -75,18 +109,19 @@ try('hide', hide); try('kept', kept); local home; try('home', function() home = 
 
 -- ---- the stages ----
 local now, root = nil, nil
-local function clear() if root then for i = 1, #root do root[i]:dispose() end; root.node:dispose(); root = nil end; hide() end
+local function clear() switched = nil; if root then for i = 1, #root do root[i]:dispose() end; root.node:dispose(); root = nil end; hide() end
 local function holder() root = setmetatable({ node = world:createNode('T180B_STAGE', false) }, { __index = function(t, k) return function(_, ...) return t.node[k](t.node, ...) end end }); return root end
 local DO = {
   nothing = function() end,
   written = function(f) local m = world:findMeshes('W_' .. f .. '_?'); m:setVisible(true); say('written ' .. f .. ': ' .. m:size() .. ' meshes shown') end,
   ini = function(f) local m = world:findMeshes('I_' .. OF[f]:upper()); m:setVisible(true); say('ini ' .. f .. ': ' .. m:size() .. ' meshes shown') end,
-  nodes = function(f) nodes(holder(), f, false) end, spheres = function(f) nodes(holder(), f, true) end, made = function(f) made(holder(), f) end,
+  nodes = function(f) nodes(holder(), f, false) end, spheres = function(f) nodes(holder(), f, true) end, made = function(f) made(holder(), f) end, real = function(f) real(holder(), f) end,
   heavy = function() local h, t = holder(), clock(); for i = 1, 700 do local one = h:createNode('T180B_HEAVY', false); one:loadKN5('stand/heavy.kn5'); one:setPosition(vec3(i % 30, 0, -200)) end; say(string.format('heavy: 700 copies of one file in %.1f ms', (clock() - t) * 1000)) end,
 }
 function script.update(dt)
   local e, want = sim.cameraPosition, nil
   if math.abs(e.y - EYE.y) < 0.02 and math.abs(e.z - EYE.z) < 0.02 then local k = (e.x - EYE.x) / 0.05; local i = math.floor(k + 0.5); if math.abs(k - i) < 0.3 then want = STAGES[i + 1] end end
+  if switched and want and want == now then far(e) end
   if want == now then return end
   now = want; try('clear', clear); if want then try(want.way .. ' ' .. want.field, function() DO[want.way](want.field) end) end
 end
