@@ -10,7 +10,7 @@ const Fi = require('./fine.js');
 const Ch = require('./changes.js');
 
 // the page's own clock for the world's step: every step but the one a picture asks for takes no time
-const STEP = { id: 'film-step', file: '/world/world.js', from: '    const tick = (dt) => {\n', to: '    const tick = (dt) => {\n      if (window.__film) dt = window.__film.dt(\'the world\');\n' };
+const STEP = { id: 'film-step', file: '/world/world.js', from: '    const tick = (dt, gap = dt) => {\n', to: '    const tick = (dt, gap = dt) => {\n      if (window.__film) { dt = window.__film.dt(\'the world\'); gap = dt; }\n' };
 
 const tableOf = (root) => { const f = path.join(root, 'app/home/world/idleshots.js'); try { return require(f).SHOTS; } catch (e) { throw T.refuse(`the checkout's table of idle shots could not be read: ${e.message}`); } };
 /** which shots: families or names, with commas, or with ; between where a name has a comma in it; `!` before one leaves it out */
