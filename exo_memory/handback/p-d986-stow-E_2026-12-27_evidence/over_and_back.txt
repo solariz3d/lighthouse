@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-28T00:28:12.221Z",
+ "run": "outputs",
+ "checkouts": 1,
+ "builds": 0,
+ "removed_gb": 0,
+ "to_move": 3,
+ "to_move_gb": 0.01,
+ "moved": 1,
+ "moved_gb": 0,
+ "profiles": 0,
+ "profiles_gb": 0,
+ "stays": {
+  "a hold": {
+   "n": 1,
+   "gb": 0
+  },
+  "an open lap names it": {
+   "n": 1,
+   "gb": 0
+  }
+ },
+ "not_moved": [
+  {
+   "path": "C:\\consonance-scratch\\e-d986-own\\scratch\\e-d1-copy-out",
+   "why": "scratch: the seal did not verify (a.txt: 4 bytes, sha256 00cc10cc5ab0; expected 13, 6d3bef396c69); the working folder is left whole"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d986-own\\scratch\\e-d1-open-out",
+   "why": "scratch: C:\\consonance-scratch\\e-d986-own\\scratch\\e-d1-open-out was not sealed and nothing in it was removed: it, or something in it, is open in a program, or a shell is standing in it (EPERM). Seal it again when that is over: node consonance/tools/scratch.js seal \"C:\\consonance-scratch\\e-d986-own\\scratch\\e-d1-open-out\" --apply"
+  }
+ ],
+ "free_gb": 85.9,
+ "minutes": 0
+}
+went, its old path opens: [33mtrue[39m
+stopped, held: [33mtrue[39m
+stopped, open: [33mtrue[39m
+stopped, named: [33mtrue[39m
+stopped, copy: [33mtrue[39m
+checkouts, landed gone / dirty stays / unpushed stays: false true true | branch kept: landed
+the trail:
+2026-12-28T00:28  C:\consonance-scratch\e-d986-own\scratch\e-d1-landed  a checkout let go by git; back with: git -C "C:/consonance-scratch/e-d986-own/repo" worktree add "C:\consonance-scratch\e-d986-own\scratch\e-d1-landed" dirty  (it stood at ce2f447fe742a5123293d0c5f5bd49c2103175bc)
+2026-12-28T00:28  C:\consonance-scratch\e-d986-own\scratch\e-d1-goes-out  → Z:\consonance\e-d986\archive\laps\e-d1-goes-out
+back whole: [33mtrue[39m [33mtrue[39m

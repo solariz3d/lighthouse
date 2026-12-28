@@ -603,3 +603,21 @@ test('D736 a scan whose lap is not in LAP.md is loud, not guessed', () => {
   assert.strictEqual(np.length, 1);
   assert.match(np[0], /^\[next pass\] not read: .*D735.*LAP\.md/);
 });
+
+// ---- D986: the drive our work stands on, said at every wake while it is under 100 GB free ----
+const diskOf = (home, env = {}) => { const r = spawnSync(process.execPath, ['-e', 'process.stdout.write(String(require(process.argv[1]).diskLine(new Date("2026-12-27T12:00:00Z"), process.argv[2] ? () => Number(process.argv[2]) : undefined)))', HOOK, env.FREE || ''], { encoding: 'utf8', env: CLEAN({ USERPROFILE: home, HOME: home }), windowsHide: true }); return r.stdout || r.stderr; };
+function diskHome(sizes) {
+  const h = tmp('body-disk-'), data = path.join(h, 'data'); fs.mkdirSync(data);
+  fs.writeFileSync(path.join(h, '.consonance.json'), JSON.stringify({ scratch_dir: h, data_dir: data }));
+  if (sizes) fs.writeFileSync(path.join(data, 'scratch-sizes.json'), sizes);
+  return h;
+}
+const SIZES = JSON.stringify({ at: '2026-12-27T11:30:00Z', free: 1, largest: [['films', 49.2], ['visits', 49], ['.build', 30.1], ['r-one', 12.8], ['r-two', 6.9], ['r-three', 5]].map(([n, g]) => ({ path: 'C:\\x\\' + n, bytes: g * 1e9 })) });
+test('D986 under 100 GB free the wake carries one line with what is free and the five largest folders, and how old the count is', () => {
+  const l = diskOf(diskHome(SIZES), { FREE: String(59.7e9) });
+  assert.ok(!l.includes('\n')); assert.match(l, /^\[disk\] .* 60 GB free, under 100\. Largest of ours, counted 30 min ago: C:\\x\\films 49 GB, .*r-two 7 GB\./); assert.doesNotMatch(l, /r-three/); assert.match(l, /--where/);
+});
+test('D986 with room enough there is no disk line, at 100 GB exactly too', () => { const h = diskHome(SIZES); assert.equal(diskOf(h, { FREE: '100e9' }), 'null'); assert.match(diskOf(h, { FREE: '99.9e9' }), /^\[disk\]/); });
+test('D986 a count that is missing or torn does not take the line away: it says there is none', () => {
+  for (const x of [null, '{ half', '{"at":"2026-12-27T11:30:00Z"}']) assert.match(diskOf(diskHome(x), { FREE: '5e9' }), /^\[disk\] .* 5 GB free, under 100\. .*not counted/);
+});

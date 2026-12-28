@@ -12,6 +12,7 @@
  *   [map] exo_memory/map/<letter>.md, your last line (line <n>):   (D730: a seat only, by sessionstart-pinned.js's seatOf and letterOf)
  *   <that line, at most 1,000 characters>
  *   [benches] the workshop: every bench on it by group, and the command that finds one   (a seat only, read from consonance/benches/ at each start)
+ *   [disk] <drive> <n> GB free, under 100. Largest of ours, counted <age> ago: ...   (only while it is so; D986)
  *
  * For the LIBRARIAN's cwd only, a second line: its newest dated note, the Third Place's newest file and the other machine's newest handoffs, each
  * picked by the DATE IN ITS NAME (a pull stamps every file with one mtime), read at HEAD <sha>. required()'s `need` is what W4's wake gate holds the
@@ -234,6 +235,22 @@ function benchLine(repo) {
   return `[benches] the workshop, consonance/benches/, tracked, so both machines have it. On it: ${on}. Before you write a script: node consonance/benches/bench.js find "<what for>". None fits: make the bench (bench.js new), one purpose with a setting for every use of it you can think of, never a script for one job.`;
 }
 
+// D986: our work fills the drive it stands on, and nobody saw it until it was nearly full. Free space is asked now; the sizes were counted beforehand by
+// the janitor's half-hour run (<data>/scratch-sizes.json), since counting takes far longer than a start may.
+const DISK_LOW = 100e9, DISK_NAMES = 5;
+/** The [disk] line while the drive of scratch_dir has under 100 GB free, else null. */
+function diskLine(t, freeOf = (p) => { const s = fs.statfsSync(p); return s.bavail * s.bsize; }) {
+  const dir = here.text('scratch_dir'); if (!dir) return null;
+  const free = freeOf(dir); if (free >= DISK_LOW) return null;
+  const g = (b) => `${Math.round(b / 1e9)} GB`;
+  let big;
+  try {
+    const s = JSON.parse(fs.readFileSync(path.join(DATA, 'scratch-sizes.json'), 'utf8'));
+    big = `Largest of ours, counted ${age(t - new Date(s.at))} ago: ${s.largest.slice(0, DISK_NAMES).map((x) => `${x.path} ${g(x.bytes)}`).join(', ')}`;
+  } catch (_) { big = 'The sizes of our folders are not counted yet'; }
+  return `[disk] ${path.parse(path.resolve(dir)).root} ${g(free)} free, under 100. ${big}. Finished work goes to the archive drive by itself; where a folder went: node consonance/tools/janitor.js --where <part of its name>`;
+}
+
 // D736 wake: the chair's next-pass pointer. After a lap is filed, the newest exo_memory/loop/scan_<lap>_<date>.md of a lap on THIS machine,
 // read from local HEAD or origin/main (a scan is committed before the lap's `filed` row and may not be pushed yet). It is OWED when line 3 is
 // `VERDICT: TIGHTEN` and no lap on this machine is open SINCE it: no open row (lap-open.js's rule, a landed row off origin/main included) at
@@ -352,6 +369,8 @@ function build(payload, t) {
   if (map) { text += '\n' + map.text; src.map = map.who; }
   const bench = repo && field(() => (PINNED && PINNED.seatOf(payload.cwd) ? benchLine(repo) : null));
   if (bench) text += '\n' + bench;
+  const disk = field(() => diskLine(t));
+  if (disk) text += '\n' + disk;
   // D736 wake: the chair's (seat main's) next-pass pointer; no other seat's wake changes
   if (field(() => PINNED && String(PINNED.seatOf(payload.cwd) || '').toLowerCase() === 'main')) {
     const np = field(() => nextPass(repo, machine)) || { state: 'not-read', why: 'the reader failed' };
@@ -412,7 +431,7 @@ function main() {
     ...(noteAt ? { session: payload.session_id || null, note: noteAt.note, note_lines: noteAt.lines } : {}) });   // read by wake-gate.js startLine()
 }
 
-module.exports = { build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag, nextPass, HOOK_CAP };
+module.exports = { diskLine, build, required, thirdPlaceNewest, lastReply, originSynced, isLibrarianCwd, machineTag, nextPass, HOOK_CAP };
 
 // D736: `--next-pass-json` is main.rs's keep-warm asking whether the chair's visit is a work turn: one JSON line, nextPass's answer for the
 // room and this machine, exit 0. No stdin read, no ledger row.

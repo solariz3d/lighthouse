@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>] [--rows <from>-<to>]     (D287 part 2; holds the heavy-run lock itself)
+// janitor.mutants.js - run with: node consonance/tools/janitor.mutants.js [--only <n>[,<n>...]] [--rows <from>-<to>]     (D287 part 2; holds the heavy-run lock itself)
 //
 // A WRONG KEEP-RULE DELETES EVIDENCE. janitor.js removes folders on a schedule, unattended; every line that decides to KEEP something (young,
 // cited, locked, unmerged, a main checkout, a link inside, not cargo's, the act's re-check, the refusals of D:, drive roots and the keeper's
@@ -50,7 +50,7 @@ const MUTANTS = [
   // ---- (d) worktree targets ----
   ['(d) WORKTREE_MIN_IDLE is zero', SRC, 'WORKTREE_MIN_IDLE = 1 * DAY;', 'WORKTREE_MIN_IDLE = 0;'],
   ['(d) an unmerged worktree is not kept', SRC, "        : !f.merged ? 'HEAD is not in main'\n", ''],
-  ['(d) a held lock does not keep its worktree', SRC, "      const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());\n      const f = before ? null : (o.worktreeFacts", "      const before = inUse(wt, lap, o.paneDirs, uses());\n      const f = before ? null : (o.worktreeFacts"],
+  ["(d) a held lock does not keep its worktree", SRC, "lockWhy(locks, wt) || openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses());\n      const f = before", "openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses());\n      const f = before"],
   ['(d)(e) a lock with no tree does not keep anything', SRC, "(locks.untreed ? 'a heavy-run lock records no tree'\n  : ", "("],
   ['(d) a main checkout is not kept', SRC, "        : o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt)) ? 'a main checkout'\n        : !f.merged", "        : !f.merged"],
   ['(d) idle ignores git: only the target\'s own age counts', SRC, 'const newest = Math.max(s.newest, touched);', 'const newest = s.newest;'],
@@ -59,13 +59,13 @@ const MUTANTS = [
   ['(e) REMOVE_MIN_IDLE is zero: a worktree worked in an hour ago is removed', SRC, 'REMOVE_MIN_IDLE = 1 * DAY;', 'REMOVE_MIN_IDLE = 0;'],
   ['(e) a worktree that is not clean is not kept', SRC, "      : !f.clean ? 'not clean'\n", ''],
   ['(e) untracked files do not count as unclean', SRC, "'--untracked-files=all'", "'--untracked-files=no'"],
-  ['(e) a worktree with patches not in main is not kept', SRC, "      : f.unlanded !== 0 ? 'patches not in main'\n", ''],
-  ['(e) landed means an ancestor of main only (git cherry not read)', SRC, "      : f.unlanded !== 0 ? 'patches not in main'", "      : !f.merged ? 'patches not in main'"],
+  ["(e) a worktree with patches not in main is not kept", SRC, "      : unlandedStays(f) ? 'patches not in main'\n", ""],
+  ["(e) landed means an ancestor of main only (git cherry not read)", SRC, "      : unlandedStays(f) ? 'patches not in main'", "      : !f.merged ? 'patches not in main'"],
   ['(e) a link inside does not keep the worktree', SRC, "      : (s = survey(wt)).links ? 'a link inside'\n      : now", "      : (s = survey(wt)) && now"],
-  ['(e) a held or untreed heavy-run lock does not keep it', SRC, "    const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());\n    const f = before ? null : (o.removalFacts", "    const before = inUse(wt, lap, o.paneDirs, uses());\n    const f = before ? null : (o.removalFacts"],
+  ["(e) a held or untreed heavy-run lock does not keep it", SRC, "lockWhy(locks, wt) || openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses()) || (o.askUntil", "openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses()) || (o.askUntil"],
   ['(e) a main checkout is not kept', SRC, "      : o.mainCheckouts.concat(f.mainCheckout ? [f.mainCheckout] : []).some((m) => norm(m) === norm(wt)) ? 'a main checkout'\n      : !f.clean", "      : !f.clean"],
-  ['(e) a live pane does not keep it', SRC, "    const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());\n    const f = before ? null : (o.removalFacts", "    const before = lockWhy(locks, wt);\n    const f = before ? null : (o.removalFacts"],
-  ['(e) the transcripts are not read for the worktree\'s path', SRC, "test(uses.text)) return 'a live pane is working in it';", "test(uses.text)) void 0;"],
+  ["(e) a live pane does not keep it", SRC, "lockWhy(locks, wt) || openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses()) || (o.askUntil", "lockWhy(locks, wt) || openFor(wt, lap) || (o.askUntil"],
+  ["(e) the transcripts are not read for the worktree's path", SRC, "return mentions(uses.text, lap) ?", "return false ?"],
   ['(e) status rewrites the index (no --no-optional-locks): the plan makes every worktree young', SRC, "'--no-optional-locks', 'status',", "'status',"],
   ['(e) act: no re-check before the removal', SRC, "        if (changed) { res.skipped.push({ path: x.path, why: 'changed since the plan' }); continue; }", ''],
   ['(e) act: the removal is FORCED', SRC, "'worktree', 'remove', x.path]", "'worktree', 'remove', '--force', x.path]"],
@@ -90,7 +90,7 @@ const MUTANTS = [
   ['in use: the folder a shell stands in does not count', SRC, "if (typeof j.cwd === 'string') uses.add(j.cwd);", ''],
   ['in use: a command does not count', SRC, "['command', 'file_path',", "['file_path',"],
   ['in use: a written file does not count', SRC, "['command', 'file_path',", "['command',"],
-  ['in use: a longer name keeps a shorter one', SRC, "+ esc + '(?![a-z0-9_-])'", '+ esc'],
+  ["in use: a longer name keeps a shorter one", SRC, "'\\\\$&') + '(?![a-z0-9_-])', 'm')", "'\\\\$&'), 'm')"],
   ['in use: a pattern in a command does not count', SRC, 'if (name.startsWith(m[1])) return', 'if (false) return'],
   ['in use: a seat quiet for two days is forgotten', SRC, 'const THREAD_IDLE = 3 * DAY;', 'const THREAD_IDLE = 1 * DAY;'],
   ['in use: only what the current thread did in the last 24 h counts', SRC, 'since === null ? -Infinity : since, true)', 'since === null ? now - REMOVE_MIN_IDLE : since, true)'],
@@ -99,8 +99,8 @@ const MUTANTS = [
   ['in use: a half-written line is dropped', SRC, 'catch (_) { uses.add(line); continue; }', 'catch (_) { continue; }'],
   ['in use: an unreadable transcript is passed over', SRC, "if (uses.unread) return", 'if (false) return'],
   ['in use: no transcripts at all is taken for nobody working', SRC, "if (must || e.code !== 'ENOENT') unread = dir;", "if (e.code !== 'ENOENT') unread = dir;"],
-  ['(d) a worktree in use: its build folder is not kept', SRC, "      const before = lockWhy(locks, wt) || inUse(wt, lap, o.paneDirs, uses());\n      const f = before ? null : (o.worktreeFacts", "      const before = lockWhy(locks, wt);\n      const f = before ? null : (o.worktreeFacts"],
-  ['(d) a loose build folder in use is not kept', SRC, 'looseWhy(t, folder, lap, locks) || inUse(t, lap, o.paneDirs, uses())', 'looseWhy(t, folder, lap, locks)'],
+  ["(d) a worktree in use: its build folder is not kept", SRC, "lockWhy(locks, wt) || openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses());\n      const f = before", "lockWhy(locks, wt) || openFor(wt, lap);\n      const f = before"],
+  ["(d) a loose build folder in use is not kept", SRC, "|| openFor(t, lap) || inUse(t, lap, o.paneDirs, uses())", "|| openFor(t, lap)"],
   ['(d) a loose build folder: the lock is not asked', SRC, "  if (held) return held;\n", ''],
   ['(d) another tool\'s marker passes for cargo\'s', SRC, " && t.includes('created by cargo')", ''],
   ['(d) a file cargo did not write does not keep it', SRC, '  return strangerWhy(t);\n', '  return null;\n'],
@@ -161,8 +161,8 @@ const MUTANTS = [
   ['archive: a checkout git knows does not keep it, at the plan', SRC, "        : git ? 'a checkout git still knows'\n", ""],
   ['archive: a folder a carry names is not kept', SRC, "        : names(carries, name) ? 'named in a carry'\n", ""],
   ['archive: a carry that cannot be read is passed over', SRC, "if (n.endsWith('.md')) out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8'));", "if (n.endsWith('.md')) { try { out.push(fs.readFileSync(path.join(d, 'pinned', n), 'utf8')); } catch (_) {} }"],
-  ['archive: a lock or somebody at work does not keep it, at the plan', SRC, "        : lockWhy(locks, d) || inUse(d, name, o.paneDirs, uses())\n        || (", "        : ("],
-  ['archive: the lock is not asked, at the plan', SRC, "lockWhy(locks, d) || inUse(d, name,", "inUse(d, name,"],
+  ["archive: a lock or somebody at work does not keep it, at the plan", SRC, "lockWhy(locks, d) || openFolder(o, open, d, name) || visitWhy(o, d) || (output ? null : inUse(d, name, o.paneDirs, uses()))", "openFolder(o, open, d, name) || visitWhy(o, d)"],
+  ["archive: the lock is not asked, at the plan", SRC, "lockWhy(locks, d) || openFolder(", "openFolder("],
   ['archive: a build is asked after by its letter alone', SRC, "'.build/' + path.basename(d), BUILD_IDLE", "path.basename(d), BUILD_IDLE"],
   ['archive: no room on the archive is not asked', SRC, "s.bytes > room ? 'no room", "false ? 'no room"],
   ['archive: a hold does not keep it, at the plan', SRC, "      const h = holdOf(d);\n      if (h) { (out.archiveKept", "      const h = null;\n      if (h) { (out.archiveKept"],
@@ -243,6 +243,29 @@ const MUTANTS = [
   ['D849 a build inside a folder that is to be moved is deleted first', SRC, '!out.archive.some((y) => within(x.path, y.path))', 'true'],
   ['D849 pictures are no folder of the keeper\'s', SRC, 'pictures|videos', 'videos'],
   ['D849 the game\'s folder is not the keeper\'s', SRC, '|steamapps|assettocorsa', ''],
+  // ---- D986: a fifth field names the tests that are to go red, so that a row is short ----
+  ["D986 an open lap keeps nothing", SRC, "mentions(open.text, name) ? 'an open lap names it' : null", "null", 'D986'],
+  ["D986 a paper that does not read keeps nothing", SRC, "open.unread ? 'an open lap\\'s paper could not be read' : ", "", 'D986'],
+  ["D986 a lap stays open once it has landed", SRC, "if (nodes.every((n) => fs.existsSync(path.resolve(o.room, n.handback)))) continue;", "", 'D986'],
+  ["D986 a hand-back that has not landed is not read", SRC, "...tops.map((d) => path.join(d, n.handback))", "", 'D986'],
+  ["D986 an old graph holds for ever", SRC, "now - x.at < OPEN_DAYS", "true", 'D986'],
+  ["D986 an open lap does not keep a checkout at the plan", SRC, "|| openFor(wt, lap) || inUse(wt, lap, o.paneDirs, uses()) || (o.askUntil", "|| inUse(wt, lap, o.paneDirs, uses()) || (o.askUntil", 'D986'],
+  ["D986 a lap that opened since the plan is not seen, for a checkout", SRC, "(underScratch(o, x.path) ? openWhy(openWork(o, now), x.lap || path.basename(x.path)) : null) || ", "", 'D986'],
+  ["D986 a lap that opened since the plan is not seen, for a move", SRC, "|| openFolder(o, openWork(o, now), x.path, x.name) || visitWhy", "|| visitWhy", 'D986'],
+  ["D986 the name of a shared folder keeps nothing in it", SRC, "openWhy(open, path.basename(path.dirname(d)))", "null", 'D986'],
+  ["D986 work that is on no remote is let go", SRC, "!(f.unlanded > 0 && f.onlyHere === 0)", "!(f.unlanded > 0)", 'D986'],
+  ["D986 pushed work goes after a day", SRC, "f.unlanded ? PUSHED_IDLE : REMOVE_MIN_IDLE", "REMOVE_MIN_IDLE", 'D986'],
+  ["D986 the half-hour run takes checkouts with room enough", SRC, "worktreesDirs: low && o.scratchDir ?", "worktreesDirs: o.scratchDir ?", 'D986'],
+  ["D986 a visit that is not over goes", SRC, ".phase === 'done' ? null : 'a visit that is not over'", ".phase ? null : 'a visit that is not over'", 'D986'],
+  ["D986 a visit whose state does not read goes", SRC, "catch (_) { return 'a visit whose state does not read'; }", "catch (_) { return null; }", 'D986'],
+  ["D986 a reading of older rules counts", SRC, "m.rules === RULES && ", "", 'D986'],
+  ["D986 an old build made just now is taken", SRC, "now - x.st.birthtimeMs >= WAY_FRESH", "true", 'D986'],
+  ["D986 one old build stays beside the app", SRC, "WAYS_BESIDE = 2", "WAYS_BESIDE = 1", 'D986'],
+  ["D986 the oldest builds stay beside the app", SRC, "b.st.mtimeMs - a.st.mtimeMs", "a.st.mtimeMs - b.st.mtimeMs", 'D986'],
+  ["D986 a copy is taken for the build by its name alone", SRC, "fs.existsSync(f) && sameFile(f, x.path)", "fs.existsSync(f)", 'D986'],
+  ["D986 a copy is not compared", 'scratch.js', "const d = treeDiff(was, read(part)); if (d.length)", "const d = treeDiff(was, read(part)); if (false)", 'D986'],
+  ["D986 the date of the history file counts, not its last entry", SRC, "return last ? Math.min(at, Number(last[1]) * 1000) : at;", "return at;", 'D986'],
+  ["D986 a history that does not read counts for nothing", SRC, "Number(last[1]) * 1000) : at;", "Number(last[1]) * 1000) : 0;", 'D986'],
 ];
 
 function tree() {
@@ -250,11 +273,11 @@ function tree() {
   for (const [rel, files] of COPY) { fs.mkdirSync(path.join(dir, rel), { recursive: true }); for (const f of files) fs.copyFileSync(path.join(REPO, rel, f), path.join(dir, rel, f)); }
   return dir;
 }
-async function run(dir, { whole = false } = {}) {
+async function run(dir, { whole = false, tests = null } = {}) {
   const env = { ...process.env }; for (const k of Object.keys(env)) if (/^CONSONANCE_/.test(k) && k !== 'CONSONANCE_HEAVY_RUN_TOKEN') delete env[k];
   env.CONSONANCE_SCRATCH = path.join(dir, 'sandboxes');
   return new Promise((done) => {
-    const cp = spawn(process.execPath, ['--test-reporter=tap', path.join(dir, 'consonance', 'tools', SUITE)], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    const cp = spawn(process.execPath, ['--test-reporter=tap', ...(tests ? ['--test-name-pattern', tests] : []), path.join(dir, 'consonance', 'tools', SUITE)], { env, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
     let o = '', red = false, late = false; const timer = setTimeout(() => { late = true; cp.kill(); }, 300 * 1000);
     cp.stdout.on('data', (b) => { o += b; if (!red && /^not ok /m.test(o)) { red = true; if (!whole) cp.kill(); } });
     cp.on('close', () => { clearTimeout(timer); const n = (k) => Number((o.match(new RegExp('^# ' + k + ' (\\d+)', 'm')) || [])[1]), pass = (o.match(/^ok /gm) || []).length, ended = Number.isFinite(n('pass')); done({ pass: ended ? n('pass') : pass, fail: ended ? n('fail') : red ? 1 : 0, hung: late || (!ended && !red) }); });
@@ -263,23 +286,25 @@ async function run(dir, { whole = false } = {}) {
 
 async function main() {
   require('./heavy-run.js').hold({ cmd: 'janitor.mutants' });   // ONE HEAVY RUNNER PER TREE
-  const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? Number(process.argv[onlyAt + 1]) : null;
+  const onlyAt = process.argv.indexOf('--only'), only = onlyAt > 0 ? process.argv[onlyAt + 1].split(',').map(Number) : null;
   const rowsAt = process.argv.indexOf('--rows'), [from, to] = rowsAt > 0 ? process.argv[rowsAt + 1].split('-').map(Number) : [1, Infinity];   // some of the rows, for a run that must be short
   const read = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
-  const control = await (async () => { const d = tree(); try { return await run(d, { whole: true }); } finally { fs.rmSync(d, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); } })();
+  const chosen = MUTANTS.filter((_, i) => (only == null || only.includes(i + 1)) && i + 1 >= from && i + 1 <= to), named = [...new Set(chosen.map((m) => m[4] || null))];
+  const tests = named.length === 1 ? named[0] : null;   // every row chosen names the same tests: the control is those too, so that a short run stays short
+  const control = await (async () => { const d = tree(); try { return await run(d, { whole: true, tests }); } finally { fs.rmSync(d, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); } })();
   console.log(`control (unmutated copy)                                        pass ${control.pass} fail ${control.fail}`);
   if (!(control.fail === 0 && control.pass > 0)) { console.log('CONTROL NOT GREEN - no mutant result means anything'); process.exitCode = 1; return; }
   let applied = 0, caught = 0, notApplied = 0;
   // SIDE BY SIDE (D762): each mutant has its own tree and its own sandboxes, so several run at once, half the cores and never over eight
-  const one = async ([name, file, anchor, repl], i) => {
-    if ((only != null && only !== i + 1) || !(i + 1 >= from && i + 1 <= to)) return;
+  const one = async ([name, file, anchor, repl, tests], i) => {
+    if ((only != null && !only.includes(i + 1)) || !(i + 1 >= from && i + 1 <= to)) return;
     const src = read(file), hits = src.split(anchor).length - 1, label = `${String(i + 1).padStart(2)} ${name}`.padEnd(100);
     if (hits !== 1) { notApplied++; console.log(`${label} NOT APPLIED (anchor found ${hits} times)`); return; }
     applied++;
     const d = tree();
     try {
       fs.writeFileSync(path.join(d, 'consonance', 'tools', file), src.replace(anchor, () => repl));
-      const r = await run(d), ok = r.fail > 0 || r.hung; if (ok) caught++;
+      const r = await run(d, { tests }), ok = r.fail > 0 || r.hung; if (ok) caught++;
       console.log(`${label} pass ${r.pass} fail ${r.fail}  ${ok ? (r.hung ? 'CAUGHT (the suite hung or crashed)' : 'CAUGHT') : 'SURVIVED'}`);
     } finally { fs.rmSync(d, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); }
   };

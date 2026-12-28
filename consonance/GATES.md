@@ -843,6 +843,15 @@ They live in the seats' briefs:
   that says nothing, or a timing hold, is waited for, 20 minutes at most. **Did it work?** Its line in `<data>/janitor.jsonl`: `free_gb` after each run, and
   `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch, or head where it has none>` from its line, a
   moved folder by `unseal`, as above. **To stop it at once:** delete `<data>/janitor-read.json`.
+- **C: empties itself by day too** (D986). While the scratch drive has under 100 GB free, the janitor's half-hour run (`--outputs --when-due`) also takes landed
+  checkouts and loose build folders, by the night's own rules. A clean checkout whose work is not in main but all of it on a remote goes after 3 idle days, its
+  branch kept. Each run in `in-assetto-visits` goes by itself once its `state.json` says `done`, a junction left behind. **Nothing an open lap names goes**: a graph of
+  the last 7 days of which a hand-back is not yet in the room's checkout holds every folder its orders and hand-backs name. **Where did a folder go?**
+  `node consonance/tools/janitor.js --where <part of its name>`: the place, or the git command that brings a checkout back.
+  **Ways back:** with `ways_back_dir` in `~/.consonance.json`, every `.before-*` build beside the app is copied there and compared, and the newest two stay
+  beside the app. Before a world in the game is replaced: `node consonance/tools/janitor.js --way-back <its folder>`; it copies and takes nothing away.
+  **The wake says it:** a `[disk]` line at every seat's start while that drive is under 100 GB, with the five largest folders of ours as last counted
+  (`<data>/scratch-sizes.json`). These rules are new ones, so the older reading does not count: `--rehearse`, then `--read <who>`, and only then does it act.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
   session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.

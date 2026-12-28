@@ -941,6 +941,21 @@ function treeDiff(a, b) {
   return out;
 }
 
+/** Copy a file or a folder to a place where nothing stands yet, compared by sha256 before it takes its name there; the original is only read. */
+function copyCompared(src, dest, opts = {}) {
+  if (present(dest)) throw new Error('scratch: ' + dest + ' exists; a copy is never written over it');
+  const part = dest + '.partial-' + process.pid, dir = fs.statSync(src).isDirectory(), read = (p) => (dir ? treeOf(p) : { files: new Map([['', hashFile(p)]]), dirs: [] }), was = read(src);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  try {
+    if (!dir) fs.copyFileSync(src, part, fs.constants.COPYFILE_EXCL);
+    else { fs.mkdirSync(part); for (const r of was.dirs) fs.mkdirSync(path.join(part, ...r.split('/')), { recursive: true }); for (const r of was.files.keys()) fs.copyFileSync(path.join(src, ...r.split('/')), path.join(part, ...r.split('/')), fs.constants.COPYFILE_EXCL); }
+    if (opts.afterCopy) opts.afterCopy(part);   // the one fault hook (tests): after the copy, before the check
+    const d = treeDiff(was, read(part)); if (d.length) throw new Error('scratch: the copy of ' + src + ' does not agree (' + d.slice(0, 3).join('; ') + '); it was removed and the original is as it was');
+    const st = fs.statSync(src); fs.utimesSync(part, st.atime, st.mtime); fs.renameSync(part, dest);
+  } catch (e) { fs.rmSync(part, { recursive: true, force: true }); throw e; }
+  return dest;
+}
+
 /** Fill <root>\.tools\node_modules by copying sources[0], after every source reads the same. { dry } writes nothing. -> the facts. */
 function tools(sources, opts = {}) {
   const srcs = (Array.isArray(sources) ? sources : []).map((s) => path.resolve(String(s)));
@@ -1037,7 +1052,7 @@ function cli(argv) {
   return 1;
 }
 
-module.exports = { throughLink, rec, withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
+module.exports = { copyCompared, throughLink, rec, withLock, dropLock, removeLooked, renameSoon, tools, scratchRoot, mkdtemp, keep, rm, withDir, tempEnv, DEFAULT_DRIVE_DIR, lap, readLap, recordRun, keepPath, hold, holdOf, LAP_FILE, place, snapshot, hashFile, STORE_DIR, seal, settle, gitKnown, unseal, same, sameReport, SEAL_FILE };
 
 if (require.main === module) {
   const fail = (e) => { process.stderr.write(String(e.message || e) + '\n'); process.exitCode = 1; };
