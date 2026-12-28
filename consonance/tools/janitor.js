@@ -581,7 +581,7 @@ function plan(opts = {}) {
   const onHold = (cls, p) => { const h = holdOf(p); if (!h) return false; keep(cls, 'a hold', p); out.held.push({ cls, path: p, why: h.why, lap: h.lap, where: h.where }); return true; };
 
   if (!o.archiveRoot) out.notes.push('(b) moves nothing: no archive is configured. Set archive_dir in ~/.consonance.json (or CONSONANCE_ARCHIVE) to the folder logs are moved to.');
-  if (!o.worktreesDir) out.notes.push('(d) is not run, nor (e): no worktrees folder is configured. Set worktrees_dir in ~/.consonance.json (or CONSONANCE_WORKTREES).');
+  if (!o.worktreesDir && !o.onlyOutputs) out.notes.push('(d) is not run, nor (e): no worktrees folder is configured. Set worktrees_dir in ~/.consonance.json (or CONSONANCE_WORKTREES).');
 
   // (a) TEMP
   const prefixes = o.prefixes || sourcePrefixes(o.repo);
