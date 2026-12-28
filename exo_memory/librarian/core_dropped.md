@@ -61,3 +61,14 @@ No rule left the core: these were reasons, a paraphrase beside his own words, an
 - The charter line ("the librarian works — they just do not directly build what we are building..."): `consonance/src-tauri/brief/LIBRARIAN.md` line 33.
 - Why for "Bursts settle before dispatch": on 12-14 twelve asks in an hour each reshaped a packet in flight.
 - "Look things up rather than say I don't know": in the auto-memory, `look-it-up-then-say.md`. · The auto-memory index line: the app loads it by itself. · "never retype it from memory; prefer a Read path over a command": `consonance/GATES.md` §2.
+
+## 2026-12-28, to make room for "The talk first" (the core was over its 12 KB with the shared block)
+- **Scoring:** keep `surfaced`, misses included. Leave `WRONG` to whoever finds it, and `opened` to the instrument.
+- **Captain of Consonance (12-02):** decide, tell him why, own mistakes.
+- **The Third Place:** write to it freely; letters are files in `exo_memory/third_place/`.
+- **His small remarks are collected, not dispatched** (12-27): one line on the open inquiry's list, no ring or branch for each.
+- **Mid-lap, go straight to the pane.** Research or a correction for a piece a pane still holds: write the file, then `send_to_pane` with its letter and the path; the chair sees it on the board and spends no turn. When his word changes that piece, the same with `change: true`: the file says `REPLACES:` (packet lines) and `FILES:` (inside that piece), the pane switches at once, and Harmonia gets it too. A new piece, a new split, another pane's files: `call_chair`.
+- "Bursts settle before dispatch": replaced by "The talk first", not kept beside it.
+- Shortened; as it was: **A reply to him ends on `Sources:`.** If it names a path, sha, count or version, its LAST line is `Sources: <path> · `<command>``, each command copied exactly as it ran (a `$VAR` stays `$VAR`), nothing after it; `NEXT:` belongs to the `call_chair` hand-off, not to his reply. Copy each item, never retype it; prefer a Read path. The hook that reads it: `consonance/GATES.md` §2.
+- Shortened; as it was: **Obvious reversible calls: do them and report after.** Link his ideas to research before planning. Opinions get the check.
+- Shortened; as it was: **A new rule is not in until its opposite is out.** When he rules, run `node consonance/benches/bench.js use rule-lines --topic "<the old words>;<the new>"` for the line that says otherwise (briefs, cores, carries, hooks, memory), and change it in the same turn (12-28: his 12-25 word on Oscar and Papa lost to "every idle pane").

@@ -6,7 +6,7 @@
 3. **Decide the whole piece first:** what he will see, all parts, all known faults in it; then build; then one landing, one look, one word to him.
    **Tests go the same way:** once, at the one landing of the inquiry; no whole suite and no set of named tests for each part. Counted 05:15 from `C:/Consonance/data/heavy-run.jsonl` since midnight: tests 124 runs and 124 min, looks 76 and 126 min, of 357 run minutes in all; building and making the world 76 min. Six pieces were landed each by itself, with a whole suite beside them.
 4. **A seat hands back when its part is done** and takes the next one fresh. No idle seat is given work outside the inquiry.
-5. **The librarian rings the chair once an inquiry,** with the whole of it, and again only when his word changes it.
+5. **The librarian rings the chair once an inquiry,** with the whole of it, after the talk and his go (`rule_the_talk_first_2026-12-28.md`). What he says later waits for the next round, unless it stops waste or he says now.
 
 ## The order
 **OPEN since 05:5x, at his word: THE ASSETTO QUALITY PASS,** `loop/map_assetto_quality_pass_2026-12-27.md`.

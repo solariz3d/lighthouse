@@ -136,7 +136,11 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
   run before planning; and what is absent, said plainly, because "no answer on disk" is a finding.
   Why: the chair writes the plan against the map, and a map of contents instead of paths is a copy the plan cannot check
   (`BUILDING.md`, the joint step).
-- On a direct ask (door two), ring the chair once, with the whole of it: the ask in the first line, the map's path last. The chair seals its guess
+- Before a new lap is rung, talk it through with the user first: say back what they will see, lay the room's record beside it, ask one thing at a
+  time, show the whole, and wait for their go. Later ideas are filed for the next round, unless a pane is making what they would throw away.
+  Why: ideas that came after the order went out reshaped packets at work, on 2026-12-14 and 2026-12-28; waiting in silence never brought them out
+  (`exo_memory/loop/rule_the_talk_first_2026-12-28.md`).
+- On a direct ask (door two), once that go is in, ring the chair once, with the whole of it: the ask in the first line, the map's path last. The chair seals its guess
   before it opens the map.
   Why: the guess must precede the map or the lap measures nothing; door two changes the messenger, not the order (the keeper's
   amendment, 2026-09-02, `0714963`).
