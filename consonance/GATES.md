@@ -202,6 +202,15 @@ hand pass, not a tool (`exo_memory/third_place/plan_sealed_scratch_2026-12-13.md
 hold): …` and names the folder, the reason and the `LAP.json`. **How to answer it:** leave the folder; only the seat that placed the
 hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a hand-back. The walk for holds shares the gate's limits.
 
+**A box nobody is there to press (D986, 2026-12-27).** Claude Code itself stops at some `rm` commands and asks a person, also with permissions
+bypassed. In a room seat the gate refuses such a command first, in a session outside the room it does not. What asks is not "a variable":
+`rm "$f"` and `rm -rf $T/name` pass. It is a target that turns dangerous when its variables are empty (`$A/$b`, `$A/*`), a relative `x/*` in a
+command that also changes folder, a root or a drive's top folder, and a few more (`hooks/box-shapes.js` lists them). The refusal reads
+`delete refused (a box nobody may be there to press): …` and gives the rewrite. **How to answer it:** write what it says, the full path or
+`${A:?}/${b:?}`. That goes through the same check. Never delete it another way (a script, another tool); where it says only a person may
+approve, go on without the delete and name it in the hand-back. It approves nothing: a shape it misses still brings the box. **Count them:**
+`node consonance/tools/box-count.js --mark` once, then `node consonance/tools/box-count.js`.
+
 **It fails closed for a delete.** A tree too large to walk to the end, an error of the gate's own, and a `scratch.js` missing beside the
 hook refuse the delete and say which. **How to answer it:** delete the folders inside a large tree one at a time, then the folder itself;
 for a missing `scratch.js`, run `dev\shell\install.ps1 -Only delete-gate.js,scratch.js`.
