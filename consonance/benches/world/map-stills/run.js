@@ -72,6 +72,13 @@ const NEAR = { id: 'near-due', file: '/world/areas/index.js', from: '[n, { side:
 // all they look at; what has no swap distance runs over the whole map (the power lines) and stays. wide: what is left out by one that stays open, which takes ROUND metres more, or the
 // next eye a little further on would want a place it has not got, and open it anew
 const NEARBY = 2500, ROUND = 1000, LISTS = [{ from: 'for (const name of order) {', to: (l) => `for (const name of ${l}) {` }, { from: 'const left = [...order];', to: (l) => `const left = ${l};` }];   // (the loader as it was, and as it is since what comes next is asked each time)
+// the hub's sun stands as at one latitude, a line of daylight.js; another is put in as it is served, so a picture of a game whose sun stands elsewhere has its pair
+const SUN = 'app/home/world/themes/daylight.js';
+function sunAt(root, words) {
+  const lat = Number(words), f = path.join(root, SUN); if (!String(words).trim() || !(Math.abs(lat) <= 90)) throw T.refuse('latitude is degrees north, -90 to 90');
+  const m = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/const LAT = -?[\d.]+;/g) : null; if (!m || m.length !== 1) throw T.refuse(`${root} does not say its sun's latitude on one line (const LAT in ${SUN})`);
+  return { id: 'sun-latitude', file: '/world/themes/daylight.js', from: m[0], to: `const LAT = ${lat};` };
+}
 const listOf = (text) => LISTS.find((l) => text.split(l.from).length === 2), leaveOut = (out, l) => ({ id: 'some-areas', file: '/world/areas/index.js', from: l.from, to: l.to(`order.filter((n) => !${JSON.stringify(out)}.includes(n))`) });
 // a standing world gets a place when an eye first wants it, so it is opened with those an eye can see and no more: what lies within its picture, sideways, or so near that its shadow may
 const BESIDE = 250, WIDE = 5 * Math.PI / 180;   // m, and how much more than the picture's own width
@@ -185,6 +192,7 @@ const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => 
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
 
 async function run({ inputs, out, log }) {
+  if (inputs.latitude === '') inputs = { ...inputs, latitude: undefined };   // the workshop hands a setting left out over as an empty text
   const stands = inputs.stand && inputs.stand !== 'no' ? inputs.stand : ''; if (stands && (!inputs.checkout || inputs.before || inputs.same || inputs.tracks || inputs.installed || inputs.page === 'builder')) throw T.refuse('stand is for the hub\'s world of one checkout: give checkout, and leave out before, same, tracks, installed and page builder');
   if (stands === 'end') { log(await W.endWorld(path.resolve(inputs.checkout)) ? 'the standing world is ended' : 'no world of this checkout stands'); return 0; }
   if (inputs.page === 'builder') return require('./builder.js').pictures({ inputs, out, log });   // the world under the track builder's road
@@ -193,6 +201,8 @@ async function run({ inputs, out, log }) {
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
   if (!['car', 'box'].includes(body)) throw T.refuse('body is car or box');
   const some = inputs.areas || 'all'; if (inputs.same && (inputs.before || some !== 'all' || lights.some((l) => !LIGHTS[l]))) throw T.refuse('same goes by the four lights and all areas: leave out before, areas and dates, or take same away');
+  if (inputs.latitude !== undefined && (inputs.same || inputs.tracks || inputs.page === 'builder' || stands || !root)) throw T.refuse('latitude goes with a checkout\'s hub alone: leave out same, tracks, page builder and stand');
+  if (inputs.latitude !== undefined) sunAt(root, inputs.latitude);
   if (inputs.same) return sameAs({ inputs, root, cars, body, out, log });
   if (inputs.tracks) {   // the builder's page, with a road in the world (builderroads.js)
     if (!root) throw T.refuse('tracks needs a checkout to photograph'); if (inputs.before || against || T.list(inputs.places).length) throw T.refuse('tracks goes with eyes alone: leave out before, against and places');
@@ -220,8 +230,9 @@ async function run({ inputs, out, log }) {
   // one checkout, open once, every place in every light; the older one, second, from where the first was seen
   const take = async (root, out, who) => {
     const rec = record(out), mine = [], few = cut.get(root); t0 = Date.now(); if (few) log(`${who}not loaded, so not in the pictures: ${few.out.join(', ') || 'nothing'}`); else if (some !== 'all') notes.add(who + 'the areas of this checkout could not be chosen, so all are loaded');
-    hub = stands ? await standing({ root, cars, scale, body, few, date: when[lights[0]], minutes: minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars, px: PX, scale, date: when[lights[0]], hold: true, log, ac: inputs.installed ? path.resolve(inputs.installed) : '', protos: !who, inject: body === 'car' && !inputs.installed ? standin.inject(root) : '', patches: [NEAR, ...(few ? [few.patch] : [])] }); browser = hub.browser;
+    hub = stands ? await standing({ root, cars, scale, body, few, date: when[lights[0]], minutes: minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars, px: PX, scale, date: when[lights[0]], hold: true, log, ac: inputs.installed ? path.resolve(inputs.installed) : '', protos: !who, inject: body === 'car' && !inputs.installed ? standin.inject(root) : '', patches: [NEAR, ...(few ? [few.patch] : []), ...(inputs.latitude !== undefined ? [sunAt(root, inputs.latitude)] : [])] }); browser = hub.browser;
     if (fs.existsSync(path.join(root, 'app/home/world/areas/index.js')) && !hub.applied().includes(NEAR.id)) notes.add(`${who}this checkout's loader does not say which area is due from near by (${NEAR.from} is not in it once), so a place may be pictured in its far version: look twice`);
+    if (inputs.latitude !== undefined && !hub.applied().includes('sun-latitude')) mine.push(`${who}the sun stands where it always does: the latitude was not put in`);
     const info = hub.world.info || {}, own = info.gate, gate = Number.isFinite(own) ? own * 180 / Math.PI : own && Number.isFinite(own.a) ? own.a * 180 / Math.PI : GATE;
     if (hub.standing && hub.standing.setup.out.length < (few ? few.out.length : 0)) notes.add(`more stands in this world than was asked for: ${few.out.filter((n) => !hub.standing.setup.out.includes(n)).slice(0, 8).join(', ')}`);
     const mark = hub.old && hub.old.length ? 'OLD-' : '', took = [];
@@ -278,4 +289,4 @@ async function run({ inputs, out, log }) {
   log(`${((Date.now() - t0) / 1000).toFixed(0)} s${faults.length ? ', ' + faults.length + ' faults' : ''}`);
   return faults.length ? 1 : 0;
 }
-module.exports = { inView, run, standing, minutesOf, settle, NEAR, LIGHTS, GATE, pick, lightsOf, someOf, poseFor, idleOf, momentsOf, ALL, leftIn: () => [] };
+module.exports = { sunAt, inView, run, standing, minutesOf, settle, NEAR, LIGHTS, GATE, pick, lightsOf, someOf, poseFor, idleOf, momentsOf, ALL, leftIn: () => [] };

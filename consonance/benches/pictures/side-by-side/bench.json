@@ -5,7 +5,8 @@
     "concept beside built, reference beside render",
     "before and after",
     "crop, zoom, enlarge, twice the size",
-    "caption, label under a picture"
+    "caption, label under a picture",
+    "page of places, photograph beside before and now"
   ],
   "inputs": {
     "rows": {
@@ -15,6 +16,10 @@
     },
     "crop": {
       "what": "only this part of every picture, as x,y,w,h in shares of its size from 0 to 1; nothing: the whole picture"
+    },
+    "shape": {
+      "what": "every picture cut from its middle to this shape, wide:high, so photographs and stills stand in even rows; nothing: each keeps its own",
+      "like": "16:9"
     },
     "width": {
       "what": "how wide each picture is on the sheet, in dots",
@@ -52,6 +57,15 @@
         "crop": "0.4,0.4,0.2,0.2"
       },
       "job": "p-d787-farms-B_2026-12-23.md"
+    },
+    {
+      "id": "one-shape",
+      "what": "photographs of any shape beside stills, all cut to one",
+      "set": {
+        "rows": "photo.jpg=a real one|before.jpg=before|now.jpg=now",
+        "shape": "16:9"
+      },
+      "job": "p-d983-join-C_2026-12-27.md"
     }
   ]
 }
