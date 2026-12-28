@@ -15,7 +15,9 @@ With a picture of four black craft of that lore, a sheet (`C:/consonance-scratch
 - **The orbs** are not ours and not made of anything: light, no hull, no sound of an engine. They answer people who wait: his odds by company are theirs.
 - **The ship** is people's: black, panelled, with seams, small lamps, somebody's mistake showing. It is not there for you; it is caught passing.
 - Both on any night, in any place, a race too, very seldom there. (Mine: in a race it only passes over; it never puts out a lamp a driver steers by.)
-- **The cave is done anew** (`app/home/world/areas/cave/`): today a round disc of brushed metal, 22 m from middle to rim, lies there after coming through the roof, people digging it out (`hull.js`, `index.js:1`). It becomes the wreck of the same black craft. The hidden airfield (`areas/base/index.js:1`: hangars half in the rock, one door ajar with light in it) is where it flies from: whoever has seen the ship can find both and put it together. Nothing says so.
+- **HIS, 03:47, PUTS MY STORY RIGHT:** "nonono, the cave is an active excavation sight, the military field might have one of them in the hanger, it doesnt literally come from there, its just a prop, but perhaps it could be higher likely of it being seen on the edge of the map where the base is"
+- **The cave** (`app/home/world/areas/cave/`) stays a dig at work, and is reworked (his, 03:45). Today: a round disc of brushed metal, 22 m from middle to rim, that came down through the roof (`hull.js`, `index.js:1`). What lies in it after the rework: asked.
+- **The airfield** (`areas/base/`): perhaps one of the ships in a hangar, a prop, no more. The ship does not fly from there and no script ties the two. The ship is only seen somewhat oftener at that edge of the map.
 - Guard, standing (`loop/map_blender_world_2026-12-21-L.md:332`): the idea only, no real company's or agency's name, mark or insignia; our own drawing, not a copy of the sheet; the mark on one of its hulls is left out.
 
 ## Looked up
