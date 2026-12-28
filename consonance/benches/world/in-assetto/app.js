@@ -127,6 +127,8 @@ local function acts(stop, r)
     elseif a.fuel then local one = log('fuel', { leave = physics.allowed() and true or false }); if one.leave then try('fuel', function() physics.setCarFuel(0, a.fuel) end) end; wait(0.2)
     elseif a.read then local c = ac.getCar(0); local one = log('read ' .. a.read, { at = { c.position.x, c.position.y, c.position.z }, kmh = c.speedKmh, fuel = c.fuel, tank = c.maxFuel }); if a.at then one.off = near(a.at) end
       if a.nose then one.turned = math.deg(math.acos(math.max(-1, math.min(1, (c.look.x * a.nose[1] + c.look.z * a.nose[2]) / math.max(1e-6, math.sqrt(c.look.x ^ 2 + c.look.z ^ 2)))))) end
+    -- the patch starts a script again when its file is written; the folder is the visit's own copy of the track
+    elseif a.again then local one = log('again ' .. a.again); one.done = try('again ' .. a.again, function() local f = ac.getFolder(ac.FolderID.CurrentTrack) .. '/' .. a.again; local was = io.load(f); if not was then error('it is not there') end; if not io.save(f, was) then error('it cannot be written') end end) and true or false
     elseif a.picture then log('picture ' .. a.picture, { name = stop.name .. '-' .. a.picture, picture = picture(stop, '-' .. a.picture) }) end
   end
   local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z)

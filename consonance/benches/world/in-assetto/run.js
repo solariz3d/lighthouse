@@ -9,12 +9,12 @@ const programOf = (v) => { if (!NAMED.test(v)) throw V.refuse('program is a bare
 const point = (p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
 
 /** what is wrong with one step of a stop with acts, or null */
-const ACTS = ['wait', 'key', 'put', 'fuel', 'read', 'picture'], bare = (v) => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v), nose = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && Math.abs(Math.hypot(...v) - 1) < 0.01;
+const ACTS = ['wait', 'key', 'put', 'fuel', 'read', 'picture', 'again'], bare = (v) => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v), nose = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && Math.abs(Math.hypot(...v) - 1) < 0.01;
 function actWrong(a) {
   const is = a && typeof a === 'object' ? ACTS.filter((k) => a[k] !== undefined) : []; if (is.length !== 1) return 'a step is one of ' + ACTS.join(', ');
   const [k] = is, v = a[k], more = Object.keys(a).filter((q) => q !== k && !(q === 'nose' && (k === 'put' || k === 'read')) && !(q === 'at' && k === 'read')); if (more.length) return 'not known beside ' + k + ': ' + more.join(', ');
   if (k === 'wait') return v > 0 && v <= 60 ? null : 'wait is seconds, 60 at most'; if (k === 'key') return typeof v === 'string' && /^[A-Za-z0-9]{1,20}$/.test(v) ? null : 'key is a name of the kit\'s ui.KeyIndex, as M, Left or Return';
-  if (k === 'fuel') return v > 0 && v <= 500 ? null : 'fuel is litres'; if (k === 'put') return point(v) && nose(a.nose) ? null : 'put is three numbers, with nose, the way it looks: x and z, one long';
+  if (k === 'again') return typeof v === 'string' && /^extension\/[a-z0-9_/]+\.lua$/.test(v) ? null : 'again is a script of the track, as extension/places.lua'; if (k === 'fuel') return v > 0 && v <= 500 ? null : 'fuel is litres'; if (k === 'put') return point(v) && nose(a.nose) ? null : 'put is three numbers, with nose, the way it looks: x and z, one long';
   if (!bare(v)) return k + ' is a name of small letters, digits and -'; if (a.at !== undefined && !point(a.at)) return 'at is three numbers'; return a.nose === undefined || nose(a.nose) ? null : 'nose is x and z, one long';
 }
 

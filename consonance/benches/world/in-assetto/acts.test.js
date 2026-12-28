@@ -50,6 +50,11 @@ test('a key goes down and up again, and a car the script moved far does not end 
   assert.ok(Math.abs(tour.stops[0].acts[2].turned - 90) < 0.5, 'a car that looks across is told from one that looks along');
 });
 test('a key pressed while the game is not in front is said, not taken for pressed', async () => { const { tour } = await play([{ key: 'M' }], 'FRONT = false\n'); assert.match(linesFor(tour), /key M .*NOT IN FRONT/); });
+test('a script of the track is written again as it was, and one that is not there is said', async () => {
+  const FILES = `KEPT = { ['T/extension/a.lua'] = 'x = 1' } ac.FolderID = { CurrentTrack = 1 } ac.getFolder = function() return 'T' end local s = io.save io.load = function(f) return KEPT[f] end io.save = function(f, t, e) if KEPT[f] then SAID[#SAID + 1] = 'saved ' .. f .. ' ' .. t return true end return s(f, t, e) end\n`;
+  const { said, tour } = await play([{ again: 'extension/a.lua' }, { again: 'extension/b.lua' }], FILES); assert.ok(said.includes('saved T/extension/a.lua x = 1'), JSON.stringify(said)); const l = linesFor(tour); assert.match(l, /again extension\/a\.lua .*starts it anew/); assert.match(l, /again extension\/b\.lua .*COULD NOT BE WRITTEN/);
+  for (const bad of ['../x.lua', 'extension/x.ini', 'extension/../../x.lua', 1]) assert.throws(read([{ again: bad }]), /script of the track/);
+});
 test('a key the kit does not have is said', async () => { const { said, tour } = await play([{ key: 'Nokey' }]); assert.ok(!said.some((s) => s.startsWith('key'))); assert.match(linesFor(tour), /NO KEY OF THAT NAME/); });
 test('without leave the car is not put, and that is said', async () => { const { tour } = await play([{ put: [1, 2, 3], nose: [1, 0] }], 'LEAVE = false\n'); assert.match(linesFor(tour), /put .*NO LEAVE/); });
 test('steps that say nothing, two things, or a crooked nose are refused before the game is opened', () => {
