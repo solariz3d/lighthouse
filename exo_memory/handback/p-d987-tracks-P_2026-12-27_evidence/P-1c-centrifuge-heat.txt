@@ -1,0 +1,4 @@
+car 1: laps 0 [], mean 382 top 676 km/h, off the line 0.11 m, put back 3, contacts 884, end {"t":479.981,"row":804,"mode":1,"kmh":293}, modes {"1":4242,"5":161,"6":161}
+   put back {"t":158.1,"fromRow":15956,"kmh":578}
+   put back {"t":307.5,"fromRow":15956,"kmh":578}
+   put back {"t":459.8,"fromRow":15969,"kmh":580}
