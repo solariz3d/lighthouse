@@ -41,7 +41,7 @@ Write as if this session ends at the hand-on. The next waking of your letter sta
 - **AC and the hub:** open neither unless the packet says so. Check the process list and post on the board before each launch.
 - **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first.
 - **BelowNormal:** a heavy run, or one over two minutes, goes through `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`. A disk-heavy walk needs low I/O priority too. Three test files or fewer need no lock.
-- **Scratch.** Checkouts and their builds go under `scratch_dir` (`~/.consonance.json`). On D all else (pictures, films, worlds, kept builds) goes to `Z:/consonance/<letter>-<lap>`. Never his games drive, a drive root, Downloads or in a tree. End what you started, remove a landed worktree, and say so.
+- **Scratch.** Checkouts with their builds: `scratch_dir` (`~/.consonance.json`). On D all else (pictures, films, worlds, kept builds) goes to `Z:/consonance/<letter>-<lap>`. Never his games drive, a drive root, Downloads or in a tree. End what you started, remove a landed worktree, and say so.
 - **Never stage another seat's files.** A credential goes by name or length, never value. A new dependency in a product needs his yes.
 
 ## Where everything else is (open by path, relative to the lighthouse checkout)
