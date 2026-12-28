@@ -1,0 +1,24 @@
+verdict	fault	seconds	red tests, or why
+caught	a kept text is opened at the wrong size	1	test/texture-files.test.js > a kept text opens as one untouched layer: the same text again, and the same pixels | test/texture-files.test.js > a kept text saved as a file and put on a road gives the DDS the text itself gave
+caught	the picture in the file is not the finished one	28.8	test/texture-files.test.js > a clear pixel keeps its colour in the file | test/texture-files.test.js > a file opens again to the same layers, and shows the same picture to a program that knows nothing of them | test/texture-files.test.js > a kept text saved as a file and put on a road gives the DDS the text itself gave
+caught	the layers are left out of the file	1.5	test/texture-files.test.js > a file opens again to the same layers, and shows the same picture to a program that knows nothing of them
+caught	a changed file is opened all the same	1.3	test/texture-files.test.js > a file cut short, changed inside, or no picture at all is refused with a reason
+caught	textOf forgets that more is in the picture	1.3	test/texture-files.test.js > textOf says there is no text once anything else is in the picture
+caught	panels that shade are cut out	1.3	test/texture-files.test.js > taken apart into layers, every preset looks the same to within 2 of 255, and has more than one layer
+caught	a glow is laid as paint	1.2	test/texture-files.test.js > taken apart into layers, every preset looks the same to within 2 of 255, and has more than one layer
+caught	a cut glow is asked for with a blend	6.9	test/layers.test.js > made: every kind of the maker can be cut out, and laid over its base looks as the maker makes it
+caught	a selection counts as not saved	0.2	app/test/texmaker-files.test.js > not saved: after a change, not after a selection, and no longer once the change is taken back
+caught	a change made during a save counts as saved	0.2	app/test/texmaker-files.test.js > a change made while the file is being written is still not saved
+caught	a new texture goes over one of its name	0.2	app/test/texmaker-files.test.js > a new texture never goes over one that has its name; its own file it does
+caught	any name is taken	0.2	app/test/texmaker-files.test.js > a name with a path in it, or none, is refused before anything is written
+caught	the kept text goes over a texture of that name	3.9	app/test/home-textures.test.js > a kept text does not write over a texture that has its name
+caught	the kept text is made a file at every visit	3.6	app/test/home-textures.test.js > the text kept from before becomes a file and opens, giving the bytes it gave; the text stays, and it is made a file once
+caught	a broken last texture is not said	4.1	app/test/home-textures.test.js > a texture open last that is broken is said and not written over
+caught	the mode leaves with work not saved and does not ask	2.9	app/test/home-textures.test.js > a save that is refused stays in the mode with the work | app/test/home-textures.test.js > the window's X asks only while the mode holds unsaved work, and its Save is the mode's | app/test/home-textures.test.js > unsaved work: Cancel stays put, with the edit still there and nothing kept | app/test/home-textures.test.js > unsaved work: Save keeps it and goes back; the next visit opens on it, with nothing unsaved
+caught	a drag is many steps	0.2	app/test/texmaker-files.test.js > move: painted pixels go round the edge by whole pixels, all of the drag one step
+caught	a hidden layer is painted on	23.7	app/test/texmaker-files.test.js > (exit 134, no test named)
+caught	a broken-off drag stays	6.7	app/test/texmaker-files.test.js > a drag that is broken off leaves the picture as it was
+caught	the next track keeps the last one's texture	1.3	app/test/texmaker-worn.test.js > a track opened wears what it was given, and the next one does not keep it | app/test/texmaker-worn.test.js > the builder's Road surface menu: a track that wears a kept text saved as a file gives the DDS the text gives, and Asphalt takes it off
+caught	a copy under another name is not written down	1.1	app/test/texmaker-worn.test.js > a plain track saved over the name of one that wore a texture does not take that texture on | app/test/texmaker-worn.test.js > chosen before the first save it is kept at that save, and a copy under another name wears it too
+caught	of two tracks the slower counts	1.4	app/test/texmaker-worn.test.js > of two tracks opened quickly the later one counts
+caught	the view goes on drawing the plain road	1.4	app/test/texmaker-worn.test.js > the builder's Road surface menu: a track that wears a kept text saved as a file gives the DDS the text gives, and Asphalt takes it off
