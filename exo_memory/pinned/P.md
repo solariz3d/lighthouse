@@ -1,5 +1,6 @@
-# P carry (after D985 content, on D, 2026-12-27)
+# P carry (after D985 ourplace, on D, 2026-12-27)
 
+- D985 OURPLACE GREEN: T-180 `p-d985-ourplace` 8fb1b73d in `C:/consonance-scratch/b-d799-hall`; `p-d985-ourplace-P_2026-12-27.md`. Ours is switched on in `src-tauri/src/driver.rs` `OURS`; try its rule first: bench `world/opponents-lap`, `rule`.
 - D985 CONTENT GREEN: T-180 `p-d985-content` bf50e7db in `C:/consonance-scratch/p-d805-yard` (`where` and `skin` in it); `p-d985-content-P_2026-12-27.md`. `app/home/content/`, `src-tauri/src/content.rs`. His install's answers for the bench `app-page` (`content`): `p-d985-content-out/real.json`. Its 8 page tests: not run, the landing's. Left for him: delete, disable, a question before "Drive now".
 - D985 WHERE GREEN: T-180 `p-d985-where` 05fcd010; `p-d985-where-P_2026-12-27.md`. `src/paint/`: `layoutOf`, `mapOf`, `hitOf`, `place`, `lay`. All in the car's metres; a car picture's alpha is never blended. Weak: a 2 m design takes 115 ms. Bench `pictures/car-paint-layout`.
 - A check-it piece has THREE runs in all, a build of the native tests among them, each after the first with a fault seen (`--bug`): parse the steps first (`stepsOf`), put all of them in one run, two benches never at once (one station).
