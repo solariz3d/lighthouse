@@ -299,18 +299,18 @@ test('a redirection, a lone & or a comment is never the remote, so the scan stay
   fs.writeFileSync(path.join(work, 'bad.txt'), `${FAKE_SKANT}\n`); git(work, 'add', 'bad.txt'); git(work, 'commit', '-q', '-m', 'bad');
   assert.match(runHook(push(work, 'git push 2>&1 | tail -3'), data).reason, /bad\.txt:1/);
 });
-test('a push the gate read before is read exactly as it was, and words that only spell a push are still no push', () => {
+test('a push is read with every ref it names, and words that only spell a push are still no push', () => {
   for (const [c, want] of [['git push', 'null/null'], ['git push origin', 'origin/null'], ['git push origin wip', 'origin/wip'], ['GIT_SSH=x git push origin wip', 'origin/wip'], ['git push -u origin HEAD:refs/heads/new', 'origin/HEAD'],
-    ['git push --force-with-lease origin +topic:main', 'origin/topic'], ['git push origin main other', 'origin/main'], ['git push --all', 'null/null'], ['git push --tags --no-tags', 'null/null'], ['git push --help', 'null/null'],
-    ['git push -o "" origin leak', 'origin/leak'], ["git push origin 'solo)'", 'origin/solo)'], ["git push origin '}'", 'origin/}'], ["git push origin ')' x", 'origin/)'], ['git push origin --delete gone leak', 'origin/gone'],
-    ['git push origin wip & df -h', 'origin/wip'], ['git push origin wip -h', 'origin/wip'], ['git push origin main 2>&1 | tail -3', 'origin/main'], ['git push origin 2>&1 main wip', 'origin/main']]) {
-    assert.deepEqual(shape(c), [want], c);
+    ['git push --force-with-lease origin +topic:main', 'origin/topic'], ['git push origin main other', ['origin/main', 'origin/other']], ['git push --all', 'null/--branches'], ['git push --tags --no-tags', ['null/--tags', 'null/null']], ['git push --help', 'null/null'],
+    ['git push -o "" origin leak', 'origin/leak'], ["git push origin 'solo)'", 'origin/solo)'], ["git push origin '}'", 'origin/}'], ["git push origin ')' x", ['origin/)', 'origin/x']], ['git push origin --delete gone leak', ['origin/gone', 'origin/leak']],
+    ['git push origin wip & df -h', 'origin/wip'], ['git push origin wip -h', 'origin/wip'], ['git push origin main 2>&1 | tail -3', 'origin/main'], ['git push origin 2>&1 main wip', ['origin/main', 'origin/wip']]]) {
+    assert.deepEqual(shape(c), [].concat(want), c);
   }
   assert.equal(G.pushTargets('git -C "(" push', 'C:/x')[0].dir, path.resolve('C:/x', '('), 'a folder named with a bracket is still the folder');
   for (const c of [String.raw`git commit -m "docs: \"git push origin main\" is gated"`, String.raw`curl -s localhost -d "{\"cmd\":\"git push origin main\"}"`, String.raw`grep -n "\"git push origin" notes.md`, 'man git push', 'ssh box git push',
     'echo next: git push origin main', 'echo then git push', 'Write-Host Done, now run git push', 'gp() { git push; }', 'function gp { git push }', 'command -v git push', 'time -p git push', 'timeout 60 echo git push', 'env | grep git push',
     'timeout -s KILL 60 git push', "# don't push yet\ngit commit -m \"docs\n\nrun git push origin main afterwards\"", '<#\nlater we git push\n#>\nGet-Date', 'git stash push -m x', 'git log --grep push',
-    'bash -c "git push"', 'if grep -q "git push" n.md; then echo y; fi'])
+    'bash -c "echo git push"', 'if grep -q "git push" n.md; then echo y; fi'])
     assert.deepEqual(G.pushTargets(c, 'C:/x'), [], `not read as a push: ${c}`);
 });
 
@@ -378,4 +378,24 @@ test('a file name outside ASCII is still named as it is, and pictures with no ke
   assert.equal(runHook(push(work), data).out, '');
   commitFile(work, 'clé.txt', `${FAKE_VCK}\n`);
   assert.match(runHook(push(work), data).reason, /clé\.txt:1/);
+});
+
+// ── every ref a push names, and a push handed to another shell ──
+const secretOn = (work, branch) => { git(work, 'checkout', '-q', '-b', branch); fs.writeFileSync(path.join(work, branch + '.txt'), `k = ${FAKE_VCK}\n`); git(work, 'add', branch + '.txt'); git(work, 'commit', '-q', '-m', branch); git(work, 'checkout', '-q', '-'); };
+test('RED: every branch a push names is scanned, not only the first, and so is what --all, --mirror and a pattern send', () => {
+  const { work } = repo(), data = tmp('pgd-'); git(work, 'branch', 'clean'); secretOn(work, 'dirty');
+  for (const c of ['git push origin clean dirty', 'git push origin clean dirty:other', 'git push --all', 'git push --branches origin', 'git push --mirror', "git push origin 'refs/heads/*:refs/heads/*'", 'git push origin :']) {
+    const r = runHook(push(work, c), data); assert.equal(r.deny, true, c); assert.match(r.reason, /dirty\.txt:1/, c);
+  }
+  for (const c of ['git push', 'git push origin clean', 'git push origin :gone clean']) assert.equal(runHook(push(work, c), data).out, '', c);
+});
+test('RED: what only a tag holds is scanned when tags are pushed', () => {
+  const { work } = repo(), data = tmp('pgd-'); secretOn(work, 'dirty'); git(work, 'tag', 'v1', 'dirty'); git(work, 'branch', '-q', '-D', 'dirty');
+  for (const c of ['git push --tags', 'git push origin --tags', 'git push origin tag v1']) assert.equal(runHook(push(work, c), data).deny, true, c);
+  assert.equal(runHook(push(work), data).out, '');
+});
+test('RED: a push handed to another shell, or run by a path to git, is seen, in the folder it runs in', () => {
+  const { root, work } = repo(), data = tmp('pgd-'), at = work.replace(/\\/g, '/'); fs.writeFileSync(path.join(work, 'k.txt'), `k = ${FAKE_VCK}\n`); git(work, 'add', 'k.txt'); git(work, 'commit', '-q', '-m', 'k');
+  for (const c of [`bash -c "cd '${at}' && git push"`, `cd '${at}' && sh -lc 'git push'`, `powershell -NoProfile -Command "git -C '${at}' push"`, `cmd /c git -C ${at} push`, `/usr/bin/git -C '${at}' push`, `eval "git -C '${at}' push"`]) assert.equal(runHook(push(root, c), data).deny, true, c);
+  for (const c of ['bash -c "echo git push"', "bash -c 'grep -n \"git push\" x.md'", 'bash push.sh']) assert.deepEqual(G.pushTargets(c, root), [], c);
 });

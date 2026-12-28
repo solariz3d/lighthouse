@@ -486,9 +486,9 @@ $register = @(
   # L299: SEND-GATE on SendMessage and ListAgents, anchored (the hook's own MATCHER). It fails closed; -FailClosed send-gate.js adds onFailure: block.
   @{ Event = 'PreToolUse';       Rel = 'hooks\send-gate.js';          Runner = 'node';
      Matcher = '^(SendMessage|ListAgents)$' }
-  # L370: GRAPH-WRITE-GATE on the file tools and the two shell tools, anchored (the hook's own MATCHER). It exits at once unless the call names graph_.
+  # L370: GRAPH-WRITE-GATE on the file tools, the two shell tools and a graph's registration, anchored (the hook's own MATCHER). It exits at once unless the call names graph_.
   @{ Event = 'PreToolUse';       Rel = 'hooks\graph-write-gate.js';   Runner = 'node';
-     Matcher = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell)$' }
+     Matcher = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__consonance__register_graph)$' }
   # G3 (D248), SHADOW ONLY: a Stop hook, no matcher. Silent on every path (no output, exit 0); it only writes ask-ending.jsonl.
   @{ Event = 'Stop';             Rel = 'hooks\ask-ending.js';         Runner = 'node' }
   # RELEASE-CHIME (D281): after a Bash or PowerShell call. Reads the command and what came back, and exits at once unless a release or a push to main really shipped.

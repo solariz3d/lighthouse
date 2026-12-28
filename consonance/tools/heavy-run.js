@@ -184,7 +184,25 @@ function checkDisk({ paths, free = freeBytes, total = janitorTotal, log }) {
   return low;
 }
 
+/**
+ * MEMORY (2026-12-28). A slot counts runs, not what they hold: one run of three workers took 16 GB inside L's one slot and left 0.5 GB of 32 for the person
+ * at the machine. `heavy.free_gb` in ~/.consonance.json is what must stay free; a run says what it takes, all its workers together, with --gb. The run
+ * waits, in its slot, until that much is there; after MEMORY_WAIT_MS it gives the slot back and does not run. No free_gb and no --gb: nothing is asked.
+ */
+const MEMORY_WAIT_MS = 10 * 60000;
+function waitMemory({ need = 0, keep = 0, free = () => require('os').freemem(), now = () => Date.now(), sleep = sleepSync, waitMs = MEMORY_WAIT_MS, log }) {
+  if (!need && !keep) return true;
+  const want = need + keep, gb = () => free() / 1024 ** 3, t0 = now(); let said = false;
+  for (let have = gb(); have < want; have = gb()) {
+    if (now() - t0 >= waitMs) { log(`heavy-run: not started: ${have.toFixed(1)} GB of memory free after ${waitMs / 60000} minutes, and ${want} are needed (${need} for the run, ${keep} left free). Start it with fewer workers and a smaller --gb.`); return false; }
+    if (!said) { log(`heavy-run: waiting for memory: ${have.toFixed(1)} GB free, ${want} needed (${need} for the run, ${keep} left free)`); said = true; }
+    sleep(5000);
+  }
+  return true;
+}
+
 const PROFILE_FIELDS = {
+  free_gb: { env: 'CONSONANCE_HEAVY_FREE_GB', parse: (v) => (/^[0-9]+(\.[0-9]+)?$/.test(String(v).trim()) && Number(v) <= 1024 ? Number(v) : undefined) },
   shape: { env: 'CONSONANCE_HEAVY_SHAPE', parse: (v) => (/^(spread|lowest)$/.test(String(v).trim()) ? String(v).trim() : undefined) },
   cpus: { env: 'CONSONANCE_HEAVY_CPUS', parse: (v) => (/^[0-9]+$/.test(String(v).trim()) && Number(v) >= 1 ? Number(v) : undefined) },
   concurrency: { env: 'CONSONANCE_HEAVY_CONCURRENCY', parse: (v) => (/^[0-9]+$/.test(String(v).trim()) && Number(v) >= 1 && Number(v) <= 64 ? Number(v) : undefined) },
@@ -965,7 +983,7 @@ function statusReport(s) {
   return { text: lines.join('\n') + '\n', code: why.length ? 1 : 0 };
 }
 
-module.exports = { checkoutOf, saidWorks, worksOf, claimsOf, turn, tellGivenUp, PATIENCE_MS, SHORT_MS, SHORT_SLOT, NO_CHECKOUT, workPlace, startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
+module.exports = { waitMemory, checkoutOf, saidWorks, worksOf, claimsOf, turn, tellGivenUp, PATIENCE_MS, SHORT_MS, SHORT_SLOT, NO_CHECKOUT, workPlace, startedWork, recordStarted, describeHolder: describe, status, statusReport, gamesIn, readProcesses, holdLimitMs, PAUSE_MAX_MS, runCli,IDLE_WINDOW_MS, IDLE_CPU_S, IDLE_CHECK_MS, idleSampleTree, seatMountUrl, postBoardVia, reportIdle, HOLD_NAME, HOLD_MAX_MS, runCli, acquire, hold, cpuMask, spreadMask, coreMasks, applyCap, profile, pidAlive, pidGone, processIdentity, sameHolder, START_TOLERANCE_MS, IDENTITY_RECHECK_MS, slotCount, slotFile, resolveTree, checkDisk, writePaths, freeBytes, LOCK_NAME, TOKEN_ENV, MAX_WAIT_MS, YOUNG_MS, DEFAULT_SLOTS, MAX_SLOTS, NON_GIT_TREE, DISK_WARN_BYTES, DISK_REFUSE_BYTES };
 
 // D663: `node heavy-run.js --run [--exclusive] --cmd "<what>" -- <program> [args...]` runs one program under the lock (and the hold, with --exclusive) and exits
 // with its code. For a run that is not node (a Blender bake, a game run over 10 s, a timing session's own binary): GATES.md, "The heavy-run lock".
@@ -990,12 +1008,13 @@ function mangledCmd(prog) {
   return drives.length ? drives : null;
 }
 const PRIORITIES = { belownormal: 'PRIORITY_BELOW_NORMAL', idle: 'PRIORITY_LOW' };
-const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--on <checkout>|none] [--reads <checkout>] [--short] [--bug "<what was seen>"] [--exclusive] [--timing] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
+const RUN_USAGE = 'heavy-run: usage: node heavy-run.js --run [--on <checkout>|none] [--reads <checkout>] [--short] [--bug "<what was seen>"] [--exclusive] [--timing] [--gb <n>] [--priority belownormal|idle] --cmd "<what>" -- <program|script.cmd> [args...]\n'
   + '  --on says which checkout the run works on (again for a second; none: it touches none), --reads one it only reads. Runs in different checkouts do not wait for each other.\n'
   + '  --short: it is over in 90 s, or it is ended. It has a lane of its own. --first: the lander\'s only, a build or a landing.\n'
   + '  --bug names the fault you saw: a piece that is just do it or check it has two runs that end well, and a third only with it.\n'
   + '  --timing marks a timing session: another seat\'s --status exits 1 while it runs. The --cmd label is never read for that.\n'
   + '  A .cmd or .bat is started by heavy-run itself, from an argument list: never compose `start ... cmd /c ...` by hand.\n'
+  + '  --gb is the memory the run takes, all its workers together: it starts when that and this machine\'s heavy.free_gb are there.\n'
   + '  --priority is set before anything starts, so all the run starts inherits it.\n'
   + '  From Git Bash, an argument that begins with a slash is rewritten into a path before node sees it: pass a script\'s own switches as words or with a dash.\n';
 /** End a run and all it started. */
@@ -1008,6 +1027,8 @@ function runCli(argv, { shortMs = SHORT_MS, spawn = require('child_process').spa
   if (!prog.length || !cmd) { process.stderr.write(RUN_USAGE); return 2; }
   const all = (f) => flags.flatMap((a, i) => (a === f && i !== ci + 1 ? [flags[i + 1]] : [])), on = all('--on'), reads = all('--reads'), short = flags.includes('--short');
   if ([...on, ...reads, ...all('--bug')].some((v) => !v || v.startsWith('--'))) { process.stderr.write(RUN_USAGE); return 2; }
+  const gbAsked = all('--gb')[0], need = gbAsked === undefined ? 0 : Number(gbAsked);
+  if (flags.includes('--gb') && !(need > 0 && need <= 1024)) { process.stderr.write('heavy-run: --gb takes the memory the run needs, all its workers together, in GB. Not running.\n'); return 2; }
   if (short && !on.length && !reads.length) { process.stderr.write('heavy-run: --short needs --on <checkout> (or --on none), so that it never waits for a run it has nothing to do with. Not running.\n'); return 2; }
   if (short && (flags.includes('--exclusive') || flags.includes('--timing'))) { process.stderr.write('heavy-run: --short runs beside others; a timing must be alone. Not running.\n'); return 2; }
   const drives = mangledCmd(prog);
@@ -1040,6 +1061,7 @@ function runCli(argv, { shortMs = SHORT_MS, spawn = require('child_process').spa
     catch (e) { process.stderr.write(`heavy-run: --priority ${prio} could not be set (${e.message}). Not running.\n`); return 2; }
   }
   const lock = hold({ cmd, exclusive: flags.includes('--exclusive'), timing: flags.includes('--timing'), first: flags.includes('--first'), short, bug: all('--bug')[0], ...(on.length || reads.length ? { on, reads } : {}) });
+  if (!lock.reentrant && !waitMemory({ need, keep: profile({ env: process.env }).values.free_gb || 0, log: (s) => process.stderr.write(s + '\n') })) return 4;
   // D745: started without waiting on it (it was spawnSync), so the pid it starts goes into the lock while it runs (see THE WORK A HOLDER STARTED).
   return new Promise((resolve) => {
     let settled = false, over = null, late = false;

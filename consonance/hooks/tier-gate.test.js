@@ -664,7 +664,7 @@ test('a Set-Location to a dir that is not a repo, before a commit, fails open ra
   assert.strictEqual(runHook({ tool_name: 'PowerShell', cwd: away, tool_input: { command: `Set-Location '${plain}'; git commit -q -m x` } }, away), null);
 });
 
-// ── the SPLIT rule (D729): every packet names the split, each idle pane's piece or why none ───────────────────────────────────────
+// ── the SPLIT rule (D729): every packet names the split, each builder's piece or why none ───────────────────────────────────────
 // The split is the chair's (librarian/2026-12-16.laptop.md:113), so the line is in the chair's packets. Packets written before the gate are not
 // re-judged: a packet whose text before this write had no SPLIT line keeps that, whatever its date; a new one, or one that had the line, needs it.
 const SPLIT = 'SPLIT: B and C build; E idle (its piece waits on the land).';
@@ -673,7 +673,7 @@ const splitDecide = (text, prior = null) => G.decideSplit(text, { name: NAME, pr
 test('a new packet without a SPLIT line is refused, and the reason gives the line it needs', () => {
   const d = splitDecide(packet(PROVE, '- draw'));
   assert.strictEqual(d.decision, 'deny');
-  assert.match(d.reason, /SPLIT: <each idle pane: its piece, or why none>/);
+  assert.match(d.reason, /SPLIT: <each of the four builders: its piece, or why none>/);
   assert.match(d.reason, new RegExp(NAME));
 });
 
@@ -684,7 +684,7 @@ test('a SPLIT line anywhere outside a fence passes: plain, as a list item, or bo
 });
 
 test('an empty or placeholder SPLIT line is refused, quoting it', () => {
-  for (const line of ['SPLIT:', 'SPLIT: none', '- SPLIT: n/a', 'SPLIT: -', 'SPLIT: <each idle pane: its piece, or why none>', '**SPLIT:** TBD', 'SPLIT: **none**']) {
+  for (const line of ['SPLIT:', 'SPLIT: none', '- SPLIT: n/a', 'SPLIT: -', 'SPLIT: <each of the four builders: its piece, or why none>', '**SPLIT:** TBD', 'SPLIT: **none**']) {
     const d = splitDecide(packet(PROVE, `- draw\n${line}`));
     assert.strictEqual(d.decision, 'deny', line);
     assert.ok(d.reason.includes(line.trim()), `the reason quotes ${line}`);

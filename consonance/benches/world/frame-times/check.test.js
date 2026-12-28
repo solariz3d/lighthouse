@@ -189,3 +189,14 @@ test('drawing-in-the-world: the builder\'s drag is timed with its world and with
   const r = await go({}); assert.strictEqual(r.exit, 0, r.said); assert.match(r.said, /all stands after/); assert.match(r.said, /the world is 7 draw calls/); assert.strictEqual((r.said.match(/^drag  .* script p50 [2-9]/gm) || []).length, 2, r.said);
   const a = await go({ 'leave-at': '1' }); assert.strictEqual(a.exit, 0, a.said); assert.match(a.said, /with 1 places in; whole said: the world was taken away/);
 });
+test('builder-opening: the seconds of the builder\'s opening are told, at the screen\'s pace and without it', async () => {
+  const { BUILDER } = require('../map-stills/standinbuilder.js'), B = project(), js = 'app/preview/worldview.js', stands = BUILDER[js].replace('gone = no;', 'gone = no; setTimeout(ok, 500);'); assert.notStrictEqual(stands, BUILDER[js]); B.commit({ ...BUILDER, [js]: stands }, 'builder');
+  const card = bench.readCards().find((c) => c.name === 'frame-times'), said = [];
+  const exit = await bench.use(card, { checkouts: B.repo, page: 'builder', opening: 'yes', quiet: 'no', rate: 'both', window: '320x180' }, { seat: 'T', root: B.root, out: path.join(B.base, 'times'), log: (l) => said.push(l) });
+  assert.strictEqual(exit, 0, said.join('\n')); assert.strictEqual(said.filter((l) => /^in all: .* s \(\d+ %\)/.test(l)).length, 2, said.join('\n'));
+  for (const rate of ['paced', 'uncapped']) assert.ok(fs.readdirSync(path.join(B.base, 'times')).some((f) => f.endsWith(`-${rate}.json`)), rate);
+});
+test('own-eyes: a thing is timed on and off from a spot of one\'s own, and nowhere else', async () => {
+  const r = await use({ sheet: 'yes', eyes: 'pond: 0,3,12 to 0,0,0', flags: 'garden', 'flags-only': 'yes', openings: 'no', frames: '6', 'settle-seconds': '10' });
+  assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(r.sheet.places.map((p) => [p.id, p.rows.map((x) => x.id)]), [['pond', ['flag-garden']]], r.said); assert.match(r.said, /1200 triangles/);
+});

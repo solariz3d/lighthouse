@@ -294,7 +294,7 @@ the answer to a specific failure, and the comment above the function usually nam
   none, which reads each machine's newest open row plus every parallel row, never the host name; while `ledgerFaults` reports a status
   LAP.md does not define, every lap is refused, naming the row and the word), loaded by path from the room's checkout (`repoRoot()`, as dispatch-gate.js: `FERRY_REPO`, else `room_path`), never the
   pane's cwd; when it cannot load, one visible line says `LAP gate off: cannot load lap-open.js (<path>)`. Since D729 (A) it also keeps the SPLIT
-  rule (`decideSplit`): a packet carries `SPLIT: <each idle pane: its piece, or why none>` outside fenced blocks and not `>`-quoted, saying something
+  rule (`decideSplit`): a packet carries `SPLIT: <each of the four builders: its piece, or why none>` outside fenced blocks and not `>`-quoted, saying something
   (a bare none, n/a, -, TBD or `<…>` is refused); a packet whose text before the write had no SPLIT line is not re-judged, whatever its date. A
   commit is judged in the dir an earlier `cd`, or PowerShell's `Set-Location`/`sl`/`chdir`/`pushd`/`Push-Location` (with or without
   `-Path`/`-LiteralPath`), moved it to (`packetsInCommit`). It fails open

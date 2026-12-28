@@ -114,3 +114,14 @@ test('beside the file from before the line: never two in one checkout, a timing 
   for (const t of ['tO', 'tN']) assert.strictEqual(at.indexOf('- ' + t), at.indexOf('+ ' + t) + 1, t + ' was alone'); for (const t of ['tO', 'tN']) { let n = 0; for (const l of at) { if (l === '+ ' + t) break; n += l[0] === '+' ? 1 : -1; } assert.strictEqual(n, 0, 'nothing was at work when ' + t + ' began'); }
 });
 });
+test('a run waits in its slot until its memory and what must stay free are there, says so once, and gives up in the end', () => {
+  const G1 = 1024 ** 3, said = [], frees = [3, 9, 17]; let t = 0, i = 0; const base = { log: (s) => said.push(s), now: () => t, sleep: (ms) => { t += ms; } };
+  assert.strictEqual(H.waitMemory({ ...base, need: 10, keep: 6, free: () => frees[Math.min(i++, 2)] * G1 }), true); assert.strictEqual(t, 10000); assert.deepStrictEqual(said.length, 1); assert.match(said[0], /3\.0 GB free, 16 needed/);
+  t = 0; assert.strictEqual(H.waitMemory({ ...base, need: 0, keep: 6, free: () => G1, waitMs: 60000 }), false); assert.match(said.at(-1), /not started/);
+  assert.strictEqual(H.waitMemory({ ...base, free: () => 0 }), true, 'a machine that sets nothing asks nothing');
+});
+test('a run without the memory it asked for does not start and gives its slot back; a --gb that is no number is refused', () => {
+  const w = world(), run = (gb) => spawnSync(process.execPath, ['-e', `const os=require('os');os.freemem=()=>0;const H=require(${JSON.stringify(HELPER)});let t=Date.now();const real=Date.now;Atomics.wait=()=>{t+=6e5};Date.now=()=>t;Promise.resolve(H.runCli(['--on','none','--gb','${gb}','--cmd','x','--',process.execPath,'-e','console.log("RAN")'])).then((c)=>process.exit(c))`], { cwd: w.data, env: env(w), encoding: 'utf8', timeout: 30000, windowsHide: true });
+  const r = run('4'); assert.strictEqual(r.status, 4, r.stderr); assert.doesNotMatch(r.stdout, /RAN/); assert.match(r.stderr, /not started/); assert.deepStrictEqual(fs.readdirSync(w.data).filter((f) => /^heavy-run.*\.lock$/.test(f)), []);
+  assert.strictEqual(run('lots').status, 2); clean(w);
+});

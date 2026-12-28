@@ -25,7 +25,7 @@ test('a word on the card counts for more than another word for it', () => {
 });
 
 test('a search that fits nothing shows every group and its benches', () => {
-  const said = B.find(B.readCards(), 'make a sound louder');
+  const said = B.find(B.readCards(), 'knit a woollen scarf');
   assert.match(said, /^No bench fits/);
   for (const c of B.readCards()) assert.ok(said.includes(c.group + ' (') && said.includes(c.name), c.name);
 });
@@ -33,9 +33,9 @@ test('a search that fits nothing shows every group and its benches', () => {
 test('a search from the command line is kept with what it offered', (t) => {
   const root = place(t);
   assert.strictEqual(run(root, 'find', 'is it laggy').status, 0);
-  assert.strictEqual(run(root, 'find', 'make a sound louder').status, 0);
+  assert.strictEqual(run(root, 'find', 'knit a woollen scarf').status, 0);
   assert.deepStrictEqual(kept(root).map(({ what, words, offered }) => ({ what, words, offered })), [
-    { what: 'find', words: 'is it laggy', offered: ['frame-times'] }, { what: 'find', words: 'make a sound louder', offered: [] }]);
+    { what: 'find', words: 'is it laggy', offered: ['frame-times'] }, { what: 'find', words: 'knit a woollen scarf', offered: [] }]);
 });
 
 test('looking at the whole list is not kept as a search', (t) => {

@@ -23,9 +23,9 @@
 // (dev/shell/install.ps1, $gateGuard; gate-front.test.js).
 //
 // NOT CAUGHT, and said so: a push run inside a script or a `node -e` string; a `cd` to a variable the command itself sets; a key shape not in KEYS; a key added
-// in a merge commit's own resolution (merges are diffed against their first parent only). Of what a push sends, only its FIRST ref is scanned (`git push
-// origin a b` leaves b unread), and `--all`, `--tags` and `--mirror` scan HEAD alone. A push is not seen when it is handed to another shell (`bash -c "git push"`), run through
-// a path to git, or after a program other than timeout, env and nohup. A key inside a compressed file (a zip, a .png) is not text, and is not found.
+// in a merge commit's own resolution (merges are diffed against their first parent only). Every ref a push names is scanned, and what --all, --tags, --mirror
+// and a pattern send; a push handed to another shell (`bash -c "git push"`, powershell, cmd /c, eval) and one run by a path to git are read too. A push is not
+// seen after a program other than those, timeout, env and nohup (xargs, sudo, find -exec). A key inside a compressed file (a zip, a .png) is not text, and is not found.
 'use strict';
 
 if (process.env.CONSONANCE_DREAM) process.exit(0);   // THE DREAM GATE (dream-gate.test.js): the gap-dream gets no hooks
@@ -231,25 +231,43 @@ function pushTargets(command, cwd) {
   const key = (t) => [t.dir, t.remote, t.src].join('\n'), seen = new Set(plain.map(key));
   return [...plain, ...b.pushes.filter((t) => !seen.has(key(t)))];
 }
+/** What a word list hands to another shell to run (`bash -lc "<text>"`, `powershell -Command <text>`, `cmd /c <text>`, `eval <text>`), or null. */
+function innerShell(w) {
+  const name = path.win32.basename(w[0] || '').toLowerCase().replace(/\.exe$/, ''), say = (l) => (l.length ? l.join(' ') : null);
+  if (name === 'eval') return say(w.slice(1));
+  if (/^(?:ba|z|da)?sh$/.test(name)) { const k = w.findIndex((x, i) => i && /^-[a-z]*c[a-z]*$/i.test(x)); return k > 0 && w[k + 1] ? w[k + 1] : null; }
+  if (/^(?:powershell|pwsh)$/.test(name)) { const k = w.findIndex((x, i) => i && /^-c(?:o(?:m(?:m(?:a(?:nd?)?)?)?)?)?$/i.test(x)); return k > 0 ? say(w.slice(k + 1)) : null; }
+  if (name === 'cmd') { const k = w.findIndex((x, i) => i && /^\/{1,2}[ck]$/i.test(x)); return k > 0 ? say(w.slice(k + 1)) : null; }
+  return null;
+}
 /** The pushes among segments (words and the directory they run in). */
 function pushesOf(segs) {
   const out = [];
   for (const s of segs) {
     const w = s.words, start = commandStart(w); let i = start;
     const wrapped = !w.slice(0, start).every((x) => ASSIGNMENT.test(x));   // found past a keyword, a bracket or a runner: a push that was not seen before
-    if (!/^git(?:\.exe)?$/i.test(w[i] || '')) continue;
+    const inner = innerShell(w.slice(i)); if (inner !== null) { out.push(...pushTargets(inner, s.dir)); continue; }
+    if (!/(?:^|[\\/])git(?:\.exe)?$/i.test(w[i] || '')) continue;
     let dir = s.dir; i++;
     while (i < w.length && w[i].startsWith('-')) { if (w[i] === '-C' && w[i + 1]) { dir = path.resolve(dir, toPath(w[i + 1])); i += 2; } else if ((w[i] === '-c' || TWO_WORD.test(w[i])) && w[i + 1]) i += 2; else i++; }
     if (w[i] !== 'push') continue;
-    const rest = [];
+    const rest = [], whole = new Set();   // whole: what a flag sends besides or instead of the refs
     for (let k = i + 1; k < w.length; k++) {
-      if (!rest.length && /^(?:&$|#)/.test(w[k])) break;   // the push ends here: what follows runs beside it, or is a comment
+      if (rest.length ? /^[&#]$/.test(w[k]) : /^(?:&$|#)/.test(w[k])) break;   // the push ends here: what follows runs beside it, or is a comment
       const into = REDIRECTION.exec(w[k]); if (into) { if (!into[1] || into[1] === '&') k++; continue; }   // no remote and no ref; a file named in the next word goes with it
       if (/^(?:-o|--push-option|--repo|--receive-pack|--exec)$/.test(w[k])) { k++; continue; }
+      if (/^--(?:all|branches)$/.test(w[k])) whole.add('--branches'); else if (w[k] === '--mirror') whole.add('--all'); else if (w[k] === '--tags') whole.add('--tags');
       if (!w[k].startsWith('-') && !(wrapped && /^[)}]+$/.test(w[k]))) rest.push(w[k]);   // the bracket that closes a block around the push is no remote
     }
-    const src = rest[1] ? (rest[1].replace(/^\+/, '').split(':')[0] || null) : null;   // `:dst` deletes a remote ref: nothing of ours is sent
-    out.push({ dir, remote: rest[0] || null, src, deleting: !!(rest[1] && /^\+?:/.test(rest[1])) });
+    const at = { dir, remote: rest[0] || null };
+    for (const ref of rest.slice(1)) {
+      const src = ref.replace(/^\+/, '').split(':')[0] || null;
+      if (/^\+?:$/.test(ref)) out.push({ ...at, src: '--branches', deleting: false });        // a bare `:` sends every branch the remote has too
+      else if (src && src.includes('*')) out.push({ ...at, src: '--all', deleting: false });   // a pattern: whatever it can match
+      else out.push({ ...at, src, deleting: !src });                                          // `:dst` deletes a remote ref: nothing of ours is sent
+    }
+    for (const src of whole) out.push({ ...at, src, deleting: false });
+    if (rest.length < 2 && (!whole.size || (whole.size === 1 && whole.has('--tags')))) out.push({ ...at, src: null, deleting: false });
   }
   return out;
 }
@@ -305,7 +323,7 @@ function decide(command, cwd) {
   for (const t of targets) {
     if (t.deleting) continue;
     if (git(t.dir, ['rev-parse', '--git-dir']) === null) return { decision: 'allow-error', error: 'not a git repo', dir: t.dir };
-    const remote = remoteOf(t.dir, t.remote), src = t.src && git(t.dir, ['rev-parse', '-q', '--verify', `${t.src}^{commit}`]) !== null ? t.src : 'HEAD';
+    const remote = remoteOf(t.dir, t.remote), src = /^--/.test(t.src || '') ? t.src : t.src && git(t.dir, ['rev-parse', '-q', '--verify', `${t.src}^{commit}`]) !== null ? t.src : 'HEAD';
     const log = git(t.dir, ['log', '-p', '--text', '--no-textconv', '--no-color', '--no-ext-diff', '-U0', '--diff-merges=first-parent', '--format=%x00%h', src, '--not', `--remotes=${remote}`], 'latin1', LOG_MAX);
     if (log === null) return { decision: 'allow-error', error: `git log failed, took over 6 s, or gave more than ${LOG_MAX / 1048576} MB to read; push fewer commits at a time if it is the size`, dir: t.dir };
     const big = largeFiles(t.dir, src, [`--remotes=${remote}`]);

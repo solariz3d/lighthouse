@@ -4,6 +4,7 @@ LAP: L412 — each picture once, and packed (graph L412)
 INQUIRY: the world in his game in a folder of 5 GB or less; small finds go on its list, nobody is rung for them
 TIER: prove it (export) — seen at once: no; cheap to undo: yes
 SPLIT: Alpha the land and its strip along the roads; Bravo what a car hits; Oscar the pictures; Charlie every shape that stands many times, once; Echo the trial in the game, then laying those shapes in; Papa the writer and the spares, then the one world of it all; Harmonia the landing
+RESERVE: 2026-12-28 "after O and P are done, let them rest"
 
 ## His words
 - 28 December, 00:26: "but also wait, the work i want to do first is that, how can we optimize the size of the map to be smaller, it reminds me of like, the helldivers 2 optimization black magic update that made it go from like 100+gb to under 25. we need to figure that type of thing out, the maps should be no larger than 5gb??"

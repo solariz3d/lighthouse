@@ -16,13 +16,14 @@ const call = (tool_name, tool_input, session_id = 'sess-e') => ({ tool_name, too
 const write = (p) => call('Write', { file_path: p, content: '{}' });
 const bash = (command, tool = 'Bash') => call(tool, { command });
 
-test('a pane writing a registered graph is denied, and the reason names the lap and the way to the chair', () => {
+test('a pane writing a registered graph is denied, and the reason names the lap and a way to the chair that is open to it', () => {
   const d = G.decide(write('C:/Users/x/Desktop/lighthouse/exo_memory/loop/graph_L370.json'), REG, PANE);
   assert.strictEqual(d.decision, 'deny');
   assert.strictEqual(d.lap, 'L370');
   const r = G.reasonOf(d);
   assert.match(r, /lap L370 is registered/);
-  assert.match(r, /call_chair/);
+  assert.match(r, /raise_pull/);
+  assert.doesNotMatch(r, /call_chair/, 'a pane that calls the chair is refused, so it is not told to');
 });
 
 test('every file tool, either slash, any case and any worktree is the same registered file', () => {
@@ -256,3 +257,21 @@ test('a new graph that lists the tests gate is refused, and one without it is no
   assert.match(G.reasonOf(d), /run again at the landing/);
   assert.strictEqual(G.decide(draft(['lap', 'verdict']), NONE, CHAIR).decision, 'allow');
 });
+
+// ── the panes that rest ──
+const room = (graph, packets) => { const at = fs.mkdtempSync(path.join(os.tmpdir(), 'gwg-')), loop = path.join(at, 'exo_memory', 'loop'); fs.mkdirSync(loop, { recursive: true }); fs.writeFileSync(path.join(loop, 'graph_L9.json'), typeof graph === 'string' ? graph : JSON.stringify(graph)); for (const [f, t] of Object.entries(packets)) fs.writeFileSync(path.join(loop, f), t); return at; };
+const nodes = (...l) => ({ lap: 'L9', nodes: l.map(([id, pane]) => ({ id, pane, packet: `exo_memory/loop/packet_${id}.md` })), edges: [] });
+const register = call('mcp__consonance__register_graph', { token: 't', path: 'exo_memory/loop/graph_L9.json' });
+test('a graph that gives a resting pane a piece is refused at registration, naming the pane, unless its packet carries his dated word', () => {
+  const g = nodes(['one', 'A'], ['two', 'O']), ask = (packets, reserve = ['O', 'P']) => G.decide(register, NONE, CHAIR, { room: room(g, packets), reserve });
+  const no = ask({ 'packet_two.md': '# two\nhis word: yes\n' }); assert.strictEqual(no.decision, 'deny'); assert.match(G.reasonOf(no), /pane O/); assert.match(G.reasonOf(no), /RESERVE:/);
+  assert.strictEqual(ask({}).decision, 'deny', 'a packet that is not there');
+  assert.strictEqual(ask({ 'packet_two.md': 'RESERVE: 2026-12-28 <his words>\n' }).decision, 'deny', 'the form with nothing in it');
+  assert.strictEqual(ask({ 'packet_two.md': '# two\nRESERVE: 2026-12-28 "take Oscar for this one"\n' }).decision, 'pass');
+  assert.strictEqual(ask({}, []).decision, 'pass', 'a machine where no pane rests');
+});
+test('a graph of working panes registers, and one that cannot be read is left to the app, which refuses it', () => {
+  assert.strictEqual(G.decide(register, NONE, CHAIR, { room: room(nodes(['one', 'A']), {}), reserve: ['O'] }).decision, 'pass');
+  assert.strictEqual(G.decide(register, NONE, CHAIR, { room: room('{', {}), reserve: ['O'] }).decision, 'pass');
+});
+test('the hook is called for a registration too', () => assert.match('mcp__consonance__register_graph', new RegExp(G.MATCHER)));

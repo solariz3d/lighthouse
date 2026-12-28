@@ -31,7 +31,7 @@
 //   date or version>` line, its review of the just-do-it and check-it diffs since the last review (COMMITTEE.md:103).
 //
 // THE LAP RULE (L306, 2026-12-06): the same packets also name their lap, and one whose lap is not in the open set is refused; see decideLap.
-// THE SPLIT RULE (D729, 2026-12-16): and they carry a SPLIT line (each idle pane's piece, or why none); see decideSplit.
+// THE SPLIT RULE (D729, 2026-12-16): and they carry a SPLIT line (each builder's piece, or why none; the four, and a resting pane only on the keeper's dated word); see decideSplit.
 // THE ONE-LANDING RULE: a landing packet for a lap that has already had a landing carries a MID-LAP LANDING line; see decideLanding.
 // THE READ FIRST RULE: its READ FIRST list names research, or says none was found and what was searched; see decideReadFirst.
 // THE LEDGER'S OWN WRITE: LAP.md is judged too, when it is written or committed: no second open row on a machine, no parallel row without the
@@ -395,11 +395,11 @@ function decideLap(text, { name, set, lapLine, prior, machine, faults } = {}) {
 // ── THE SPLIT RULE (D729, 2026-12-16) ──────────────────────────────────────────────────────────────────────────────────
 // WHY. Three times (09-27, 12-06, 12-16) a lap went out to two panes while the rest sat idle; the rule lived in memory and did not fire at dispatch
 // (librarian/2026-12-16.laptop.md:111). The split is the chair's (:113), so the line is in the chair's packets, and this gate keeps it there.
-// THE RULE (decideSplit). A packet carries, anywhere outside a fenced block and not ">"-quoted, `SPLIT: <each idle pane: its piece, or why none>`,
+// THE RULE (decideSplit). A packet carries, anywhere outside a fenced block and not ">"-quoted, `SPLIT: <each of the four builders: its piece, or why none>`,
 // with something said: an empty line or a bare placeholder (none, n/a, -, TBD, the form's own <…>) is refused. Packets written before the gate
 // are not re-judged: one whose text before this write (prior on disk, or at HEAD for a commit) had no SPLIT line is allowed. The date is not
 // read, so a new packet given an old date is judged (the lap rule's B1).
-const SPLIT_FORM = 'SPLIT: <each idle pane: its piece, or why none>';
+const SPLIT_FORM = 'SPLIT: <each of the four builders: its piece, or why none>';
 const SPLIT_START = /^\s*(?:[-*]\s*)?(?:\*\*)?SPLIT(?::(?:\*\*)?|(?:\*\*)?\s*:)\s*/i;
 const SPLIT_EMPTY = /^(?:[-–—?.\s]*|n\/?a|none|tbd|todo|<[^>]*>)\.?$/i;
 /** The packet's SPLIT lines outside fenced blocks: [{ said, line }]. */
@@ -416,11 +416,11 @@ function splitLines(lines) {
 }
 /** The split rule. text: the packet as it would be; name: its file name; prior: its text before this write (null for a new packet). Pure. */
 function decideSplit(text, { name, prior } = {}) {
-  const refuse = (msg) => ({ decision: 'deny', reason: `split gate (D729): ${name || 'this packet'} is refused. ${msg}\nWhy: librarian/2026-12-16.laptop.md:111-113; every lap is split across the panes, and the chair's packet says how.` });
+  const refuse = (msg) => ({ decision: 'deny', reason: `split gate (D729): ${name || 'this packet'} is refused. ${msg}\nWhy: librarian/2026-12-16.laptop.md:111-113; every lap is split across the four builders, and the chair's packet says how.` });
   if (prior != null && !splitLines(String(prior).split(/\r?\n/)).length) return { decision: 'allow', why: 'written before the split gate' };
   const at = splitLines(String(text).split(/\r?\n/));
-  if (!at.length) return refuse(`It has no SPLIT line. Add one, outside any fenced block, naming each idle pane's piece or why it has none:\n  ${SPLIT_FORM}`);
-  if (at.every((s) => SPLIT_EMPTY.test(s.said))) return refuse(`Its SPLIT line says nothing:\n  ${at[0].line}\nName each idle pane's piece, or why it has none:\n  ${SPLIT_FORM}`);
+  if (!at.length) return refuse(`It has no SPLIT line. Add one, outside any fenced block, naming each builder's piece or why it has none:\n  ${SPLIT_FORM}`);
+  if (at.every((s) => SPLIT_EMPTY.test(s.said))) return refuse(`Its SPLIT line says nothing:\n  ${at[0].line}\nName each builder's piece, or why it has none:\n  ${SPLIT_FORM}`);
   return { decision: 'allow' };
 }
 

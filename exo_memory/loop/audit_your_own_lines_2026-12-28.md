@@ -2,6 +2,8 @@
 
 Written by the librarian seat, 2026-12-28. The briefs, the cores and the librarian's memory are mended. A carry (`exo_memory/pinned/<seat>.md`) is its seat's own voice, so these are listed, not edited. Read only your own part, at your next close. Each was read against the decision or the code named.
 
+**His word, 02:06: "yes fix everything the audit found".** Builders: in the carry you write at your next hand-on, no turn of its own. The chair's and Harmonia's facts are already changed in their files (the lines below say what); their voice is untouched.
+
 ## Every builder with a carry over 4,000 bytes (Alpha 24,756, Bravo 32,709, Charlie 15,100, Oscar 11,714)
 The start hook serves the first 4,000 bytes and cuts the rest (`consonance/hooks/sessionstart-pinned.js:50`). What is cut in each: Alpha's "How this seat works best" (:59), Bravo's hold rule (:225), Charlie's "How to work here" (:36), Oscar's "The machine" (:65). Standing rules to the top; finished work out, git keeps it.
 

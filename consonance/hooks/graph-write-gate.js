@@ -23,6 +23,8 @@
 //                                             still refused. A here-document is data unless a shell or an interpreter reads it. Until D749
 //                                             any interpreter, any `$`, `*` or glob-like `graph_…[` beside a write word refused the command:
 //                                             42 refusals to 12-20, 0 of them writes (the ceremony cut, item 6).
+//   register_graph                            denied when a piece goes to a pane that rests (`reserve_panes`) and its packet has no dated word of the
+//                                             keeper's (restingPane).
 //   the chair                                 allowed: the hook input's session_id AND the env CONSONANCE_PANE are both MAIN_SID (the app passes
 //                                             both at spawn, main.rs spawn_claude_pane; either alone is not the chair). The chair replans by
 //                                             rewriting the graph and registering it again.
@@ -48,7 +50,8 @@ const path = require('path');
 const LEDGER = 'graph-write-gate.jsonl';
 const REGISTRY = 'graph-registry.jsonl';
 const WATCHDOG_MS = 8000;
-const MATCHER = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell)$';
+const MATCHER = '^(Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__consonance__register_graph)$';
+const REGISTER = 'mcp__consonance__register_graph';
 const FILE_TOOLS = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit']);
 const SHELL_TOOLS = new Set(['Bash', 'PowerShell']);
 const MAIN_SID = '0c0c0c0a-0000-4000-8000-000000000a01';   // main.rs MAIN_SID; a test row pins it to the source
@@ -533,13 +536,29 @@ const isChair = (payload, env) => payload.session_id === MAIN_SID && String(env.
 
 // The decision, pure: { decision: 'pass' | 'allow' | 'deny', why, lap?, target }. 'pass' = the call names no graph file (not recorded).
 // `registry` is readRegistry's result, or an Error when it could not be read.
-function decide(payload, registry, env) {
+// THE PANES THAT REST. ~/.consonance.json's `reserve_panes` (a list of letters; none: no pane rests) names panes that get a piece only when the keeper
+// asks for them. The graph's own schema refuses an unknown key, so his word stands in the piece's packet: a line `RESERVE: <date> "<his words>"`.
+// Read at registration, the one door every graph goes through, however its file was written. What cannot be read is the app's to refuse.
+const RESERVE_LINE = /^\s*(?:[-*]\s*)?(?:\*\*)?RESERVE:(?:\*\*)?\s*\d{4}-\d{2}-\d{2}\b.*["\u201c][^"\u201c\u201d]{3,}["\u201d]/m;
+function restingPane(rel, { room, reserve } = {}) {
+  const rest = new Set((Array.isArray(reserve) ? reserve : []).map((x) => String(x).trim().toUpperCase()).filter(Boolean));
+  if (!room || !rest.size || typeof rel !== 'string') return null;
+  const read = (p) => { try { return fs.readFileSync(path.resolve(room, p), 'utf8').replace(/^\uFEFF/, ''); } catch (_) { return null; } };
+  let g; try { g = JSON.parse(read(rel)); } catch (_) { return null; }
+  if (!g || !Array.isArray(g.nodes)) return null;
+  return g.nodes.find((n) => n && rest.has(String(n.pane || '').trim().toUpperCase()) && !RESERVE_LINE.test(read(String(n.packet || '')) || '')) || null;
+}
+function decide(payload, registry, env, here = {}) {
   if (!payload || typeof payload !== 'object' || typeof payload.tool_name !== 'string') return { decision: 'pass', why: 'no tool' };
   const tool = payload.tool_name;
   const input = payload.tool_input && typeof payload.tool_input === 'object' ? payload.tool_input : {};
   let target = null;
   let hits = [];
   const rowsOr = () => { if (registry instanceof Error) throw registry; return registry; };
+  if (tool === REGISTER) {
+    const n = restingPane(input.path, here);
+    return n ? { decision: 'deny', why: 'resting', pane: String(n.pane).trim(), node: String(n.id), target: input.path } : { decision: 'pass', why: 'no resting pane' };
+  }
   if (FILE_TOOLS.has(tool)) {
     const p = typeof input.file_path === 'string' ? input.file_path : typeof input.notebook_path === 'string' ? input.notebook_path : null;
     if (!p || !GRAPH_FILE.test(norm(p))) return { decision: 'pass', why: 'not a graph file' };
@@ -573,11 +592,12 @@ function decide(payload, registry, env) {
 
 function reasonOf(d) {
   if (d.why === 'tests') return 'This graph lists the `tests` gate, which runs a piece\'s tests at hand-on, and they run again at the landing. Take "tests" out of `gates` and `land_gates`, and leave each node\'s `tests` empty (COMMITTEE.md, "One run").';
+  if (d.why === 'resting') return `This graph gives pane ${d.pane} a piece (${d.node}), and that pane rests: it gets work only when the keeper asks for it. Give the piece to one of the four builders; or, if he asked, put his word in that piece's packet on a line of its own: RESERVE: <YYYY-MM-DD> "<his words>". Then register again. Why: loop/ruling_o_and_p_rest_after_l412_2026-12-28.md.`;
   if (d.why === 'registered') {
     return `The graph for lap ${d.lap} is registered, so only the chair rewrites it (and registers it again); hand_on refuses a registered graph `
-      + 'whose file has changed. If the graph is wrong for your node, say so in your hand-back and ring the chair (mcp__consonance__call_chair) to replan.';
+      + 'whose file has changed. If the graph is wrong for your node, say so in your hand-back, or raise your hand at the chair (mcp__consonance__raise_pull) if you cannot go on: it replans.';
   }
-  return `The graph write gate refused this call: ${d.why}. Only the chair writes a registered graph; ring the chair (mcp__consonance__call_chair) if it needs to change.`;
+  return `The graph write gate refused this call: ${d.why}. Only the chair writes a registered graph; raise your hand at it (mcp__consonance__raise_pull) if it needs to change.`;
 }
 
 function emitDeny(reason) {
@@ -596,7 +616,8 @@ function main() {
   try { payload = JSON.parse(RAW); } catch (_) { payload = null; }
   let registry;
   try { registry = readRegistry(dataDir()); } catch (e) { registry = e instanceof Error ? e : new Error(String(e)); }
-  const d = decide(payload, registry, process.env);
+  let here = {}; try { const h = require('./here.js'); here = { room: h.room(), reserve: h.settings().reserve_panes }; } catch (_) { /* without it no pane rests */ }
+  const d = decide(payload, registry, process.env, here);
   if (d.decision === 'pass') return process.exit(0);
   record({ seat: (process.env.CONSONANCE_PANE || '').trim() || null, session: (payload && payload.session_id) || null, tool: payload && payload.tool_name, decision: d.decision, why: d.why, lap: d.lap || null, target: String(d.target || '').slice(0, 160) });
   if (d.decision === 'allow') return process.exit(0);

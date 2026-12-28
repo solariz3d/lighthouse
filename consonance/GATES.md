@@ -167,8 +167,10 @@ never taken for the remote: `git push 2>&1 | tail` is scanned as a plain `git pu
 included. A key inside a compressed file is not text and is not found. A push with more than 480 MB of added text to read is refused as
 one the gate cannot scan: push fewer commits at a time.
 
-**What it does not see.** `git push origin a b` leaves `b` unread; `--all`, `--tags` and `--mirror` read HEAD alone; a push handed to another shell
-(`bash -c "git push"`) or run inside a script is not seen at all. So push one branch at a time, by name, as a plain command.
+**Which refs.** Every branch and tag the push names, and what `--all`, `--tags`, `--mirror` and a pattern send. A push handed to another shell
+(`bash -c "git push"`, `powershell -Command`, `cmd /c`, `eval`) is read in the directory it runs in there.
+
+**What it does not see.** A push run inside a script or a `node -e` string, or after `xargs`, `sudo` or `find -exec`.
 
 **A refusal looks like:** `push refused (G1, credentials before a push): 1 line(s) this push would publish look like a credential …`.
 
@@ -353,6 +355,10 @@ It refuses once per turn and place; a second send goes through.
 line starting `inferred:` and name where it would be checked.
 
 ## The heavy-run lock
+
+**Memory.** A slot counts runs, not what they hold. `heavy.free_gb` in `~/.consonance.json` is the memory that must stay free on this machine, and
+`--gb <n>` says what a run takes, all its workers together. The run waits in its slot until both are there, and after 10 minutes gives the slot
+back and ends with exit 4. With neither set nothing is asked.
 
 Not a hook either: the suite runner and the mutant harnesses take it themselves, and so can any run you wrap in
 `require('./consonance/tools/heavy-run.js').hold({ cmd })`.
@@ -660,6 +666,10 @@ chooses which gates an edge lists.
 ## The graph-write hook — a pane writing a registered graph
 
 **What.** A `PreToolUse` hook (`consonance/hooks/graph-write-gate.js`) refuses a pane's write to a lap graph the chair has registered.
+
+**The panes that rest.** `reserve_panes` in `~/.consonance.json` lists pane letters that get a piece only when the keeper asks for them. A
+registration (`register_graph`) that gives one a piece is refused, unless that piece's packet has a line
+`RESERVE: <YYYY-MM-DD> "<his words>"`. No such setting: no pane rests.
 A file tool is refused by path. A shell command naming a registered graph (or a glob that can match one) is refused when one of its
 clauses writes one: a redirect's file; tee, touch, `sed -i`, `perl -i` and the PowerShell content cmdlets' files; cp's destination; what
 rm, mv, del and Remove-Item take; the paths of git checkout, restore, rm, mv, merge-file and clean; `bash -c` and here-documents fed
