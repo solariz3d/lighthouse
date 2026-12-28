@@ -1,6 +1,7 @@
 # Handoff, D to L, 2026-12-27 (the librarian, written 12-28 00:2x, after the last landing)
 
 **HIS, 22:47 and 23:30:** "make sure when all in motion completes no more work begins, after all of it lands, build handoffs for laptop for tonightg"; "after it all lands, can you update the handoffs and push and commit all? then turn off pc?"
+**ALL CLEAR, 12-28 00:2x, for him and for L.** Everything has landed and is pushed. Tried from outside D: lighthouse and T-180 cloned fresh, every file these two handoffs name found there, the private page downloaded again with all nine sums equal, both bundles whole and the T-180 one fetched into the fresh clone (51 branches, d306fc84 among them). No unsaved work in tonight's checkouts.
 **D IS OFF after this.** What is not on GitHub or on the private page cannot be reached until he turns it on. L's last handoff was its own of 12-25, 07:33, so two days of D are in this one.
 Then read `handoff_chair_2026-12-27-D.md`: the split, the small things, the driver's next round.
 
