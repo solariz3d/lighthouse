@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const T = require('../../lib/tree.js');
 const scratch = require('../../../tools/scratch.js');
-const { readReference, rightsOf, tooNew } = require('./reference.js');
+const { readReference, rightsOf, tooNew } = require('./reference.js'), { widthsOf, picturesOf } = require('./picture.js');
 const SESSIONS = ['undefined', 'practice', 'qualify', 'race', 'hotlap', 'timeattack', 'drift', 'drag'], WHAT = ['pause', 'replay', 'menu', 'session', 'press', 'key', 'mouse', 'click', 'leave', 'put'], MOST = 200000;
 
 function findLua(env = process.env) {
@@ -47,8 +47,8 @@ function driver(ways) {
 const READ = new Map(), known = (text) => { if (!READ.has(text)) READ.set(text, readReference(text)); return READ.get(text); };   // sixteen thousand lines, the same for every scene
 
 /** One playing. files: { name: text }, main: the script's name. -> { rows, faults, gaps, kept, fuel, frames, seconds, unseen } */
-async function play({ files, main, reference, kind = 'track', rights = { yes: true, why: '' }, way = [[]], events = [], standing = [], seconds = 10, fps = 60, fuel = 30, fuelMost = 60, kept = {}, session = 'practice', online = false, tail = true, wide = 2560, high = 1440 }) {
-  const R = known(reference), rows = [], faults = new Map(), gaps = new Map(), store = { ...kept }; let t = 0, frame = 0, dropped = 0;
+async function play({ files, main, reference, kind = 'track', rights = { yes: true, why: '' }, way = [[]], events = [], standing = [], seconds = 10, fps = 60, fuel = 30, fuelMost = 60, kept = {}, session = 'practice', online = false, tail = true, wide = 2560, high = 1440, view = 'flat', base = null }) {
+  const R = known(reference), rows = [], faults = new Map(), gaps = new Map(), store = { ...kept }; let t = 0, frame = 0, dropped = 0, shader = '';
   const count = (m, k, more) => { const h = m.get(k); if (h) h.n++; else m.set(k, { n: 1, t, more }); };
   const asked = new Set([main]); for (const n of asked) for (const m of (files[n] || '').matchAll(/\brequire\s*\(?\s*['"]([^'"]+)['"]/g)) if (files[m[1] + '.lua']) asked.add(m[1] + '.lua');   // only what the script takes in, not its neighbours
   for (const n of asked) for (const w of tooNew(files[n])) count(faults, `${n}, ${w}: the game's Lua does not read it`);
@@ -57,22 +57,30 @@ async function play({ files, main, reference, kind = 'track', rights = { yes: tr
   const L = await engine.createEngine();
   try {
     L.global.set('js_note', (what, name, more, canvas) => { if (what === 'fault') return count(faults, name, more); if (what === 'gap') return count(gaps, name); if (rows.length >= MOST) { dropped++; return undefined; } rows.push({ t: Number(t.toFixed(3)), what, name, args: more, ...(canvas && { on: canvas }) }); return undefined; });
-    L.global.set('js_kept', () => '{' + Object.entries(store).map(([k, v]) => `[${lua(k)}]=${v && typeof v === 'object' ? v.lua : lua(v)}`).join(',') + '}'); L.global.set('js_keep', (k, v, made) => { store[k] = made ? { lua: v } : v; }); L.global.set('js_moved', (x, y, z) => d.moved([x, y, z]));
+    L.global.set('js_wide', widthsOf(base)); L.global.set('js_there', (p) => { const f = String(p).replace(/^\/script\//, ''); return f in files || !!base && fs.existsSync(path.resolve(base, f)); }); L.global.set('js_shader', (s) => { shader = s; }); L.global.set('js_kept', () => '{' + Object.entries(store).map(([k, v]) => `[${lua(k)}]=${v && typeof v === 'object' ? v.lua : lua(v)}`).join(',') + '}'); L.global.set('js_keep', (k, v, made) => { store[k] = made ? { lua: v } : v; }); L.global.set('js_moved', (x, y, z) => d.moved([x, y, z]));
     const classes = {}; for (const [n, f] of Object.entries(R.classes)) if (/^ac\.State(Car|Sim|UI)$/.test(n)) { classes[n] = {}; for (const [k, q] of Object.entries(f)) classes[n][k] = q.type; }
-    const said = { kind, calls: R.calls, values: R.values, classes, above, script: R.script, sessions: SESSIONS, rights: rights.yes, why: rights.why, tail, online, standing: standing.map((s) => s), wide, high, fuel, fuelMost, x: d.start[0], y: d.start[1], z: d.start[2], ground: d.start[1] };
+    const said = { kind, calls: R.calls, values: R.values, classes, above, script: R.script, sessions: SESSIONS, rights: rights.yes, why: rights.why, view, tail, online, standing: standing.map((s) => s), wide, high, fuel, fuelMost, x: d.start[0], y: d.start[1], z: d.start[2], ground: d.start[1] };
     await L.doString('SAID = ' + lua(said)); await L.doString(fs.readFileSync(path.join(__dirname, 'game.lua'), 'utf8'));
     const dt = 1 / fps, all = Math.round(seconds * fps), todo = [{ t: 0, what: 'session', value: session, number: SESSIONS.indexOf(session) }, ...events]; let alive = true; const guard = async (f) => { try { await f(); return true; } catch (e) { count(faults, 'the script stopped: ' + String(e.message || e).split('\n')[0].replace(/^\[string "[^"]*"\]/, 'game')); return false; } };
     alive = await guard(async () => { await L.doString(`START(${lua(main)})`); await L.doString('BEGIN()'); });
     const FRAME = L.global.get('FRAME');
     for (; alive && frame < all; frame++) { t = frame * dt; const s = d.step(dt), now = []; while (todo.length && todo[0].t <= t + 1e-9) now.push(todo.shift()); alive = await guard(() => FRAME(dt, ...(s ? [s.at[0], s.at[1], s.at[2], s.look[0], s.look[1], s.kmh] : [false, false, false, false, false, false]), now.length ? lua(now) : '')); }
-    return { rows, dropped, faults: [...faults].map(([what, h]) => ({ what, ...h })), gaps: [...gaps].map(([what, h]) => ({ what, ...h })), kept: store, fuel: Number(L.global.get('FUEL')()), stands: JSON.parse(L.global.get('STANDS')()), frames: frame, seconds: t, unseen: String(L.global.get('LEFT')()), sources: R };
+    return { rows, dropped, shader, faults: [...faults].map(([what, h]) => ({ what, ...h })), gaps: [...gaps].map(([what, h]) => ({ what, ...h })), kept: store, fuel: Number(L.global.get('FUEL')()), stands: JSON.parse(L.global.get('STANDS')()), frames: frame, seconds: t, canvases: JSON.parse(L.global.get('SIZES')()), unseen: String(L.global.get('LEFT')()), sources: R };
   } finally { L.global.close(); }
+}
+
+/** the words on the screen at each laying of a canvas over it: a canvas keeps what was painted since it was cleared, and words may be painted letter by letter. -> [{ t, whole, spelled }] */
+const flat = (s) => s.replace(/\s+/g, '').toLowerCase();
+function wordsShown(r) {
+  const on = new Map(), out = []; for (const x of r.rows) { if (x.what !== 'draw') continue; if (x.on) { if (x.name === 'clear') on.set(x.on, []); else if (/^ui\.(dwrite|draw)\w*Text/.test(x.name)) { if (!on.has(x.on)) on.set(x.on, []); on.get(x.on).push(String(JSON.parse(x.args)[0])); on.get(x.on).told = null; } continue; }
+    for (const [c, l] of on) if (l.length && x.args.includes(`"${c}"`)) { if (!l.told) l.told = { whole: l.join('\n'), spelled: flat(l.join('')) }; out.push({ t: x.t, ...l.told }); } }
+  return out;
 }
 
 /** What a scene expects, held against one playing -> [what is wrong]. moved, kept, fills, faults: how many; row: { name, n }; drawn: { words: in how many separate stretches they were on the screen }; apart: [a, b] never at once; gone: { words: from when on they are not drawn };
  *  stands: [x, z]; looks: [x, z]; fuel: [least, most]; dark: { value, at }: the drawing's own number just before the car is moved */
 function wrongIn(r, e) {
-  const bad = [], is = (what, got, want) => { if (got !== want) bad.push(`${what}: ${got}, not ${want}`); }, near = (a, b, d) => a.every((v, k) => Math.abs(v - b[k]) <= d), of = (n) => r.rows.filter((x) => x.name === n), at = (w) => r.rows.filter((x) => x.what === 'draw' && x.args.includes(w)).map((x) => x.t);
+  const bad = [], is = (what, got, want) => { if (got !== want) bad.push(`${what}: ${got}, not ${want}`); }, near = (a, b, d) => a.every((v, k) => Math.abs(v - b[k]) <= d), of = (n) => r.rows.filter((x) => x.name === n), shown = wordsShown(r), at = (w) => [...r.rows.filter((x) => x.what === 'draw' && !x.on && x.args.includes(w)).map((x) => x.t), ...shown.filter((x) => x.whole.includes(w) || x.spelled.includes(flat(w))).map((x) => x.t)].sort((a, b) => a - b);
   const stretches = (l) => l.reduce((n, t, k) => n + (k === 0 || t - l[k - 1] > .5 ? 1 : 0), 0); is('faults', r.faults.length ? r.faults.map((f) => f.what).join(' / ') : 0, e.faults || 0); if (e.moved !== undefined) is('moved', of('moved').length, e.moved); if (e.kept !== undefined) is('kept', of('kept').length, e.kept); if (e.fills !== undefined) is('fills', stretches(of('fuel').map((x) => x.t)), e.fills);
   for (const [n, k] of Object.entries(e.rows || {})) is(n, of(n).length, k); for (const [w, k] of Object.entries(e.drawn || {})) is(`"${w}" drawn`, stretches(at(w)), k); for (const [w, t] of Object.entries(e.gone || {})) { const late = at(w).filter((x) => x > t); if (late.length) bad.push(`"${w}" is still there at ${late[0]} s, not gone by ${t}`); } if (e.apart) { const b = new Set(at(e.apart[1])); if (at(e.apart[0]).some((t) => b.has(t))) bad.push(`"${e.apart.join('" and "')}" at once`); }
   if (e.stands && !near([r.stands[0], r.stands[2]], e.stands, 1)) bad.push(`stands at ${r.stands.slice(0, 3)}`); if (e.looks && !near(r.stands.slice(3), e.looks, .02)) bad.push(`looks ${r.stands.slice(3)}`); if (e.fuel && !(r.fuel >= e.fuel[0] && r.fuel <= e.fuel[1])) bad.push(`${r.fuel} litres`);
@@ -94,6 +102,7 @@ function tellingOf(r) {
 async function run({ inputs, out, log }) {
   if (inputs.scenes) return runScenes({ inputs, out, log }); const { r, lines } = await one(inputs);
   fs.writeFileSync(path.join(out, 'told.txt'), lines.join('\n') + '\n'); fs.writeFileSync(path.join(out, 'calls.jsonl'), r.rows.map((x) => JSON.stringify(x)).join('\n') + '\n'); fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(r.kept, null, 1) + '\n');
+  if (inputs.pictures) for (const l of await picturesOf({ r, times: nums(inputs.pictures, inputs.pictures.split(',').length, 'pictures'), base: path.dirname(path.resolve(inputs.script)), behind: inputs.behind, view: inputs.view, screen: inputs.screen.split('x').map(Number), out })) lines.push(l);
   for (const l of lines) log(l); return r.faults.length ? 1 : 0;
 }
 async function runScenes({ inputs, out, log }) {
@@ -111,9 +120,9 @@ async function one(i, change = null) {
   const ref = i.reference ? path.resolve(i.reference) : path.join(gameFolder(), 'extension/internal/lua-sdk', i.kind === 'online' ? 'ac_online_script' : 'ac_track_script', 'lib.lua');
   const rights = i.rights === 'yes' || i.rights === 'no' ? { yes: i.rights === 'yes', why: 'the bench was told so' } : rightsOf(fs.readFileSync(path.resolve(i.rights), 'utf8')), session = i.session; if (!SESSIONS.includes(session)) throw T.refuse('session is one of ' + SESSIONS.join(', '));
   const [wide, high] = i.screen.split('x').map(Number); if (!(wide > 0 && high > 0)) throw T.refuse('screen is written 2560x1440');
-  const r = await play({ files, main: path.basename(main), reference: fs.readFileSync(ref, 'utf8'), kind: i.kind, rights, way: wayOf(i.drive), events: eventsOf(i.events), standing: String(i.cars).split(';').filter((s) => s.trim()).map((s) => nums(s, 3, 'cars')), seconds: number('seconds', .1, 3600), fps: number('fps', 5, 400), fuel: number('fuel', 0, 1000), fuelMost: number('tank', 1, 1000), kept: !i.kept ? {} : typeof i.kept === 'object' ? i.kept : JSON.parse(fs.readFileSync(path.resolve(i.kept), 'utf8')), session, online: i.online === 'yes', tail: i.facing === 'tail', wide, high });
+  const r = await play({ files, main: path.basename(main), reference: fs.readFileSync(ref, 'utf8'), kind: i.kind, rights, way: wayOf(i.drive), events: eventsOf(i.events), standing: String(i.cars).split(';').filter((s) => s.trim()).map((s) => nums(s, 3, 'cars')), seconds: number('seconds', .1, 3600), fps: number('fps', 5, 400), fuel: number('fuel', 0, 1000), fuelMost: number('tank', 1, 1000), kept: !i.kept ? {} : typeof i.kept === 'object' ? i.kept : JSON.parse(fs.readFileSync(path.resolve(i.kept), 'utf8')), session, online: i.online === 'yes', tail: i.facing === 'tail', wide, high, view: i.view || 'flat', base: dir });
   const lines = [`${path.basename(main)}, ${i.kind}; rights: ${rights.yes ? 'yes' : 'NO, ' + rights.why}; ${session}${i.online === 'yes' ? ', online' : ''}; setCarPosition is told the way of the ${i.facing}`, '', ...tellingOf(r)];
   return { r, lines };
 }
 const leftIn = () => [];   // the script and the game are only read, the station is not written
-module.exports = { run, leftIn, play, wrongIn, wayOf, eventsOf, driver, tellingOf };
+module.exports = { run, leftIn, play, wrongIn, wayOf, eventsOf, driver, tellingOf, wordsShown };

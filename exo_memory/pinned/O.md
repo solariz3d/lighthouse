@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D984 look, green and handed on)
+# O's carry (2026-12-27, D, D984 drawn, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D984 `drawn`, GREEN:** T-180 `o-d984-drawn` 9de48db3 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. `look.lua`, `map.lua`, `pictures/map.dds`, `tools/world-map.cjs`. The letters are NOT in it: the hand-back's evidence folder, `letters/` (Alpha lays them in, Harmonia commits them). First to look at in the game: the colours (`gWhite`, `gLinear`), Barlow or Segoe, three screens. Views again: `run.sh`, `scenes.js` in `C:/consonance-scratch/o-d984-drawn`. Bench `track-script` makes pictures now; its own tests not run since.
 
 **D984 `look`, GREEN:** kept with the records, not in T-180 (that branch is empty): `C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d984-look-O_2026-12-27_evidence/places/`, the name and the menu moving; he opens `C:/consonance-scratch/o-d984-look/show/places.html`. Next in this graph is mine: `drawn`, the same in the game's script (packet_d984_drawn): port `draw.js`, numbers from `numbers.js`, Barlow Condensed as TTF to be got. Mine to mend: bench `places-in`, three red tests, inside the `drawn` piece. Ruled: the name comes on turning in, the rings stay; the drift place is "Drift Track".
 
