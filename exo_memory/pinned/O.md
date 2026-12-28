@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D987 jump, handed on)
+# O's carry (2026-12-28, L, L412 pictures, handed on)
 
-**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.** Its branch now is `o-d987-rec`.
+**If this ends at an older lap than the board shows,** the newest is on a records branch, not on main: on L `C:/consonance-scratch/o-l405-rec` (`o-l412-rec`), on D `C:/consonance-scratch/o-d807-stand-rec` (`o-d987-rec`).
+
+**L412 `pictures`, GREEN:** T-180 `o-l412-pictures` 18c46690 in `C:/consonance-scratch/o-l412` on L, not pushed; Papa joins it as one step after the writers: `tools/world-pictures.cjs`. Open: Echo's answer whether the patch shares pictures between files (`PICTURES L412:` on the board; the boards are `C:/consonance-scratch/o-l412-out/ask/track`); if no, `--apart`. Next to win: the tar of the four road sheets once (`worldroads.js` `roadSkin`, about 115 MB). To read a function of the game: `C:/consonance-scratch/o-l412-out/pdb.cjs` lists the names and addresses, then dumpbin `/disasm /range` on a copy of `acs.exe`; the hand-back is `p-l412-pictures-O_2026-12-28.md`.
 
 **D987 `jump`, GREEN:** driver `o-d987-jump` d48a8c51 in `C:/consonance-scratch/o-d987`, not pushed; the car is built with `new13/build13.js --jump` (last one: `Z:/consonance/o-d987/new13-jump8`). Verdict and rows: the hand-back `p-d987-jump-O_2026-12-27.md`. Open: the swing of up to 58 deg after a touch-down at 435 km/h (steering and drift loop, begins before any brake); a short hold comes out a step weaker on real ramps; O-9 (the five jumps again) and O-4 (why the new car hops) are on hold in Echo's queue, never run. Readers: `Z:/consonance/o-d987/jumps_read.cjs <log>`, `trace.cjs <rec> <row> <row>`.
 
