@@ -21,10 +21,11 @@ L has had no handoff since its own of 12-25, 07:33: two days of D are in this on
 3. **His `~/.claude/CLAUDE.md`** changed on D 12-26 13:32; the room's copy is `exo_memory/CLAUDE.global.md`.
 4. **Core files** (`core/shared.md`, `core/harmonia.md`, `BUILDING.md`) into L's release folder: one inquiry at a time stands first.
    **"What we make lands on Z:" holds on D only: L has no Z:.** On L it goes to L's scratch, and L keeps none of it (`laptop-never-stockpiles`).
-5. **Seat memories** changed after 12-25 08:33: in the private zip, merged line by line.
+5. **The janitor has new rules** (D986): on L nothing moves until `janitor.js --rehearse` was read there and `--read <who>` said; `ways_back_dir` is optional (Harmonia, from the stow hand-back).
+6. **Seat memories** changed after 12-25 08:33: in the private zip, merged line by line.
 
 ## Work for L tonight, in this order, one inquiry
-1. **Flying the world without lag:** `loop/bar_fly_the_world_in_the_builder_2026-12-27.md`. First F7 over the finished map on the laptop, then the same in the builder (a new setting of `frame-times`). Branch `e-d985-flight` 83741a2f is the joined hub pages with the stores' paving. Figures from D, if Echo's flight ran: "At the close". The laptop's goal is 240.
+1. **Flying the world without lag:** `loop/bar_fly_the_world_in_the_builder_2026-12-27.md`. First F7 over the finished map on the laptop, then the same in the builder (a new setting of `frame-times`). Branch `e-d985-flight` 83741a2f is the joined hub pages with the stores' paving. The builder flight is half written: records branch `e-d985-builder-flight` 833e8ce16, never run, not to land as it is (Echo). Figures from D, if Echo's flight ran: "At the close". The laptop's goal is 240.
 2. What is slow is mended at its place, nothing he sees lost.
 3. **Then one render for road and world,** planned, not begun before the figures: `loop/idea_one_render_in_the_builder_2026-12-27.md`.
 
@@ -38,6 +39,6 @@ L has had no handoff since its own of 12-25, 07:33: two days of D are in this on
 - His drive of the stores world. His eye on the pages Built Today (https://claude.ai/artifact/93KzLW91c3PvjPjezVdG2p).
 
 ## At the close
-NOT FILLED YET. From Harmonia: main's sha of both repos; the private page and its sums; every unlanded branch L needs, with its sha.
+NOT FILLED YET. NOT to be pushed to the public repo: the songs, 028f7e0a, 121104df, fb68932f and anything on them (5c7e0c68 too); they go by the private page only. From Harmonia: main's sha of both repos; the private page and its sums; every unlanded branch L needs, with its sha.
 
 **Wrong if** L has to ask D for anything named here.
