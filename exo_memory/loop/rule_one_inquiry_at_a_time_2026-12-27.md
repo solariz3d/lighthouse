@@ -24,4 +24,5 @@ What runs now outside 1 ends at its next commit, writes where it stands, and sto
 - 1: the room's hub build order must also bring its world: with 2, not before.
 - 1: from the landing (p-d976-landing-R, 8): `bench.test.js` stops at the `film` card and hides five more cards that are not whole (frame-times, in-assetto, kn5-picture, place-plan, there-and-back); `frame-times/check` needs a limit over 300 s.
 - 2: whatever he says about the hub from here on.
+- the room, no inquiry yet: the hook `carrier-drift-watch.js` was seen at 1.8 GB of memory at a turn end of the librarian (01:34 on 12-28, L; two more node runs of 1.6 GB at 01:26 not looked up). It runs at every seat: read why it needs that.
 **Wrong if** two inquiries are open at once, or he gets word of a small part by itself.
