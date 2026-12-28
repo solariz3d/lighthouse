@@ -41,6 +41,12 @@ function matched(was, now, tell = () => {}) {
     if (best < 0) { if (had) out.twice++; else { out.more++; tell('more', i, m); } continue; } taken[best] = 1; out.both++; out.off = Math.max(out.off, least); if (dot < BENT) { out.bent++; tell('bent', i, [0, 1, 2].map((k) => mid(now.P, i, k))); } }
   for (let i = 0; i < was.n; i++) if (!taken[i]) { out.lost++; tell('lost', i, [0, 1, 2].map((k) => mid(was.P, i, k))); } return out;
 }
+// of what matched nothing on either side: faces of one plane that were only divided into other triangles. By plane and square of BLOCK metres: as much area gone as came, to a hundredth or 20 cm2 -> what is left over, m2
+const BLOCK = 40;
+function onlyRecut(gone, came) {
+  const by = new Map(), put = (l, sign) => { for (const t of l) { const e = [0, 1, 2].map((k) => t[3 + k] - t[k]), f = [0, 1, 2].map((k) => t[6 + k] - t[k]), x = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], a = Math.hypot(...x), n = x.map((v) => v / a), at = [0, 1, 2].map((k) => (t[k] + t[k + 3] + t[k + 6]) / 3), k = [...n.map((v) => Math.round(v * 8)), ...at.map((v) => Math.round(v / BLOCK))].join(); if (!by.has(k)) by.set(k, [0, 0]); by.get(k)[sign] += a / 2; } }; put(gone, 0); put(came, 1);
+  let gonest = 0, camest = 0; for (const [a, b] of by.values()) { if (Math.abs(a - b) <= Math.max(0.002, 0.01 * Math.max(a, b))) continue; if (a > b) gonest += a - b; else camest += b - a; } return { gone: gonest, came: camest, blocks: by.size };
+}
 // folder: the track with a list; was: the same written out. What the folder's files hold from the first metre on, and its copies laid out, against the same files of `was`. What goes to one file for the whole world there
 // (`shared`) is only asked for what is here: the rest of it belongs to places this folder has not got
 function putBack(was, folder, { shared = 'made.kn5', tell = () => {} } = {}) {
@@ -48,7 +54,8 @@ function putBack(was, folder, { shared = 'made.kn5', tell = () => {} } = {}) {
   const wasOf = (f) => { const p = path.join(was, f); return fs.existsSync(`${p}.still`) ? `${p}.still` : p; };   // (.still: the file as it was written, before what moves was taken out of it)
   const files = fs.readdirSync(folder).filter((f) => /\.kn5$/i.test(f) && f !== shared && fs.existsSync(path.join(was, f))); if (!files.length) throw new Error(`no file of ${folder} is in ${was}`); for (const f of files) { from0(wasOf(f), old); from0(path.join(folder, f), now); } from0(path.join(folder, shared), now); let copies = 0, last = ''; laidOut(folder, (P, N, I, s, r) => { now.add(P, N, I); if (`${s.name}${r}` !== last) { copies++; last = `${s.name}${r}`; } });
   // what is not in its own files may be in the shared one
-  const extra = []; const first = matched(old, now, (kind, i) => { if (kind === 'more') extra.push(i); else tell(kind, i, old); }), rest = openList(); for (const i of extra) rest.add(now.P.subarray(9 * i, 9 * i + 9), now.N.subarray(9 * i, 9 * i + 9), [0, 1, 2]); if (extra.length) from0(wasOf(shared), all); const second = extra.length ? matched(all, rest, (kind, i) => { if (kind === 'more') tell(kind, i, rest); }) : { both: 0, more: 0, twice: 0, bent: 0, off: 0 };
-  return { files, copies, was: old.n, now: now.n, both: first.both + second.both, lost: first.lost, more: second.more, twice: first.twice + second.twice, bent: first.bent + second.bent, off: Math.max(first.off, second.off) };
+  const extra = [], gone = [], came = [], at9 = (l, i) => Array.from(l.P.subarray(9 * i, 9 * i + 9)); const first = matched(old, now, (kind, i) => { if (kind === 'more') extra.push(i); else { if (kind === 'lost') gone.push(at9(old, i)); tell(kind, i, old); } }), rest = openList(); for (const i of extra) rest.add(now.P.subarray(9 * i, 9 * i + 9), now.N.subarray(9 * i, 9 * i + 9), [0, 1, 2]); if (extra.length) from0(wasOf(shared), all); const second = extra.length ? matched(all, rest, (kind, i) => { if (kind === 'more') { came.push(at9(rest, i)); tell(kind, i, rest); } }) : { both: 0, more: 0, twice: 0, bent: 0, off: 0 };
+  const area = onlyRecut(gone, came);
+  return { files, copies, m2: area, was: old.n, now: now.n, both: first.both + second.both, lost: first.lost, more: second.more, twice: first.twice + second.twice, bent: first.bent + second.bent, off: Math.max(first.off, second.off) };
 }
-module.exports = { repeats, putBack, laidOut, matched, openList };
+module.exports = { onlyRecut, repeats, putBack, laidOut, matched, openList };
