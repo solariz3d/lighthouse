@@ -12,7 +12,8 @@
     "saves": { "what": "yes: a stand-in for the app's own side that keeps saved tracks and the autosave in memory for the run, so Save and Open work. No file is written", "values": ["yes", "no"], "default": "no" },
     "game": { "what": "an Assetto Corsa folder, read only: the hub's page (with demo=ok) shows its cars, with their own sound, in place of made-up ones. His own (_d1) are never opened" },
     "cars": { "what": "with game: a pattern of the cars' folder names. A few open far sooner than all; the cars from before have proto in theirs, so t180|proto has both", "default": "t180" },
-    "film": { "what": "yes: a silent film (mp4) beside the pictures, from the page's first moment to the end of the steps, at the page's own pace; a stop is a picture that stands. Filming costs the page time: take no figure from such a run", "values": ["yes", "no"], "default": "no" }
+    "film": { "what": "yes: a silent film (mp4) beside the pictures, from the page's first moment to the end of the steps, at the page's own pace; a stop is a picture that stands. Filming costs the page time: take no figure from such a run", "values": ["yes", "no"], "default": "no" },
+    "content": { "what": "what the hub's Content page is given: the file of answers the app's own reader wrote from an install (T-180, src-tauri/src/content.rs, the ignored test probe, with T180_AC and T180_OUT). Its list, its pages and the pictures they name; screenshots stay made up. With game the hub has the same cars, so those can be chosen in Drive", "like": "a file" }
   },
   "out": "In the folder you give with out: [before_]<shot>_<size>.png for each shot. The log has every read and eval, and each fault of the page. Exit 1 if a step could not be done or the page threw.",
   "reset": "Nothing is left in the station; the browser and the server end with the run. The checkout is never written.",
@@ -29,6 +30,7 @@
     { "id": "by-hand", "what": "the mouse itself: a press on the view, a handle pulled", "set": { "checkout": "worktree", "page": "the page's address", "steps": "press 700,500; drag 700,500 to 800,450; shot pulled" }, "job": "p-d812-begin-B_2026-12-24.md: the track begins where the ground is clicked" },
     { "id": "keys-held", "what": "flying the view with the keys held down, then a picture", "set": { "checkout": "worktree", "page": "the page's address", "steps": "hold Shift+w 3000; shot flown" }, "job": "p-d812-whole-E_2026-12-24.md: from the hub to a far place in the builder" },
     { "id": "real-cars", "what": "the hub's page with cars of the game, a button held down for the picture", "set": { "checkout": "worktree", "page": "the page's address", "game": "game", "steps": "down 90,300; wait 900; shot held; up x" }, "job": "p-d816-panel-B_2026-12-25.md: the rev counter of the car on show" },
+    { "id": "real-content", "what": "the hub's Content page with everything of a real install in it", "set": { "checkout": "worktree", "page": "the page's address", "content": "a file", "steps": "until .ct-item .ct-h; shot content" }, "job": "p-d985-content-P_2026-12-27.md: does the list hold with two hundred cars" },
     { "id": "before-and-after", "what": "the same page in an older checkout too", "set": { "checkout": "worktree", "page": "the page's address", "before": "old checkout" }, "job": "p-l315: the hub's first pages, before beside after" }
   ]
 }

@@ -1,5 +1,5 @@
 'use strict';
-/* opponents-lap: DO THE GAME'S OPPONENTS GET ROUND A TRACK OF OUR BUILDER? Sums only: the checkout's stand-in for the opponent's published rule, over the road and the driving line its exporter writes. One process a track. */
+/* opponents-lap: DOES A DRIVER GET ROUND A TRACK OF OUR BUILDER? Sums only: the driver's rule it is given (`rule`), over the road and the driving line the checkout's exporter writes. One process a track. */
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -17,15 +17,16 @@ function placesOf(rows, get, big) {
 const telling = (l, how) => l.slice(0, 4).map((q) => `${how} at ${q.at}${q.to > q.at + 5 ? '-' + q.to : ''} m by ${q.big.toFixed(1)} m (${q.laps.size})`).join('; ') + (l.length > 4 ? `; and ${l.length - 4} places more` : '');
 
 async function run({ inputs, out, log }) {
-  const checkout = path.resolve(inputs.checkout); if (!fs.existsSync(path.join(checkout, 'src/export/opponentlap.js'))) throw T.refuse(checkout + ' holds no stand-in for the opponent (src/export/opponentlap.js)');
+  const checkout = path.resolve(inputs.checkout); if (!fs.existsSync(path.join(checkout, 'src/export/ailine.js'))) throw T.refuse(checkout + ' holds no exporter of a driving line (src/export/ailine.js)');
+  const rule = path.resolve(inputs.rule || path.join(__dirname, 'steady.js')); let made; try { made = require(rule).make; } catch (e) { throw T.refuse(`the driver's rule ${rule} does not load: ${String(e.message).split('\n')[0]}`); } if (typeof made !== 'function') throw T.refuse(`the driver's rule ${rule} has no make(line, { skill, luck }): lap.js has its form`);
   const files = String(inputs.tracks).split(',').map((s) => s.trim()).filter(Boolean).flatMap((f) => { if (!fs.existsSync(f)) throw T.refuse('there is no track at ' + f); return fs.statSync(f).isDirectory() ? fs.readdirSync(f).filter((n) => /\.(t180track|core2\.json)$/.test(n)).sort().map((n) => path.join(f, n)) : [f]; }).map((f) => path.resolve(f));
   if (!files.length) throw T.refuse('no track file (.t180track, .core2.json) in ' + inputs.tracks);
   const whole = (v) => Number.isInteger(v) && v > 0, set = { skill: numbers(inputs.skill || '-1,0,1', 'skill', (v) => v >= -1 && v <= 1), luck: numbers(inputs.luck || '1,2,3', 'luck', () => true), hold: numbers(inputs.hold || '16', 'hold', (v) => v >= 0), starts: numbers(inputs.starts || '2', 'starts', whole)[0] }, cars = inputs.cars ? numbers(inputs.cars, 'cars', whole)[0] : 0, together = numbers(inputs.together || '4', 'together', whole)[0];
   const lines = [], say = (l) => { lines.push(l); log(l); }, all = new Array(files.length), wait = files.map((f, k) => k), folder = inputs.export === 'yes' ? path.join(out, 'tracks') : ''; if (folder) fs.mkdirSync(folder, { recursive: true });
-  const one = (k) => new Promise((yes) => { const answer = path.join(out, `answer_${k}.json`); let said = ''; const c = spawn(process.execPath, [path.join(__dirname, 'track.js'), JSON.stringify({ checkout, file: files[k], folder, set, cars, answer })], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); try { os.setPriority(c.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* it has already ended */ }
+  const one = (k) => new Promise((yes) => { const answer = path.join(out, `answer_${k}.json`); let said = ''; const c = spawn(process.execPath, [path.join(__dirname, 'track.js'), JSON.stringify({ checkout, file: files[k], folder, set, cars, rule, answer })], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] }); try { os.setPriority(c.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch { /* it has already ended */ }
     c.stderr.on('data', (d) => { said += d; }); c.on('error', (e) => yes({ broke: String(e) })); c.on('close', (code) => { if (!fs.existsSync(answer)) return yes({ broke: `ended without an answer (exit ${code}): ${said.slice(-800)}` }); const r = JSON.parse(fs.readFileSync(answer, 'utf8')); fs.rmSync(answer); yes(r); }); });
   await Promise.all(Array.from({ length: Math.min(together, files.length) }, async () => { while (wait.length) { const k = wait.shift(); all[k] = await one(k); } }));
-  say(`opponents-lap: ${set.luck.length * set.starts} laps a driver (${set.luck.length} seeds, begun at ${set.starts} places); a lap holds when it stays on the road all round. Sums, not the game.`);
+  say(`driver: ${inputs.rule ? rule : 'steady.js, a careful one that is nobody\'s'}`); say(`opponents-lap: ${set.luck.length * set.starts} laps a driver (${set.luck.length} seeds, begun at ${set.starts} places); a lap holds when it stays on the road all round. Sums, not the game.`);
   let broke = 0;
   files.forEach((f, k) => { const r = all[k]; say(''); const name = path.basename(f).replace(/\.(t180track|core2\.json)$/, '');
     if (r.broke) { broke++; say(`${name}: BROKE: ${r.broke}`); return; } if (r.why) { say(`${name}: not judged: ${r.why}`); return; }
