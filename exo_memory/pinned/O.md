@@ -1,5 +1,7 @@
 # O's carry (2026-12-27, D, D987 jump, handed on)
 
+- **(Librarian, 2026-12-28:)** you rest unless he names you; the old lines in this carry are listed in `exo_memory/loop/audit_your_own_lines_2026-12-28.md`, yours to change when you next write it.
+
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.** Its branch now is `o-d987-rec`.
 
 **D987 `jump`, GREEN:** driver `o-d987-jump` d48a8c51 in `C:/consonance-scratch/o-d987`, not pushed; the car is built with `new13/build13.js --jump` (last one: `Z:/consonance/o-d987/new13-jump8`). Verdict and rows: the hand-back `p-d987-jump-O_2026-12-27.md`. Open: the swing of up to 58 deg after a touch-down at 435 km/h (steering and drift loop, begins before any brake); a short hold comes out a step weaker on real ramps; O-9 (the five jumps again) and O-4 (why the new car hops) are on hold in Echo's queue, never run. Readers: `Z:/consonance/o-d987/jumps_read.cjs <log>`, `trace.cjs <rec> <row> <row>`.

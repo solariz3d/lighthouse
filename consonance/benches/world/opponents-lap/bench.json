@@ -1,5 +1,5 @@
 {
-  "use_when": "You want to know whether a driver's rule, ours or one being tried, would get round a Track Builder track, and where it leaves the road, without opening Assetto Corsa.",
+  "use_when": "You want to know whether a driver's rule, ours or one being tried, gets round a Track Builder track, and where it leaves the road, without opening the game.",
   "words": [
     "do the opponents get round this track, the weakest and the strongest",
     "is the exported driving line good enough for the computer's cars",

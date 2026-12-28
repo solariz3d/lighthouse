@@ -1,5 +1,5 @@
 {
-  "use_when": "You draw or change the ground of a place in the hub, its yard, floor or way in, and want to see it from above with what stands there and the roads, in the place's own metres: in node, no browser.",
+  "use_when": "You change the ground of a place in the hub and want to see it from above with what stands there and the roads, in the place's own metres: no browser.",
   "words": [
     "a place and its roads drawn from above without a browser",
     "the outline of a yard, does it run into a building, a sign or a palm",
@@ -13,7 +13,7 @@
       "required": true
     },
     "place": {
-      "what": "the place, by its name among the flats of outside/network.js; a wrong name is answered with all of them",
+      "what": "the place, by its name among the checkout's flats; a wrong name is answered with all of them",
       "required": true
     },
     "pieces": {
@@ -48,7 +48,7 @@
       "id": "with-its-pieces",
       "what": "the same with everything the place's makers put down, the old floor left out",
       "set": {
-        "pieces": "areas/stops/motel.js,areas/stops/motel_more.js",
+        "pieces": "motel.js,motel_more.js",
         "without": "asphalt"
       },
       "job": "p-d941-yards-P_2026-12-26.md (the motel's floor drawn round its office, its sign and its palms)"

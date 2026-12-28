@@ -15,3 +15,10 @@ His ask, 01:33: "we should do a comprehensive audit, mini swarm to find more of 
 - **Checked:** consumer-relabel 34 of 34 (red before tonight, 27 lines against 25), gen-consumer 119, label-watch 27, front-door-links 5. Core sizes: builder 12,265, Harmonia 12,272, chair 12,272, under 12,288.
 - **Not seen:** D's memory and settings; the corrected briefs reach a seat only at the app's next build.
 - **Wrong if** he meets, in the two weeks after, a rule he had already changed and this audit read past; or a correction took out something he still wanted.
+
+## After it: his 02:06, "yes fix everything the audit found"
+- Code: `consonance/hooks/push-gate.js`, `graph-write-gate.js`, `tier-gate.js`, `consonance/tools/heavy-run.js` (`--gb`, `heavy.free_gb`), eight cards of the workshop. Installed on L: the gates, and the guard on the push and delete gates.
+- His own rules file: three places, twin `exo_memory/CLAUDE.global.md`.
+- Carries: the chair and Harmonia (facts, by this seat); A, B, C told and P queued, each at its own next hand-on; O marked, it rests.
+- Not mine to change: the Third Place's own core lines. Not seen: the librarian's memory on D (`loop/handoff_lighthouse_2026-12-28-L.md`).
+- Still red and older than this: `consonance/tools/portable-paths.test.js` (34 paths of one machine in other seats' tests and papers).

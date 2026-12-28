@@ -3,6 +3,7 @@
   "words": ["the hub after a race, back from Assetto Corsa, loading screen when the game closes", "VRAM the hub holds, card memory before, during and after", "a stand-in race, press DRIVE without the game", "film of the way back to the hub", "graphics device lost, the driver restarted, a black stage", "hold the hub open behind the game for a while"],
   "inputs": {
     "checkouts": { "what": "the T-180 checkout, or several with commas, one after the other; your files are only read", "required": true, "like": "before,after" },
+    "page": { "what": "the hub's page in the checkout, from its top folder", "like": "page", "required": true },
     "free": { "what": "the races, with commas: for each, how many MB the page is told are free on the card (MB, or MB/<all of the card's MB>), or none: the question is not answered, as in a build without it", "default": "none" },
     "race": { "what": "seconds a race lasts before the card is read; about 8 more go by with the reading", "default": "8" },
     "after": { "what": "seconds the page is watched from the race's end; it must be back within them", "default": "10" },

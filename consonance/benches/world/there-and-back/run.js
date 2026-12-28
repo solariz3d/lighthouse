@@ -58,7 +58,7 @@ async function one(root, { inputs, out, log, game, cards }) {
     browser = await launch([w, h], ['--gpu-disk-cache-size-kb=131072']); const page = await browser.newPage(), cdp = await page.createCDPSession(), top = await browser.target().createCDPSession(), errors = new Set();
     page.on('pageerror', (e) => errors.add(String((e && e.message) || e).slice(0, 300))); page.on('console', (m) => { const at = (m.location() || {}).url || ''; if (m.type() === 'error' && !/favicon/.test(at)) errors.add((m.text() + (/^Failed to load/.test(m.text()) ? ' ' + at.replace(/^https?:..[^/]+/, '') : '')).slice(0, 300)); });
     await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 }); if (game) await page.evaluateOnNewDocument(gameCars); await page.evaluateOnNewDocument(standIn, cards[0]);
-    await page.goto(`http://127.0.0.1:${srv.address().port}/app/home/index.html?demo=ok${inputs.query ? '&' + inputs.query : ''}`, { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
+    await page.goto(`http://127.0.0.1:${srv.address().port}/${inputs.page}?demo=ok${inputs.query ? '&' + inputs.query : ''}`, { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
     if (!/[?&]world=/.test('&' + inputs.query)) {
       const up = await page.evaluate((s) => Promise.race([(async () => { for (;;) { const e = window.__race.world(); if (e && e.W && e.W.drawnWhole) { await e.W.drawnWhole; return ''; } await new Promise((r) => setTimeout(r, 200)); } })(), new Promise((r) => setTimeout(() => { const e = window.__race.world(), h = window.__home; r(JSON.stringify({ world: !!e, steps: e && e.W ? e.W.steps : null, loop: e && e._loop ? e._loop.state() : null, scan: h && h.state.scan.status, cars: h && h.state.cars.length, tab: document.body.dataset.tab, seen: document.visibilityState })); }, s * 1000))]), OPENS);
       if (up) { await page.screenshot({ path: path.join(out, name + '_not_open.jpg'), quality: 80 }).catch(() => {}); throw new Error('the hub did not open in ' + OPENS + ' s: ' + up + '\n' + [...errors].slice(0, 12).join('\n')); }
@@ -89,7 +89,7 @@ async function one(root, { inputs, out, log, game, cards }) {
 }
 async function run({ inputs, out, log }) {
   const roots = String(inputs.checkouts || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => path.resolve(x)), cards = cardsOf(inputs.free); if (!roots.length || !cards.length) throw refuse('checkouts and free: at least one each');
-  for (const r of roots) if (!fs.existsSync(path.join(r, 'app/home/index.html'))) throw refuse(r + ' has no app/home/index.html'); fs.mkdirSync(out, { recursive: true }); const game = inputs['cars-from'] ? carsOf(inputs['cars-from'], /t180/i) : null; let bad = 0;
+  for (const r of roots) if (!fs.existsSync(path.join(r, inputs.page))) throw refuse(r + ' has no ' + inputs.page); fs.mkdirSync(out, { recursive: true }); const game = inputs['cars-from'] ? carsOf(inputs['cars-from'], /t180/i) : null; let bad = 0;
   for (const r of roots) bad = (await one(r, { inputs, out, log, game, cards })) || bad; return bad;
 }
 module.exports = { run, backOf, cardsOf, standIn, film, leftIn: () => [] };
