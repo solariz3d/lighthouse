@@ -25,6 +25,11 @@
 // target shares the gate's limits (HOLD_MS, WALK_MAX); past them it is unfinished and refused, as G2's own walk is. No scratch.js beside the hook:
 // no hold can be asked about, so a delete of something that is there is refused.
 //
+// A BOX NOBODY IS THERE TO PRESS (D986): Claude Code itself stops at some `rm` and `rmdir` commands and asks a person, and a seat stands until somebody presses.
+// In a room seat (CONSONANCE_PANE is set) such a command is refused first, naming the target and the rewrite. box-shapes.js knows the shapes; it reads
+// nested commands too, unlike this file. It approves nothing: what it misses still brings the box. A session outside the room is untouched, and so is
+// PowerShell, whose check denies by itself. No box-shapes.js beside the hook, or an error in it: the command goes on to the box, as before.
+//
 // NOT CAUGHT, and said so: a delete inside a script or a `node -e` string; a variable the command itself sets (`d=x; rm -rf $d`: environment variables ARE
 // expanded, $env:NAME, ${NAME}, $NAME); cmd's `rmdir /s`; other deleting tools (robocopy /MIR, rimraf, fs.rmSync in code). A wildcard in an EARLIER part of a
 // target checks the deepest folder above it. A chain that removes a link and then the tree in ONE command is refused (it is checked before any part runs).
@@ -236,6 +241,11 @@ const holdReasonOf = (holds) => `delete refused (L363, a hold): ${holds.length =
   + holds.slice(0, 12).map((h) => `  ${h.target}  (${h.where === 'here' ? 'held itself' : h.where === 'above' ? 'inside a held folder' : 'holds a held folder'}): ${h.why}${h.lap ? `  [${h.lap}]` : ''}`).join('\n')
   + `\nA hold is released only by the seat that placed it, by editing that LAP.json's hold list and saying so in a hand-back. Leave the folder.`;
 
+/** The refusal for a command that would bring Claude Code's own box in a room seat, with its shapes, or null. */
+function boxCheck(payload, command, cwd, seat) {
+  if (!seat || payload.tool_name !== 'Bash') return null;
+  try { const b = require('./box-shapes.js'), shapes = b.boxShapes(command, cwd); return shapes.length ? { shapes, reason: b.reasonOf(shapes) } : null; } catch (e) { return { error: String(e && e.message || e).slice(0, 120) }; }
+}
 /** After an error: does the command delete a tree at all? Asked with a folder that is always there, since the call's own may be what failed. */
 const mayDelete = (command) => { try { return deleteTargets(command, os.tmpdir()).length > 0; } catch (_) { return true; } };
 function emitDeny(reason) {
@@ -249,6 +259,9 @@ function main() {
   if (typeof command !== 'string' || !/\b(?:rm|worktree|remove-item|ri|del|erase|rd|rmdir)\b/i.test(command)) return process.exit(0);
   const dir = dataDir(), seat = (process.env.CONSONANCE_PANE || '').trim() || null;
   let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); if (!mayDelete(command)) return process.exit(0); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf(msg)); }
+  const box = d.decision.startsWith('deny') ? null : boxCheck(payload, command, payload.cwd || process.cwd(), seat);
+  if (box) record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: box.reason ? 'deny-box' : 'box-error', ...(box.reason ? { shapes: box.shapes.slice(0, 20) } : { error: box.error }) });
+  if (box && box.reason) return emitDeny(box.reason);
   if (d.decision === 'not-a-delete') return process.exit(0);
   record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: d.decision, checked: d.checked.slice(0, 20), ...(d.hits && d.hits.length ? { hits: d.hits.slice(0, 50) } : {}), ...(d.holds && d.holds.length ? { holds: d.holds.slice(0, 50) } : {}) });
   if (d.decision === 'deny-unfinished') return emitDeny(unfinishedReasonOf(d.checked));
