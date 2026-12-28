@@ -8,7 +8,7 @@ function picture(b) {
   if (b[0] === 0x89) { const w = b.readUInt32BE(16), h = b.readUInt32BE(20); return { kind: 'PNG', w, h, card: Math.round(w * h * 16 / 3) }; }
   return { kind: 'other', w: 0, h: 0, card: b.length };
 }
-function readKn5(file, { points = false } = {}) {
+function readKn5(file, { points = false, raw = false } = {}) {
   const b = fs.readFileSync(file); let o = 6; if (b.toString('latin1', 0, 6) !== 'sc6969') throw new Error(file + ' is not a kn5');
   const i32 = () => { const v = b.readInt32LE(o); o += 4; return v; }, f32 = () => { const v = b.readFloatLE(o); o += 4; return v; }, str = () => { const n = i32(); o += n; return b.toString('utf8', o - n, o); };
   if (i32() > 5) i32(); const pictures = [], materials = [], meshes = [];
@@ -16,6 +16,7 @@ function readKn5(file, { points = false } = {}) {
   for (let n = i32(); n > 0; n--) { materials.push({ name: str(), shader: str() }); o += 6; for (let k = i32(); k > 0; k--) { str(); o += 40; } for (let k = i32(); k > 0; k--) { str(); i32(); str(); } }
   const left = [1]; while (left.length) { const k = left.pop(); if (k > 1) left.push(k - 1); const type = i32(), name = str(), children = i32(); o++; if (type === 1) o += 64; else if (type === 2) {
     o += 3; const nv = i32(), v0 = o; o += 44 * nv; const ni = i32(), i0 = o; o += 2 * ni; const material = materials[i32()]; i32(); const from = f32(), to = f32(), at = [f32(), f32(), f32()]; f32(); const drawn = b[o++] === 1, m = { name, material: material ? material.name : '', points: nv, triangles: ni / 3, bytes: 44 * nv + 2 * ni, from, to: to || Infinity, at, drawn };
+    if (raw) { const P = new Float32Array(3 * nv), N = new Float32Array(3 * nv), I = new Uint16Array(ni); for (let v = 0; v < nv; v++) for (let k = 0; k < 3; k++) { P[3 * v + k] = b.readFloatLE(v0 + 44 * v + 4 * k); N[3 * v + k] = b.readFloatLE(v0 + 44 * v + 12 + 4 * k); } for (let i = 0; i < ni; i++) I[i] = b.readUInt16LE(i0 + 2 * i); Object.assign(m, { P, N, I }); }
     if (points) m.faces = faces(b, v0, nv, i0, ni); meshes.push(m); } else throw new Error(`${file}: a node of type ${type} is not read`); if (children) left.push(children); }
   if (o !== b.length) throw new Error(`${file}: read ${o} of ${b.length} bytes`); return { pictures, meshes };
 }

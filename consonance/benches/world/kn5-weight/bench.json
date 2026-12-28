@@ -5,7 +5,9 @@
     "how much graphics memory does an exported track take, largest first",
     "which meshes and pictures are written twice",
     "do two versions of a track draw the same triangles near and far",
-    "vertex memory by file, material or distance"
+    "vertex memory by file, material or distance",
+    "how much of a track is the same shape over and over",
+    "do copies kept as a list stand where they stood when written out"
   ],
   "inputs": {
     "kn5": { "what": "a track folder (the files its models.ini names; without one, all in it) or one file; two with a comma between, before and after, are also set beside each other", "required": true, "like": "folder" },
@@ -13,7 +15,8 @@
     "only": { "what": "a pattern: only files whose names it fits", "default": "" },
     "top": { "what": "rows a table shows", "default": "25" },
     "same": { "what": "with two folders: yes looks from spots near and far of every file whether the same triangles are drawn, by place, normal and picture, the same way round", "default": "yes" },
-    "spots": { "what": "metres from a file's middle for those looks, x,z with ; between", "default": "0,0;300,40;-620,210;880,-130;-1240,300;2050,900;2620,-300;-6500,2000" }
+    "spots": { "what": "metres from a file's middle for those looks, x,z with ; between", "default": "0,0;300,40;-620,210;880,-130;-1240,300;2050,900;2620,-300;-6500,2000" },
+    "stands": { "what": "what stands many times: same-size or any-size counts how much of each file is one shape again (any-size to a 60th of a piece: the most there is to share, its look not judged); put-back lays the copies of the second folder's shapes.json out and holds every near triangle against the first folder, both ways", "default": "no" }
   },
   "out": "weight.txt: pictures (each once, however many files carry it) and points (44 bytes each, 2 more for each corner of a triangle), drawn and only hit; then the tables. With two folders: every file's weight before and after, and triangles lost or added at the spots. Exit 1 if any is.",
   "reset": "Nothing is kept; the files are only read, five at a time.",
@@ -21,6 +24,8 @@
   "variations": [
     { "id": "weigh", "what": "what one world takes, by file and by picture", "set": { "kn5": "world" }, "job": "p-d970-memory-C_2026-12-26.md" },
     { "id": "by-distance", "what": "how much is near copies and how much far ones", "set": { "kn5": "world", "by": "distance" }, "job": "p-d970-memory-C_2026-12-26.md" },
-    { "id": "lighter", "what": "a lighter world beside the one before it: MB saved, and whether anything drawn is gone", "set": { "kn5": "before,after" }, "job": "p-d970-memory-C_2026-12-26.md" }
+    { "id": "lighter", "what": "a lighter world beside the one before it: MB saved, and whether anything drawn is gone", "set": { "kn5": "before,after" }, "job": "p-d970-memory-C_2026-12-26.md" },
+    { "id": "repeats", "what": "how much of each file is one shape again", "set": { "kn5": "world", "stands": "any-size" }, "job": "p-l412-shapes-C_2026-12-28.md" },
+    { "id": "put-back", "what": "copies kept as a list against the same world written out: nothing twice, nothing nowhere, and how far off", "set": { "kn5": "written-out,with-a-list", "stands": "put-back" }, "job": "p-l412-shapes-C_2026-12-28.md" }
   ]
 }
