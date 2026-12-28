@@ -27,6 +27,8 @@ December's research says only the car behind moves. He says each affects the oth
 6. **Not nervous.** It stays with its choice unless another is clearly better or its own is struck out. Without this, two cars dither side by side.
 7. **After, a new best line from where it is,** joining its own again where that costs least. Never a jerk back to the old one.
 
+8. **A pack of ten or twelve** (his, 05:57: "that gives me a headache when we scale it to like a pack of 10 or a dozen, mixed with human drivers"). Nobody works out the pack. Each car minds only the few that could reach its line in the next few seconds: at most four (a first guess, to be measured). With twelve cars that is at most 48 looks, not 132, and a car far off is nothing to it. A chain passes through the pack by itself: one moves, the one behind it answers. They do not all pick at the same instant, so two do not jump into the same gap. A person is one more car, which does not say where it is going, so it gets a wider space.
+
 On a bank this is richer than on a flat track: a high way and a low way can be nearly as quick, so there is often a real second line to take.
 
 ## Added at his "anything else we should add?" (mine)
