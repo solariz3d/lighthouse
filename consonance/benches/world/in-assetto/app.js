@@ -145,7 +145,7 @@ local function worn(stop, r)
 end
 
 local function visit(stop)
-  local r = { name = stop.name }; R.stops[#R.stops + 1] = r
+  local r = { name = stop.name, bareOf = stop.none }; R.stops[#R.stops + 1] = r
   if stop.set then worn(stop, r) end
   if stop.clock then try('hour', function() TOUR.hour = stop.clock; local function off() local d = (stop.clock - sim.timeTotalSeconds / 3600) % 24; return d > 12 and d - 24 or d end; if math.abs(off()) > 0.05 then r.moved = ac.setWeatherTimeOffset(sim.timePostOffset + off() * 3600, true) and true or false end end); wait(4) end
   r.hour = sim.timeTotalSeconds / 3600
