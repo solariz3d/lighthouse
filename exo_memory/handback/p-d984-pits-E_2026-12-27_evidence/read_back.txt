@@ -1,0 +1,60 @@
+(node:17964) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d797-seams/app/home/world/outside/land.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d797-seams\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+55 pits, 55 starts, the page says 55; a car can stand at every pit
+   AC_PIT_0  -23.70, 9.35, 31.66
+   AC_PIT_1  -28.97, 9.35, 26.34
+   AC_PIT_2  -17.11, 9.35, 35.22
+   AC_PIT_3  -33.43, 9.35, 20.38
+   AC_PIT_4  -10.13, 9.35, 37.82
+   AC_PIT_5  -36.68, 9.35, 13.68
+   AC_PIT_6  -2.79, 9.35, 39.05
+   AC_PIT_7  -38.61, 9.35, 6.49
+   AC_PIT_8  4.65, 9.35, 38.88
+   AC_PIT_9  -39.14, 9.35, -0.93
+   AC_PIT_10 11.92, 9.35, 37.29
+   AC_PIT_11 -38.26, 9.35, -8.32
+   AC_PIT_12 -1962.52, 6.52, -5958.53
+   AC_PIT_13 -1961.93, 6.50, -5954.07
+   AC_PIT_14 -1947.64, 6.52, -5960.48
+   AC_PIT_15 -1947.06, 6.50, -5956.02
+   AC_PIT_16 -1932.77, 6.52, -5962.43
+   AC_PIT_17 -1932.18, 6.50, -5957.97
+   AC_PIT_18 -1917.90, 6.52, -5964.38
+   AC_PIT_19 -1917.31, 6.50, -5959.92
+   AC_PIT_20 -3448.00, 9.98, 1685.60
+   AC_PIT_21 -3463.00, 9.98, 1685.60
+   AC_PIT_22 -3446.00, 9.98, 1696.10
+   AC_PIT_23 -3461.00, 9.98, 1696.10
+   AC_PIT_24 1522.97, 6.14, 436.34
+   AC_PIT_25 1524.44, 6.14, 431.56
+   AC_PIT_26 1525.90, 6.14, 426.78
+   AC_PIT_27 1527.36, 6.14, 422.00
+   AC_PIT_28 826.89, 6.14, -1197.30
+   AC_PIT_29 822.75, 6.14, -1200.10
+   AC_PIT_30 831.04, 6.14, -1194.51
+   AC_PIT_31 835.18, 6.14, -1191.71
+   AC_PIT_32 -1446.99, 6.14, 346.35
+   AC_PIT_33 -1442.14, 6.14, 345.14
+   AC_PIT_34 -1443.36, 6.14, 360.90
+   AC_PIT_35 -1438.51, 6.14, 359.69
+   AC_PIT_36 1352.65, 6.60, -1802.97
+   AC_PIT_37 1343.70, 6.60, -1798.51
+   AC_PIT_38 1348.17, 6.60, -1800.74
+   AC_PIT_39 1357.12, 6.60, -1805.20
+   AC_PIT_40 2479.14, 8.41, -1033.35
+   AC_PIT_41 2471.62, 8.41, -1034.54
+   AC_PIT_42 2463.62, 8.19, -1021.85
+   AC_PIT_43 -714.63, 7.59, 2452.37
+   AC_PIT_44 -723.52, 7.71, 2470.29
+   AC_PIT_45 -705.75, 7.59, 2434.45
+   AC_PIT_46 -744.20, 7.33, -4696.75
+   AC_PIT_47 -748.84, 7.35, -4677.30
+   AC_PIT_48 -739.55, 7.29, -4716.21
+   AC_PIT_49 -3050.07, 6.69, -2554.96
+   AC_PIT_50 -3044.99, 6.86, -2535.62
+   AC_PIT_51 -3055.14, 6.65, -2574.31
+   AC_PIT_52 4108.86, 7.60, 604.28
+   AC_PIT_53 4101.57, 7.54, 622.91
+   AC_PIT_54 4116.14, 7.71, 585.66

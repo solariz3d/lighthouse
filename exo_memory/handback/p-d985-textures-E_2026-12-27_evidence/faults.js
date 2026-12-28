@@ -1,0 +1,27 @@
+// one fault for each promise of the texture files, the session, the tools and the builder's side; run with the bench test-proof/break-code
+const F = 'test/texture-files.test.js', S = 'app/test/texmaker-files.test.js', W = 'app/test/texmaker-worn.test.js', M = 'app/test/home-textures.test.js', E = 'test/layers.test.js';
+module.exports = [
+  { name: 'a kept text is opened at the wrong size', file: 'src/texmaker/keep.js', from: 'createDoc({ width: size, height: size, wrap: true, name: name || t.name })', to: 'createDoc({ width: size / 2, height: size, wrap: true, name: name || t.name })', node: F },
+  { name: 'the picture in the file is not the finished one', file: 'src/texmaker/keep.js', from: 'rgba: L.pixelsOf(doc) }', to: 'rgba: L.pixelsOf(doc).map((v) => v & 254) }', node: F },
+  { name: 'the layers are left out of the file', file: 'src/texmaker/keep.js', from: "parts.push(put(CHUNK, L.save(doc)), put('IDAT', pixels))", to: "parts.push(put('IDAT', pixels))", node: F },
+  { name: 'a changed file is opened all the same', file: 'src/texmaker/keep.js', from: "if (crc32(b, i + 4, to) !== u32(b, to)) broken('something in it was changed');", to: '', node: F },
+  { name: 'textOf forgets that more is in the picture', file: 'src/texmaker/keep.js', from: 'return doc.layers.length === 1 && ', to: 'return ', node: F },
+  { name: 'panels that shade are cut out', file: 'src/texmaker/split.js', from: "x.type === 'panels' && x.tone > 0", to: 'false', node: F },
+  { name: 'a glow is laid as paint', file: 'src/texmaker/split.js', from: "type === 'glow' ? 'add' : ", to: '', node: F },
+  { name: 'a cut glow is asked for with a blend', file: 'src/layers/render.js', from: "if (one.type === 'glow') {", to: 'if (false) {', node: E },
+  { name: 'a selection counts as not saved', file: 'app/texmaker/files.js', from: 'a.layers === b.layers', to: 'a === b', node: S },
+  { name: 'a change made during a save counts as saved', file: 'app/texmaker/files.js', from: 'name = title = to; saved = doc;', to: 'name = title = to; saved = ed.doc;', node: S },
+  { name: 'a new texture goes over one of its name', file: 'app/texmaker/files.js', from: 'own || replace)', to: 'true)', node: S },
+  { name: 'any name is taken', file: 'app/texmaker/files.js', from: "const nameProblem = (n) => (NAME_RE.test(n) ? null", to: "const nameProblem = (n) => (NAME_RE ? null", node: S },
+  { name: 'the kept text goes over a texture of that name', file: 'app/texmaker/files.js', from: "const name = freeName('My texture', (await store.list()).map((t) => t.name));", to: "const name = 'My texture';", node: M },
+  { name: 'the kept text is made a file at every visit', file: 'app/texmaker/files.js', from: ' || read(storage, DONE_KEY) === text', to: '', node: M },
+  { name: 'a broken last texture is not said', file: 'app/home/textures/mode.js', from: 'wrong.push(`"${last}" could not be opened: ${words(e)}`);', to: '', node: M },
+  { name: 'the mode leaves with work not saved and does not ask', file: 'app/home/textures/mode.js', from: 'if (!dirty()) return null;', to: 'return null;', node: M },
+  { name: 'a drag is many steps', file: 'app/texmaker/tools.js', from: "const l = layer(); if (!l || hidden(l)) return null; const key = {}, was = ed.doc;", to: "const l = layer(); if (!l || hidden(l)) return null; const was = ed.doc, key = null;", node: S },
+  { name: 'a hidden layer is painted on', file: 'app/texmaker/tools.js', from: "if (l && l.type === 'pixels') return hidden(l) ? null : ", to: "if (l && l.type === 'pixels') return ", node: S },
+  { name: 'a broken-off drag stays', file: 'app/texmaker/tools.js', from: 'tools.draft = null; if (a) a.cancel(); }', to: 'tools.draft = null; if (a) a.up(); }', node: S },
+  { name: 'the next track keeps the last one\'s texture', file: 'app/texmaker/worn.js', from: 'await put(on[name], mine); else bare();', to: 'await put(on[name], mine);', node: W },
+  { name: 'a copy under another name is not written down', file: 'app/texmaker/worn.js', from: 'if ((on[name] || null) !== now) await write(name, now); return;', to: 'return;', node: W },
+  { name: 'of two tracks the slower counts', file: 'app/texmaker/worn.js', from: "    if (mine !== turn) return false;\n", to: '', node: W },
+  { name: 'the view goes on drawing the plain road', file: 'app/core/textures.js', from: "ctl.addImage(slotName(name), bytes); if (ctl.state.error)", to: "ctl.addImage(slotName(name), bytes); ctl.setKind(own); if (ctl.state.error)", node: W },
+];

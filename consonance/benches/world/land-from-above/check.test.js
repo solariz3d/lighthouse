@@ -97,6 +97,12 @@ test('drawing-over-road: from above, the built road dark, the lines in colour, t
   assert.ok(like(p.at(200, 260), [45, 45, 50]), 'the road, dark: ' + p.at(200, 260)); assert.ok(like(p.at(80, 300), [250, 40, 40]), 'the line west of it, on the left: ' + p.at(80, 300)); assert.ok(like(p.at(80, 100), [0, 235, 255]), 'the drawing over it, in the north: ' + p.at(80, 100));
   assert.ok(!like(p.at(320, 300), [250, 40, 40], 60));
 });
+test('places-by-name: a dot, its name and its circle, in its colour; what is no place is refused', async () => {
+  const r = await use({ job: 'picture', box: '-100,100,-100,100', size: '400x400', points: put('p.json', { 'Last Gas': { x: 40, z: 0, r: 30, c: 'green' }, bare: { x: -60, z: -60 } }) }), p = r.px('picture.png'); assert.match(r.said, /Last Gas: green, x 40, z 0, a circle of 30/); assert.match(r.said, /bare: white, x -60, z -60/);
+  assert.ok(like(p.at(120, 200), [0, 150, 60]), 'the dot: ' + p.at(120, 200)); assert.ok(like(p.at(60, 200), [0, 150, 60], 60), 'the circle, 30 m west of it: ' + p.at(60, 200)); assert.ok(like(p.at(129, 199), [255, 255, 255]), 'the foot of its first letter: ' + p.at(129, 199));
+  const no = (v, why) => assert.rejects(use({ job: 'picture', points: put('no.json', v) }), (e) => { assert.match(e.message, why); assert.ok(e.refused, e.stack); return true; });
+  await no({}, /holds no points/); await no({ a: { x: 1 } }, /no x and z/); await no({ a: { x: 1, z: 9999 } }, /on the land/); await no({ a: { x: 1, z: 1, c: 'mauve' } }, /none of/); await no({ a: { x: 1, z: 1, r: -2 } }, /a circle of -2/);
+});
 test('line-on-the-drawing: the lines lie on the drawing itself, each beside its stroke; what is no drawing is refused', async () => {
   // 100 by 100 pixels of 2 m, white, a red stroke down the picture at 30 pixels across: x = 100 - 2 * 30 = 40
   const { save } = require('./picture.js'), px = new Uint8Array(30000).fill(255); for (let j = 0; j < 100; j++) for (let i = 28; i <= 32; i++) px.set([250, 0, 0], 3 * (j * 100 + i)); save(path.join(base, 'his.png'), { W: 100, H: 100, px });
