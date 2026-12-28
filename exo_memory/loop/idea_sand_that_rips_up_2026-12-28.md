@@ -14,6 +14,8 @@ Only the ground near the car is soft: a square patch that travels with it, one h
 - Grass already lies down under wheels: `grass_fx.ini` `[DEFORMATION]`.
 - Our own tyre marks for dirt and sand (D950): `loop/map_dirt_tyre_marks_2026-12-26.md`.
 
+**HIS, 04:24, how:** "it could just be an elegant 2D map that is deformed into a pseudo 3d shape, idk just spitballing". That is a known way (parallax mapping), and the patch's same material has it: "could work either in parallax or tesselation mode", with `UseParallaxShadows` (`materials_track.ini:119-126`). A flat height picture, looked into at a slant: ruts seem deep, with shade in them, and no triangle is added. Its limit: it stays flat at the very edge, so a rut seen dead level, or against the sky, gives it away; from a car's seat looking down on sand it holds. **This goes first,** between steps 1 and 2; true depth only if his eye asks for it.
+
 ## Steps, each good by itself
 1. Ruts as light only: the pressed picture changes how the sun falls on the sand, nothing is really lower. Cheapest, and most of the look.
 2. Real depth close by, with raised edges.
