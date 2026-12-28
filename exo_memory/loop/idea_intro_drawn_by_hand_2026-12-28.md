@@ -69,3 +69,10 @@ HIS, to "the car, or the name?": "the smoke"
 ## 11:40, HIS GO for the smoke
 HIS: "pre rendered HELLA DOPE SMOKE SIMULATION"; then: "it could be like, a train of 4-5 cars going through the same curve different lines through the smoke all affecting each other"
 - Made in Blender on D, no window; work in `Z:/consonance/smoke-1228/`. Every car is a solid body in the air, so each tears the smoke of the ones before it. NEXT: a first small film of the smoke, to him.
+
+## 11:41, the cars in the smoke
+HIS: "the real t-180s, and they could be random bunch of them every time"
+- **The way to it (planned, not built):** the smoke is a film made once, in layers with gaps where the cars go; the hub draws five of the player's own installed cars into the gaps live. So no maker's car is in the film we ship.
+- **Made:** `Z:/consonance/smoke-1228/scene.py` (Blender: `b.sh <name> bake|render`), `cars.cjs` (reads the installed cars, writes shapes to scratch only). Small simulation, 110 cells along: `t3`. Large one, 256: `big`, in heavy-run's line behind the landing's tests at 11:46.
+- **Looked at:** stills `Z:/consonance/smoke-1228/page/`; a rough film rendering there at 11:51 (`rough.mp4`).
+- **Known:** the small one is soft up close; once the smoke reaches the camera it goes flat grey; the name in the smoke and the clearing onto the hub are not begun.
