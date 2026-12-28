@@ -96,3 +96,8 @@ HIS: "IT SOUNDs good, but you are right that they blend together, i almost want 
 ## 12:24, on the first whole film
 HIS: "the first two protos are dark, plus it just appears on the screen not coming from across, also far left you can see a gap between the track and the edge of the screen with the light illuminating the back drop. also i feel like the cars in the mid and back dont fight through the smoke enough? idk tho"; then: "the sound was rlly good"
 - **Being made** (`v2.js` over `scene.py`): a light only the cars take; the film begins with nobody in it; the wall runs on past the picture; the lines cross, each car drags the air and opens a tunnel in the smoke; the pack further apart. The sound's way stays, set to the new film.
+
+## 13:30, the second film
+- **Why frames went missing:** the simulation blows up on some grid sizes (speeds run to infinity, `health.py` counts it): at 72 cells every time, at 208 eleven frames, at 84 none, twice. The gap under the cars was my first guess and wrong. So: 84 and its multiples; 168 is running, 252 if he likes it.
+- **Settings that let every car be seen:** `res=168 step=9 swing=2.6 fade=14 puff=.45 ppuff=.35 thick=1.3 swell=270 key=20000`; a black sheet over the wall's rim so no outline stands behind haze; the smoke swells to white only after the last car.
+- Sound for it: `sound/mix4.cjs`, the cars' lines read from the simulation's own `lines.json`.
