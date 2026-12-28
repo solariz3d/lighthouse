@@ -37,6 +37,7 @@ With a picture of four black craft of that lore, a sheet (`C:/consonance-scratch
 - **Sophon ships, seen** (stills, `C:/consonance-scratch/lib-uap-1228/sheet.jpg`, L only): white and smooth, a long neck flowing out of a flat ring, open holes as in bone. Still a vehicle: front and back, rows of ports, a blue engine. **More alien = take away what still says vehicle:** no front, no port, no engine, no seam; a surface with one side only (a ring twisted by half turns); its skin mirrors ANOTHER sky than the one over it.
 - **People's ships:** the black dagger and the wide many-sided one, after his sheet, our own drawing.
 
+- **First drawings, 04:0x:** `loop/idea_lights_in_the_desert_page_2026-12-28.html` (open it in a browser; drag to look round): the dagger, the wide one, the traveller (a ring of three half turns, a limb with bone holes flowing out of it, a dark pearl in the middle that turns to whoever looks), the one beyond (a closed tube in five dimensions, cut by our three; the page counts the pieces). First tries for his eye, not models. In 900 s of its turning, reckoned: nothing seen 14 % of the time, one piece 27, two 36, three and more 23.
 - Guard, standing (`loop/map_blender_world_2026-12-21-L.md:332`): the idea only, no real company's or agency's name, mark or insignia; our own drawing, not a copy of the sheet; the mark on one of its hulls is left out.
 
 ## Looked up
