@@ -18,7 +18,7 @@ READ FIRST: his words above, with their place in `C:/Users/nname/Desktop/lightho
 ## What must come out
 1. **Our world gets no driving line, now or later:** opponents race on tracks made for it (`C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_d985_opponents_purpose_tracks_2026-12-27.md`). If the last world written holds a note on opponents, it says so without "yet"; no world is written for this.
 2. **One skin made by Paint, laid ready beside, not in his cars,** and the list of what goes where.
-3. **One visit ready and NOT run,** short, joined with those already waiting: does a painted skin look in the game as in the hub; does a flat-coloured car take a larger picture; do the opponents start, each in its own skin and strength, on ONE purpose-made track that has a line, the one Bravo names in `C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d985-purpose-B_2026-12-27.md`; if Bravo names none, that part is left out and said.
+3. **One visit ready and NOT run,** short, joined with those already waiting: does a painted skin look in the game as in the hub; does a flat-coloured car take a larger picture. **No opponents in it:** the car maker's own are out of the hub (his 18:25), ours come later and get their own visit.
 4. His yes is needed for each part of it, and the list says so.
 **Wrong if** the visit needs a second one, or it starts anything without his word.
 
