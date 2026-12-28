@@ -118,6 +118,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `t180_car_how_it_works_2026-11-27.md`: How the T-180 car works, for people who build tracks for it
 - `t180_cars_body_against_box_2026-11-27.md`:   offsets used: mach6 corsair demo gladiator gigerbon typee -0.4 0; typea fumee talon -0.5 0; augury krysha -0.45 0;
 - `t180_cars_clipping_potential_2026-11-27.md`: The 14 T-180 cars against the Mach 6: what changes when and how they clip
+- `t180_driver_levels_and_packs_2026-12-28.md`: Racing AI: levels of difficulty, and cars finding their line among others (web, and where tonight's driver work is kept; librarian, L, 2026-12-28)
 - `t180_driver_reacts_to_other_cars_2026-12-03.md`: A T-180 AI driver that reacts to other cars, AI and player: what a CSP car physics script can see, two behaviours, and a staged build (reader for the 
 - `t180_driver_reads_geometry_at_runtime_2026-12-03.md`: A T-180 driver that reads the track's geometry at runtime: what a CSP car physics script can see, and a staged build (reader for the librarian, L, 202
 - `t180_garage_research_2026-12-10.md`: The garage theme: research for L316 (night item 4), pane A, 2026-12-10
