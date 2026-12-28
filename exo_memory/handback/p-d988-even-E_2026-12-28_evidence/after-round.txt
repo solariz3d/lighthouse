@@ -1,0 +1,69 @@
+## an empty browser folder: 14 cars, 48 s after the hub is shown (shown 12.6 s after the blank page; places still to come at the end)
+  the first 60 s: 14248 frames, 4335 kept 2.77 ms (30 % of them, 21 % of the time); median 3.2, p95 4.8 ms; over two steps 438, over 16 ms 29, over 25 7, over 50 4
+    0 to 10 s: 3197 frames, kept 1437, median 3.0, p95 4.7, longest 16
+    10 to 20 s: 2966 frames, kept 724, median 3.2, p95 4.7, longest 17
+    20 to 30 s: 2996 frames, kept 983, median 3.1, p95 4.9, longest 24
+    30 to 45 s: 4396 frames, kept 968, median 3.2, p95 4.6, longest 42
+    45 to 60 s: 693 frames, kept 223, median 3.3, p95 8.2, longest 96
+  the longest, and what ran in each:
+      96 ms at 46.5 s, making solartower: world/world.js@50740 FrameRequestCallback 91
+      93 ms at 46.6 s, making solartower: world/world.js@50740 FrameRequestCallback 91 | world/loop.js@4582 step 6; world/world.js@50740 FrameRequestCallback 94
+      90 ms at 46.4 s, making solartower: world/world.js@50740 FrameRequestCallback 86
+      86 ms at 46.7 s, making solartower: world/loop.js@4582 step 6; world/world.js@50740 FrameRequestCallback 94 | world/world.js@50740 FrameRequestCallback 65
+      42 ms at 32.4 s: world/loop.js@4582 step 51
+      38 ms at 46.8 s, making solartower: world/world.js@50740 FrameRequestCallback 65
+      27 ms at 47.7 s, making solartower: no script named
+      24 ms at 28.9 s: no script named
+      23 ms at 47.3 s, making solartower: no script named
+      21 ms at 38.6 s, making protos: no script named
+  memory, GB (private to the browser | page, browser and drawing in one process, -, other | in use | on the card, ours | the whole card):
+    most of the machine at 52.7 s: 7.97 | 2.89, 5.05, 0.00, 0.03 | 4.58 | 4.02 | 5.26
+    most of the card at 52.7 s: 7.97 | 2.89, 5.05, 0.00, 0.03 | 4.58 | 4.02 | 5.26
+     at 2.4 s: 7.26 | 3.50, 3.73, 0.00, 0.03 | 4.83 | 2.80 | 3.94
+     at 12.5 s: 6.07 | 2.86, 3.19, 0.00, 0.03 | 4.33 | 2.27 | 3.39
+     at 22.5 s: 5.68 | 2.43, 3.23, 0.00, 0.03 | 3.88 | 2.45 | 3.59
+     at 32.6 s: 6.20 | 2.42, 3.75, 0.00, 0.03 | 4.00 | 2.74 | 3.86
+  in the scene at the end, MB on the card by its sizes (targets, small buffers, shaders and stores left out):
+    the cars                              739 (69 shapes, 670 pictures), and 69 kept in the page
+    the places, far or whole                0 (0 shapes, 0 pictures), and 0 kept in the page
+    the places, near                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by places                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by more                         91 (0 shapes, 91 pictures), and 0 kept in the page
+    the hub and the land                 1152 (896 shapes, 255 pictures), and 676 kept in the page
+  the biggest:
+    hub desert                            816 (813 shapes, 3 pictures), and 592 kept in the page
+    hub proto-cars                        262 (12 shapes, 250 pictures), and 12 kept in the page
+    car 3                                 181 (5 shapes, 176 pictures), and 5 kept in the page
+    car 4                                 154 (8 shapes, 146 pictures), and 8 kept in the page
+    car 6                                 100 (9 shapes, 91 pictures), and 9 kept in the page
+    car 0                                  92 (6 shapes, 86 pictures), and 6 kept in the page
+    shared                                 91 (0 shapes, 91 pictures), and 0 kept in the page
+    car 11                                 70 (5 shapes, 64 pictures), and 5 kept in the page
+    hub hub-garden                         52 (52 shapes, 0 pictures), and 52 kept in the page
+    car 5                                  32 (6 shapes, 27 pictures), and 6 kept in the page
+    car 2                                  28 (7 shapes, 21 pictures), and 7 kept in the page
+    car 1                                  28 (7 shapes, 21 pictures), and 7 kept in the page
+    car 10                                 23 (3 shapes, 21 pictures), and 3 kept in the page
+    car 13                                 14 (5 shapes, 8 pictures), and 5 kept in the page
+    car 9                                  14 (5 shapes, 8 pictures), and 5 kept in the page
+    hub hub-shell                          11 (11 shapes, 0 pictures), and 11 kept in the page
+    hub hub-room                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-roof                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-novice                          2 (0 shapes, 2 pictures), and 0 kept in the page
+    car 7                                   2 (2 shapes, 0 pictures), and 2 kept in the page
+    hub hub-roads                           2 (2 shapes, 0 pictures), and 2 kept in the page
+    car 8                                   1 (1 shapes, 0 pictures), and 1 kept in the page
+    car 12                                  1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub hub-heat                            1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub speakers                            0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by cars                          0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub Mesh                                0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub sky                                 0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub hub-floor                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark-bars                      0 (0 shapes, 0 pictures), and 0 kept in the page
+  reflections: 14 cars stand; without some of theirs for a time: 1: car 4 0.3 s (3 pieces)
+  near versions made: none; 1 places in
+  script's heap: objects 288 MB, arrays 1280 MB after a collection (378, 1584 before it)
+  the hub's own word: {"small":{"pages":883,"slots":10028,"bytes":12313684},"letGo":231255304,"pictures":{"waiting":22,"waitingBytes":20496,"bytes":903664436}}; three's: {"attributes":4964,"attributesSize":421936392,"geometries":2009,"indexAttributes":821,"indexAttributesSize":83888178,"indirectStorageAttributes":0,"indirectStorageAttributesSize":0,"programs":423,"programsSize":7043080,"readbackBuffers":0,"readbackBuffersSize":0,"renderTargets":31,"storageAttributes":17,"storageAttributesSize":2111648,"textures":387,"texturesSize":1887493061,"uniformBuffers":6743,"uniformBuffersSize":2946576,"total":2405418935}
+

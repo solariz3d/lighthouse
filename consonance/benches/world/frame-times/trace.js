@@ -292,4 +292,4 @@ function again(folders, mark = 25) {
       ...longLines(longOf({ frames: J.frames, shown: S.shown, end: S.end, settled: S.settled, areas: J.areas }, mark))); }
   return L;
 }
-module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, secondsOf, secondLines, text, ownLines, eyeLines, bareLines, hintOf, CATS, LANES };
+module.exports = { trace, again, eachEvent, read, order, within, lanesOf, laneIn, sheetOf, longOf, longLines, secondsOf, secondLines, text, ownLines, eyeLines, bareLines, hintOf, CATS, LANES, BEATS, MARK, UNCAPPED, storeOf };
