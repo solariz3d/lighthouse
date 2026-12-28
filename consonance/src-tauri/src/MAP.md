@@ -356,6 +356,10 @@ the answer to a specific failure, and the comment above the function usually nam
 - Hook tests added at L401: `consonance/hooks/graph-write-gate.reads.test.js`, `dev/shell/hooks/session-start-recent.test.js`,
   `dev/shell/hooks/sessionstart-ambient.test.js`, `dev/shell/lib/ambient.test.js`.
 - `consonance/tools/delete-gate.mutants.js` (L401): six mutants of the delete gate's fixes; about 25 s; takes the heavy-run lock itself.
+- `consonance/hooks/box-shapes.js` (D986): which `rm` commands bring Claude Code's own box; `delete-gate.js` asks it in a room seat.
+- `consonance/hooks/box-shapes.test.js` (D986): both commands of 2026-12-27 refused, 14 real harmless ones passed.
+- `consonance/tools/box-shapes.cases.js` (D986): the commands that test reads, each with the program's own answer.
+- `consonance/tools/box-count.js` (D986): counts the boxes on deletes, from the captured screens since a mark and the transcripts.
 - `consonance/hooks/gate-front.test.js` (D800): a push or a delete is stopped when its gate cannot start or is too slow, and no other command is (install.ps1, `$gateGuard`).
 - `consonance/tools/push-gate.mutants.js` (L401): 11 mutants of where the push gate looks for the command word; takes the heavy-run lock itself.
 - `consonance/launch.open.test.js` (L401): runs `launch.ps1`, `restore-main.ps1` and `dev/rebuild-on-close.ps1` whole, in made-up
