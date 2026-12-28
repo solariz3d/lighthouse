@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Lights over the desert</title>
-<meta name="claude:search" content="A dark, full-screen 3D concept sheet of four things that might be seen over a desert at night: a black dagger-shaped craft, a wide faceted craft, a seamless white craft made of one twisted ring, and a ball of plasma that is a slice of a five-dimensional shape. Pick one, drag to look around it.">
+<meta name="claude:search" content="A dark, full-screen 3D concept sheet of four things that might be seen over a desert at night: a black dagger-shaped craft, a wide faceted craft, a plain seamless steel disc with a blue glow under it, and a ball of plasma that is a slice of a five-dimensional shape. Pick one, drag to look around it.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600&display=swap">
 <style>
@@ -46,46 +46,36 @@ float dagger(vec3 p){float z=abs(p.z);
 float wide(vec3 p){float a=-9.,c=-9.,e=-9.;for(int i=0;i<8;i++){float k=float(i)*PI/4.+.2+.1*sin(float(i)*2.4);vec2 d=vec2(cos(k),sin(k));float q=dot(p.xz,d);
     a=max(a,q*.19+p.y*.982-1.25);c=max(c,q*.62+p.y*.785-1.62);e=max(e,q*.17-p.y*.985-1.12);}
   return min(max(a,e),max(c,-p.y));}
-// ---- the travellers': one ring with one side, and what flows out of it
-vec2 eye;
-float ring(vec3 p){float a=atan(p.z,p.x),w=length(p.xz)-2.7;vec2 q=r2(a*1.5+.5)*vec2(w,p.y);
-  float t=.92+.34*cos(a);vec2 e=abs(q)-vec2(t,.02);return length(max(e,0.))+min(max(e.x,e.y),0.)-.12-.05*cos(a);}
-float limb(vec3 p){float x=-p.x-2.2,s=clamp(x/8.6,0.,1.);vec3 q=p;q.y-=1.5*sin(s*3.4)-s*s*1.1;q.z-=.9*sin(s*4.4);q.yz=r2(s*4.7)*q.yz;
-  float r=mix(1.05,.03,pow(s,.75));vec3 e=vec3(max(abs(x-4.3)-4.3,0.),q.y/1.,q.z/.42);float d=(length(e)-r)*.42;
-  for(int i=0;i<4;i++){float g=float(i),c=1.5+g*1.35;float k=.46-.09*g;d=-smin(-d,(length(vec3((x-c)*.62,q.y,q.z*.25))-k),.16);}
-  return d;}
-float craft(vec3 p){return smin(ring(p),limb(p),.75);}
-float pearl(vec3 p){return length(p-vec3(0.,.12*sin(T*.7),0.))-.62;}
-float map(vec3 p){if(S==0)return dagger(p);if(S==1)return wide(p);return min(craft(p),pearl(p));}
+// ---- the travellers': one plain disc, 52 to 16, every edge soft
+vec3 lean(vec3 p){p.y-=.10*sin(T*.6);p.xy=r2(.075+.045*sin(T*.37))*p.xy;p.yz=r2(.05*sin(T*.29+1.))*p.yz;return p;}
+float ell(vec3 p,vec3 e){float a=length(p/e),b=length(p/(e*e));return a*(a-1.)/b;}
+float craft(vec3 q){vec3 p=lean(q);float lo=length(p-vec3(0.,16.15,0.))-17.30,hi=length(p-vec3(0.,-15.35,0.))-16.60;
+  float d=-smin(-lo,-hi,.34);return smin(d,ell(p-vec3(0.,.72,0.),vec3(2.55,1.72,2.55)),.85);}
+float map(vec3 p){if(S==0)return dagger(p);if(S==1)return wide(p);return craft(p);}
 vec3 nor(vec3 p){vec2 e=vec2(.004,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
-// ---- the skies: ours, and the one the white craft mirrors
+// ---- the sky
 vec3 sky(vec3 d){float u=max(d.y,0.);vec3 c=mix(vec3(.022,.017,.020),vec3(.0022,.0034,.0085),pow(u,.38));
   vec2 g=vec2(atan(d.z,d.x),asin(clamp(d.y,-1.,1.)));float band=exp(-pow((g.y-.75-.35*sin(g.x+.6))*3.1,2.));
   c+=band*vec3(.0105,.0098,.0125)*(.35+1.2*fb(g*5.));
   for(int i=0;i<3;i++){float s=70.+float(i)*60.;vec3 q=d*s;vec3 id=floor(q);vec2 v=vec2(id.x+id.z*57.,id.y+id.z*13.);float r=h1(v);if(r>.985-.006*band*float(i)){vec3 f=fract(q)-.5;float b=(r-.976)/.024;c+=smoothstep(.22,.0,length(f))*b*b*mix(vec3(1.,.82,.66),vec3(.72,.84,1.),h1(v+3.))*(.9-.22*float(i))*smoothstep(0.,.12,d.y);}}
   float m=.035+.085*smoothstep(.42,.6,n2(vec2(g.x*2.2,3.)))+.03*smoothstep(.45,.52,n2(vec2(g.x*6.,9.)))+.004*n2(vec2(g.x*50.,1.));
   return mix(c,vec3(.0035,.0028,.0034),smoothstep(.003,-.003,d.y-m));}
-vec3 other(vec3 d){float u=d.y*.5+.5;vec3 c=mix(vec3(.30,.10,.05),mix(vec3(.95,.52,.30),vec3(.10,.34,.40),smoothstep(.5,.78,u)),smoothstep(.36,.52,u));
-  c=mix(c,vec3(.015,.05,.09),smoothstep(.72,1.,u));
-  c+=vec3(3.4,2.5,1.7)*smoothstep(.985,.993,dot(d,normalize(vec3(.6,.35,.7))));c+=vec3(1.4,2.2,2.4)*smoothstep(.996,.998,dot(d,normalize(vec3(.2,.55,.8))));
-  float q=dot(d,normalize(vec3(-.7,.42,-.35)));c=mix(c,vec3(.75,.62,.52)*(.4+.6*smoothstep(-.2,.4,d.x+.9)),smoothstep(.9,.904,q));
-  c+=.35*vec3(.7,.9,1.)*smoothstep(.012,.0,abs(d.y-.42-.25*d.x))*smoothstep(.55,.85,q);return c;}
 float seams(vec3 p,vec3 n){vec3 w=abs(n);vec2 q=w.y>.55?p.xz:p.xy;vec2 s=q*vec2(1.05,1.4);s.x+=.5*step(1.,mod(floor(s.y),2.));vec2 f=abs(fract(s)-.5);float l=smoothstep(.485,.498,max(f.x,f.y));return l*(.4+.6*h1(floor(s)));}
 vec3 lampPos(int i){float k=float(i);return vec3(-34.+k*11.,-2.6,-30.-6.*sin(k*1.3));}
 void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.y,R.x*1.15);uv.y-=.24;
-  float ya=A.x,pi=A.y;vec3 ro=D*vec3(cos(pi)*sin(ya),sin(pi),cos(pi)*cos(ya));vec3 ta=vec3(S==2?-2.6:(S==3?0.:-.3),S==2?.4:.4,0.);ro+=ta;ro.y=max(ro.y,-4.3);
+  float ya=A.x,pi=A.y;vec3 ro=D*vec3(cos(pi)*sin(ya),sin(pi),cos(pi)*cos(ya));vec3 ta=vec3(S>1?0.:-.3,S==2?.1:.4,0.);ro+=ta;ro.y=max(ro.y,-4.3);
   vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),up=cross(r,f);vec3 rd=normalize(f*2.1+r*uv.x+up*uv.y);
-  vec3 col=sky(rd);float gy=-5.2;float tg=rd.y<0.?(gy-ro.y)/rd.y:1e5;
+  vec3 r0=rd;if(S==2){float b=dot(ta-ro,rd);vec3 q=ro+rd*b-ta;float e=length(q*vec3(.62,1.15,.62));rd=normalize(rd-normalize(q+1e-4)*.085*exp(-e*e*.075));}vec3 col=sky(rd);float gy=-5.2;float tg=rd.y<0.?(gy-ro.y)/rd.y:1e5;
   if(tg<400.){vec3 g=ro+rd*tg;float s=fb(g.xz*.35)*.6+fb(g.xz*2.3)*.4;vec3 c=vec3(.040,.031,.028)*(.45+s);c*=mix(1.,.55,smoothstep(.60,.66,n2(g.xz*.55)));
     float rz=abs(g.z+27.+6.*sin(g.x*.12));c=mix(c,vec3(.013),smoothstep(2.3,2.,rz));
     for(int i=0;i<7;i++){vec3 l=lampPos(i);float e=length(g.xz-l.xz);c+=vec3(1.,.55,.22)*L[i]*.55/(1.+e*e*.30)*(.5+s);}
     if(S==3){for(int i=0;i<20;i++){float e=dot(g-K[i].xyz,g-K[i].xyz);c+=vec3(1.,.72,.5)*.15*max(0.,1.-K[i].w*.6)/(1.+e*.13)*(.4+s);}}
-    if(S==2)c+=vec3(.55,.42,.32)*.05/(1.+dot(g.xz,g.xz)*.018)*(.4+s);
+    if(S==2)c+=vec3(.16,.42,1.)*.115*(.86+.14*sin(T*7.3+sin(T*3.1)*2.))/(1.+dot(g.xz,g.xz)*.030)*(.35+s);
     if(S<2){float e=length((g.xz-vec2(-.5,0.))*vec2(S==0?.55:.36,S==0?1.:.36));c*=mix(.35,1.,smoothstep(.6,3.2,e));}
     col=mix(c,col,1.-exp(-tg*.011));if(tg>90.)col=mix(col,sky(vec3(rd.x,.0,rd.z)),smoothstep(90.,400.,tg)*.5);}
   for(int i=0;i<7;i++){vec3 l=lampPos(i)-ro;float k=dot(l,rd);if(k>0.&&k<tg+3.){float e=length(l-rd*k);col+=vec3(1.,.62,.28)*L[i]*(.030/(.004+e*e)*.12+.9*smoothstep(.17,.05,e));}
     vec2 q=vec2(dot(l,r),dot(l,up));}
-  if(S<3){float t=max(D-10.5,.1);bool hit=false;vec3 p;for(int i=0;i<150;i++){p=ro+rd*t;float d=map(p);if(d<.0025){hit=true;break;}t+=d*(S==2?.62:.9);if(t>D+14.||t>tg)break;}
+  rd=r0;if(S<3){float t=max(D-10.5,.1);float gl=0.;bool hit=false;vec3 p;for(int i=0;i<190;i++){p=ro+rd*t;float d=map(p);if(d<(S==2?.0009*t:.0025)){hit=true;break;}float st=d*.9;if(S==2){st=min(st,.42);vec3 u=lean(p);float rr=length(u.xz);gl+=st*exp(-d*2.1)*smoothstep(.15,-1.1,u.y)*smoothstep(6.6,3.2,rr)*(.55+.9*pow(n2(vec2(atan(u.z,u.x)*7.,rr*1.3-T*2.6)),2.));}t+=st;if(t>D+14.||t>tg)break;}
     if(hit){vec3 n=nor(p),v=-rd;float fr=pow(1.-max(dot(n,v),0.),5.);
       if(S<2){vec3 al=vec3(.017,.0175,.019)*(.75+.5*fb(p.xz*3.+p.y));float se=seams(p,n);al*=1.-.65*se;
         vec3 mo=normalize(vec3(-.5,.72,.62));float di=max(dot(n,mo),0.);vec3 c=al*(di*vec3(1.9,2.1,2.6)+.20+.35*max(n.y,0.));
@@ -97,11 +87,14 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.y,R.x*1.15);uv.y-=.24;
           c+=vec3(1.,.08,.04)*2.6*smoothstep(.16,.04,length(vec3(p.x-4.95,p.y+.05,z-3.25)))*(.55+.45*sin(T*2.));}
         else{float an=atan(p.z,p.x),ra=length(p.xz);float q=abs(fract((an-.2)/(PI/4.)+.5)-.5);c+=vec3(1.,.92,.8)*1.5*smoothstep(.013,.004,q)*step(6.4,ra)*step(p.y,.4);}
         col=c;}
-      else{bool pe=pearl(p)<craft(p);vec3 rf=reflect(rd,n);
-        if(pe){float g=dot(n,normalize(ro-vec3(0.,.12*sin(T*.7),0.)));vec3 c=other(rf)*(.10+.9*fr)+vec3(.004,.006,.009);c+=vec3(1.,.80,.55)*1.5*smoothstep(.020,.0,abs(g-.90));c*=mix(1.,.05,smoothstep(.915,.93,g));col=c;}
-        else{float ao=clamp(map(p+n*.35)/.35,0.,1.)*.6+.4*clamp(map(p+n*1.1)/1.1,0.,1.);float th=dot(n,v);
-          vec3 film=.5+.5*cos(6.283*(vec3(.0,.33,.62)+th*1.15+.08*fb(p.xz*1.2)));vec3 body=vec3(.52,.50,.47)*(.05+.42*pow(max(dot(n,normalize(vec3(.6,.35,.7))),0.),1.2)*vec3(1.25,.95,.72)+.10*max(n.y,0.)*vec3(.6,.95,1.05));
-          col=(body*mix(vec3(1.),film,.16)+other(rf)*mix(vec3(1.),film,.35)*(.24+.76*fr))*(.12+.88*ao);}}}
+      else{vec3 u=lean(p);float th=max(dot(n,v),0.);vec3 mo=normalize(vec3(-.5,.72,.62));vec3 rf=reflect(rd,n);
+        float gr=.93+.14*fb(vec2(atan(u.z,u.x)*1.5,length(u.xz)*9.)*vec2(1.,.6))*1.;vec3 al=vec3(.150,.148,.142)*gr;
+        vec3 c=al*(pow(max(dot(n,mo)*.85+.15,0.),1.4)*vec3(.62,.70,.86)+.055+.10*max(n.y,0.)*vec3(.7,.8,1.));
+        c+=vec3(.42,.50,.64)*(.16*pow(max(dot(rf,mo),0.),5.)+.20*pow(max(dot(rf,mo),0.),26.));
+        float hz=exp(-pow((rf.y-.05)*3.4,2.));c+=vec3(.060,.048,.044)*hz*(.35+.65*fr)+vec3(.020,.024,.034)*fr*2.;
+        for(int i=0;i<7;i++){vec3 l=lampPos(i)-p;float e=dot(l,l);vec3 k=normalize(l);c+=vec3(1.,.55,.22)*L[i]*(al*14.*max(dot(n,k),0.)+3.2*pow(max(dot(rf,k),0.),22.))/(1.+e*.03);}
+        c+=al*vec3(.20,.50,1.)*2.0*smoothstep(.1,-1.,n.y)*(.75+.25*sin(T*7.3+sin(T*3.1)*2.));col=c;}}
+    col+=gl*vec3(.10,.34,1.)*.42+gl*gl*vec3(.25,.5,1.)*.05;
   }else{float t=max(D-6.5,.1),dt=13./72.;t+=dt*h1(gl_FragCoord.xy+fract(T));vec3 ac=vec3(0.);float tr=1.;
     for(int i=0;i<72;i++){vec3 p=ro+rd*t;if(t>tg)break;vec3 wv=p+.13*vec3(sin(p.y*4.1+T*2.7),sin(p.z*3.7-T*2.1),sin(p.x*4.3+T*1.9));float s=0.,w=0.,ww=0.;
       for(int j=0;j<20;j++){vec3 e=wv-K[j].xyz;float d=sqrt(dot(e,e)+K[j].w*K[j].w);float x=exp(-9.*d);s+=x;ww+=x*K[j].w;}w=ww/max(s,1e-30);float d=-log(max(s,1e-30))/9.-.70;
@@ -117,7 +110,7 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/min(R.y,R.x*1.15);uv.y-=.24;
 const V=[
  {id:'dagger',b:'The dagger',h:'People: the dagger',t:'Flat black panels, seams, small lamps somebody forgot to turn off. It was built, and it hopes you did not look up.',d:13.5,a:[-.62,-.12]},
  {id:'wide',b:'The wide one',h:'People: the wide one',t:'Seventy metres of black, low and slow. You see it by the stars it takes away.',d:16.5,a:[.5,-.24]},
- {id:'traveller',b:'The traveller',h:'The travellers',t:'One surface, with only one side. No front, no window, no engine. The sky in its skin is not the sky above it, and the dark pearl always faces you.',d:15.5,a:[.62,.46]},
+ {id:'traveller',b:'The traveller',h:'The travellers',t:'One plain disc. No seam, no rivet, no window, no corner anywhere, dull like steel nobody polished. It looks grown, not built. Low to the ground, the air under it glows blue.',d:16.5,a:[.5,.10]},
  {id:'beyond',b:'The one beyond',h:'The ones beyond',t:'Nobody drew this movement. It is one closed shape turning in five dimensions, and you see only where it crosses our three.',d:11.5,a:[.2,-.06]}];
 const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('webgl2',{antialias:false,powerPreference:'high-performance'}),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let s=0,yaw=0,pit=0,dist=15,drag=null,t=0,last=0,lamps=[1,1,1,1,1,1,1],U={};
@@ -141,7 +134,7 @@ if(!g){$('t').textContent='This page needs WebGL 2, and this browser does not of
  const frame=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!still)t+=dt;if(!drag&&!still)yaw+=dt*(s===3?.07:.045);
   slow=slow*.95+dt*.05;if(slow>.03&&q>.45){q-=.05;slow=.016;}
   const w=Math.round(innerWidth*q),h=Math.round(innerHeight*q);if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
-  for(let i=0;i<7;i++){const bad=s<2||s===3,f=bad?(Math.sin(t*1.1-i*.9)>.35?(Math.random()<.5?.04:.7):1):1;lamps[i]+=(f-lamps[i])*(still?0:.4);}
+  for(let i=0;i<7;i++){const bad=true,f=bad?(Math.sin(t*1.1-i*.9)>.35?(Math.random()<.5?.04:.7):1):1;lamps[i]+=(f-lamps[i])*(still?0:.4);}
   const k=slice(t+257.5);if(s===3){const n=pieces(k);if(n!==shown||!$('count').textContent){shown=n;$('count').textContent=n===0?'Right now none of it crosses our space. It is still there.':n===1?'You see one piece. There is one.':`You see ${n} pieces. There is still only one.`;}}
   g.viewport(0,0,w,h);g.uniform2f(U.R,w,h);g.uniform1f(U.T,t);g.uniform1i(U.S,s);g.uniform2f(U.A,yaw,pit);g.uniform1f(U.D,dist*(innerWidth<innerHeight?1.25:1));g.uniform4fv(U.K,k.flat());g.uniform1fv(U.L,lamps);g.drawArrays(g.TRIANGLES,0,3);requestAnimationFrame(frame);};
  requestAnimationFrame(frame);}

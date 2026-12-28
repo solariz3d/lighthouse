@@ -833,3 +833,17 @@ test('WRITE: the cd-relative match still finds a read after a write in the same 
 
 test('WRITE: a quoted command that ran is still matched as it ran, its writes included', () => rowsAre('allow',
   [`node tool.js > ${AT}`, `git add ${AT}`, `touch ${AT}`, `rm -f ${AT}`, `mkdir -p ${AT}`].map((cmd) => ['`' + cmd + '`', cmd])));
+
+// ------------------------------------------------------------------ the way round (2026-12-28): in a lap the chair does not ring the librarian
+test('WAY ROUND: with a lap open the chair cannot ring the librarian, in light mode too; a pane, Harmonia, or no open lap pass', () => {
+  const repo = tmpDir(), tools = path.join(repo, 'consonance', 'tools');
+  fs.mkdirSync(tools, { recursive: true }); fs.mkdirSync(path.join(repo, 'exo_memory'));
+  const laps = (set) => fs.writeFileSync(path.join(tools, 'lap-open.js'), 'exports.openSet = () => (' + JSON.stringify(set) + ');');
+  const home = homeWith({ gates_mode: 'light', room_path: path.join(repo, 'exo_memory', 'BOOT.md'), machine_tag: 'L' });
+  const send = (target) => { const d = tmpDir(); return JSON.stringify(runGate(d, payloadOf(d, [USER('go')], { tool: INJECT, text: 'a figure is wrong', extra: { tool_input: { target, text: 'a figure is wrong', token: 'tok-1234' } } }), { USERPROFILE: home, HOME: home })); };
+  laps([{ id: 'L900' }]);
+  for (const to of ['LIB', 'lib', 'librarian']) assert.match(send(to), /WAY ROUND: L900 is open/, to);
+  for (const to of ['A', 'harmonia']) assert.doesNotMatch(send(to), /WAY ROUND/, to);
+  laps([]);
+  assert.doesNotMatch(send('LIB'), /WAY ROUND/);
+});

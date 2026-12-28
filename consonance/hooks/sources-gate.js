@@ -491,6 +491,23 @@ function readTurnEntries(transcriptPath) {
   } finally { fs.closeSync(fd); }
 }
 
+/* THE WAY ROUND (2026-12-28, exo_memory/loop/rule_the_chair_does_not_ring_the_librarian_2026-12-28.md): the user, the librarian, the chair, the panes,
+ * Harmonia, the librarian, the user. While a lap is open on this machine the chair's dispatch verb does not reach the librarian; news goes in Harmonia's
+ * order and comes round with the landing. Here because this gate reads every chair_inject on both machines. Refused in light mode too: it is no paperwork.
+ * set: lap-open.js's openSet. Returns the reason, or null. A ledger that cannot be read refuses nothing (fails open, as this file does). */
+function backwardHop(tool, target, set) {
+  if (tool !== DISPATCH_TOOL || !/^\s*lib(rarian)?\s*$/i.test(String(target == null ? '' : target))) return null;
+  const ids = (Array.isArray(set) ? set : []).map((r) => r && r.id).filter(Boolean);
+  if (!ids.length) return null;
+  return 'WAY ROUND: ' + ids.join(' and ') + ' is open, and in a lap the chair does not ring the librarian. NOT SENT. The way is: librarian, chair, panes, Harmonia, ' +
+    'librarian. Put this in Harmonia\'s order as a line "for him"; it comes round with the landing. If it cannot wait (his files, his machine, a wrong figure he ' +
+    'is acting on), say it to him once, in your own pane. Rule: exo_memory/loop/rule_the_chair_does_not_ring_the_librarian_2026-12-28.md';
+}
+function openLapsHere() {
+  const here = require('./here.js'), repo = path.dirname(path.dirname(here.text('room_path')));
+  const machine = (process.env.CONSONANCE_MACHINE || '').trim() || here.text('machine_tag') || undefined;
+  return require(path.join(repo, 'consonance', 'tools', 'lap-open.js')).openSet(repo, machine);
+}
 function emitDeny(reason) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }), () => process.exit(0));
   setTimeout(() => process.exit(0), 1000).unref();
@@ -513,6 +530,13 @@ function main() {
   const R = (x) => redactToken(x, token);
   const what = tool === DISPATCH_TOOL ? 'dispatch' : 'ring';
   if (!dir) return process.exit(0);   // no ledger, no deny: a deny that cannot be recorded could lose the pointer
+
+  if (tool === DISPATCH_TOOL) {
+    let why = null;
+    try { why = backwardHop(tool, payload.tool_input.target, openLapsHere()); }
+    catch (e) { record(dir, { seat, tool, ringSha, decision: 'way-round-unread', error: String(e && e.message || e).slice(0, 80) }); }
+    if (why && record(dir, { seat, tool, ringSha, decision: 'deny-way-round', target: 'LIB' })) return emitDeny(why);
+  }
 
   let calls;
   try { calls = turnCalls(readTurnEntries(payload.transcript_path), { toolUseId: payload.tool_use_id || null }); }
@@ -539,4 +563,4 @@ function main() {
 
 if (require.main === module) { try { main(); } catch (_) { process.exit(0); } }   // fail OPEN, without exception
 
-module.exports = { cdRelativeMatch, CD_WORDS, splitTop, cdTarget, shellCalls, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
+module.exports = { backwardHop, cdRelativeMatch, CD_WORDS, splitTop, cdTarget, shellCalls, DISPATCH_TOOL, redactToken, RING_TOOLS, LEDGER, SECRET_SHAPES, PRINTERS, METADATA, NON_OPENING, isPrompt, isNotificationOnly, parseSources, norm, tails, leadingWord, opensInSegment, turnCalls, itemMatches, lightMatch, gatesModeFrom, gatesMode, decide, readTurnEntries, scrub, GATES_REL, gatesDocFrom, gatesDoc };
