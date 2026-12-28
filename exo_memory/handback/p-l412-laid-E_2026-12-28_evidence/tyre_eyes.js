@@ -1,0 +1,5 @@
+// two places before the tyre packs, from a driver's seat: one on a climb, one on the flat
+const fs=require('fs'),O=process.argv[2],j=JSON.parse(fs.readFileSync(O+'/shapes.json')),b=fs.readFileSync(O+'/shapes.bin'),N=14,l=j.shapes.filter(s=>/tyrepack/.test(s.what.join())).flatMap(s=>Array.from({length:s.copies},(_,i)=>Array.from({length:N},(_,k)=>b.readFloatLE(4*(N*(s.first+i)+k)))));
+const by=(r)=>l.filter(q=>Math.hypot(q[0]-r[0],q[2]-r[2])<9).length,pick=(want)=>l.filter(r=>by(r)>=2).sort((p,q)=>Math.abs(Math.abs(p[13])-want)-Math.abs(Math.abs(q[13])-want))[0];
+const eye=(r,n)=>{const [x,y,z,a,B,c,d]=r,X=[1-2*(B*B+c*c),2*(a*c-B*d)],Z=[2*(a*c+B*d),1-2*(a*a+B*B)],f=(u,v,h)=>[x+X[0]*u-Z[0]*v,y+r[13]*u+h,z+X[1]*u-Z[1]*v].map(v=>v.toFixed(2)).join();return n+':'+f(-9,6,1.15)+' to '+f(2,0,0.4)};
+const steep=Math.max(...l.map(r=>Math.abs(r[13])));process.stderr.write(l.length+' packs, steepest '+steep.toFixed(3)+'\n');console.log([eye(pick(steep*0.8),'climb'),eye(pick(0.02),'flat')].join(';'));
