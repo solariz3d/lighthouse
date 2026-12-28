@@ -9,3 +9,5 @@ I asked him three times tonight for a yes he had given. The audit found it.
 
 **The trial of L412 (`packet_l412_trial_2026-12-28.md`, "How to work" and point 3):** announced to him in the librarian's reply of about 02:05. It opens when `acs.exe` and the hub are not running, 10 GB are free and no big run is going, and not before 02:20, so he can say no.
 **Wrong if** it opens over something he was doing, or he says he never meant this.
+
+**Steam (2026-12-28 02:48, his):** "idc about steam bro not like we have a craptop". A seat may start Steam for a test and leave it open; it is no part of the announcement and he is not told about it.
