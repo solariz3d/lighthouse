@@ -11,3 +11,4 @@ All local, none pushed, each may be left out by itself.
 - One red in `core-textures.test.js` ("the Export on the core page") is in main too: `node:fs` in `kn5write.js`, the fault Bravo says is mended on `b-d988`.
 - All three write under CHANGELOG "Fixed": the lines meet there.
 - **The idle-holder notice about slot 1 this morning was false:** the map's check was at work all the time (2,425 s of processor in 44 min). Git Bash starts `( ... ) &` parts under a parent that is gone, so the tree from the holder's pid does not reach them. Owed: a row in OWED.md.
+- 10:4x **NOT for this join: `lib-drivein`** (the black band on the drive-in's tyres). My first cause, the dark mark under the car, was wrong: the pictures show the band still there (`Z:/consonance/lib-1228/drivein/pair_tyre.jpg`). Next suspect, being tried: the place's sun-shadow sheet (`kit/shadow.js` `ground`, laid 4 cm over the sand).
