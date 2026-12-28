@@ -1,0 +1,63 @@
+{
+ "lap": "D986",
+ "base": {
+  "C:/Users/nname/Desktop/lighthouse": "160e2c02e4cbbe240ce208cdac2a5d5482a8d1f3"
+ },
+ "nodes": [
+  {
+   "id": "guard",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d986_guard_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d986-guard-B_2026-12-27.md",
+   "allow": [
+    "consonance/hooks/*.js",
+    "consonance/hooks/README.md",
+    "consonance/tools/*.js",
+    "consonance/tools/README.md",
+    "consonance/GATES.md",
+    "dev/shell/install.ps1",
+    "dev/shell/*.js",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/handback/**/*.txt",
+    "exo_memory/handback/**/*.json",
+    "exo_memory/map/B.md",
+    "exo_memory/pinned/B.md",
+    "exo_memory/loop/read_d986_guard_2026-12-27.md"
+   ],
+   "tests": []
+  },
+  {
+   "id": "stow",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_d986_stow_2026-12-27.md",
+   "handback": "exo_memory/handback/p-d986-stow-E_2026-12-27.md",
+   "allow": [
+    "consonance/tools/*.js",
+    "consonance/tools/*.ps1",
+    "consonance/tools/README.md",
+    "consonance/hooks/sessionstart-*.js",
+    "consonance/hooks/README.md",
+    "consonance/GATES.md",
+    "dev/shell/install.ps1",
+    "CHANGELOG.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/handback/**/*.txt",
+    "exo_memory/handback/**/*.json",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "exo_memory/loop/read_d986_stow_2026-12-27.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
