@@ -61,3 +61,7 @@ HIS: "its also not going hard enough into the outside banking, it needs to follo
 HIS: "as fun as this was and cool, i think we should scrap it and go for some more minimalistic but iconic at the same time"
 - The drawn intro stops here. `lib-ink` 1a25a560 stays as a branch, nothing deleted; it goes into no build. `lib-intro-side` (cars no longer see-through) is in the D988 join and stays there: the intro in that build needs it.
 - Next: the talk on a minimal one. My pitch to him: black, one line of light that is the banked road, one car through it once, the line becomes the name. NEXT: his word on it, before anything is made.
+
+## 11:39, what people should remember from it
+HIS, to "the car, or the name?": "the smoke"
+- Said back to him: black; one car slides through once, seen only by its flame; its tyre smoke fills the picture, the name shows in it, and it clears onto the hub. Asked: real-looking smoke or drawn (my view: real). NEXT: his word, then a first film.
