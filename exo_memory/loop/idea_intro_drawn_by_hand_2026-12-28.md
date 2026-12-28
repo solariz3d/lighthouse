@@ -76,3 +76,8 @@ HIS: "the real t-180s, and they could be random bunch of them every time"
 - **Made:** `Z:/consonance/smoke-1228/scene.py` (Blender: `b.sh <name> bake|render`), `cars.cjs` (reads the installed cars, writes shapes to scratch only). Small simulation, 110 cells along: `t3`. Large one, 256: `big`, in heavy-run's line behind the landing's tests at 11:46.
 - **Looked at:** stills `Z:/consonance/smoke-1228/page/`; a rough film rendering there at 11:51 (`rough.mp4`).
 - **Known:** the small one is soft up close; once the smoke reaches the camera it goes flat grey; the name in the smoke and the clearing onto the hub are not begun.
+
+## 11:53 to 11:55, every car, and the sound
+HIS: "wait, add ALL THE T-180S, START WITH THE PROTOS, THEN ALL OF THE T-180S COME IN BEHIND IMAGINEEEEEEEEEE"; "IMAGINE THE SOUND IF WE DID IT RIGHT"; "whatcha ma call it the doppler effect or whatever, every t-180s engine noise and turbines mixing together throughout the soundscape"
+- **Replaces** the bunch of five: three protos first, then fourteen T-180s, none touching (`scene.py all=17 step=6.2`). First tiny look: the pack is lost in the smoke; the camera has to look up the road at them.
+- **Sound:** each car its own source on its own path from the same simulation: engine and turbine apart, true Doppler and distance.
