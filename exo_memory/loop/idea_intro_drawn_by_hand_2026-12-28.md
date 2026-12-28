@@ -19,3 +19,9 @@ HIS: "yes sort of like that! but it has to be for every car and random how it wa
 - **Looked at on six of his fourteen cars,** film `Z:/consonance/lib-1228/sketch/page/day.mp4`. The other eight not.
 - **Random:** `keep.js` `pick()` is not touched: one of his cars by chance, never the one shown last.
 - **Left:** the black lines across the tar are heavy where one passes close; the fire starts at one place in the middle whatever the car's own exhausts are; tones may still want to be softer (his word).
+
+## 11:07, a good base; the cars were hollow
+HIS: "the drawings look like a good base to work off of, but some of the cars when back facing straight is like transparent in the artifact"
+- **Cause:** not the colours: the outside of the body was left out and the inside drawn. Mended on `lib-ink` ad47da72 and, for the real intro, `lib-intro-side` 7d26ca1a.
+- **Looked at:** all fourteen of his cars, from behind and from the side (`Z:/consonance/lib-1228/sketch/all74.png`, `all60.png`).
+- **Left:** the flame comes from the middle whatever the car's exhausts; the black lines over the road are heavy up close; a loose smoke ball at times.

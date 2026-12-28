@@ -12,3 +12,9 @@ All local, none pushed, each may be left out by itself.
 - All three write under CHANGELOG "Fixed": the lines meet there.
 - **The idle-holder notice about slot 1 this morning was false:** the map's check was at work all the time (2,425 s of processor in 44 min). Git Bash starts `( ... ) &` parts under a parent that is gone, so the tree from the holder's pid does not reach them. Owed: a row in OWED.md.
 - 10:4x **NOT for this join: `lib-drivein`** (the black band on the drive-in's tyres). My first cause, the dark mark under the car, was wrong: the pictures show the band still there (`Z:/consonance/lib-1228/drivein/pair_tyre.jpg`). Next suspect, being tried: the place's sun-shadow sheet (`kit/shadow.js` `ground`, laid 4 cm over the sand).
+
+## 11:1x, a fourth branch for the join: `lib-intro-side` 7d26ca1a (on Bravo's `b-d988-hub` 00ded44f)
+- **What:** the intro left out the OUTSIDE of the car and drew its inside (`app/home/intro/scene.js`, `cullFace` the wrong way round). The keeper saw it in the drawn test. It is in the installed hub too.
+- **One line, that file only.** Looked at before and after with two of his cars: `Z:/consonance/lib-1228/sketch/sides.png`, top two rows. No test run.
+- **To look at on the joined build:** a white car now shows more white, so it glows more under the intro's light than before.
+- `lib-ink` (the drawn intro) is NOT for this join.
