@@ -5,7 +5,7 @@ INQUIRY: the world in his game in a folder of 5 GB or less, nothing worse to the
 TIER: prove it (geometry, export, push) — seen at once: no; cheap to undo: yes
 SPLIT: the six are done when this starts: Alpha the land and the strip, Bravo what a car hits, Oscar the pictures, Charlie every shape once, Papa the writer, Echo the laying in
 
-**Begin when the app's ring for L412 comes** (it names only Echo's last piece; the other five were green before it). There is one join in this lap and it is yours.
+**Begin when the app's ring for L412 comes** (it names Papa's and Echo's pieces; Alpha, Bravo and Oscar were green before it, Charlie's is below). There is one join in this lap and it is yours.
 
 ## His words
 - 28 December, 00:26: "how can we optimize the size of the map to be smaller, it reminds me of like, the helldivers 2 optimization black magic update that made it go from like 100+gb to under 25. we need to figure that type of thing out, the maps should be no larger than 5gb??"
@@ -20,7 +20,7 @@ READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/change_l412_harmonia_joins
 | `p-l412-writer` | p-l412-writer-P | the one command; it says its memory and its time |
 | `a-l412-land` **db55faec**, not 1f7ac983 | p-l412-land-A | two lines in `worldwrite.js`, Papa's file |
 | `b-l412-hit` | p-l412-hit-B | |
-| `c-l412-shapes` | p-l412-shapes-C | Echo's branch has it in already |
+| `c-l412-shapes` **09e939d3** | p-l412-shapes-C | **lands, though its hand-on went red:** the one red was scope, `app/home/world/kit/pack.js`, a line my list had not allowed. I read it and accept it. Echo has the older 1f68cfdf in: take this head |
 | `e-l412-laid` | p-l412-laid-E | also puts the near plants back, which the game hides today |
 | `o-l412-pictures` 18c46690 | p-l412-pictures-O | one step more, after the writers and before the packing |
 
@@ -42,7 +42,7 @@ Heads without a number: the one in the hand-back, read when you begin. Papa's br
 The old world, `C:/consonance-scratch/lib-world-1228/t180b_world_look`, is read only. One whole write at a time, through `heavy-run.js`, BelowNormal, with `--gb` as Papa's hand-back says; none while his hub or his game is open. Assetto is not opened.
 
 ## Reds, tests, push
-I accept no red by name today. A red stops its own branch; the rest lands and you say so. The tests of what changed, once; no full suite, for this is no release; the credential scan. Then push T-180 main, and lighthouse main, which carries tonight's papers unpushed: look for the film project's name first. Never `backup/pre-redact-73e1429`, nor fb68932f, 028f7e0a, 121104df, 5c7e0c68, d306fc84.
+I accept one red by name: Charlie's scope, `pack.js` (04:49). No other. A red stops its own branch; the rest lands and you say so. The tests of what changed, once; no full suite, for this is no release; the credential scan. Then push T-180 main, and lighthouse main, which carries tonight's papers unpushed: look for the film project's name first. Never `backup/pre-redact-73e1429`, nor fb68932f, 028f7e0a, 121104df, 5c7e0c68, d306fc84.
 
 ## Hand-back
 `exo_memory/handback/p-l412-landing-R_2026-12-28.md`, headed ASSETTO: both figures, before and after, on the first line; the folder's path; the pictures; what is not the same.

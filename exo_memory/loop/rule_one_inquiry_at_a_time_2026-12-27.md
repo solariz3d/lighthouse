@@ -27,4 +27,5 @@ What runs now outside 1 ends at its next commit, writes where it stands, and sto
 - the room, no inquiry yet: the hook `carrier-drift-watch.js` was seen at 1.8 GB of memory at a turn end of the librarian (01:34 on 12-28, L; two more node runs of 1.6 GB at 01:26 not looked up). It runs at every seat: read why it needs that.
 - the frame rates, after the small world: in the game a written model marked "near, up to 30 m" was still the near one at 60 m (Echo, 03:40, on L): our distances are stretched there by 2 or more, why is not known. So more triangles are drawn far off than we planned.
 - the frame rates: L's NVIDIA driver holds every program at 238 a second (its own Max Frame Rate, read, not changed). A timing on L reads the ms, not the rate.
+- 2: `app/home/world/kit/pack.js` now keeps, in the hub too, a list of what was joined (Charlie, 09e939d3); the world's writer needs it, the hub does not. Weigh the hub's memory with and without it.
 **Wrong if** two inquiries are open at once, or he gets word of a small part by itself.

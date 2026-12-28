@@ -6,6 +6,61 @@
  },
  "nodes": [
   {
+   "id": "writer",
+   "pane": "P",
+   "packet": "exo_memory/loop/packet_l412_writer_2026-12-28.md",
+   "handback": "exo_memory/handback/p-l412-writer-P_2026-12-28.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.mjs",
+    "src/**/*.cjs",
+    "src/**/*.json",
+    "src/**/*.lua",
+    "src/**/*.ini",
+    "src/**/*.txt",
+    "src/**/*.dds",
+    "src/**/*.png",
+    "src/**/*.jpg",
+    "src/**/*.kn5",
+    "tools/**/*.js",
+    "tools/**/*.mjs",
+    "tools/**/*.cjs",
+    "tools/**/*.json",
+    "tools/**/*.lua",
+    "tools/**/*.ini",
+    "tools/**/*.txt",
+    "tools/**/*.dds",
+    "tools/**/*.png",
+    "tools/**/*.jpg",
+    "tools/**/*.kn5",
+    "test/**/*.js",
+    "test/**/*.mjs",
+    "test/**/*.cjs",
+    "test/**/*.json",
+    "test/**/*.lua",
+    "test/**/*.ini",
+    "test/**/*.txt",
+    "test/**/*.dds",
+    "test/**/*.png",
+    "test/**/*.jpg",
+    "test/**/*.kn5",
+    "MAP.md",
+    "CHANGELOG.md",
+    "README.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/P.md",
+    "exo_memory/pinned/P.md",
+    "consonance/benches/**/*.js",
+    "consonance/benches/**/*.cjs",
+    "consonance/benches/**/*.mjs",
+    "consonance/benches/**/*.json",
+    "consonance/benches/**/*.lua",
+    "consonance/benches/**/*.html",
+    "app/home/world/kit/pack.js"
+   ],
+   "tests": []
+  },
+  {
    "id": "laid",
    "pane": "E",
    "packet": "exo_memory/loop/packet_l412_laid_2026-12-28.md",
@@ -55,12 +110,27 @@
     "consonance/benches/**/*.mjs",
     "consonance/benches/**/*.json",
     "consonance/benches/**/*.lua",
-    "consonance/benches/**/*.html"
+    "consonance/benches/**/*.html",
+    "app/home/world/kit/pack.js",
+    "exo_memory/handback/p-l412-trial-E_2026-12-28_evidence/*"
    ],
    "tests": []
   }
  ],
- "edges": [],
+ "edges": [
+  {
+   "from": "writer",
+   "to": "laid",
+   "gates": [
+    "lap",
+    "digest",
+    "private",
+    "scope",
+    "map",
+    "verdict"
+   ]
+  }
+ ],
  "land_gates": [
   "lap",
   "digest",
