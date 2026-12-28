@@ -21,3 +21,7 @@ The hub from close by, outside:
 **Look at them:** all 24 as short clips on one page, on real cars, BEFORE they go in; he crosses out what he does not like.
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** he says "too close" again, or cannot tell two of them apart, or any one of them calls in a place of the map the hub does not show.
+
+**HIS, 07:16:** "also i had an idea, for some of the idle shots of the cars, i wonder could we fiddle with like, the lenses used, creating the effect of different fov and like whats the word, focal ranges? idk"
+- The word is FOCAL LENGTH. Read in the hub's code: seven of today's car shots seen, all at 28 to 40 mm, and a shot keeps one lens from start to end (`idleplace.js`:87). The list above already goes from 28 to 135.
+- **New from him, to be added to the 24:** the lens CHANGES in the shot: (a) the camera draws back while the lens grows longer, the car stays the same size and the hall swells or shrinks behind it (the dolly zoom); (b) the focus goes from the near wheel to the car behind; (c) a shallow focus, the hall soft behind a sharp car. (a) costs the card nothing: `poseOf` reads one lens now, it would read two and go between. (b) and (c) need blur: measured first, as above.
