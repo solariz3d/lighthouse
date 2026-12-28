@@ -33,6 +33,7 @@ Plan only. Nothing built or run. It gathers and updates December's two papers, w
    | fast | him: his own usual gap to perfect | about 88.5 |
    | amateur | about 10 % slower than him | about 97 |
    | easy | about 20 % slower, clean, and it recovers | about 106 |
+   - **These times are the old car's.** The new one has about half the engine, so all four move once he has driven it; the shares stay.
    - Perfect there is 87.861 s at the slowest: his own best sectors put together (`handback/p-d706-envelope-P_2026-12-07.md`). A better line makes it less, and speed racer goes down with it.
    - The slider runs evenly in lap time; each name sits where its time falls (P's proposal, taken).
 3. **What the slider turns is how much of the car's grip the driver dares to use**, not its speed. An easy car goes flat out on the straights like anyone, brakes earlier and goes round slower. It is how the trade does it: skill multiplies "the actual available grip in calculations of cornering speed and braking distances" (Tomlinson and Melder, Game AI Pro ch. 38 §38.4, as read by A). Never under the speed that holds the car on the road.
@@ -46,6 +47,7 @@ Plan only. Nothing built or run. It gathers and updates December's two papers, w
    - **the hub offers a level from your own clean laps** against the track's perfect lap, before the race and never during it. iRacing's Adaptive AI has the same aim ("one racer's Low might be another racer's Medium"); its page does not say how it works.
 
 ## The order, one change at a time
+0. **The new car's real push** in place of its flat 20,000 N, about twice his car's at 460 km/h (`our_driver_how_it_works`, last part). Until then no lap of it is a fair one.
 1. The wheels feel the bank past 4 g, never more than the real tyre, with the speeds asked worked out again (`our_driver_how_it_works`, "To try"). Centrifuge first.
 2. The perfect lap by his height rule.
 3. **The top level first: under his lap on Thunderhead, inside the limits.** His order of 12-03: get it past him, then make the difficulty.

@@ -75,3 +75,13 @@ Its own wheel law says how far the wheels must be turned for a given pull, and w
 - The new car asks first whether a car is the AI's; only a player's car runs a steering controller (`script.lua`:217-240 of the built car). Ours works its wheels itself, so the setting does nothing to it.
 - In kind it is nearest to Modern: its steering asks for a body angle, as Modern's stick does; Classic's asks for a turn rate (`research/t180_v013_against_the_builder_2026-12-25/06_controls_setups_csp.md` 2.3).
 - What it is measured by is Classic: his laps are from the old car, before there was a choice. His rule stands: "we will make it after the classic config" (brief :391). So Classic's limits are the fair ones for the top level, and his new laps should be driven on Classic.
+
+## The power cut has not reached our driver (from his 05:47, checked in the files)
+HIS, from driving: the classic cars are the same car with much less power; what feels different is the new CSP's tyres and suspension.
+- **The files agree on most of it** (`research/t180_v013_against_the_builder_2026-12-25/02_car_numbers.md`): mass, T-180 tyres, wings, brakes, gears, default springs and damping are the same; the Mach 6 kept its size. Its engine lost about 56 % of its torque with the boost counted (sum, not driven).
+- **CSP:** by default 0.3 gives each T-180 tyre extra contact points at its sides, and finds the road under a tyre in a new way (same folder, `07_csp_pairings.md` D.2; read from its settings and change log, not measured).
+- **Three things did change in the car besides power:** the pull to the road (150 for 200, but it reaches 2.0 m and not 0.9), the jump jacks' law, a stronger burner. The final drive a hair.
+- **Ours has none of the cut.** It never uses the engine: 5,000 N a wheel at full gas, at any speed (`t180_driver.lua`:131), 20,000 N in all, its jet on top. The real new Mach 6 with foot down and no burner, jet included, is about 8,950 N at 460 km/h, the old one 16,300 (sums, 02 "Drive force by speed"). So ours pushes more than twice what his car does there. About equal at 100 km/h.
+- **So:** it must be given the new car's real push, by speed, before any lap of it is called fair. It will be slower on the straights, and will come to the corners slower, where its wheels are weak.
+- Its tyres are switched off and replaced by its own (`script_opponent.lua`:477), so CSP's new tyres do not change its grip.
+**Wrong if** the game's own record of a full-gas run shows his new car pushing near 20,000 N at 460 km/h without the burner.
