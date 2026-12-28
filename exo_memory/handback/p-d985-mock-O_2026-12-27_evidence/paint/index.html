@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="hub">
+<head>
+<meta charset="utf-8"><title>Paint</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="app/lib/tokens.css"><link rel="stylesheet" href="app/lib/fonts/fonts.css"><link rel="stylesheet" href="app/lib/chrome.css"><link rel="stylesheet" href="app/home/home.css"><link rel="stylesheet" href="app/home/drive/drive.css"><link rel="stylesheet" href="app/themes/hub.css"><link rel="stylesheet" href="paint.css">
+</head>
+<body data-tab="drive" data-mode="hub">
+<header>
+  <button id="hub-slab" type="button" aria-label="Back to the T-180 HUB">HUB</button>
+  <h1><span class="wm-name">T-180</span> <span class="wm-rest">HUB</span></h1>
+  <nav class="tabs up" role="tablist" aria-label="the hub"><button class="tab" role="tab" aria-selected="true">Drive</button><button class="tab" role="tab">Media</button><button class="tab" role="tab">Content</button><button class="tab" role="tab">Settings</button><span class="gap"></span><button class="tab" role="tab">Build</button><button class="tab" role="tab" id="go-paint">Paint</button><button class="tab" role="tab">Textures</button></nav>
+  <div class="p-top"><span class="disp p-name" id="p-name"></span><span class="dim" id="p-state" role="status"></span></div>
+  <div class="p-acts"><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button><button id="save">Save</button></div>
+</header>
+<main id="stage">
+  <canvas id="view" aria-label="your car on its table"></canvas>
+  <svg id="over" aria-hidden="true"></svg>
+  <div class="dm" id="drive-mode">
+    <section class="dm-panel dm-pick up" style="--k:0">
+      <div class="dm-obj"><div class="lab">Car</div><span class="disp dm-name" id="car-name"></span>
+        <div class="dm-row"><div class="picker"><span>Skin</span><select id="skins" aria-label="skin"></select></div><button id="other-car">Other car</button></div><span class="dm-meta" id="car-meta"></span></div>
+      <div class="dm-obj"><div class="lab">Track</div><span class="disp dm-name">The race circuit</span></div>
+    </section>
+    <section class="dm-panel dm-session up" style="--k:1"><div class="modes"><button class="mode" aria-pressed="true">Practice</button><button class="mode">Hotlap</button><button class="mode">Race</button><button class="mode">Drift</button></div></section>
+    <section class="dm-panel dm-cond up" style="--k:2"><div style="padding:10px 14px"><span class="lab">Time</span> &nbsp;12:00 &nbsp; <span class="lab">Weather</span> &nbsp;Clear</div></section>
+    <section class="dm-panel dm-go go up" style="--k:3"><div class="checker"></div><button id="drive"><span class="disp">DRIVE</span></button></section>
+  </div>
+  <div id="paint-mode" aria-label="Paint">
+    <nav id="tools" aria-label="tools"></nav>
+    <div id="layers" aria-label="layers, the top one is on top"></div>
+    <div id="foot"><p id="say" role="status"></p><div id="strip"></div></div>
+  </div>
+  <div id="ghost" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2 L3 23 L8.6 18 L12.4 27 L16.4 25.2 L12.7 16.6 L20 16 Z" fill="#fff" stroke="#0f1222" stroke-width="1.6"/></svg><i></i></div>
+  <p id="caption" role="status"></p>
+  <button id="replay">Show it again</button>
+</main>
+<input type="file" id="file" accept="image/png,image/jpeg" hidden>
+<script src="numbers.js"></script><script src="pictures.js"></script><script src="car-one.js"></script><script src="car-two.js"></script>
+<script src="gl.js"></script><script src="designs.js"></script><script src="paint.js"></script><script src="tour.js"></script>
+</body></html>

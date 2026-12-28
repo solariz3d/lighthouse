@@ -39,3 +39,11 @@ test('a step that cannot be done is named and ends in 1; one that makes no sense
   const r = await go({ steps: 'click #nowhere; shot page' }); assert.equal(r.exit, 1); assert.match(r.said, /click #nowhere/); assert.deepEqual(r.files, []);
   assert.throws(() => stepsOf('jump high'), /no "jump"/); assert.throws(() => stepsOf('click a'), /nothing would come out/); assert.throws(() => sizesOf('big'), /sizes/);
 });
+test('a-skin-saved: only into a folder marked as a stand-in, never over a skin that is there, and it is kept to be opened again', () => {
+  const { skinsOf } = require('./skins.js'), game = path.join(dir, 'stand'), car = path.join(game, 'content', 'cars', 'a'), old = path.join(car, 'skins', 'old'); fs.mkdirSync(old, { recursive: true }); fs.writeFileSync(path.join(old, 'glove.dds'), 'g');
+  assert.throws(() => skinsOf(game), /not a stand-in/); fs.writeFileSync(path.join(game, 'STANDIN'), ''); const ask = skinsOf(game), j = (o) => Buffer.from(JSON.stringify(o));
+  const save = (folder, dir = car, name = 'skin/body.dds') => { const h = j({ dir, folder, from: 'old', files: [{ path: name, len: 3 }, { path: 'kept/layers', len: 2 }] }), n = Buffer.alloc(4); n.writeUInt32LE(h.length); return ask('skin_save', Buffer.concat([n, h, Buffer.from('dxtLL')])); };
+  save('mine'); assert.deepEqual(fs.readdirSync(path.join(car, 'skins', 'mine')).sort(), ['body.dds', 'glove.dds']); assert.equal(String(ask('skin_layers', j({ car, folder: 'mine' }))), 'LL'); assert.deepEqual(ask('skin_kept', j({ car })), [{ folder: 'mine', there: true }]);
+  assert.throws(() => save('mine'), /already/); assert.throws(() => save('old'), /already/); assert.deepEqual(fs.readdirSync(old), ['glove.dds']);
+  assert.throws(() => save('..')); const out = path.join(dir, 'elsewhere'); fs.mkdirSync(out); assert.throws(() => save('x', out), /not a car/); assert.deepEqual(fs.readdirSync(out), []);
+});
