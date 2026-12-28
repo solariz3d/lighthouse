@@ -6,7 +6,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - After a restart, re-read .chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates.
 - **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
-- His game pauses no work, but while acs.exe runs: no hidden hub, browser or Blender, nothing over 3 GB. Take no frame-time figure while it runs, and never close it. G: is read-only. Worktrees under C:\consonance-scratch; on D all else to Z:/consonance/<letter>-<lap>.
+- While his game runs: the light-work rule below, no frame-time figure, and never close it. G: is read-only. Worktrees under C:\consonance-scratch; on D all else to Z:/consonance/<letter>-<lap>.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
 - This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
 
@@ -23,23 +23,26 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
-- **An allow list holds** the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
+- **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
-- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). **His builder or hub open stops nothing (his 12-26 11:31): only a timing waits, and an install over the open program. Assetto running: the light-work rule below.**
+- **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). His builder or hub open: only a timing and an install over it wait, and on L what its memory leaves no room for.
+- The graph file is `graph_<lap>.json`, no other name. Never tell him what is in his game without looking in the folder.
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-28 00:1x, D closed
-- **D980 and D982 to D987 are LANDED and pushed:** T-180 main 77b2557a, driver main 3fd4933. No graph runs, nobody holds a packet.
-- **HIS WORD 12-27 22:47 and 23:30:** no new work on D; all landed, handed off and pushed, then LIB turns the PC off. He works on L from 12-28 midnight. **What comes next, and who knows it: `loop/handoff_chair_2026-12-27-D.md`,** beside the librarian's of the same date.
-- **First inquiry after it: the hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder. The flight bench flew with an idle shot most likely running: its figures of 12-27 answer nothing.
-- **A hub build's packet names his own use first:** open it cold with his cars, fly, build. We had timed opening, turning and idling; he saw the stutter in 30 s.
-- **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** D984's is in since 12-27 22:19. Opponents only on tracks made for them, never our world (his 17:16).
-- **Our driver:** Assetto for a test is announced to him by LIB, not asked (his 12-04, 12-05). Next piece in the handoff. **Then the lighter world** (map_lighter_world).
-- D986: the delete guard is live on both. `app/home/intro/**` is LIB's.
+## State, 12-28 07:1x, L
+- **L412, the smaller map (Assetto):** both mains pushed 07:05 (T-180 0aea6d24, lighthouse b306c6ea). 15.34 -> 7.19 GB; on the drive 15.25 -> 3.47. LIB laid it into his game on L at 06:46; the old one is kept in `C:/consonance-scratch/lib-world-1228/game_before_l412`. **NOT checked:** put-back (eleven files with faces unmatched, its sums never reached), drawn against hit, six pictures, no drive, no loading time. Harmonia does them when his hub is closed; `handback/p-l412-landing-R_2026-12-28.md` has the last word. Then L412 closes and heavy slots on L go back to 3.
+- **D has the code, not the map:** `tools/world-make.cjs` makes it. A change in the writer's code wipes its finished parts (`moved`); solartower, cliffs, drift_hall and well read differently at every start, why is open.
+- **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
+- **What comes next:** `loop/handoff_lighthouse_2026-12-28-L.md`: the hub, by the talk first, nothing ordered before his go; the full map timed in Assetto, base and with CSP effects (LIB's).
+- **The hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder.
+- **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
+- **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
+- **Our driver:** Assetto for a test is announced to him by LIB, not asked (his 12-04, 12-05). Next piece in the handoff.
+- `app/home/intro/**` is LIB's.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
-- **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
+- **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on** (loop/change_light_work_while_he_drives_2026-12-26.md).
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
 - **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. 5c7e0c68 and d306fc84 (his app now) are on it: private page only.
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
@@ -52,10 +55,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
 ## Waiting on his word (not routed)
-- FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
+- FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).
 - worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
 - backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
 - D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.
-- D733 parked at his order, with recall pass 3, the two merges, lap 6's checks. D724 leftovers. The librarian's E §3(a), §3(b); D's 53 JS reds of 12-14.
+- D733 parked at his order, with recall pass 3, the two merges, lap 6's checks. The librarian's E §3(a), §3(b); D's 53 JS reds of 12-14.
 - Slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files, all deletes and worktree cleanup.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.
