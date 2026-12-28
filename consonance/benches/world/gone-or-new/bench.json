@@ -1,0 +1,25 @@
+{
+  "use_when": "A world was written for Assetto Corsa again: which things does it draw no longer, and which are new, by name and place?",
+  "words": [
+    "what one written world has that another lacks, by name",
+    "is anything missing in the map that was written again",
+    "a building or a tree gone from an exported track",
+    "compare what two track folders draw, wherever it is kept",
+    "what is new in the map against the old one"
+  ],
+  "inputs": {
+    "old": { "what": "the track folder from before; it is only read", "required": true, "like": "folder" },
+    "new": { "what": "the track folder that is asked about; it is only read", "required": true, "like": "folder" },
+    "cell": { "what": "metres of a cube: what stands less than one to two of them from something else that is drawn is not told of", "default": "1" },
+    "but": { "what": "a pattern of files that are not asked (what is only hit; the land, which two-grounds holds)", "default": "^(ground|land_|pictures)" },
+    "least": { "what": "cubes from which on a kind of thing is printed; all are in the file", "default": "5" },
+    "jobs": { "what": "threads at once, up to 2 GB each and 512 MB for all", "default": "4" },
+    "rows": { "what": "how many of each list are printed", "default": "40" }
+  },
+  "out": "gone-or-new.json in the results folder, and the same in short on the screen: two lists, by file and material (or by the name in the list of shapes), how many cubes, and where the most of them are.",
+  "reset": "Nothing is left: the folders are only read, and the station is not written.",
+  "variations": [
+    { "id": "again", "what": "a whole map beside the one before it", "set": { "cell": "1" }, "job": "p-d989-write-B_2026-12-28.md (the one whole write)" },
+    { "id": "fine", "what": "small things too, in some of the files", "set": { "cell": "0.3" }, "job": "p-d989-write-B_2026-12-28.md (what a metre does not show)" }
+  ]
+}
