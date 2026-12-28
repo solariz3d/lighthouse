@@ -2,7 +2,7 @@
 
 LAP: D765 — the hub in under 4 GB (graph D989)
 INQUIRY: the hub opens every time, lighter and even, and the map in Assetto is made whole; small finds go on its list, nobody is rung for them
-TIER: check it — seen at once: yes; cheap to undo: yes
+TIER: prove it (stored data: how the desert is kept on his PC's disk; shapes emptied in memory) — seen at once: no; cheap to undo: no
 SPLIT: Echo the hub that opens without its world, then the first minute, then the map timed in the game; Alpha the monument and the aqueduct in the game, then the memory; Bravo the roads and the gate in the game, then the one write of the map; Charlie the lacking looks, then the hub that lays the map in; Oscar and Papa rest; Harmonia the one join, the one hub build and the map in his game
 
 ## His words
@@ -29,6 +29,13 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d988-landin
 - Runs hidden, muted, BelowNormal, in the line of `C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js`, never waiting in a loop of your own; one that opens a hub says `--on C:/consonance-scratch/one-hidden-hub`. Every run by the clock has a time limit, and you look at it before the limit. While `acs.exe` runs: no hidden hub, browser or Blender, nothing over 3 GB; code goes on.
 - One look, at the view he will have. A bench that nearly fits is widened, no loose script. Push nothing. T-180 is public: no lap ids, room paths or his words in code or commits, no car of another author, and nothing from a branch with his songs (`…NEVER-PUSH`).
 - You may refuse or change this brief: say why, with what you saw. What is not right is taken out and named; it does not hold up the join. Aim: an hour and a half.
+
+## Amended by the chair, 14:0x, at Alpha's word
+The piece now changes what is kept on his disk and reads it back as the eye comes near. **One run of the touched test files, and three hidden openings:** the count, a flight that looks for an emptied shape being drawn, the pictures. All in the queue, each with its time limit.
+- The case that must be shown: the store cannot be written, or a part cannot be read back when it is asked for. The roadside still comes, without a fault and without a hole.
+- What an older hub left on the disk is not read as the new form, and a second opening reads what the first one kept.
+- A red from the tests is mended or named; the files that were changed for it are run again, not all twenty.
+- `outside/desert.js` is Echo's at the same time: the line there is agreed on the board.
 
 ## Hand-back
 `exo_memory/handback/p-d989-memory-A_2026-12-28.md` in your records checkout, headed HUB, ten lines at most: `VERDICT:` first (GREEN means the branch can be joined); one line for him; the figures with their commands; pictures' paths; branch and commit; what a later piece must know; which test files the landing should run; what is weakest. Changelog and MAP.md lines are in the branch.
