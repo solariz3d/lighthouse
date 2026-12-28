@@ -28,6 +28,12 @@ Heads without a number: the one in the hand-back, read when you begin. Papa's br
 
 **The order of the steps** (Echo, 03:53): write, then lay the shapes in, then Oscar's pictures, then the packing. Oscar's step copies only the models the game's list names, so the other way round the shapes are left behind.
 **Charlie held** the plants, the farms and some places one by one against the old world; the rest is asked here, once, on your whole folder, by the one command in p-l412-shapes-C. A place that is red is left out of the shapes, not the whole piece.
+**Changed at 05:2x, after Papa's and Echo's hand-backs:**
+- Laying in, Oscar's pictures and the packing run **inside Papa's one command** (p-l412-writer-P, 1); none of them by hand. For his `<new folder for the paint>` take a new one, not today's paint.
+- **The tyre packs, 484 MB, first.** Echo mends `worldshapes.js` and writes the circuit alone while you join (p-l412-laid-E, "The tyres"). Join the six and run their tests now; **start the whole write only when I have rung you with Echo's head, or with "left out".** Take that head in place of 5a5a6bbb. The slot is Echo's until then.
+- Pictures: the bench `kn5-picture` from `e-l412-rec` 7443e3a68, or what the script stands is missing in them.
+- 18 GB must be free when the write starts. At 05:17 it was 12.6 with nothing of ours in the slot. Free it from our own side; nothing of his is closed. If it stays under, ring me with the figure.
+
 **He feels one change:** leaves no longer stop a car (p-l412-hit-B, 4). It stands in your list of what is not the same.
 
 ## What must come out
