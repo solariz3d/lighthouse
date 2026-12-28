@@ -8,6 +8,18 @@
 
 **HIS, 2026-12-28 03:12, of the graphics profiles:** "on my pc, i should still get 360 frames or close, solid above 300+ fps everywhere, then on my laptop, aiming 200-240 fps stable for the CSP profile is still needed, document this so we never lose it"
 
+## Two figures, always both
+**HIS, 2026-12-28 03:14:** "so to reiterate, there is the performance of our map in assetto with how it is now, with my own CSP settings i have, which is minimal, so there is the base performance, than the enhanced csp performance, we need the enhanced csp performance to be the end goal metric, we could get the base map performance, how the map is now with greater csp features to run good, but then if we add the csp features and then it tanks, we need to figure that out"
+
+1. **Base:** the full map with his own settings, which are few. It says what the map costs.
+2. **Enhanced:** the same places and car with the profile's effects on. **This one is the goal in the table above.** Only it says done.
+
+- Told together, for the same places on the same machine; the difference is what the effects cost, in ms. A good base alone is never told as reached.
+- The base must be well under the frame time in the table, for the effects need room: on his PC 2.8 ms holds both. How much room is measured, effect by effect, on the finished light map.
+- **If the effects bring it down,** the cause is found first: which effect, at which place, and what of our map makes it dear (each redraws or reads the whole picture, so many small pieces, see-through leaves and lights may cost twice). Then the map is mended for it, then the effect set lower, and only last left out.
+- **Where the base stood:** his first drive on his PC, 12-26, "like 144-200", no hitches (`research/assetto_smooth_frames_what_we_know_2026-12-26.md:3`), on a heavier map than the one being made. Not measured on the laptop with the full map.
+- **A figure at the screen's own rate says nothing of the room left:** L's screen is 240 Hz, and tonight's trial read 238 at nearly every stop. Read the ms of processor and card, or take the cap off.
+
 - **With the effects on.** The figure counts with the patch's profile worn, not with the effects off.
 - **"Everywhere" and "stable":** the heaviest place on the map decides, not the average; so a measuring names its worst place and its slowest frames (the 95th and 99th of a hundred), never the mean alone.
 - **Neither side is paid with the other:** an effect that is hardly seen and costs frames goes; what he sees is not made worse for frames either (12-15: "the absolute best perfomance possible while also retaining max quality"; 12-28 03:11: "finding the middle between the best possible graphics, and the fastest possible frames").
