@@ -260,6 +260,8 @@ his process list or his disk is ours to clean, and he should never be the one to
    Why: shared files are how in-flight work got captured in commits about other work (the baton record, 2026-09-02).
 4. Permission to refuse. Say plainly that the answer may be "this is wrong" or "do not build this".
    Why: a brief that cannot come back negative is a brief for a rubber stamp.
+   A piece that is drawn, in the hub or in Assetto Corsa, carries the frame rates it must hold, copied from `exo_memory/loop/goal_frame_rates.md`
+   (ruled 2026-12-28: each machine its own, the worst place counts, with the effects on). Why: kept in one seat's notes, they reached no packet.
 5. The craft that fits: Bravo inside work, Charlie what is seen, Alpha how it moves and answers, Echo speed and stability
    (`exo_memory/loop/crafts_four_builders_2026-12-25.md`). It took the place of the dossier row, which no packet had named since 12-14.
 6. An ask for the map line. The packet's hand-back leg asks the pane for one line in its own `exo_memory/map/<letter>.md`

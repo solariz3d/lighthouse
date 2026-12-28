@@ -16,7 +16,7 @@ Not started. It waits for the light world and the light hub; the profiles are ju
 - **Every effect earns its place:** what it adds to the eye against the ms it takes, measured one at a time. One that costs and is hardly seen is in none of them, the top one included. No profile is "everything on".
 - **An effect is tried at each of its steps,** and the step where more is no longer seen is the one taken.
 - **All of them look good, and alike:** the same weather style, tone and filter. The lowest is not the ugly one; it leaves out what is least missed.
-- **Each has a frame rate it holds,** not only a look (mine, to be set by the measuring: the lowest 240 on most machines, the top one 240 on a strong card).
+- **Each has a frame rate it holds,** not only a look. His, 03:12, of the profile: his PC 360 or close and never under 300 anywhere, his laptop 200 to 240 stable. The standing table: `loop/goal_frame_rates.md`.
 - How many there are follows from the measuring: a second or third only if it is truly seen or truly faster.
 - One click in the hub, the old settings kept first and one click back. Never put on by itself.
 
