@@ -48,3 +48,11 @@ HIS: "nooo broo thats all wrong, dont zoom into the car until right before it en
 HIS: "very close, except the spin must correspond to the turn it goes into right turns,it spins left, left turns it spins right"
 - **Made** (`lib-ink`, newest commit): `road.js` `turnIn()` finds the next bend the car goes into; the ending begins there and turns against it. The car stays part of the way up the bank. Filmed: a left, a right, a left (`page/ending.mp4`).
 - **What it costs:** the bends come 2.8 to 4.9 s apart (measured, 2 to 31 s of the drive), so once the hub is ready the car may drive on up to about 5 s before it spins, then 2.5 s. HIS to weigh when it is wired in.
+
+## 11:31 to 11:33, no spin; the line; real tracks
+HIS: "its also not going hard enough into the outside banking, it needs to follow a better line, the cars i mean"; "fk it remove the spin altogether, perhaps we can do more variations of turns instead"; "learn from real t-180 track sections"
+- **Replaces** the endings of 11:19, 11:27 and 11:29: no spin. Kept as my assumption: the camera goes in on the hood at the last moment, then white (about 0.95 s in all).
+- **The road** (`lib-ink`, newest commit, `tools/intro/make_track.js`): from `research/t180_real_track_research_2026-12-14.md` §brief 2 to 7. Eight kinds of corner in one stretch of 2,640 m: in steps, tighter, a long one over a crest, a flick, a hairpin in a dip, one that closes. The numbers of the measured tracks, not a copy of any one's section.
+- **The line:** tyres at the kerb before the corner and through it, then over to the other wall. Speed in the picture 62 to 95 m/s. Each opening starts elsewhere on the road.
+- **Looked at:** three whole films, two frames of each of the fourteen cars (`Z:/consonance/lib-1228/sketch/page/`). Intro and turbine tests 51 pass, 0 fail; none covers the ending.
+- **Owed before it is in the hub:** as listed under 11:19, without the spin; no wait for a bend any more.
