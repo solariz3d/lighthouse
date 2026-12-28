@@ -9,15 +9,18 @@
     "drive every road in numbers without the game",
     "is a thinned road still the same under a wheel",
     "how far a simpler wall lies from the one it stands for",
-    "is a road drawn where it is hit, does a car float over it or sink in"
+    "is a road drawn where it is hit, does a car float over it or sink in",
+    "every surface at one spot, drawn and hit, height by height"
   ],
   "inputs": {
     "new": { "what": "the ground.kn5 that is asked about; it is only read", "required": true },
     "old": { "what": "the ground.kn5 it is laid beside; it is only read. None: the new one alone (no floors)", "default": "" },
     "checkout": { "what": "a T-180 checkout, for its reader of kn5 files and its roads", "required": true },
-    "ask": { "what": "what to count, with commas between: floors, roads, kinds, felt (how far apart the two heights lie under a wheel on every road), apart (how far the walls of each lie from the other's), drawn (does the road a player sees lie where the wheel is)", "default": "floors,roads,kinds" },
-    "drawn": { "what": "drawn: the track folder whose near faces are held against the new ground; only read. The writer draws a road 5 cm over the ground a wheel is caught on (ROAD, worldwrite.js), so 50 mm is its plain answer", "default": "" },
-    "drawn-files": { "what": "drawn: a pattern for the files a road can be drawn in", "default": "^(roads|hub|ring|land_|roadside_land|place_)" },
+    "ask": { "what": "what to count, with commas between: floors, roads, kinds, felt (how far apart the two heights lie under a wheel on every road), apart (how far the walls of each lie from the other's), drawn (does the road a player sees lie where the wheel is), layers (at each of spots, every face hit and drawn, by name)", "default": "floors,roads,kinds" },
+    "drawn": { "what": "drawn: the track folder whose near faces are held against the new ground; only read. The writer draws a road 1 cm over the ground a wheel is caught on (ROAD, worldwrite.js; 5 cm until December 2026), so 10 mm is its plain answer", "default": "" },
+    "spots": { "what": "layers: the places asked, x,z;x,z in metres", "default": "" },
+    "drawn-files": { "what": "drawn: a pattern for the files a road can be drawn in", "default": "^(roads|hub|ring|land_|roadside_land|place_|made|shapes)" },
+    "thin": { "what": "drawn: metres between the face that is seen and the next drawn one under it, below which it is told of: such two show by turns from afar", "default": "0.02" },
     "ways": { "what": "a .json of ways to drive, [{ name, w, p: [[x, z], ...], on }], instead of the checkout's own roads; on: a pattern for the floor a wheel is first set down on (else: ROADS$)", "default": "" },
     "reach": { "what": "metres of height within which two floors are the same one", "default": "0.1" },
     "kink": { "what": "metres a wheel is thrown off its line within half a metre, from which on it is counted", "default": "0.04" },
@@ -32,6 +35,7 @@
     { "id": "alone", "what": "one world by itself: is dirt laid on tar anywhere, does every road hold", "set": { "old": "", "ask": "roads,kinds" }, "job": "p-d969-acworld-A_2026-12-26.md (dirt and tar over the whole world)" },
     { "id": "thinner", "what": "the same world with fewer triangles: is it still the same to a wheel and to a bumper", "set": { "ask": "felt,apart" }, "job": "p-l412-hit-B_2026-12-28.md (what is hit, thinned)" },
     { "id": "seen", "what": "one written world: is each road drawn where a car drives on it", "set": { "ask": "drawn", "drawn": "folder" }, "job": "p-d988-mapchecks-R_2026-12-28.md (the smaller map)" },
+    { "id": "at-a-spot", "what": "a wheel floats somewhere: what lies over what there", "set": { "ask": "layers", "spots": "10,0;60,0" }, "job": "p-d989-roads-B_2026-12-28.md (the odd places of the roads)" },
     { "id": "own-ways", "what": "ways of your own, through a yard or a building", "set": { "ask": "roads" }, "job": "p-d969-acworld-A_2026-12-26.md (ways that are on no road)" }
   ]
 }
