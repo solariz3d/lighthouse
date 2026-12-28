@@ -1,0 +1,26 @@
+// join.js: the whole hub once, as a person would go through it: the opening, Content, a car from there into Paint, a skin saved, back, Textures, a race set up and NOT started,
+// a grid with a T-180 in it refused, and the first way out of the hub after it stood idle. DRIVE and "Drive now" are never pressed.
+'use strict';
+module.exports = async (H) => {
+  const { ev, shot, until, move, press, drag, click, type, key, rec, sleep, check, log, GAME, DATA, fs, path, seen, far } = H;
+  const q = (s) => JSON.stringify(s), text = (s) => ev(`const e = document.querySelector(${q(s)}); return e ? e.textContent : null`);
+  const cars = path.join(GAME, 'content', 'cars'), all = () => Object.fromEntries(fs.readdirSync(cars).map((c) => [c, fs.readdirSync(path.join(cars, c, 'skins')).sort()]));
+  const stampOf = (d) => fs.readdirSync(d).map((f) => { const s = fs.statSync(path.join(d, f)); return `${f} ${s.size} ${s.mtimeMs}`; }).join('\n'), before = all(), old = Object.entries(before).flatMap(([c, l]) => l.map((s) => path.join(cars, c, 'skins', s))), stamps = old.map(stampOf);
+  const stands = "const s = document.querySelector('#drive-world'); return !!s && s.dataset.placeholder === 'false' && !document.body.dataset.opening";
+  // 4 Textures
+  await click('[data-tab=textures]'); await until("return !!document.querySelector('.texmaker .tx-flat')", 'the texture maker', 40); await sleep(2500); await shot('09_textures');
+  await click('.tx-tools [data-tool=brush]'); const f = await H.mid('.tx-flat'); const b0 = await seen(f[0], f[1]); await drag([f[0] - 90, f[1] + 10], [f[0], f[1]], [f[0] + 90, f[1] - 10]); await sleep(1000); const b1 = await seen(f[0], f[1]); check('the brush is seen on the texture', Math.max(...far(b0, b1)) > 40, far(b0, b1));
+  await ev("[...document.querySelectorAll('.tx-top button')].find((b) => b.textContent === 'Save').click(); return 1"); await sleep(2500); log(`after Save: ${await text('.tx-top .dim')} | ${await text('.tx-say')}`); const files = []; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.relative(DATA, path.join(d, e.name))); }; walk(DATA); check('the texture is a file in the data folder', files.some((x) => /^textures/i.test(x)), files.filter((x) => /textures/i.test(x)).slice(0, 5)); await shot('10_textures_painted');
+  await click('#hub-slab'); await sleep(2500); check('back in the hub from Textures', await ev('return !document.body.dataset.mode')); check('nothing of the maker is left in the bar', await ev("return !document.querySelector('.tx-top')"));
+  await click('[data-tab=paint]'); await until("return document.body.dataset.mode === 'paint' && /Pick a tool|with its layers|Click a part/.test(document.querySelector('#pt-say').textContent)", 'Paint after Textures', 60); await sleep(1200); await shot('11_paint_after_textures'); await click('.pt-slab'); await sleep(2500);
+  // 5 a race set up, not started, and refused with a T-180 in the grid
+  await click('[data-tab=drive]'); await sleep(600); const line = () => ev("const v = (k) => { const e = document.querySelector('[data-k=' + k + ']'); return e ? e.textContent.trim() : null; }; return { car: v('car-name'), track: v('track-name'), say: v('race-say'), hint: v('drive-hint'), off: document.querySelector('#drive').disabled }");
+  await click('.dm-session [data-mode=hotlap]'); await sleep(1500); const lap = await line(); log(`a lap: ${JSON.stringify(lap)}`); check('a lap alone can go: DRIVE is on', lap.off === false, lap); check('our track is chosen', /oval/i.test(lap.track || ''), lap.track); await shot('12_lap_ready');
+  await click('.dm-session [data-mode=race]'); await sleep(2500); const race = await line(); log(`a race: ${JSON.stringify(race)}`); check('a grid of T-180s is refused: DRIVE is off', race.off === true, race); check('and the page says why', /no T-180 opponents/i.test(`${race.say} ${race.hint}`), race); await shot('13_race_refused');
+  await click('.dm-session [data-mode=practice]'); await sleep(1200); check('practice goes again', (await line()).off === false);
+  // 6 the first way out of the hub after it stood idle
+  const W = "document.querySelector('t180-world').W"; const table = await ev('return window.T180IdleShots.RARE'); check('outside shots are rare in this build', !!table && table.every === 100, table);
+  await sleep(1500); await ev(`${W}.idle.start(7); return 1`); await until(`return ${W}.idle.state().state === 'run'`, 'an idle shot', 40); await sleep(1500); const first = await ev(`return ${W}.idle.state().name`), fam = (n) => ev(`const s = window.T180IdleShots.SHOTS.find((x) => x.name === ${q(n)}); return s ? s.family : null`); check('the first shot stays inside', !['hub', 'world'].includes(await fam(first)), first); await shot('14_idle_inside');
+  await ev('window.T180IdleShots.RARE.every = 1; return 1'); await rec('way_out'); let out = null; for (let i = 0; i < 400 && !out; i++) { const n = await ev(`return ${W}.idle.state().name`); if (n && ['hub', 'world'].includes(await fam(n))) out = n; else await sleep(120); }
+  check('a way out came', !!out, out); for (let i = 0; i < 6; i++) { await shot(`15_out_${i}`); await sleep(500); } await sleep(4000); await H.cut(); await move(700, 300); await sleep(3000); await shot('16_back');
+};
