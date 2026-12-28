@@ -1,5 +1,5 @@
 {
-  "use_when": "Do the player's own cars look in the hub as their previews do, and are they the same after Paint; how long does Paint take to open; what happens when a car cannot be read?",
+  "use_when": "Do the player's own cars look in the hub as their previews do, and the same after Paint; how long does Paint take to open; what if a car cannot be read?",
   "words": [
     "each car beside its own preview.jpg, on one sheet",
     "a car stands grey, without its paint",
