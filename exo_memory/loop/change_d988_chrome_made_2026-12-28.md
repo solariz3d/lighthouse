@@ -10,3 +10,9 @@ FILES: app/home/world/world.js · app/home/world/painting.js · app/home/paint/m
 - The bench `hubworld.js` hands the finish file over too: eb072544d on lighthouse main.
 - Checked: 40 tests of the touched files pass, and 22 beside them. **Not run: the Rust test I wrote** (`world.rs`), for the build at the landing. One look at his skin before and after is in the queue: `Z:/consonance/lib-1228/chrome/look`.
 - For Harmonia: joins after `e-d988-hub`; `lib-old-levels` is a branch of its own beside it.
+
+## 10:0x: looked at, and the dark dashes mended too
+- **The branch ends at 233020c7 now.** `scenepass.js`: nothing takes the traced reflection but the tables, which ask for it themselves. Metallic, pearl and chrome paint took it too, and was dotted black along its edges: the dashes in his Paint picture.
+- Looked at, his skin on the table, two views: `Z:/consonance/lib-1228/chrome/look2`; the hub as it was: `look/before`. Chrome mirrors, edges clean. Tests of `scenepass` and `hub-room`: 5 pass.
+- The two faults the bench tells ("not a file of the cars", 403) are in the old hub's run too: not from this. Which file: not looked up.
+- NOT looked at: in Paint itself; the car's far copy; the Reflection Point, which reads the same attachment.
