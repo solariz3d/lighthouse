@@ -1,0 +1,2 @@
+// each jump's foreseen and came lines from a run's log, side by side
+const fs=require('fs');for(const f of process.argv.slice(2)){const l=fs.readFileSync(f,'utf8').split(/\r?\n/).filter(x=>x.includes('JMP|')).map(x=>x.replace(/^.*?(?=(MSR\|\d+\|)?JMP\|)/,''));const seen=new Set();let n=0,ok=0;console.log(f.split('/').slice(-2)[0],l.length,'lines');for(const x of l){if(seen.has(x))continue;seen.add(x);if(x.includes('|came|'))n++;if(x.includes('|after|LANDED|'))ok++;console.log(x.replace('MSR|','').slice(0,330))}console.log('came',n,'landed',ok)}

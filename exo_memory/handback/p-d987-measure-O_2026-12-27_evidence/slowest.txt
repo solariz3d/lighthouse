@@ -1,0 +1,42 @@
+old 0 0        40: up -0.6, along -0.0 | 50: up -0.4, along -0.0 | 60: up -0.3, along -0.0 | 80: up -0.2, along -0.0 | 100: up -0.4, along -0.0 | 120: up -0.4, along -0.0 | 140: up -0.3, along -0.0
+new 0 0        40: up -0.6, along -0.0 | 50: up -0.4, along -0.0 | 60: up -0.5, along -0.0 | 80: up -0.3, along -0.0 | 100: up -0.5, along -0.0 | 120: up -0.5, along -0.1 | 140: up -0.5, along -0.1
+old 0.25 0.05  60: up 5.6, along 0.0 | 100: up 5.8, along 0.0
+new 0.25 0.05  60: up 5.3, along 0.2 | 100: up 5.1, along 0.0
+old 0.5 0.1    60: up 6.7, along 0.0 | 100: up 5.7, along 0.1
+old 0.25 0.1   60: up 4.6, along 0.0 | 100: up 3.6, along 0.0
+old 1 0.05     60: up 7.4, along 0.0 | 100: up 7.3, along 0.1
+old 0.5 0.05   60: up 6.8, along 0.0 | 100: up 6.7, along 0.0
+new 1 0.05     60: up 9.4, along 0.3 | 100: up 9.8, along 0.0
+new 0.5 0.05   60: up 6.9, along 0.2 | 100: up 7.7, along 0.0
+old 1 0.1      30: up 11.0, along 0.0 | 40: up 10.8, along 0.0 | 50: up 10.5, along 0.0 | 60: up 10.2, along 0.1 | 80: up 9.7, along 0.1 | 100: up 8.9, along 0.1 | 120: up 8.3, along 0.1 | 140: up 7.6, along 0.1
+new 0.5 0.1    60: up 6.9, along 0.0 | 100: up 6.2, along 0.0
+new 0.25 0.1   60: up 5.1, along -0.0 | 100: up 4.1, along -0.0
+new 1 0.1      30: up 11.2, along 0.0 | 40: up 11.4, along -0.0 | 50: up 11.5, along 0.0 | 60: up 11.2, along 0.0 | 80: up 10.8, along 0.1 | 100: up 10.3, along 0.1 | 120: up 10.1, along 0.1 | 140: up 9.8, along 0.1
+old 2 0.05     60: up 7.6, along 0.1 | 100: up 6.8, along 0.1
+old 2 0.1      60: up 14.1, along 0.1 | 100: up 13.1, along 0.2
+new 2 0.1      60: up 11.5, along 0.0 | 100: up 10.9, along 0.1
+new 2 0.05     60: up 9.8, along 0.3 | 100: up 9.8, along 0.1
+old 1 0.2      30: up 9.7, along -0.0 | 40: up 9.4, along 0.0 | 50: up 8.9, along 0.1 | 60: up 8.6, along 0.1 | 100: up 6.3, along 0.1 | 140: up 4.2, along 0.1
+new 1 0.2      30: up 10.4, along -0.1 | 40: up 10.2, along -0.0 | 50: up 9.8, along 0.1 | 60: up 9.4, along 0.1 | 100: up 7.6, along 0.2 | 140: up 6.2, along 0.2
+old 1 0.15     60: up 9.4, along 0.1 | 100: up 7.8, along 0.1 | 140: up 5.5, along 0.1
+new 1 0.15     60: up 10.4, along 0.1 | 100: up 9.1, along 0.1 | 140: up 7.4, along 0.2
+old 1 0.3      60: up 6.9, along 0.1 | 100: up 4.3, along 0.1 | 140: up 0.9, along 0.1
+new 1 0.3      60: up 7.9, along 0.1 | 100: up 5.5, along 0.2 | 140: up 2.8, along 0.1
+old 0.2 0.1    60: up 4.2, along 0.0 | 100: up 3.4, along 0.0
+new 0.2 0.1    60: up 3.2, along -0.0 | 100: up 2.4, along -0.0
+old 0.15 0.1   60: up 3.9, along -0.0 | 100: up 2.8, along 0.0
+new 0.15 0.1   60: up 1.4, along -0.0 | 100: up 0.7, along -0.0
+old 0.35 0.1   60: up 5.2, along 0.0 | 100: up 4.2, along 0.0
+new 0.35 0.1   60: up 5.2, along -0.0 | 100: up 4.5, along -0.0
+
+slowest take-off that clears the landing's edge, km/h, by car, hold s, lead s
+jump                              planned       new 0 0 new 0.15 0.1  new 0.2 0.1new 0.25 0.05 new 0.25 0.1 new 0.35 0.1 new 0.5 0.05  new 0.5 0.1   new 1 0.05    new 1 0.1   new 1 0.15    new 1 0.2    new 1 0.3   new 2 0.05    new 2 0.1      old 0 0 old 0.15 0.1  old 0.2 0.1old 0.25 0.05 old 0.25 0.1 old 0.35 0.1 old 0.5 0.05  old 0.5 0.1   old 1 0.05    old 1 0.1   old 1 0.15    old 1 0.2    old 1 0.3   old 2 0.05    old 2 0.1
+bar 1 174 m, 1.4 down, 7.3 deg        456           871          493          450          374          385          342          288          299          270          212          223          230          256          256          212         none          421          403          349          385          371          385          317          382          234          245          256          299          396          212
+long 1 127 m, 2.5 down, 4.8 deg       427           796          392          356          295          270          263          227          220          216          158          166          166          180          194          158          925          324          306          288          288          270          317          230          324          169          176          180          198          328          166
+long 2 121 m, -0.8 down, 6.2 deg      418           738          371          331          281          252          252          216          209          209          155          158          162          173          187          151          857          302          284          277          270          256          302          216          310          162          169          173          187          310          158
+long 3 221 m, 0.3 down, 12 deg        432           529          389          371          335          335          317          284          292          274          234          245          252          270          263          234          551          360          349          324          338          328          342          302          338          248          259          266          295          342          234
+long 4 202 m, -2.3 down, 7.1 deg      537          none         none         none         none         none         none          500          644          382          324          367          479          900          374          317         none         none         none         none         none         none         none          965         none          439          652          918         none         none          328
+long 5 109 m, 1.1 down, 5.7 deg       382           529          299          259          234          205          212          184          180          176          137          140          140          151          162          137          590          238          230          238          220          209          248          184          252          144          151          151          166          248          140
+long 6 226 m, 75.9 down, -4.7 deg     398           461          353          335          306          299          292          263          266          256          216          223          227          245          245          216          479          320          313          299          306          299          313          274          310          227          234          245          263          313          212
+long 7 143 m, 6 down, 4 deg           441           886          443          403          328          324          295          252          248          238          176          184          187          202          220          176         none          374          353          313          331          313          346          263          349          191          198          205          227          356          184
+speedway 1 132 m, -3.7 down, 8.5 deg    411           623          353          317          274          252          252          220          216          212          162          166          169          180          194          162          698          292          281          274          266          256          292          223          295          169          176          180          198          299          169

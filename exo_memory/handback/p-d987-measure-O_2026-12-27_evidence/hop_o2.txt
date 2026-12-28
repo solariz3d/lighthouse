@@ -1,0 +1,16 @@
+old 257 landings; settle never seen inside the 2.2 s recorded: 0
+  down 2-5 m/s nose within 6   17 in the air again s 0.00  first at 0.26  bounce m 0.12  still moving at 1.7-2.2 s, m 0.01
+  down 5-8 m/s nose within 6   22 in the air again s 0.10  first at 0.25  bounce m 0.25  still moving at 1.7-2.2 s, m 0.01
+  down 5-8 m/s nose over 6      9 in the air again s 0.15  first at 0.25  bounce m 0.29  still moving at 1.7-2.2 s, m 0.00
+  down 8-11 m/s nose over 6     51 in the air again s 0.08  first at 0.27  bounce m 0.24  still moving at 1.7-2.2 s, m 0.00
+  down 11-14 m/s nose over 6     46 in the air again s 0.25  first at 0.22  bounce m 0.36  still moving at 1.7-2.2 s, m 0.01
+  down 14-18 m/s nose over 6     84 in the air again s 0.00  first at 0.21  bounce m 0.24  still moving at 1.7-2.2 s, m 0.01
+  down 18-30 m/s nose over 6     28 in the air again s 0.12  first at 0.20  bounce m 0.31  still moving at 1.7-2.2 s, m 0.01
+new 236 landings; settle never seen inside the 2.2 s recorded: 175
+  down 2-5 m/s nose over 6      3 in the air again s 0.23  first at 0.38  bounce m 0.52  still moving at 1.7-2.2 s, m 0.12
+  down 5-8 m/s nose within 6   22 in the air again s 0.15  first at 0.22  bounce m 0.36  still moving at 1.7-2.2 s, m 0.08
+  down 5-8 m/s nose over 6      7 in the air again s 0.37  first at 0.29  bounce m 0.60  still moving at 1.7-2.2 s, m 0.15
+  down 8-11 m/s nose over 6     54 in the air again s 0.33  first at 0.26  bounce m 0.59  still moving at 1.7-2.2 s, m 0.12
+  down 11-14 m/s nose over 6     39 in the air again s 0.20  first at 0.21  bounce m 0.62  still moving at 1.7-2.2 s, m 0.10
+  down 14-18 m/s nose over 6     69 in the air again s 0.19  first at 0.19  bounce m 0.58  still moving at 1.7-2.2 s, m 0.09
+  down 18-30 m/s nose over 6     42 in the air again s 0.55  first at 0.17  bounce m 0.93  still moving at 1.7-2.2 s, m 0.14

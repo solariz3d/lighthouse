@@ -1,0 +1,21 @@
+1 at 105 13 of 13 first yes | past 15.5 | km/h at the end 374 after 2.1 s
+1 at 120 12 of 12 first yes | past 19.5 | km/h at the end 426 after 2.2 s
+1 at 135 12 of 12 first yes | past 26.4 | km/h at the end 480 after 2.1 s
+1 at 90 13 of 13 first yes | past 6.1 | km/h at the end 301 after 2.1 s
+2 at 105 12 of 12 first yes | past 21.2 | km/h at the end 379 after 2.2 s
+2 at 120 11 of 11 first yes | past 25.7 | km/h at the end 432 after 2.2 s
+2 at 135 11 of 11 first yes | past 36.1 | km/h at the end 485 after 2.1 s
+2 at 90 12 of 12 first yes | past 10.7 | km/h at the end 326 after 2.1 s
+3 at 105 12 of 12 first yes | past 1.6 | km/h at the end 370 after 2.2 s
+3 at 120 11 of 11 first yes | past 9.5 | km/h at the end 424 after 2.1 s
+3 at 135 11 of 11 first yes | past 11.0 | km/h at the end 481 after 2.1 s
+3 at 90 11 of 11 first yes | past 6.0 | km/h at the end 320 after 2.1 s
+4 at 105 12 of 12 first yes | past 10.5 | km/h at the end 371 after 2.1 s
+4 at 120 10 of 10 first yes | past 48.0 | km/h at the end 431 after 2.1 s
+4 at 135 0 of 12 first NO | past NaN | km/h at the end 446 after 6.1 s
+4 at 90 10 of 10 first yes | past 8.5 | km/h at the end 315 after 2.1 s
+5 at 105 10 of 10 first yes | past 17.4 | km/h at the end 371 after 2.2 s
+5 at 120 9 of 9 first yes | past 23.4 | km/h at the end 429 after 2.1 s
+5 at 135 10 of 10 first yes | past 13.4 | km/h at the end 476 after 2.2 s
+5 at 90 10 of 10 first yes | past 6.1 | km/h at the end 309 after 2.2 s
+jumps 20 first tries good 19 | passes 212 of 224
