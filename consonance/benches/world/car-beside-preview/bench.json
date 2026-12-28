@@ -1,0 +1,104 @@
+{
+  "use_when": "Do the player's own cars look in the hub as their previews do, and are they the same after Paint; how long does Paint take to open; what happens when a car cannot be read?",
+  "words": [
+    "each car beside its own preview.jpg, on one sheet",
+    "a car stands grey, without its paint",
+    "every skin of a car, does it arrive",
+    "chrome or finish lost after leaving Paint",
+    "how long Paint takes to open, the first time and again",
+    "a car or a picture that cannot be read, what the page says",
+    "what the graphics card says when the hub is let go while it is still being made"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout to open",
+      "required": true,
+      "like": "worktree"
+    },
+    "cars-from": {
+      "what": "an Assetto Corsa folder; its cars are only read",
+      "required": true,
+      "like": "game"
+    },
+    "only": {
+      "what": "parts of cars' folder names, with commas; nothing: every car",
+      "like": "a car"
+    },
+    "skins": {
+      "what": "first, all, or a part of a skin's folder name",
+      "default": "first"
+    },
+    "paint": {
+      "what": "how many times each car goes into Paint and out; 0: not at all",
+      "default": "0"
+    },
+    "wait": {
+      "what": "seconds after the hub is shown before anything is asked of it: the land outside is still being made in the first minute",
+      "default": "0"
+    },
+    "refuse": {
+      "what": "files that cannot be read, as a pattern over their paths",
+      "like": "a pattern"
+    },
+    "let-go": {
+      "what": "seconds after the hub is shown at which it is let go; then only what is said after that is told. 0: not",
+      "default": "0"
+    },
+    "light": {
+      "what": "the hour, as 2026-12-21T12:00",
+      "default": "2026-12-21T12:00"
+    },
+    "settle": {
+      "what": "seconds before each picture",
+      "default": "1"
+    },
+    "rows": {
+      "what": "cars on one sheet",
+      "default": "6"
+    },
+    "px": {
+      "what": "the window",
+      "default": "1280x720"
+    }
+  },
+  "variations": [
+    {
+      "id": "one-look",
+      "what": "every car in its first skin, beside its preview",
+      "set": {
+        "checkout": "worktree",
+        "cars-from": "game"
+      },
+      "job": "p-d988-faults-C_2026-12-28.md"
+    },
+    {
+      "id": "into-paint",
+      "what": "one car into Paint twice, timed, and beside itself after",
+      "set": {
+        "checkout": "worktree",
+        "cars-from": "game",
+        "only": "a car",
+        "paint": "2"
+      },
+      "job": "p-d988-faults-C_2026-12-28.md"
+    },
+    {
+      "id": "unreadable",
+      "what": "a car whose file is refused",
+      "set": {
+        "checkout": "worktree",
+        "cars-from": "game",
+        "refuse": "a pattern"
+      },
+      "job": "p-d988-faults-C_2026-12-28.md"
+    }
+  ],
+  "out": "sheet_<n>.jpg: a row a car: its preview, the hub, and with paint: in Paint, and after it. cars.json: which car a number is, how long it took to stand, how long Paint took. said.txt: all the page said. Exit 1 when a car did not stand, Paint did not open, a car is not as before Paint, or the page complained.",
+  "reset": "Nothing is left in the station. The checkout and the cars are only read; Paint is left without saving.",
+  "notes": [
+    "The sheets show real cars: they stay in scratch and never go into a commit.",
+    "A preview is the skin maker's own picture, from any side and in any light: compare the colours and the writing, not the view.",
+    "How long Paint takes is one machine beside other work: good for before and after in one sitting, not a figure to tell.",
+    "px 1280x720 is cut to its middle on the sheet; the whole pictures lie beside it."
+  ]
+}
