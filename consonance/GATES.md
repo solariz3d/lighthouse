@@ -11,12 +11,15 @@ in the public lighthouse repository):
 - the **5 ungated rules that had to fire mid-sentence** — like "give the source of every number" — had a median of **0.276**, and
   the two about numbers sat at **0.010** and **0.041**.
 
-**Where they apply.** The six hook gates are Claude Code hooks registered in `%USERPROFILE%\.claude\settings.json`, which every Claude Code
+**Where they apply.** The hook gates are Claude Code hooks registered in `%USERPROFILE%\.claude\settings.json`, which every Claude Code
 session on your machine reads, inside Consonance or not. The SOURCES gate, the reply slot, the dispatch gate and the wake gate only ever act on Consonance's own
-verbs and seats, so outside Consonance they do nothing. **The push gate, the delete gate and the address gate are machine-wide:** they check every `git push`,
-every recursive delete, and every command for the account's address, in any Claude Code session and any project.
+verbs and seats, so outside Consonance they do nothing. **The push gate, the delete gate, the address gate and the send gate are machine-wide:** they check every `git push`,
+every recursive delete, every command for the account's address, and every `SendMessage` and `ListAgents` call, in any Claude Code session and any project.
+The **send gate** (`send-gate.js`) refuses `ListAgents`, and `SendMessage` to anyone but the session's own helpers and the one letter it allows the
+librarian: seats speak through the board and the verbs below. **`reread-guard.js`** refuses a builder's second whole Read of a file that has not changed.
 
-Every gate **fails open on its own error** (a broken hook never traps a seat), except four: the map gate in strict mode, which refuses
+Every gate **fails open on its own error** (a broken hook never traps a seat), except six: the **send gate**; the **graph-write hook**, for a call that
+names a graph file; the map gate in strict mode, which refuses
 rather than pass a hand-back it could not check (section 7); the **delete gate**, for a delete it could not check (section 6); the
 **address gate**, for a command it could not check; and the **push gate, which FAILS CLOSED on a push** (D677, 2026-11-15:
 it once let a push through unscanned on "not a git repo"). A push it cannot scan, an error or a hang in the scan, is refused with the
@@ -31,8 +34,8 @@ and with you.
 - **The chair**: the **Orchestrator** seat, the one that hands out work and lands it.
 - **The librarian**: the seat that keeps the record: it reads every hand-back and collates them.
 - **Hand-back**: the file a seat writes when it finishes a piece of work: what it did, what it measured, what is left.
-- **Ring**: a seat's short message to another seat pointing at its hand-back: `call_librarian` (a pane to the librarian) or
-  `call_chair` (the librarian to the chair). A ring carries a pointer, not the finding.
+- **Ring**: a seat's short message to another seat pointing at its hand-back: `call_librarian` (the lander and the Third Place to the librarian) or
+  `call_chair` (the librarian to the chair). A builder does not ring: it hands back with `hand_on`, and the lap's graph carries it on. A ring carries a pointer, not the finding.
 - **Dispatch**: the chair sending a seat its next piece of work (`chair_inject`).
 - **Collation**: the librarian's summary of several hand-backs at once.
 - **The keeper**: the person who built this program and kept the room it was built in. Where these pages quote "the keeper" or a
@@ -68,7 +71,8 @@ or a version, its last line is
 
     Sources: <path> · `<command>`
 
-listing what that turn opened or ran. Panes talking to each other, and keep-warm pings, are not checked.
+listing what that turn opened or ran. Panes talking to each other, and keep-warm pings, are not checked. The librarian's
+answer to a ring is.
 
 **Why.** Replayed over 340 of the librarian's past replies, 142 would have been blocked, and a blind reader judged 18 of the first
 30 to be real misses (the bar was 15) ([`exo_memory/loop/reply_slot_replay_2026-10-03.md`](https://github.com/solariz3d/lighthouse/blob/main/exo_memory/loop/reply_slot_replay_2026-10-03.md)).
@@ -118,6 +122,8 @@ no setting: turning it off means changing that function and rebuilding Consonanc
 commit and no repository path**, the gate flags it before it is sent (a warning by default; a question that must be answered
 when switched to `ask`, below). Writing `[interrupt]` in the text is the deliberate way
 past it, for a message that claims nothing ("stop, you are about to overwrite something").
+It also **refuses**, whatever the switch says, an order that names a lap that is not open, a text and a `lap` field that name different laps, and a faulty
+ledger row. The refusal says which; name the open lap and send it again. A stop is never held back.
 
 **Why.** A dispatch cannot be taken back: once it appears in another seat's terminal, that seat reasons from it. An uncited,
 unchecked claim sent this way once produced a wrong ruling in the seat that received it. And a reminder printed on every turn was
@@ -145,7 +151,7 @@ packets are delivered by the app, so they are not read here.
 
 ## 5. The push gate — credentials before a `git push`
 
-**What.** Before any `git push` a seat runs, the gate reads every commit the push would publish (each commit's ADDED lines, so a key
+**What.** Before a `git push` a seat runs, the gate reads every commit of the **first** ref the push names (each commit's ADDED lines, so a key
 added in one commit and removed in the next still counts) and **refuses the push** when a line looks like a credential. The
 refusal names the file, the line, the commit and the kind of key, and **never the key itself**.
 
@@ -160,6 +166,9 @@ never taken for the remote: `git push 2>&1 | tail` is scanned as a plain `git pu
 **What is read (D761).** The added lines of every file in every commit the remote lacks, whatever git takes the file for, UTF-16 text
 included. A key inside a compressed file is not text and is not found. A push with more than 480 MB of added text to read is refused as
 one the gate cannot scan: push fewer commits at a time.
+
+**What it does not see.** `git push origin a b` leaves `b` unread; `--all`, `--tags` and `--mirror` read HEAD alone; a push handed to another shell
+(`bash -c "git push"`) or run inside a script is not seen at all. So push one branch at a time, by name, as a plain command.
 
 **A refusal looks like:** `push refused (G1, credentials before a push): 1 line(s) this push would publish look like a credential …`.
 
@@ -222,7 +231,7 @@ for a missing `scratch.js`, run `dev\shell\install.ps1 -Only delete-gate.js,scra
 
 ## 7. The map gate — a hand-back that added or removed source files
 
-**What.** When a seat hands back to the librarian (`call_librarian`), its ring names each repository the work changed on a line
+**What.** When a seat hands back (a builder by `hand_on`, the lander by `call_librarian`), its hand-back or ring names each repository the work changed on a line
 above `SOURCES:`:
 
     BASE: <checkout path> <base sha>
@@ -249,10 +258,11 @@ folder git cannot open, a base that is not a commit there, or a git that fails: 
 delivered with `[MAP GATE COULD NOT RUN — <folder> <base>: <why>; gates_mode light, strict would refuse]` and the line is posted; in
 strict mode it is refused like the case above. A ring with **no** `BASE:` line is delivered in both modes, marked
 `[NO map check — this ring names no BASE: line …]`, and counted on the board, because work that changed no repository has
-nothing to name. Every line the gate posts is under the board name `map-gate`.
+nothing to name. At `hand_on` a hand-back with no `BASE:` line is red. Every line the gate posts is under the board name `map-gate`.
 
 **How to answer it:** add, change or remove each named file's entry in that repository's `MAP.md` and commit it there, or correct
-the `BASE:` line; then ring again.
+the `BASE:` line; then ring again. A builder whose piece may not write `MAP.md` puts the lines in its hand-back, under
+`## MAP.md lines for Harmonia`, one a file.
 
 **To turn it off:** this one is not a hook. It is part of the app (`consonance/src-tauri/src/mcp.rs`, `fn map_gate`): light mode
 makes it warn instead of refuse; turning it off means removing its call from `call_librarian` and rebuilding Consonance.
@@ -264,10 +274,11 @@ opened, **whole**, since that wake:
 - its newest dated note, `exo_memory/librarian/<date>.md` (picked by the date in the name, no more than a day ahead of today);
 - off D only: every handoff the other machine wrote on its newest date, `exo_memory/loop/handoff_*_<date>-<L or D>.md` (the other
   machine is read from `machine_tag` in `%USERPROFILE%\.consonance.json`). Since D749 the gate on D asks for the dated note alone; off D
-  it warns, with those handoffs on the list. The list is `required().need`, shared with `sessionstart-body.js`, whose `[room]` line
+  it writes a row in its ledger and shows nobody anything, with those handoffs on the list. The list is `required().need`, shared with `sessionstart-body.js`, whose `[room]` line
   still points to the other machine's handoffs.
 
-"Whole" means one `Read` with no offset and no limit (`allow_large` is fine), or a shell command whose stage is only `cat`, `type`,
+"Whole" is counted by the lines that came back, not by the form of the call: one `Read`, or several with an offset and a limit that together return
+every line (a plain `Read` that comes back as one page is not whole), or a shell command whose stage is only `cat`, `type`,
 `Get-Content` or `gc` naming the file, with no pipe after it, no redirect and no `-TotalCount`/`-Head`/`-Tail`. A result Claude Code
 saved aside as a preview (`<persisted-output>`) is not whole. A file read by its name after a plain `cd` into its folder, in the same
 command, counts. On a **resume** wake, a whole open made since the last compaction still
@@ -279,13 +290,13 @@ subagent's `call_chair` is refused. The second and later rings after a wake are 
 it rang about came from reading either. The room's warnings on the same ring reached no seat. A note opened whole is in the window;
 a grep of it is not. Ruled for the librarian only, refusing, on D (`exo_memory/loop/plan_room_stretch_2026-11-13.md:96`, ruling 2).
 
-**Warn or refuse.** It refuses on the machine tagged `D` and only warns and records elsewhere (not ruled for L). It does not read
+**Warn or refuse.** It refuses on the machine tagged `D` and only records elsewhere, showing nothing (not ruled for L). It does not read
 `gates_mode`.
 
 **A refusal looks like:** `wake gate (W4, the librarian's first call_chair after a wake): since your resume wake at …, these were not
 opened whole: exo_memory/librarian/2026-11-13.md …`.
 
-**How to answer it:** open each named file with one `Read`, no offset or limit, `allow_large: true`; then ring again in a **later**
+**How to answer it:** open every line of each named file (one `Read` with `allow_large: true`, or pages); then ring again in a **later**
 message (a ring in the same message as the Read is decided before the Read's result is on disk). A stop or hold that cannot wait one
 read: put `[interrupt]` in the ring's text; it passes and is recorded.
 
@@ -324,7 +335,7 @@ default Data folder, `%USERPROFILE%\.consonance`, as the app does.
 
 ## Built and not installed: the claim check
 
-This one is not counted among the six because it does not run in a new room. Its refusal points here, so here is what it is.
+This one is not counted among them because it does not run in a new room. Its refusal points here, so here is what it is.
 
 **What.** `consonance/hooks/claim-check.js` reads what a seat is about to send (a reply to you, a ring or dispatch, a write into
 `exo_memory/`) and refuses a claim about state or a figure when nothing in the same turn could have shown it wrong. It asks only
@@ -346,7 +357,8 @@ line starting `inferred:` and name where it would be checked.
 Not a hook either: the suite runner and the mutant harnesses take it themselves, and so can any run you wrap in
 `require('./consonance/tools/heavy-run.js').hold({ cmd })`.
 
-**What.** One heavy run per checkout at a time, and by default two at once on the machine (`CONSONANCE_HEAVY_SLOTS`, 1 to 8). A second
+**What.** One heavy run per checkout at a time, and by default two at once on the machine (`CONSONANCE_HEAVY_SLOTS`, or `heavy.slots` in this
+machine's `~/.consonance.json`, 1 to 8; with 1, every run waits for every other and `--short` has no lane). A second
 heavy run in the same checkout **waits**, says whom it waits on (`heavy-run: waiting on <seat> pid <pid> (<cmd>, since <t>)`), and
 after 90 minutes **stops** with the holder's details (exit 3) and a line on the board. A heavy run also **refuses to start** when a drive it writes to has
 under 20 GB free (exit 4).
@@ -528,7 +540,7 @@ plays: so the wait now guards timing figures only.
 
 **What.** Two of the loop's verbs are refused out of turn, by the app.
 - A lap is open on the ledger (`lap.jsonl`, written by `consonance/tools/lap-row.js`), and its newest row names a **holder**, a station: `chair`, `panes`, `librarian`, `none` or `fanout`.
-- `chair_inject` needs the chair to hold the lap it serves. A pane's `call_librarian` needs the panes.
+- `chair_inject` needs the chair to hold the lap it serves. The lander's `call_librarian` needs the panes.
 - The refusal is `refused: OUT OF TURN …`, posted to the board.
 - Since D749 the chair's own dispatch on an **open** lap another station holds is not refused: the app writes the retake row the chair
   used to write by hand (`gate: retake`, holder `chair`), delivers, posts the retake to the board, and then hands the lap back to the
@@ -537,13 +549,14 @@ plays: so the wait now guards timing figures only.
   same way before the refusal returns, and no retake line goes to the board (the refusal's own line still does). A lap open with
   no holder is retaken but has no one to go back to, so it stays the chair's. A dispatch that names no open lap is refused as
   before, and no other station's ring is ever retaken.
-- `call_chair` has no turn: a pane's ring to the chair is always delivered.
+- `call_chair` has no turn, and is the librarian's. A builder's `call_chair` or `call_librarian` is refused with "use hand_on"; its pointer is kept on the board.
 - A second refusal, the **debt gate**, stops the chair dispatching while a pane's hand-back has been refused since the baton last moved. Nothing more renders into a room where someone who finished cannot speak.
 
 **The fan-out (`fanout`, L368).** One lap dispatched to several builders at once is written `--holder fanout --to B,C,…`.
 - It is held by the chair **and** the panes: every `chair_inject` for it passes, the lander's `call_librarian` passes, and the debt gate does not fire on it.
-- The builders hand back by file and ring the chair with `call_chair`.
-- A hand-back ring (a pointer to a `handback/….md`) from a builder the row names is **collected, not delivered**:
+- The builders hand back by file with `hand_on`; the graph delivers what comes next (see "The hand-back's lines and its tree" below).
+- The round below is the older way, from when a builder could ring. The code is still there and no builder's ring reaches it: a hand-back ring (a
+  pointer to a `handback/….md`) from a builder the row names is **collected, not delivered**:
   - the builder is told `collected, not delivered: k of N …`;
   - the hand-back is kept in `<data>/fanout-collect.jsonl`;
   - the board gets `call_chair <letter> -> COLLECTED`.
@@ -563,7 +576,7 @@ plays: so the wait now guards timing figures only.
 - A builder told `collected` owes nothing more on that round.
 - The pulse line shows the round as `fanout k of N collected (owing …)`.
 
-**To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/lap_holders.rs`, `mcp.rs`, and `main.rs` `fanout_collect_at`). A lap not written with `--holder fanout` keeps the old one-holder rule.
+**To turn it off:** there is nothing to turn off; it is part of the app (`consonance/src-tauri/src/lap_holders.rs`, `mcp.rs`, and `delivery.rs` `fanout_collect_at`). A lap not written with `--holder fanout` keeps the old one-holder rule.
 
 ## The app's delivery refusal
 
@@ -621,7 +634,8 @@ numbers are `HANDBACK_BAR_BYTES` and `FIRST_BLOCK_LINES` there.
 
 ## The hand-back's lines and its tree — at `hand_on`
 
-**What.** A graph's edge names the gates its hand-back must pass (`digest`, `map`, `lap`, `private`, `scope`, `tests`, `verdict`), and
+**What.** A graph's edge names the gates its hand-back must pass (`digest`, `map`, `lap`, `private`, `scope`, `verdict`; `tests` is no longer
+listed: the graph-write hook refuses a graph that names it, the chair's too, since tests run once, at the landing), and
 `hand_on` runs them on **the file that was handed on**: a worktree's file where the pane wrote it, never a file of the same name in
 the room's checkout. Three things it refuses, each with the line to fix:
 
@@ -652,6 +666,7 @@ rm, mv, del and Remove-Item take; the paths of git checkout, restore, rm, mv, me
 to a shell; an inline interpreter's write call whose file names the graph. A write whose file cannot be read from the words (xargs,
 `find -exec`, `$(…)`, an unset variable) is refused too. Since D749 a read passes, `node -e` and `python -c` included, and so does a
 mention: until then 42 refusals to 12-20 were all reads.
+It also refuses anyone, the chair included, a graph whose text lists the `tests` gate: take it out of `gates` and `land_gates`.
 
 **What it does not see.** It reads words, and leans to passing what it cannot show is a write: a script file's code (`node fix.js`), a
 write path built at run time, a tree-wide git verb with no path (stash, `reset --hard`, pull), a write through `eval`, `cmd /c` or
@@ -703,7 +718,8 @@ What an order states before it goes out.
 written or edited (Write, Edit, MultiEdit) and when a `git commit` carries it, and **refuses** it when:
 
 - it has no `TIER:` line in its first 15 lines, or carries checks its tier does not allow (*just do it*: no check set, picture
-  round, mutants, full suite or wait on a review; *check it*: one or two test files, no harness);
+  round, mutants, full suite or wait on a review; *check it*: since 2026-12-25 no line that orders a test run or names a test file, but for a bug found);
+- it is a release and has no `REVIEW:` line (the read of the diffs since the last one);
 - a lower tier touches a prove-it area (export, core, a saved-track format, install, push, release, credentials, a hook or gate),
   unless a section headed "Amended" says why with a `TOUCHES:` line;
 - it names no lap that is open (`LAP:`), or carries no `SPLIT:` line;
@@ -793,7 +809,7 @@ or `landing gate: packet_…_land2_….md is refused. L400 has already had a lan
 its end: … MID-LAP LANDING: <who> needs <what> on main, because <why>`.
 
 **How to answer it:** write the line the refusal gives. It says what would stop the line it offers: a packet that touches a
-prove-it area is told to name it, not to write *check it*; one that carries a harness, a full suite or a third test file is told
+prove-it area is told to name it, not to write *check it*; one that carries a harness, a full suite or a test run is told
 what *check it* drops.
 
 **Older packets.** Each rule holds from the day it landed (prove-it names, one landing and READ FIRST from 2026-12-22), by the date
@@ -802,9 +818,9 @@ A date exempts only a packet that exists: a new one is judged whatever date its 
 HEAD may be an older one reaching its first commit, so there the date decides alone.
 
 **What it does not see.** The hook judges a Write, an Edit, and a commit whose packets are already staged or named on the command
-line. A packet copied into place by a shell command, or added and committed in one command (`git add … && git commit`), reaches
-the repository unread. A script that writes packets should hand each to the hook. The same holds for the ledger, and
-`git commit -a` does not show the hook an unstaged ledger.
+line. A packet copied into place by a shell command, or written by an earlier part of the same command that commits it, reaches
+the repository unread. A script that writes packets should hand each to the hook. The same holds for the ledger. `git add … && git commit` and
+`git commit -a` are read.
 
 **Fails open** on its own error. When it cannot load the room's `lap-open.js`, the lap rule and the one-landing rule are both off,
 and it prints one visible line, which names the lap gate; the ledger's write is unjudged the same way, with
@@ -828,7 +844,8 @@ They live in the seats' briefs:
   delivered or accepted), shows the ringing seat its open laps
   (with the dry `scratch.js seal` command) and those of its letter's folders with no LAP.json that were written in the last 24 h (with the
   `scratch.js lap` command that adopts one); older ones are the janitor's (g) list. Nothing recent and nothing open is silence. It never blocks. Each note is a row in `<data>/seal-reminder.jsonl`, the week's record that decides whether it becomes a gate.
-- **Finished work goes to the archive drive by itself** (D841): the nightly `janitor.js --apply` moves a seat's build folder (`<scratch>/.build/<seat>`)
+- **Finished work goes to the archive drive by itself** (D841; only on a machine where the janitor's tasks are set up, today D, not L: this and the two
+  C: lines below do nothing elsewhere): the nightly `janitor.js --apply` moves a seat's build folder (`<scratch>/.build/<seat>`)
   with no write for 2 days, or a lap's folder with none for 3, to `archive_dir`; never one a checkout git still knows stands in. It uses the seal above in its whole mode: every file is copied and
   compared by sha256 before the original goes. **To keep a folder where it is:** name it in your carry (`exo_memory/pinned/<letter>.md`), or
   `node consonance/tools/scratch.js hold <folder> <reason>`. **To get one back:** its place is in `<data>/janitor.jsonl` (`archived`), then
@@ -861,21 +878,18 @@ They live in the seats' briefs:
 Whoever keeps this room decides (to a seat, "the person you're with"). The program ships them on because the measurements above say
 they work. If one fires wrongly, that is a bug report with the refusal text attached, not a reason to write around it.
 
-**A lighter mode, one switch for three gates.** Set `"gates_mode": "light"` in `%USERPROFILE%\.consonance.json` (absent, or anything
+**A lighter mode, one switch for four gates.** Set `"gates_mode": "light"` in `%USERPROFILE%\.consonance.json` (absent, or anything
 else, is today's strict mode). In light mode the SOURCES gate (1) accepts an item that matches what actually ran or was fetched: a command
-quoted with its `cd … &&`, a command named by its program and a file it touched, a search query or a URL prefix. It still refuses an item
-nothing in the turn touched, and a missing or empty line. The reply slot (2) and the NEXT trailer (3) warn and let the message through
-instead of refusing it. Each still writes its row to the same ledger: the SOURCES and reply-slot rows of a light room carry
+quoted with its `cd … &&`, a command named by its program and a file it touched, a search query or a URL prefix. For an item
+nothing in the turn touched, or a missing or empty line, it writes a `warn` row and lets the message through. The reply slot (2), the NEXT trailer (3)
+and the map gate (7) warn too instead of refusing. Each still writes its row to the same ledger: the SOURCES and reply-slot rows of a light room carry
 `"mode": "light"`, and a trailer warning that strict mode would have refused says `gates_mode light`. Why: measured on this
 program's own record, 4.0% of re-sends after a refusal fixed a claim, while 10.0% removed or blurred one
 (`exo_memory/loop/loop_friction_measure_2026-10-09.md` in the lighthouse repository).
 The hooks read the key each time they run; the trailer gate is in the app, which also reads it on each message.
-The same key also lightens the session-start digest (`dev/shell/hooks/session-start.js`): in light mode each of the two recent days keeps
-its session total and one count per folder, the newest day also keeps the last three start times, and a resumed or compacted thread
-keeps counts only (about 13.4 KB becomes about 1.4 KB at startup and 1.1 KB on resume or compact, measured on this room's own digests).
-The ambient block, the seat's own recent sessions, the L3 notices and the night table are not touched.
+The same key also lightens what the app itself puts in a seat's start (`src-tauri/src/intake.rs`). The session-start digest it once lightened is gone.
 
-For the five hook gates (1, 2, 4, 5 and 6), removing the entry from `settings.json` turns the gate off at once. Running
+For the hook gates (1, 2, 4, 5, 6 and 8, and the hooks named by file above), removing the entry from `settings.json` turns the gate off at once. Running
 `dev\shell\install.ps1` again would put it back; to keep it off, mark its line in that script's `$register` list `Excluded`, with
 your reason (the script never registers an `Excluded` entry). The NEXT trailer (3) is part of the app and changes only with the code.
 

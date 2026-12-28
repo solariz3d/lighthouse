@@ -1,4 +1,4 @@
-# Plan: old rules that still say the opposite (librarian, L, 2026-12-28 01:4x). NOT begun: his go starts it
+# Plan: old rules that still say the opposite (librarian, L, 2026-12-28 01:4x). BEGUN 01:42 at his "we have ram now, could start it right"
 **HIS:** "imagine how much other lessons we learnt and forgot to rewrite what the opposite says" (01:29); "we should do a comprehensive audit, mini swarm to find more of these errors" (01:33); "wait till i have more ram bro" (01:33); "you can make the comprehenive plan for the mini swarm now before we enact it" (01:38).
 
 **What he will see:** one short page: what was wrong, what it says now, and the few places where two of his own words disagree and only he can say.
