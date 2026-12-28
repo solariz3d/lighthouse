@@ -32,7 +32,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-28 07:1x, L
-- **L412, the smaller map (Assetto):** both mains pushed 07:05 (T-180 0aea6d24, lighthouse b306c6ea). 15.34 -> 7.19 GB; on the drive 15.25 -> 3.47. LIB laid it into his game on L at 06:46; the old one is kept in `C:/consonance-scratch/lib-world-1228/game_before_l412`. **NOT checked:** put-back (eleven files with faces unmatched, its sums never reached), drawn against hit, six pictures, no drive, no loading time. Harmonia does them when his hub is closed; `handback/p-l412-landing-R_2026-12-28.md` has the last word. Then L412 closes and heavy slots on L go back to 3.
+- **L412, the smaller map (Assetto):** both mains pushed 07:05 (T-180 0aea6d24, lighthouse b306c6ea). 15.34 -> 7.19 GB; on the drive 15.25 -> 3.47. LIB laid it into his game on L at 06:46; the old one is kept in `C:/consonance-scratch/lib-world-1228/game_before_l412`. **NOT checked:** put-back (eleven files with faces unmatched, its sums never reached), drawn against hit, six pictures, no drive, no loading time. Stopped at his word 07:26: Harmonia's first job next session, then L412 closes.
 - **D has the code, not the map:** `tools/world-make.cjs` makes it. A change in the writer's code wipes its finished parts (`moved`); solartower, cliffs, drift_hall and well read differently at every start, why is open.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
 - **What comes next:** `loop/handoff_lighthouse_2026-12-28-L.md`: the hub, by the talk first, nothing ordered before his go; the full map timed in Assetto, base and with CSP effects (LIB's).
