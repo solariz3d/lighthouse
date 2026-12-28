@@ -155,6 +155,9 @@ named files. Panes follow `COMMITTEE.md` for worktrees and commits. None of them
   Oscar and Papa rest: they get a piece only when asked for by name, and the packet carries that word with its
   date. Why: his rulings of 2026-12-25 and 2026-12-28 stood in a loop file while this line said "every idle pane", and
   L412 was split over all six (`exo_memory/loop/ruling_o_and_p_rest_after_l412_2026-12-28.md`).
+  A lap has one join, Harmonia's: no builder gets a piece that takes the others' branches in, writes the whole and weighs it; that
+  is the landing. Why: ruled 2026-12-28, L412 had Papa join six branches that Harmonia was to join again
+  (`exo_memory/loop/change_l412_harmonia_joins_2026-12-28.md`).
   Falsifier: a lap that leaves one of the four with no share and no reason, or a librarian map that names a pane or a node
   (first case: `exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md:5`).
 - Keep what each pane has demonstrated on the chair and librarian side only. The librarian maintains it as a note beside
