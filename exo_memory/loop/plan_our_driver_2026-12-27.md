@@ -98,3 +98,10 @@ Opens after the lighter world, his order of 12-26 22:08 (the map, then the AI) a
 
 ABSENT: nothing of ours has met v0.13.0. Nobody has measured what a field of ours costs in frames.
 Wrong if: a jump needs a number set by hand for that one track, or ten cars are first tried after everything else is polished.
+
+## OPEN NOW, his word of 12-27 19:01 (it goes before the lighter world)
+**HIS:** "having another nap. feel free to keep going on the ai driver till like 10:30pm. You can open and use assetto, and any t-180 track. But rememebr, use Thunderhead, centrifuge has no jumps but is a long track and if they can do that consistently at a fast pace they will be good af, hazen loop is long af too and has many jumps to get right, sakura speedway another track with a jump but would be good to test it on." And: "after all work in motion is done or when ever idk"
+- **Assetto may be opened and driven by our driver, on any T-180 track, until 22:30 tonight.** One acs.exe at a time; closed at 22:30, his own settings put back as they were. His tunes and `_d1` cars stay shut.
+- **The tracks, for what each proves:** Thunderhead (the bar: the landing it already made 3 of 3) · Centrifuge (no jumps, long: lap after lap, fast and the same) · Hazen Loop (long, many jumps) · Sakura Speedway (a jump, on a track it was never made for). No tuning per track: a change that helps one is run on the others.
+- Track names stay out of T-180's public repo and its commits; labels there.
+- D985's and D984's work in motion goes on beside it; the game's window and the timing runs take turns.
