@@ -8,7 +8,7 @@
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, 15 lines at most in the first block; the packet's own number of lines if it names one.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested".
 
-**D988 smallmap (HUB): see `handback/p-d988-smallmap-B_2026-12-28.md`.** T-180 `b-d988-hub` in `C:/consonance-scratch/b-d988`; scratch `Z:/consonance/b-d988`. Next in the lap, same two checkouts: the intro; its order comes by itself.
+**D988 smallmap (HUB): see `handback/p-d988-smallmap-B_2026-12-28.md`.** T-180 `b-d988-hub` in `C:/consonance-scratch/b-d988`; scratch `Z:/consonance/b-d988`. The intro after it, same branch: `handback/p-d988-intro-B_2026-12-28.md`; look at it alone in 10 s with `play_intro.js` and app-page's step `run`.
 - Map again: `node --max-old-space-size=11000 tools/world-ac.cjs --small app/preview/world` (11 min). To turn one part in a minute: `raw/` has every part taken out once, then `thin.cjs 0 1 <PART>`, `assemble.cjs`, `points.mjs 40` (against the game's file), and the bench `frame-times/buildflight.js --stills yes`.
 - To turn: `LEVELS`, `LOOSE`, `TAR` in `src/export/smallmap.js`; light, sky, rock in the `WGSL` of `app/preview/smallview.js`.
 - A checkout given to app-page's `serve` needs a Windows path, or nothing is served.
