@@ -113,10 +113,10 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
 - Push only through the landing pane, after its tests and the credential scan (`push-gate.js`).
 - **His files:** never type his email. His tracks, saves and AC folder are read-only. Nothing of his is cleaned without his word on a listed, byte-checked backup.
 - **No quotes from him** in public changelogs, release notes or builder code. No lap ids or room paths in builder code.
-- **His game and drives:** his game never pauses a run, and no frame-time figure is taken while it runs. G: is read-only. Scratch goes under `scratch_dir` in `~/.consonance.json`.
+- **His game and drives:** his game never pauses a run; no frame-time figure while it runs. G: is read-only. Checkouts go under `scratch_dir`; on D all else to `Z:/consonance/<letter>-<lap>`, named in every packet.
 - **Never close** his `t180-track-builder.exe`, or an `acs.exe` a pane didn't start. One AC session at a time, announced on the board.
-- **Heavy runs** go in the background at BelowNormal, under `heavy-run.js`. Headless browsers: `--mute-audio` and the title `zz-headless-test`.
-- **Machines:** D builds only on weekends. Never use OneDrive between D and L. Rebuild only at a natural restart.
+- **Heavy runs:** background, BelowNormal, under `heavy-run.js`. Headless browsers: `--mute-audio`, title `zz-headless-test`.
+- **Machines:** D builds only on weekends. No OneDrive between D and L. Rebuild only at a natural restart.
 - **Rights:** Acceleracers is mood only. Car code and author files stay out of repos.
 
 ## The failure this seat exists to prevent

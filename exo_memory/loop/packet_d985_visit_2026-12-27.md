@@ -23,6 +23,7 @@ READ FIRST: his words above, with their place in `C:/Users/nname/Desktop/lightho
 **Wrong if** the visit needs a second one, or it starts anything without his word.
 
 ## How to work
+- **What you make goes to `Z:/consonance/a-d985`** (his word, 18:12): pictures, films, worlds, kept builds, evidence. Only checkouts and their builds stay under `C:/consonance-scratch`. Frames and anything timed are read from C:, and go over when done.
 - **Yours:** the visit's list, and what it lays ready.
 - Code: a new branch `a-d985-visit` on Charlie's join, in `C:/consonance-scratch/a-d805-join`; what lies there now is committed first and stays as a branch. Records: `C:/consonance-scratch/a-d805-join-rec`, going on in your branch there.
 - **Assetto is not opened, for any reason,** and no AI car drives: that waits for his word. His game, cars, skins and settings are read, never written, by us or by a test.
