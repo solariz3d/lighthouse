@@ -1,0 +1,8 @@
+row 3620 no 1|came|gap 127.0 drop 2.5 ramp 5.1 slope -6.2|418 km/h at the lip|hold 0.18|down|12.2 m past the edge after 1.20 s|nose -6.9 against the slope|8.5 m/s into it|override 0.00 s|foreseen from
+row 4012 no 2|came|gap 121.1 drop -0.8 ramp 6.2 slope -3.5|408 km/h at the lip|hold 0.17|down|10.3 m past the edge after 1.16 s|nose -8.1 against the slope|9.8 m/s into it|override 0.01 s|foreseen fro
+row 12690 no 3|came|gap 221.5 drop 0.3 ramp 11.6 slope -10.9|422 km/h at the lip|hold 0.18|down|-1.4 m past the edge after 1.90 s|nose -4.4 against the slope|4.0 m/s into it|override 0.00 s|foreseen f
+row 14953 no 4|came|gap 202.4 drop -2.2 ramp 7.1 slope -2.1|527 km/h at the lip|hold 0.73|down|5.0 m past the edge after 1.42 s|nose -9.3 against the slope|21.3 m/s into it|override 0.06 s|foreseen fr
+row 16803 no 5|came|gap 109.3 drop 1.1 ramp 5.7 slope -1.9|372 km/h at the lip|hold 0.15|down|7.4 m past the edge after 1.12 s|nose -10.1 against the slope|11.8 m/s into it|override 0.01 s|foreseen fr
+row 23157 no 6|came|gap 225.8 drop 76.0 ramp -5.0 slope -16.6|389 km/h at the lip|hold 0.15|down|3.0 m past the edge after 2.19 s|nose -19.0 against the slope|31.6 m/s into it|override 0.00 s|foreseen
+row 27145 no 7|came|gap 141.8 drop 6.1 ramp 4.0 slope -5.3|432 km/h at the lip|hold 0.20|down|0.6 m past the edge after 1.19 s|nose -8.4 against the slope|11.8 m/s into it|override 0.00 s|foreseen fro
+row 3620 no 8|came|gap 127.0 drop 2.5 ramp 5.1 slope -6.2|418 km/h at the lip|hold 0.18|down|10.3 m past the edge after 1.19 s|nose -6.9 against the slope|8.3 m/s into it|override 0.01 s|foreseen from

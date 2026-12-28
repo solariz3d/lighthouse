@@ -1,0 +1,33 @@
+O-8b lip 73.5 km/h 438.428 air 1.622
+0.0  m 0  up 0.0  kmh 438  pitch 7.6  roll -1.4  row 5320
+0.2  m 24  up 3.6  kmh 438  pitch 7.4  roll -0.8  row 5345
+0.4  m 48  up 6.3  kmh 438  pitch 4.7  roll 0.1  row 5369
+0.6  m 72  up 7.9  kmh 437  pitch 0.3  roll 0.5  row 5393
+0.8  m 97  up 8.4  kmh 437  pitch -4.3  roll 0.6  row 5418
+1.0  m 121  up 7.7  kmh 438  pitch -7.9  roll 0.6  row 5442
+1.2  m 145  up 5.5  kmh 438  pitch -10.4  roll 0.6  row 5466
+1.4  m 169  up 2.1  kmh 439  pitch -11.9  roll 0.6  row 5490
+1.6  m 193  up -2.5  kmh 441  pitch -13.7  roll 0.5  row 5515
+1.8  m 217  up -6.7  kmh 433  pitch -10.8  roll 0.4  row 5539
+O-8b lip 173.4 km/h 438.514 air 1.615
+0.0  m 0  up 0.0  kmh 439  pitch 7.6  roll -1.4  row 5321
+0.2  m 24  up 3.6  kmh 438  pitch 7.5  roll -0.7  row 5345
+0.4  m 48  up 6.3  kmh 438  pitch 4.9  roll 0.1  row 5369
+0.6  m 72  up 8.0  kmh 437  pitch 0.3  roll 0.5  row 5393
+0.8  m 97  up 8.5  kmh 437  pitch -4.4  roll 0.6  row 5418
+1.0  m 121  up 7.7  kmh 438  pitch -8.3  roll 0.6  row 5442
+1.2  m 145  up 5.6  kmh 439  pitch -10.7  roll 0.6  row 5466
+1.4  m 169  up 2.1  kmh 440  pitch -12.0  roll 0.6  row 5490
+1.6  m 193  up -2.5  kmh 441  pitch -13.6  roll 0.5  row 5515
+1.8  m 217  up -6.7  kmh 432  pitch -10.8  roll 0.8  row 5539
+O-8b lip 272.8 km/h 438.462 air 1.617
+0.0  m 0  up 0.0  kmh 439  pitch 7.6  roll -1.4  row 5321
+0.2  m 24  up 3.6  kmh 438  pitch 7.4  roll -0.8  row 5345
+0.4  m 48  up 6.3  kmh 438  pitch 4.8  roll 0.1  row 5369
+0.6  m 73  up 7.9  kmh 437  pitch 0.3  roll 0.5  row 5394
+0.8  m 97  up 8.4  kmh 437  pitch -4.3  roll 0.6  row 5418
+1.0  m 121  up 7.7  kmh 438  pitch -8.0  roll 0.6  row 5442
+1.2  m 145  up 5.5  kmh 438  pitch -10.4  roll 0.6  row 5466
+1.4  m 169  up 2.1  kmh 439  pitch -11.9  roll 0.6  row 5491
+1.6  m 193  up -2.5  kmh 441  pitch -13.7  roll 0.5  row 5515
+1.8  m 217  up -6.7  kmh 432  pitch -10.6  roll 0.7  row 5539
