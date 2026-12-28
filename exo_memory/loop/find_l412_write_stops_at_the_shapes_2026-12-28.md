@@ -10,3 +10,9 @@ Then the same command again; it carries on from the parts. Watch the ground: whe
 
 FILES: `src/export/worldshapes.js` · `test/export_worldshapes.test.js`
 Wrong if: it falls at the same line with that paint asked for.
+
+## The second stop, 06:30: "worldsprig: ask ready() first" (read in the code, not run)
+The first mend held: it got past that line. The twigs' picture is made ready only where the wild plants are written (`worldwrite.js`:145, `if (wants('wild')) { if (dress) await SPRIG.ready(); …`). When the world is joined from its parts, that ran in another process or not at all, and the join is the first to wear a twig.
+**The line:** `await SPRIG.ready();` at the top of `openShapes` in `worldwrite.js`:64 (it is async, the join waits for it, and `SPRIG` is already there; a second call costs nothing, `if (pic) return`).
+**Before another whole run: the join alone, on the kept parts.** Two stops in a row were in the join, each found only after 9 to 19 minutes of writing. Whatever is next in it should be met in a minute. The well, the cliffs, the solar tower and the drift hall are "not as it was" at every start and drag the ground (5 min) with them; for tonight take the parts as they are kept. Why they differ goes on the list.
+FILES: `src/export/worldwrite.js` · its test in `test/export_worldshapes.test.js`
