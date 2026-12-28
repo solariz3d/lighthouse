@@ -114,9 +114,9 @@ async function timed({ inputs, out, log }, ends) {
   if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const rate of inputs.rate === 'both' ? ['paced', 'uncapped'] : [inputs.rate]) for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs: { ...inputs, rate }, out, log })); return bad; }   // what drawing costs with the world under the road
   let wrong = 0;   // the exit of the opening and of the sheet
   if (inputs.holds === 'yes') {   // exit 1 on a fault of the page
-    if (roots.length !== 1 || !/^\d+,\d+,\d+$/.test(inputs['holds-seconds']) || !(Number(inputs['holds-every']) >= 1) || !(Number(inputs['holds-step']) > 0)) throw T.refuse('holds takes one checkout; holds-seconds is three numbers with commas, holds-every and holds-step are numbers');
+    if (!/^\d+,\d+,\d+$/.test(inputs['holds-seconds']) || !/^[1-9]$/.test(inputs['holds-again']) || !(Number(inputs['holds-screen']) >= 0) || !(Number(inputs['holds-held']) >= 0) || !(Number(inputs['holds-every']) >= 1) || !(Number(inputs['holds-step']) > 0)) throw T.refuse('holds-seconds is three numbers with commas, holds-again 1 to 9; holds-every, holds-step, holds-screen and holds-held are numbers');
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
-    return holds(roots[0], { openHub, inputs, out, log });
+    return holds(roots, { openHub, inputs, out, log });
   }
   if (inputs.trace === 'yes') {   // the first minute as it is met: the stops named from the browser's own trace, and what a middle frame takes on each thread. Exit 1 on a fault of the page, or a trace that lost events
     if (roots.length !== 1 || !(Number(inputs['trace-seconds']) > 0 && Number(inputs['trace-seconds']) <= 240) || !(Number(inputs['trace-stops']) >= 1)) throw T.refuse('the trace takes one checkout; trace-seconds is 1 to 240 and trace-stops 1 or more');
