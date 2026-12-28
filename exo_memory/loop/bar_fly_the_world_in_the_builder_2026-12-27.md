@@ -1,4 +1,10 @@
 # The bar: he flies the whole world in the track builder, with no lag (librarian, D, 2026-12-27 22:4x)
+**NEWEST, HIS, 2026-12-28 06:38, it comes before all below:** "it doesnt need to look perfect or good, just an exact approximation of the world and how it looks so i can place the track where it will actually go"
+- So a **stand-in** of the world in the builder. EXACT: where everything is, how high the ground lies, how large and wide each thing is, where the roads run, what a car would hit. ROUGH: surfaces, small things, light. Plain colours like the real ones, so he knows where he is.
+- Mine: one light file of the whole map, all of it in at once, so nothing has to come in while he flies. Made by the same writer as the game's map, from the land and the far shapes, so the two cannot drift apart; made again when the map is.
+- It no longer needs the hub's world, so the hub can drop what it does not show without the builder waiting on it (`idea_hub_holds_only_the_hub_2026-12-28.md`, its seam with `lend.js`).
+- The far shapes are cut for the eye from afar. Where a track passes close under or beside something, the hit shape is the true one: use that there, or for all. To be tried.
+**Wrong if** a track laid clear of a thing in the builder touches it in the game; or he cannot tell where he is.
 **HIS, 22:40:** "because rememeber the whole point we are making the hub world as detailed in our app is because we can also build within the world within the track builder, the camera should be able to traverse the loaded in world without lag"
 
 **What he will see:** Build in the desert, the world in, he flies from the hub to the dam, the town, the stores and back at his speed, low and high, turns sharply, lays a point: no hitch, nothing arriving in front of him.
@@ -20,4 +26,4 @@ READ FIRST: `loop/change_builder_flies_and_needs_all_2026-12-26.md` (the same wi
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** the figures are green and he still feels a hitch when he flies.
 
-- **HIS, 2026-12-28 06:37:** "yes for the hub itself, but see when we put the world into track builder, that is when it needs to crank into over time to work good and be optimized on the grand scale of the map". So three jobs, three ways to be light: the hub keeps only what is seen from it; the game gets the packed map; **the builder carries all of it, and is where L412's savings are owed next** (the land's lighter cut, faces nobody can see, pictures packed on the card). Mine: near him whole, far off light, and what comes in is brought before he gets there, by where he is flying to. The lighter near and far shapes the map's writer makes could be the builder's too, made once: untried.
+- **HIS, 2026-12-28 06:37:** "yes for the hub itself, but see when we put the world into track builder, that is when it needs to crank into over time to work good and be optimized on the grand scale of the map". So three jobs, three ways to be light: the hub keeps only what is seen from it; the game gets the packed map; **the builder carries all of it, and is where L412's savings are owed next** (the land's lighter cut, faces nobody can see, pictures packed on the card). (Mine, "near him whole, far off light, brought before he gets there": struck by his next word.)
