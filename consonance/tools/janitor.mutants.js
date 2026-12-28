@@ -264,6 +264,8 @@ const MUTANTS = [
   ["D986 the oldest builds stay beside the app", SRC, "b.st.mtimeMs - a.st.mtimeMs", "a.st.mtimeMs - b.st.mtimeMs", 'D986'],
   ["D986 a copy is taken for the build by its name alone", SRC, "fs.existsSync(f) && sameFile(f, x.path)", "fs.existsSync(f)", 'D986'],
   ["D986 a copy is not compared", 'scratch.js', "const d = treeDiff(was, read(part)); if (d.length)", "const d = treeDiff(was, read(part)); if (false)", 'D986'],
+  ["D986 the date of the history file counts, not its last entry", SRC, "return last ? Math.min(at, Number(last[1]) * 1000) : at;", "return at;", 'D986'],
+  ["D986 a history that does not read counts for nothing", SRC, "Number(last[1]) * 1000) : at;", "Number(last[1]) * 1000) : 0;", 'D986'],
 ];
 
 function tree() {

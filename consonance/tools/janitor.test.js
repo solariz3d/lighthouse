@@ -2022,3 +2022,11 @@ test('D986 the ledger names the branch a checkout stood on, not another at the s
     git(repo, 'worktree', 'add', at, branch); assert.ok(fs.existsSync(path.join(s.w[0], 'a.txt')));
   } finally { scratch.rm(s.root); }
 });
+test('D986 git\'s own housekeeping, which rewrites every checkout\'s history file, does not make a checkout young; an entry of today does', () => {
+  const s = scratchBox(['q-one']); try {
+    const f = path.join(git(s.w[0], 'rev-parse', '--absolute-git-dir'), 'logs', 'HEAD'), wrote = (days) => { fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/> \d+ /g, `> ${Math.floor((NOW - days * DAY) / 1000)} `)); fs.utimesSync(f, new Date(NOW - 36e5), new Date(NOW - 36e5)); };
+    wrote(5); assert.deepEqual(paths(J.plan(s.p()).classes.e), s.w);
+    wrote(0.2); assert.deepEqual(J.plan(s.p()).kept.e.young, s.w);
+    fs.writeFileSync(f, 'not a history\n'); fs.utimesSync(f, new Date(NOW - 36e5), new Date(NOW - 36e5)); assert.deepEqual(J.plan(s.p()).classes.e, [], 'one that does not read counts by its date');
+  } finally { scratch.rm(s.root); }
+});

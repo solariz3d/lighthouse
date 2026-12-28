@@ -324,6 +324,13 @@ async function waitForLocks(o, { clock = Date.now, sleep = (ms) => new Promise((
 }
 
 const git = (cwd, args, input = '') => { const r = spawnSync('git', ['-C', cwd, ...args], { input, encoding: 'utf8', timeout: 20000, maxBuffer: 256 << 20, windowsHide: true }); return { ok: r.status === 0, out: String(r.stdout || '').trim() }; };
+/** When git last touched one of a worktree's own files. Its history by the time of its last entry: `git gc` rewrites the history file of every worktree at once,
+ *  and by the file's date all of them were in use again each time (48 GB kept, D986). Never later than the file's date; one that does not read counts by it. */
+function gitTouched(file) {
+  const at = fs.statSync(file).mtimeMs; if (path.basename(path.dirname(file)) !== 'logs') return at;
+  const last = /> (\d+) [+-]\d{4}(\t.*)?$/.exec(fs.readFileSync(file, 'utf8').trimEnd().split('\n').pop());
+  return last ? Math.min(at, Number(last[1]) * 1000) : at;
+}
 /** What a worktree is: its repo's main checkout, whether HEAD is in main, and when git last touched it. */
 function worktreeFacts(wt) {
   const top = git(wt, ['rev-parse', '--show-toplevel']);
@@ -334,7 +341,7 @@ function worktreeFacts(wt) {
   const merged = branch ? spawnSync('git', ['-C', wt, 'merge-base', '--is-ancestor', 'HEAD', branch], { timeout: 20000, windowsHide: true }).status === 0 : false;
   const gd = git(wt, ['rev-parse', '--absolute-git-dir']);
   let touched = 0;
-  for (const f of ['HEAD', 'index', path.join('logs', 'HEAD')]) { try { touched = Math.max(touched, fs.statSync(path.join(gd.out, f)).mtimeMs); } catch (_) {} }
+  for (const f of ['HEAD', 'index', path.join('logs', 'HEAD')]) { try { touched = Math.max(touched, gitTouched(path.join(gd.out, f))); } catch (_) {} }
   return { git: true, mainCheckout, branch, merged, touched, gitDir: gd.ok ? gd.out : null };
 }
 
