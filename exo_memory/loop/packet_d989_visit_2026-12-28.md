@@ -26,6 +26,11 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d988-landin
 
 **Wrong if** a mean is told without its worst place, or a profile without its price.
 
+## Amended by the chair, 14:1x: the first visit may be yours too
+Bravo and Charlie have one visit ready, `Z:/consonance/c-d989/visit/both.json` (three openings, 16 minutes and three loadings, 37 at most). His screen was locked and Steam off when they asked. **If their hand-backs say VISIT OWED, run that list first, in the same sitting as yours,** and tell him both together, with the minutes and the openings of the whole. The aim of two openings is then five.
+- From it come: the "before" of today's map, the road's height from the seat and beside a tyre, and each look's ms and its picture off and on.
+- What it shows to be wrong is named by part, so that Bravo writes that part alone again before the map is laid in.
+
 ## How to work
 - **Yours:** the bench `world/in-assetto` and the profiles' data file.
 - **Opening the game takes his screen, so he is told first.** Have the visit whole and rehearsed (`open` no, then plan), then `raise_pull`: "visit ready", how many minutes, how many openings. Go when the answer comes; work on meanwhile. Never while he plays or his hub is open. Bench `world/in-assetto`, which puts everything of his back; `heavy-run` with `--exclusive --timing`; every part with a time limit.
