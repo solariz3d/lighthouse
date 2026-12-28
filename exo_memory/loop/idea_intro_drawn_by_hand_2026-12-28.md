@@ -25,3 +25,9 @@ HIS: "the drawings look like a good base to work off of, but some of the cars wh
 - **Cause:** not the colours: the outside of the body was left out and the inside drawn. Mended on `lib-ink` ad47da72 and, for the real intro, `lib-intro-side` 7d26ca1a.
 - **Looked at:** all fourteen of his cars, from behind and from the side (`Z:/consonance/lib-1228/sketch/all74.png`, `all60.png`).
 - **Left:** the flame comes from the middle whatever the car's exhausts; the black lines over the road are heavy up close; a loose smoke ball at times.
+
+## 11:10, HIS: "now that is the real base"
+- **Base:** `lib-ink`, its newest commit (flames from each car's own jets, thin joints in the road, the loose smoke ball gone).
+- **How the jets are known:** `turbine.js` lays by `jets|<car>` in the intro's store when it builds a car's plumes; `keep.js` `pick()` hands it on. A car the hub has not built since then has one flame from the middle. NOT yet seen in the real hub: the test page wrote the same record itself.
+- **Checked:** fourteen cars looked at in film; the intro and turbine tests 51 pass, 0 fail.
+- **Left before it is the real intro:** the name "T-180 HUB" in this style, the opening and the end, how evenly it draws while the hub loads, other window shapes.
