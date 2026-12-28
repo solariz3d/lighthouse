@@ -16,7 +16,7 @@
     "top": { "what": "rows a table shows", "default": "25" },
     "same": { "what": "with two folders: yes looks from spots near and far of every file whether the same triangles are drawn, by place, normal and picture, the same way round", "default": "yes" },
     "spots": { "what": "metres from a file's middle for those looks, x,z with ; between", "default": "0,0;300,40;-620,210;880,-130;-1240,300;2050,900;2620,-300;-6500,2000" },
-    "stands": { "what": "what stands many times: same-size or any-size counts how much of each file is one shape again (any-size to a 60th of a piece: the most there is to share, its look not judged); put-back lays the copies of the second folder's shapes.json out and holds every near triangle against the first folder, both ways", "default": "no" }
+    "stands": { "what": "what stands many times: same-size or any-size counts how much of each file is one shape again (any-size to a 60th of a piece: the most there is to share, its look not judged); put-back lays the copies of the second folder's shapes.json out and holds every near triangle against the first folder, both ways, one file after the other (only: which files). A red names the file, the square metres and the place", "default": "no" }
   },
   "out": "weight.txt: pictures (each once, however many files carry it) and points (44 bytes each, 2 more for each corner of a triangle), drawn and only hit; then the tables. With two folders: every file's weight before and after, and triangles lost or added at the spots. Exit 1 if any is.",
   "reset": "Nothing is kept; the files are only read, five at a time.",
