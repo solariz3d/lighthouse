@@ -32,3 +32,11 @@ Which places; which garage he means; alone, with friends on a server, or both.
 - MAIN: his T-180 track, its own grid and pits, the game's normal pits and starts; a race begins there. ALTERNATE: hub, racing circuit, drift circuit, gas stations, garage, reached by the menu. Until his track stands, the hub's top parking lot is the main one.
 - So the main spawn is a setting of the world, not a fixed place, or the world is written twice for it.
 - The menu is for cruising: in a race it stays shut (my proposal).
+
+## Added 2026-12-28 04:35 (L): the menu is the T-180 HUB app, inside the game
+**HIS:** "no the hub screen closes like it does to save resource, not CLOSE but you know, then, we can have our t-180HUB app in the app shelf in game in assetto, access that, and that will be where everything is controlled for teleporting around to found locations, other functions and features we have yet to implement, so everything will be done within assetto when the player is in the world, they just need to move the app to where they can access it fast"
+- **So the hub does not steer the running game.** It sleeps as it does today. My live link (hub says "go", car goes; `research/csp_as_its_makers_2026-12-28/00_what_we_want.md`) falls away for this; it had been my idea, not his.
+- One app, named T-180 HUB, in the game's own bar of apps. In it: the places found so far, and go there. What comes later gets its page in the same app. Places not found stay dark shapes (05:09 above).
+- The player puts it where the hand finds it; the game keeps the place of its windows. A key or wheel button that opens it as well: my proposal (an app may wake on a `BUTTON`, `02_scripts_and_rights.md` "The app's manifest").
+- Found places are kept by the app on the player's machine (`ac.storage`), so the hub can read them later if he wants them shown on its map.
+- To settle: may one jump while driving, or only when stopped (asked 04:3x).

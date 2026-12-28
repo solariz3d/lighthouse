@@ -8,7 +8,7 @@ Installed: patch 0.3.1, build 4302. Previews 67 and 76 of 0.3.2 have faults: do 
 | part | goes to | does | switched on by |
 |---|---|---|---|
 | map with its script | `content/tracks/<id>` | ground, lights, weather of the place, sound | the map |
-| app | `apps/lua/<Name>` | menu, places, link to the hub, files | itself; asleep elsewhere, the map wakes it (`ac.setAppOpen`) |
+| app | `apps/lua/<Name>` | T-180 HUB: menu, found places, later features, files | itself; asleep elsewhere, the map wakes it (`ac.setAppOpen`) |
 | mode | `extension/lua/new-modes/<id>` | races, starts and ends, ghosts, other car without a reload | the hub, by one line in race.ini |
 | car's own script | in the car | steering, wheels, jets | the car |
 Those four need no change to a player's settings. A loading screen, camera or filter of ours for ALL tracks does: ask first, keep the old value (02, "What our installer must do"). Physics rights are two locks in the map's `surfaces.ini`, six lines (02, "Physics rights").
@@ -18,7 +18,7 @@ Those four need no change to a player's settings. A loading screen, camera or fi
 |---|---|---|---|
 | go to any place from a menu; stations as stops; no two cars on one spot | **sure** alone; online not confirmed for an app | app + map: `setCarPosition`, all cars' places readable | the menu with five places |
 | a place's name as you find it | **sure** | app or map script | with the menu |
-| hub and game one thing: pick in the hub, be there in the game; back in the hub fast | **sure** for the live link; another track or car is a full reload | WebSocket on 127.0.0.1; `ac.restartAssettoCorsa`; the reopening is the hub's if the hub starts the game | hub says "go", car goes |
+| all of it from inside the game, in one app, T-180 HUB; the hub sleeps meanwhile (his, 04:35; no live link wanted) | **sure** | the app in the game's own bar; `loop/idea_eco_stores_and_spawn_menu_2026-12-27.md`, "Added 2026-12-28". Another track or car is a full reload | with the menu |
 | our desert floor and ripples in the game | **try**, likely | formula drawn into pictures for the land's own material; keeps shadows, headlights, rain (03 §1 A) | one square of land, beside the old one |
 | rest of the hub's looks: worn edges, beams, marble, lit rooms, lamps that flicker | **sure** for most | own pixel shader on a mesh; lamps by a condition fed from the script | one lamp |
 | lights over the desert, and light that bends | lights **sure**; bend **try**, with a solid way behind it | full-screen pass over a copy of the picture; else our own weather style (03) | one stone, bend on and off, ms on both machines |
