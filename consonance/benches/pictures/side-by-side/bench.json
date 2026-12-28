@@ -6,7 +6,8 @@
     "before and after",
     "crop, zoom, enlarge, twice the size",
     "caption, label under a picture",
-    "page of places, photograph beside before and now"
+    "page of places, photograph beside before and now",
+    "where two pictures differ, dot by dot, a difference picture, how many dots changed"
   ],
   "inputs": {
     "rows": {
@@ -20,6 +21,10 @@
     "shape": {
       "what": "every picture cut from its middle to this shape, wide:high, so photographs and stills stand in even rows; nothing: each keeps its own",
       "like": "16:9"
+    },
+    "differ": {
+      "what": "yes: two pictures of one size to a row, and a third is laid beside them that shows where they differ, with how many dots do and by how much",
+      "default": "no"
     },
     "width": {
       "what": "how wide each picture is on the sheet, in dots",
@@ -66,6 +71,15 @@
         "shape": "16:9"
       },
       "job": "p-d983-join-C_2026-12-27.md"
+    },
+    {
+      "id": "where-they-differ",
+      "what": "two stills from one camera, before and after, and a picture of what changed",
+      "set": {
+        "rows": "before.png=before|after.png=after",
+        "differ": "yes"
+      },
+      "job": "p-l412-land-A_2026-12-28.md"
     }
   ]
 }
