@@ -409,8 +409,6 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/sheet.test.js` (L403): that arithmetic, no browser.
 - `consonance/benches/world/frame-times/opening.js` (L403): the hub's opening second by second, and a planted delay.
 - `consonance/benches/world/frame-times/opening.test.js` (L403): its arithmetic, no browser.
-- `consonance/benches/world/frame-times/holds.js` (D988): what an open hub holds by process and by owner (cars, places far and near, the hub), and how many frames of its first minute kept the screen's step; three openings, one without cars
-- `consonance/benches/world/frame-times/holds.test.js` (D988): its sums by owner and its count of steps, without a browser
 - `consonance/benches/world/frame-times/lanes.js` (L404): frames running: the lanes read apart with a planted cost, and a change set beside the page
   as it ships in a second browser.
 - `consonance/benches/world/frame-times/lanes.test.js` (L404): its arithmetic, no browser.
