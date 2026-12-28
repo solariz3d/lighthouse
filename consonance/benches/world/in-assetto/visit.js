@@ -35,6 +35,16 @@ const raceIni = ({ track, car, skin, weather, hour = 12, date = null }) => ini([
   ['CAR_0', { SETUP: '', SKIN: skin, MODEL: '-', MODEL_CONFIG: '', BALLAST: 0, RESTRICTOR: 0, DRIVER_NAME: 'Player', NATIONALITY: '' }], ['SESSION_0', { NAME: 'Practice', TYPE: 1, DURATION_MINUTES: 60, SPAWN_SET: 'PIT' }]]);
 /** a weather style: a folder with the patch's two files in it, under a name of the builder's, so that it can lie over none of his */
 function styleOf(dir) { const name = path.basename(dir), lost = ['weather.lua', 'manifest.ini'].filter((f) => !fs.existsSync(path.join(dir, f))); if (!/^t180b_[a-z0-9_]+$/.test(name)) throw refuse(name + ' is not a style of the builder (t180b_...)'); if (lost.length) throw refuse('the style ' + name + ' is not whole: ' + lost.join(', ')); return { name, files: walk(dir).files }; }
+/** a skin that is lent to a car for the visit: a folder as the game wants it, under a name that can lead nowhere else */
+function skinOf(dir) { const name = path.basename(dir), lost = ['ui_skin.json'].filter((f) => !fs.existsSync(path.join(dir, f))); if (!/^[a-z0-9_]{1,60}$/.test(name)) throw refuse(name + ' is not the name of a skin (small letters, digits and _)'); if (lost.length) throw refuse(dir + ' is no skin: ' + lost.join(', ') + ' is not there'); return { name, files: walk(dir).files }; }
+/** a folder of ours, laid into the game under its mark; state.json has its place first, so that whoever ends the visit finds it */
+function layIn(dir, key, to, from, files) { setState(dir, { [key]: { to, files } }); fs.mkdirSync(to); fs.writeFileSync(path.join(to, MARK), JSON.stringify({ visit: dir })); for (const f of files) { fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true }); fs.copyFileSync(path.join(from, f), path.join(to, f)); } }
+/** takes such a folder out again: the files laid there go, what the game wrote beside them is moved into the visit's folder. Returns how many went, or says in `why` that it is not ours */
+function takeOut(dir, store, name, to, files, why) {
+  const mark = path.join(to, MARK); let took = 0; if (!fs.existsSync(mark) || JSON.parse(fs.readFileSync(mark, 'utf8')).visit !== dir) { why.push(to + ' is not the folder this visit put there; left alone'); return took; }
+  for (const f of files) { const p = path.join(to, f); if (fs.existsSync(p)) { fs.unlinkSync(p); took++; } } for (const f of walk(to).files) if (f !== MARK) { const n = path.join(store, 'new', name, f); fs.mkdirSync(path.dirname(n), { recursive: true }); fs.copyFileSync(path.join(to, f), n); fs.unlinkSync(path.join(to, f)); }
+  for (const d of walk(to).dirs.sort((a, b) => b.length - a.length)) fs.rmdirSync(path.join(to, d)); fs.unlinkSync(mark); fs.rmdirSync(to); return took;
+}
 /** one value in a settings file, every other byte left; a missing one is added under its heading */
 function setValue(text, section, key, value) {
   const eol = text.includes('\r\n') ? '\r\n' : '\n', lines = text.split(/\r?\n/), at = lines.findIndex((l) => l.trim().toUpperCase() === '[' + section + ']'); if (at < 0) return text.replace(/\s*$/, eol + eol) + '[' + section + ']' + eol + key + '=' + value + eol;
@@ -52,11 +62,8 @@ async function finish(dir, { log } = {}) {
   if (own && !await G.close(own, { exe: s.exe, log: say })) return { ok: false, why: ['the game that was opened here could not be closed, so nothing was put back yet; close it, then put-back'] };
   const back = putBack(s.store); why.push(...back.failed, ...back.bad);
   const to = path.join(s.game, 'content', 'tracks', s.track); let took = 0;
-  if (s.trackIn && !s.keepTrack && fs.existsSync(to)) {
-    const mark = path.join(to, MARK); if (!fs.existsSync(mark) || JSON.parse(fs.readFileSync(mark, 'utf8')).visit !== dir) why.push(to + ' is not the folder this visit put there; left alone');
-    else { for (const f of s.files) { const p = path.join(to, f); if (fs.existsSync(p)) { fs.unlinkSync(p); took++; } } for (const f of walk(to).files) if (f !== MARK) { const n = path.join(s.store, 'new', 'track', f); fs.mkdirSync(path.dirname(n), { recursive: true }); fs.copyFileSync(path.join(to, f), n); fs.unlinkSync(path.join(to, f)); }
-      for (const d of walk(to).dirs.sort((a, b) => b.length - a.length)) fs.rmdirSync(path.join(to, d)); fs.unlinkSync(mark); fs.rmdirSync(to); }
-  }
+  if (s.trackIn && !s.keepTrack && fs.existsSync(to)) took += takeOut(dir, s.store, 'track', to, s.files, why);
+  if (s.skinIn && fs.existsSync(s.skinIn.to)) took += takeOut(dir, s.store, 'skin', s.skinIn.to, s.skinIn.files, why);
   const strays = (await writtenSince(s.game, s.begun, [...placesOf(s.game, s.docs).map((p) => p.dir), ...(s.keepTrack ? [to] : [])])).files; if (strays.length) say('written elsewhere in the game\'s folder during the visit, left as they are: ' + strays.join(', '));
   const end = { strays, restored: back.restored, moved: back.moved, files: back.files, read: back.read, took }; if (!why.length) { letGo(s.store); setState(dir, { phase: 'done', end }); } say(why.length ? 'NOT all back: ' + why.join('; ') : `put back: ${back.restored.length} files restored, ${back.moved.length} new ones moved into the visit's folder; all ${back.files} are as they were (${back.read} by their sums, the rest by size and time)`);
   return { ok: !why.length, why, ...end };
@@ -85,12 +92,12 @@ async function openAndWait(dir, game, app, { exe, docs, loadLimit, tourLimit, qu
 }
 const LOGS = ['log.txt', 'errors.txt', 'custom_shaders_patch.log', 'py_log.txt'];
 
-async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open = true, keepTrack = false, car, skin, weather, hour = 12, date = null, style: styleFrom = null, filter = null, far, settle, watch, loadLimit, tourLimit, quick = 40, tries = 3, twice = false, deadline = Infinity, steam = true, log = console.log, rows = G.readProcesses }) {
-  const style = styleFrom ? styleOf(styleFrom) : null, styleTo = style && path.join(game, 'extension', 'weather', style.name), track = trackOf(from), to = path.join(game, 'content', 'tracks', track.name), pointer = path.join(visits, 'open.json'), app = path.join(game, 'apps', 'lua', APP.NAME);
+async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open = true, keepTrack = false, car, skin: itsSkin, skinFrom = null, weather, hour = 12, date = null, style: styleFrom = null, filter = null, far, settle, watch, loadLimit, tourLimit, quick = 40, tries = 3, twice = false, deadline = Infinity, steam = true, log = console.log, rows = G.readProcesses }) {
+  const lent = skinFrom ? skinOf(skinFrom) : null, skin = lent ? lent.name : itsSkin, skins = path.join(game, 'content', 'cars', car, 'skins'), style = styleFrom ? styleOf(styleFrom) : null, styleTo = style && path.join(game, 'extension', 'weather', style.name), track = trackOf(from), to = path.join(game, 'content', 'tracks', track.name), pointer = path.join(visits, 'open.json'), app = path.join(game, 'apps', 'lua', APP.NAME);
   if (!fs.existsSync(path.join(game, exe)) || !fs.existsSync(path.join(game, 'content', 'tracks'))) throw refuse(game + ' is not the game\'s folder'); if (!fs.existsSync(path.join(docs, 'cfg', 'race.ini'))) throw refuse(docs + ' holds no settings of the game');
   if (fs.existsSync(pointer)) throw refuseAll('an earlier visit has not put everything back (' + jsonIn(pointer)?.dir + '); run it with --put-back yes first');
   if (filter !== null && !/^[\w &.-]+$/.test(filter)) throw refuse(filter + ' is no name of a picture filter');
-  for (const p of [...(filter ? [path.join(game, 'system', 'cfg', 'ppfilters', filter + '.ini')] : []), path.join(game, 'content', 'cars', car, 'skins', skin), path.join(game, 'content', 'weather', weather)]) if (!fs.existsSync(p)) throw refuse('the game has no ' + p); for (const p of [to, app, ...(style ? [styleTo] : [])]) if (fs.existsSync(p)) throw refuse(p + ' is there already; it is left alone');
+  for (const p of [...(filter ? [path.join(game, 'system', 'cfg', 'ppfilters', filter + '.ini')] : []), lent ? skins : path.join(skins, skin), path.join(game, 'content', 'weather', weather)]) if (!fs.existsSync(p)) throw refuse('the game has no ' + p); for (const p of [to, app, ...(style ? [styleTo] : []), ...(lent ? [path.join(skins, skin)] : [])]) if (fs.existsSync(p)) throw refuse(p + ' is there already; it is left alone');
   const clear = () => { const why = G.whyNot(rows(), { steam, exe }); if (why.length) throw refuseAll(why.join('; ')); }; clear(); const disk = fs.statfsSync(game); if (disk.bavail * disk.bsize < track.bytes + ROOM) throw refuse('too little room on the game\'s disk');
   const dir = path.join(visits, new Date().toISOString().replace(/[:.]/g, '-')), store = path.join(dir, 'kept'), say = (t) => note(dir, t, log); fs.mkdirSync(store, { recursive: true });
   const begun = Date.now(), kept = keep(placesOf(game, docs), store); say(`${kept.places.reduce((n, p) => n + Object.keys(p.files).length, 0)} files noted, with their sums and copies, in ${store}`);
@@ -99,6 +106,7 @@ async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open
   const race = { track: track.name, car, skin, weather, hour, date, style: style && style.name, filter }, result = { dir, track: track.name, bytes: track.bytes, hour, date, style: style ? style.name : null, filter, runs: [] }; let failed = null;
   try {
     fs.mkdirSync(to); fs.writeFileSync(path.join(to, MARK), JSON.stringify({ visit: dir })); setState(dir, { trackIn: true }); for (const f of track.files) { fs.mkdirSync(path.dirname(path.join(to, f)), { recursive: true }); fs.copyFileSync(path.join(from, f), path.join(to, f)); } say(`the track is in the game (${(track.bytes / 1e9).toFixed(2)} GB)`);
+    if (lent) { layIn(dir, 'skinIn', path.join(skins, skin), skinFrom, lent.files); say('the skin ' + skin + ' is lent to the car'); }
     if (style) { for (const f of style.files) { fs.mkdirSync(path.dirname(path.join(styleTo, f)), { recursive: true }); fs.copyFileSync(path.join(styleFrom, f), path.join(styleTo, f)); } say('the weather style ' + style.name + ' is in the game'); }
     fs.mkdirSync(path.join(app, 'out'), { recursive: true }); fs.writeFileSync(path.join(app, 'manifest.ini'), APP.MANIFEST); const tell = (list) => fs.writeFileSync(path.join(app, APP.NAME + '.lua'), APP.script({ stops: list, settle, watch, far, hour, limit: tourLimit - 20 }));
     ownSettings(docs, race);
@@ -111,4 +119,4 @@ async function visit({ track: from, game, exe = G.EXE, docs, stops, visits, open
 }
 /** ends what an earlier visit left */
 async function endEarlier(visits, log) { const pointer = path.join(visits, 'open.json'), p = jsonIn(pointer); if (!p) { log('nothing is waiting to be put back'); return true; } const s = readState(p.dir); if (s && s.visitor !== process.pid && s.phase !== 'done') { try { process.kill(s.visitor, 0); throw refuse('that visit is still going (process ' + s.visitor + ')'); } catch (e) { if (e.refused) throw e; } } const end = await finish(p.dir, { log }); if (end.ok) fs.unlinkSync(pointer); return end.ok; }
-module.exports = { styleOf, visit, finish, endEarlier, readState, setState, note, trackOf, raceIni, ownSettings, sunAngle, setValue, placesOf, refuse };
+module.exports = { styleOf, skinOf,visit, finish, endEarlier, readState, setState, note, trackOf, raceIni, ownSettings, sunAngle, setValue, placesOf, refuse };
