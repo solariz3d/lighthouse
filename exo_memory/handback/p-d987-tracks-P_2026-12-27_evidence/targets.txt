@@ -1,0 +1,5 @@
+t_thunderhead_raceway__no_dogbowls.txt closed true n 9366 set 6102 empty 0 carried 0 | lap at 0.70 86.2 with grip top 91.0 | target p1/10/50/90 214.1 275.2 381.5 515
+t_centrifuge.txt closed true n 36327 set 17419 empty 0 carried 0 | lap at 0.70 228.3 with grip top 252.7 | target p1/10/50/90 260 393 544.8 679
+t_hazenloop.txt closed true n 31915 set 13544 empty 0 carried 0 | lap at 0.70 272.2 with grip top 284.2 | target p1/10/50/90 201.8 303.2 427 554.3
+t_sakura_speedway.txt closed true n 21747 set 10016 empty 0 carried 0 | lap at 0.70 159.1 with grip top 169.2 | target p1/10/50/90 229 356.7 487.3 656
+t_his.txt closed true n 9629 set 890 empty 0 carried 0 | lap at 0.70 90.1 with grip top 90.6 | target p1/10/50/90 248.1 297.4 393 507

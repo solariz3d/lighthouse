@@ -1,0 +1,63 @@
+car 1: laps 3 [102.08, 100.74, 102.24], mean 320 top 586 km/h, off the line 0.14 m, put back 1, contacts 0, end {"t":359.961,"row":946,"mode":1,"kmh":417}, modes {"1":3167,"4":44,"5":107,"6":54}
+   two passes: {"rows":225,"kmhMedian":0.5,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":1145,"kmh":434}
+   jump {"jump":1,"lap":1,"kmh":438,"ask":452.9,"off":0.152,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":439,"ask":452.9,"off":0.168,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":436,"ask":452.9,"off":0.096,"air":1.41,"landed":true}
+car 2: laps 2 [102.43, 100.62], mean 286 top 587 km/h, off the line 0.18 m, put back 2, contacts 1465, end {"t":359.961,"row":6203,"mode":1,"kmh":263}, modes {"1":3173,"4":47,"5":118,"7":16}
+   two passes: {"rows":165,"kmhMedian":0.5,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":413,"kmh":310}
+   put back {"t":280.7,"fromRow":4535,"kmh":177}
+   jump {"jump":1,"lap":1,"kmh":436,"ask":452.9,"off":0.124,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":434,"ask":452.9,"off":0.108,"air":1.51,"landed":true}
+   jump {"jump":1,"lap":7,"kmh":438,"ask":452.9,"off":0.154,"air":1.41,"landed":true}
+car 3: laps 2 [101.96, 100.82], mean 285 top 587 km/h, off the line 0.18 m, put back 1, contacts 1756, end {"t":359.961,"row":8449,"mode":1,"kmh":370}, modes {"1":3201,"4":47,"5":106}
+   two passes: {"rows":127,"kmhMedian":0.5,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":379,"kmh":317}
+   jump {"jump":1,"lap":1,"kmh":436,"ask":452.9,"off":0.132,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":434,"ask":452.9,"off":0.104,"air":1.51,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":437,"ask":452.9,"off":0.139,"air":1.42,"landed":true}
+car 4: laps 3 [101.76, 100.82, 102.13], mean 299 top 587 km/h, off the line 0.16 m, put back 1, contacts 1797, end {"t":359.961,"row":230,"mode":1,"kmh":306}, modes {"1":3203,"4":45,"5":106}
+   two passes: {"rows":83,"kmhMedian":1,"offMedianM":0.02}
+   put back {"t":231.8,"fromRow":371,"kmh":316}
+   jump {"jump":1,"lap":1,"kmh":437,"ask":452.9,"off":0.141,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":439,"ask":452.9,"off":0.172,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":438,"ask":452.9,"off":0.153,"air":1.41,"landed":true}
+car 5: laps 1 [104.89], mean 102 top 586 km/h, off the line 22.91 m, put back 3, contacts 46524, end {"t":359.961,"row":270,"mode":1,"kmh":306}, modes {"1":3216,"4":15,"5":123}
+   two passes: {"rows":13,"kmhMedian":0.2,"offMedianM":0.32}
+   put back {"t":29.2,"fromRow":9552,"kmh":0}
+   put back {"t":47.4,"fromRow":9552,"kmh":0}
+   put back {"t":231.8,"fromRow":9553,"kmh":0}
+   jump {"jump":1,"lap":4,"kmh":437,"ask":452.9,"off":0.138,"air":1.41,"landed":true}
+car 6: laps 2 [102.13, 100.72], mean 276 top 586 km/h, off the line 0.2 m, put back 2, contacts 1335, end {"t":359.961,"row":5187,"mode":1,"kmh":354}, modes {"1":3102,"4":30,"5":210,"7":12}
+   two passes: {"rows":111,"kmhMedian":0.4,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":452,"kmh":298}
+   put back {"t":281.6,"fromRow":4599,"kmh":178}
+   jump {"jump":1,"lap":1,"kmh":436,"ask":452.9,"off":0.133,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":439,"ask":452.9,"off":0.166,"air":1.41,"landed":true}
+car 7: laps 2 [102.57, 100.72], mean 294 top 587 km/h, off the line 0.17 m, put back 1, contacts 2058, end {"t":359.961,"row":9462,"mode":1,"kmh":574}, modes {"1":3203,"4":45,"5":106}
+   two passes: {"rows":166,"kmhMedian":0.4,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":334,"kmh":298}
+   jump {"jump":1,"lap":1,"kmh":437,"ask":452.9,"off":0.142,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":434,"ask":452.9,"off":0.101,"air":1.51,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":433,"ask":452.9,"off":0.095,"air":1.51,"landed":true}
+car 8: laps 2 [102.97, 100.72], mean 277 top 587 km/h, off the line 0.2 m, put back 2, contacts 1791, end {"t":359.961,"row":5462,"mode":4,"kmh":451}, modes {"1":3133,"4":42,"5":163,"7":16}
+   two passes: {"rows":166,"kmhMedian":0.6,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":260,"kmh":306}
+   put back {"t":283.7,"fromRow":4542,"kmh":174}
+   jump {"jump":1,"lap":1,"kmh":436,"ask":452.9,"off":0.134,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":434,"ask":452.9,"off":0.108,"air":1.43,"landed":true}
+   jump {"jump":1,"lap":7,"kmh":433,"ask":452.9,"off":0.102,"air":0,"landed":"the record ends"}
+car 9: laps 2 [102.36, 100.72], mean 291 top 587 km/h, off the line 0.18 m, put back 1, contacts 1700, end {"t":359.961,"row":9089,"mode":1,"kmh":403}, modes {"1":3199,"4":49,"5":106}
+   two passes: {"rows":174,"kmhMedian":0.7,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":324,"kmh":289}
+   jump {"jump":1,"lap":1,"kmh":435,"ask":452.9,"off":0.124,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":434,"ask":452.9,"off":0.105,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":435,"ask":452.9,"off":0.121,"air":1.41,"landed":true}
+car 10: laps 3 [101.76, 100.82, 102.03], mean 299 top 587 km/h, off the line 0.18 m, put back 1, contacts 844, end {"t":359.961,"row":207,"mode":1,"kmh":320}, modes {"1":3199,"4":49,"5":106}
+   two passes: {"rows":110,"kmhMedian":0.8,"offMedianM":0.01}
+   put back {"t":231.8,"fromRow":362,"kmh":309}
+   jump {"jump":1,"lap":1,"kmh":436,"ask":452.9,"off":0.131,"air":1.41,"landed":true}
+   jump {"jump":1,"lap":2,"kmh":433,"ask":452.9,"off":0.091,"air":1.51,"landed":true}
+   jump {"jump":1,"lap":5,"kmh":438,"ask":452.9,"off":0.15,"air":1.41,"landed":true}
+field {"nearestM":0.9,"shareWithin8m":0.535}
