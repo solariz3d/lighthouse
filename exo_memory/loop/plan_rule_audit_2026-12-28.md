@@ -51,3 +51,6 @@ What does not hold is dropped and counted. The rest is one of three:
 
 **Wrong if** he meets, in the two weeks after, a rule he had already changed and this audit read past; or a correction took out something he still wanted; or his page asks him what the record already answers.
 SOURCES: C:/Consonance/lighthouse/consonance/src-tauri/brief/BUILDING.md · C:/Consonance/lighthouse/exo_memory/librarian/2026-12-28.laptop.md
+
+## Done, 02:0x
+`handback/p-rule-audit-LIB_2026-12-28.md`. Four readers made the list of rulings, not two. Bench: `consonance/benches/room/rule-lines`. Still to do: look at the served copies after the next build.

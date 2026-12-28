@@ -1,0 +1,63 @@
+{
+  "use_when": "He has ruled, or a rule is about to change: which lines, anywhere a seat reads, speak of the same thing, and does one still say the opposite?",
+  "words": [
+    "find the old rule that contradicts a new decision",
+    "every line of the briefs, cores, carries, hooks and memory about one topic",
+    "where is this rule written, and how many times",
+    "a ruling was made: what else has to change in the same turn",
+    "is this number or name still in some rule"
+  ],
+  "inputs": {
+    "topic": {
+      "what": "what the ruling is about, as patterns with ; between them (a comma belongs to the pattern: 12,000 B); a line that fits any of them is shown. Use the old rule's words too: every idle pane;oscar;six panes",
+      "required": true,
+      "like": "words"
+    },
+    "not": {
+      "what": "a pattern: lines that fit it are left out",
+      "default": ""
+    },
+    "around": {
+      "what": "lines shown before and after each",
+      "default": "0"
+    },
+    "where": {
+      "what": "which shelves, with commas: briefs, cores, carries, hooks, global, memory, map; all is every one",
+      "default": "all"
+    },
+    "repo": {
+      "what": "the lighthouse checkout that is read; nothing: the one this bench is in",
+      "default": ""
+    },
+    "home": {
+      "what": "the user folder whose .claude is read, for global and memory; nothing: this one",
+      "default": ""
+    }
+  },
+  "out": "rule-lines.txt: by shelf and file, every line that fits, with its number; then how many lines in how many files, and the shelves that were not there. Exit 0 if any was found, 1 if none.",
+  "reset": "Nothing is kept; the files are only read.",
+  "notes": [
+    "It finds words, not meaning: give it the words of the OLD rule as well as the new one. A whole read by a fresh seat found four times what a search had found.",
+    "The app serves the briefs it was built with, so a corrected brief reaches a seat at the next build.",
+    "Of a hook only comments and quoted words are shown, not its code."
+  ],
+  "variations": [
+    {
+      "id": "after-a-ruling",
+      "what": "every line on who may build, after two seats were set to rest",
+      "set": {
+        "topic": "idle pane;oscar;papa;six panes"
+      },
+      "job": "p-rule-audit-LIB_2026-12-28.md"
+    },
+    {
+      "id": "one-number",
+      "what": "a number that left the code, looked for in every rule",
+      "set": {
+        "topic": "150k;150,000",
+        "where": "briefs,cores,carries,memory"
+      },
+      "job": "p-rule-audit-LIB_2026-12-28.md"
+    }
+  ]
+}
