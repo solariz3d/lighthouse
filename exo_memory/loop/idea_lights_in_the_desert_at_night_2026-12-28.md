@@ -18,6 +18,18 @@ With a picture of four black craft of that lore, a sheet (`C:/consonance-scratch
 - **HIS, 03:47, PUTS MY STORY RIGHT:** "nonono, the cave is an active excavation sight, the military field might have one of them in the hanger, it doesnt literally come from there, its just a prop, but perhaps it could be higher likely of it being seen on the edge of the map where the base is"
 - **The cave** (`app/home/world/areas/cave/`) stays a dig at work, and is reworked (his, 03:45). Today: a round disc of brushed metal, 22 m from middle to rim, that came down through the roof (`hull.js`, `index.js:1`). What lies in it after the rework: asked.
 - **The airfield** (`areas/base/`): perhaps one of the ships in a hangar, a prop, no more. The ship does not fly from there and no script ties the two. The ship is only seen somewhat oftener at that edge of the map.
+
+**HIS, 03:50, THREE, NOT TWO:** "hmmmmmmmmm FUCK. I like the mythology we traverse, but a part of me wishes there are also real physical craft from real NHIs, bc IDK. I think there could be two types of NHIs, irl and in game, they could be real biological beings from the far future, they could have real craft, but then there could be the NHI that have evolved completely beyond the dimensions of existence we know, and when they come, we only see the 3d/4d cross section of their true 5d self, and it usually comes across as this bending, shimmering ball of plasma, like ball lightning. I dont know how to formualte this methodology."
+
+**Put in order (mine, offered 03:5x, his to judge). One rule tells them apart: how much of it there is to touch.**
+| who | what is seen | how to tell | how it takes you |
+|---|---|---|---|
+| **People,** now | the black ship | seams, panels, small lamps | it hides |
+| **The travellers:** living beings of the far future | a real craft, one piece, no seam, no lamp, no engine | nothing on it was put together | it looks back |
+| **Those beyond:** more dimensions than ours | a bending, shimmering ball of plasma | no surface at all; only the slice of it that crosses our space | it answers |
+- **The orb is a true slice, reckoned, not a drawn effect:** one shape in four or five dimensions, moved through ours; what is drawn is where it cuts. So it comes from nothing, swells, bends, parts in two and joins again by itself: five balls that are one being, as five fingertips through water are one hand. It is never the same twice and needs no made-up path.
+- **The cave, a lean:** the travellers' craft. It lies INSIDE the rock, the beds of stone unbroken over it: from the future, and there before the canyon. People dig it out, and the black ships are what they made from what they learned. Nothing says so.
+
 - Guard, standing (`loop/map_blender_world_2026-12-21-L.md:332`): the idea only, no real company's or agency's name, mark or insignia; our own drawing, not a copy of the sheet; the mark on one of its hulls is left out.
 
 ## Looked up
