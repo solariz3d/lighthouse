@@ -17,7 +17,7 @@
 - Told together, for the same places on the same machine; the difference is what the effects cost, in ms. A good base alone is never told as reached.
 - The base must be well under the frame time in the table, for the effects need room: on his PC 2.8 ms holds both. How much room is measured, effect by effect, on the finished light map.
 - **If the effects bring it down,** the cause is found first: which effect, at which place, and what of our map makes it dear (each redraws or reads the whole picture, so many small pieces, see-through leaves and lights may cost twice). Then the map is mended for it, then the effect set lower, and only last left out.
-- **Where the base stood:** his first drive on his PC, 12-26, "like 144-200", no hitches (`research/assetto_smooth_frames_what_we_know_2026-12-26.md:3`), on a heavier map than the one being made. Not measured on the laptop with the full map.
+- **Where the base stands:** last timed on his PC 12-27 06:22, noon, driver's seat: hub about 175, farms 171, between places 329, light places 456. **After that the world was made lighter** (D980: a fifth to a half less to draw where it is slow) and the frames were only reckoned, 220 to 230 at the hub (`handback/p-d980-frames-A_2026-12-27.md:9-11`); L412 makes it lighter again. So the base of today is not known: time it first, on the finished L412 world.
 - **A figure at the screen's own rate says nothing of the room left:** L's screen is 240 Hz, and tonight's trial read 238 at nearly every stop. Read the ms of processor and card, or take the cap off.
 
 - **With the effects on.** The figure counts with the patch's profile worn, not with the effects off.
