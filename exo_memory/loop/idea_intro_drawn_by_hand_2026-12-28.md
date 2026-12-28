@@ -81,3 +81,8 @@ HIS: "the real t-180s, and they could be random bunch of them every time"
 HIS: "wait, add ALL THE T-180S, START WITH THE PROTOS, THEN ALL OF THE T-180S COME IN BEHIND IMAGINEEEEEEEEEE"; "IMAGINE THE SOUND IF WE DID IT RIGHT"; "whatcha ma call it the doppler effect or whatever, every t-180s engine noise and turbines mixing together throughout the soundscape"
 - **Replaces** the bunch of five: three protos first, then fourteen T-180s, none touching (`scene.py all=17 step=6.2`). First tiny look: the pack is lost in the smoke; the camera has to look up the road at them.
 - **Sound:** each car its own source on its own path from the same simulation: engine and turbine apart, true Doppler and distance.
+
+## 12:03, he waits for the film
+HIS: "i am waiting for ur sim shit to be done"
+- In work: `Z:/consonance/smoke-1228/big17` (208 cells along, seventeen cars, 270 frames at 60 a second), the film rendered behind it (`big17/film`, every second frame). Harmonia asked on the board to hold her timings until it is over.
+- **Sound, made:** `sound/mix.cjs` -> `sound/full.wav`, `slow.wav`: all seventeen banks read by the hub's own code, engine and turbine apart, each heard late by its distance, so the Doppler is the paths' own; seen in the spectrogram, heard by nobody yet. The sounds are the makers' work: this machine only.
