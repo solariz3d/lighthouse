@@ -36,8 +36,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **2 = D982, the HUB build, LANDED** and in his app as 121104df (songs on top, here only). input-late.log 132, 133: R's.
 - **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); R lands. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.** A's hand-on does not ring LIB: I do.
 - **4 = D984, stores, stations, spawns**: joined; A writes its world, then R. **The script's letters (3 TTF and licence) are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand. No opening of Assetto without his word.
-- **5 = D985, pages and opponents** (on 9d3747d8): all green but O paint; then C join, A visit (ready, not run). **Opponents: only on tracks made for them, never our world (his 17:16)**: B node `purpose`, C must have it in.
-- **6, AFTER D985 lands, not beside it:** the world's weight on the disk (his 18:02), loop/map_lighter_world_2026-12-27.md; I split it.
+- **5 = D985, pages and opponents** (on 9d3747d8): all green but O paint and P `ourplace` (maker's opponents out; C must have it in); then C join, A visit (ready, not run). **Opponents: only on tracks made for them, never our world (his 17:16)**.
+- **6, AFTER D985 lands, not beside it:** the world's weight on the disk (his 18:02), loop/map_lighter_world_2026-12-27.md; I split it. **7, after it:** our own driver, loop/plan_our_driver_2026-12-27.md.
 - **D986, the room's own, beside D985:** B a guard before the delete box, E finished work to Z:; R lands, LIB reads E's first list before a real run.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
@@ -53,7 +53,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
 ## Waiting on his word (not routed)
-- FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The curved ramp: in D792. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
+- FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD). `who are you` typed after a relaunch (falsifier_wake_who_2026-12-16.md).
 - worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
 - backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
 - D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.
