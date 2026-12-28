@@ -9,4 +9,5 @@ So three figures, always told together: the bytes, what it takes on the drive pa
 - **Echo:** in the one opening, if it costs no second one, time how long the copies take to stand, by each way. Thousands stood by a script could eat what the smaller files win.
 - **Papa:** the world's page gets the third figure as a row, "not timed yet" until it is. If the packing makes loading longer than today, say so beside the space it wins: that trade is his.
 - No opening of the game follows from this file. Old against new is timed on his word.
+**RULED, HIS, 01:21:** "yeah i think 5gb is good, since we might only ever make 3-4 full sized maps ever". It answered this from me: 5 GB is the limit for ONE full map as it lies on the drive PACKED, his T-180 tracks in it; about 7 GB unpacked is accepted, and nothing is made worse to go under it. So Papa's weight goes red on the packed figure, and the bytes are told beside it. Owed after this lap: packing does not happen by itself, so whoever only unzips has the bytes; our installer or the builder does the packing once the files lie there.
 SOURCES: C:/Consonance/lighthouse/exo_memory/handback/p-d919-visit-A_2026-12-26.md

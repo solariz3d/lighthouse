@@ -25,6 +25,8 @@ REPLACES the order in `handoff_lighthouse_2026-12-27-D.md` "The work": this goes
 4. Then Windows' own packing for the folder (lossless; loading time measured), and the zip.
 **Bar:** 5 GB in the folder before 4 is counted; no picture worse; no slower in the game.
 TIER: prove it — seen at once: no; cheap to undo: yes
+**RULED 01:21, his yes: 5 GB is a full map PACKED on the drive, his tracks in it; see `update_l412_loading_time_2026-12-28.md`.**
+
 **Wrong if** he sees a difference, a wheel feels one, or it got small by making something worse and nobody said so.
 
 ## His small remarks, collected (no ring, no branch of their own)
