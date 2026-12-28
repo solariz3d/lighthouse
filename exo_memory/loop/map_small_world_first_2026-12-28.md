@@ -30,3 +30,28 @@ TIER: prove it — seen at once: no; cheap to undo: yes
 ## His small remarks, collected (no ring, no branch of their own)
 - **The hub's drive changes shade at a straight cut** (his picture, 00:3x; its name: "ashpalt different color wtf i think i like the lighter shade"). Read in the code, not yet proven by a changed picture: the hub's lane ends inside the gate at `startsAt` (`app/home/world/hub/roads.js:29`, `:36`), and the drive's own tar begins there (`outside/desert.js:183`). Two colours: lane 0.175 grey, tar `FRESH` 0.098 (`hub/roads_surface.js:19`). In his picture the light side is 3.5 to 4.3 times as bright, more than the colours alone give, so the two are likely LIT differently too (`lightOf` against `onLand`): look at both. Wanted: the lighter shade on both sides, no cut, by day and night. The Assetto twin copies the tar's number (`src/export/worldroads.js:53`): change it with the hub. Goes with the next hub build; NOT edited in the checkout while the world is written from it.
 - **The hub's memory** (his, 00:43: "wtf does the hub rlly use 10gb of vram CRYING CAT SCREAM"). Measured on L, private memory by program: the web views held 10.5 GB with the hub open (d306fc84, 00:3x), under 0.7 once it was closed. That is the machine's own memory, NOT the card's; with one hub open, one reading. Not known: what in it is the most, and whether it keeps growing. On 12-24 one hub took 7.3 GB. With the stutter's inquiry (what the opening loads), and one bar for both: what is kept in memory after it has gone to the card.
+
+## MEASURED on L, 01:0x, the world of 77b2557a (`C:/consonance-scratch/lib-world-1228/t180b_world_look`; the same, without spares, stands in his game since 01:06)
+15.34 GB written; 2.44 of it spares the game never reads; **12.9 GB in his game.** Decimal GB throughout.
+**Repeats** (`repeats.cjs` as they stand; `repeats_scaled.cjs` at any size, to 1/60 of a piece: the MOST that can be shared, the look not judged). MB now, once each:
+| file | now | same size | any size |
+|---|---|---|---|
+| wild_bursage | 319 | 281 | 7 |
+| wild_creosote | 98 | 96 | 4 |
+| place_farms | 954 | 496 | 126 |
+| ring | 149 | 93 | 24 |
+| made | 1276 | 486 | not run |
+| hub | 373 | 88 | not run |
+| place_solarfarm | 397 | 74 | not run |
+| place_well | 327 | 214 | not run |
+| place_nuclear | 305 | 184 | not run |
+| grandstand, circuit, dam | 303 | 141 | not run |
+| roadside_land | 721 | 720 | 720 |
+So about 3.1 GB of these 5.2 can go by standing a shape many times. **Pictures:** 1,168, 2.19 GB; 317 different, 1.09; 0.44 of those not packed.
+**What repeats do NOT touch:** the eight land squares, 3.2 GB (each some 210 near, 190 far, 73 pictures); `ground.kn5`, what a car hits, 1.6; `roadside_land` 0.72.
+**The sum, inferred:** 12.9, less 3.1 shapes, less 1.4 pictures = 8.4. What is hit at a quarter of its triangles: 7.2. **The last 2 GB must come out of the land and its strip along the roads:** flat ground cut finer than its shape, near and far both. Without that, no 5.
+**Packed without loss** (gzip 6 on samples): 12.9 to about 6.6 GB as it is now; so the smaller world downloads at some 3 to 4.
+
+## Pieces, by what they do not share (the chair splits)
+A. The land and its strip: fewest points for the same shape, millimetres named. B. What is hit: the same, no wheel feels it (prove it). C. Pictures once and packed; can one file's picture serve another? look it up or try it. D. Shapes stood many times: `ac_track_script` HAS `loadKN5` (read in its lib.lua); one small trial in the game first, announced to him. E. The writer: spares beside the world; places written side by side, for the write took 31 min on one thread. The writer's own way to share comes from D, so D's trial is first in time.
+Counters become settings of the bench `kn5-weight`. L has 32 GB: one whole write at a time, and none while his hub is open.
