@@ -1,4 +1,28 @@
-# O's carry (2026-12-27, D, D973 the late frame in the flight, on hold and handed on)
+# O's carry (2026-12-27, D, D984 look, green and handed on)
+
+**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D984 `look`, GREEN:** kept with the records, not in T-180 (that branch is empty): `C:/consonance-scratch/o-d807-stand-rec/exo_memory/handback/p-d984-look-O_2026-12-27_evidence/places/`, the name and the menu moving; he opens `C:/consonance-scratch/o-d984-look/show/places.html`. Next in this graph is mine: `drawn`, the same in the game's script (packet_d984_drawn): port `draw.js`, numbers from `numbers.js`, Barlow Condensed as TTF to be got. Mine to mend: bench `places-in`, three red tests, inside the `drawn` piece. Ruled: the name comes on turning in, the rings stay; the drift place is "Drift Track".
+
+**D983 `eleven`, GREEN:** T-180 `o-d983-eleven` 6da52a4e in `C:/consonance-scratch/p-d769-small`, on `heat` and Papa's `parts`, not pushed; Charlie joins it. Airfield, the tower's cars, insulators, marks on the ground (`strewn()`), the land's skirt cut out of the cliffs. Never timed, not seen in the game. Left: rim bridges' feet, the cave's rock seam, two plain gatehouses. All again: `C:/consonance-scratch/o-d983-eleven` `bake.sh <area>`, `look.sh <out> <eyes.json> noon,night`.
+
+**D983 `heat`, GREEN:** T-180 `o-d983-heat` 0209e386 in `C:/consonance-scratch/p-d769-small`, on `round`, not pushed. Mist `hub/mist.js`, shimmer `outside/shimmer.js`, hours `hub/heat.js`. Never timed; its test never run; the settings box not clicked. Films: `C:/consonance-scratch/o-d983-heat/film.sh <out> <eyes> <s>` (`motion yes`, stills show no shimmer). Owed: both in the game. Next in the lap: the eleven from Blender.
+
+**D983 `round`, GREEN:** T-180 `o-d983-round` 96d79041 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Terraces (-440, -75) and vaults (-20, 585), one build in `areas/round`; jets at the hub's foot. All again in three minutes: `C:/consonance-scratch/o-d983-out` `bake.sh`, `look.sh <name> eyes.json noon,night`. Owed: `shows.json` measured again at the join; seen in a written world (Alpha).
+
+**D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
+
+**D980 `stand`, GREEN:** T-180 `o-d980-stand` 8218e923 in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-light`; not seen in the game. One rule for every place's lamps (`fitOf`). Open: the lit sheets' pieces in a view (316 before at the dam, at most 581 now, not counted on the whole world: `C:/consonance-scratch/o-d980-stand/cost.cjs`). Cliffs, caves and drift hall have no lamps in the game at all: on the list. Pictures old, new, hub by night: `all.cjs` there (owed as a setting of `world/kn5-picture`).
+
+**D980 `light`, GREEN:** T-180 `o-d980-light` a997762c in `C:/consonance-scratch/p-d769-small`, not pushed, on `o-d980-lamps`; not seen in the game. His weather is the patch's `base`, not Pure. The visit's dresses: `C:/consonance-scratch/o-d980-light/visit/make.cjs <world>`, run from `C:/consonance-scratch/o-d980-filter` (the bench with `filter`). First to look at in the game: is there haze at all; if not, `haze.lua` in the patch's log.
+
+**D980 `lamps`, GREEN:** T-180 `o-d980-lamps` 68c8d232 in `C:/consonance-scratch/p-d769-small`, not pushed, not seen in the game. New step after the world is written: `tools/world-fx.cjs --lit`. First thing to ask of his drive: are our own lamps near by as bright as before? If clearly dimmer, LIT_MULT goes through the power: `lampOf` in `look/rules.js`. Tests not run (Harmonia's). Pictures by night: `C:/consonance-scratch/o-d980-out/shot2.cjs` (owed as a setting of `world/kn5-picture`). `fn.cjs` there: any function of the patch as text.
+
+**D979 `walls`, GREEN:** `o-d979-walls` ca818abb, in main's join 601b699f. Open: noon in his "3_clear".
+
+**D976 `signs`:** `o-d976-signs` 7ed352ec, marks on the ground; Bravo's list (D980) writes them now, 5 cm over their floor.
+
+**D976 `ripples`, GREEN:** T-180 `o-d976-ripples` 12b45acf in `C:/consonance-scratch/p-d769-small`, not pushed; Echo joins it and puts the grounds' `hard` into `loose_` (`worldskin.js` `skinAt`). Its two tests are not run. Not seen in the game. Quick look at real land in half a minute: `C:/consonance-scratch/o-d976-out/real.cjs`, then `shot.sh` (the patch's noise: `noise.dds` there). Next may be the marks on the ground (D976, only if ready).
 
 **D973 `start`, HOLD:** T-180 `o-d973-start` 349bddc6 in `C:/consonance-scratch/p-d769-small`, not pushed: while the camera flies nothing is made for the other old cars. Its use is not shown. It lifts with a look in the built app with a used browser folder, or one run at the chair's word (`C:/consonance-scratch/o-d973-out/hub.sh`, `protos=3 folder=kept`). Found, not mended: a picked old car that cannot be read keeps the camera waiting for ever.
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="hub">
+<head>
+<meta charset="utf-8">
+<title>Places: the name and the menu</title>
+<link rel="stylesheet" href="../../app/lib/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1222; color: #f5f2ea; font: 400 16px "IBM Plex Sans", "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: 1fr auto; }
+  #stage { position: relative; min-height: 0; overflow: hidden; background: #0f1222; }
+  #stage > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 20px; }
+  #bar[hidden] { display: none; }
+  button, select { font: 600 18px "Barlow Condensed", sans-serif; letter-spacing: .02em; color: #f5f2ea; background: #242a4d; border: 0; padding: 9px 18px; }
+  button { clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); cursor: pointer; }
+  button:hover, select:hover { background: #2f3558; }
+  button[aria-pressed="true"] { background: #1557d9; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #5b8cff; outline-offset: -4px; }
+  #bar .gap { flex: 1; }
+</style>
+</head>
+<body>
+<div id="stage"><img id="still" alt=""><video id="film" muted playsinline preload="auto"></video><canvas id="over"></canvas></div>
+<div id="bar">
+  <button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button>
+  <select id="which" aria-label="Place"></select><button id="find">Drive in</button><button id="open">Menu</button><button id="shut">Menu while driving</button>
+  <span class="gap"></span><button id="key">Menu key: M</button>
+</div>
+<script src="numbers.js"></script><script src="places.js"></script><script src="map_roads.js"></script><script src="draw.js"></script><script src="page.js"></script>
+</body>
+</html>

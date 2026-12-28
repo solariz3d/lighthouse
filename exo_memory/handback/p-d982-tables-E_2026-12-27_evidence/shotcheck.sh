@@ -1,0 +1,5 @@
+#!/bin/bash
+# shotcheck.sh: every idle shot with its list off, on and off at four parts of its way: draws, and points of the picture that differ. Five numbers of a shot; one hidden hub, some 6 min
+[ -e C:/Consonance/data/heavy-run.hold ] && { echo HOLD; exit 9; }; tasklist //NH | grep -qiE "^(acs|acs_x86)\.exe" && { echo "the game is open"; exit 8; }
+S=C:/consonance-scratch; export CONSONANCE_PUPPETEER=$S/.tools/node_modules/puppeteer-core; O=$S/e-d982-tables-out
+node $S/a-d809-shade-rec/consonance/tools/heavy-run.js --run --bug "38 places went out of the rows of the hub, its roof and the protos: is a thing gone from a picture?" --priority belownormal --on $S/one-hidden-hub --reads $S/e-d797-seams --cmd "E D982 tables: each shot with its list beside all drawn, one hidden hub" -- node $S/a-d862-out/guard.cjs node $S/e-d797-seams-rec/consonance/benches/world/frame-times/shotsees.js --hub $S/e-d797-seams --out $O --name check --cars-from G:/SteamLibrary/steamapps/common/assettocorsa --check 0,0.013,0.3137,0.777,1 --minutes 9 > $O/check.log 2>&1; echo "exit $?"; tail -4 $O/check.log | cut -c1-300

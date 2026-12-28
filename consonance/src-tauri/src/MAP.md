@@ -390,6 +390,10 @@ the answer to a specific failure, and the comment above the function usually nam
   `lib/fixture.js` is the tiny project their examples run on.
 - `consonance/benches/lib/tree.test.js` (D762): a bench started from a git hook, or with a link in its station, leaves the caller's checkout
   alone.
+- `consonance/benches/lib/anew.js` (D980): which files of an open world changed, and putting only those in anew.
+- `consonance/benches/lib/anew.test.js` (D980): its tests.
+- `consonance/benches/lib/standing.js` (D980): one hidden world for a checkout that stays open between looks.
+- `consonance/benches/lib/standing.test.js` (D980): its tests.
 - `consonance/benches/world/clean-joints/run.js` (D825): parts that are not clean: finds, sorts into kinds, groups, tells and draws them. `bench.json`: its card.
 - `consonance/benches/world/clean-joints/parts.js` (D825): triangles taken apart into parts, and what two parts do to each other; pure.
 - `consonance/benches/world/clean-joints/open.js` (D825): a model file, a place, the hub, its bays or the roadside as triangles in node, each with the file that made it.
@@ -409,6 +413,9 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/felt.js` (D765): the hub's first minutes under a hand, every frame, causes taken away singly.
 - `consonance/benches/world/frame-times/felt.test.js` (D765): its arithmetic, no browser.
 - `consonance/benches/world/frame-times/slowwhat.js` (D962): what the slow frames of a shot are: each frame beside the card's own clock, the draws from records by turns, a profile by turn.
+- `consonance/benches/world/frame-times/close.js`: close at a car, what a frame costs: with and without the cars, their glass, their picture in the floor, the others, by turns in one opening; every car of the ring; a load of ours beside it.
+- `consonance/benches/lib/smallpic.js`: the app's own rule for a car's small pictures, for a bench that serves cars to the hub.
+- `consonance/benches/lib/smallpic.test.js`: a stored level is cut out, a plain picture averaged, the rest left as it is.
 - `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
 - `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/frame-times/surfaces.js` (D850): a list for `tour.js --tries`: each large surface of the hub in flat paint by turns, fewer pixels, and nothing drawn: which one the card's time goes to.

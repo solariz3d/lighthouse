@@ -1,0 +1,30 @@
+{
+  "use_when": "A road is to be wider, or was moved: how much room has each road beside it in a world written for Assetto Corsa, and does anything stand in it?",
+  "words": [
+    "how much room is beside a road before it is made wider",
+    "does a post, wall or sign stand in the lane of an exported world",
+    "narrow bridges, tunnels, gates and ledges along the roads",
+    "what stands nearest to a road's edge",
+    "obstacle in the road in the written kn5"
+  ],
+  "inputs": {
+    "world": { "what": "the folder of a written world, or one kn5; it is only read", "required": true },
+    "checkout": { "what": "the T-180 checkout whose roads are asked about, as wide and as high as it draws them; it is only read", "required": true, "like": "your worktree" },
+    "roads": { "what": "a pattern: only roads whose name fits. Else all", "default": "" },
+    "only": { "what": "a pattern: only files whose name fits. Else all", "default": "" },
+    "not": { "what": "a pattern: files left out. The roads, the land and what is laid by the roads' own numbers say nothing about room", "default": "^(roads|land_|ground|fx_)" },
+    "wider": { "what": "metres added to each side of every road before it is asked: a widening tried ahead", "default": "0" },
+    "room": { "what": "metres past the tar's edge that are looked at", "default": "0.5" },
+    "low": { "what": "metres over the road from which on a thing is in the way: a kerb is not", "default": "0.25" },
+    "high": { "what": "metres over the road up to which it is", "default": "4.5" },
+    "every": { "what": "metres along a road that count as one place", "default": "10" },
+    "threads": { "what": "files read at once", "default": "4" },
+    "rows": { "what": "lines printed, one a road, side and file, the least room first; all places are in beside.json", "default": "60" }
+  },
+  "out": "beside.json in the results folder: every place nearer than room, with the road, the side, metres along, how high over the road, the file, the mesh and where; and the same in short on the screen. Room under nought stands in the road.",
+  "reset": "Nothing is left: the world and the checkout are only read, and the station is not written.",
+  "variations": [
+    { "id": "before-widening", "what": "room there is today for a wider road", "set": { "wider": "0.38" }, "job": "p-d980-roads-E_2026-12-27.md: which bridges and gates had to be widened with the roads" },
+    { "id": "nothing-in-the-road", "what": "a world just written: does anything stand in a road", "set": { "room": "0", "not": "^(roads|land_|ground)" }, "job": "p-d980-roads-E_2026-12-27.md: the look after the widening" }
+  ]
+}

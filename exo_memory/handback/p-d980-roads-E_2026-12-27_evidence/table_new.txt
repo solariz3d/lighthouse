@@ -1,0 +1,111 @@
+18.4|266||town, main street|crosses dark=false calm kerbs opens[]
+14|350||the drive|crosses
+12|125||the round place|crosses closed
+12|14075||the south loop|shoulder=2.2 gravel=1.6 dark grid=10 lean[] bend[] s[]
+11|872||the town's main street|crosses
+11|97||town, round the old car|crosses dark calm closed
+11|1369||the tower way|crosses square[] swept[]
+10|258||round the fountain|crosses closed
+9.76|1189||up the river|crosses ditch=right
+9.76|1431||down the river|crosses ditch=left
+9.76|9865||rim road|crosses shoulder=1 gravel=1.4 grid=5 lean[] bend[] s[] closed
+9.36|4521||the mountain road|shoulder=0.7 gravel=1.2 wall bend[] lean[] cut[] fall[] open[] flat[] wider[]
+9.36|399||lookout, the way back|shoulder=0.7 gravel=1.2 wall=the mountain road bend[] lean[] cut[] fall[] open[] flat[] wider[]
+9.36|2295||the west climb|wall dark rough fan[] top[] hold[] turn[]
+9.36|2336||the east climb|wall dark rough fan[] top[] hold[] turn[]
+9.36|2523||the spur road|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|4641||the north descent|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|1549||into the north canyon|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|11199||the east rim|wall dark rough bend[] s[] fan[] top[] hold[] turn[] grid[] rock{}
+9.36|9550||the north rim|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|3123||up to the corner|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|12997||the west rim|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|4925||the south face|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+9.36|24139||the rim loop, north|wall dark rough bend[] s[] fan[] top[] hold[] turn[] grid[] rock{}
+9.36|1901||the slot|wall dark rough bend[] s[] fan[] top[] hold[] turn[] grid[] rock{}
+9.36|14284||the rim loop, south|wall dark rough sand=0.4 bend[] s[] fan[] top[] hold[] turn[] square[] tilt[] rock{}
+9.36|7123||the rim loop, south to the gap|wall dark rough sand=0.4 bend[] s[] fan[] top[] hold[] turn[] square[] rock{}
+9.36|5240||the rim loop, south past the gap|wall dark rough sand=0.4 bend[] s[] fan[] top[] hold[] turn[] square[] tilt[] rock{}
+9.36|1583||the loop at the edge|wall dark rough sand=0.4 bend[] s[] fan[] top[] hold[] turn[] tilt[] rock{}
+8.76|691||the road north|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|1618||to the nuclear plant|runsOn
+8.76|2252||the west valley|shoulder=0.7 gravel=1.2 dark lean[] bend[] s[]
+8.76|2112||to the west climb|shoulder=0.7 gravel=1.2 dark grid=5 runsOn lean[] bend[] s[]
+8.76|4318||over the river|shoulder=0.4 gravel=0.5 wall=the mountain road dark rough=view laid=30 bend[] lean[] cut[] fall[] open[] flat[] wider[] grid[]
+8.76|2661||to the east climb|shoulder=0.7 gravel=1.2 dark grid=5 runsOn into=the east climb lean[] bend[] s[]
+8.76|4030||the north-east road|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|125||the north-east road, its round|shoulder=0.7 gravel=1.2 dark grid=5 closed
+8.76|2411||the high canyon|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|125||the high canyon, its round|shoulder=0.7 gravel=1.2 dark grid=5 closed
+8.76|177||to the north rim|shoulder=0.7 gravel=1.2 dark grid=5 runsOn into=the north rim lean[] bend[] s[]
+8.76|579||to the spur road|shoulder=0.7 gravel=1.2 dark grid=5 runsOn into=the spur road lean[] bend[] s[]
+8.76|519||the north-east arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|125||the north-east arm, its round|shoulder=0.7 gravel=1.2 dark grid=5 closed
+8.76|1809||to the south face|shoulder=0.7 gravel=1.2 dark grid=5 runsOn into=the south face lean[] bend[] s[]
+8.76|1126||behind the power plant|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|1826||the east valley|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[] runsOn bar
+8.76|2918||behind the solar farm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+8.76|2404||the shelf road|wall dark rough bend[] s[] fan[] top[] hold[] turn[] rock{}
+8|244||race circuit, main gate|dark runsOn bar
+8|237||race circuit, lorry gate|dark runsOn bar
+8|34||drift track, way in|dark runsOn bar
+7.76|820||the hidden canyon|shoulder=0.5 gravel=1 dark=430 lean[] bend[] s[]
+7.76|2639||the narrow way|onto{}
+7.76|1024||to the dam|crosses runsOn bar
+7.76|361||behind the power plant, west arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+7.76|815||behind the solar farm, west arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+7.76|888||behind the solar farm, east arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+7.76|1284||the south gap, first arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+7.76|934||the south gap, second arm|shoulder=0.7 gravel=1.2 dark grid=5 lean[] bend[] s[]
+7.26|7687||the gooseneck|shoulder=0.5 gravel=1 dark grid=5 lean[] bend[] s[]
+7.2|1261|DIRT|gate track|crosses
+7.2|684|DIRT|gate track, past the ring|
+7|1364|DIRT|to the solar farm|
+7|680||town, side street 1|crosses
+7|680||town, side street 2|crosses
+7|680||town, side street 3|crosses
+7|680||town, side street 4|crosses
+7|255||town, west lane|crosses
+7|255||town, east lane|crosses
+7|346||town, in from the ring|crosses dark calm=false swept[]
+7|340||town, out to the river|crosses dark calm=false swept[]
+7|395||race circuit, back gate|dark runsOn bar
+6|425||canyon, the fork|dark
+6|221||canyon, first loop|dark
+6|182||canyon, second loop|dark
+6|1506|DIRT|behind the stands|
+6|398||town, middle street|crosses dark calm swept[]
+6|107|DIRT|behind the power plant, the round|dark closed
+6|100|DIRT|behind the power plant, west arm, the round|dark closed
+6|100|DIRT|behind the solar farm, the round|dark closed
+6|100|DIRT|behind the solar farm, west arm, the round|dark closed
+6|100|DIRT|behind the solar farm, east arm, the round|dark closed
+6|100|DIRT|the south gap, first arm, the round|dark closed
+6|100|DIRT|the south gap, second arm, the round|dark closed
+5.5|393|DIRT|canyon, west arm|dark
+5.5|411||town, front street|crosses dark calm swept[]
+5.5|198||town, fourth cross|crosses dark calm
+5.5|641||town, back street|crosses dark calm swept[]
+5.5|98||town, first cross|crosses dark calm
+5.5|98||town, second cross|crosses dark calm
+5.5|98||town, second cross, north|crosses dark calm
+5.5|98||town, third cross|crosses dark calm
+5.5|98||town, third cross, north|crosses dark calm
+5.5|424||town, lane to the ring|crosses dark calm=false
+5.5|168||town, south curl|crosses dark calm=false swept[]
+5.5|453||town, west curl|crosses dark calm=false swept[]
+5.5|104||gooseneck, round before the gate|crosses dark calm
+5|250|DIRT|canyon, north arm|dark
+5|308|DIRT|canyon, south arm|dark
+5|231|DIRT|canyon, third loop|dark
+5|188|DIRT|canyon, fourth loop|dark
+5|97|DIRT|town, round the tower|crosses closed
+5|157|DIRT|gooseneck, round the plane|crosses dark calm closed
+5|392|DIRT|gooseneck, to the plane|crosses dark calm
+5|105|DIRT|gooseneck, by the boat|crosses dark calm
+4.5|665|DIRT|to the dwellings|
+[{"road":"the drive","over":"river","at":[-89,333],"from":253,"to":341,"deck":2.1268788043868856},{"road":"the town's main street","over":"river","at":[103,-1446],"from":680,"to":754,"deck":2.699134909341392},{"road":"rim road","over":"river","at":[-773,-1242],"from":4436,"to":4493,"deck":3.1017781028902958},{"road":"rim road","over":"river","at":[633,1329],"from":9493,"to":9538,"deck":5.4986811038082095},{"road":"to the dam","over":"river","at":[1014,1785],"from":525,"to":613,"deck":17.343433344687465},{"road":"the south loop","over":"river","at":[-3379,-3332],"from":10556,"to":10624,"deck":5.59941821248478,"own":39.6},{"road":"to the south face","over":"river","at":[-3731,-3610],"from":143,"to":188,"deck":-0.4}]
+(node:14000) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/consonance-scratch/e-d797-seams/app/home/world/outside/network.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\consonance-scratch\e-d797-seams\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,7 +1,5 @@
-# E's carry (01:41, 2026-12-27): D971 yard handed on. Nothing begun is waiting
-- **D971 yard** `e-d971-yard` 02fdd748 in `C:/consonance-scratch/e-d797-seams` (holds D966 small and Papa's ca134c2e). His yes on this yard makes it the standard for every other place.
-- **Owed:** the longest step as the yard comes in, and the frame with the machine alone. The paired frame run needs one hold of 6 min by itself (`--beside checkout`, my `rough.sh` without `--quiet no`); the flight is a run of its own, and its line never reached the yard: find out why first ("NOT REACHED" in its log).
-- **Rough frame:** gate 1.35 to 1.57 ms, 216 to 313 draws. The draws are the place to save: each node of the crane and gate is one.
-- **To make a thing for a place:** `tools/blender/props_yard/yard.py`: `steel()` is worn plate, `bars()`/`bar()` lay any thin bar from strips of the sheet. In `C:/consonance-scratch/e-d971-out`: `make.sh` (bake and look, 60 s), `hub.sh <out> <eyes> <lights>` (`AREAS=`, `TREE=`), `show.sh`.
-- **Sand of a place's own** (banks, heaps): return `heaped(x, z)` from its make, or no shadow falls on it. Old race, pendulum, ears and open sand have such sheets and were not looked at.
-- **Traps:** Openverse shuts for hours after a handful of requests: Commons by category still answers. A new name in `raise` can already be taken: load the module in node before a picture run. Test files are refused on a check-it piece.
+# E's carry (D982 tables handed on, 2026-12-27)
+- **D982 tables:** T-180 `e-d982-tables` 6dc5282a on Charlie's `c-d982-hub`; records `e-d980-rec`. All three tables are of the land with the wide roads. The catch at a car is gone there (0 / 7 / 0 frames over 25 ms, new / his / new).
+- **After any bake or join of land:** `tables.sh <checkout> <folder> shots`, pack, then `places`, pack with BOTH files (`shows.cjs shots.json places.json`), 4 minutes each; then `shotcheck.sh` (6 min) and `frames.sh` (waits for a free moment by itself). Name the third run's fault with `--bug`; a `--timing` is not counted.
+- **A place gone from a row:** `sight.cjs` asks the bare land from the same eyes, in a minute, before any new run.
+- **Open, nobody's:** 465 MB more pictures in the new build than in his; turning at a car 3.3 ms against 2.8 (the near car's paint).

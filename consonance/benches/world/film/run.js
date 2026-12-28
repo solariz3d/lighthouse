@@ -64,6 +64,7 @@ async function run({ inputs, out, log }) {
   const few = await S.someOf(root, inputs.areas, eyes, true), faults = []; if ((!stands || n * (walks ? 1 : eyes.length) > FEW) && !process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'film ' + path.basename(root), root);
   const t0 = Date.now(), hub = stands ? await S.standing({ root, few, date: when[light], minutes: S.minutesOf(inputs.minutes), old: stands === 'old', log }) : await openHub({ root, cars: 14, px, scale, date: when[light], hold: true, log, inject: '', patches: [S.NEAR, TICK, DUST, CLOCK, ...(inputs.clock === 'runs' ? [SHADE] : []), ...(few ? [few.patch] : [])] });
   try { const { page } = hub; if (stands) await page.evaluate((d) => { const W = window.__W; if (window.__stillBase !== undefined) { W.renderer.toneMappingExposure = window.__stillBase; window.__stillBase = undefined; } W.solar.clock(d); window.__lightIs = ''; }, when[light]);
+    const wish = (value) => page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value }]); if (inputs.motion === 'yes') await wish('no-preference');   // a standing world is given back as it was, below
     const mark = hub.old && hub.old.length ? 'OLD-' : ''; if (!hub.applied().includes(TICK.id)) log('note: this checkout\'s loader could not be told the film\'s time, so what goes by its tick runs at the machine\'s pace');
     if (inputs.clock === 'runs' && !hub.applied().includes(SHADE.id)) faults.push('the land\'s shade could not be told to keep up with the clock: the light on the ground may be of an earlier hour');
     if (!hub.applied().includes(CLOCK.id)) log('note: the shaders\' clock could not be stepped: water, steam and leaves run at the machine\'s pace');
@@ -81,7 +82,7 @@ async function run({ inputs, out, log }) {
     for (const e of new Set(hub.errors)) if (!/^warn/.test(e)) faults.push(e); for (const x of new Set(hub.missing)) faults.push('not found: ' + x);
     const from = await hub.served(), made = W.stampOf(root, from), old = mark ? hub.old : W.changedSince(root, from); fs.writeFileSync(path.join(out, `made_from_${made.sha}.json`), JSON.stringify({ ...made, root, light, eyes: eyes.map((e) => e.name), old, files: from.files }, null, 1)); log(`made from T-180 ${made.commit}, ${made.files} files, together ${made.sha}`);
     if (old.length) log(`*** ${mark ? 'THIS FILM SHOWS AN OLD VERSION: it is named OLD-' : 'FILES CHANGED WHILE THIS WAS OPEN: the film may show them as they were'} (${old.slice(0, 12).map((c) => c.file + ' ' + c.why).join(', ')}) ***`);
-  } catch (e) { throw hub.lost ? hub.lost(e) : e; } finally { await hub.close(); }
+  } catch (e) { throw hub.lost ? hub.lost(e) : e; } finally { if (stands && inputs.motion === 'yes') await hub.page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]).catch((e) => log(`FAULT the standing world still thinks motion is wanted: ${e.message}`)); await hub.close(); }
   for (const f of faults.slice(0, 20)) log('FAULT ' + f); return faults.length ? 1 : 0;
 }
 module.exports = { run, along, airOf, SHADE, TICK, CLOCK, LINES, leftIn: () => [] };
