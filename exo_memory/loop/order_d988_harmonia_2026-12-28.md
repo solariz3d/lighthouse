@@ -43,3 +43,7 @@ NEXT: Harmonia run the three checks when Echo has counted, and join and build wh
 - **A row for round two, ASSETTO, prove it (export):** the game's own monument stands its cars by the same place (`src/export/look/hallcars.js`) and wants the same change, with the numbers out of Alpha's hand-back, before the next write of the map. The same for the aqueduct's roof, if the game's map shows his fault too.
 
 - 10:2x, from the librarian: three small branches for the join, one table: `loop/update_d988_lib_branches_2026-12-28.md`. It replaces what stood here of `lib-old-levels` alone.
+
+## Added 10:2x (chair)
+- **All three of the librarian's branches join with the four:** `lib-old-levels`, `lib-chrome` (after Echo's `e-d988-hub`; Charlie may have it in already) and `lib-first-road`. What each is and what nobody has looked at: `loop/update_d988_lib_branches_2026-12-28.md`. The Rust test `lib-chrome` brings was not run: it is one of yours.
+- **The ring for the join:** the graph's, when all seven are in. I watch for it too, and ring you by hand if it does not come. Read with it: `loop/collation_d988_mapchecks_2026-12-28.md`.
