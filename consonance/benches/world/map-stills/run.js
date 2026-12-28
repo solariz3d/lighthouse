@@ -188,7 +188,7 @@ async function sameAs({ inputs, root, cars, body, out, log }) {
 // ---- one world for a checkout, standing between looks (lib/standing.js), for these pictures and for the films ----
 const KIND = () => W.shaOf(['run.js', 'standin.js', '../film/run.js', '../../lib/hubworld.js', '../../lib/standing.js', '../../lib/anew.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n'));
 const standing = ({ root, cars, scale, body, few, date, minutes, old, log }) => W.stand({ root, kind: KIND(), minutes, old, log, setup: { cars, scale, body, out: few ? few.out : [], wide: few ? few.wide : [] }, usual: { cars: 14, scale: 1.2, body: 'car' },
-  open: (s) => ({ cars: s.cars, scale: s.scale, px: PX, date, inject: s.body === 'car' ? standin.inject(root) : '', patches: [NEAR, ...film().LINES, ...(s.out.length ? [leaveOut(s.out)] : [])] }) });
+  open: (s) => ({ cars: s.cars, scale: s.scale, px: PX, date, inject: s.body === 'car' ? standin.inject(root) : '', patches: [NEAR, ...film().LINES, ...(s.out.length ? [leaveOut(s.out, listOf(fs.readFileSync(path.join(root, 'app/home/world/areas/index.js'), 'utf8')))] : [])] }) });
 const minutesOf = (x) => { const n = Number(x || W.IDLE_MIN); if (!(n > 0 && n <= 60)) throw T.refuse('minutes is a number above 0, 60 at most'); return n; };
 
 async function run({ inputs, out, log }) {

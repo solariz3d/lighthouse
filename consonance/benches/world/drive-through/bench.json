@@ -1,0 +1,78 @@
+{
+  "use_when": "You placed pumps, beds or the yard of a filling station: can a car drive in, stop at every pump and leave going forward? In node, no browser.",
+  "words": [
+    "can a car get to every pump and leave without turning round",
+    "drive a car through a filling station without the game",
+    "does a bed, a post or a sign stand in a car's way",
+    "is there room to turn behind the pumps",
+    "a place to pit: reach each bay and drive off"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose places are read; it is never written",
+      "required": true
+    },
+    "places": {
+      "what": "names of the stops the checkout knows (gaswest, gastown, gaseast, visitors, store_north ...), with commas; none: all of them that have pumps",
+      "default": ""
+    },
+    "car": {
+      "what": "the car's length x width in metres",
+      "default": "5.0x2.0"
+    },
+    "circle": {
+      "what": "its turning circle from wall to wall, m",
+      "default": "11.6"
+    },
+    "kerb": {
+      "what": "from how many metres over the floor a thing is in the way, 0.05 to 1. 0.25 lets a wheel climb an island, 0.14 does not",
+      "default": "0.14"
+    },
+    "on": {
+      "what": "tar: the car keeps to the yard, the paved floors and the road; anywhere: sand too",
+      "default": "tar",
+      "choices": [
+        "tar",
+        "anywhere"
+      ]
+    },
+    "plan": {
+      "what": "yes: a picture from above of each place with the ways driven",
+      "default": "yes",
+      "choices": [
+        "yes",
+        "no"
+      ]
+    }
+  },
+  "out": "A line a place: so many of so many pump sides reached and left, and which not. drive-through.json with it; plan_<place>.png: yard grey, floors pale, road dark, what is in the way black, ways in blue and out green, a pump side that fails red; x to the left, the road at the foot. Exit 1 if a pump side fails.",
+  "reset": "Nothing is left: the checkout is only read.",
+  "variations": [
+    {
+      "id": "every-stop",
+      "what": "all the stations of a checkout",
+      "set": {
+        "places": ""
+      },
+      "job": "p-d983-stops-P_2026-12-27.md (36 of 36 pump sides, by a loose script)"
+    },
+    {
+      "id": "one-new-place",
+      "what": "one place while its beds and yard are being drawn",
+      "set": {
+        "places": "inn"
+      },
+      "job": "p-d984-brand-P_2026-12-27.md (it still owed this bench; the stores that followed lie four ways)"
+    },
+    {
+      "id": "a-wider-car",
+      "what": "a car that is longer or turns worse",
+      "set": {
+        "places": "inn",
+        "car": "7.0x2.3",
+        "circle": "16"
+      },
+      "job": "p-d983-stops-P_2026-12-27.md (a lorry was not tried)"
+    }
+  ]
+}
