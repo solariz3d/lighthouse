@@ -1,0 +1,5 @@
+1-large: TOLD: The graphics card did not answer, so the hub could not be drawn. Try again at 9.5 s; graphite disabled_off, direct composition false, webgpu disabled_off {5.0 the program went, no window shown} {7.6 the program went, no window shown} {8.8 Failed to create WebGPU Context Provider} {8.9 Failed to create WebGPU Context Provider} {8.9 Failed to create WebGPU Context Provider} {9.3 Failed to create WebGPU C
+   the program: 2026-12-28_200351Z the browser came up without the graphics card; started again, try 1 of 2, with the large store | 2026-12-28_200353Z the browser came up without the graphics card; started again, try 2 of 2, without the large store | 2026-12-28_200355Z the browser still has no graphics card; the page says so | 2026-12-28_200355Z the browser still has no graphics card; the page says so | 2026-12-28_20
+   the button: Node is covered by <canvas> at the click point
+   the button pressed: the program stayed
+COUNT {"large TOLD":1}

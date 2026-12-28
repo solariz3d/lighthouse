@@ -1,0 +1,26 @@
+1-large: STARTED at 5.0 s; graphite enabled_on, direct composition false, webgpu enabled 
+2-large: FAILED at 4.1 s; graphite enabled_on, direct composition false, webgpu enabled {4.0 Failed to create WebGPU Context Provider} {4.0 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {4.1 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 4.3 s: adapter null, null; webgl2 none; 3 ms
+   asked in the page at 6.3 s: adapter null, null; webgl2 none; 3 ms
+   asked in the page at 11.3 s: adapter null, null; webgl2 none; 2 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 11.4 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 2 ms; page processes 14000 23248
+   asked in a new page at 14.5 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 19.2 s: adapter null, null; webgl2 none; 2 ms; page processes 15144
+3-large: STARTED at 4.0 s; graphite enabled_on, direct composition false, webgpu enabled 
+4-large: STARTED at 4.2 s; graphite enabled_on, direct composition false, webgpu enabled 
+5-large: STARTED at 4.1 s; graphite enabled_on, direct composition false, webgpu enabled 
+6-large: STARTED at 4.2 s; graphite enabled_on, direct composition false, webgpu enabled 
+7-large: STARTED at 4.0 s; graphite enabled_on, direct composition false, webgpu enabled 
+8-large: STARTED at 3.8 s; graphite enabled_on, direct composition false, webgpu enabled 
+9-large: STARTED at 3.7 s; graphite enabled_on, direct composition false, webgpu enabled 
+10-large: STARTED at 4.3 s; graphite enabled_on, direct composition false, webgpu enabled 
+11-large: STARTED at 4.4 s; graphite enabled_on, direct composition false, webgpu enabled 
+12-large: STARTED at 4.4 s; graphite enabled_on, direct composition false, webgpu enabled 
+13-large: STARTED at 4.2 s; graphite enabled_on, direct composition false, webgpu enabled 
+14-large: STARTED at 4.1 s; graphite enabled_on, direct composition false, webgpu enabled 
+15-large: STARTED at 3.9 s; graphite enabled_on, direct composition false, webgpu enabled 
+16-large: STARTED at 3.9 s; graphite enabled_on, direct composition false, webgpu enabled 
+17-large: STARTED at 4.0 s; graphite enabled_on, direct composition false, webgpu enabled 
+18-large: STARTED at 3.8 s; graphite enabled_on, direct composition false, webgpu enabled 
+COUNT {"large STARTED":17,"large FAILED":1}

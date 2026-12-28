@@ -1,0 +1,10 @@
+[14500:21796:1228/134212.301:ERROR:base\win\edge_dpi_util.cc:218] failed to set WebView dpi awareness of 2
+[14500:21796:1228/134212.331:ERROR:components\optimization_guide\core\model_execution\performance_class.cc:109] Edge LLM: Not supported on WebView2
+[14500:8852:1228/134212.470:VERBOSE1:components\viz\service\main\viz_main_impl.cc:87] VizNullHypothesis is disabled (not a warning)
+[14500:8852:1228/134212.979:ERROR:components\viz\service\display_embedder\skia_output_device_dawn_d3d11_blt_mode.cc:94] ResizeBuffers failed: The application made a call that is invalid. Either the parameters of the call or the state of some object was incorre
+[14500:8852:1228/134212.989:ERROR:gpu\command_buffer\service\shared_context_state.cc:1004] Failed to make current since context is marked as lost
+[14500:8852:1228/134212.989:ERROR:components\viz\service\display_embedder\skia_output_surface_impl_on_gpu.cc:2249] Failed to make current.
+[14500:8852:1228/134212.991:ERROR:gpu\command_buffer\service\shared_context_state.cc:1004] Failed to make current since context is marked as lost
+[14500:8852:1228/134212.991:ERROR:components\viz\service\display_embedder\skia_output_surface_impl_on_gpu.cc:2249] Failed to make current.
+[14500:8852:1228/134212.991:ERROR:gpu\command_buffer\service\shared_context_state.cc:1004] Failed to make current since context is marked as lost
+[14500:8852:1228/134212.991:ERROR:components\viz\service\display_embedder\skia_output_surface_impl_on_gpu.cc:2249] Failed to make current.

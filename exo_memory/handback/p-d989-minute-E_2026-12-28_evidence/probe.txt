@@ -1,0 +1,14 @@
+rows 512: 8 calls, the call middle 1.50 longest 1.80 ms; frame middle 17.70 longest 18.40
+rows 128: 32 calls, the call middle 0.10 longest 0.20 ms; frame middle 17.50 longest 18.40
+rows 32: 128 calls, the call middle 0.10 longest 0.30 ms; frame middle 17.50 longest 18.20
+rows 4096: 1 calls, the call middle 2.90 longest 2.90 ms; frame middle 17.20 longest 17.20
+rows 512: 8 calls, the call middle 0.40 longest 0.60 ms; frame middle 17.60 longest 17.90
+rows 128: 32 calls, the call middle 0.20 longest 0.20 ms; frame middle 17.40 longest 18.10
+rows 32: 128 calls, the call middle 0.10 longest 0.20 ms; frame middle 17.40 longest 18.40
+rows 4096: 1 calls, the call middle 3.10 longest 3.10 ms; frame middle 17.10 longest 17.10
+rows 512: 8 calls, the call middle 0.60 longest 0.70 ms; frame middle 17.60 longest 18.30
+rows 128: 32 calls, the call middle 0.20 longest 0.30 ms; frame middle 17.40 longest 18.30
+rows 32: 128 calls, the call middle 0.10 longest 0.20 ms; frame middle 17.50 longest 18.80
+the same pixels 
+
+[exited with code 0]

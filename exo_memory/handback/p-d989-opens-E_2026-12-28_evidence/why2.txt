@@ -1,0 +1,60 @@
+1-large: STARTED at 3.7 s 
+2-large: FAILED at 3.5 s {3.4 Failed to create WebGPU Context Provider} {3.4 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {3.4 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 3.7 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 5.8 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 10.8 s: adapter null, null; webgl2 none; 2 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 10.8 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 2 ms; page processes 24476 9520
+   asked in a new page at 14.0 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 18.6 s: adapter null, null; webgl2 none; 3 ms; page processes 24976
+3-large: STARTED at 3.9 s 
+4-large: STARTED at 3.8 s 
+5-large: STARTED at 4.0 s 
+6-large: STARTED at 3.7 s 
+7-large: FAILED at 4.2 s {4.1 Failed to create WebGPU Context Provider} {4.1 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {4.1 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 4.5 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 6.5 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 11.5 s: adapter null, null; webgl2 none; 2 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 11.6 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 24 ms; page processes 22264 4692
+   asked in a new page at 14.7 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 19.4 s: adapter null, null; webgl2 none; 2 ms; page processes 20764
+8-large: STARTED at 4.2 s 
+9-large: STARTED at 4.2 s 
+10-large: FAILED at 3.9 s {3.8 Failed to create WebGPU Context Provider} {3.8 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {3.8 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 4.2 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 6.2 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 11.2 s: adapter null, null; webgl2 none; 2 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 11.3 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 2 ms; page processes 12060 3924
+   asked in a new page at 14.4 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 19.1 s: adapter null, null; webgl2 none; 2 ms; page processes 25772
+11-large: FAILED at 3.8 s {3.7 Failed to create WebGPU Context Provider} {3.7 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {3.7 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 4.1 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 6.1 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 11.2 s: adapter null, null; webgl2 none; 2 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 11.2 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 2 ms; page processes 1596 14216
+   asked in a new page at 14.4 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 19.1 s: adapter null, null; webgl2 none; 2 ms; page processes 23136
+12-large: STARTED at 3.8 s 
+13-large: STARTED at 3.7 s 
+14-large: STARTED at 4.2 s 
+15-large: STARTED at 4.2 s 
+16-large: STARTED at 6.2 s 
+17-large: FAILED at 6.1 s {5.8 Failed to create WebGPU Context Provider} {5.8 THREE.WebGPURenderer: WebGPU is not available, running under WebGL2 backend.} {5.9 the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')}
+   asked in the page at 6.4 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 8.4 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page at 13.4 s: adapter null, null; webgl2 none; 3 ms
+   the second page: net::ERR_CONNECTION_REFUSED at http://tauri.localhost/app/home/boot.js
+   asked in a second page at 13.6 s: adapter no navigator.gpu, no navigator.gpu; webgl2 none; 2 ms; page processes 21116 23548
+   asked in a new page at 16.7 s: adapter null, null; webgl2 none; 2 ms
+   asked in the page with a new process at 21.3 s: adapter null, null; webgl2 none; 2 ms; page processes 21708
+18-large: STARTED at 4.7 s 
+19-large: STARTED at 6.4 s 
+20-large: STARTED at 3.8 s 
+21-large: STARTED at 3.9 s 
+22-large: STARTED at 5.0 s 
+23-large: STARTED at 3.6 s 
+24-large: STARTED at 4.0 s 
+COUNT {"large STARTED":19,"large FAILED":5}
