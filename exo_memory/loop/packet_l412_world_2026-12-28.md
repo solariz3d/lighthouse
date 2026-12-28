@@ -1,3 +1,9 @@
+# WITHDRAWN on 28 December, 03:2x (chair): there is nothing to do here. Papa rests after `writer`
+
+His word, 03:07: "we dont need two landingd". The join, the one whole write and its weight are Harmonia's: `packet_l412_landing_2026-12-28.md`. **If this order reaches a pane all the same: do nothing, hand on nothing, rest.** The old text stands below for the record.
+
+---
+
 # Packet L412, the one small world, weighed and looked at: pane P: ASSETTO
 
 LAP: L412 — the one small world, weighed and looked at (graph L412)

@@ -1,0 +1,72 @@
+{
+ "lap": "L412",
+ "base": {
+  "C:/Users/zackn/Downloads/t180-track-builder": "77b2557a60116198717dc1a135ebd56228b5bb9d",
+  "C:/Consonance/lighthouse": "041e296a4b59de054c2b8a2a604ebb1328b28e13"
+ },
+ "nodes": [
+  {
+   "id": "laid",
+   "pane": "E",
+   "packet": "exo_memory/loop/packet_l412_laid_2026-12-28.md",
+   "handback": "exo_memory/handback/p-l412-laid-E_2026-12-28.md",
+   "allow": [
+    "src/**/*.js",
+    "src/**/*.mjs",
+    "src/**/*.cjs",
+    "src/**/*.json",
+    "src/**/*.lua",
+    "src/**/*.ini",
+    "src/**/*.txt",
+    "src/**/*.dds",
+    "src/**/*.png",
+    "src/**/*.jpg",
+    "src/**/*.kn5",
+    "tools/**/*.js",
+    "tools/**/*.mjs",
+    "tools/**/*.cjs",
+    "tools/**/*.json",
+    "tools/**/*.lua",
+    "tools/**/*.ini",
+    "tools/**/*.txt",
+    "tools/**/*.dds",
+    "tools/**/*.png",
+    "tools/**/*.jpg",
+    "tools/**/*.kn5",
+    "test/**/*.js",
+    "test/**/*.mjs",
+    "test/**/*.cjs",
+    "test/**/*.json",
+    "test/**/*.lua",
+    "test/**/*.ini",
+    "test/**/*.txt",
+    "test/**/*.dds",
+    "test/**/*.png",
+    "test/**/*.jpg",
+    "test/**/*.kn5",
+    "MAP.md",
+    "CHANGELOG.md",
+    "README.md",
+    "exo_memory/handback/*.md",
+    "exo_memory/map/E.md",
+    "exo_memory/pinned/E.md",
+    "consonance/benches/**/*.js",
+    "consonance/benches/**/*.cjs",
+    "consonance/benches/**/*.mjs",
+    "consonance/benches/**/*.json",
+    "consonance/benches/**/*.lua",
+    "consonance/benches/**/*.html"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": [
+  "lap",
+  "digest",
+  "private",
+  "scope",
+  "map",
+  "verdict"
+ ]
+}
