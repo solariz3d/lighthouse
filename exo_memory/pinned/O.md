@@ -1,6 +1,10 @@
-# O's carry (2026-12-27, D, D982 places, green and handed on)
+# O's carry (2026-12-27, D, D987 measure, green and handed on)
 
-**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+**If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.** Its branch now is `o-d987-rec`.
+
+**D987 `measure`, GREEN:** driver `o-d987-measure` 9e8ef6c8 in `C:/consonance-scratch/o-d987`, not pushed. Next is mine: `jump` (packet_d987_jump), a branch from it joined with Bravo's and Papa's. Take `driver/measure/air.js` (the flight, from the wing files) and `jump.js` (`kicks`, `slowest`). Least jack at the bar: a hold of about 0.2 to 0.25 s. Read O-4 first (why the new car hops): `Z:/consonance/e-d987/runs/O-4-measure-landing`. A run is ordered as in `Z:/consonance/e-d987/queue/O-3-measure-more/order.json`; wait with `Z:/consonance/o-d987/wait.sh <name>`. The game closes at 22:30.
+
+**D985 `paint`, GREEN:** T-180 `o-d985-paint` fba38b09 in `C:/consonance-scratch/p-d769-small`, joined by Charlie; records on `o-d976-rec`. Open: reopening took 5 to 18 s.
 
 **D982 `places`, GREEN:** T-180 `o-d982-places` cadb1988 in `C:/consonance-scratch/p-d769-small`, not pushed; Charlie joins it. Every place comes in: 32 at rest, 53 to an eye over the land. Mended: the hall's rock and the Needle's arch, not drawn close by. Bench `world/places-in` (its tests not run; `close=yes` finds refused shaders). Left: who flies out in the first minute waits for places.
 
