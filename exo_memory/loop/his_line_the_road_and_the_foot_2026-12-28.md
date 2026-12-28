@@ -31,19 +31,12 @@ For whoever works on our driver. Nothing here is an order; the driver stays plan
 - **Not shown:** one lap, one track, the old car. Gear and boost are not held apart. That the push does the turning is worked out from the angle, not measured by itself.
 
 ## What the record already had
-- December's guess, never tested: a nose held 20 to 30 degrees in points the push into the turn, and one near the path cannot (`briefs/t180_export_ai_line.md`:293). Then, on Thunderhead's 8 heavy banks: he 18 to 66 degrees in, our driver 3 to 15.
+- December's guess (answered in `loop/our_driver_how_it_works_2026-12-28.md`: not on our car): a nose held 20 to 30 degrees in points the push into the turn, and one near the path cannot (`briefs/t180_export_ai_line.md`:293). Then, on Thunderhead's 8 heavy banks: he 18 to 66 degrees in, our driver 3 to 15.
 - The car's maker says it too: the override is used in turns "for extra cornering force under high drift angles" (same brief, :325). The turbine gives more only above about 36 degrees (:353).
 - **The limit of line 1:** the bank cannot do all the turning. In 8 heavy banks he needs 5 to 17 times what gravity gives along the road, so there is no line without steer, only one with less. The least tyre load lay about 3 m under the outer edge; he rode 2.9 to 5.7 m under it (`handback/p-l293-least-steer-C_2026-12-05.md`, brief :289).
 
-## Where our newest driver differs (the new car, D987)
-- **It holds the push back exactly where he stands on it.** On Centrifuge's held banks: 390 to 470 km/h with 679 asked for, because the driver asks the jet for only 0.4 there (`handback/p-d987-newcar-B_2026-12-27.md`, item 5, its own "weakest").
-- car21, on the old car, spins in right-handers it brakes hard for, cause not known (`handback/p-d987-tracks-P_2026-12-27.md`, item 8). Braking while turning is what he does least. Worth looking at together; not shown to be the cause.
-- "too heavy and scared on the brake" (his, 12-04, brief :270) was an older driver. Whether the newest still is, and how far in its nose points, nobody has measured.
-
-## To try, smallest first, when he opens the driver again (mine)
-1. Read the newest driver's own records for the table above, beside his. No game needed.
-2. On Centrifuge's held banks, ask the jet for more than 0.4 as the pull grows. One change, one run.
-3. Nose angle as a target that grows with the sideways pull (his: 8, 25, 31), the brake done before the turn.
-4. Score a line by the pull it needs over the whole corner against its length, at every height of the bank.
-
-**Wrong if** full push on the held banks makes it no faster or throws it off, or a driver with its nose further in loses more speed for the same turn than one without.
+## Our driver beside this
+**Moved, and put right, in `loop/our_driver_how_it_works_2026-12-28.md`** (05:35, at his word: from the code and the record, not from one line of a hand-back). What this page first said here and was wrong or thin:
+- "never tested", of the nose turning the push: in our car the wheels push the way the wheels point, not the way the nose does, so it cannot, as it stands.
+- "it holds the push back": the jet at 0.4 is the smaller part; the likely larger one is that its wheels stop feeling the road's load at 4 g.
+- "more nose and more push" as the first try: December's car21 slid at nearly his angles and won nothing by it.
