@@ -126,3 +126,4 @@ on origin/main, or the row reads STALE. `declined` rows are listed as declined a
 | HUB: the desert's low bushes as closed domes, and the darker bushes (D953) | T-180 `d/a-d953-bursage` 1702b4a3 (L), page https://claude.ai/artifact/ExdjD86YGFviy78Qo1gv93 | either | owed: his word on the colour | - |
 | HUB: two new voices for the Fumee, less of a vacuum | C:/consonance-scratch/o-d932-out/fumee/fumee.html (on D only) | D | owed: his ear | - |
 | HUB: may his five songs be in the public repository; until then his app and main are two builds | loop/handoff_lighthouse_2026-12-27-D.md, 3; T-180 `d/lib-hub-tonight` d306fc84, never pushed | either | owed: his word | - |
+| the gate for it: a split that names Oscar or Papa without his dated word is refused when its graph is registered | "but see this should have already written down" (12-28 01:27, librarian/2026-12-28.laptop.md) | either | owed: with the next lap that opens graph_gates.rs | - |

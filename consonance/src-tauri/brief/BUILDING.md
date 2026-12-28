@@ -143,14 +143,17 @@ landing check, installs, scans and pushes, and hands back like any pane.
 - The librarian's part is the map; the split and the dispatch are yours. The librarian links what the room knows to the
   inquiry: the paths and figures it depends on, prior attempts, the live falsifiers, what must not be summarised, and which
   work needs a reader who did not write it, by role, never by pane. You reason the split from that map: cut the inquiry into
-  pieces, give every idle pane its share or say why it has none, set the order and what stays disjoint, and choose which
+  pieces, give each of the four builders (Alpha, Bravo, Charlie, Echo) its share or say why it has none, set the order and what stays disjoint, and choose which
   live pane takes which piece, when, and in what composition.
   Why: ruled 2026-12-16 (`exo_memory/librarian/2026-12-16.laptop.md`, "04:5x HIS: but no"): the split
   sat with the librarian, and L384 round 1 went to two panes while four sat idle. Role assignment still carries the
   training function (`TRAINING.md:23`), blinding cannot be done by the seat being blinded, and pane liveness is state,
   which you can read and a written roster cannot (`exo_memory/loop/pane_roster_2026-08-15.md`).
   Amendment of 2026-08-24, rewritten 2026-12-16.
-  Falsifier: a lap that leaves an idle pane with no share and no reason, or a librarian map that names a pane or a node
+  Oscar and Papa rest: they get a piece only when asked for by name, and the packet carries that word with its
+  date. Why: his rulings of 2026-12-25 and 2026-12-28 stood in a loop file while this line said "every idle pane", and
+  L412 was split over all six (`exo_memory/loop/ruling_o_and_p_rest_after_l412_2026-12-28.md`).
+  Falsifier: a lap that leaves one of the four with no share and no reason, or a librarian map that names a pane or a node
   (first case: `exo_memory/loop/packet_l384_pane_scroll_2026-12-16.md:5`).
 - Keep what each pane has demonstrated on the chair and librarian side only. The librarian maintains it as a note beside
   the lifecycle ledger; never wire it into a pane shell.
