@@ -1,0 +1,2676 @@
+{
+ "at": "2026-12-28T00:53:17.040Z",
+ "rules": 2,
+ "locked": null,
+ "scratch": "C:\\consonance-scratch",
+ "archive": "Z:\\consonance-archive",
+ "owned": [
+  "C:\\consonance-scratch"
+ ],
+ "free_gb": 55.56,
+ "sums": {
+  "remove_worktrees": {
+   "n": 233,
+   "gb": 66.8
+  },
+  "remove_builds": {
+   "n": 0,
+   "gb": 0
+  },
+  "move": {
+   "n": 10,
+   "gb": 49.75
+  },
+  "ways_back": {
+   "copy": 2,
+   "leave_the_app": 0,
+   "gb": 0
+  },
+  "other": {
+   "a": {
+    "n": 0,
+    "gb": 0
+   },
+   "b": {
+    "n": 0,
+    "gb": 0
+   },
+   "c": {
+    "n": 0,
+    "gb": 0
+   },
+   "f": {
+    "n": 0,
+    "gb": 0
+   }
+  }
+ },
+ "remove_worktrees": [
+  {
+   "path": "C:\\consonance-scratch\\r-d925-land",
+   "gb": 0.87,
+   "idle_days": 1,
+   "head": "9204f63c3404074ae3632f3a1352fb83f58e8a26",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\r-d917-old",
+   "gb": 0.87,
+   "idle_days": 1,
+   "head": "9dd4b3d43b1d058662c906863784c9300edcb9c8",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d809-time-rec",
+   "gb": 0.87,
+   "idle_days": 2,
+   "head": "43256161f6662a6c95680a7926a76ab537d51577",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d801-water-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "311320f5d3e52ca16ce2f9494bc0c9190f5afcbf",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d797-view-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "391dc4bbabf14200a1078cc4d6bed376ffe536e3",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d802-cars-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "4569e456fd5cf8de452a191f63c136e5ee5bbd86",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d799-river-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "cfc9c804602c8274b356da945a9eca19635d718b",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d803-farcars-rec",
+   "gb": 0.86,
+   "idle_days": 1,
+   "head": "9b0ae971d3ab2fe83b8afd0a2cb8df581adf573d",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d807-card-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "1a3aa9fb06cd34a09223051f5f01f830fc3831a0",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d812-whole-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "9de293f9a1cc6e881ac97e48edb368eac308982b",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d810-rock-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "b873277175d1643d7db18f0b8aad1977cd7c93cd",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d809-whole-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "27cc00c258d3852880153b548c78990ba502597e",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d809-memory-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "965fed74344b563cf4d636c07a2b64b234dfc873",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\r-d804-land",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "7d895b6ca3bac3795dcddf562ba9f60661a42ada",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d806-mend-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "92be86b4e842d917d38c8793f3cb9f20cc00e4d6",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\r-d808-core",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "da2949a9f8f74ba5a335c204df6958e3a632f844",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d805-yard-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "44cd7da1ff4a11e9b96c666f0513e3c172f3b6f4",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d800-beat",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "99c1da7b3c0bb7ba134f0dff111c41599f4e9504",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d799-bowl-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "bd0268ea772be8ba852a6ba68ac129882da1a788",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d799-land-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "ccd302047937371bf72a2dd85079705e9840b2bb",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d800-gates",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "43d96bb6222c0f27fae484ccf70638f2adf3ea8c",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d801-sand-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "ef1f4149b52dfddfe65b1c96e1957f1c27b3e5c8",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d799-dress-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "41c8a8ea375797afd2a98895e95881a10db469d2",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d800-beat-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "f3047bff35deb45a6abc694f4e8d9223c22f0b62",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d801-kit-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "d467be831ba5073c80b3f3419ff457777aca2fd8",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d801-mine-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "b1a6f3f5b5f1896cb84603f77ee66a473f031538",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d801-race-rec",
+   "gb": 0.86,
+   "idle_days": 3,
+   "head": "51f49b8a0697eef4056e52cd6c1fc73bbb3bddbf",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d797-land-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "f1d08daa3924bb361ddbae770a77faa2d5f81ec1",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d797-ground-rec",
+   "gb": 0.86,
+   "idle_days": 2,
+   "head": "bdec962c5c8986552fca29ef653c919c8975ad4d",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d794-join-rec",
+   "gb": 0.85,
+   "idle_days": 3,
+   "head": "4e3db1800b3e0048eb20818de1b7806b00b5be4c",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d794-ground-rec",
+   "gb": 0.85,
+   "idle_days": 3,
+   "head": "45a23626d13d9b5d909370ebb3ef965e332921b2",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d786-join-rec",
+   "gb": 0.83,
+   "idle_days": 3,
+   "head": "9da4a26cf5456dc6a435cbbf71334ebe93cf6220",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d780-bridges-rec",
+   "gb": 0.82,
+   "idle_days": 3,
+   "head": "0ab2d31513725663c76de8e769b64381e3b6f329",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d765-farmsfar-rec",
+   "gb": 0.82,
+   "idle_days": 3,
+   "head": "eae4c3d841e9537f212b142f6061538e71881118",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d780-newland-rec",
+   "gb": 0.82,
+   "idle_days": 3,
+   "head": "8e5d40a4c5ce6d40927ea8ebbbcb0a9d28adf1e6",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d778-core-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "baa414ac507a47c07e78ad34e8ccab4e07107343",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d765-page-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "b694771b79ef119c30763e6b6ca310ddeadba0ae",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d774-app",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "26060549e1da0603eb2bd90e633768efe62ceae9",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d773-graph",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "522bfdf6d06ee2110188962262b4554440848809",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d774-drift",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "c2af790fbf89821d5f1ba92eba21e5b6dd29abb1",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d773-tools",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "679995679ea9c895a5025d479fd09467f9d40d3e",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d767-ground-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "5f0b49c26cffd36b24b2c4b9c885d9a51c9a5a5e",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d767-rock-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "817d09d691c10057ddc29241b95308a26a45d25b",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d767-dam-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "17681c3eaa17ec1a441f09c4242bb772126030e0",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d767-bare-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "1798b72fe07fae19f4abe5b2badc870adc1a85f2",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d765-stars-rec",
+   "gb": 0.81,
+   "idle_days": 4,
+   "head": "2b245a329960c46084a41d5633be7dc94bbdede7",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-rec",
+   "gb": 0.78,
+   "idle_days": 4,
+   "head": "5f4faff9b955a4ca22b9ce462baf8437e2a15bfe",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d762-clear",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "9afbe9762fa78a5bae0a0095e177e262b1064940",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d762-list",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "208e6ee6170a0e186a8408bc73b176520ebd5dd2",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d762-list",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "ec1238f6112abef5874a156d780a0c4954e7810e",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d762-list",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "7157b8e1390566118d4829457279bb2326b6a6d9",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d762-try",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "1f9f0f6e558b1f9abda3099f03a5adf269f58447",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d762-janread",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "163cae6c6e3b36ee034ed07e42ccd21a291d9cdc",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d762-janread2",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "e9a2159b7c6cdb46624372508faf078fd0474c68",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d762-benchread",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "bc80e05ae768748b2a0e0d071f96db72b98bae08",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d761",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "cdb8dcad30d45484113285dbc4ee8dfede5aaa5c",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d761",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "57dc6ae4fda8ab35e4927467d5ebf29798f89948",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d761",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "9aa27c8232ec0cbce21fe14997a9b32f769f0bc9",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d761",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "d1f10421f6a6aee0c618e6dfce4571c05b7ef579",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d761-fix",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "29b7ae0f60b0dabfb2772a26212bbf8a0c2777bd",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d761",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "f6fd271d801c39fcd4e82be784a0e07f93c2ba98",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d759-hooks",
+   "gb": 0.77,
+   "idle_days": 5,
+   "head": "9ffd1f8e9b51491cb8b9184dc581fd960895b528",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d809-memory",
+   "gb": 0.15,
+   "idle_days": 2,
+   "head": "142044444bd4ebcfe8ecefa1fb8151173e31dac8",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d806-gate-A",
+   "gb": 0.15,
+   "idle_days": 2,
+   "head": "f388a1b93bc5faec5ad3965f9b17a3622520a2b5",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d807-base",
+   "gb": 0.15,
+   "idle_days": 2,
+   "head": "855b3afa44bc4a2a6c645023f127fefe9c232a98",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d809-base",
+   "gb": 0.15,
+   "idle_days": 2,
+   "head": "855b3afa44bc4a2a6c645023f127fefe9c232a98",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d806-mend",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "161e6a39b1fa3c110d139035f0652a49622c464b",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d799-top",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "a65008508ad953475b04120e38f719a57dcb759c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d801-sand",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "90a74231b5fbc0d132b7e83f2253b2d13073045e",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d801-mine",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "d9d02ee985531e8dab32bd0f530f90adf611ef97",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d801-power",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "2288f535334c946d56c24bcca5ddf59de6644944",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d801-kit",
+   "gb": 0.15,
+   "idle_days": 3,
+   "head": "d4d329743bffea8d3d3b060140101e3a27b2781d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d799-base",
+   "gb": 0.14,
+   "idle_days": 2,
+   "head": "0009129094f80eab7da9033e55d42be95be6c2bf",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d799-bowl",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "65b92b330ad142f22831cf943d3db279c2fc4158",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d798-again",
+   "gb": 0.14,
+   "idle_days": 2,
+   "head": "091525a863c7c6b5e61f9b8af4406a9d3cf352fc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d803-base",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "091525a863c7c6b5e61f9b8af4406a9d3cf352fc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d798-one",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "091525a863c7c6b5e61f9b8af4406a9d3cf352fc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d798-memory",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "ab508a9674221148e4f890d7b5b1511308e2c7de",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d798-hitches",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "587f2f1632d57e9a065f58d35e63e0134cc828cb",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d798-timing",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "be35658f89aabbc8dd0a6d965a7652d130d65d70",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d798-base",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "be35658f89aabbc8dd0a6d965a7652d130d65d70",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d797-finish",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "5ede37afcc69c5e59aa38b66ea343335e156aa09",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d797-land",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "04224ca1fd5026438e5e02dc1d3464aec83950e7",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d797-needle",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "2b3374a1aba0883ac88702b7fb21c3dd371428c1",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d797-line",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "9cff56a3989247422a6be5f8cbdd04c156d3a8c5",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d797-lights",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "15d121bd3d3dfa2c3ea4dc6326bee8e90b28d3ec",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d797-ground",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "9d1bf2a13fca7ac2f5509bcb2d71d9219e80a118",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d794-join",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "5934c7f179991da76c827048b6da28d985f7f413",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d795-ringlight",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "4e1f5aecb36da9d55980ad49f2972b269052437f",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d794-eastlink",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "9e22d80d36461bc81fdd154a438d02ea7c4a7dc9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d794-gates",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "d94aa654fc0d30af67588192ae124d50413a326c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d794-ground",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "35dc1c6d01e512d9b0d87b885c7c4bda0c110e8c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d794-base",
+   "gb": 0.14,
+   "idle_days": 3,
+   "head": "30cfb94fcfc3946b95042a715f4bea98ed0dc7c0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d765-joined",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "5175ebb8d427d28e388e89839acd409f1dfdadc1",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d765-stars",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "fe11123445424f98b677b9678914a91b5b0bf3f9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d786-join",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "ec0d606be95d19ec49332735e57e30a4bf0f3149",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d791-trees",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "b52c880e4c0b81889b15710bee4da9d854a69306",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d789-stand",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "2d4533ebbeb03299f2734b2876fee9fe974412c0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d786-teeth",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "f9439ed7c9bcccf24e2f4f0e65421a6df5335865",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d786-ring",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "39248d1611a0799afec905366cc5303ce4f88a7c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d786-skins",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "666ba2fe0ae4ca0adc8dff5eb1f6f825d6b7f7f6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d787-farms",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "aff4569a7ecebbac1623d09504ac319a1af04c17",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d786-green",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "e03a8513a51216aa8f8af6527fc374beb7925fe0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d780-bridges",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "da05e2205610ef5b6f3222cddd257e6afd663356",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d780-edges",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "e310835028797f4b593579a2360d1201adb906dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d784-nuclear",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "ea196ef0d11d7fcf7c0ec26cce852813c4442b2a",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d784-cliffs",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "1a8081e9a12f9b96ea5f8bd304ef2af85b9bef13",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d784-tower",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "ac150a4334c2a7d3ad14621e94a7c1ed96972af6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d780-river",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "2651870c59390c64047abbb5fcf8f55f9f9ba46d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d784-base",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "4d84f3f02a83a6752c201350b9815868625fcbd4",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d778-core",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "b325c0a7a84ef520d28478525c330104f58e7c16",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d781-aqueduct",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "7f30d89dc4cd4af9e2fe728a31d21bfc5d4dd376",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d777-places",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "b3c94f304591eb38e588becb8a0515dfe22a0562",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d767-look",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "f5d408b26f5dc71bf0e3959f608ab6f09c8f5515",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d767-ground",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "f5d408b26f5dc71bf0e3959f608ab6f09c8f5515",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d792-smooth",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "e7e95fe09c5fb9f354511c3a3ba6d0b64b03436f",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d792-ramp",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "0269e02c6a178dba7b97453b1ad041adf29c3b60",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d792-press",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "3143c67ab9e984fde03046570f8cb51a01adb6fc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d792-smooth",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "13747007967e1c4f33a6567bb8e298b2e244c963",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d788-frames",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "13747007967e1c4f33a6567bb8e298b2e244c963",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d785-feet",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "13747007967e1c4f33a6567bb8e298b2e244c963",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d782-walk",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "027186546ca1e4885a14066f51960236a0f2c5d2",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d772-walk",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "fa557d89f598e58524ea60243df94c59fbf76f73",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d771-sound",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "931152bc376a64b7a1f85793f00e08ee3f4f952d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d779-solarfarm",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "a0daeb2061f0751934d279f6900b6b015614fbed",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d775-halves",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "5f2c81c962d1db5b9c759ee6efcc8f6fb3015f40",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d767-rock",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "dcaf076904fcb03929e50b87df372257ee085a5b",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d765-list",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "fda6ab64f695e9e6b8f3f53e97d08f92d60db92c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d767-net",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "f5a2c04edb29c372808e6f24e0a8728a289016b3",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d768-proof",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "15941573d79ee295dddd121f2f11cae1856c99a6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d765-lake",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "400cc05d26ac9e8a27c8513ac66a4985e2d71c63",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d765-nearjoin",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "cc7d9b57e1984f16fa28e5be6057c1080893a73e",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d767-dam",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "c81d923d53ed76e75d0560735aabdc9d9ba4c85d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d765-lines",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "97703ef8eebbcb9bcee030fd04e96b8313d8c31d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d765-near",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "13b3ba9e3861b3cc649fabc198c5fe98c265d6a6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d765-plants",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "39fe03c1191c9978c526e50481dba4c54e6d7a29",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d765-step",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "e4ca4dde19c2d802ef1d9ec0571b702eefbdd32d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d765-patch",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "54ce5beb2ce441cb125ab7a4e17e08ac7093671e",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d765-farmcount",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d765-bands",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d765-base",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d765-base",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d765-hub",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d765-sun",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "200fe70f9b453df1319e4433bb0708c7b2e143dc",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-look3-fix",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "d5cc66c812bd266f4659a6645e49e5eec7a6aad7",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d765-old",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "ff2bcece349beb3955bcfea0b251f9ffca789aa0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-look3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "ff2bcece349beb3955bcfea0b251f9ffca789aa0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d760-power3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "bf10b8628b335899bc9d173572c9d10e99257d1a",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-water3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "ad377904ca880b0030a929ff1e49339c3db5c2ba",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d760-rock3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "5534f7b19f9aa6923589ea39511566efb9f1bde9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d760-sun3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "54160f1c3ce48a0e0f8a3e7ef86e2bc932b4b963",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d760-base3",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "a396dc8293cdea5e4563c6a3786a2911e11d47e2",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d760-sun2",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "616f31c3311c5cb6427571bc98106fe6498ff532",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-look2",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "a7188891080af594edb395c6d814303307b60e7a",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d760-rock2",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "40456127aaeb6e7f9d12520ece886bc1db92faa6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d793-landfile",
+   "gb": 0.13,
+   "idle_days": 3,
+   "head": "94d53d160e413ac93b8f7ec07ed22c5a7b44a921",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d760-base2",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "bc85f03cbd938619adaf0bf101ac94b99e853b8c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-water2",
+   "gb": 0.13,
+   "idle_days": 4,
+   "head": "41a3c2a94a71bff362887ff852a4386d0a645c23",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d760-power2",
+   "gb": 0.12,
+   "idle_days": 4,
+   "head": "e107f0b8694d3c406403ead944b59e943bddbe2c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-look1",
+   "gb": 0.12,
+   "idle_days": 4,
+   "head": "6236227b1eeb0c255fd373e1fac2d85600f4daf3",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d760-rock",
+   "gb": 0.09,
+   "idle_days": 5,
+   "head": "d4078c66e638fad802ad441fa88354d0e0f67cc6",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d760-sun",
+   "gb": 0.09,
+   "idle_days": 4,
+   "head": "e0f6e43c9a396b02e650e817d03b973d0399fef0",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d760-power",
+   "gb": 0.09,
+   "idle_days": 5,
+   "head": "b79d754585ddb11a8762602a5fa88a1882d68b17",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d760-base",
+   "gb": 0.08,
+   "idle_days": 5,
+   "head": "4b4c41acc661ba5abaaee39d84b83cca23f2f78b",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-water",
+   "gb": 0.08,
+   "idle_days": 5,
+   "head": "937a65d9edfaf6fd8b8862f10f14ec6bcc7c52f3",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-fit",
+   "gb": 0.08,
+   "idle_days": 4,
+   "head": "0886f802efe2ef1d250bddfc680802d59a51d30c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-eyes\\t180",
+   "gb": 0.08,
+   "idle_days": 5,
+   "head": "98835e08340a62c8eda11bab1ef5271cc73d7aba",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-kit",
+   "gb": 0.07,
+   "idle_days": 5,
+   "head": "f88d2db4df1c52b02484d0e8740a205e7a5a4473",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-plan",
+   "gb": 0.05,
+   "idle_days": 5,
+   "head": "496371ed51470a7ab9e6d0ff6971768374f3e853",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d760-land",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "d9a376e79862983017b177f49888baf5bac8d81c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d760-garden",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "0955a397936f8529c4d432e00d542eec6cfca83d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d760-roof",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "ee31c9d7936aacd1dcec42240b9f890e47bb037d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d760-roads",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "daaf75f3bb70361264771e84a3e07f45385853eb",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d760-shell",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "3406423fe73044852c0c1937e7bcb91945622f92",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d760-light",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "fac278393e7fd880808bbab10288b1874187dfcb",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d760-sizes",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "be80b5c76c8bc8793678b8bec997a82f4f8d8a0e",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d760-split",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "4cd55d858e49f508940de976e74fd1f82a5c19ff",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d760-eyes\\before",
+   "gb": 0.04,
+   "idle_days": 5,
+   "head": "d95215de723ae19b78da8acec752bc3919994be9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\r-d760-land\\base",
+   "gb": 0.04,
+   "idle_days": 4,
+   "head": "d95215de723ae19b78da8acec752bc3919994be9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-l372\\wt",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "3867fc6762eb6bb348e2e4c9bfcdf441599f9f6d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-l372-axle",
+   "gb": 0.04,
+   "idle_days": 12,
+   "head": "5f141e82e36dda6193607d3c50cfd7f97dc4c706",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l372",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "908bf51064fc971879d3df4360640044a0e7fd44",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l372\\wt",
+   "gb": 0.04,
+   "idle_days": 12,
+   "head": "908bf51064fc971879d3df4360640044a0e7fd44",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l372\\t-f204673",
+   "gb": 0.04,
+   "idle_days": 12,
+   "head": "f20467359f6adf679da5867e4cc71f6e4a1ef80f",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-l362c\\carpark",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "d24df3464a717ff9e1ea7ade0fb394252807a29b",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l362-heliostat\\wt",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "9fa636e6d9e79f2862fa5f9f0f7c25046b3f5115",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-l362slit",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "d592b82bd7ab259420b957878298d8b75b2c2965",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l362\\oculus",
+   "gb": 0.04,
+   "idle_days": 14,
+   "head": "f8571f8d9cfb7c96b82a6e9acd366e3aac500cb3",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-l362\\louvre",
+   "gb": 0.04,
+   "idle_days": 14,
+   "head": "698aaf232e2a1ef9b8a76500029195d339e243ea",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l362-load\\before",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "1ac67316137613279dff7949000fe2672fb9a148",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l362-outlets\\before",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "1ac67316137613279dff7949000fe2672fb9a148",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l361\\sunset",
+   "gb": 0.04,
+   "idle_days": 14,
+   "head": "f84b597ca60ae9e783df3c92117ef54af4abe7f7",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l361\\sunset-base",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "cdd592462151f61af638b31498b474bb58a0ecdb",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361-glow\\before",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "cdd592462151f61af638b31498b474bb58a0ecdb",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361-load\\t33",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "576c73515d1128a7e97e09413e86b6671f17a83c",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361-load\\t30",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "90c521889af861b508d7ba9993cbdc8b5898a496",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361-load\\t29",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "f83f0a943738c4e7f2e511ba4702f1c20f636071",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361-switch\\main60",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "354fda8b233392a4e208e2b256614837658f5eba",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l372\\t-0c34de7",
+   "gb": 0.04,
+   "idle_days": 12,
+   "head": "0c34de74ca342b27acee2b6d15a5ea63824372e1",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-l361\\base",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "9636595f96c9b9d2e47f75c79abe3bde010b86e4",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-l361\\wt",
+   "gb": 0.04,
+   "idle_days": 13,
+   "head": "2369a4d577324d4a62c0b8c3b1f4a71df5f4f661",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-l372\\t-4da9526",
+   "gb": 0.04,
+   "idle_days": 12,
+   "head": "4da9526f5eb2f0ab6513473dcfff3be48ae42541",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d761",
+   "gb": 0.03,
+   "idle_days": 5,
+   "head": "9da023c84115c4210da830b05c6c80d4ddfa2f67",
+   "repo": "C:/Users/nname/Desktop/lighthouse"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d707\\wt",
+   "gb": 0.02,
+   "idle_days": 15,
+   "head": "da8901bfa814104cdc64d2f034764abe119eaec2",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d707\\base",
+   "gb": 0.02,
+   "idle_days": 15,
+   "head": "7d329158559f7a37a13dde56cc3afbb0ab728273",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d691c\\wt",
+   "gb": 0.02,
+   "idle_days": 24,
+   "head": "9daf9b8352454d1cad6b984941a4100f7cc0fc75",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d691b\\wt",
+   "gb": 0.02,
+   "idle_days": 25,
+   "head": "40f41879f64eed25cc4d631bf709ac17206ce634",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d693\\wt",
+   "gb": 0.02,
+   "idle_days": 24,
+   "head": "f0a7276fd7eefcddd9dd6464f3c4cd199e7b9719",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d683\\wt",
+   "gb": 0.02,
+   "idle_days": 26,
+   "head": "0dfbee37faf0c799124a3a7daa83e71916fc0698",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d687\\wt",
+   "gb": 0.02,
+   "idle_days": 25,
+   "head": "b8bf5a25d4dff45051ca1b0f54b3c81da5382a60",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d691b\\base",
+   "gb": 0.02,
+   "idle_days": 23,
+   "head": "5d1086015b39f079149ace9e283086ef08e3a13d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d691\\wt",
+   "gb": 0.02,
+   "idle_days": 25,
+   "head": "5d1086015b39f079149ace9e283086ef08e3a13d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d680-lane\\wt",
+   "gb": 0.02,
+   "idle_days": 27,
+   "head": "3e4c4e428e1e50ccd8b4c54e49e2d96b9e3e0d71",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d680\\wt-fb28063",
+   "gb": 0.02,
+   "idle_days": 27,
+   "head": "fb28063424ff8411de6c32677bfa9e60d5e02cec",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d680\\wt-37ddc15",
+   "gb": 0.02,
+   "idle_days": 27,
+   "head": "37ddc156154ef62ce6ffcac91fa8988a4b48e0f9",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\a-d685\\wt",
+   "gb": 0.02,
+   "idle_days": 25,
+   "head": "da00342e17686c27d6b9705c3d19c9e3e5b2e46d",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d680\\wt-0ba1da9",
+   "gb": 0.02,
+   "idle_days": 27,
+   "head": "0ba1da99196323126663d7c99830d61df68a8761",
+   "repo": "C:/Users/nname/Downloads/t180-fresh"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d706\\wt-21t",
+   "gb": 0.01,
+   "idle_days": 15,
+   "head": "c9de82706bba948b7aff417d5430c94be11790cf",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d706\\wt-arms",
+   "gb": 0.01,
+   "idle_days": 19,
+   "head": "a1bed405177748260a5ec0ba0438577c11726ca2",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d705\\wt",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "db366f52e72cad99d42f09a86087b35042959bbd",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d705\\wtl",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "94a70fcac0b99e312a37be046821a95b80804b93",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\p-d699\\t180",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "ce54f8cdb5d61b487cef7702b54136f853b5d80c",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d704\\wt",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "15bf324eb6bb58180c029c6e8dd93ce962f9e48b",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d703\\wt",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "9d925454a68e49887a6043e49f997cf33fc8a676",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d704\\wt2",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "f3ae830498674c17db701b0e0b08ab8cd1607387",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d703\\wt",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "f71100a17a38fc899098f52c431c3ef7ee8753bf",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\c-d697\\wt",
+   "gb": 0.01,
+   "idle_days": 21,
+   "head": "9b0dff441b1afb43f6b7c49a6255664d7632e8e8",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d702\\wt",
+   "gb": 0.01,
+   "idle_days": 20,
+   "head": "7c4bdda986dbdeb8caa0d28dd03e5844fd489534",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d701\\wt",
+   "gb": 0.01,
+   "idle_days": 21,
+   "head": "bdee5e6e487d99456d60a74555861ca7f8e125b4",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d700\\wt",
+   "gb": 0.01,
+   "idle_days": 21,
+   "head": "9024fc3b2fe6e92e4126e1e2a35c2c089f399e63",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\b-d699\\wt",
+   "gb": 0.01,
+   "idle_days": 21,
+   "head": "e0e95946d60d0176c043ad819b5e549c9b2890ed",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\o-d706\\wt",
+   "gb": 0.01,
+   "idle_days": 15,
+   "head": "a8e4b98f4ec183f17993168de1dde06f8cce6928",
+   "repo": "C:/Consonance/t180-ai-driver"
+  },
+  {
+   "path": "C:\\consonance-scratch\\e-d699\\wt",
+   "gb": 0.01,
+   "idle_days": 21,
+   "head": "aedaf3fb51fbd167a9c0bf4f0d7075584440cba5",
+   "repo": "C:/Consonance/t180-ai-driver"
+  }
+ ],
+ "remove_builds": [],
+ "move": [
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-47-00-002Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 9.47,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-27T12-22-34-373Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 5.02,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-27T15-10-44-140Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 5,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-27T15-09-09-005Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 5,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-39-17-592Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 4.92,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-32-17-894Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 4.91,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-42-25-642Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 4.91,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-36-23-141Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 4.88,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\in-assetto-visits\\2026-12-26T20-50-31-526Z",
+   "to": "Z:\\consonance-archive\\in-assetto-visits",
+   "gb": 4.87,
+   "idle_days": 0
+  },
+  {
+   "path": "C:\\consonance-scratch\\r-d982-out",
+   "to": "Z:\\consonance-archive\\laps",
+   "gb": 0.78,
+   "idle_days": 0
+  }
+ ],
+ "ways_back": {
+  "to": "Z:\\consonance\\ways-back",
+  "copy": [
+   "C:\\Users\\nname\\AppData\\Local\\T-180 Track Builder\\t180-track-builder.exe.before-d765-5c7e0c68",
+   "C:\\Users\\nname\\AppData\\Local\\T-180 Track Builder\\t180-track-builder.exe.before-d765-121104df"
+  ],
+  "leave_the_app": []
+ },
+ "stays": {
+  "worktrees": {
+   "not clean": [
+    "C:\\consonance-scratch\\a-d685\\base",
+    "C:\\consonance-scratch\\a-l361rp-base",
+    "C:\\consonance-scratch\\a-l361sk-dbg",
+    "C:\\consonance-scratch\\b-d760-rooftry",
+    "C:\\consonance-scratch\\b-l374",
+    "C:\\consonance-scratch\\e-d680\\wt-census",
+    "C:\\consonance-scratch\\e-d699\\green",
+    "C:\\consonance-scratch\\e-d699\\red",
+    "C:\\consonance-scratch\\e-d760-proof",
+    "C:\\consonance-scratch\\e-d797-seams-join",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-Ix3sEq\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-o3Wa6A\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-Xy2wRb\\wt",
+    "C:\\consonance-scratch\\o-d707\\wt",
+    "C:\\consonance-scratch\\p-d780-newland"
+   ],
+   "a main checkout": [
+    "C:\\consonance-scratch\\a-d693\\t180-ai-driver",
+    "C:\\consonance-scratch\\b-d690\\car",
+    "C:\\consonance-scratch\\b-d690\\sdk",
+    "C:\\consonance-scratch\\b-d839-out\\src\\wiki",
+    "C:\\consonance-scratch\\bench-check-3ZFQAF\\other",
+    "C:\\consonance-scratch\\bench-check-3ZFQAF\\repo",
+    "C:\\consonance-scratch\\bench-check-3ZFQAF\\slow",
+    "C:\\consonance-scratch\\bench-check-86VIqf\\repo",
+    "C:\\consonance-scratch\\bench-check-9mnRuM\\repo",
+    "C:\\consonance-scratch\\bench-check-Awfqqw\\repo",
+    "C:\\consonance-scratch\\bench-check-BvMIQn\\other",
+    "C:\\consonance-scratch\\bench-check-BvMIQn\\repo",
+    "C:\\consonance-scratch\\bench-check-BvMIQn\\slow",
+    "C:\\consonance-scratch\\bench-check-DTE5YE\\other",
+    "C:\\consonance-scratch\\bench-check-DTE5YE\\picker",
+    "C:\\consonance-scratch\\bench-check-DTE5YE\\repo",
+    "C:\\consonance-scratch\\bench-check-DTE5YE\\slow",
+    "C:\\consonance-scratch\\bench-check-fIV40G\\repo",
+    "C:\\consonance-scratch\\bench-check-HnEHFE\\gives-up",
+    "C:\\consonance-scratch\\bench-check-HnEHFE\\other",
+    "C:\\consonance-scratch\\bench-check-HnEHFE\\picker",
+    "C:\\consonance-scratch\\bench-check-HnEHFE\\repo",
+    "C:\\consonance-scratch\\bench-check-HnEHFE\\slow",
+    "C:\\consonance-scratch\\bench-check-IetWOz\\other",
+    "C:\\consonance-scratch\\bench-check-IetWOz\\repo",
+    "C:\\consonance-scratch\\bench-check-IetWOz\\slow",
+    "C:\\consonance-scratch\\bench-check-L9Y5bK\\other",
+    "C:\\consonance-scratch\\bench-check-L9Y5bK\\repo",
+    "C:\\consonance-scratch\\bench-check-L9Y5bK\\slow",
+    "C:\\consonance-scratch\\bench-check-mcv8gk\\other",
+    "C:\\consonance-scratch\\bench-check-mcv8gk\\repo",
+    "C:\\consonance-scratch\\bench-check-mcv8gk\\slow",
+    "C:\\consonance-scratch\\bench-check-MWQyFN\\gives-up",
+    "C:\\consonance-scratch\\bench-check-MWQyFN\\other",
+    "C:\\consonance-scratch\\bench-check-MWQyFN\\picker",
+    "C:\\consonance-scratch\\bench-check-MWQyFN\\repo",
+    "C:\\consonance-scratch\\bench-check-MWQyFN\\slow",
+    "C:\\consonance-scratch\\bench-check-OJVl1G\\other",
+    "C:\\consonance-scratch\\bench-check-OJVl1G\\repo",
+    "C:\\consonance-scratch\\bench-check-OJVl1G\\slow",
+    "C:\\consonance-scratch\\bench-check-PmWwUi\\other",
+    "C:\\consonance-scratch\\bench-check-PmWwUi\\repo",
+    "C:\\consonance-scratch\\bench-check-poRIQq\\other",
+    "C:\\consonance-scratch\\bench-check-poRIQq\\repo",
+    "C:\\consonance-scratch\\bench-check-SC9ZJL\\before-the-road",
+    "C:\\consonance-scratch\\bench-check-SC9ZJL\\old-checkout",
+    "C:\\consonance-scratch\\bench-check-SC9ZJL\\repo",
+    "C:\\consonance-scratch\\bench-check-SlDA0l\\repo",
+    "C:\\consonance-scratch\\bench-check-sMmFd7\\other",
+    "C:\\consonance-scratch\\bench-check-sMmFd7\\repo",
+    "C:\\consonance-scratch\\bench-check-u1T1mX\\repo",
+    "C:\\consonance-scratch\\bench-check-W54ZOV\\gives-up",
+    "C:\\consonance-scratch\\bench-check-W54ZOV\\other",
+    "C:\\consonance-scratch\\bench-check-W54ZOV\\picker",
+    "C:\\consonance-scratch\\bench-check-W54ZOV\\repo",
+    "C:\\consonance-scratch\\bench-check-W54ZOV\\slow",
+    "C:\\consonance-scratch\\bench-check-WwnK66\\before-the-road",
+    "C:\\consonance-scratch\\bench-check-WwnK66\\old-checkout",
+    "C:\\consonance-scratch\\bench-check-WwnK66\\repo",
+    "C:\\consonance-scratch\\bench-check-yXq1SJ\\before-the-road",
+    "C:\\consonance-scratch\\bench-check-yXq1SJ\\old-checkout",
+    "C:\\consonance-scratch\\bench-check-yXq1SJ\\repo",
+    "C:\\consonance-scratch\\e-d690\\car-head",
+    "C:\\consonance-scratch\\e-d693\\t180-ai-driver",
+    "C:\\consonance-scratch\\e-d697\\repo",
+    "C:\\consonance-scratch\\e-d761-work\\probe\\r",
+    "C:\\consonance-scratch\\e-d882-out\\var",
+    "C:\\consonance-scratch\\e-d895-out\\base",
+    "C:\\consonance-scratch\\e-d895-out\\t2",
+    "C:\\consonance-scratch\\e-d895-out\\t3",
+    "C:\\consonance-scratch\\e-d895-out\\t4",
+    "C:\\consonance-scratch\\e-d897-out\\n1",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-DfcPbO",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-FRwTUf",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-IwzMNr",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-KfXS4N",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-N7MXDG",
+    "C:\\consonance-scratch\\ferrytest-jFTdgP\\repo-qPsENq",
+    "C:\\consonance-scratch\\forget-rate-cjewzi\\repo-d0jBgD",
+    "C:\\consonance-scratch\\gc-seed-9cPcn6\\out",
+    "C:\\consonance-scratch\\gen-consumer-again-Y0V5Tp",
+    "C:\\consonance-scratch\\gen-consumer-git-D6DlDU",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-dirty",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-linked",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-locked",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-pane",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-unlanded",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-untracked",
+    "C:\\consonance-scratch\\js-suite-tmp-6oZFj8\\janitor-test-UlMOQ8\\repo-young",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-0kyahC\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-0kyahC\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-2TvRht\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-2TvRht\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-3LNrLZ\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-3LNrLZ\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-7Y0ZDd\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-7Y0ZDd\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-9fMMtR\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-9fMMtR\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-9P0wOs\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-9P0wOs\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-b1jGwJ\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-b1jGwJ\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-bTtd9Q\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-bTtd9Q\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-cLc4aL\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-cLc4aL\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-CS2uUX\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-CS2uUX\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-dC9Dnz\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-dC9Dnz\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-DoHrX9\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-DoHrX9\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-fubYnX\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-fubYnX\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-hB4o69\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-hB4o69\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-hJ9eyY\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-hJ9eyY\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-I1iivV\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-I1iivV\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-iNOKQG\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-iNOKQG\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-IX3Da5\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-IX3Da5\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Jgp98t\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Jgp98t\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-JRS3oN\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-JXFJ8J\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-JXFJ8J\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-lwcPxm\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-lwcPxm\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-MJMsLq\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-MJMsLq\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-nTL1Py\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-nTL1Py\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Ol4sOV\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Ol4sOV\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-OREZo0\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-OREZo0\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-pnKUnx\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-pnKUnx\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-QSMsHx\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-QSMsHx\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Rl0wpX\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-Rl0wpX\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-ROIuuW\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-ROIuuW\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-rPhCin\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-rPhCin\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-sMVUTP\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-sMVUTP\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-sQhgPL\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-sQhgPL\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-SxOyyd\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-SxOyyd\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-vozkxJ\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-vozkxJ\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-VqtTbh\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-VqtTbh\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-VSXKgJ\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-VSXKgJ\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WA3SLT\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WA3SLT\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WCWbw2\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WCWbw2\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WKgz8v\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-WKgz8v\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-X6PykJ\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-X6PykJ\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-XJf1kB\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-XJf1kB\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-y1QFz3\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-y1QFz3\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-z29V9Y\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-z29V9Y\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-z9jX1P\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-z9jX1P\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-ZanglN\\D",
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-ZanglN\\L",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-7Nbaw6",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-Ad7wkg",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-bNuTJF",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-BYQPPI",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-ethrwQ",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-IzYWdr",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-lwDoOS",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-rhgig3",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-rmxLXK",
+    "C:\\consonance-scratch\\js-suite-tmp-9YnC8g\\body-repo-tXzyEa",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-4Mf1nu\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-5iOF48\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-5n3hKg\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-an2b4v\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-D6vIYE\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-dJ9RMq\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-f1ItJF\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-FL3PWM\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-FMmLre\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-gj2sjQ\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-gJDLRt\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-hKQL8d\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-IjOKRa\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-ipbywM\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-Ix3sEq\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-j9vKxM\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-krELsm\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-ljP1aH\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-lkCY2G\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-lQcyVZ\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-MF4iqG\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-MVhl3h\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-N458Qe\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-N6gb9R\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-NdUF7L\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-O3nxyf\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-o3Wa6A\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-OD2kXU\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-OpeW1S\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-PEYJHK\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-pjOCaN\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-RjTBD9\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-rUeYLF\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-S1lHMk\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-upoRIK\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-uqV2qk\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-V5LBB8\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-WNnuVT\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-Xy2wRb\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3check-AuVPzs",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-6RGxwt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-ab3kmd",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-cYKt4J",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-cz3Vzu",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-Dr5iP7",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-nUW15z",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\lt-dz3exit-UJ8CWr",
+    "C:\\consonance-scratch\\js-suite-tmp-iKLQpi\\identity-diff-real-44UU9x",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-J6qLpK\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-yhktZA\\gives-up",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-yhktZA\\other",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-yhktZA\\picker",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-yhktZA\\repo",
+    "C:\\consonance-scratch\\js-suite-tmp-QZVtWA\\bench-check-yhktZA\\slow",
+    "C:\\consonance-scratch\\js-suite-tmp-uAchQp\\forget-rate-7rouzV\\deep-Kozk2x",
+    "C:\\consonance-scratch\\js-suite-tmp-uAchQp\\forget-rate-7rouzV\\merge-9u7YHN",
+    "C:\\consonance-scratch\\js-suite-tmp-uAchQp\\forget-rate-7rouzV\\repo-fnMswm",
+    "C:\\consonance-scratch\\ll-repo-ZW1nGp",
+    "C:\\consonance-scratch\\lsi-repo-3qFdAY",
+    "C:\\consonance-scratch\\o-d692b\\src",
+    "C:\\consonance-scratch\\o-d698\\p47\\else",
+    "C:\\consonance-scratch\\o-d698\\p47\\repo",
+    "C:\\consonance-scratch\\o-d707\\actools",
+    "C:\\consonance-scratch\\p-d693\\t180-ai-driver",
+    "C:\\consonance-scratch\\r-d765-push\\asL",
+    "C:\\consonance-scratch\\sb-poison-YnzFt1",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case1\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case2\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case3\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case4\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case5\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case5\\stateD",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case6\\state",
+    "C:\\consonance-scratch\\statesync-5QVN7P\\case6\\stateD",
+    "C:\\consonance-scratch\\statesync-IorUNG\\case1\\state",
+    "C:\\consonance-scratch\\statesync-IorUNG\\case2\\state",
+    "C:\\consonance-scratch\\statesync-IorUNG\\case3\\state",
+    "C:\\consonance-scratch\\statesync-IorUNG\\case4\\state",
+    "C:\\consonance-scratch\\statesync-IorUNG\\case5\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case1\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case2\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case3\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case4\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case6\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case7\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case8\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case8\\stateD",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case9\\state",
+    "C:\\consonance-scratch\\statesync-onhhs6\\case9\\stateD",
+    "C:\\consonance-scratch\\statesync-onhhs6\\noorigin5",
+    "C:\\consonance-scratch\\statesync-QZzzTh\\case1\\state",
+    "C:\\consonance-scratch\\statesync-QZzzTh\\case2\\state",
+    "C:\\consonance-scratch\\statesync-QZzzTh\\case3\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case1\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case10\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case10\\stateD",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case2\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case3\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case4\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case5\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case6\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case7\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case8\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case9\\state",
+    "C:\\consonance-scratch\\statesync-ySnAjI\\case9\\stateD"
+   ],
+   "a commit only on this machine": [
+    "C:\\consonance-scratch\\a-d727\\merge",
+    "C:\\consonance-scratch\\b-d757-read4-m",
+    "C:\\consonance-scratch\\c-l361s\\still-m0",
+    "C:\\consonance-scratch\\c-l361s\\still-m1",
+    "C:\\consonance-scratch\\p-d707\\trial",
+    "C:\\consonance-scratch\\p-d738-g2probe",
+    "C:\\consonance-scratch\\r-d760-land\\bld",
+    "C:\\consonance-scratch\\r-d760-land\\lh",
+    "C:\\consonance-scratch\\r-d760-land\\wt",
+    "C:\\consonance-scratch\\r-d799-rec",
+    "C:\\consonance-scratch\\r-d889-rec",
+    "C:\\consonance-scratch\\r-d945-room"
+   ],
+   "young": [
+    "C:\\consonance-scratch\\a-d789-base",
+    "C:\\consonance-scratch\\a-d801-power-rec",
+    "C:\\consonance-scratch\\b-d802-cars",
+    "C:\\consonance-scratch\\b-d804-music",
+    "C:\\consonance-scratch\\c-d799-river",
+    "C:\\consonance-scratch\\c-d801-water",
+    "C:\\consonance-scratch\\e-d801-dishes",
+    "C:\\consonance-scratch\\e-d803-farcars",
+    "C:\\consonance-scratch\\e-d809-time",
+    "C:\\consonance-scratch\\o-d801-race",
+    "C:\\consonance-scratch\\r-d765-yard-rec",
+    "C:\\consonance-scratch\\r-d810-t180",
+    "C:\\consonance-scratch\\r-d864-base",
+    "C:\\consonance-scratch\\r-d874-t180",
+    "C:\\consonance-scratch\\r-d876-t180",
+    "C:\\consonance-scratch\\r-d883-t180",
+    "C:\\consonance-scratch\\r-d889-t180",
+    "C:\\consonance-scratch\\r-d899-t180",
+    "C:\\consonance-scratch\\r-d900-t180",
+    "C:\\consonance-scratch\\r-d902-t180",
+    "C:\\consonance-scratch\\r-d915-pair",
+    "C:\\consonance-scratch\\r-d926-join",
+    "C:\\consonance-scratch\\r-d934-join",
+    "C:\\consonance-scratch\\r-d941-join",
+    "C:\\consonance-scratch\\r-d944-join",
+    "C:\\consonance-scratch\\r-d945-base",
+    "C:\\consonance-scratch\\r-d945-bench",
+    "C:\\consonance-scratch\\r-d945-join",
+    "C:\\consonance-scratch\\r-d949-join",
+    "C:\\consonance-scratch\\r-d958-join",
+    "C:\\consonance-scratch\\r-d959-join",
+    "C:\\consonance-scratch\\r-d960-own",
+    "C:\\consonance-scratch\\r-d968-base",
+    "C:\\consonance-scratch\\r-d968-land",
+    "C:\\consonance-scratch\\r-d975-land",
+    "C:\\consonance-scratch\\r-d976-land"
+   ],
+   "a heavy-run lock is held in it": [
+    "C:\\consonance-scratch\\a-d805-join",
+    "C:\\consonance-scratch\\a-d809-shade-rec",
+    "C:\\consonance-scratch\\e-d806-gate-rec"
+   ],
+   "an open lap names it": [
+    "C:\\consonance-scratch\\a-d805-join-rec",
+    "C:\\consonance-scratch\\b-d799-hall",
+    "C:\\consonance-scratch\\b-d799-hall-rec",
+    "C:\\consonance-scratch\\b-d808-learn-rec",
+    "C:\\consonance-scratch\\b-d902-out\\copy_base",
+    "C:\\consonance-scratch\\b-d902-out\\copy_full",
+    "C:\\consonance-scratch\\b-d902-out\\copy_last",
+    "C:\\consonance-scratch\\b-d902-out\\copy_look1",
+    "C:\\consonance-scratch\\c-d799-roads",
+    "C:\\consonance-scratch\\c-d799-roads-rec",
+    "C:\\consonance-scratch\\c-d807-card",
+    "C:\\consonance-scratch\\e-d797-seams",
+    "C:\\consonance-scratch\\e-d797-seams-rec",
+    "C:\\consonance-scratch\\o-d807-stand-rec",
+    "C:\\consonance-scratch\\one-hidden-hub",
+    "C:\\consonance-scratch\\p-d769-small",
+    "C:\\consonance-scratch\\p-d769-small-rec",
+    "C:\\consonance-scratch\\p-d799-dress",
+    "C:\\consonance-scratch\\p-d805-yard",
+    "C:\\consonance-scratch\\r-d765-rec",
+    "C:\\consonance-scratch\\r-d799-t180",
+    "C:\\consonance-scratch\\r-d974-rec",
+    "C:\\consonance-scratch\\r-d983-land-rec"
+   ],
+   "a live pane is working in it": [
+    "C:\\consonance-scratch\\a-d809-shade",
+    "C:\\consonance-scratch\\b-d693\\author-src",
+    "C:\\consonance-scratch\\b-d706\\wt",
+    "C:\\consonance-scratch\\b-d706\\wtc",
+    "C:\\consonance-scratch\\b-d800-gates-rec",
+    "C:\\consonance-scratch\\b-d804-music-rec",
+    "C:\\consonance-scratch\\e-d706\\wtc",
+    "C:\\consonance-scratch\\e-d801-dishes-rec",
+    "C:\\consonance-scratch\\e-d806-bench-rec",
+    "C:\\consonance-scratch\\janitor-test-1w01ZB\\repo-beside",
+    "C:\\consonance-scratch\\janitor-test-67JRxI\\repo-lap-only",
+    "C:\\consonance-scratch\\janitor-test-67JRxI\\worktrees\\lap-only",
+    "C:\\consonance-scratch\\janitor-test-7Pmrn1\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-7Pmrn1\\worktrees\\lap-merge",
+    "C:\\consonance-scratch\\janitor-test-9jeqyl\\repo-beside",
+    "C:\\consonance-scratch\\janitor-test-a6Odfs\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-a6Odfs\\worktrees\\lap-merge",
+    "C:\\consonance-scratch\\janitor-test-aIDlFe\\repo-heldd",
+    "C:\\consonance-scratch\\janitor-test-aIDlFe\\repo-helde",
+    "C:\\consonance-scratch\\janitor-test-aIDlFe\\worktrees\\heldd",
+    "C:\\consonance-scratch\\janitor-test-aIDlFe\\worktrees\\helde",
+    "C:\\consonance-scratch\\janitor-test-bFAoM2\\repo-lap-ref",
+    "C:\\consonance-scratch\\janitor-test-bFAoM2\\worktrees\\lap-ref",
+    "C:\\consonance-scratch\\janitor-test-eiaD4r\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-kbca5u\\repo-beside",
+    "C:\\consonance-scratch\\janitor-test-KIDkrI\\repo-lap-only",
+    "C:\\consonance-scratch\\janitor-test-KIDkrI\\worktrees\\lap-only",
+    "C:\\consonance-scratch\\janitor-test-l5oNNS\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-oTQ8yg\\repo-lap-moved",
+    "C:\\consonance-scratch\\janitor-test-oTQ8yg\\worktrees\\lap-moved",
+    "C:\\consonance-scratch\\janitor-test-qawbHI\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\repo-lap-free",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\repo-lap-shut",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\repo-lap-stays",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\worktrees\\lap-free",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\worktrees\\lap-shut",
+    "C:\\consonance-scratch\\janitor-test-QvSpsd\\worktrees\\lap-stays",
+    "C:\\consonance-scratch\\janitor-test-sramBL\\repo-lap-odd",
+    "C:\\consonance-scratch\\janitor-test-sramBL\\worktrees\\lap-odd",
+    "C:\\consonance-scratch\\janitor-test-TCyx4Z\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-TCyx4Z\\worktrees\\lap-merge",
+    "C:\\consonance-scratch\\janitor-test-XDe3H7\\repo-home",
+    "C:\\consonance-scratch\\janitor-test-XkPOC5\\repo-plain",
+    "C:\\consonance-scratch\\janitor-test-Yo9ZHs\\repo-lap-merge",
+    "C:\\consonance-scratch\\janitor-test-Yo9ZHs\\worktrees\\lap-merge",
+    "C:\\consonance-scratch\\janitor-test-zOwyuz\\repo-plain",
+    "C:\\consonance-scratch\\lib-24h",
+    "C:\\consonance-scratch\\lib-24h-now",
+    "C:\\consonance-scratch\\lib-arrows",
+    "C:\\consonance-scratch\\lib-d760-preview",
+    "C:\\consonance-scratch\\lib-d816-panel-solid",
+    "C:\\consonance-scratch\\lib-push-d693",
+    "C:\\consonance-scratch\\lib-ripples",
+    "C:\\consonance-scratch\\lib-t180src\\src",
+    "C:\\consonance-scratch\\lib-trail4",
+    "C:\\consonance-scratch\\o-d807-stand",
+    "C:\\consonance-scratch\\o-d967-wait",
+    "C:\\consonance-scratch\\o-d980-filter",
+    "C:\\consonance-scratch\\p-d980-cars-tree",
+    "C:\\consonance-scratch\\p-d982-cars-tree",
+    "C:\\consonance-scratch\\r-d927-land",
+    "C:\\consonance-scratch\\r-d976-land-rec",
+    "C:\\consonance-scratch\\r-d980-land2",
+    "C:\\consonance-scratch\\r-d982-his",
+    "C:\\consonance-scratch\\r-d983-held",
+    "C:\\consonance-scratch\\r-d983-land",
+    "C:\\consonance-scratch\\r-d983-land-b"
+   ],
+   "ignored files git would delete with it": [
+    "C:\\consonance-scratch\\b-d707\\wt",
+    "C:\\consonance-scratch\\e-d690\\car-v012",
+    "C:\\consonance-scratch\\e-l321\\base",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-4Mf1nu\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-an2b4v\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-f1ItJF\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-FL3PWM\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-IjOKRa\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-ipbywM\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-j9vKxM\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-lQcyVZ\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-MF4iqG\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-OD2kXU\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-PEYJHK\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-RjTBD9\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-S1lHMk\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-WNnuVT\\wt",
+    "C:\\consonance-scratch\\o-l361\\turbine"
+   ],
+   "patches not in main": [
+    "C:\\consonance-scratch\\b-d795-ringlight-rec",
+    "C:\\consonance-scratch\\c-d738-floor",
+    "C:\\consonance-scratch\\c-d810-rock",
+    "C:\\consonance-scratch\\e-d739-fresh-review-ev",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-hKQL8d\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-MVhl3h\\wt",
+    "C:\\consonance-scratch\\o-d809-whole",
+    "C:\\consonance-scratch\\r-d765-installed",
+    "C:\\consonance-scratch\\r-d765-next",
+    "C:\\consonance-scratch\\r-d765-stand",
+    "C:\\consonance-scratch\\r-d765-way",
+    "C:\\consonance-scratch\\r-d765-yard",
+    "C:\\consonance-scratch\\r-d934-nopalms",
+    "C:\\consonance-scratch\\r-d945-suite",
+    "C:\\consonance-scratch\\r-d960-join",
+    "C:\\consonance-scratch\\r-d964-join",
+    "C:\\consonance-scratch\\r-d973-land",
+    "C:\\consonance-scratch\\r-hub-icon"
+   ],
+   "a commit only its own history names": [
+    "C:\\consonance-scratch\\b-d812-begin",
+    "C:\\consonance-scratch\\c-d706\\car17r\\wt",
+    "C:\\consonance-scratch\\c-d797-view",
+    "C:\\consonance-scratch\\e-d693\\wt-push",
+    "C:\\consonance-scratch\\e-d798-mends",
+    "C:\\consonance-scratch\\e-d798-mends-one",
+    "C:\\consonance-scratch\\e-d806-gate-B",
+    "C:\\consonance-scratch\\e-d812-whole",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-5iOF48\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-5n3hKg\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-D6vIYE\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-dJ9RMq\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-gj2sjQ\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-gJDLRt\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-krELsm\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-lkCY2G\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-NdUF7L\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-OpeW1S\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-pjOCaN\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-rUeYLF\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-V5LBB8\\wt",
+    "C:\\consonance-scratch\\o-d765-opening",
+    "C:\\consonance-scratch\\o-l361\\turbine2",
+    "C:\\consonance-scratch\\p-d707\\land",
+    "C:\\consonance-scratch\\r-d765-hb",
+    "C:\\consonance-scratch\\r-d899-base"
+   ],
+   "not a git worktree": [
+    "C:\\consonance-scratch\\bench-check-6r3HVq\\repo",
+    "C:\\consonance-scratch\\bench-check-GA155e\\repo",
+    "C:\\consonance-scratch\\o-l363\\gc\\out"
+   ],
+   "something unusual in its git folder": [
+    "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-lwcPxm\\tree",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-N458Qe\\wt",
+    "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-upoRIK\\wt",
+    "C:\\consonance-scratch\\p-d799-land"
+   ]
+  },
+  "builds": {
+   "a live pane is working in it": [
+    "C:\\consonance-scratch\\o-d914-target"
+   ],
+   "an open lap names it": [
+    "C:\\consonance-scratch\\p-d985-content-out\\target"
+   ]
+  },
+  "folders": {
+   "a hold": [
+    {
+     "path": "C:\\consonance-scratch\\a-d903-out",
+     "gb": 0.09
+    },
+    {
+     "path": "C:\\consonance-scratch\\a-d905-out",
+     "gb": 0.43
+    },
+    {
+     "path": "C:\\consonance-scratch\\a-d919-out",
+     "gb": 0.11
+    }
+   ],
+   "young": [
+    {
+     "path": "C:\\consonance-scratch\\a-d980-out",
+     "gb": 0.17
+    },
+    {
+     "path": "C:\\consonance-scratch\\a-d983-out",
+     "gb": 0.21
+    },
+    {
+     "path": "C:\\consonance-scratch\\a-d984-out",
+     "gb": 0.09
+    },
+    {
+     "path": "C:\\consonance-scratch\\b-d983-out",
+     "gb": 0.02
+    },
+    {
+     "path": "C:\\consonance-scratch\\b-d984-out",
+     "gb": 0
+    },
+    {
+     "path": "C:\\consonance-scratch\\b-d985-out",
+     "gb": 0.17
+    },
+    {
+     "path": "C:\\consonance-scratch\\c-d983-out",
+     "gb": 0.06
+    },
+    {
+     "path": "C:\\consonance-scratch\\c-d983j-out",
+     "gb": 0.1
+    },
+    {
+     "path": "C:\\consonance-scratch\\c-d983s-out",
+     "gb": 0.06
+    },
+    {
+     "path": "C:\\consonance-scratch\\c-d984-out",
+     "gb": 0.07
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d983-out",
+     "gb": 0.39
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d984-out",
+     "gb": 1.63
+    },
+    {
+     "path": "C:\\consonance-scratch\\o-d983-out",
+     "gb": 0.06
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d983-out",
+     "gb": 0.27
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d983s-out",
+     "gb": 0.6
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d984-out",
+     "gb": 0.64
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d984s-out",
+     "gb": 0.05
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d985-content-out",
+     "gb": 3.97
+    },
+    {
+     "path": "C:\\consonance-scratch\\p-d985-out",
+     "gb": 0.02
+    },
+    {
+     "path": "C:\\consonance-scratch\\r-d900-out",
+     "gb": 15.67
+    },
+    {
+     "path": "C:\\consonance-scratch\\r-d980-out",
+     "gb": 0
+    },
+    {
+     "path": "C:\\consonance-scratch\\r-d983-out",
+     "gb": 0
+    }
+   ],
+   "a checkout git still knows": [
+    {
+     "path": "C:\\consonance-scratch\\b-d800-out",
+     "gb": 0
+    },
+    {
+     "path": "C:\\consonance-scratch\\b-d839-out",
+     "gb": 0
+    },
+    {
+     "path": "C:\\consonance-scratch\\b-d902-out",
+     "gb": 1.19
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d739-fresh-review-ev",
+     "gb": 0.65
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d882-out",
+     "gb": 0.55
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d895-out",
+     "gb": 0.82
+    },
+    {
+     "path": "C:\\consonance-scratch\\e-d897-out",
+     "gb": 0.18
+    }
+   ]
+  },
+  "ignored_files": [
+   {
+    "path": "C:\\consonance-scratch\\b-d707\\wt",
+    "files": [
+     "src-tauri/dist/app/askdialog.js",
+     "src-tauri/dist/app/camera/cameras.js",
+     "src-tauri/dist/app/camera/index.js",
+     "src-tauri/dist/app/camera/math.js",
+     "src-tauri/dist/app/closer.js",
+     "src-tauri/dist/app/core/buildmenu.js",
+     "src-tauri/dist/app/core/centreline.js",
+     "src-tauri/dist/app/core/closejob.js",
+     "src-tauri/dist/app/core/closerunner.js",
+     "src-tauri/dist/app/core/closeworker.js",
+     "src-tauri/dist/app/core/coreshell.js",
+     "src-tauri/dist/app/core/evenwords.js",
+     "src-tauri/dist/app/core/exportbanner.js",
+     "src-tauri/dist/app/core/exportwords.js",
+     "src-tauri/dist/app/core/flightlayer.js",
+     "src-tauri/dist/app/core/griplayer.js",
+     "src-tauri/dist/app/core/griplike.js",
+     "src-tauri/dist/app/core/gripvals.js",
+     "src-tauri/dist/app/core/handles.js",
+     "src-tauri/dist/app/core/index.js"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\e-d690\\car-v012",
+    "files": [
+     "Build/ohyeah2389_t180_mach6/body_shadow.png",
+     "Build/ohyeah2389_t180_mach6/data/aero.ini",
+     "Build/ohyeah2389_t180_mach6/data/ai.ini",
+     "Build/ohyeah2389_t180_mach6/data/ambient_shadows.ini",
+     "Build/ohyeah2389_t180_mach6/data/analog_instruments.ini",
+     "Build/ohyeah2389_t180_mach6/data/blurred_objects.ini",
+     "Build/ohyeah2389_t180_mach6/data/brakes.ini",
+     "Build/ohyeah2389_t180_mach6/data/cameras.ini",
+     "Build/ohyeah2389_t180_mach6/data/car.ini",
+     "Build/ohyeah2389_t180_mach6/data/car_config.lua",
+     "Build/ohyeah2389_t180_mach6/data/colliders.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_lf_one.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_lf_two.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_lr_one.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_lr_two.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_rf_one.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_rf_two.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_rr_one.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_steer_rr_two.ini",
+     "Build/ohyeah2389_t180_mach6/data/ctrl_susp_lf.ini"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\e-l321\\base",
+    "files": [
+     "src-tauri/dist/app/askdialog.js",
+     "src-tauri/dist/app/camera/cameras.js",
+     "src-tauri/dist/app/camera/index.js",
+     "src-tauri/dist/app/camera/math.js",
+     "src-tauri/dist/app/closer.js",
+     "src-tauri/dist/app/core/buildmenu.js",
+     "src-tauri/dist/app/core/centreline.js",
+     "src-tauri/dist/app/core/closejob.js",
+     "src-tauri/dist/app/core/closerunner.js",
+     "src-tauri/dist/app/core/closeworker.js",
+     "src-tauri/dist/app/core/coreshell.js",
+     "src-tauri/dist/app/core/evenwords.js",
+     "src-tauri/dist/app/core/exportbanner.js",
+     "src-tauri/dist/app/core/exportwords.js",
+     "src-tauri/dist/app/core/flightlayer.js",
+     "src-tauri/dist/app/core/griplayer.js",
+     "src-tauri/dist/app/core/griplike.js",
+     "src-tauri/dist/app/core/gripvals.js",
+     "src-tauri/dist/app/core/handles.js",
+     "src-tauri/dist/app/core/index.js"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-4Mf1nu\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-an2b4v\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-f1ItJF\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-FL3PWM\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-IjOKRa\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-ipbywM\\wt",
+    "files": [
+     "build/bin/app.bin",
+     "build/bin/z.dll"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-j9vKxM\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-lQcyVZ\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-MF4iqG\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-OD2kXU\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-PEYJHK\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-RjTBD9\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-S1lHMk\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-WNnuVT\\wt",
+    "files": [
+     "build/bin/app.bin"
+    ]
+   },
+   {
+    "path": "C:\\consonance-scratch\\o-l361\\turbine",
+    "files": [
+     "src-tauri/dist/app/askdialog.js",
+     "src-tauri/dist/app/camera/cameras.js",
+     "src-tauri/dist/app/camera/index.js",
+     "src-tauri/dist/app/camera/math.js",
+     "src-tauri/dist/app/closer.js",
+     "src-tauri/dist/app/core/buildmenu.js",
+     "src-tauri/dist/app/core/centreline.js",
+     "src-tauri/dist/app/core/closejob.js",
+     "src-tauri/dist/app/core/closerunner.js",
+     "src-tauri/dist/app/core/closeworker.js",
+     "src-tauri/dist/app/core/coreshell.js",
+     "src-tauri/dist/app/core/evenwords.js",
+     "src-tauri/dist/app/core/exportbanner.js",
+     "src-tauri/dist/app/core/exportwords.js",
+     "src-tauri/dist/app/core/flightlayer.js",
+     "src-tauri/dist/app/core/griplayer.js",
+     "src-tauri/dist/app/core/griplike.js",
+     "src-tauri/dist/app/core/gripvals.js",
+     "src-tauri/dist/app/core/handles.js",
+     "src-tauri/dist/app/core/index.js"
+    ]
+   }
+  ],
+  "odd": [
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-6TZUa3\\launch-park-lwcPxm\\tree",
+    "name": "consonance-parked.jsonl"
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-N458Qe\\wt",
+    "name": "landing-train.lock"
+   },
+   {
+    "path": "C:\\consonance-scratch\\js-suite-tmp-a3fU8x\\landing-train-upoRIK\\wt",
+    "name": "landing-train.lock"
+   },
+   {
+    "path": "C:\\consonance-scratch\\p-d799-land",
+    "name": "AUTO_MERGE"
+   }
+  ],
+  "held": [
+   {
+    "cls": "archive",
+    "path": "C:\\consonance-scratch\\a-d903-out",
+    "why": "--reason the Assetto visit reads this whole folder; it stays on this drive for good (chair, 2026-12-26)",
+    "lap": "C:\\consonance-scratch\\a-d903-out\\.hold\\LAP.json",
+    "where": "below"
+   },
+   {
+    "cls": "archive",
+    "path": "C:\\consonance-scratch\\a-d905-out",
+    "why": "--reason the Assetto visit reads it; stays on this drive for good (chair, 2026-12-26)",
+    "lap": "C:\\consonance-scratch\\a-d905-out\\LAP.json",
+    "where": "here"
+   },
+   {
+    "cls": "archive",
+    "path": "C:\\consonance-scratch\\a-d919-out",
+    "why": "--reason the Assetto visit reads it; stays on this drive for good (chair, 2026-12-26)",
+    "lap": "C:\\consonance-scratch\\a-d919-out\\LAP.json",
+    "where": "here"
+   }
+  ]
+ },
+ "notes": [
+  "(d) is not run, nor (e): no worktrees folder is configured. Set worktrees_dir in ~/.consonance.json (or CONSONANCE_WORKTREES).",
+  "(f) is not run: no scratch root, so no store."
+ ]
+}

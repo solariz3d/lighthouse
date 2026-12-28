@@ -1,0 +1,6 @@
+car 1: laps 0 [], mean 405 top 679 km/h, off the line 0.12 m, put back 2, contacts 35, end {"t":479.929,"row":6970,"mode":1,"kmh":522}, modes {"1":4106,"5":306,"6":106,"7":46}
+   put back {"t":202.5,"fromRow":22552,"kmh":159}
+   put back {"t":406,"fromRow":22552,"kmh":155}
+attempts 1666 1666 506
+places met twice [33m1305[39m speed apart p50/90 0.7 5.2 km/h; side p50/90 0.00 0.07 m
+time rows 500 to 22400: 171.99 170.70

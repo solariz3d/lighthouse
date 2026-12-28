@@ -278,6 +278,8 @@ $files = @(
   # -Only push-gate.js,delete-gate.js,ask-ending.js.
   @{ From = 'consonance\hooks\push-gate.js';               To = 'hooks\push-gate.js' }
   @{ From = 'consonance\hooks\delete-gate.js';             To = 'hooks\delete-gate.js' }
+  # D986: which rm commands bring Claude Code's own box, read by delete-gate.js in a room seat. Without it those commands go on to the box, as before.
+  @{ From = 'consonance\hooks\box-shapes.js';              To = 'hooks\box-shapes.js'; Lib = $true; Along = $true; By = 'delete-gate.js' }
   # L363 (pane O, the librarian's ruling 01:45Z, option 1; P's catch, handback/p-l363-landC-P_2026-12-13.md §4): delete-gate.js asks scratch.js's holdOf
   # through require('../tools/scratch.js'), so a hand-typed delete of a held lap folder is refused. Without this row the installed gate found no scratch.js
   # beside it and failed open (holdCheck 'unavailable'). scratch.js needs only fs, os and path. Install with -Only delete-gate.js,scratch.js.

@@ -7,7 +7,8 @@
 #
 # TWO TASKS (D938): "Consonance Janitor", daily, the whole job; and "Consonance Janitor outputs", every 30 minutes, which runs
 # janitor.js --outputs --apply --when-due: it ends at once unless 3 hours have passed since the last run or the drive has under 100 GB,
-# then moves finished output folders to archive_dir and takes the profiles of browsers that ended. Every switch works on both.
+# then moves finished output folders to archive_dir, takes the profiles of browsers that ended, keeps old builds in ways_back_dir, and while the
+# drive is under 100 GB takes landed checkouts too (D986). Every switch works on both.
 #
 # WHAT IT RUNS: node consonance\tools\janitor.js --apply, which appends one line per run to <data>\janitor.jsonl, and one more per worktree
 # it removes (with its HEAD and branch, so `git worktree add` undoes it; D319).
@@ -80,7 +81,7 @@ Write-Host "Runner pre-flight: parses clean." -ForegroundColor Green
 $cfgPath = Join-Path $env:USERPROFILE ".consonance.json"
 $cfg = $null
 if (Test-Path $cfgPath) { try { $cfg = Get-Content $cfgPath -Raw | ConvertFrom-Json } catch { $cfg = $null } }
-foreach ($k in @("archive_dir", "worktrees_dir")) {
+foreach ($k in @("archive_dir", "worktrees_dir", "ways_back_dir")) {
   if (-not $cfg -or -not $cfg.$k) {
     Write-Host "WARNING - $k is NOT set in $cfgPath; the janitor skips its class until it is (see the janitor's NOTE lines)." -ForegroundColor Yellow
   } else {

@@ -202,6 +202,15 @@ hand pass, not a tool (`exo_memory/third_place/plan_sealed_scratch_2026-12-13.md
 hold): …` and names the folder, the reason and the `LAP.json`. **How to answer it:** leave the folder; only the seat that placed the
 hold releases it, by editing that `LAP.json`'s `hold` list and saying so in a hand-back. The walk for holds shares the gate's limits.
 
+**A box nobody is there to press (D986, 2026-12-27).** Claude Code itself stops at some `rm` commands and asks a person, also with permissions
+bypassed. In a room seat the gate refuses such a command first, in a session outside the room it does not. What asks is not "a variable":
+`rm "$f"` and `rm -rf $T/name` pass. It is a target that turns dangerous when its variables are empty (`$A/$b`, `$A/*`), a relative `x/*` in a
+command that also changes folder, a root or a drive's top folder, and a few more (`hooks/box-shapes.js` lists them). The refusal reads
+`delete refused (a box nobody may be there to press): …` and gives the rewrite. **How to answer it:** write what it says, the full path or
+`${A:?}/${b:?}`. That goes through the same check. Never delete it another way (a script, another tool); where it says only a person may
+approve, go on without the delete and name it in the hand-back. It approves nothing: a shape it misses still brings the box. **Count them:**
+`node consonance/tools/box-count.js --mark` once, then `node consonance/tools/box-count.js`.
+
 **It fails closed for a delete.** A tree too large to walk to the end, an error of the gate's own, and a `scratch.js` missing beside the
 hook refuse the delete and say which. **How to answer it:** delete the folders inside a large tree one at a time, then the folder itself;
 for a missing `scratch.js`, run `dev\shell\install.ps1 -Only delete-gate.js,scratch.js`.
@@ -834,6 +843,15 @@ They live in the seats' briefs:
   that says nothing, or a timing hold, is waited for, 20 minutes at most. **Did it work?** Its line in `<data>/janitor.jsonl`: `free_gb` after each run, and
   `did_nothing` with the reason (the task's result is then 3). **To undo a night:** a worktree by `git worktree add <removed_worktree> <branch, or head where it has none>` from its line, a
   moved folder by `unseal`, as above. **To stop it at once:** delete `<data>/janitor-read.json`.
+- **C: empties itself by day too** (D986). While the scratch drive has under 100 GB free, the janitor's half-hour run (`--outputs --when-due`) also takes landed
+  checkouts and loose build folders, by the night's own rules. A clean checkout whose work is not in main but all of it on a remote goes after 3 idle days, its
+  branch kept. Each run in `in-assetto-visits` goes by itself once its `state.json` says `done`, a junction left behind. **Nothing an open lap names goes**: a graph of
+  the last 7 days of which a hand-back is not yet in the room's checkout holds every folder its orders and hand-backs name. **Where did a folder go?**
+  `node consonance/tools/janitor.js --where <part of its name>`: the place, or the git command that brings a checkout back.
+  **Ways back:** with `ways_back_dir` in `~/.consonance.json`, every `.before-*` build beside the app is copied there and compared, and the newest two stay
+  beside the app. Before a world in the game is replaced: `node consonance/tools/janitor.js --way-back <its folder>`; it copies and takes nothing away.
+  **The wake says it:** a `[disk]` line at every seat's start while that drive is under 100 GB, with the five largest folders of ours as last counted
+  (`<data>/scratch-sizes.json`). These rules are new ones, so the older reading does not count: `--rehearse`, then `--read <who>`, and only then does it act.
 - **The bench before the script**: `bench-cue.js`, a PostToolUse note on Write, Bash and PowerShell. A new script in a scratch folder outside every git
   worktree shows the seat that wrote it the nearest benches on the shelf (`consonance/benches/`), or that none fits and to make one. Once a folder a
   session. It never blocks. Each note, and each fault, is a row in `<data>/bench-cue.jsonl`.

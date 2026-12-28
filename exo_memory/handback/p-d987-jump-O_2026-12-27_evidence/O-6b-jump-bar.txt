@@ -1,0 +1,13 @@
+O-6b-jump-bar 11 lines
+JMP|row 5324 no 1|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|410 km/h at the lip|can be made|hold 0.25|over the edge 1.27 m|down 30.4 m past it after 1.72 s|nose -5.8 against the slope|8.3 m/s into it
+JMP|row 5324 no 1|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.20|LANDED|0.9 m past the edge after 1.49 s|nose 0.2 against the slope|-1.3 m/s into it|override 0.00 s|foreseen from the lip 1.3 m, nose -2.2
+JMP|row 5324 no 1|after|in the air again 0.03 s of the first 2|0 km/h then
+JMP|row 5324 no 2|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|407 km/h at the lip|can be made|hold 0.25|over the edge 1.16 m|down 28.9 m past it after 1.72 s|nose -5.8 against the slope|8.3 m/s into it
+JMP|row 5324 no 2|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.20|LANDED|-1.6 m past the edge after 1.46 s|nose -1.7 against the slope|0.7 m/s into it|override 0.00 s|foreseen from the lip 1.2 m, nose -2.1
+JMP|row 5324 no 2|after|in the air again 0.33 s of the first 2|171 km/h then
+JMP|row 5324 no 3|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|403 km/h at the lip|can be made|hold 0.25|over the edge 0.97 m|down 24.4 m past it after 1.70 s|nose -5.4 against the slope|7.7 m/s into it
+JMP|row 5324 no 3|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.20|LANDED|-1.5 m past the edge after 1.60 s|nose 17.4 against the slope|7.6 m/s into it|override 0.13 s|foreseen from the lip 0.8 m, nose -2.2
+JMP|row 5324 no 3|after|in the air again 0.98 s of the first 2|30 km/h then
+JMP|row 5324 no 4|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|415 km/h at the lip|can be made|hold 0.22|over the edge 0.88 m|down 24.1 m past it after 1.64 s|nose -4.8 against the slope|7.3 m/s into it
+JMP|row 5324 no 4|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.20|LANDED|-1.6 m past the edge after 1.60 s|nose 19.9 against the slope|4.3 m/s into it|override 0.12 s|foreseen from the lip 1.2 m, nose -2.2
+came 4 landed 0
