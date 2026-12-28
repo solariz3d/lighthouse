@@ -116,8 +116,8 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
 - **His game and drives:** his game never pauses a run; no frame-time figure while it runs. G: is read-only. Checkouts go under `scratch_dir`; on D all else to `Z:/consonance/<letter>-<lap>`, named in every packet.
 - **Never close** his `t180-track-builder.exe`, or an `acs.exe` a pane didn't start. One AC session at a time, announced on the board.
 - **Heavy runs:** background, BelowNormal, under `heavy-run.js`. Headless browsers: `--mute-audio`, title `zz-headless-test`.
-- **Machines:** D builds only on weekends. No OneDrive between D and L. Rebuild only at a natural restart.
-- **Rights:** Acceleracers is mood only. Car code and author files stay out of repos.
+- **Machines:** D builds only on weekends. No OneDrive between D and L. Rebuild only at natural restarts.
+- **Rights:** Acceleracers is mood only. No car code or author files in repos.
 
 ## The failure this seat exists to prevent
 Plausibility: a green that measured nothing, a figure whose command prints something else, a summary that replaced its source. A second seat catches these. So route the object, never a description of it.
