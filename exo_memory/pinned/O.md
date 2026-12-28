@@ -1,6 +1,8 @@
-# O's carry (2026-12-27, D, D985 mock, green and handed on)
+# O's carry (2026-12-27, D, D985 paint, green and handed on)
 
 **If this ends at an older lap than the board shows, the newest is in `C:/consonance-scratch/o-d807-stand-rec`, not on main.**
+
+**D985 `paint`, GREEN:** T-180 `o-d985-paint` fba38b09 in `C:/consonance-scratch/p-d769-small`, not pushed; not seen in the game. Film: `Z:/consonance/o-d985/way/way.mp4`. A shader is tried TWICE, the second time with the shaders kept, and the check looks at the colours of the page. The real program by the mouse, hidden: `C:/consonance-scratch/o-d985-paint/real.sh` (owed as a bench). Open: reopening took 5 to 18 s (keep the shaders on leaving); finish not shown in the hub. New output goes to `Z:/consonance/`; no rm by variable or glob.
 
 **D985 `mock`, GREEN:** the Paint mode on one page, `C:/consonance-scratch/o-d985-mock/show/index.html`; code and `README.md` in the hand-back's evidence folder, `paint/`. T-180 `o-d985-mock` is empty. Next in this graph is mine: `paint` (packet_d985_paint), the real mode on Echo's engine, Papa's placing and Bravo's saving: take the mock's order and `numbers.js`, not its way of laying designs. Owed there: the brush's first stroke (one frame of 130 to 220 ms, cause not found). Look again: `look.sh`, `hand.js` there, by the runner's `--short`.
 
