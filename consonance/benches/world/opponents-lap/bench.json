@@ -1,0 +1,73 @@
+{
+  "use_when": "You want to know whether the game's opponents would get round a Track Builder track, and where they leave the road, without opening Assetto Corsa.",
+  "words": [
+    "do the opponents get round this track, the weakest and the strongest",
+    "is the exported driving line good enough for the computer's cars",
+    "where does an opponent leave the road or fly over a crest",
+    "which of our sample tracks can be raced on, a table of laps that hold",
+    "the line of the exporter was changed: do more tracks hold now"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose exporter and stand-in for the opponent are read; not written",
+      "required": true
+    },
+    "tracks": {
+      "what": "the builder's track files, with a comma between, or a folder of them",
+      "required": true,
+      "like": "one.t180track,two.t180track"
+    },
+    "skill": {
+      "what": "which drivers: -1 the weakest, 0 the middle, 1 the strongest",
+      "default": "-1,0,1"
+    },
+    "luck": {
+      "what": "seeds of the wandering from side to side: each is a lap of its own",
+      "default": "1,2,3"
+    },
+    "hold": {
+      "what": "m/s2 a car is pressed to the road at 100 m/s; several show how much the answer hangs on it",
+      "default": "16"
+    },
+    "starts": {
+      "what": "from how many places round the lap it is driven: with one, the first stretch is only seen slowly",
+      "default": "2"
+    },
+    "export": {
+      "what": "yes writes each track the builder lets out as a track folder into the results; a track it refuses is said",
+      "values": [
+        "yes",
+        "no"
+      ],
+      "default": "no"
+    },
+    "cars": {
+      "what": "with export yes: how many start places and pits each track is written with; left out, what the builder gives by itself (4 and 2), and a race takes no more cars than pits",
+      "default": ""
+    },
+    "together": {
+      "what": "how many tracks are worked out side by side",
+      "default": "4"
+    }
+  },
+  "variations": [
+    {
+      "id": "a-few-samples",
+      "what": "a table over several tracks, and each written as a folder",
+      "set": {
+        "export": "yes"
+      },
+      "job": "p-d985-purpose-B_2026-12-27.md"
+    },
+    {
+      "id": "how-sure",
+      "what": "the same with the car pressed less and more",
+      "set": {
+        "hold": "8,16,32"
+      },
+      "job": "p-d985-purpose-B_2026-12-27.md"
+    }
+  ],
+  "out": "A table: for each track and driver how many laps came home, the time, the top speed, and where the others left the road or flew, in metres from the line's first point. In the results folder: the table as text, every lap as json, and with export yes the track folders.",
+  "reset": "Nothing is left: the checkout and the tracks are only read, no game is opened, the station is not written."
+}
