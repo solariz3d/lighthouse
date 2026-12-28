@@ -6,6 +6,15 @@ Replaces the lean "the car maker's own opponents first" (mine, `librarian/2026-1
 
 **What he will see:** he makes a T-180 track in the builder, picks a race, and T-180s race him on it: they get round, sound right, use angle only where it pays, land the jump, and each drives a little differently.
 
+**ALL THE DRIVER'S PLANS, from this one page** (his, 12-28 05:53: "lets keep these plans somewhere safe"):
+1. This page: what it is for, the jump, the order.
+2. `loop/our_driver_how_it_works_2026-12-28.md`: how it works now, and what is wrong with it.
+3. `loop/his_line_the_road_and_the_foot_2026-12-28.md`: how he takes a corner.
+4. `loop/plan_driver_difficulty_2026-12-28.md`: the levels, the top one faster than him.
+5. `loop/plan_driver_line_among_others_2026-12-28.md`: its own line when free, a new one when it is taken.
+6. `third_place/plan_driver_among_others_2026-12-28.md`: the grid, seeing, passing, him in it; the order and the counts.
+His words, all of them, by date: `briefs/t180_export_ai_line.md`. A new plan for the driver gets a line here in the same turn.
+
 READ FIRST: `loop/our_driver_how_it_works_2026-12-28.md` (how it works now, from its code; what December tried; what holds it back in a corner) · `loop/his_line_the_road_and_the_foot_2026-12-28.md` (how he takes a corner: height, nose in, foot down; and where ours holds back) · `librarian/2026-12-06.md`:508 to :534 (his jump design, whole) · `research/fable_jumpsys_2026-12-07.md` · `handback/p-d706-zone-B_2026-12-07.md` · `handback/p-d706-jackfit-C_2026-12-07.md` · `handback/p-d706-exam-A_2026-12-07.md` · `handback/p-d706-field-C_2026-12-07.md` · his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road live, :258 a field that improvises, :334 one slider, :379 learn the technique, :380 to :387 the last days) · `research/t180_v013_against_the_builder_2026-12-25/05_our_ai_driver.md` (whole) and `04_opponent_upstream.md` · `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `loop/handoff_t180_ai_car21_2026-12-08-D.md` · `handback/p-l311-gears-B_2026-12-09.md` · `loop/plan_t180_lines_difficulty_2026-12-05.md` · `handback/p-d697-slider-P_2026-12-05.md`
 
 ## Where we left it (checked in the record)
