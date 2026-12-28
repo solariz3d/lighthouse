@@ -17,7 +17,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
 - A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
 - Re-registering re-delivers every root: ring the root panes a HOLD first. A replan by dispatch beats it when some nodes are green. A widening on the board does not reach the scope gate.
-- Orders start "LAP: L404 — …"; messages to LIB go without that head line. chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
+- Orders start "LAP: L404 — …"; in a lap LIB is not rung (his, 12-28: `loop/rule_the_chair_does_not_ring_the_librarian_2026-12-28.md`). chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
 - **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
