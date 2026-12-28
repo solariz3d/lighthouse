@@ -49,7 +49,7 @@ TIER: prove it — seen at once: no; cheap to undo: yes
 | roadside_land | 721 | 720 | 720 |
 So about 3.1 GB of these 5.2 can go by standing a shape many times. **Pictures:** 1,168, 2.19 GB; 317 different, 1.09; 0.44 of those not packed.
 **What repeats do NOT touch:** the eight land squares, 3.2 GB (each some 210 near, 190 far, 73 pictures); `ground.kn5`, what a car hits, 1.6; `roadside_land` 0.72.
-**The sum, inferred:** 12.9, less 3.1 shapes, less 1.4 pictures = 8.4. What is hit at a quarter of its triangles: 7.2. **The last 2 GB must come out of the land and its strip along the roads:** flat ground cut finer than its shape, near and far both. Without that, no 5.
+**The sum, inferred:** 12.9, less 3.1 shapes, less 1.4 pictures = 8.4. What is hit at a quarter of its triangles: 7.2. **CORRECTED 01:3x: the land is thinned already and will not give it; see `update_l412_land_and_packing_2026-12-28.md`.** ~~The last 2 GB must come out of the land and its strip along the roads:** flat ground cut finer than its shape, near and far both. Without that, no 5.~~
 **Packed without loss** (gzip 6 on samples): 12.9 to about 6.6 GB as it is now; so the smaller world downloads at some 3 to 4.
 
 ## Pieces, by what they do not share (the chair splits)
