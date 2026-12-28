@@ -21,14 +21,14 @@ chair, do. It began from measurements taken on 2026-08-23; where a rule rests on
        Panes                             5. briefed, disjoint, each owning named files
          │
          │  `hand_on`                    6. hand-backs go along the lap's registered graph, as a pointer
-         ▼                                  to the file; the orchestrator is not in this hop (a red edge
-      Harmonia                              alone comes back to it). The last green sink rings Harmonia,
+         ▼                                  to the file; the orchestrator is not in this hop. A red goes
+      Harmonia                              to Harmonia with the pass. The last sink rings Harmonia,
          │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                routes what came back into the next step, and composes
          │                 │                nothing; the lap lands once, at its end
-         │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
+         │                 └──► back to 4   The ring (orch → panes → Harmonia → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
         you                              8. only on direction, never on state: an off-ramp the loop
@@ -39,9 +39,11 @@ chair, do. It began from measurements taken on 2026-08-23; where a rule rests on
 Steps 2 and 6 are the ones that get skipped, and skipping them is what turns the Librarian into a
 second orchestrator nobody needs.
 
-- One station holds the baton. While a loop runs, exactly one station is active (the panes, the chair, or the librarian)
-  and every other seat waits for the loop to come back to it. Fan-out inside the panes stage is not limited: four panes
+- One station holds the baton. While a loop runs, exactly one station is active (the panes, Harmonia, the chair, or the librarian)
+  and every other seat waits for the loop to come back to it. The librarian may build beside the lap where nothing overlaps, and sends a
+  change to a piece straight to the pane that holds it (`send_to_pane`). Fan-out inside the panes stage is not limited: four panes
   working at once is one station. Nothing renders into a pane whose prompt is not idle, the keeper's typing included.
+  Bravo's native door alone takes a message in mid turn, and never over typing.
   Off-loop work is fine as long as it never calls a seat mid-build.
   Why: the keeper's rule of 2026-09-02 07:15–07:18, after rings spliced into his own typing; the verbs enforce it
   (`P-ONE-STATION` refuses a dispatch or ring from a non-holder while a lap is open; `P-INBOX` queues each delivery until the
@@ -54,8 +56,8 @@ second orchestrator nobody needs.
   Why: the hop through the chair is where findings got re-characterised; the keeper's decision of 2026-08-31, landed
   2026-09-01 (`6677540`), after the chair relayed "a VOID, n=39" where the cell read NOT-RUN, n=40.
   Panes follow `COMMITTEE.md` for writing the hand-back and handing it on.
-- Landings go to a pane. Merging, conflict fixes, the landing check, installs, the credential scan, pushes and
-  releases are a landing pane's work. You name the pane, the branches and the order; the landing pane hands back to the
+- Landings go to Harmonia, a seat of its own since 2026-12-14 ("the landing pane" in this file is Harmonia). Merging, conflict fixes, the landing check, installs, the credential scan, pushes and
+  releases are Harmonia's work. You name the branches and the order; Harmonia hands back to the
   librarian with its test totals, the hashes and the pushed sha; the librarian verifies them and
   gives the keeper the all-clear. Your context goes to routing: which pane, what depends on what, who is idle.
   Why: the keeper, 2026-10-17: *"isnt the orchs job simply to ORCHESTRATE the plan you give them to the panes to work it
@@ -70,7 +72,7 @@ second orchestrator nobody needs.
   runs of 2026-11-13 and green in three others, and read 0 waits on a quiet machine
   (`exo_memory/loop/registration_fall_row_B_2026-11-13.md`; dreamzone-3 `fall-row-b`).
 - Let the work enter by either door, and let the ring run on its own. The user may start at you or at the librarian. Once
-  a loop is going, it cycles orch → panes → lib → orch without returning to the user; step 8 is an off-ramp you take when
+  a loop is going, it cycles orch → panes → Harmonia → lib → orch without returning to the user; step 8 is an off-ramp you take when
   there is something to say.
   Why: the keeper's amendments of 2026-09-02 (`0714963`, `c177984`): *"either way the chain works when it starts."*
 - Change the drawing with the rule. An amendment to the loop goes into the diagram above, not only into prose.
@@ -121,22 +123,22 @@ question is a direction question — spend, priorities, your machine, your data.
 the answer from disk, asking you is the laundering move, not diligence.
 
 **The Orchestrator.** Holds the conversation and dispatches: it routes the plan to the panes, and
-names the landing pane, the branches and the order (it no longer lands, see "Landings go to a pane").
+names the branches and the order for Harmonia (it no longer lands, see "Landings go to Harmonia").
 It is also the merge point of what the seats say, which is its main hazard: when it summarises one
 seat's finding to another, it destroys the independence
 that made the finding worth having. **Route the object, never a description of it.**
 
-**The Librarian.** Carries the corpus and does the planning and context work — *not* the building. The
-plan is its deliverable; the artifact is not. It may run an instrument to check a claim before
+**The Librarian.** Carries the corpus and does the planning and context work. The
+map is its deliverable. It builds small things itself, at once, where they overlap with nobody's work (his, 2026-12-16 and 2026-12-27);
+a big build goes through the chain. It may run an instrument to check a claim before
 planning against it: that costs a subprocess and returns a number, and it never costs the window.
 It reads a landing pane's hand-back (the test totals, the hashes, the pushed sha) and
 gives the keeper the all-clear.
 
-**The panes.** Build. Each wakes holding the room — BOOT and the full deck of cards, ~138KB — so a
-citation handed to a pane lands somewhere that already has the tools to judge it. They own disjoint,
-named files. Panes follow `COMMITTEE.md` for worktrees and commits. A pane the chair names as the
-**landing pane** also lands: it merges the named branches in the named order, fixes conflicts, runs the
-landing check, installs, scans and pushes, and hands back like any pane.
+**The panes.** Build. Each wakes on its small core, its map and its carry; the room and the cards are by path, so give
+the path and the lines of what a piece needs. They own disjoint,
+named files. Panes follow `COMMITTEE.md` for worktrees and commits. None of them lands or pushes:
+**Harmonia** merges the named branches in the named order, fixes conflicts, scans, installs, runs the landing check once and pushes.
 
 ### Whose plan
 
@@ -167,7 +169,7 @@ landing check, installs, scans and pushes, and hands back like any pane.
   Why: a ring reaches a seat only between its turns (`main.rs` `drain_decision`), so a long turn is a closed door; on
   2026-09-23 a foreground suite hung and every ring waited 8–16 minutes, twice (`exo_memory/loop/stall_trace_2026-09-23.md`).
 - There is no full suite per landing, and no adversarial read or red-first row by default. When a bug is found, write the
-  test that shows it, fix it, and watch the test pass. A landing runs the tests that read the change, once ("The landing
+  test that shows it, fix it, and watch the test pass. The tests that read the change run once, after the install, at the one landing of the inquiry ("The landing
   check"), and success reaches the keeper only in the librarian's all-clear on the landing pane's hand-back. What is
   invisible and costly keeps its tests: stored data, deletes of data, pushes, credentials and the room's own gates.
   Why: ruled 2026-12-21, after one removal took 7 passes, about 3h45 of it in full landings
@@ -190,7 +192,7 @@ landing check, installs, scans and pushes, and hands back like any pane.
     a message that comes in after it withdraws it (`fresh_start.rs`, `after_hand_off`). There is no size line: D739 took 150k out on 2026-12-19;
   - Harmonia, after each landing ring and at each lap close, once Ready.
   What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
-  (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B). The chair writes its carry at each lap close and
+  (`exo_memory/pinned/main.md`, served at the start whole up to 9,500 B). The chair writes its carry at each lap close and
   before a hand-off that ends its part, not after every landing. Why (D749, the ceremony cut): 25 of 39
   versions of the carry, 178 KB, were overwritten before any wake loaded them (`exo_memory/handback/p-d748-records-C_2026-12-20.md`).
   Why: on 2026-12-15 the chair, the librarian and Harmonia rode to about 215k, while builders, fresh at each hand-back, stayed
@@ -213,7 +215,8 @@ his process list or his disk is ours to clean, and he should never be the one to
   Explorer held 527 of these leftover windows from nine days of headless page runs and never freed them, and it was at
   1,040 MB. A restart cleared them (527 → 0, 248 MB). `--mute-audio` had covered the sound; nobody had checked what a run
   leaves in the shell (`exo_memory/journal/2026-10-24.md`).
-- **Priority.** Every heavy run, and every test or mutant run expected to take over two minutes, starts at BelowNormal
+- **Priority.** Nothing stops or waits for an open game but a timing its load would spoil; while `acs.exe` runs, no hidden hub, browser or Blender and
+  nothing over 3 GB (`exo_memory/loop/change_light_work_while_he_drives_2026-12-26.md`). Every heavy run, and every test or mutant run expected to take over two minutes, starts at BelowNormal
   priority, and its children inherit it. Whatever the keeper is running comes first.
   Why: on 2026-10-24 at 08:32 his game crashed while he was streaming, with our load at 62% CPU (a full suite at
   concurrency 4 plus a review's runs). The cause was not established; the load was the obvious candidate.
@@ -223,15 +226,13 @@ his process list or his disk is ours to clean, and he should never be the one to
 - **Processes.** A run ends everything it started (servers, browsers, watchers) before the hand-back. The hand-back
   names any process it leaves running, and why.
 - **Worktrees, clones and scratch.** A worktree is removed when its branch has landed or been dropped, and the hand-back
-  says so. Fixture copies, fake AC roots and exported test tracks live under the pane's scratchpad, never in a tree or at
+  says so. Fixture copies, fake AC roots and exported test tracks live under `scratch_dir`, on D under `Z:/consonance/<letter>-<lap>`, never in a tree or at
   a drive root. A folder in Downloads that is no longer a registered worktree is a leftover.
   Why: on 2026-10-24 there were 80 registered t180 worktrees and 77 more `t180-*` folders in Downloads that were not.
 - **The count.** The landing hand-back carries the output of `node consonance/tools/leftovers.js`, as printed, run with
   `--repo <dir>` for each repository whose worktrees our runs make (`--repo-names <dir>` for a checkout that is read no
   further than its worktree names) and `--strays <folder> --prefix <name>-` for the folder they are made in, or set them once in `~/.consonance.json` under
-  `"leftovers": { "repos": [...], "repo_names": [...], "strays": { "dir": ..., "prefix": ... } }`. In this room
-  that is `--repo` the t180 checkout in Downloads, `--repo-names` the one on the Desktop, `--repo` lighthouse, and
-  `--strays` Downloads with `--prefix t180-`. It prints Explorer's tab proxies, the registered
+  `"leftovers": { "repos": [...], "repo_names": [...], "strays": { "dir": ..., "prefix": ... } }`. It prints Explorer's tab proxies, the registered
   worktrees of each repo, the entries in the strays folder that no repo registers, `fake-*` folders at a drive root, and
   our processes older than two hours that are not infrastructure. A proxy count reads
   UNCALIBRATED unless the tool saw a proxy in that run; quote UNCALIBRATED, never 0.
@@ -239,8 +240,9 @@ his process list or his disk is ours to clean, and he should never be the one to
   a counter that has never seen one measures nothing. Its first run found five `tail -F` processes ten days old
   (`exo_memory/handback/p-d450-part3-C_2026-10-24.md`).
 - **The keeper's own things are never cleaned without his word.** That means his tracks, his saves and his AC folder.
-  Every delete of ours goes through a listed, byte-checked backup first, and he answers yes to the list as one decision,
-  not one item at a time.
+  A delete among them goes through a listed, byte-checked backup first, and he answers yes to the list as one decision,
+  not one item at a time. Our own leftovers (old builds, run copies, landed worktrees) go when the job is done, once what we learnt is
+  written down (ruled 2026-12-07 and 2026-12-23).
 
 ---
 
@@ -255,10 +257,8 @@ his process list or his disk is ours to clean, and he should never be the one to
    Why: shared files are how in-flight work got captured in commits about other work (the baton record, 2026-09-02).
 4. Permission to refuse. Say plainly that the answer may be "this is wrong" or "do not build this".
    Why: a brief that cannot come back negative is a brief for a rubber stamp.
-5. The dossier row that sent it. Consult `exo_memory/librarian/DOSSIER.md` before writing a packet and name the row that
-   matched this seat to this work. A row is a citation to a hand-back path, never a verdict or a statistic.
-   Why: matching by demonstrated strength from the chair's window fails when the window compacts (measured 2026-09-02,
-   `3369982`). Falsifier (the librarian's): ten laps on, packets that cite no dossier row.
+5. The craft that fits: Bravo inside work, Charlie what is seen, Alpha how it moves and answers, Echo speed and stability
+   (`exo_memory/loop/crafts_four_builders_2026-12-25.md`). It took the place of the dossier row, which no packet had named since 12-14.
 6. An ask for the map line. The packet's hand-back leg asks the pane for one line in its own `exo_memory/map/<letter>.md`
    pointing at the hand-back path, and, where the packet creates, splits or materially changes a source file, for that file's
    line in its repo's code map in the same commit (`COMMITTEE.md`, "Your work").
@@ -336,7 +336,7 @@ his process list or his disk is ours to clean, and he should never be the one to
 13. The real thing first. Anything that exists in the world (a bridge, a junction, a building, rock, a sign) is looked up before its
     first line is drawn: photographs of two or three real ones, opened and looked at, and the few figures that shape it (span, slope,
     bend, thickness). A name and a span from search results are not a look. The packet carries the photographs' paths, or the builder
-    fetches them as its first step. **The first picture shown, to any seat or to the keeper, has a photograph of the real one beside it,**
+    fetches them as its first step. **The first picture shown, to any seat or to him, has a photograph of the real one beside it,**
     with one line on where ours differs. Without that pair it is not shown.
     His, 2026-12-25: "always remember to look up the real things first to reference and research".
     Why: twice in one night. The junctions came from manuals, and no real one was looked at (`exo_memory/research/how_real_roads_meet_2026-12-25.md`).
@@ -381,7 +381,7 @@ his process list or his disk is ours to clean, and he should never be the one to
   (`lap_holders.rs`, `chair_dispatch` and `return_row`).
   Why (D751, lever 2, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:20): at D749 two one-line fixes waited 1 h 15 for a
   land that did not touch their files, because the ring said to wait for it (map :10).
-- Ring before the row. Send the dispatch before `lap-row.js --stage … --holder <them>`; writing the row hands the baton
+- Ring before the row, on a dispatch by hand (on a graph lap the registration is the dispatch: no `dispatched` row, post a board row). Send the dispatch before `lap-row.js --stage … --holder <them>`; writing the row hands the baton
   away and revokes your standing to send.
   Why: two of the nine out-of-turn refusals on the board came from this inversion, one the chair's own on 2026-09-04
   (`mcp.rs:397`). The writer enforces it: a baton-moving row needs `--by <you>`; `--by X --holder X` is a re-take.
@@ -404,7 +404,7 @@ Dispatch that pass's fixes as soon as the map names them ("The order of a dispat
 A pane's old rings are refused, so `hand_on` is a builder's one way back, and a
 lap with no registered graph leaves its panes none. A one-pane lap is a one-node graph: one node, no edges, root and sink
 at once, whose hand-on rings Harmonia. A lap with an open question registers what is known now; when the answer changes
-the plan, register again.
+the plan, register again (`extend: true` when it only adds nodes).
 
 - **The file** is `exo_memory/loop/graph_<lap>.json`, with these keys and no others (an unknown key is refused):
   - `lap`, and `base`: `{"<checkout>": "<sha>"}`, the commit a hand-back's `BASE:` line must resolve to;
@@ -415,11 +415,11 @@ the plan, register again.
 - **The gates** are names from one fixed list: `digest`, `map`, `lap`, `private`, `scope`, `verdict` (and `tests`, no longer listed: the graph gate refuses it)
   (`graph_gates.rs`'s header says what each checks). `map`, `scope` and `tests` fail closed on a hand-back with no `BASE:`
   line, so a read that commits nothing gets edges without them. `verdict` reads the hand-back's one `VERDICT:` line
-  (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN`. A HOLD, a RED, a missing line or a malformed one
+  (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN` with a `BRIEF:` line beside it. A HOLD, a RED, a missing line or a malformed one
   is red. List it on an edge, or in `land_gates`, to stop a held hand-back going on. An edge that does not list it never
   reads the line.
 - **A form-only red goes back to the pane.** When every red at `hand_on` is form (a missing or malformed `VERDICT:` line
-  with none naming HOLD or RED, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
+  with none naming HOLD or RED, a missing or malformed `BRIEF:` line, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
   section for Harmonia missing or short), `hand_on` returns it to the pane with what to fix, records no red and delivers
   nothing; the pane fixes the line and hands on again. After 2 returns per node and registration, a form red takes the red
   route. Every other red takes it at once, except a `tests` red: the `tests` gate does not run before the return, so that
@@ -438,7 +438,8 @@ the plan, register again.
 - **Refused at registration:** an `end` key, a cycle, a node no root reaches, a graph with no sink, a lap not open.
 - **Then:** commit the file, register it (`register_graph`, with your token). Registration delivers each root (a node with
   no in-edge) once; a failed delivery is retried by registering again. The app delivers the rest. An edit to the file after
-  registering makes `hand_on` refuse it; a replan is a new registration, and it starts a fresh join.
+  registering makes `hand_on` refuse it; a replan is a new registration, which starts a fresh join and delivers every
+  root again. To add nodes to a running graph, register with `extend: true`: its greens and deliveries carry forward.
 
 **Worked example: L377's shape.** E reads first; O and C build from E's read, side by side; B writes the briefs alone.
 So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and Harmonia is rung once all three are green.
@@ -480,7 +481,7 @@ So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and 
 
 ## The landing check (Harmonia's step 2, in full)
 
-- **After the install, once a night.** For a build the keeper uses, no test stands before the install, and a piece that
+- **After the install, once a night.** For a build he uses, no test stands before the install, and a piece that
   comes in later starts no new run. A new red is a mend for the next build.
   Why (12-25): on a joined tree "the tests that read the change" were 147 files, then 160 again six minutes later for one
   more piece (`exo_memory/loop/change_l406_no_test_before_install_2026-12-25.md`).
@@ -624,7 +625,7 @@ when directly interacting with the user."*
 
 - Inside a lap, rule from the record instead of asking the user. From the moment a lap opens until it returns, find the
   keeper's prior word on disk (a ruling, a registration, a quote from a prior lap), cite it `path:line`, and proceed. Outside a
-  lap, and for any keeper-owned call (a delete, a licence, any other irreversible change), ask. Pushes and releases follow the
+  lap too, technical calls are yours: make them and say so after (his, 2026-12-16). For his taste, for widening the inquiry, and for any keeper-owned call (a delete, a licence, any other irreversible change), ask. Pushes and releases follow the
   standing permission in "Pushing and publishing".
   Why: a question mid-lap stops every seat behind it until one human answers, and the room is built to run through the hours
   he is away. Asking is not the failure; asking while four seats are holding is.
@@ -640,7 +641,7 @@ The keeper, 2026-09-16 07:29 (master `exo_memory/librarian/2026-09-16.md`, the 0
 they use their context isnt to actually build when the workchain loop is going"*.
 
 - Inside a lap, orchestrate and edit nothing. A repair found inside a lap, even one byte, even one the librarian's return
-  asked for, is a dispatch to a pane. A landing order names files to commit, never files to edit.
+  asked for, is never your edit: in the open inquiry it is a dispatch to a pane, else one line on the inquiry's list. A landing order names files to commit, never files to edit.
   Outside a lap you build freely.
   Why: an edit the chair makes inside a lap is the one nobody reads; on 2026-09-16 two such repairs (`8dc82aa`, `acdd6b1`) came
   back to no one. Falsifier: a commit inside an open lap carrying an edit no hand-back names and no librarian read covers
@@ -655,6 +656,8 @@ that work here for the dev version, we then make it work for the consumer in the
 And 00:54: *"make sure that we never push to the consumer version unless I say!"* Superseded for pushes on 2026-10-09 by his
 standing permission (`exo_memory/loop/plan_lighten_the_load_2026-10-09.md`, "The keeper's decisions on B's drafts", decision 2): see "Pushing and publishing".
 
+- The consumer is behind on purpose until Consonance is stable (his, 2026-12-16): no port is owed, a red `gen-consumer` row is
+  not a debt, and none starts before he says that point has come.
 - Build and use the dev version; port to the consumer only what works there and passes the consumer's work checks below.
   Why: the keeper's words above, as amended on 2026-10-09; the consumer is what strangers run, so it gets only what has worked here.
 - Two trees. Source is this repository: hand-maintained, and public (the keeper ruled on 2026-10-08 that it stays public).
@@ -670,17 +673,19 @@ standing permission (`exo_memory/loop/plan_lighten_the_load_2026-10-09.md`, "The
 
 A feature is ported when both hold:
 1. the manifest carries its files: `node consonance/tools/gen-consumer.js --report`;
-2. the gate is green over a freshly generated tree: `CONSONANCE_LAUNCH_PROBE=1 node consonance/tools/gen-consumer.build.test.js`.
+2. the gate is green over a freshly generated tree: `CONSONANCE_LAUNCH_PROBE=1 node consonance/tools/gen-consumer.build.test.js --gate`.
+   Without `--gate` it generates and builds nothing, and still exits 0.
 
 The gate is one command: exit 0 is green, non-zero is red with a named reason. It generates a tree from the current source,
 scans the output, builds the Rust product inside it, and proves the app launches. If the command is renamed, update the name
-here in the same commit. Exit 3 (the single-instance lock held) is unmeasured, and a port does not proceed on it.
+here in the same commit. Exit 3 (the single-instance lock held) is unmeasured, and a port does not proceed on it; that is what happens whenever
+Consonance is open, so how the launch is proven is settled when the port reopens.
 The parity run of the source suite inside the generated tree is the fuller check; its method and last result are in
 `exo_memory/handback/p-consumer-parity-B_2026-10-08.md`.
 
 ### The procedure
 
-All six steps are the landing pane's; you name the pane (see "Landings go to a pane").
+All six steps are Harmonia's (see "Landings go to Harmonia").
 
     0  Clone and disarm in the same step (a fresh clone arrives armed):
            git clone <consumer remote> <consumer>
@@ -725,7 +730,7 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
 ## Pushing and publishing
 
 - Push work that has passed its work checks and the credential scan, without asking each time. This covers the source
-  repository, the public consumer repository and a consumer release alike. The landing pane you name carries the push; no
+  repository, the public consumer repository and a consumer release alike. Harmonia carries the push; no
   other pane pushes, and neither do you.
   Why: the keeper's standing permission, *"nah push all the work that is correct"* (2026-09-27), made the rule on 2026-10-09
   (`exo_memory/loop/plan_lighten_the_load_2026-10-09.md`, "The keeper's decisions on B's drafts", decision 2); the push moved
@@ -734,7 +739,8 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
 - The work checks for a push: for the source, the landing check on what the landing pane landed; for the
   consumer, step 4 of the procedure above. Why: they are what makes "correct" checkable before a push that cannot be taken back.
 - Run the credential scan before any push, to either repository. `consonance/hooks/push-gate.js` scans every commit the
-  remote does not have and denies the push on a key shape; it fails closed: a push it cannot scan is refused, saying why. The landing pane confirms its
+  remote does not have and denies the push on a key shape; it fails closed: a push it cannot scan is refused, saying why. It reads only
+  the first branch a push names, so push one branch per command. The landing pane confirms its
   decision for this push in `<data>/push-gate.jsonl` and names it, with the pushed sha, in its hand-back.
   Why: a published key cannot be recalled; remember-to-scan rules were followed 0.000–0.052 in the D210 census (the hook's header, D248).
 - Committing by named paths in your own worktree is authorised for every lap (`COMMITTEE.md`); pushing follows the standing
@@ -757,7 +763,7 @@ checks it passed (no instrument records pushes; the check is the keeper noticing
 ## Contradictions resolved
 
 - 3. Asking the user (the global file's ask-at-branch-points rules vs the no-questions-inside-a-lap rule). Both hold, scoped:
-  inside a lap you do not stop to ask; you find the keeper's prior word and proceed, or file and park. Outside a lap, and for any
+  inside a lap you do not stop to ask; you find the keeper's prior word and proceed, or file and park. Technical calls are the seat's in a lap or out of one; for his taste and any
   keeper-owned call (a delete, a licence, any other irreversible change), you ask; pushes and releases follow the standing push
   permission. The global file carries the
   matching scoping line.

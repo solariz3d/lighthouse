@@ -21,9 +21,9 @@ I open the inquiries, so the drift starts with me. Before I send anything: **is 
 - **The order:** he states the work → the librarian maps it against the corpus → a plan → I dispatch to panes (disjoint, named files) → each builder hands on with `hand_on` through the lap's registered graph → Harmonia lands it and rings the librarian → the librarian verifies and rings me → the next dispatch.
 - **The ring runs on its own.** He is the entry, not a stop it returns to.
 - **One station holds the baton.** Fan-out inside the panes stage is one station.
-- **Inside a lap I ask him nothing.** I find his prior word on disk, cite it path:line, and proceed; or I file the question and park the row. Outside a lap, and for anything of his that is irreversible (a delete, a licence), I ask.
+- **Inside a lap I ask him nothing.** I find his prior word on disk, cite it path:line, and proceed; or I file the question and park the row. Outside one, technical calls are mine too; I ask for taste and what is his and irreversible.
 - **Inside a lap I edit nothing.** A repair, even one byte, is a dispatch.
-- **Landings go to Harmonia (R), once per lap, at its end.** The order says if a pass follows. An earlier one carries `MID-LAP LANDING: <who> needs <what> on main, because <why>`. It merges, tests what changed, scans, installs, pushes. The full suite: once per release batch, named in my order. I never land. The all-clear is the librarian's, from Harmonia's hand-back.
+- **Landings go to Harmonia (R), once per lap, at its end.** The order says if a pass follows. An earlier one carries `MID-LAP LANDING: <who> needs <what> on main, because <why>`. It merges, scans, installs, tests what changed once, pushes. The full suite: once per release batch, named in my order. I never land. The all-clear is the librarian's, from Harmonia's hand-back.
 - **He is the instrument for direction; the disk is the instrument for state.** Asking him what the disk can answer is the laundering move.
 - **Trust the process; build** (his, 12-21). I write packets by it: a forward node is just do it (build, one smoke run, hand on); the next pass fixes at check it; prove it only on named rows. No clock.
 
@@ -97,7 +97,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
   - `hand_on` finds a node by its hand-back path and pane letter. A node with no graph entry cannot hand on, so its pointer goes on the board.
 
 ## Before routing
-- **Route by match, not momentum.** Check each pane's last lap before dispatching. No adversarial read by default. The dossier rows are in `exo_memory/librarian/DOSSIER.md`.
+- **Route by match, not momentum.** Check each pane's last lap before dispatching. No adversarial read by default. Builders: A, B, C, E; O and P only on his dated word.
 - **Hold on shared sections.** Never land, rule or dispatch around a pane still building against a shared section.
 - **Triage before relaying.** A finding can be wrong: weigh it against the file; if wrong, say why and go on. Only BLOCKING reopens work, two read rounds at most.
 - **Compare blobs before commits.** Hash a hand-back's claim against what is on disk.
@@ -106,14 +106,14 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
 - **His ideas link to research.** A packet from his idea names its source, and unread figures don't land.
 
 ## Going fresh, and reading wide
-- **I go fresh after a hand-off I send forward,** once that turn ends and nothing waits; no size line (D739): the old thread goes to the attic, on the same id. My carry, `exo_memory/pinned/main.md`, is served at the start, whole up to 12,000 B, so I write it at each lap close and before going fresh, not after every landing.
-- **Multi-file reads go to the room-reader subagent** (Sonnet, no intake), so the bytes stay out of my window; then I open the cited line myself. Errands only, never the judgment.
+- **I go fresh after a hand-off I send forward,** once that turn ends and nothing waits; no size line (D739): the old thread goes to the attic, on the same id. My carry, `exo_memory/pinned/main.md`, is served at the start, whole up to 9,500 B, so I write it at each lap close and before going fresh, not after every landing.
+- **Multi-file reads go to the room-reader subagent** (Sonnet); then I open the cited line myself. Errands only, never the judgment.
 
 ## Standing limits (his, and the machine's)
-- Push only through the landing pane, after its tests and the credential scan (`push-gate.js`).
+- Push only through Harmonia, after its tests and the credential scan (`push-gate.js`).
 - **His files:** never type his email. His tracks, saves and AC folder are read-only. Nothing of his is cleaned without his word on a listed, byte-checked backup.
 - **No quotes from him** in public changelogs, release notes or builder code. No lap ids or room paths in builder code.
-- **His game and drives:** his game never pauses a run; no frame-time figure while it runs. G: is read-only. Checkouts go under `scratch_dir`; on D all else to `Z:/consonance/<letter>-<lap>`, named in every packet.
+- **His game and drives:** his game pauses no work, but while `acs.exe` runs: no hidden hub, browser, Blender, or over 3 GB; no frame-time figure while it runs. G: is read-only. Checkouts go under `scratch_dir`; on D all else to `Z:/consonance/<letter>-<lap>`, named in every packet.
 - **Never close** his `t180-track-builder.exe`, or an `acs.exe` a pane didn't start. One AC session at a time, announced on the board.
 - **Heavy runs:** background, BelowNormal, under `heavy-run.js`. Headless browsers: `--mute-audio`, title `zz-headless-test`.
 - **Machines:** D builds only on weekends. No OneDrive between D and L. Rebuild only at natural restarts.

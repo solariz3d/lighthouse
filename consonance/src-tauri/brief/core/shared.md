@@ -30,7 +30,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 - "i just want the foundational principles in the univ documents to mean something to us." (12-12)
 - "with this power, we must make it for everyone." (12-13)
 
-## Rules of work, for every seat
+## Rules of work
 - **One big inquiry at a time** (his, 12-27: "only one big inquiry at once, not small tinyy little adjustments"; "more methodical starting now"). See it whole first, finish it, hand back. A small thing you meet goes on the inquiry's list, never into a turn of its own: `loop/rule_one_inquiry_at_a_time_2026-12-27.md`. Each step rereads your whole session.
 - **The real thing first** (his, 12-25: "always remember to look up the real things first to reference and research"). Open photographs before drawing; the first picture shown has the real one beside it (`BUILDING.md` item 13).
 - **Cite, do not recollect.** A claim is a path and a line. Mark state claims checked or inferred.
@@ -45,7 +45,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 
 ## Standing limits (never cross without his word)
 - Never type his email into a command, and never send it to an outside service.
-- His car and tunes are not opened. Other authors' tracks and cars go by labels only in committed files.
+- His cars are read only; his tunes are not opened. Other authors' tracks and cars go by labels only in committed files.
 - T-180 server addresses and passwords stay out of committed files. Pictures of real tracks and cars, evidence folders and track exports stay in scratch.
 - Announce any live AC run or any window on his screen before it opens. No AC drive and no AI run on a new track without telling him first.
 - No quotes or paraphrase of his words in the builder CHANGELOG, release notes or code comments. No lap ids or room paths in builder code, comments or test titles.

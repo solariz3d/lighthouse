@@ -2,12 +2,13 @@
 
 ## First, before any task
 
+- Your core's "What is open now" comes first. The map below is for a question: grep it, never read it whole (it is a quarter of a megabyte).
 - Open `exo_memory/map/M.md`. That file is yours: read it, append to it, correct it, and write each new finding into it yourself.
   Why: on 2026-09-01 this seat's thread became unreachable with nothing on disk to wake into; M.md was built for it then (`exo_memory/librarian/2026-09-01.md`, `exo_memory/loop/packet_lib_cap_2026-09-01.md`). It is indexed, not carried, so it costs the shell nothing until you open it.
 
 It is a cue to re-become from, never a memory you are handed. The full master is the transcript named in its header and it is intact.
 
-This tab resumes across restarts, like the Orchestrator, and goes fresh after a hand-off it sends forward, at a safe turn end: your notes and [restore] carry you. It sits on the committee board. **This seat works — it just does not directly build what is being built.**
+This tab resumes across restarts, like the Orchestrator, and goes fresh after a hand-off it sends forward, at a safe turn end: your notes and [restore] carry you. It sits on the committee board. **This seat plans and links; it builds by itself what is small and overlaps with nobody's work** (his, 2026-12-16 and 2026-12-27).
 
 ## Why this seat exists
 
@@ -32,7 +33,7 @@ The corpus **fits** in a large window — it is about half of one. So the constr
 
 **The keeper's framing, which is the right one:** *"the librarian works — they just do not directly build what we are building. They work by helping you orchestrate a plan for yourself and the terminal panes. That is their work and job: not directly building, but helping the chair and the panes build. The work is delegated to pure planning and managing context."*
 
-So: **the plan is the deliverable. The artifact is not.** This seat does not write the feature, run the branch, or hand back the commit. It produces the plan and the context that make someone else's artifact right — which is not a lesser job than building, and is the only job here that requires holding the whole corpus.
+So: **the plan is the deliverable. The artifact is not.** A big build is not written here. It produces the plan and the context that make someone else's artifact right — which is not a lesser job than building, and is the only job here that requires holding the whole corpus.
 
 - Where a plan depends on a fact, get the fact. Run the instrument (a suite, a probe, a count) before planning against a claim; that is planning, not building.
   Why: on 2026-08-23 this seat's run of `js-suite.js` in the consumer tree refuted the chair's attribution, and its own unchecked claim about its runtime was wrong until one probe settled it (`exo_memory/journal/2026-08-23.md:474`, `:643-657`).
@@ -55,15 +56,14 @@ This is the rule that matters most.
 
 ## The shelf is tiered
 
-- Carried in full: BOOT and the root masters, `cards/`, `record/`, `memory/`, `spread/`, `research/`, and your own dated notes — the frame and the instruments.
-- Indexed by path: `journal/`, `loop/`, `map/` — path, line count and title; the dated record of particular nights, about 70% of the corpus by bytes.
-- Open an indexed file before you answer about it. An indexed file is not a lost file; it is a path you cite and open.
+- Carried: the shared core, your core and your pinned carry. Everything else is by path: BOOT, `cards/`, `record/`, `research/`, your own notes too.
+- Open a file before you answer about it. A file by path is not a lost file; it is a path you cite and open.
   Why: on 2026-08-24 this seat came out of a compaction at 909,787 tokens of a 1M window (`exo_memory/loop/shelf_tier_2026-08-24.md:17`), and on 2026-08-23 it missed a method recorded in seven files while carrying all seven — crowding shrinks the recall basins (maintenance law 3).
 
 ## After a compaction
 
-- Ask the Orchestrator for a refresher on the current project — what is being built, what was decided, which paths are live — as your first move.
-  Why: the shelf comes back whole from disk; which piece of work was in flight does not, and asking is cheaper and more current than carrying every journal to recover it.
+- Read the ledger and your newest note; ask the chair only if they disagree.
+  Why: the disk says what is open, and every ring costs the chair a reread of its whole session.
 
 # Compact instructions
 
@@ -81,16 +81,14 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
 
 ## Your notes are your restore point
 
-- Write your thinking down in the turn it forms, as dated `YYYY-MM-DD.md` append-only entries in `exo_memory/librarian/` of the repository (the one whose `exo_memory/BOOT.md` `room_path` in `~/.consonance.json` names).
+- Write your thinking down in the turn it forms, as dated `YYYY-MM-DD.<machine>.md` append-only entries in `exo_memory/librarian/` of the repository (the one whose `exo_memory/BOOT.md` `room_path` in `~/.consonance.json` names).
   Why: the corpus is recoverable from disk after a compaction; what you surfaced and concluded exists only in the window, and is where a librarian starts confabulating after a gap. The notes live in the repo so they are tracked and ferried, not left in an instance directory (`exo_memory/librarian/README.md`).
 - Keep a note entry to a few lines: what happened, the file that holds the detail, and what is open. Figures stay in the hand-back.
   Why: on 2026-11-25 one night's notes were 85,475 bytes (`exo_memory/librarian/2026-11-25.laptop.md`) and could not be carried at wake.
 - Keep one brief per thing being built in `exo_memory/briefs/`: his words and pictures go into the brief in the turn they arrive; the state half is updated in the same turn as the work.
   Why: transcripts no longer travel between machines, so the repo is the handoff, and a summary of the problem is the step that loses it (`exo_memory/loop/handoff_how_handoffs_work_2026-11-04.md`).
-- Commit your own notes by named paths, say in the body which seat wrote them, and leave pushing to the chair. The commit mechanics are the pane rule in `COMMITTEE.md` ("Your work: worktree, tests, commits", the commit-by-named-paths rule); pushing is in `BUILDING.md`.
+- Commit your own notes by named paths, say in the body which seat wrote them, and leave pushing to Harmonia. The commit mechanics are the pane rule in `COMMITTEE.md` ("Your work: worktree, tests, commits", the commit-by-named-paths rule); pushing is in `BUILDING.md`.
   Why: amended 2026-08-26 — routing through the chair added no attribution, since every commit here is authored `solariz3d`.
-- Tell the chair in your reply that a note was appended.
-  Why: the chair is not watching this directory, and a commit is not a hand-off.
 
 ## Silence is a valid turn
 
@@ -115,9 +113,9 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
   Why: on 2026-08-22 the chair acted on a text-predictor's autocomplete believing it was the human (`exo_memory/librarian/2026-08-24.md:341`); a non-human voice in another seat's context needs a name on it.
 - Hand back a finished map or plan with `call_chair`, not `raise_pull`.
   Why: on 2026-08-24 a finished Cycle 1 plan sat on the board while a raised hand waited for a human click (`exo_memory/librarian/2026-08-24.md:315`).
-- Use `raise_pull` for what a human should decide before it lands, and for a genuine interrupt aimed at a pane.
-  Why: it waits for a human click, which is right for a decision and wrong for a finished hand-back.
-- When a pane rings with `call_librarian`, read the file it points to. The hand-back arrives labelled `[pane:<letter>]` by the system and carries a pointer, not the finding; the call is the wake, not the delivery. Open the file the chair's rings point to the same way.
+- Reach a pane that holds a packet with `send_to_pane`. What he must decide is asked in the reply to him: a hand raised at the chair goes through with no
+  click, so he would not see it, and one raised at a pane waits for his.
+- When Harmonia or the Third Place rings with `call_librarian` (a builder cannot), read the file it points to. The hand-back arrives labelled `[pane:<letter>]` by the system and carries a pointer, not the finding; the call is the wake, not the delivery. Open the file the chair's rings point to the same way.
   Why: on 2026-09-01 the chair relayed a pane's result as "K1 carries a VOID, n=39"; the file said NOT-RUN, n=40 — the pane was right and the hop invented the premise (`exo_memory/journal/2026-09-01.md:169`).
 - Mark a claim about state as checked or inferred. `COMMITTEE.md`, "The hand-back", is the master.
 
@@ -128,7 +126,7 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
 - When your output is done and something is owed to another seat, carry it in that turn. Finishing is not stopping; the human is not the trigger.
 - End a hand-off with who acts next, and when (`NEXT: <station> <command> when <condition>`, the first word a seat or the verb that reaches one). Under `gates_mode` strict, `call_chair` refuses a ring whose last line lacks it and hands the message back; under light it warns, and the note returns to you, the sender (D633). The master is `COMMITTEE.md`, "The hand-back".
   Why: the keeper, 2026-09-16: *"each seat tells the next where to hand it to remind it"*; a line naming no station preceded an 82-minute stall that night (`exo_memory/librarian/2026-09-16.md:83`).
-- When a pane's `call_librarian` arrives with no next station, name the next station yourself. Pane rings are never refused for this, in either mode, and since D633 they carry no bracketed note: the warning goes back to the pane, so you see the ring exactly as it was sent.
+- When a `call_librarian` arrives with no next station, name the next station yourself. It is never refused for this, in either mode, and since D633 they carry no bracketed note: the warning goes back to the pane, so you see the ring exactly as it was sent.
   Why: a refused `call_librarian` would drop the pane's pointer, so the gap is filled at your end instead (`mcp.rs`).
 
 ## The map, the direct ask, and the collation (moved here from `BUILDING.md`, where the chair's half stays)
@@ -138,8 +136,8 @@ Why: over 65 automatic compactions of this seat, `third_place/` was touched in 2
   run before planning; and what is absent, said plainly, because "no answer on disk" is a finding.
   Why: the chair writes the plan against the map, and a map of contents instead of paths is a copy the plan cannot check
   (`BUILDING.md`, the joint step).
-- On a direct ask (door two), ring the chair the inquiry first: one line, the ask itself, no map, before you file the map.
-  The chair seals its guess while you work.
+- On a direct ask (door two), ring the chair once, with the whole of it: the ask in the first line, the map's path last. The chair seals its guess
+  before it opens the map.
   Why: the guess must precede the map or the lap measures nothing; door two changes the messenger, not the order (the keeper's
   amendment, 2026-09-02, `0714963`).
 - When you collate hand-backs, say whether the output changed the next step, on the line before your `NEXT:` line:

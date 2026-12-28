@@ -94,9 +94,8 @@ const BUILDING_D454 = [
   ['Fixture copies, fake AC roots and exported test tracks live under', 'Fixture copies, fake install roots and exported test files live under', 1],
   ['A folder in Downloads that is no longer a registered worktree is a leftover.\n  Why: on 2026-10-24 there were 80 registered t180 worktrees and 77 more `t180-*` folders in Downloads that were not.',
     "A worktree-named folder that no repository registers any more is a leftover.\n  Why: in the keeper's room, on 2026-10-24, one product repository had 80 registered worktrees and 77 more folders of\n  its name beside them that were not.", 1],
-  [' In this room\n  that is `--repo` the t180 checkout in Downloads, `--repo-names` the one on the Desktop, `--repo` lighthouse, and\n  `--strays` Downloads with `--prefix t180-`.', '', 1],
-  ["- **The keeper's own things are never cleaned without his word.** That means his tracks, his saves and his AC folder.\n  Every delete of ours goes through a listed, byte-checked backup first, and he answers yes to the list as one decision,",
-    `- **The things of ${P} are never cleaned without their word.** That means their files, their saves and their own\n  folders. Every delete of ours goes through a listed, byte-checked backup first, and they answer yes to the list as one decision,`, 1],
+  ["- **The keeper's own things are never cleaned without his word.** That means his tracks, his saves and his AC folder.\n  A delete among them goes through a listed, byte-checked backup first, and he answers yes to the list as one decision,",
+    `- **The things of ${P} are never cleaned without their word.** That means their files, their saves and their own\n  folders. A delete among them goes through a listed, byte-checked backup first, and they answer yes to the list as one decision,`, 1],
 ];
 // D454 part 2, the cold read's 1B.4: the README's record bullet describes the original room's exo_memory/ (its journals, plans and results);
 // a consumer's exo_memory/ is the new room, with that record kept apart in inheritance/, dated by CUTOFF.md, and the fork note in BOOT.

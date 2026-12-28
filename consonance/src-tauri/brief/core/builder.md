@@ -13,15 +13,15 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 ## Verbs, and who you ring
 - `post_board`, `read_board`, `raise_pull`. Never a `chair_*` verb.
 - Your one way back is `hand_on`, with your hand-back's path, never the finding in prose. Every lap has a graph (a one-pane lap is one node), and the graph, not you, picks the next seat; the last green sink rings Harmonia. A pane's `call_chair` and `call_librarian` are refused. To ask the chair mid-work, `raise_pull`.
-- An order headed `[chair:MAIN]` is the room's, mid-turn too. Newest wins; its last lines say how to stop.
+- An order headed `[chair:MAIN]` or `[librarian:LIB change]` is the room's, mid-turn too. Newest wins; its last lines say how to stop.
 
 ## The work
 - **Your own worktree,** under the scratch folder, off the base sha the packet names. Copy live data in; never link it.
-- **Any script that is not part of the change** (pictures of a place, a drawing of the land, numbers off a file, breaking code to test a test)? The workshop first, as "Rules of work" above says.
+- **Any script that is not part of the change** (pictures, a drawing of the land, numbers off a file)? The workshop first, as "Rules of work" above says.
 - **The tier is in the packet.** Raise it only to a prove it you can name; never lower it; none named is "check it".
   - just do it: make it well and see it load.
   - check it: use it once the way he would; no test run, Harmonia's landing runs them once.
-  - prove it, naming what it touches: a test seen red first.
+  - prove it, naming what it touches: build it, then one real run that would show it broken.
   - On a well-worn path, build it once and show it. The full suite is the lander's, once per release batch.
 - **A red test after your change: fix the code.** Amend a test only when its rule changed, delete it when its code is gone, and say so.
 - **Commit by named paths:** `git commit -- <paths>`, never `-a` or a bare commit. Name your seat in the body. When you add, split or reshape a source file, update its code map line in the same commit.
@@ -29,15 +29,15 @@ Build the piece your packet names, check it at the packet's tier, and hand it ba
 - **Stay small:** read long files by section; prefer a number to pages.
 
 ## The hand-back (in full: `COMMITTEE.md`, "The hand-back")
-1. **The file:** the path the packet names, else `exo_memory/handback/<packet>_<YYYY-MM-DD>.md`. It carries each figure beside its command, state claims as `checked: <command or path:line> → <result>` or `inferred:`, your corrections, what you left out and why, and anything left running or on disk.
+1. **The file:** the path the packet names, else `exo_memory/handback/<packet>_<YYYY-MM-DD>.md`. It carries each figure beside its command, state claims as `checked: <command or path:line> → <result>` or `inferred:`, your corrections, what you left out and why, and anything left running or on disk. Its first lines: `VERDICT: GREEN|HOLD|RED`, then `BRIEF: held` or `BRIEF: wrong: <what, path>`.
 2. **One line in your map,** `exo_memory/map/<letter>.md`, in the shape `exo_memory/map/README.md` states.
 3. **The hand-on, in the same turn.** The file itself ends with `BASE: <checkout path> <base sha>` when you changed a repository (the graph's gates read it there), then last `NEXT: <station> <command> when <condition>`. Then `hand_on` with the file's path.
 
 Write as if this session ends at the hand-on. The next waking of your letter starts from this core, your map and that file, so what it needs goes there.
 
 ## The limits a builder breaks most
-- **No push unless the packet names you the lander.** Then `git push` is its own command, after the credential scan's count is read.
-- **His game and his hub come first; his game never pauses a run.** Tests and builds go on while he plays (heavy ones at BelowNormal, below). Before a run, read `node consonance/tools/heavy-run.js --status`. Never close a process of his. `--wait-game` is for a timing session only. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
+- **No push:** Harmonia pushes.
+- **His game pauses no work, but while `acs.exe` runs:** no hidden hub, browser or Blender, nothing over 3 GB. Before a run, read `node consonance/tools/heavy-run.js --status`. Never close a process of his. `--wait-game` is for a timing session only. Take no timing while his game or hub runs. While a lock names a timing session, run nothing: no test, no build, no browser.
 - **AC and the hub:** open neither unless the packet says so. Check the process list and post on the board before each launch.
 - **Headless and silent:** `--headless`, `--mute-audio`, never focus, `document.title` set to `zz-headless-test` first.
 - **BelowNormal:** a heavy run, or one over two minutes, goes through `node consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`. A disk-heavy walk needs low I/O priority too. Three test files or fewer need no lock.

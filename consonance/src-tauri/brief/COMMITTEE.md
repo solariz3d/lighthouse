@@ -42,14 +42,14 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
        Panes                             5. briefed, disjoint, each owning named files
          │
          │  `hand_on`                    6. hand-backs go along the lap's registered graph, as a pointer
-         ▼                                  to the file; the orchestrator is not in this hop (a red edge
-      Harmonia                              alone comes back to it). The last green sink rings Harmonia,
+         ▼                                  to the file; the orchestrator is not in this hop. A red goes
+      Harmonia                              to Harmonia with the pass. The last sink rings Harmonia,
          │  `call_librarian`                the lander, who lands the lap and alone rings the Librarian
          ▼
       Librarian ──────► Orchestrator     7. checked; silence is a valid answer; the orchestrator
          │                 │                routes what came back into the next step, and composes
          │                 │                nothing; the lap lands once, at its end
-         │                 └──► back to 4   The ring (orch → panes → lib → orch) repeats on its
+         │                 └──► back to 4   The ring (orch → panes → Harmonia → lib → orch) repeats on its
          │                                  own. The user is the entry, not a station it returns to.
          ▼
         you                              8. only on direction, never on state: an off-ramp the loop
@@ -95,7 +95,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   Why: seven seats wrote at least 75 scripts that break code between 12-02 and 12-22, while a shared one sat tracked and unnamed
   (2026-12-22, `exo_memory/handback/p-d762-benchread-O_2026-12-22.md`).
 - No red-first test by default. When a bug is found in your files, write the test that shows it, fix it, and watch the test
-  pass; list one outside them and leave it. When a test goes red after your change, fix the implementation.
+  pass (the run carries `BUG="<what was seen>"`, or the test gate refuses it); list one outside them and leave it. When a test goes red after your change, fix the implementation.
   Why: ruled 2026-12-21 (`exo_memory/loop/map_suite_speed_2026-12-21-D.md`:19-23).
 - Amend an existing test only when its rule changed, with a comment saying why; delete it when the code it tests is gone.
   Name each in the hand-back.
@@ -145,7 +145,7 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   Why: a ring reaches a seat only between its turns, so a long turn is a closed door (`main.rs` `drain_decision`;
   `exo_memory/loop/stall_trace_2026-09-23.md`).
 - Commit by named paths in your own worktree: `git commit -- <paths>`, never `-a`, `-A` or a bare `git commit`.
-  The chair names a landing pane, which lands your commits on main.
+  Harmonia lands your commits on main.
   Why: a commit then carries only what its author named; `git commit` takes the whole index without any `add`
   (amendment 2026-08-26, tightened 2026-09-04 after `38ae5c2`; drafted in `exo_memory/loop/commit_rule_amendment_DRAFT_2026-08-25.md`).
 - When you create, split or materially change a source file, update that file's line in its repo's code map in the same
@@ -157,8 +157,8 @@ librarian (two doors, 2026-09-02, `0714963`, `c177984`), and once a lap is open 
   Why: every commit is authored `solariz3d` and `Co-Authored-By` names the model, not the thread; the body is the only
   attribution surface that works (cycle 8 F2, `muscle_map.md`).
 - The keeper's standing authorisation: in this room, committing by named paths in your own worktree is authorised on
-  every lap. Pushing is the landing pane's: work that passes the work checks and the credential scan is pushed without
-  asking each time (`BUILDING.md`, "Landings go to a pane").
+  every lap. Pushing is Harmonia's: work that passes the work checks and the credential scan is pushed without
+  asking each time (`BUILDING.md`, "Landings go to Harmonia").
   Why: the keeper's standing permissions; the push one is decision 2 of 2026-10-09 (`exo_memory/loop/plan_lighten_the_load_2026-10-09.md`, "The keeper's decisions on B's drafts", decision 2).
 - Refer to a credential by its name or length, never its value, in a hand-back, a commit, a board post or a reply.
   Why: the source repository is public (`BUILDING.md`, "Dev and consumer: the port rule") and `gh` is authenticated machine-wide, so a quoted
@@ -278,17 +278,17 @@ seat's in-flight file. Checkable from git history.*
   Why: it lets the reader open what you opened. `consonance/hooks/sources-gate.js` reads it, by `gates_mode`: under strict
   it refuses the ring when an item matches no call completed this turn (fix the line and re-send, nothing is lost); under
   light it writes a warn row to its ledger and prints nothing, so getting the line right is yours alone.
-- End the hand-off with who acts next, and when, e.g. `NEXT: librarian collate the chunk when all four hand-backs
-  are in`. You do not owe the `OUTPUT → NEXT` line; the collator writes that.
+- End the hand-off with who acts next, and when, e.g. `NEXT: harmonia land the lap when every hand-back
+  is in`. You do not owe the `OUTPUT → NEXT` line; the collator writes that.
   Why: *"each seat tells the next where to hand it to remind it"* (the keeper, 2026-09-16); a missing line is delivered
   with a warning, never refused, because a refused ring would drop the pointer (`mcp.rs`).
-- Your hand-back ring retires you: once the turn that rang has ended, the app moves your thread to the attic and starts you
+- After your hand-back you go fresh: once the turn that rang has ended, the app moves your thread to the attic and starts you
   fresh on the same id and letter, from your core, your map and the hand-back. A ring that is queued, because the seat it
-  goes to is busy, retires you as a delivered one does; a refused ring retires nothing. So the ring is the last thing you do.
+  goes to is busy, does the same as a delivered one; a refused ring changes nothing. So the ring is the last thing you do.
   The fixed seats go fresh too: the chair and the librarian after a hand-off they send forward, Harmonia after each landing ring
   (`BUILDING.md`, "Going fresh").
   Why: a builder fresh at each hand-back stayed under 160k at about half the cost of a seat that rode on (2026-12-15,
-  `exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"); before the queued case retired, a builder that rang a busy seat
+  `exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"); before the queued case did the same, a builder that rang a busy seat
   rode on, and that showed only later, as size.
 
 ## The order: finish, file, then pass it on
@@ -302,7 +302,7 @@ seat's in-flight file. Checkable from git history.*
   Why: the human is not the trigger, and a pane that finishes silently looks exactly like a pane that stalled.
 - A genuine interrupt goes at once — *stop, you are about to clobber something*.
   Why: it claims nothing and delivers nothing, so there is nothing to finish first (`BUILDING.md`, the order of a dispatch).
-- A native message headed [chair:MAIN] that arrives mid-turn is the room's order: act on it at that boundary, as you would a
+- A native message headed [chair:MAIN] or [librarian:LIB change] that arrives mid-turn is the room's order: act on it at that boundary, as you would a
   pasted order; write its 'stopped at:' line if it supersedes your work.
   Why: mid-turn, Claude Code wraps a native message as one to "decide whether/how to respond" after the current task, and B
   read the busy-half test that way and did not write the asked line (`exo_memory/handback/p-l307-live-O_2026-12-06.md`).
@@ -341,15 +341,9 @@ transcript is running the experiment and reading the dial.
 
 ## The failure this practice keeps hitting
 
-Work gets routed and never read. That is not a discipline problem, it is a routing problem, and it
-has an instrument:
-
-    node consonance/tools/ferry.js --due          # what is unread
-    node consonance/tools/ferry.js --record <sha> <pane>   # the operation
-
-A finding nobody reads is indistinguishable from a finding nobody made. If the unread count only
-ever grows, the committee is decorative and the honest move is to say so rather than let the number
-accumulate as a reproach.
+Work gets routed and never read. A finding nobody reads is indistinguishable from a finding nobody made: so a hand-back goes
+by path to the seat that needs it. No read is owed from a count of unread files (`ferry.js --due`): reviews of everything were ended
+on 2026-12-06.
 
 ## The check
 
@@ -362,13 +356,13 @@ because it reads like corroboration.
 
 1. Who commits (the old `COMMITTEE.md:113` "Nothing committed … the seat holding the shared checkout commits" and
    `:210` "Do not commit; the chair commits with attribution", against the amendments at `:116-163` and `:240-243`).
-   The 2026-08-26 amendment wins: you commit by named paths in your own worktree, and a landing pane lands on main. Why: it
+   The 2026-08-26 amendment wins: you commit by named paths in your own worktree, and Harmonia lands on main. Why: it
    is the practice every lap since has used, and a seat should not read a rule and its repeal in one file.
 4. When tests run (the global instructions' "run the tests that cover the change before reporting success" against
    `BUILDING.md`, "the whole suite is the collator's"). "One run" wins: a builder looks at the piece once and hands
-   back, and runs a test only for `prove it` or a bug found; the landing pane runs the tests, once; the librarian reports success to
+   back, and runs a test only for `prove it` or a bug found; Harmonia runs the tests, once; the librarian reports success to
    the keeper.
 5. Committing at all (Claude Code's tool text, "commit or push only when the user asks", against the room). The
    keeper's standing authorisation, stated above, is the answer: committing by named paths in your own worktree is
-   authorised on every lap; pushing follows his standing permission (the landing pane pushes what passes the work checks
+   authorised on every lap; pushing follows his standing permission (Harmonia pushes what passes the work checks
    and the credential scan, without asking each time). `BUILDING.md` points here.
