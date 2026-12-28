@@ -39,4 +39,4 @@ Which places; which garage he means; alone, with friends on a server, or both.
 - One app, named T-180 HUB, in the game's own bar of apps. In it: the places found so far, and go there. What comes later gets its page in the same app. Places not found stay dark shapes (05:09 above).
 - The player puts it where the hand finds it; the game keeps the place of its windows. A key or wheel button that opens it as well: my proposal (an app may wake on a `BUTTON`, `02_scripts_and_rights.md` "The app's manifest").
 - Found places are kept by the app on the player's machine (`ac.storage`), so the hub can read them later if he wants them shown on its map.
-- To settle: may one jump while driving, or only when stopped (asked 04:3x).
+- **HIS, 04:37, settled:** "yes come to complete stop, then can teleport to known locations". One rule everywhere, alone and online: full stop, then the found places light up. Rolling, they are greyed out and say why. A car on its roof or stuck in a ditch is stopped too, so the app is also the way out.
