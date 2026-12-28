@@ -26,6 +26,10 @@ READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/change_l412_harmonia_joins
 
 Heads without a number: the one in the hand-back, read when you begin. Papa's branch touches `worldland.js` too, as Alpha's does. Each hand-back's "needs a line in another's file" is put in here. I tried no merges.
 
+**The order of the steps** (Echo, 03:53): write, then lay the shapes in, then Oscar's pictures, then the packing. Oscar's step copies only the models the game's list names, so the other way round the shapes are left behind.
+**Charlie held** the plants, the farms and some places one by one against the old world; the rest is asked here, once, on your whole folder, by the one command in p-l412-shapes-C. A place that is red is left out of the shapes, not the whole piece.
+**He feels one change:** leaves no longer stop a car (p-l412-hit-B, 4). It stands in your list of what is not the same.
+
 ## What must come out
 1. **One branch of all six,** no line lost.
 2. **The whole world written once,** into a new folder of yours under `C:/consonance-scratch/`, never over `content/tracks/t180b_world_look`; Oscar's step (`tools/world-pictures.cjs … --kept C:/consonance-scratch/o-l412-out/kept`) before the packing.
