@@ -1,0 +1,31 @@
+| run | track | cars | laps, s | moves of over 60 m in 0.1 s | end | freezes |
+|---|---|---|---|---|---|---|
+| first run | the bar | 1 | 107.1 247.1 99.8 | 7 | laps | 7 |
+| B-1 | the bar | 1 | 0 | 0 | stalled | 1 |
+| O-1 | test road | 10 | 0 of 10 cars with a lap; 0 laps | 289 | cap | 0 |
+| E-1 | the bar | 1 | 107.8 100.7 | 0 | laps | 0 |
+| B-2 | the bar | 1 | 0 | 5 | cap | 0 |
+| B-3 | the bar | 1 | 106.9 100.1 100.4 | 0 | laps | 0 |
+| O-2 | test road | 10 | 0 of 10 cars with a lap; 0 laps | 520 | cap | 0 |
+| P-1b | the long one | 1 | 0 | 1 | contact | 0 |
+| E-2 | the bar | 4 | 107.8 100.6 / 114.1 100.7 / 114.3 180.7 / 114.5 100.6 | 1 | laps | 0 |
+| B-4 | the long one | 1 | 273.6 | 0 | cap | 0 |
+| O-3 | test road | 10 | 0 of 10 cars with a lap; 0 laps | 411 | cap | 0 |
+| P-1c | the long one | 1 | 0 | 3 | cap | 0 |
+| B-5 | the fourth | 1 | 195.1 180.9 | 0 | cap | 0 |
+| O-5 | test road | 10 | 0 of 10 cars with a lap; 0 laps | 233 | cap | 0 |
+| P-1d | the long one | 1 | 0 | 5 | cap | 0 |
+| O-5b | test road | 10 | 0 of 10 cars with a lap; 0 laps | 235 | cap | 0 |
+| E-3 | the bar | 10 | 10 of 10 cars with a lap; 22 laps | 12 | cap | 0 |
+| O-6 | the bar | 1 | 106.1 99.5 99.1 | 0 | laps | 0 |
+| B-6 | many jumps | 1 | 0 | 1 | stalled | 0 |
+| O-6b | the bar | 1 | 115.7 | 3 | cap | 1 |
+| P-3 | many jumps | 1 | 0 | 1 | stalled | 0 |
+| O-6c | the bar | 1 | 106.4 99.6 | 1 | cap | 0 |
+| P-5 | the bar | 10 | 2 of 10 cars with a lap; 2 laps | 39 | cap | 0 |
+| O-7 | the fourth | 1 | 195.1 180.1 | 0 | cap | 0 |
+| P-5b | the bar | 10 | 10 of 10 cars with a lap; 19 laps | 1 | cap | 0 |
+| O-8 | many jumps | 1 | 0 | 0 | stalled | 0 |
+| P-1e | the long one | 1 | 0 | 2 | cap | 0 |
+| O-8b | the bar | 1 | 106.5 99.6 99.8 | 0 | laps | 0 |
+| O-8c | many jumps | 1 | 309.3 | 0 | cap | 0 |
