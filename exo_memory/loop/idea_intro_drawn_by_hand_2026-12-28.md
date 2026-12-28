@@ -12,3 +12,10 @@ HIS: "sort of, but the car and track are more full and stylized not just photosh
 - **Made from the intro's own shapes:** T-180 branch `lib-ink` on Bravo's 00ded44f, only `app/home/intro/scene.js`; NOT for D988, not tested, a first pass. Film `Z:/consonance/lib-1228/sketch/page/ink.mp4`, drawn by `shoot.cjs`, one car of his (read only).
 - **Reference searched, summary only:** Redline (2009), solid black shadows and stretched cars drawn by hand (zimmerit.moe/takeshi-koike-katsuhito-ishii-talk).
 - **Known faults:** the smoke covers the car in some bends; small loose balls on the straights; the lens is wider and the camera nearer than Bravo's; other cars and window shapes not looked at; the name "T-180 HUB" is not in the film.
+
+## 11:05, the look is right, the colours are not
+HIS: "yes sort of like that! but it has to be for every car and random how it was you know? but now different color scheme, i want something more subtle with normal coloring"
+- **Made:** `lib-ink`, second commit: grey tar, red and white kerbs, pale blue sky, desert hills, every car in its own paint; smoke from the rear wheels only; the camera farther back for a long car. The purple one is the commit before it.
+- **Looked at on six of his fourteen cars,** film `Z:/consonance/lib-1228/sketch/page/day.mp4`. The other eight not.
+- **Random:** `keep.js` `pick()` is not touched: one of his cars by chance, never the one shown last.
+- **Left:** the black lines across the tar are heavy where one passes close; the fire starts at one place in the middle whatever the car's own exhausts are; tones may still want to be softer (his word).
