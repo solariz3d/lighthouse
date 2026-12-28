@@ -70,3 +70,8 @@ Its own wheel law says how far the wheels must be turned for a given pull, and w
 
 **Open:** the swing up to 58 degrees after a touch at 435 km/h; it starts in the steering or the drift loop (O, inferred). A car that learns to hold a larger angle should settle that first.
 **Wrong if** step 0 shows the load on those banks under 4 g, or the wheels less turned than 8 degrees there; then the jet is the reason after all.
+
+## Classic, Modern or Active? None (his question, 05:45)
+- The new car asks first whether a car is the AI's; only a player's car runs a steering controller (`script.lua`:217-240 of the built car). Ours works its wheels itself, so the setting does nothing to it.
+- In kind it is nearest to Modern: its steering asks for a body angle, as Modern's stick does; Classic's asks for a turn rate (`research/t180_v013_against_the_builder_2026-12-25/06_controls_setups_csp.md` 2.3).
+- What it is measured by is Classic: his laps are from the old car, before there was a choice. His rule stands: "we will make it after the classic config" (brief :391). So Classic's limits are the fair ones for the top level, and his new laps should be driven on Classic.
