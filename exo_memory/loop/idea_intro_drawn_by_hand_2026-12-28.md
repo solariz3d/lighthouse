@@ -92,3 +92,7 @@ HIS: "IT SOUNDs good, but you are right that they blend together, i almost want 
 - **Made** (`sound/mix3d.cjs`): the ears stand in the road beside the camera (11.6 m up the wall), so cars pass left, right and close by, 1.1 to 8.3 m off; each placed by the browser's own head model; the others step back while one passes; a breath and a low blow of air at each pass. Slow: a car every 0.2 s; `p_wide`: every 0.35 s, not in time with this film.
 - **The film is done:** `Z:/consonance/smoke-1228/page/the_smoke.mp4`, full speed, 6.5 s, seventeen cars, white at the end. The solver skipped 11 of 270 frames; there the smoke of the frame before stands.
 - **Open, his:** full speed or slow; cars further apart or not (that needs a new simulation).
+
+## 12:24, on the first whole film
+HIS: "the first two protos are dark, plus it just appears on the screen not coming from across, also far left you can see a gap between the track and the edge of the screen with the light illuminating the back drop. also i feel like the cars in the mid and back dont fight through the smoke enough? idk tho"; then: "the sound was rlly good"
+- **Being made** (`v2.js` over `scene.py`): a light only the cars take; the film begins with nobody in it; the wall runs on past the picture; the lines cross, each car drags the air and opens a tunnel in the smoke; the pack further apart. The sound's way stays, set to the new film.
