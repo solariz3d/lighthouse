@@ -1,0 +1,8 @@
+O-7-jump-speedway 6 lines
+JMP|row 17969 no 1|foreseen|gap 132.2 drop -3.7 ramp 8.5 slope -4.6|403 km/h at the lip|can be made|hold 0.17|over the edge 2.07 m|down 35.0 m past it after 1.40 s|nose -7.1 against the slope|10.8 m/s into it
+JMP|row 17969 no 1|came|gap 132.2 drop -3.7 ramp 8.5 slope -4.6|401 km/h at the lip|hold 0.17|down|13.5 m past the edge after 1.31 s|nose -5.9 against the slope|8.0 m/s into it|override 0.05 s|foreseen from the lip 13.4 m, nose -5.7
+JMP|row 17969 no 1|after|LANDED|in the air again 0.07 s of the first 2|375 km/h then
+JMP|row 17969 no 2|foreseen|gap 132.2 drop -3.7 ramp 8.5 slope -4.6|403 km/h at the lip|can be made|hold 0.17|over the edge 2.07 m|down 35.1 m past it after 1.40 s|nose -7.1 against the slope|10.8 m/s into it
+JMP|row 17969 no 2|came|gap 132.2 drop -3.7 ramp 8.5 slope -4.6|401 km/h at the lip|hold 0.17|down|14.3 m past the edge after 1.31 s|nose -6.0 against the slope|8.1 m/s into it|override 0.05 s|foreseen from the lip 13.1 m, nose -5.6
+JMP|row 17969 no 2|after|LANDED|in the air again 0.05 s of the first 2|375 km/h then
+came 2 landed 2

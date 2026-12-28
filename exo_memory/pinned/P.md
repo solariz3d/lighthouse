@@ -1,22 +1,21 @@
-# P carry (after D984 stores, on D, 2026-12-27)
+# P carry (after D987 tracks, on D, 2026-12-27)
 
-- D984 STORES GREEN: T-180 `p-d984-stores` 1d681d54 in `C:/consonance-scratch/p-d805-yard` (brand and table in it); `p-d984-stores-P_2026-12-27.md`. Rows: `outside/stores_line.js`, `areas/stores/places.js`. After ANY bake: `hub-lake`, `hub-grounds`; then `shows`, `hub-seen`, `shot-sees` by the card (stale now). A road's verge falls 2 in 100 for 14 m and beats a flat: cut a pad 0.2 to 0.3 m under its road. Bench `world/drive-through`. `p-d984-out`: `view.sh`, `ac.cjs`. The map is over its 256 MB.
-- D983 STOPS GREEN: `p-d983-stops` f0deeece; `p-d983-stops-P_2026-12-27.md`. Left: RIG SHINE, the giant, LITTLE STAR, the motel's cars, the signs.
-- D982 MEND GREEN: T-180 `p-d982-cars` b1a69d1b in `C:/consonance-scratch/p-d982-cars-tree`; `p-d982-mend-P_2026-12-27.md`. The 10 s catch was the land's shadow sent too fast (`SPREAD`, `landdraw.js`). Left: turning at a car 3.2 to 3.5 ms, the near car's paint, his call.
-- D980 CLOSEUP GREEN, unseen in the game: T-180 `p-d980-closeup` 8a9afe1b in `C:/consonance-scratch/p-d805-yard` (leave it on that branch till it lands); `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`.
-- D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d980-cars-tree`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. This carry lives on `p-d980-rec` till it lands.
-- D976 MOVES GREEN: T-180 `p-d976-moves` 186b6621; `p-d976-moves-P_2026-12-27.md`. Signs, painter, dam (`look/prints.js`), lit rooms (`look/windows.js`), pump and pendulum (fx files: write anew). Left: sock, HALO, film, start lights. One place alone: `p-d976-moves-out/moves*.cjs`, 3 to 12 s.
-- D966 + D971 WRECKS GREEN: T-180 `p-d966-cars` ca134c2e; `p-d971-dents-P_2026-12-27.md`. Left: coupe and van (sketched in `p-d966-out/family.jpg`; the folder is FULL, 24.98 of 25 MB). No Blender or hub while his builder is open.
+- D987 TRACKS: driver `p-d987-tracks` in `C:/consonance-scratch/p-d987`; `p-d987-tracks-P_2026-12-27.md`. One tool makes line, speeds and pit exit for ANY road: `Z:/consonance/p-d987/all.sh` (5 s), then `tgt.sh`. See a run: `see.sh`, `height.js`, `slide.js`, `air.js`. Old car spins in hard-braked right-handers; the NEW car takes them. Tyres burst by SKIN heat, 300 C. Owed: this car on the bar by my line.
+- D985 OURPLACE GREEN: T-180 `p-d985-ourplace` 8fb1b73d: no race against a T-180; ours goes into the empty list in `driver.rs`.
+- D982 MEND GREEN: T-180 `p-d982-cars` b1a69d1b in `C:/consonance-scratch/p-d982-cars-tree`; `p-d982-mend-P_2026-12-27.md`. The 10 s catch was the land's shadow sent too fast (`SPREAD`, `landdraw.js`). Left: turning at a car 3.2 to 3.5 ms, the near car's paint, his call. What a slow frame holds: `frame-times/burst.js`.
+- D980 CLOSEUP GREEN, unseen in the game, tests not run: T-180 `p-d980-closeup` 8a9afe1b in `C:/consonance-scratch/p-d805-yard` (leave it on that branch till it lands); `p-d980-closeup-P_2026-12-27.md`. Road wear: `tarOf` in `worldroads.js`; lake: `lakeOf` in `look/ripples.js`. No pebbles, stains or tyre marks made.
+- D980 CARS GREEN, unseen in the game: T-180 `p-d980-cars` 93717267 in `C:/consonance-scratch/p-d980-cars-tree`; `p-d980-cars-P_2026-12-27.md`. If the hub is slow: leave cars 7, 3, 6, 2, 5 plain; `LEVELS`, `SIZE` in `look/hallcars.js`. Try a script without the game: `p-d980-out/lua/run.mjs`. Owed: a bench of it. Until the records land, this carry lives only on `p-d980-rec`.
+- D966 + D971 WRECKS GREEN: T-180 `p-d966-cars` ca134c2e; `p-d971-dents-P_2026-12-27.md`. Left: coupe and van (sketched in `p-d966-out/family.jpg`; the folder is FULL, 24.98 of 25 MB). Scripts: `p-d971-out`. No Blender or hub while his builder is open.
 - A node script of mine ends with process.exit, always: one held a slot 37 minutes.
-- Mine too: the Well's sound (HE hears it first); `p-l406-frame` 9afe9698; `p-l406-first` a4379e97; both GREEN.
+- D941 lessons: a table row is not a picture: ask who LAYS it; put the eye's height in a picture's name; print the field as letters (`ruts2.mjs`) before guessing a cause; a third look needs the chair's word.
+- D946 lessons: parse every file an edit touched (a swallowed brace drops a whole place, and only NOT BUILT says so); break-code tests the last COMMIT; read a write's exit, not its last line.
 - OPEN, junctions, his yes 05:52 and 06:16: T-180 `p-l406-meet2` e4151175: the town's fork (`hub/roads_island.js`), the mountain road, the west valley. A new one is a row in `MEETS` or `ISLANDS`. The place first (`research/where_a_road_belongs_2026-12-25.md`), then a real one (`other_ways_roads_meet_2026-12-25.md`). See it without a browser: `p-l406-out/meet/plan.cjs`.
 - OPEN, the car list: `p-l406-carlist` ecd88ade. Modern and Active are refused at the start until one saved setup has been seen: `launch.rs` resolve. Not tried in the game.
 - Red on main's own land: `hub-ground` 2, `hub-land` 1, `hub-roadside` 1, `world-lie` 2, `hub-network` 2 (the town). A red file: ask the row on main first.
 - After any join, BEFORE pictures: `hub-circuit-land`, `roadside-edges`, `-index`, `-ring`, `-rock`, `hub-ground`, `hub-land`, `hub-areas`; then triangles from the hub, the drive and the new place.
-- Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken three times (D813, D896, D984). Three test files or fewer need no slot. A bench is one station.
+- Look at `C:/Consonance/data/heavy-run.hold` by itself before EVERY batch, not once a lap: broken twice (D813, D896). Three test files or fewer need no slot. A bench is one station.
 - The graph's scope counts from the graph's own base: never merge today's main into the branch handed on.
 - A near version of a place awaits `kit.ready()` itself, or it has no shadows and nothing says so.
 - A new road needs a rank (`ring/ranks.js`), a plate word (`signs.js`: the sheet is FULL) and a mouth (`roads_joins.js`). A round is drawn 16 m, not 15.
-- Not known: how any lap or climb drives; what a frame costs with the new roads.
 - This file: 4,000 bytes at most, on main BEFORE the hand-on.
 - When no packet has come: `exo_memory/BOOT.md` and :217.

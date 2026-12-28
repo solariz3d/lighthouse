@@ -1,0 +1,12 @@
+E-3-c 20-60 s: moving samples 187, a pair within 8 m 76 %, least 1.0 m, pairs under 4 m 4-9 4-8 8-9 8-10 9-10 4-7 7-10, field spread over 828 m, side spread 5.58 m, contact events 8011
+E-3-c 60-110 s: moving samples 250, a pair within 8 m 56 %, least 4.1 m, pairs under 4 m none, field spread over 826 m, side spread 0.53 m, contact events 12846
+E-3-c 110-160 s: moving samples 250, a pair within 8 m 44 %, least 2.6 m, pairs under 4 m 3-4 4-10, field spread over 867 m, side spread 0.35 m, contact events 13364
+E-3-c 160-225 s: moving samples 325, a pair within 8 m 55 %, least 4.2 m, pairs under 4 m none, field spread over 824 m, side spread 0.49 m, contact events 15527
+P-5-t 20-60 s: moving samples 187, a pair within 8 m 48 %, least 0.9 m, pairs under 4 m 4-9 8-10 4-7 9-10 2-6, field spread over 1305 m, side spread 8.05 m, contact events 13907
+P-5-t 60-110 s: moving samples 250, a pair within 8 m 0 %, least 11.5 m, pairs under 4 m none, field spread over 5023 m, side spread 19.87 m, contact events 13345
+P-5-t 110-160 s: moving samples 250, a pair within 8 m 0 %, least 15.7 m, pairs under 4 m none, field spread over 2964 m, side spread 15.71 m, contact events 23004
+P-5-t 160-225 s: moving samples 325, a pair within 8 m 0 %, least 37.3 m, pairs under 4 m none, field spread over 4202 m, side spread 21.68 m, contact events 46597
+P-5b- 20-60 s: moving samples 181, a pair within 8 m 13 %, least 1.0 m, pairs under 4 m 4-9 4-8 8-9 8-10 4-7 7-9 4-10, field spread over 1528 m, side spread 7.12 m, contact events 8174
+P-5b- 60-110 s: moving samples 250, a pair within 8 m 4 %, least 5.6 m, pairs under 4 m none, field spread over 5349 m, side spread 6.96 m, contact events 1788
+P-5b- 110-160 s: moving samples 250, a pair within 8 m 0 %, least 21.7 m, pairs under 4 m none, field spread over 5513 m, side spread 0.37 m, contact events 0
+P-5b- 160-225 s: moving samples 325, a pair within 8 m 0 %, least 16.2 m, pairs under 4 m none, field spread over 5391 m, side spread 0.47 m, contact events 0

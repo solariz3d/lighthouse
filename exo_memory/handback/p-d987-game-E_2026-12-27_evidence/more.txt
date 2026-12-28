@@ -1,0 +1,37 @@
+Beside the ten lines of the hand-back (E, D987, 2026-12-27).
+
+WHERE THINGS LIE (Z:/consonance/e-d987): queue/ the orders, runs/ the answers (record, both logs, done.json), nostart/ the first tries of B-2, P-1 and E-3,
+which never got their green or were closed at load (B-1 and O-1 had no green either and lie in runs/), film/ two films for him, store/ the copies of his files (4.3 GB), cars/ car19f-p70 and car21-p70 whole.
+ORDER OF THE RUNS and every figure: runs.txt; the runner's own words with the times: queue.txt; the four fields car by car: fields.txt;
+the bar's jump every 0.2 s: flights.txt and flights_O-8b.txt; the last run's eight jumps in the car's own words: jumps_O-8c.txt.
+
+JUMPS, met / landed (field.js and the logs):
+  the bar's: car19f 3/3; car21 2/2; four car21 12/11; ten car21 26/26; new car, rods 0.51 m (B-2) 5/0; its own rods 1.20 m (B-3) 3/3;
+  the jump that works itself out: O-6 3/3 long; O-6b 4/0 clean, short (one drove on after striking the edge); O-6c 4 down, 2 driven on to a lap,
+  1 lost after it, 1 cut by the time; O-8b 3/3, just enough. P-5 11/11, P-5b 28/28.
+  the fourth track's: B-5 2/2 (1.74 s in the air), O-7 2/2 (1.36 s).
+  the track with many: P-3 old car lost before the third; B-6 lost at the fourth; O-8 struck the third; O-8c 8/8, a whole lap.
+  the long one (no jumps): B-4 one lap and most of a second; the old car (P-1b, c, d, e) no lap, furthest row 22552.
+
+MY FAULTS THIS EVENING, so nobody meets them twice:
+  1. My own test suites at normal priority ran beside the first run; the game froze 7 times and threw the car off (that they were the cause is
+     inferred from the times). Its laps 2 and 3 were then judged by their jumps only.
+  2. Start was pressed once and too early. Four sessions stood still; I first told Bravo that it was the car. Taken back on the board.
+  3. The restore did not know two car folders in one grid and stopped halfway (O-1), with the run's settings still in his Documents for
+     about a minute. Mended with a test that is red on the old restore; finished by hand; compared the same.
+  4. The pit check judged a car the game had not placed yet (E-3's first try). The mend for it turned two contact tests red, because I did not
+     run them then; found at 22:06, mended. For those 90 minutes the runs used that version; in none of them did it matter (each has its green).
+  5. My reader counted a jump as landed if the car was not put back within 8 s. Too kind for O-6c; the figures above are corrected by hand.
+
+NOT DONE, and why: a frame figure in a hold of its own (it would have cost a run of the jump). A rough one from the records, 1280x720, no hold:
+about 500 frames a second with one, four and ten cars. The game showed "CPU OCCUPANCY > 99%" while the ten loaded: the limit is its physics.
+
+FOR THE ONE-INQUIRY LIST:
+  - A cleaner took .kn5, .dds, .bank and .ksanim out of the December cars on C:. fill.js on Z: makes them whole again by hash.
+  - The pit exit: nine cars wait for one thing and go in the same moment. Car 5 wedges at row 9552 and its tow puts it back there.
+  - A car put back into a box on a slope (the track with many jumps, roll -10) is "not settled; holding" for ever.
+  - A car hung under the road asks for the teleport to the pits and it never comes (O-8).
+  - His game's hour is midnight; a filmed run sets 15:00 for itself.
+  - acs.exe ends with code 3221225477 after a run is closed by the app: in the first run too, after its record and its laps were whole.
+OPENED: the plan whole; p-l296-runs10-13-E; p-l311-gears-B; 07_csp_pairings (its first 90 lines); p-d706-field-C (its first 90 lines);
+p-d706-runs-E by search.

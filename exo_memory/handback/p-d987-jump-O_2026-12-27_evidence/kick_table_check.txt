@@ -1,0 +1,21 @@
+1 105 hold [33m0[39m v 105 up -2.35 table -2.42 | pitch -3.9 -4.1 | q -36 -40 | spread of up 0.01
+1 120 hold [33m0[39m v 120 up -2.85 table -2.65 | pitch -4.6 -3.4 | q -40 -35 | spread of up 0.00
+1 135 hold [33m0[39m v 135 up -3.15 table -3.41 | pitch -4.4 -3.8 | q -41 -36 | spread of up 0.01
+1 90 hold [33m0[39m v 90 up -2.08 table -2.02 | pitch -4.2 -4.0 | q -39 -38 | spread of up 0.01
+2 105 hold [33m0.15[39m v 105 up -1.01 table -1.03 | pitch -0.5 0.4 | q -9 -1 | spread of up 0.16
+2 120 hold [33m0.15[39m v 120 up -1.77 table -1.57 | pitch -0.9 -0.2 | q -12 -5 | spread of up 0.01
+2 135 hold [33m0.15[39m v 135 up -2.29 table -1.91 | pitch -0.4 0.3 | q -11 -4 | spread of up 0.00
+2 90 hold [33m0.15[39m v 90 up -0.48 table -0.67 | pitch 0.0 -0.1 | q -5 -3 | spread of up 0.01
+3 105 hold [33m0.15[39m v 105 up -1.08 table -1.02 | pitch -0.4 0.4 | q -5 -1 | spread of up 0.01
+3 120 hold [33m0.15[39m v 120 up -1.75 table -1.57 | pitch -0.4 -0.2 | q -6 -5 | spread of up 0.31
+3 135 hold [33m0.15[39m v 135 up -2.10 table -1.91 | pitch -0.3 0.3 | q -10 -4 | spread of up 0.00
+3 90 hold [33m0.25[39m v 90 up 3.11 table 3.05 | pitch 0.7 -0.0 | q 3 -0 | spread of up 0.25
+4 105 hold [33m0.35[39m v 105 up 2.33 table 2.46 | pitch 0.1 1.0 | q 0 4 | spread of up 0.05
+4 120 hold [33m0.3[39m v 119 up 3.60 table 3.21 | pitch 0.5 -0.6 | q 3 -2 | spread of up 0.02
+4 135 hold [33m0.15[39m v 135 up -2.19 table -1.91 | pitch -0.2 0.3 | q -7 -4 | spread of up 0.01
+4 90 hold [33m0.5[39m v 89 up 4.80 table 4.50 | pitch 1.0 0.4 | q 6 3 | spread of up 0.20
+5 105 hold [33m0.3[39m v 104 up 3.60 table 3.81 | pitch 0.8 1.9 | q 4 9 | spread of up 0.65
+5 120 hold [33m0.2[39m v 119 up 1.67 table 0.68 | pitch 0.7 0.8 | q 1 -0 | spread of up 0.02
+5 135 hold [33m0.15[39m v 134 up -2.26 table -1.90 | pitch -0.6 0.3 | q -11 -4 | spread of up 0.01
+5 90 hold [33m0.55[39m v 88 up 5.47 table 5.20 | pitch 0.7 0.4 | q 4 4 | spread of up 0.07
+up out by 0.31 m/s

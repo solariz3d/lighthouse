@@ -1,0 +1,21 @@
+# The bar: he flies the whole world in the track builder, with no lag (librarian, D, 2026-12-27 22:4x)
+**HIS, 22:40:** "because rememeber the whole point we are making the hub world as detailed in our app is because we can also build within the world within the track builder, the camera should be able to traverse the loaded in world without lag"
+
+**What he will see:** Build in the desert, the world in, he flies from the hub to the dam, the town, the stores and back at his speed, low and high, turns sharply, lays a point: no hitch, nothing arriving in front of him.
+
+READ FIRST: `loop/change_builder_flies_and_needs_all_2026-12-26.md` (the same wish, 12-26 16:12) · `loop/map_draw_in_the_world_2026-12-24.md` · T-180 CHANGELOG, "The track builder opens on the hub's own world" · bench `world/frame-times` (`bench.json`).
+
+## Checked
+- The builder draws the hub's own world since 12-26 (T-180 1e22c01f, 9ba0ab47). So the map's weight in the hub is its weight in the builder.
+- D985's timing (`Z:/consonance/c-d985/time.log`) ran `--phases turn,idle` with no flight: it says nothing about flying.
+- `frame-times` can fly the whole map on the hub's page (`flight-path`, `flight-speed`, `flight-bar`). With `--page builder` it measures a dragged handle, no flight.
+- By a search of the 12-24 to 12-27 hand-backs: no figure for a flight in the builder on the finished map (D983) with the stores (D984). Absent, as far as I looked.
+
+## What is asked
+1. **Before the next hub build goes into his app:** one flight over the whole map on D985's join, first pass and second, with 7d24c9b1 (the stores' paving) in it, beside his app's code 5c7e0c68. Every frame over 25 ms named by place.
+2. **The same flight in the builder,** a track open, a point laid on the way: a setting of `frame-times`, not a new script.
+3. What is slow is mended at its place without losing anything he sees. If it is a large mend, it is the FIRST piece of inquiry 6 (`loop/map_lighter_world_2026-12-27.md`), ahead of the size on the disk.
+**Bar:** the bench's own flight bar (6.9 ms at the 95th) and no frame over 25 ms once the world is in; the goal of 12-23 stays above 360 a second.
+
+TIER: check it — seen at once: yes; cheap to undo: yes
+**Wrong if** the figures are green and he still feels a hitch when he flies.

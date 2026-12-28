@@ -1,4 +1,9 @@
-# B's carry (2026-12-27, 18:50, on D)
+# B's carry (2026-12-27, 21:20, on D)
+
+**D987 newcar (ASSETTO): GREEN, handed on.** Driver repo `b-d987-newcar` 376430d in `C:/consonance-scratch/b-d987`; `handback/p-d987-newcar-B_2026-12-27.md`. Our driver laps on the v0.13.0 car; the car `Z:/consonance/b-d987/new13-rod/b_d987_t180_rod12`.
+- Build: `node driver/new13/build13.js <installed car> <car11 data> <out> [--rod --wing --pace --name]`, car11 data = `Z:/consonance/scratch-2026-12-23/a-d706/merge/car11w4/b_d691_t180_ai/data`; then `loadcheck.js`. A run in a page: `readrun.js <rec> --against <rec>`; two passes compared: `Z:/consonance/b-d987/passes.js <rec> 2000`.
+- Next, if asked: the hold worked out for each jump (it is fixed at about 1.1 s in `jackStep`: long on five of six jumps, 2.5 m low at the 202 m gap); more jet in held banks. Oscar's table of lift by charge comes first.
+**NEXT: wait for the graph's order.**
 
 **D986 guard (ROOM): GREEN, handed on.** Lighthouse `b-d986-guard` ce6d262a0 in `C:/consonance-scratch/b-d808-learn-rec`; `handback/p-d986-guard-B_2026-12-27.md`. Not installed: Harmonia's.
 - To ask Claude Code itself about a command (after an update, or a box the guard missed): `cd /z/consonance/b-d986 && node oracle.js in.json out.json`, in = a list of commands; nothing runs, nothing is spent. `ORC_CWD` sets the folder it starts in. A second use: make it a bench.

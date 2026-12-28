@@ -30,15 +30,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-27 17:4x D
-- **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The next opens when the one before has only its join and landing left; the librarian maps it, I split. Nothing opens on his screen but E's game.
-- **1 = D980, ASSETTO, LANDED** (T-180 main 355c116c, no songs in it). 300 at the hub not reached (175 at noon).
-- **2 = D982, the HUB build, LANDED**.
-- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); lands INSIDE D984. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.** A's hand-on does not ring LIB: I do.
+## State, 12-27 22:18 D
+- **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The librarian maps, I split. Nothing opens on his screen.
+- **1 = D980 and 2 = D982 LANDED.** 300 at the hub in Assetto not reached (175 at noon).
+- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); lands INSIDE D984. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.**
 - **4 = D984, stores, stations, spawns**: A writes its world, C `mends` (c-d984-mends; D985's join stands on it); then R lands both, once. **The script's letters are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand.
 - **5 = D985, pages and opponents** (on 9d3747d8): all pieces green; C joins, then A visit. **Opponents: only on tracks made for them, never our world (his 17:16)**.
-- **NOW, his 19:01, until 22:30: OUR DRIVER, D987** (plan_our_driver, last section): E alone opens the game (queue `Z:/consonance/e-d987/queue`), B newcar, O measure, P tracks. O's table in: the jump that works itself out is next. Nothing goes into the game's folders before E hands on. **Then the lighter world** (map_lighter_world), after D985 lands; I split it.
-- **D986:** R lands both (MAP.md red accepted 19:2x); no real move before 22:30, b/c/e/o-d706 and c-d697 stay until D987 has landed; LIB reads the list. `app/home/intro/**` is LIB's; C's join takes it at LIB's ring.
+- **D987, OUR DRIVER, DRIVEN 12-27, game closed 22:15, all green, with R to land.** The jump that works itself out: Thunderhead 3 of 3 (hold 0.23 s, 14.5 m past the edge), a Hazen Loop lap, 7 of 8 first tries on new tracks. Next piece: margin on long jumps (Hazen's third 1.4 m short), the swing after a fast touch (to 58°), O-9, O-4, the old car's spin on Centrifuge, the pit exit. Game not opened again without his word.
+- **THEN the lighter world** (map_lighter_world), after D985 lands; I split it.
+- **D986:** R lands both; no real move before D987 is on main (b/c/e/o-d706, c-d697 stay till then); LIB reads the list. `app/home/intro/**` is LIB's.
+- **R's order 22:18:** C's D985 timing if short, D986, D984, D987. LIB puts D984's world in, without `*.still`.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
