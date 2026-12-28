@@ -65,3 +65,7 @@ HIS: "as fun as this was and cool, i think we should scrap it and go for some mo
 ## 11:39, what people should remember from it
 HIS, to "the car, or the name?": "the smoke"
 - Said back to him: black; one car slides through once, seen only by its flame; its tyre smoke fills the picture, the name shows in it, and it clears onto the hub. Asked: real-looking smoke or drawn (my view: real). NEXT: his word, then a first film.
+
+## 11:40, HIS GO for the smoke
+HIS: "pre rendered HELLA DOPE SMOKE SIMULATION"; then: "it could be like, a train of 4-5 cars going through the same curve different lines through the smoke all affecting each other"
+- Made in Blender on D, no window; work in `Z:/consonance/smoke-1228/`. Every car is a solid body in the air, so each tears the smoke of the ones before it. NEXT: a first small film of the smoke, to him.
