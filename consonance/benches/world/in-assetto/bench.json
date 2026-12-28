@@ -47,7 +47,7 @@
   "reset": "Nothing is kept in the station. The visit puts every file back itself; if it is stopped, its guard does; and --put-back yes does it by hand. It refuses while an earlier one is not put back.",
   "notes": [
     "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
-    "The game's setups, replays and pictures are never read, only looked at by size and time.",
+    "The game's setups, replays and pictures are never read, only looked at by size and time; those up to 1 MB are copied unread, so that one the game writes over comes back.",
     "The car is held where it stands from the start. One that rolls more than 3 m all the same ends the visit, and the rest of a list with it.",
     "Never rehearse with a program called acs.exe: every wait for a game, and every timing, stops for it.",
     "Times mean something only when nothing else is running: start it through heavy-run with --exclusive --timing.",

@@ -6,9 +6,9 @@
  *                           (never deleted), and then everything is read again: `bad` is what still differs. It can be run twice, and after a stop half way
  *
  * places: [{ name, dir, light: [folder names], whole }]. A file is held in full (sum and copy) unless it lies in a light folder or is over BIG: of a light one only the size
- * and the time are looked at (a place marked `whole` has none for their size: the game rewrites its cache), it is never read, and a second name for it (a hard link) is kept where the disk allows, so a lost one can still come back. */
+ * and the time are looked at (a place marked `whole` has none for their size: the game rewrites its cache), it is never read. A SMALL one is copied by the disk, unread: the game writes a car's last setup over in place, and a second name goes with it. Of a larger one a second name (a hard link) is kept where the disk allows, so a lost one can still come back. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const BIG = 8 * 1024 * 1024, NOTE = 'kept.json';
+const BIG = 8 * 1024 * 1024, SMALL = 1024 * 1024, NOTE = 'kept.json';
 const sumOf = (data) => crypto.createHash('sha256').update(data).digest('hex');
 
 /** every file and folder under dir, names with /; a link is noted as neither and never followed */
@@ -27,7 +27,7 @@ function keep(places, store) {
     const { files, dirs } = walk(place.dir), rows = {};
     for (const rel of files) {
       const from = path.join(place.dir, rel), to = held(store, place, rel), row = lookAt(from); fs.mkdirSync(path.dirname(to), { recursive: true });
-      if (isLight(place, rel, row.size)) { row.light = true; try { fs.linkSync(from, to); row.link = true; } catch (e) { if (!['EXDEV', 'EPERM', 'EMLINK', 'ENOTSUP'].includes(e.code)) throw e; } }
+      if (isLight(place, rel, row.size)) { row.light = true; if (row.size <= SMALL) { fs.copyFileSync(from, to); fs.utimesSync(to, row.time / 1000, row.time / 1000); } else try { fs.linkSync(from, to); row.link = true; } catch (e) { if (!['EXDEV', 'EPERM', 'EMLINK', 'ENOTSUP'].includes(e.code)) throw e; } }
       else { const data = fs.readFileSync(from); row.sum = sumOf(data); row.size = data.length; fs.writeFileSync(to, data); if (sumOf(fs.readFileSync(to)) !== row.sum) throw new Error('the copy of ' + from + ' is not the file'); }
       rows[rel] = row;
     }
@@ -73,4 +73,4 @@ async function writtenSince(dir, since, but = []) {
     await Promise.all(list.map(async (e) => { const p = path.join(d, e.name); if (e.isSymbolicLink() || skip.includes(p.toLowerCase())) return; if (e.isDirectory()) { waiting.push(p); return; } let s; try { s = await fs.promises.stat(p); } catch (x) { if (x.code === 'ENOENT') return; throw x; } seen++; if (s.mtimeMs >= since) out.push(p); })); };
   while (waiting.length) await Promise.all(waiting.splice(0, 32).map(one)); return { files: out.sort(), seen };
 }
-module.exports = { keep, putBack, letGo, differs, writtenSince, walk, sumOf, BIG };
+module.exports = { keep, putBack, letGo, differs, writtenSince, walk, sumOf, BIG, SMALL };
