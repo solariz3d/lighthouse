@@ -32,3 +32,6 @@ READ FIRST: that map whole, point 8 and "Seams"; `C:/Users/nname/Desktop/lightho
 **Wrong if** a song is on anything pushed, his installed hub is over 4 GB and nobody says so, or a fault of the map is told without having looked for it in the old one.
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_hub_and_map_2026-12-28.md · C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-l412-landing-R_2026-12-28.md
 NEXT: Harmonia run the three checks when Echo has counted, and join and build when the graph rings
+
+## Added 09:2x
+- His starting levels, music 30 and cars 50: `loop/update_d988_levels_2026-12-28.md`, goes into the join.
