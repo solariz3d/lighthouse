@@ -1,0 +1,50 @@
+# Idea: the hub's intro drawn by hand (HIS, D, 2026-12-28 10:56)
+HIS: "the intro is better, but i wonder if we could make it a different art style completely, like maybe an animated sketched, like stop motion type shit it would be insane"
+
+- **State:** a talk, not an order. No GO yet. Not in D988: the intro as Bravo made it goes into that build.
+- **Rough test, made from Bravo's film, not in the hub:** `Z:/consonance/lib-1228/sketch/draw.cjs` (`paper` or `chalk`, 12 pictures a second), films in `Z:/consonance/lib-1228/sketch/page/`. It draws over finished pictures; blurred parts, the car's dark side most of all, come out mushy. The real one should find its lines from the car's and the road's shapes, before blur and glow.
+- **Searched, read as search summaries only, pages not opened:** a well known animated film drew mostly on twos and left motion blur out (creativebloq.com/features/how-into-the-spider-verse-got-its-mind-blowing-look); a ready drawn-look library holds each drawing two frames and draws its textures anew (superhivemarket.com/products/boil-hand-drawn-toon-shaders/docs).
+- **A help, inferred, not tried:** Bravo saw the opening stand still for about 2.7 s in all while the hub loads. At 12 drawings a second short stops would show less; long ones still would.
+- **To look at again:** on 27 December he wrote "a paper t-180 with the wheels"; the seats read it as "proper". Ask only if it matters.
+
+## 11:00, his answer to the filter, and the second try
+HIS: "sort of, but the car and track are more full and stylized not just photoshop video filter"
+- **Made from the intro's own shapes:** T-180 branch `lib-ink` on Bravo's 00ded44f, only `app/home/intro/scene.js`; NOT for D988, not tested, a first pass. Film `Z:/consonance/lib-1228/sketch/page/ink.mp4`, drawn by `shoot.cjs`, one car of his (read only).
+- **Reference searched, summary only:** Redline (2009), solid black shadows and stretched cars drawn by hand (zimmerit.moe/takeshi-koike-katsuhito-ishii-talk).
+- **Known faults:** the smoke covers the car in some bends; small loose balls on the straights; the lens is wider and the camera nearer than Bravo's; other cars and window shapes not looked at; the name "T-180 HUB" is not in the film.
+
+## 11:05, the look is right, the colours are not
+HIS: "yes sort of like that! but it has to be for every car and random how it was you know? but now different color scheme, i want something more subtle with normal coloring"
+- **Made:** `lib-ink`, second commit: grey tar, red and white kerbs, pale blue sky, desert hills, every car in its own paint; smoke from the rear wheels only; the camera farther back for a long car. The purple one is the commit before it.
+- **Looked at on six of his fourteen cars,** film `Z:/consonance/lib-1228/sketch/page/day.mp4`. The other eight not.
+- **Random:** `keep.js` `pick()` is not touched: one of his cars by chance, never the one shown last.
+- **Left:** the black lines across the tar are heavy where one passes close; the fire starts at one place in the middle whatever the car's own exhausts are; tones may still want to be softer (his word).
+
+## 11:07, a good base; the cars were hollow
+HIS: "the drawings look like a good base to work off of, but some of the cars when back facing straight is like transparent in the artifact"
+- **Cause:** not the colours: the outside of the body was left out and the inside drawn. Mended on `lib-ink` ad47da72 and, for the real intro, `lib-intro-side` 7d26ca1a.
+- **Looked at:** all fourteen of his cars, from behind and from the side (`Z:/consonance/lib-1228/sketch/all74.png`, `all60.png`).
+- **Left:** the flame comes from the middle whatever the car's exhausts; the black lines over the road are heavy up close; a loose smoke ball at times.
+
+## 11:10, HIS: "now that is the real base"
+- **Base:** `lib-ink`, its newest commit (flames from each car's own jets, thin joints in the road, the loose smoke ball gone).
+- **How the jets are known:** `turbine.js` lays by `jets|<car>` in the intro's store when it builds a car's plumes; `keep.js` `pick()` hands it on. A car the hub has not built since then has one flame from the middle. NOT yet seen in the real hub: the test page wrote the same record itself.
+- **Checked:** fourteen cars looked at in film; the intro and turbine tests 51 pass, 0 fail.
+- **Left before it is the real intro:** the name "T-180 HUB" in this style, the opening and the end, how evenly it draws while the hub loads, other window shapes.
+
+## 11:19, the ending, his
+HIS: "it needs to do the t-180 360 transition and then the camera zooms into the hood as it rounds the first 360 and does another 180 facing the camera then white to open"
+- **Made on `lib-ink`** (newest commit): `scene.frame({ end })`, 2.8 s: 360 by 1.4 s with the camera down on the hood, 180 by 1.95 s, held facing, a white burst from the nose. `road.js` `stand()` keeps the feet on the road while it turns.
+- **Looked at:** twelve cars at the hood and facing; three whole films from three bends (`Z:/consonance/lib-1228/sketch/page/ending.mp4`; the hub in it is a clip joined on). Intro and turbine tests 51 pass, 0 fail; none of them covers the ending.
+- **Owed before it is in the hub:** `intro.js` and `worker.js` must start the ending when the load is done, hold the box 2.8 s, and fade from white; a skip opens at once; where the name T-180 HUB stands.
+
+## 11:27, the first ending was wrong
+HIS: "nooo broo thats all wrong, dont zoom into the car until right before it ends, and plus the 180 spin it does is fast and not continuous from the 360. it basically a 360+180 degree spin"
+- **Wrong in mine (11:19):** I cut it in three: a 360, a stop on the hood, a quick 180.
+- **Now** (`lib-ink`, newest commit; replaces the 11:19 timing above): one turn of 540 degrees in 2.0 s at one speed, the camera back; it goes in on the hood from 1.72 s; white from 2.12 s, full by 2.46 s. Filmed with three cars; intro and turbine tests 51 pass, 0 fail, none covers the ending.
+- **Small faults left:** a trail of dots at the ends of twin flames while it spins; the smoke in the spin is loose balls.
+
+## 11:29, which way it spins
+HIS: "very close, except the spin must correspond to the turn it goes into right turns,it spins left, left turns it spins right"
+- **Made** (`lib-ink`, newest commit): `road.js` `turnIn()` finds the next bend the car goes into; the ending begins there and turns against it. The car stays part of the way up the bank. Filmed: a left, a right, a left (`page/ending.mp4`).
+- **What it costs:** the bends come 2.8 to 4.9 s apart (measured, 2 to 31 s of the drive), so once the hub is ready the car may drive on up to about 5 s before it spins, then 2.5 s. HIS to weigh when it is wired in.
