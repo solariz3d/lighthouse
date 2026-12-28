@@ -65,7 +65,7 @@ New car, checked in the read of its source (`research/t180_v013_against_the_buil
 2. **Ten at once, to see,** in the same sittings, with the driver as it is (car21 carries its own copy of the old car). The wide oval with 12 pits; 1, then 4, then 10 cars, each with its own line and pace: what ten cost in frames, how they leave the pits, where they get into each other. He watches. Then **onto the v0.13 car**, by what step 1 found: jacks and turbine given back to the AI.
 3. **The jump that works itself out.** To the spec below. First on jumps made in our builder, short to long, jack and no jack, fast and slow approaches, each landed at the first try. Then TH, no worse than car19f lands it, then what is really open: [L-S4], and [N2-3] as the exam.
 4. **A real field.** They see each other and him, hold a line or take another, look out for themselves. Ten on a track with jumps.
-5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider's two open choices are asked here.
+5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider: `loop/plan_driver_difficulty_2026-12-28.md` (its two open choices taken there, his to turn round).
 6. **Into the hub**, on the grid built this week. Open: how a player gets the car (it stands on the mod author's files: his leave, or each player's own copy; `loop/plan_t180_launcher_2026-12-05.md` 3.5). Later: servers.
 
 Small and carried along: a track gets a pit for each car (they export with 2); the speed per metre with the track (`d691-speed-profile-a`, never merged).
@@ -109,3 +109,4 @@ Wrong if: a jump needs a number set by hand for that one track, or ten cars are 
 ## Waiting beside this plan (2026-12-28)
 - For steps 2 and 4, among other cars, AI and human: the Third Place's proposal, `exo_memory/third_place/plan_driver_among_others_2026-12-28.md`, with his words of 02:00 to 02:07 (the near-fall at 1:48 of the film, the cars on one line instead of the grid, aware of each other). His: "dont start any work just plan and document". Read it when the next round is planned.
 - For step 5 (pace, "angle where it pays"): `loop/his_line_the_road_and_the_foot_2026-12-28.md`, his words and his lap of 12-28. What to try, and in which order: the end of `loop/our_driver_how_it_works_2026-12-28.md`.
+- Difficulty, whole: `loop/plan_driver_difficulty_2026-12-28.md` (his 05:41: the top level faster than him). The car's corners come before any slider.
