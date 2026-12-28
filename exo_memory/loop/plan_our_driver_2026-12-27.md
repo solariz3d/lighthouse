@@ -53,7 +53,7 @@ My first version made him re-prove the plain driving and put the jump fourth and
 HIS: "But see my plan was this, not to just tune it individually for each track with a jump, bc that would take too long, we needed to make a system that finds the perfect path for every jump, just like how it did for thunderhead, with the new cars now though, the AI driver will need to be tweaked, we will make it after the classic config, but they are slower now, which means sometimes might have to jump jack more on certain jumps. But the idea is this, the AI driver modulates the jump jacks at jump, finding the right power to jump, then turbining to pitch the nose down to land into the lip of the landing as close as possible. So it can in real time use that equation to find the right solution every time on every track"
 
 1. **Coming up to it:** full pace. It reads the jump from the road: lip, gap, height, the landing and its slope; and its own speed now, not the speed it should have.
-2. **On the ground, the jack:** the charge that carries it to the lip of the landing, a little long on purpose, none when speed alone does it. Slower means more jack. A little long, because the turbine can only bring the nose down and the landing nearer, never farther (`handback/p-d706-jackfit-C_2026-12-07.md` section 0; `research/fable_jumpsys_2026-12-07.md` item 4).
+2. **On the ground, the jack:** just enough to reach the lip of the landing at the speed it has, and never more. HIS, 18:39: "no it shouldnt jump more than it has to, we had the downforce on -5, but now the cars are slower, it now might have to jump jack harder bc slower on some jumps". (Struck: my "a little long on purpose".) Slower means more jack; none when speed alone does it. Stabilizer stays at -5.
 3. **In the air, the turbine:** worked out again at every step from where the car really is, until the nose meets the landing slope. This is what covers for a sum that is a little off: the old sum, used as one guess before the lip, missed on his 46 flights (`librarian/2026-12-06.md`:618). The start of it exists: car16 already aims in the air (:444).
 4. **No track in it:** no table, no switch, no number for one jump. A jump that cannot be made at the speed it has, even at full jack, is known before the lip.
 
@@ -61,8 +61,8 @@ New car, checked in the read of its source (`research/t180_v013_against_the_buil
 
 ## The steps
 0. **The mod's opponents out, the plumbing stays.** `loop/piece_take_out_mod_opponents_2026-12-27.md`, with inquiry 5.
-1. **Ten at once, to see.** First, with the driver as it is: car21 carries its own copy of the old car, so it needs no port. The wide oval with 12 pits; 1, then 4, then 10 cars, each with its own line and pace. We learn what ten cost in frames, how they leave the pits, and where they get into each other. He watches. Not known: whether the old build runs on CSP 0.3.1; the one-car run says.
-2. **Onto the v0.13 car**, jacks and turbine given back to the AI, driving otherwise unchanged. Players race the new car, and the jump's physics is there.
+1. **Old against new.** HIS, 18:39: "i think we need to plan to just figure out the differences between the ai driver on the old version of the t-180s vs now". The section below. Nothing of the driver is changed before it is known.
+2. **Ten at once, to see,** in the same sittings, with the driver as it is (car21 carries its own copy of the old car). The wide oval with 12 pits; 1, then 4, then 10 cars, each with its own line and pace: what ten cost in frames, how they leave the pits, where they get into each other. He watches. Then **onto the v0.13 car**, by what step 1 found: jacks and turbine given back to the AI.
 3. **The jump that works itself out.** To the spec below. First on jumps made in our builder, short to long, jack and no jack, fast and slow approaches, each landed at the first try. Then TH, no worse than car19f lands it, then what is really open: [L-S4], and [N2-3] as the exam.
 4. **A real field.** They see each other and him, hold a line or take another, look out for themselves. Ten on a track with jumps.
 5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider's two open choices are asked here.
@@ -71,6 +71,24 @@ New car, checked in the read of its source (`research/t180_v013_against_the_buil
 Small and carried along: a track gets a pit for each car (they export with 2); the speed per metre with the track (`d691-speed-profile-a`, never merged).
 
 Wanted from him, at step 3 only: his jumps on the new car with the recorder on, since every recording is of the old one.
+
+## Step 1: the driver on the old car against the new
+**Already known, from reading both sources:** 42 things the driver leans on, each marked same or changed (05 sections 2 and 3). It is not read again.
+**What reading cannot say, so it is driven:** the same driver, the same road, the same stabilizer -5; one car on the old physics, one on the new, one after the other.
+
+| what | why it matters to a jump | from the code |
+|---|---|---|
+| speed at the lip, from the same run-up | how far it flies | engine torque about half, jet stronger: how much slower is not known |
+| lift for each length of charge, 0 to 2 s | the least jack that makes it | old: full push for any charge; new: grows with the charge, softer at first touch |
+| flight with no jack and no turbine, at 5 speeds | what -5 does now | the stabilizer is the same item; the scripted downforce by the road is weaker (200 to 150) but reaches 2 m, was 1 m |
+| nose per second of override | the catch | afterburner 6,000 N, was 2,500; the override is not cut in the air |
+| landing: bounce and settle | staying on after it | new dampers and bump stops |
+
+They pull different ways: less speed shortens a jump, less downforce may lengthen it. So no jump gets more jack because we expect it to: the table says.
+**Where:** a plain ramp and a landing made in our builder, then TH with car19f beside it. No track of anyone else is needed.
+**What comes out:** one table, old and new, and the three relations the jump needs: charge to lift, speed to distance at -5, override to nose. Those go into the jump; the driver is not tuned by feel.
+**Without the game first:** the jack law and the downforce are worked out from the source as sums, so each run checks a number written down before it.
+**Not known:** whether the old build runs on CSP 0.3.1. If it does not, its own records from 12-07 stand for the old side (release `d706-to-l-2026-12-08`), and only the new side is driven.
 
 ## Prior attempts that failed, not to be walked again
 Writing a driver's inputs into the real car in an AI slot (the game refuses the steer, 74,264 of 74,264, `librarian/2026-12-06.md`:880); his tyre law on the scripted wheels (car22) and his steering controller (car23), no lap; replaying his lap by rote (car21t); four changes stacked in one car (car21d); two versions sharing one session (car21g).
