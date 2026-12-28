@@ -30,6 +30,11 @@
       "what": "with idle: yes steps each shot by a sixtieth of a second and counts every picture in the page, so a pop is told from the camera's own way: which moments pop, where and by how many points, what changed by name then (with changes), and what blinks. No film; the worst moments as pictures, and fine_<light>.json. tour 20: the same over twenty shots of the hub's own run, one after another in its own order, as somebody watching has them; idle then only says that it is idle",
       "default": "no"
     },
+    "frame": {
+      "what": "with idle: yes keeps the hub open and takes stills of the shots you name, over and over, each time by the checkout's table as it is then: for framing. How to ask is in frame.js: a word in ask.txt, a sheet comes back. It ends at the word end, or after `minutes` with none",
+      "values": ["yes", "no"],
+      "default": "no"
+    },
     "part": {
       "what": "with idle: which part of them, like 2/4, for runs one after another",
       "default": "1/1"
@@ -49,7 +54,7 @@
       "what": "with twice: a .json of the way, [{ name, late, poses: [{ pos, dir, fov }] }]; late true plants an answer one pose late, which must show"
     },
     "cars-from": {
-      "what": "with twice: an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes"
+      "what": "with twice or idle: an Assetto Corsa folder: its T-180 cars are used (read only) in place of grey boxes"
     },
     "seconds": {
       "what": "how long the film is",
@@ -188,6 +193,18 @@
         "fps": "10"
       },
       "job": "packet_d846_walls_2026-12-25.md: walls and shadows popped in the idle shots"
+    },
+    {
+      "id": "framing",
+      "what": "new idle shots framed on the real cars: the hub is opened once, each edit of the table is a sheet some seconds later",
+      "set": {
+        "checkout": "worktree",
+        "idle": "car",
+        "frame": "yes",
+        "cars-from": "<an Assetto Corsa folder>",
+        "minutes": "20"
+      },
+      "job": "p-d988-shots-C_2026-12-28.md: twenty-six new shots, each moved until it was right"
     },
     {
       "id": "asked-of-the-world",
