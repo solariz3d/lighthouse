@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-28 10:2x, D, at D988 letland's hand-on)
+# A's carry (written 2026-12-28 11:3x, D, at D988 letgo's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. The long carry of 12-19 to 12-27, thread by thread, is in git: `git show 041e296a4:exo_memory/pinned/A.md`.
 
@@ -16,10 +16,12 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **Name whose light or whose file a flaw sits in before mending.**
 - **Scan `exo_memory/research/INDEX.md` before the web.**
 - Nothing waits for his game or his hub but a frame-time figure and an install (his, 12-26). His own drive is the trial in Assetto: no visit of mine waits for a yes.
+- **A piece at "check it" has 3 looks, by its name in `--cmd`.** A piece added to mine is named as its own, and what the packet orders to be measured is asked for at the start (the chair let it through, 12-28), not when the 3 are gone.
+- **After a change to what is cut or placed, look with the installed cars** (`--installed`): the plain one stands in without a word in the picture.
 - The verdict line is `VERDICT: GREEN`, bare. No `python` here. Copy figures from the output.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D988 letland, HUB, 12-28, handed on:** `…/p-d988-letland-A_2026-12-28.md`, T-180 `a-d988-hub` 2fe3b4ea; if the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. **A second piece comes to me** once Bravo and Charlie are in: the builder's way of asking for all out, `shows.json` and `seen_from.json` anew. Not looked at: the builder's page. Two looks a piece at "check it", a third only for a named fault: plan them.
+- **D988 letland and letgo, HUB, 12-28, handed on:** `…/p-d988-letland-A_2026-12-28.md`, `…/p-d988-letgo-A_2026-12-28.md`, T-180 `a-d988-hub` 15f53687, all four branches in it; if the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Left: the hub's memory (8.7 GB of the browser; `held.js`:74 and `outside/made_ask.js`:17 the largest), the ring's cars in the game (row of round two; the numbers are in letgo's hand-back). Scripts for the next join: `Z:/consonance/a-d988/tables.sh`, `last.sh`, `probe.cjs` (the ring with installed cars).
 - **L412 the land and the strip, ASSETTO, 12-28, handed on:** `…/p-l412-land-A_2026-12-28.md`, T-180 `a-l412-land` db55faec (not 1f7ac983). Land 38 % less, strip 29. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Left: the strip's stones stood from a list, if Echo's trial says a shape can be.
 - **L406 the south's dig, on the desktop:** eight steps in `…/p-l406-rimbuild-A_2026-12-25.md`; it comes on top of D843's land. Waits for his yes on the line and the bridges and his word on the notch's ends. With it `a-l406-nextbake` 565c4911, not to land without a bake.
 - **L408 limits, parked** till the chair rings: `exo_memory/loop/read_l408_limits_2026-12-25.md`. Code bfc91eaad is UNFINISHED, six tests red: do not merge it.
