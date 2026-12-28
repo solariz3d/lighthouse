@@ -54,10 +54,10 @@ async function memory(root, { inputs, out, log, name = 'memory' }) {
   if (!process.env.CONSONANCE_HEAVY_RUN_TOKEN) T.beHeavy([{ cargo: true, node: [] }], 'memory held ' + path.basename(root));
   const hub = await openHub({ root, ac: inputs['cars-from'], cars: Number(inputs.cars), px: [w, h], scale: Number(inputs.scale), date: inputs.clock === 'now' ? '' : inputs.clock, hold: tour.length > 0, inject: `(${hooks})(window, ${1024 * least});`, patches: fs.existsSync(path.join(root, 'app/home/world/areas/index.js')) ? [NEAR] : [], log });
   try {
-    const cdp = await hub.page.createCDPSession(), stood = async (at) => { const l = await settle(hub.page, 1000 * Math.max(SETTLE, Number(inputs['settle-seconds']) || 0)); if (l) late.push(`${at}: ${l}`); };
+    const cdp = await hub.page.createCDPSession(), stood = async (at) => { const l = await settle(hub.page, 1000 * Math.max(SETTLE, Number(inputs['settle-seconds']) || 0), inputs['by-hub'] === 'yes'); if (l) late.push(`${at}: ${l}`); };
     const take = async (at) => { const r = await reading(hub, cdp, at); rows.push(r); fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify({ settings: inputs, checkout: root, at: new Date().toISOString(), rows }, null, 1)); log(`${at}: ${num(whole(r))} MB in all, ${num(all(r.card))} on the card in ${r.card.length} things, ${num(r.heap.arrays)} of arrays`); };
     await stood('the hub'); await hub.page.evaluate(() => Promise.all([window.__W.sharpDone, window.__W.looksWarm])); await sleep(5000);
-    await take('the hub open and whole');
+    await take(inputs['by-hub'] === 'yes' ? 'the hub open, with the places it loads by itself' : 'the hub open and whole');
     for (const p of tour) {
       const v = p.look.map((x, i) => x - p.cam[i]), n = Math.hypot(...v);
       await hub.page.evaluate((F) => { window.__still = F; }, { pose: { pos: p.cam, dir: v.map((x) => x / n), fov: 2 * Math.atan(20.25 / 2 / (p.lens || 24)) * 180 / Math.PI }, ev: 0 });

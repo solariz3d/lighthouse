@@ -95,16 +95,19 @@ async function someOf(root, ask, places, first, seen = false) {
 }
 // wait for the land's shadow and the areas, whichever the checkout has. The near version of one is only asked for once the camera is close, so it is looked for after
 // the rest is in: every area the eye is inside the swap distance of must show it, but one that failed (that is a fault of its own). What stands by the roads comes late too
-const settle = (page, ms = 150000) => page.evaluate(async (limit) => {
+// BY_HUB: only what the hub itself asks for by where the eye stands, as whoever has it open sees it; asked for all of them, a loader makes places it would never have made
+let BY_HUB = false;
+const settle = (page, ms = 150000, only = BY_HUB) => page.evaluate(async (limit, byHub) => {
   const D = window.__desert, end = performance.now() + limit, frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   for (let k = 0; k < 4; k++) await frame();
   if (!D) return null;
-  if (D.areas && D.areas.settled) await Promise.race([D.areas.settled(), new Promise((r) => setTimeout(r, limit))]);
+  if (byHub && D.areas && D.areas.isIn) { while (!D.areas.isIn() && performance.now() < end) await frame(); for (const t = performance.now(); performance.now() - t < 1500;) await frame(); while (!D.areas.isIn() && performance.now() < end) await frame(); }
+  else if (D.areas && D.areas.settled) await Promise.race([D.areas.settled(), new Promise((r) => setTimeout(r, limit))]);
   const far = () => Object.entries((D.areas && D.areas.info && D.areas.info() || {}).areas || {}).filter(([, a]) => a.due).map(([n]) => n + ' from near by');
   const bare = () => { const S = window.__W.scene, g = S && S.getObjectByName && S.getObjectByName('desert-roadside'); return g && !g.children.length ? ['what stands by the roads'] : []; };
   let left; do { for (let k = 0; k < 3; k++) await frame(); left = [...far(), ...bare(), ...(D.shade && D.shade.busy && D.shade.busy() ? ['the land\'s shadow'] : [])]; } while (left.length && performance.now() < end);
   return performance.now() < end ? null : (left.join(', ') || 'the areas') + ': not ready in ' + limit / 1000 + ' s';
-}, ms);
+}, ms, only);
 
 const ground = (page, spots) => page.evaluate((ps) => { const L = window.__desert && window.__desert.land; return ps.map(([x, z]) => (L && L.at ? L.at(x, z) : null)); }, spots);
 // an eye's two points in world metres, by the ground (or the bridge) of the checkout that is open
@@ -200,6 +203,7 @@ async function run({ inputs, out, log }) {
   const when = { ...LIGHTS }, lights = lightsOf(inputs.lights, when), against = inputs.against ? path.resolve(inputs.against) : ''; let t0 = Date.now();
   if (root && !isHub(root)) throw T.refuse(root + ' is not a T-180 checkout: no app/home/world there');
   if (!['car', 'box'].includes(body)) throw T.refuse('body is car or box');
+  BY_HUB = inputs['by-hub'] === 'yes'; if (BY_HUB && (inputs.same || inputs.page === 'builder' || (inputs.areas && inputs.areas !== 'all'))) throw T.refuse('by-hub is the hub\'s own choice of places: leave out same, areas and page builder');
   const some = inputs.areas || 'all'; if (inputs.same && (inputs.before || some !== 'all' || lights.some((l) => !LIGHTS[l]))) throw T.refuse('same goes by the four lights and all areas: leave out before, areas and dates, or take same away');
   if (inputs.latitude !== undefined && (inputs.same || inputs.tracks || inputs.page === 'builder' || stands || !root)) throw T.refuse('latitude goes with a checkout\'s hub alone: leave out same, tracks, page builder and stand');
   if (inputs.latitude !== undefined) sunAt(root, inputs.latitude);
