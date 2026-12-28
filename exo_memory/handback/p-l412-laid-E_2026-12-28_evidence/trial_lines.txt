@@ -1,0 +1,91 @@
+t180b_stand_trial: sized: 4 stand
+t180b_stand_trial: sized 1: node i_sized, 2 in it, was 0.87 0.50 -160.00, now 0.87 0.50 -160.00, in the world at -160.00
+t180b_stand_trial: sized 2: node i_sized, 2 in it, was 0.87 0.50 -156.80, now 0.52 0.30 -156.80, in the world at -156.80
+t180b_stand_trial: sized 3: node i_sized, 2 in it, was 0.87 0.50 -153.60, now 1.21 0.70 -153.60, in the world at -153.60
+t180b_stand_trial: sized 4: node i_sized, 2 in it, was 0.87 0.50 -150.40, now 0.69 0.40 -150.40, in the world at -150.40
+t180b_stand_trial: wind moves: material look_sprig_moves, shader ksGrass, picture content/tracks/t180b_stand_trial::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at -60.08 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: wind still: material look_sprig, shader ksPerPixelAT, picture content/tracks/t180b_stand_trial::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at -57.58 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: wind 16.010009765625 km/h
+t180b_stand_trial: ready, 5.3 ms after its start; 64 panes
+t180b_stand_trial: the card's own work is set: 7 of 64 panes, a frame of 10.5 ms
+t180b_stand_trial: cost set  - card: 543 frames, 10.56 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.19, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: cost nothing  - cpu: 656 frames, 8.58 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.19, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost nothing  - card: 535 frames, 10.74 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.21, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: written plant_10000: 34 meshes shown
+t180b_stand_trial: cost written  plant_10000 cpu: 704 frames, 8.01 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.17, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost written  plant_10000 card: 500 frames, 11.47 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.19, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: ini plant_10000: 10000 meshes shown
+t180b_stand_trial: cost ini  plant_10000 cpu: 373 frames, 15.44 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.17, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost ini  plant_10000 card: 474 frames, 12.13 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.20, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: ini pump_3000: 3000 meshes shown
+t180b_stand_trial: cost ini  pump_3000 cpu: 579 frames, 9.79 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.17, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost ini  pump_3000 card: 459 frames, 12.56 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.19, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: nodes: 10000 stood in 250.3 ms
+t180b_stand_trial: row written pump: material made_stop, shader ksPerPixelMultiMap_NMDetail, picture content/tracks/t180b_stand_trial::made_stop.dds, ksAmbient 1.1059999465942, shade true, 3562 points, first at 0.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row written plant: material look_sprig, shader ksPerPixelAT, picture content/tracks/t180b_stand_trial::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at 1.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: written plant as the patch has it: [SHADER_REPLACEMENT_0] | MESHES=:62 | SHARED_MATERIALS=1 | LEAVE_FUNCTIONAL_SHADERS=1 | LAYER=0 | EXTRA_MASK_PASS=0 | COLORFUL_SHADOWING=0 | SHADER=ksPerPixelAT | PROP_0=ksAmbient,0.68471044 | PROP_1=ksDiffuse,0.27858922 | PROP_2=ksSpecular,0 | PROP_3=ksSpecularEXP,1 | PROP_4=ksEmissive,0,0,0 | PROP_5=ksAlphaRef,0.5 | PROP_6=extExtraSharpLocalReflections,-0.001 |
+t180b_stand_trial: row written cube: material t_grey, shader ksPerPixel, picture content/tracks/t180b_stand_trial::t_grey.dds, ksAmbient 0.55299997329712, shade true, 125 points, first at 2.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: the file's own pump: material made_stop, shader ksPerPixelMultiMap_NMDetail, picture <tracks>/t180b_stand_trial\extension\stand/pump.kn5::made_stop.dds, ksAmbient 1.1059999465942, shade true, 3562 points, first at 0.53 -0.00 -0.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row assign pump: material T180B_MADE_assign, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 5.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: the file's own plant: material look_sprig, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension\stand/plant.kn5::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at -0.08 0.02 0.22, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row assign plant: material T180B_MADE_assign, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 6.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: assign plant as the patch has it: [SHADER_REPLACEMENT_0] | MESHES=:E06B | SHARED_MATERIALS=1 | LEAVE_FUNCTIONAL_SHADERS=1 | LAYER=0 | EXTRA_MASK_PASS=0 | COLORFUL_SHADOWING=0 | SHADER=ksPerPixel | PROP_0=ksAmbient,0 | PROP_1=ksDiffuse,0 | PROP_2=ksSpecular,0 | PROP_3=ksSpecularEXP,0 | PROP_4=ksEmissive,0,0,0 | PROP_5=ksAlphaRef,0 | PROP_6=extExtraSharpLocalReflections,0 | PROP_7=seasonAutumn,0 | P
+t180b_stand_trial: the file's own cube: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/cube.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 125 points, first at 0.30 0.00 0.30, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row assign cube: material T180B_MADE_assign, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 7.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row whole pump: material T180B_MADE_whole, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 10.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row whole plant: material T180B_MADE_whole, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 11.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row whole cube: material T180B_MADE_whole, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 12.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row unique pump: material T180B_MADE_unique, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 40.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row unique plant: material T180B_MADE_unique, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 41.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row unique cube: material T180B_MADE_unique, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 42.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row late pump: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 45.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row late plant: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 46.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row late cube: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 47.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row named pump: material made_stop, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 50.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row named plant: material look_sprig, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 51.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row named cube: material t_grey, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 52.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row set pump: material made_stop, shader ksPerPixelMultiMap_NMDetail, picture <tracks>/t180b_stand_trial\extension\stand/pump.kn5::made_stop.dds, ksAmbient 1.1059999465942, shade true, 3562 points, first at 80.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row set plant: material look_sprig, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension\stand/plant.kn5::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at 81.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row set cube: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/cube.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 125 points, first at 82.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row file pump: material T180B_MADE_file, shader ksPerPixelMultiMap_NMDetail, picture CSP/custom/<tracks>/t180b_stand_trial\extension/stand/made_stop.dds, ksAmbient 1.1059999465942, shade true, 3562 points, first at 85.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row file plant: material T180B_MADE_file, shader ksPerPixelAT, picture CSP/custom/<tracks>/t180b_stand_trial\extension/stand/look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 60 points, first at 86.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: file plant as the patch has it: [SHADER_REPLACEMENT_0] | MESHES=:E0B5 | SHARED_MATERIALS=1 | LEAVE_FUNCTIONAL_SHADERS=1 | LAYER=0 | EXTRA_MASK_PASS=0 | COLORFUL_SHADOWING=0 | SHADER=ksPerPixelAT | PROP_0=ksAmbient,0.68471044 | PROP_1=ksDiffuse,0.27858922 | PROP_2=ksSpecular,0 | PROP_3=ksSpecularEXP,1 | PROP_4=ksEmissive,0,0,0 | PROP_5=ksAlphaRef,0.5 | PROP_6=extExtraSharpLocalReflections,0 | PROP_
+t180b_stand_trial: row file cube: material T180B_MADE_file, shader ksPerPixel, picture CSP/custom/<tracks>/t180b_stand_trial\extension/stand/t_grey.dds, ksAmbient 0.55299997329712, shade true, 125 points, first at 87.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row pic pump: material T180B_MADE_pic, shader ksPerPixelMultiMap_NMDetail, picture <tracks>/t180b_stand_trial\extension/stand/made_stop.dds::#888, ksAmbient 1.1059999465942, shade true, 3562 points, first at 90.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row pic plant: material T180B_MADE_pic, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension/stand/look_sprigs.dds::#888, ksAmbient 0.68471044301987, shade true, 60 points, first at 91.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row pic cube: material T180B_MADE_pic, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension/stand/t_grey.dds::#888, ksAmbient 0.55299997329712, shade true, 125 points, first at 92.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered pump: material made_stop, shader ksPerPixelMultiMap_NMDetail, picture <tracks>/t180b_stand_trial\extension\stand/blank_made_stop.kn5::made_stop.dds, ksAmbient 1.1059999465942, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered plant: material look_sprig, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension\stand/blank_look_sprig.kn5::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered cube: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/blank_t_grey.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered_assign pump: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/blank_t_grey.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered_assign plant: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/blank_t_grey.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row altered_assign cube: material t_grey, shader ksPerPixel, picture <tracks>/t180b_stand_trial\extension\stand/blank_t_grey.kn5::t_grey.dds, ksAmbient 0.55299997329712, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: row static pump: material T180B_MADE_static, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 130.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row static plant: material T180B_MADE_static, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 131.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row static cube: material T180B_MADE_static, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 132.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: the row stands, 81.5 ms
+t180b_stand_trial: cost nodes  plant_10000 cpu: 392 frames, 14.01 ms each; the kit says processor 0.00, card 0.00, cpuTime 0.19, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: row late, after it, pump: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 3562 points, first at 45.53 -0.00 -300.29, looks 0.21 -0.80 -0.56, uv 36.254 -25.955
+t180b_stand_trial: row late, after it, plant: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 60 points, first at 46.42 0.02 -299.78, looks -0.20 0.81 0.55, uv 0.504 0.998
+t180b_stand_trial: row late, after it, cube: material T180B_MADE_late, shader ksPerPixel, picture , ksAmbient 0, shade true, 125 points, first at 47.90 0.00 -299.70, looks 1.00 0.00 0.00, uv 0.000 1.000
+t180b_stand_trial: made whole of plant_10000: 34 meshes, 600000 points, 800000 triangles in 37.2 ms, 24.1 of them handed to the game
+t180b_stand_trial: its first, when all stand: material T180B_MADE_whole, shader ksPerPixel, picture , ksAmbient 0, shade true, 23760 points, first at -116.14 0.02 184.84, looks 0.41 0.81 0.42, uv 0.504 0.998
+t180b_stand_trial: cost made whole plant_10000 cpu: 689 frames, 8.14 ms each; the kit says processor 7.64, card 1.74, cpuTime 0.17, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost made whole plant_10000 card: 601 frames, 9.56 ms each; the kit says processor 1.84, card 8.97, cpuTime 0.18, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: made set of plant_10000: 34 meshes, 600000 points, 800000 triangles in 35.1 ms, 17.7 of them handed to the game
+t180b_stand_trial: its first, when all stand: material look_sprig, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension\stand/plant.kn5::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 23760 points, first at -116.14 0.02 184.84, looks 0.41 0.81 0.42, uv 0.504 0.998
+t180b_stand_trial: cost made set plant_10000 cpu: 679 frames, 8.24 ms each; the kit says processor 7.72, card 1.90, cpuTime 0.17, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost made set plant_10000 card: 589 frames, 9.75 ms each; the kit says processor 2.03, card 9.12, cpuTime 0.17, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: made file of plant_10000: 34 meshes, 600000 points, 800000 triangles in 25.8 ms, 10.0 of them handed to the game
+t180b_stand_trial: its first, when all stand: material T180B_MADE_file, shader ksPerPixelAT, picture CSP/custom/<tracks>/t180b_stand_trial\extension/stand/look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 23760 points, first at -116.14 0.02 184.84, looks 0.41 0.81 0.42, uv 0.504 0.998
+t180b_stand_trial: cost made file plant_10000 cpu: 683 frames, 8.22 ms each; the kit says processor 7.68, card 1.90, cpuTime 0.16, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost made file plant_10000 card: 591 frames, 9.74 ms each; the kit says processor 2.02, card 9.15, cpuTime 0.17, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: made altered of plant_10000: 57 meshes, 2400000 points, 800000 triangles in 73.9 ms, 44.3 of them handed to the game
+t180b_stand_trial: its first, when all stand: material look_sprig, shader ksPerPixelAT, picture <tracks>/t180b_stand_trial\extension\stand/blank_look_sprig.kn5::look_sprigs.dds, ksAmbient 0.68471044301987, shade true, 64998 points, first at -44.99 1.70 -44.39, looks 0.00 1.00 0.00, uv 0.000 1.000
+t180b_stand_trial: cost made altered plant_10000 cpu: 663 frames, 8.40 ms each; the kit says processor 7.77, card 2.31, cpuTime 0.16, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost made altered plant_10000 card: 556 frames, 10.41 ms each; the kit says processor 2.20, card 9.75, cpuTime 0.17, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: wild file: 23920 copies, 264 of 264 squares, 1515 meshes, 8257438 points, 8356344 triangles in 569.7 ms
+t180b_stand_trial: cost wild file wild cpu: 601 frames, 8.42 ms each; the kit says processor 7.95, card 1.71, cpuTime 0.16, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost wild file wild card: 606 frames, 9.50 ms each; the kit says processor 2.44, card 8.91, cpuTime 0.17, held at 2.2204460492503e-16; wait 0.0, panes 7
+t180b_stand_trial: cost written  plant_10000 cpu: 697 frames, 8.08 ms each; the kit says processor 7.73, card 1.89, cpuTime 0.18, held at 2.2204460492503e-16; wait 6.0, panes 0
+t180b_stand_trial: cost nothing  - cpu: 698 frames, 8.05 ms each; the kit says processor 7.57, card 1.60, cpuTime 0.18, held at 2.2204460492503e-16; wait 6.0, panes 0
