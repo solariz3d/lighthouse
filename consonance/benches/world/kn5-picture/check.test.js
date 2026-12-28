@@ -43,7 +43,7 @@ test('settings taken in from the same folder are read, and one that is not there
 test('what the track\'s own script stands from a list is drawn where the list has it, by the checkout\'s plan', async () => {
   const d = path.join(base, 'stood'), put = (f, t) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); };
   fs.mkdirSync(path.join(co, 'src/export'), { recursive: true }); fs.writeFileSync(path.join(co, 'src/export/worldlaid.js'), `exports.partsOf = () => [{ name: 'left' }]; exports.planOf = (p, i, rows) => ({ groups: [{ at: [0, 0, 0], gate: 0 }], meshes: [{ group: 0, at: [0, 0, 0], lo: 0, hi: 50, side: 0, paint: 0, points: 8, corners: 12, runs: [[0, 0], [0, 1]] }] });`);
-  put('a.kn5', kn5); put('models.ini', '[MODEL_0]\r\nFILE=a.kn5\r\n'); put('extension/shapes/shapes.kn5', kn5); put('shapes.json', '{}'); put('shapes.bin', f32(0, 0, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 5, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0));
+  put('a.kn5', kn5); put('models.ini', '[MODEL_0]\r\nFILE=a.kn5\r\n'); put('extension/shapes/shapes.kn5', kn5); put('shapes.json', JSON.stringify({ columns: 'x y z a b c d sx sy sz sky u v'.split(' ') })); put('shapes.bin', f32(0, 0, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 5, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0));
   const share = async (eye) => { const r = await go({ kn5: d, eye, dark: 'no' }); return +((/m (\d+\.\d)%/.exec(r.said) || [0, 0])[1]); };
   assert.ok(await share('2,1,22 to 2,1,30') > 2, 'a wall at the first place'); assert.ok(await share('2,6,22 to 2,6,30') > 2, 'one at the second'); assert.equal(await share('2,1,-52 to 2,1,-60'), 0); assert.ok(await share('22,1,24 to 22,1,30') < 1);
 });
