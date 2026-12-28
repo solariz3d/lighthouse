@@ -17,6 +17,7 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/idea_hub_holds_on
 2. **`shows.json` and `seen_from.json` made anew, once,** from Charlie's list.
 3. **The hub opened as in Echo's count, with all four branches in:** under 4 GB of memory and under 4 on the card. If it is over, what still holds it, by size.
 4. **Two pairs of pictures,** out of the gate and from the roof, before and after: `Z:/consonance/a-d988/`.
+5. **ADDED 09:4x, and it comes FIRST if it is not done yet: the monument's cars and the aqueduct's roof,** `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/packet_d988_monument_2026-12-28.md` whole. It is handed back in this piece's hand-back.
 
 **Wrong if** the memory is over 4, or something out of the gate or from the roof is missing or rougher than before.
 

@@ -32,3 +32,18 @@ READ FIRST: that map whole, point 8 and "Seams"; `C:/Users/nname/Desktop/lightho
 **Wrong if** a song is on anything pushed, his installed hub is over 4 GB and nobody says so, or a fault of the map is told without having looked for it in the old one.
 SOURCES: C:/Users/nname/Desktop/lighthouse/exo_memory/loop/map_hub_and_map_2026-12-28.md · C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-l412-landing-R_2026-12-28.md
 NEXT: Harmonia run the three checks when Echo has counted, and join and build when the graph rings
+
+## Added 09:2x
+- His starting levels, music 30 and cars 50: `loop/update_d988_levels_2026-12-28.md`, goes into the join.
+
+## Added 09:4x (chair)
+- **You are rung again at the end.** The 09:20 ring held back `count`; `count` has since gone green, so the pass is open again and rings once more when the other seven are in (`consonance/src-tauri/src/graph.rs`:665, `pass_rung`; :679 on). The new ring says "was rung before". Read from the code, not tried.
+- **A new piece of his rides on Alpha's branch:** the monument's cars and the aqueduct's roof, `loop/packet_d988_monument_2026-12-28.md`, handed back inside `letgo`'s hand-back. No branch of its own.
+- **Two things join that no node carries or that must not be lost:** `lib-old-levels` (both commits, d627e4de and 9193ccd5), and Bravo's mend of `src/export/kn5write.js` with `app/test/page-starts.test.js`: Bravo reports that main 04bf27fc cannot open the track builder without it. If `smallmap` is red, that mend goes in all the same, before any hub is built from main.
+- **A row for round two, ASSETTO, prove it (export):** the game's own monument stands its cars by the same place (`src/export/look/hallcars.js`) and wants the same change, with the numbers out of Alpha's hand-back, before the next write of the map. The same for the aqueduct's roof, if the game's map shows his fault too.
+
+- 10:2x, from the librarian: three small branches for the join, one table: `loop/update_d988_lib_branches_2026-12-28.md`. It replaces what stood here of `lib-old-levels` alone.
+
+## Added 10:2x (chair)
+- **All three of the librarian's branches join with the four:** `lib-old-levels`, `lib-chrome` (after Echo's `e-d988-hub`; Charlie may have it in already) and `lib-first-road`. What each is and what nobody has looked at: `loop/update_d988_lib_branches_2026-12-28.md`. The Rust test `lib-chrome` brings was not run: it is one of yours.
+- **The ring for the join:** the graph's, when all seven are in. I watch for it too, and ring you by hand if it does not come. Read with it: `loop/collation_d988_mapchecks_2026-12-28.md`.
