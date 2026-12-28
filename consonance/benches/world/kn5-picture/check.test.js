@@ -44,3 +44,11 @@ test('a picture the mesh\'s own file does not carry is taken from another file o
   fs.mkdirSync(d); fs.writeFileSync(path.join(d, 'pictures.kn5'), Buffer.concat([head, red, i32(0), i32(1), str('root'), i32(0), Buffer.from([1]), f32(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)])); fs.writeFileSync(path.join(d, 'a.kn5'), Buffer.concat([head, i32(0), kn5.subarray(at)])); fs.writeFileSync(path.join(d, 'models.ini'), '[MODEL_0]\r\nFILE=pictures.kn5\r\n\r\n[MODEL_1]\r\nFILE=a.kn5\r\n');
   const from = '2,1,-6 to 2,1,0', far = await go({ kn5: d, eye: from, dark: 'no' }), own = await go({ kn5: path.join(dir, 'a.kn5'), eye: from, dark: 'no' }); assert.deepEqual(far.at('eye1', 20, 10), own.at('eye1', 20, 10));
 });
+
+test('what the track\'s own script stands from a list is drawn where the list has it, by the checkout\'s plan', async () => {
+  const d = path.join(base, 'stood'), put = (f, t) => { fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true }); fs.writeFileSync(path.join(d, f), t); };
+  fs.mkdirSync(path.join(co, 'src/export'), { recursive: true }); fs.writeFileSync(path.join(co, 'src/export/worldlaid.js'), `exports.partsOf = () => [{ name: 'left' }]; exports.planOf = (p, i, rows) => ({ groups: [{ at: [0, 0, 0], gate: 0 }], meshes: [{ group: 0, at: [0, 0, 0], lo: 0, hi: 50, side: 0, paint: 0, points: 8, corners: 12, runs: [[0, 0], [0, 1]] }] });`);
+  put('a.kn5', kn5); put('models.ini', '[MODEL_0]\r\nFILE=a.kn5\r\n'); put('extension/shapes/shapes.kn5', kn5); put('shapes.json', JSON.stringify({ columns: 'x y z a b c d sx sy sz sky u v'.split(' ') })); put('shapes.bin', f32(0, 0, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 5, 30, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0));
+  const share = async (eye) => { const r = await go({ kn5: d, eye, dark: 'no' }); return +((/m (\d+\.\d)%/.exec(r.said) || [0, 0])[1]); };
+  assert.ok(await share('2,1,22 to 2,1,30') > 2, 'a wall at the first place'); assert.ok(await share('2,6,22 to 2,6,30') > 2, 'one at the second'); assert.equal(await share('2,1,-52 to 2,1,-60'), 0); assert.ok(await share('22,1,24 to 22,1,30') < 1);
+});

@@ -10,7 +10,7 @@
   ],
   "inputs": {
     "kn5": {
-      "what": "the file, or a track folder: then every model its models.ini names is drawn together",
+      "what": "the file, or a track folder: then every model its models.ini names is drawn together, and what its own script stands from a list of shapes (extension/shapes)",
       "required": true,
       "like": "folder"
     },

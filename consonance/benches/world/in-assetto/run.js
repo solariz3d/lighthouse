@@ -9,12 +9,12 @@ const programOf = (v) => { if (!NAMED.test(v)) throw V.refuse('program is a bare
 const point = (p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
 
 /** what is wrong with one step of a stop with acts, or null */
-const ACTS = ['wait', 'key', 'put', 'fuel', 'read', 'picture'], bare = (v) => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v), nose = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && Math.abs(Math.hypot(...v) - 1) < 0.01;
+const ACTS = ['wait', 'key', 'put', 'fuel', 'read', 'picture', 'again'], bare = (v) => typeof v === 'string' && /^[a-z0-9-]{1,40}$/.test(v), nose = (v) => Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && Math.abs(Math.hypot(...v) - 1) < 0.01;
 function actWrong(a) {
   const is = a && typeof a === 'object' ? ACTS.filter((k) => a[k] !== undefined) : []; if (is.length !== 1) return 'a step is one of ' + ACTS.join(', ');
   const [k] = is, v = a[k], more = Object.keys(a).filter((q) => q !== k && !(q === 'nose' && (k === 'put' || k === 'read')) && !(q === 'at' && k === 'read')); if (more.length) return 'not known beside ' + k + ': ' + more.join(', ');
   if (k === 'wait') return v > 0 && v <= 60 ? null : 'wait is seconds, 60 at most'; if (k === 'key') return typeof v === 'string' && /^[A-Za-z0-9]{1,20}$/.test(v) ? null : 'key is a name of the kit\'s ui.KeyIndex, as M, Left or Return';
-  if (k === 'fuel') return v > 0 && v <= 500 ? null : 'fuel is litres'; if (k === 'put') return point(v) && nose(a.nose) ? null : 'put is three numbers, with nose, the way it looks: x and z, one long';
+  if (k === 'again') return typeof v === 'string' && /^extension\/[a-z0-9_/]+\.lua$/.test(v) ? null : 'again is a script of the track, as extension/places.lua'; if (k === 'fuel') return v > 0 && v <= 500 ? null : 'fuel is litres'; if (k === 'put') return point(v) && nose(a.nose) ? null : 'put is three numbers, with nose, the way it looks: x and z, one long';
   if (!bare(v)) return k + ' is a name of small letters, digits and -'; if (a.at !== undefined && !point(a.at)) return 'at is three numbers'; return a.nose === undefined || nose(a.nose) ? null : 'nose is x and z, one long';
 }
 
@@ -37,7 +37,7 @@ function findGame() {
 /** a day of the year for the game's calendar, or none: then the game takes its own */
 const dateOf = (v) => { if (!v) return null; if (!/^\d{4}-\d\d-\d\d$/.test(v) || !Number.isFinite(Date.parse(v + 'T00:00:00Z'))) throw V.refuse('date is written 2026-12-21; got ' + v); return v; };
 /** the settings of one visit, looked through */
-const specOf = (i) => ({ track: path.resolve(i.track), stops: atHour(stopsOf(i.stops), number(i.hour, 'hour', 0, 24)), hour: number(i.hour, 'hour', 0, 24), car: i.car, skin: i.skin, skinFrom: i['skin-from'] ? (V.skinOf(path.resolve(i['skin-from'])), path.resolve(i['skin-from'])) : null, weather: i.weather, style: i.style ? (V.styleOf(path.resolve(i.style)), path.resolve(i.style)) : null, filter: i.filter || null, date: dateOf(i.date), far: number(i.far, 'far', 100, 100000), settle: number(i.settle, 'settle', 0, 60), watch: number(i.watch, 'watch', 0.1, 60), loadLimit: number(i['load-limit'], 'load-limit', 1, 1800), tourLimit: number(i['tour-limit'], 'tour-limit', 21, 1800), twice: yes(i.twice, 'twice') });
+const specOf = (i) => ({ track: path.resolve(i.track), stops: atHour(stopsOf(i.stops), number(i.hour, 'hour', 0, 24)), hour: number(i.hour, 'hour', 0, 24), car: i.car, skin: i.skin, skinFrom: i['skin-from'] ? (V.skinOf(path.resolve(i['skin-from'])), path.resolve(i['skin-from'])) : null, weather: i.weather, wind: number(i.wind, 'wind', 0, 40), style: i.style ? (V.styleOf(path.resolve(i.style)), path.resolve(i.style)) : null, filter: i.filter || null, date: dateOf(i.date), far: number(i.far, 'far', 100, 100000), settle: number(i.settle, 'settle', 0, 60), watch: number(i.watch, 'watch', 0.1, 60), loadLimit: number(i['load-limit'], 'load-limit', 1, 1800), tourLimit: number(i['tour-limit'], 'tour-limit', 21, 1800), twice: yes(i.twice, 'twice') });
 async function run({ inputs: i, out, log }) {
   const visits = i.visits || path.join(scratch.scratchRoot(), 'in-assetto-visits'); fs.mkdirSync(visits, { recursive: true });   // not in the station: a reset would clear the copies of his files
   if (yes(i['put-back'], 'put-back')) return (await V.endEarlier(visits, log)) ? 0 : 1;
@@ -46,7 +46,7 @@ async function run({ inputs: i, out, log }) {
   const limit = number(i['visit-limit'], 'visit-limit', 1, L.MOST_MIN) * 60, sheet = i.sheet + '.html'; if (!/^[a-z0-9-]+$/.test(i.sheet)) throw V.refuse('sheet is a bare name, of small letters, digits and -; got ' + i.sheet); let parts = null;
   if (i.list) { if (yes(i['keep-track'], 'keep-track')) throw V.refuse('keep-track is for one folder, not for a list'); parts = L.partsOf(i.list, (p) => specOf({ ...i, ...p })); log(L.planOf(parts, limit).join('\n')); if (i.open === 'plan') return parts.every((p) => p.spec) && L.totalOf(parts).most <= limit ? 0 : 1; }
   else if (i.open === 'plan') throw V.refuse('open plan is for a list');
-  const place = { game: i.game || findGame(), exe: programOf(i.program), docs: i.documents || path.join(os.homedir(), 'Documents', 'Assetto Corsa'), visits, open: i.open === 'yes', keepTrack: yes(i['keep-track'], 'keep-track'), steam: yes(i.steam, 'steam'), log };
+  const place = { game: i.game || findGame(), exe: programOf(i.program), docs: i.documents || path.join(os.homedir(), 'Documents', 'Assetto Corsa'), visits, open: i.open === 'yes', keepTrack: yes(i['keep-track'], 'keep-track'), steam: yes(i.steam, 'steam'), tries: number(i.tries, 'tries', 1, 3), stopFile: i['stop-file'] ? path.resolve(i['stop-file']) : null, log };
   const one = async (spec, folder, more = {}) => {
     const r = await V.visit({ ...spec, ...place, ...more }), logs = {}; for (const f of ['errors.txt', 'custom_shaders_patch.log', 'log.txt']) { const p = path.join(r.dir, 'logs', f); if (fs.existsSync(p)) logs[f] = fs.readFileSync(p, 'latin1'); }
     const text = linesOf(r, logs).join('\n'); log('\n' + text); fs.writeFileSync(path.join(folder, 'visit.txt'), text + '\n'); fs.writeFileSync(path.join(folder, 'visit.json'), JSON.stringify(r, null, 1)); fs.cpSync(path.join(r.dir, 'out'), path.join(folder, 'pictures'), { recursive: true, force: true });

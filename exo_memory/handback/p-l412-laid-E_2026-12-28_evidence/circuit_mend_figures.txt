@@ -1,0 +1,37 @@
+write ended 0
+    0.8   0.157      5 1d SHAPE_0039 circuit-case-case+circuit-case-case_far 0-60:2227 60-120:616 120-1440:11 off 1.71 hit
+61 shapes, 8791 copies: 438 MB written out, 8.7 once; shapes.kn5 116.8, the other files 597.8; stayed {"is too small for a draw of its own":{"mb":0.586,"most":{"circuit_pits: circuit-crowd-fence-paint-list":0.179,"circuit_needle: needle-parapet-concrete":0.102,"circuit_pits: circuit-pit-bay-gloss-list":0.09,"circuit_pits: circuit-pit-vent-paint-list":0.079,"circuit_pits: circuit-grid-slot-paint-list":0.057,"circuit_view: circuit-view-guide-paint-list":0.024,"circuit_view: circuit-view-truss-plain-concrete":0.021,"circuit_pits: circuit-sail-paint-list":0.02}},"would save too little":{"mb":14.615,"most":{"circuit: circuit-marshal-post-hut":2.444,"circuit_pits: circuit-box_bay-box_bay":1.558,"circuit_pits: circuit-stand-truss-paint-list":1.065,"circuit_pits: circuit-food-table-plain-timber":0.61,"circuit_pits: circuit-crate-crate":0.59,"circuit_pits: circuit-stand-flood-kit-glow":0.542,"cir
+213 s: done, at most 10.7 GB
+laid in: shapes.lua, shapes/shapes.kn5, shapes/shapes.list; 8791 copies in 880 meshes
+{"old_rows":1973,"found_the_same":1943,"with_a_climb_now":0,"not_found":{"circuit-rail-zinc":30},"new_rows":8791,"climbing":{"circuit-tyrepack-tyrepack+circuit-tyrepack-tyrepack_far":797,"circuit-rail-zinc":5749,"circuit-wallblock-wallblock":176}}
+holes ended 0
+{"packs":799,"shapes":["SHAPE_0000:763 185.391 MB, off 1.29 mm","SHAPE_0040:3 0.73 MB, off 1.49 mm","SHAPE_0041:3 0.73 MB, off 2.61 mm","SHAPE_0042:3 0.73 MB, off 1.69 mm","SHAPE_0043:3 0.73 MB, off 2.5 mm","SHAPE_0044:3 0.73 MB, off 2.41 mm","SHAPE_0045:3 0.73 MB, off 0.5 mm","SHAPE_0046:3 0.73 MB, off 0.5 mm","SHAPE_0047:3 0.73 MB, off 2.42 mm","SHAPE_0048:3 0.73 MB, off 1.47 mm","SHAPE_0049:3 0.73 MB, off 1.96 mm","SHAPE_0050:3 0.73 MB, off 2.5 mm","SHAPE_0051:3 0.73 MB, off 2.25 mm"],"old":3228967,"now":3228964,"lost":5,"extra":2,"twice":0,"bent":0,"farthest_mm":0.69,"m2":{"gone":0.003,"came":0.008,"wide":{"gone":0,"came":0}},"first":[[-1307,27,-6537],[-1309,27,-6535],[-1309,27,-6535],[-1307,27,-6537]]}
+put back ended 1
+place_circuit.kn5: 519836 near; 154084 in the new file, 365581 found among the copies, 171 without a fellow
+place_circuit_bridge.kn5: 2457 near; 2457 in the new file, 0 found among the copies, 0 without a fellow
+place_circuit_needle.kn5: 24700 near; 24700 in the new file, 0 found among the copies, 0 without a fellow
+place_circuit_pits.kn5: 296725 near; 241549 in the new file, 54844 found among the copies, 332 without a fellow
+place_circuit_view.kn5: 24821 near; 24821 in the new file, 0 found among the copies, 0 without a fellow
+made.kn5: 13784608 near; 3327356 in the new file, 3470518 found among the copies, 0 without a fellow
+edges of cuts: place_circuit.kn5: 0.083 m2 gone, 0 m2 more, of it wider than a hand 0 and 0; first at -2467 5 -5859; -2467 5 -5859; -2467 5 -5859
+edges of cuts: place_circuit_pits.kn5: 0.118 m2 gone, 0 m2 more, of it wider than a hand 0 and 0; first at -1868 5 -6001; -1868 6 -6001; -1871 8 -6000
+RED: place_circuit: 0 m2 gone, 2.483 m2 more, of it wider than a hand 0 and 1.633; first at -2976 11 -5422; -2976 11 -5422; -2976 11 -5422
+edges of cuts: place_circuit_pits: 0 m2 gone, 5.671 m2 more, of it wider than a hand 0 and 0; first at -2048 11 -5971; -2048 11 -5971; -2048 11 -5971
+place_circuit.kn5, place_circuit_bridge.kn5, place_circuit_needle.kn5, place_circuit_pits.kn5, place_circuit_view.kn5: 8900 copies laid out by the list; near, 14653147 triangles were, 7666331 are: 7665910 the same, 503 nowhere, 398 where none was, 9 twice; of those with no fellow, faces only divided another way left out: 0.201 m2 gone, 8.154 m2 more, of it wider than a hand 0 and 1.633; twice 0 m2; farthest off 4.95 
+results: C:\Users\zackn\AppData\Local\Temp\benches\kn5-weight\E\out\2026-12-28T11-20-41-494Z
+799 packs, steepest 0.663
+climb:-2328.73,6.44,-6331.76 to -2318.89,10.44,-6324.00;flat:-1214.02,16.12,-6018.23 to -1201.61,15.59,-6016.45
+old 0
+climb: made_spans 15.0%, look_painted 0.5%, made_gear 0.2%, made_pits 0.2%, made_rigs 0.1%, look_gravel 0.1%, look_lap 0.1%, made_haul 0.0%, made_cars 0.0%, look_concrete 0.0%, made_stop 0.0%, made_terrace_bare 0.0%, made_vault_bare 0.0%, made_small_bare 0.0%
+flat: made_spans 15.8%, look_painted 0.0%
+new 0
+place_circuit.kn5, made.kn5; no soft dark; and what its script stands from the list of shapes
+climb: made_spans 15.0%, look_painted 0.6%, made_gear 0.2%, made_pits 0.2%, made_rigs 0.1%, look_gravel 0.1%, look_lap 0.1%, look_concrete 0.0%, made_haul 0.0%, made_cars 0.0%, made_stop 0.0%, look_glow 0.0%, made_small_bare 0.0%
+flat: made_spans 15.8%, look_painted 0.0%
+climb average:37.034110
+flat average:61.128263
+count ended 0
+SHAPE_0048 3 0-60:2065t 2456p 60-120:399t 616p 120-900:28t 57p 900-1840:2065t 2456p
+SHAPE_0049 3 0-60:2065t 2456p 60-120:399t 616p 120-900:28t 57p 900-1840:2065t 2456p
+SHAPE_0050 3 0-60:2065t 2456p 60-120:399t 616p 120-900:28t 57p 900-1840:2065t 2456p
+SHAPE_0051 3 0-60:2065t 2456p 60-120:399t 616p 120-900:28t 57p 900-1840:2065t 2456p

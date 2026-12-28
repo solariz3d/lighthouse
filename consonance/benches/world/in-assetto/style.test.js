@@ -28,3 +28,6 @@ test('half a style is refused', async () => { const m = world(); await assert.re
 test('the day is written for the game, and only where one is said', () => {
   const race = { track: 't', car: 'c', skin: 's', weather: 'w' }; assert.match(raceIni({ ...race, date: '2024-04-02' }), /__CM_DATE=1712016000\r\n/); assert.doesNotMatch(raceIni(race), /__CM_DATE/);
 });
+test('the wind is written for the game, and is none where none is said', () => {
+  const race = { track: 't', car: 'c', skin: 's', weather: 'w' }; assert.match(raceIni({ ...race, wind: 20 }), /SPEED_KMH_MIN=20\r\nSPEED_KMH_MAX=20\r\n/); assert.match(raceIni(race), /SPEED_KMH_MIN=0\r\nSPEED_KMH_MAX=0\r\n/);
+});

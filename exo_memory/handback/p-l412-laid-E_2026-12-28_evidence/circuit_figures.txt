@@ -1,0 +1,18 @@
+225 s: done, at most 10.7 GB
+laid in: shapes.lua, shapes/shapes.kn5, shapes/shapes.list; 7735 copies in 644 meshes
+{"old_rows":1973,"found_the_same":1943,"with_a_climb_now":0,"not_found":{"circuit-rail-zinc":30},"new_rows":7735,"climbing":{"circuit-rail-zinc":5733,"circuit-tyrepack-tyrepack+circuit-tyrepack-tyrepack_far":21}}
+holes ended 0
+{"packs":21,"shapes":["SHAPE_0040:3 0.73 MB, off 0.5 mm","SHAPE_0041:3 0.73 MB, off 0.5 mm","SHAPE_0042:3 0.729 MB, off 0.47 mm","SHAPE_0043:3 0.729 MB, off 0.48 mm","SHAPE_0044:3 0.729 MB, off 0.6 mm","SHAPE_0045:3 0.729 MB, off 0.48 mm","SHAPE_0046:3 0.729 MB, off 0.49 mm"],"old":759411,"now":759411,"lost":0,"extra":0,"twice":0,"bent":0,"farthest_mm":0.69,"m2":{"gone":0,"came":0,"wide":{"gone":0,"came":0}},"first":[]}
+put back ended 0
+place_circuit.kn5: 519836 near; 155462 in the new file, 364203 found among the copies, 171 without a fellow
+place_circuit_bridge.kn5: 2457 near; 2457 in the new file, 0 found among the copies, 0 without a fellow
+place_circuit_needle.kn5: 24700 near; 24700 in the new file, 0 found among the copies, 0 without a fellow
+place_circuit_pits.kn5: 296725 near; 244357 in the new file, 52036 found among the copies, 332 without a fellow
+place_circuit_view.kn5: 24821 near; 24821 in the new file, 0 found among the copies, 0 without a fellow
+made.kn5: 13784608 near; 5029470 in the new file, 1768419 found among the copies, 0 without a fellow
+edges of cuts: place_circuit.kn5: 0.083 m2 gone, 0 m2 more, of it wider than a hand 0 and 0; first at -2467 5 -5859; -2467 5 -5859; -2467 5 -5859
+edges of cuts: place_circuit_pits.kn5: 0.118 m2 gone, 0 m2 more, of it wider than a hand 0 and 0; first at -1868 5 -6001; -1868 6 -6001; -1871 8 -6000
+edges of cuts: place_circuit: 0 m2 gone, 0.008 m2 more, of it wider than a hand 0 and 0; first at -2976 11 -5422; -2976 11 -5422; -2976 11 -5422
+edges of cuts: place_circuit_pits: 0 m2 gone, 5.671 m2 more, of it wider than a hand 0 and 0; first at -2048 11 -5971; -2048 11 -5971; -2048 11 -5971
+place_circuit.kn5, place_circuit_bridge.kn5, place_circuit_needle.kn5, place_circuit_pits.kn5, place_circuit_view.kn5: 7784 copies laid out by the list; near, 14653147 triangles were, 7666342 are: 7665925 the same, 503 nowhere, 394 where none was, 9 twice; of those with no fellow, faces only divided another way left out: 0.201 m2 gone, 5.679 m2 more, of it wider than a hand 0 and 0; twice 0 m2; farthest off 4.95 mm; 
+21 packs; mean drawn round a pack: written out 421 meshes, 2.91M triangles (most 3.74); from the list 462 meshes, 2.84M (most 3.71); points made at loading 5.2M in 644

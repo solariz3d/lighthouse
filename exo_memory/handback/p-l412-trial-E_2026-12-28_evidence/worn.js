@@ -1,0 +1,2 @@
+const fs=require('fs'),{readScene}=require('./kn5read.js');const all=(d)=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?all(d+'/'+e.name):[d+'/'+e.name]);
+const d='try/t180b_stand_trial';for(const f of all(d).filter(f=>/kn5$/.test(f)&&fs.statSync(f).size<6e6)){const s=readScene(f);const w=new Set(s.materials.flatMap(m=>m.samplers.map(q=>q.texture)));console.log(f.slice(d.length+1),'|',s.meshes.slice(0,8).map(m=>m.name+' '+m.lodIn+'-'+m.lodOut).join(', '),'|',s.textures.map(t=>t.name+(w.has(t.name)?'':' (WORN BY NOTHING)')).join(', '))}

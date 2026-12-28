@@ -1,0 +1,54 @@
+=== all
+the track is in the game (0.11 GB)
+the game is open (33996)
+the first picture stood after 13.0 s
+30 s: on the tour
+60 s: on the tour
+90 s: on the tour
+121 s: on the tour
+151 s: on the tour
+181 s: on the tour
+211 s: on the tour
+241 s: on the tour
+the visit: whole
+put back: 17 files restored, 69 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_stand_trial: 0.11 GB
+the tour was gone through
+loading: 13.0 s from the start to the first picture
+the most memory: 4.8 GB for the game, 3.7 GB on the card with every other program's; the machine had 13.2 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 15:00, day 361 of the year; its light comes from 0.67, -0.74, 0.00
+
+stop                      frames/s   ms: mean     95     99  worst   busiest thread %  all threads %  card %  the limit   picture
+set-card                        99       10.1   10.8   11.4   12.7                97            139     100  card        taken
+nothing-cpu                    117        8.6   10.8   12.7   13.2                97            124      26  processor   taken
+nothing-card                    97       10.3   11.6   14.2   16.5                91            118      99  card        taken
+written-plant-10000-cpu        127        7.8    8.4    9.0   32.8                99            131      34  processor   taken
+written-plant-10000-card        91       11.0   12.4   13.0   13.6                99            142      99  card        taken
+ini-plant-10000-cpu             67       14.9   17.4   19.1   20.2                98            121      26  processor   taken
+ini-plant-10000-card            86       11.7   13.5   14.8   16.5                93            209      96  card        taken
+ini-pump-3000-cpu              105        9.5   10.5   11.0   12.4                97            118      37  processor   taken
+ini-pump-3000-card              83       12.0   13.6   14.2   14.5                95            182      99  card        taken
+nodes-plant-10000-cpu           73       13.6   16.2   19.2   20.4                94            124      26  processor   taken
+row-written-assign-whole       238        4.2    4.5    4.7    5.0                61            101      47  neither     taken
+row-unique-late-named          237        4.2    4.4    4.8    9.7                77            198      48  neither     taken
+row-set-file-pic               237        4.2    4.4    4.6   13.7                66            143      44  neither     taken
+row-altered-altered-assign-static       238        4.2    4.4    4.7    5.2                68            204      45  neither     taken
+sized                          237        4.2    4.5    4.9    5.5                70            189      41  neither     taken
+wind                           238        4.2    4.5    4.9    5.6                62            165      41  neither     taken
+four-from-15                   238        4.2    4.4    4.6    7.8                67            141      42  neither     taken
+four-from-60                   238        4.2    4.5    4.7    5.2                66            284      41  neither     taken
+made-whole-plant-10000-cpu       126        7.9    9.8   11.8   13.1                99            126      26  processor   taken
+made-whole-plant-10000-card       109        9.2   10.3   11.0   21.5                97            118      99  card        taken
+made-set-plant-10000-cpu       123        8.2   11.0   12.2   12.5                98            127      27  processor   taken
+made-set-plant-10000-card       107        9.3   10.5   10.9   11.2                99            148      99  card        taken
+made-file-plant-10000-cpu       124        8.1   11.2   12.5   13.3                96            121      27  processor   taken
+made-file-plant-10000-card       107        9.3   10.5   10.8   12.5                99            139      99  card        taken
+made-altered-plant-10000-cpu       120        8.3   11.5   12.4   13.3                99            134      31  processor   taken
+made-altered-plant-10000-card       101        9.9   11.4   11.7   23.2                96            145      97  card        taken
+wild-file-wild-cpu             121        8.3   10.2   12.8   13.3                97            139      26  processor   taken
+wild-file-wild-card            110        9.1   10.2   10.6   29.3                97            144      99  card        taken
+written-plant-10000-cpu-late       125        8.0    9.4   12.5   24.4                97            119      27  processor   taken
+nothing-cpu-late               127        7.9    9.7   11.8   12.9                98            118      25  processor   taken
+nothing-card-late              114        8.8    9.9   10.3   10.5                99            118      98  card        taken

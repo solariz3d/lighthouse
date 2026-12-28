@@ -1,0 +1,95 @@
+holds   real-real_bush: 3078240 corners made, 3078240 written, 0 more than 5 cm from any, the middle 0.00 thousandths apart
+holds   real-real_pump: 2937600 corners made, 2937600 written, 0 more than 5 cm from any, the middle 0.29 thousandths apart
+  t180b_stand_trial: the first start: a node that is to be kept stands
+  t180b_stand_trial: row N S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: the row stands, 0.3 ms; ones left of an earlier start: 0
+  t180b_stand_trial: ready, 0.3 ms after its start
+  t180b_stand_trial: ffi.cast is not to be had: [string "-- the stand trial: one shape many times, a w..."]:13: attempt to index a nil value (global 'ffi')
+  t180b_stand_trial: real real_bush: 2915 of 2915 copies, 34 of 34 squares, 136 meshes, 1020250 points, 1026080 triangles in 3.1 ms: 0.0 the file, 0.0 its points and the list, 1.4 handed to the game, 1.7 the rest
+  t180b_stand_trial: real real_pump: 300 of 300 copies, 30 of 30 squares, 60 meshes, 1076700 points, 979200 triangles in 1.5 ms: 0.0 the file, 0.0 its points and the list, 0.6 handed to the game, 0.9 the rest
+holds   nothing failed in the script
+        6 of 270 squares were made
+holds   real-wild: 3376170 corners made, 3376170 written, 0 more than 5 cm from any, the middle 0.01 thousandths apart
+  t180b_stand_trial: the first start: a node that is to be kept stands
+  t180b_stand_trial: row N S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: the row stands, 0.3 ms; ones left of an earlier start: 0
+  t180b_stand_trial: ready, 0.3 ms after its start
+  t180b_stand_trial: ffi.cast is not to be had: [string "-- the stand trial: one shape many times, a w..."]:13: attempt to index a nil value (global 'ffi')
+  t180b_stand_trial: real wild: 4260 of 23920 copies, 6 of 270 squares, 38 meshes, 1125239 points, 1125390 triangles in 0.9 ms: 0.0 the file, 0.0 its points and the list, 0.4 handed to the game, 0.5 the rest; STOPPED, its time was over
+holds   nothing failed in the script
+holds   nodes-pump-300: 300 stand, 300 in the list, 0 not where it says
+holds   made-pump-300: 2565000 corners made, 2565000 written, 0 of them more than 5 cm from any written one, the middle 0.00 thousandths apart
+holds   nodes-pump-3000: 3000 stand, 3000 in the list, 0 not where it says
+  t180b_stand_trial: the first start: a node that is to be kept stands
+  t180b_stand_trial: row N S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: the row stands, 0.3 ms; ones left of an earlier start: 0
+  t180b_stand_trial: ready, 0.3 ms after its start
+  t180b_stand_trial: written pump_300: 54 meshes shown
+  t180b_stand_trial: ini pump_300: 1 meshes shown
+  t180b_stand_trial: ffi.cast is not to be had: [string "-- the stand trial: one shape many times, a w..."]:13: attempt to index a nil value (global 'ffi')
+  t180b_stand_trial: nodes of pump_300: 300 stood in 6.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: made of pump_300: 54 meshes, 1068600 points, 855000 triangles in 1.1 ms: 0.0 the shape, 0.0 the list, 0.5 handed to the game, 0.5 the rest
+  t180b_stand_trial: nodes of pump_3000: 3000 stood in 60.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+holds   nothing failed in the script
+holds   nodes-plant-1000: 1000 stand, 1000 in the list, 0 not where it says
+holds   made-plant-1000: 240000 corners made, 240000 written, 0 of them more than 5 cm from any written one, the middle 0.00 thousandths apart
+holds   nodes-plant-10000: 10000 stand, 10000 in the list, 0 not where it says
+holds   spheres-plant-10000: 10000 stand, 10000 in the list, 0 not where it says
+holds   made-plant-10000: 2400000 corners made, 2400000 written, 0 of them more than 5 cm from any written one, the middle 0.00 thousandths apart
+  t180b_stand_trial: the first start: a node that is to be kept stands
+  t180b_stand_trial: row N S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: the row stands, 0.3 ms; ones left of an earlier start: 0
+  t180b_stand_trial: ready, 0.3 ms after its start
+  t180b_stand_trial: written plant_1000: 32 meshes shown
+  t180b_stand_trial: ini plant_1000: 1 meshes shown
+  t180b_stand_trial: ffi.cast is not to be had: [string "-- the stand trial: one shape many times, a w..."]:13: attempt to index a nil value (global 'ffi')
+  t180b_stand_trial: nodes of plant_1000: 1000 stood in 20.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: made of plant_1000: 32 meshes, 60000 points, 80000 triangles in 0.7 ms: 0.0 the shape, 0.0 the list, 0.3 handed to the game, 0.3 the rest
+  t180b_stand_trial: written plant_10000: 34 meshes shown
+  t180b_stand_trial: nodes of plant_10000: 10000 stood in 200.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: balls of plant_10000: 10000 stood in 200.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: made of plant_10000: 34 meshes, 600000 points, 800000 triangles in 0.7 ms: 0.0 the shape, 0.0 the list, 0.3 handed to the game, 0.4 the rest
+holds   nothing failed in the script
+holds   nodes-plant-1000: 1000 stand, 1000 in the list, 0 not where it says
+holds   made-plant-1000: 240000 corners made, 240000 written, 0 of them more than 5 cm from any written one, the middle 0.00 thousandths apart
+holds   nodes-plant-10000: 10000 stand, 10000 in the list, 0 not where it says
+holds   spheres-plant-10000: 10000 stand, 10000 in the list, 0 not where it says
+holds   made-plant-10000: 2400000 corners made, 2400000 written, 0 of them more than 5 cm from any written one, the middle 0.00 thousandths apart
+  t180b_stand_trial: the first start: a node that is to be kept stands
+  t180b_stand_trial: row N S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row N S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PUMP: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_PLANT: 0 found, casts shade true, material m, shader s
+  t180b_stand_trial: row NS S_DARK: 1 found, casts shade true, material m, shader s
+  t180b_stand_trial: the row stands, 0.3 ms; ones left of an earlier start: 0
+  t180b_stand_trial: ready, 0.3 ms after its start
+  t180b_stand_trial: written plant_1000: 32 meshes shown
+  t180b_stand_trial: ffi.cast is not to be had: [string "-- the stand trial: one shape many times, a w..."]:13: attempt to index a nil value (global 'ffi')
+  t180b_stand_trial: nodes of plant_1000: 1000 stood in 20.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: made of plant_1000: 32 meshes, 60000 points, 80000 triangles in 0.7 ms: 0.0 the shape, 0.0 the list, 0.3 handed to the game, 0.3 the rest
+  t180b_stand_trial: written plant_10000: 34 meshes shown
+  t180b_stand_trial: nodes of plant_10000: 10000 stood in 200.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: balls of plant_10000: 10000 stood in 200.0 ms; the first 0.01 ms, the slowest after it 0.01 ms
+  t180b_stand_trial: made of plant_10000: 34 meshes, 600000 points, 800000 triangles in 0.7 ms: 0.0 the shape, 0.0 the list, 0.3 handed to the game, 0.4 the rest
+holds   nothing failed in the script

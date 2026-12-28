@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
 const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
-const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'skin-from', 'weather', 'style', 'filter', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
+const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'skin-from', 'weather', 'wind', 'style', 'filter', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const lengthOf = (w) => w.reduce((n, p, i) => (i ? n + Math.hypot(...p.map((v, k) => v - w[i - 1][k])) : 0), 0);
@@ -41,7 +41,7 @@ function planOf(parts, limit) {
     `the whole visit: ${min(t.least)} and the ${t.loads} loadings, which nobody has timed yet; at the very most ${min(t.most)}` + (t.most > limit ? `: MORE THAN THE ${min(limit)} THE VISIT MAY TAKE, it would be refused` : '')];
 }
 /** how a part went, in one word for the table */
-const STATE = { whole: 'gone through', hang: 'hung', closed: 'crashed', byhand: 'closed by hand', stopped: 'too slow', late: 'out of time', quick: 'ended at once' };
+const STATE = { whole: 'gone through', hang: 'hung', closed: 'crashed', byhand: 'closed by hand', stopped: 'too slow', late: 'out of time', quick: 'ended at once', off: 'called off' };
 
 /** goes through the parts. `one(spec, folder, more)` is a single visit: { r, ok, telling }. After each part the sheet is written anew, so a visit that is stopped leaves what it had */
 async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
@@ -53,7 +53,7 @@ async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {
     if (halt) { p.state = 'not opened'; p.why = halt; continue; } if (before && (before.opened || before.state === 'not needed')) { p.state = 'not needed'; p.why = before.opened ? before.name + ' opened' : before.why; log(`\n${p.name}: not needed, ${p.why}`); write(); continue; }
     log(`\n=== ${p.name}`); const folder = path.join(out, p.name); fs.mkdirSync(folder, { recursive: true });
     try { const { r, ok, telling } = await one(p.spec, folder, { deadline: end }), run = r.runs[r.runs.length - 1]; p.state = run ? STATE[run.how] : 'gone through without the game'; p.ok = ok; p.telling = telling; p.opened = !!run && run.load !== null; p.run = run || null; p.first = r.first || null; p.back = r.back;
-      if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && /^the car was not held/.test(run.tour?.why || '')) { halt = run.tour.why; p.ok = false; p.why = halt; } else if (run && run.how === 'late') halt = 'the visit\'s time was over'; else if (p === parts.find((x) => x.spec) && run && run.how !== 'whole' && !parts.some((x) => x.unless === p.name)) halt = 'the first part failed'; }
+      if (!r.back.ok) halt = 'after ' + p.name + ' not every file was back'; else if (run && run.how === 'byhand') halt = 'the game was closed by hand'; else if (run && /^the car was not held/.test(run.tour?.why || '')) { halt = run.tour.why; p.ok = false; p.why = halt; } else if (run && run.how === 'off') halt = 'the visit was called off'; else if (run && run.how === 'late') halt = 'the visit\'s time was over'; else if (p === parts.find((x) => x.spec) && run && run.how !== 'whole' && !parts.some((x) => x.unless === p.name)) halt = 'the first part failed'; }
     catch (e) { p.state = 'not opened'; p.why = e.message; p.back = e.back || null; p.ok = false; log(p.name + ': ' + e.message); if (e.all) halt = e.message; else if (e.back && !e.back.ok) halt = 'after ' + p.name + ' not every file was back'; }
     write();
   }

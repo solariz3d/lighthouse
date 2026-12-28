@@ -1,0 +1,41 @@
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 (stand-in) Steam started
+02:28:12 Steam is signed in, 2 s
+02:28:13 (stand-in) the game was opened once
+02:28:13 his settings: 2 differed and were put back from the copy: b.ini, race.ini; all as before now
+02:28:13 (stand-in) Steam shut down
+02:28:13 Steam, which was started here, is closed
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 (stand-in) Steam started
+02:28:12 Steam is signed in, 2 s
+02:28:13 (stand-in) the game was opened once
+02:28:13 his settings: all 2 the same as before
+02:28:13 Steam stays: he has opened its window or a game
+02:28:10 free memory inside the hold: 7 GB
+02:28:10 STOP: under 10 GB
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 Steam runs already; it is his, and stays
+02:28:10 (stand-in) the game was opened once
+02:28:10 his settings: all 2 the same as before
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 (stand-in) Steam started
+02:28:16 STOP: Steam was not signed in after 6 s
+02:28:16 (stand-in) Steam shut down
+02:28:16 Steam, which was started here, is closed
+02:28:09 STOP: he said no: C:/consonance-scratch/e-l412-out/dry_no/STOP
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 (stand-in) Steam started
+02:28:12 Steam is signed in, 2 s
+02:28:13 (stand-in) the game was opened once
+02:28:13 his settings: all 2 the same as before
+02:28:13 (stand-in) Steam shut down
+02:28:13 Steam, which was started here, is closed
+02:28:10 free memory inside the hold: 12 GB
+02:28:10 his settings copied: 2 files
+02:28:10 (stand-in) Steam started
+02:28:11 STOP: Steam shows a window; it is left as it is

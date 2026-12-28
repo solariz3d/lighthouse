@@ -1,0 +1,4 @@
+// rows of the new list that the last run's list has not: by shape
+const fs=require('fs'),L='C:/consonance-scratch/e-l412-out/laid/',open=(d)=>{const j=JSON.parse(fs.readFileSync(L+d+'/shapes.json')),b=fs.readFileSync(L+d+'/shapes.bin'),N=j.columns.length;return j.shapes.map(s=>({s,rows:Array.from({length:s.copies},(_,i)=>Array.from({length:N},(_,k)=>b.readFloatLE(4*(N*(s.first+i)+k))))}))};
+const key=(s,r)=>s.what.join('+')+'|'+r.slice(0,11).map(v=>v.toFixed(4)).join(),was=new Set(open('circuit_before').flatMap(({s,rows})=>rows.map(r=>key(s,r))));
+for(const {s,rows} of open('circuit')){const n=rows.filter(r=>!was.has(key(s,r)));if(n.length)console.log(s.name,s.what.join('+'),Object.keys(s.files).join(),'copies',s.copies,'new',n.length,'off',s.off_mm,'cut_as_the_first',s.cut_as_the_first,'e.g.',n.slice(0,2).map(r=>r.map(v=>+v.toFixed(3)).join(' ')).join(' ; '))}

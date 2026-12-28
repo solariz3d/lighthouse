@@ -1,0 +1,1 @@
+{ "parts": [ { "name": "all", "track": "try/t180b_stand_trial", "stops": "try/stops.json", "hour": 15, "wind": 20, "settle": 3, "watch": 4, "load-limit": 180 } ] }
