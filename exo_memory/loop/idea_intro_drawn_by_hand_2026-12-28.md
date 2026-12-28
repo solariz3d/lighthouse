@@ -86,3 +86,9 @@ HIS: "wait, add ALL THE T-180S, START WITH THE PROTOS, THEN ALL OF THE T-180S CO
 HIS: "i am waiting for ur sim shit to be done"
 - In work: `Z:/consonance/smoke-1228/big17` (208 cells along, seventeen cars, 270 frames at 60 a second), the film rendered behind it (`big17/film`, every second frame). Harmonia asked on the board to hold her timings until it is over.
 - **Sound, made:** `sound/mix.cjs` -> `sound/full.wav`, `slow.wav`: all seventeen banks read by the hub's own code, engine and turbine apart, each heard late by its distance, so the Doppler is the paths' own; seen in the spectrogram, heard by nobody yet. The sounds are the makers' work: this machine only.
+
+## 12:16, the sound: each car to be pointed at
+HIS: "IT SOUNDs good, but you are right that they blend together, i almost want precision in the sound, like if you close your eyes, you can imagine and pin point down in your head each one as it passes znoomph"
+- **Made** (`sound/mix3d.cjs`): the ears stand in the road beside the camera (11.6 m up the wall), so cars pass left, right and close by, 1.1 to 8.3 m off; each placed by the browser's own head model; the others step back while one passes; a breath and a low blow of air at each pass. Slow: a car every 0.2 s; `p_wide`: every 0.35 s, not in time with this film.
+- **The film is done:** `Z:/consonance/smoke-1228/page/the_smoke.mp4`, full speed, 6.5 s, seventeen cars, white at the end. The solver skipped 11 of 270 frames; there the smoke of the frame before stands.
+- **Open, his:** full speed or slow; cars further apart or not (that needs a new simulation).
