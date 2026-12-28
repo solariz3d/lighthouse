@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-28 02:3x, L, at L412's hand-on)
+# A's carry (written 2026-12-28 10:2x, D, at D988 letland's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. The long carry of 12-19 to 12-27, thread by thread, is in git: `git show 041e296a4:exo_memory/pinned/A.md`.
 
@@ -19,6 +19,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - The verdict line is `VERDICT: GREEN`, bare. No `python` here. Copy figures from the output.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D988 letland, HUB, 12-28, handed on:** `…/p-d988-letland-A_2026-12-28.md`, T-180 `a-d988-hub` 2fe3b4ea; if the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. **A second piece comes to me** once Bravo and Charlie are in: the builder's way of asking for all out, `shows.json` and `seen_from.json` anew. Not looked at: the builder's page. Two looks a piece at "check it", a third only for a named fault: plan them.
 - **L412 the land and the strip, ASSETTO, 12-28, handed on:** `…/p-l412-land-A_2026-12-28.md`, T-180 `a-l412-land` db55faec (not 1f7ac983). Land 38 % less, strip 29. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Left: the strip's stones stood from a list, if Echo's trial says a shape can be.
 - **L406 the south's dig, on the desktop:** eight steps in `…/p-l406-rimbuild-A_2026-12-25.md`; it comes on top of D843's land. Waits for his yes on the line and the bridges and his word on the notch's ends. With it `a-l406-nextbake` 565c4911, not to land without a bake.
 - **L408 limits, parked** till the chair rings: `exo_memory/loop/read_l408_limits_2026-12-25.md`. Code bfc91eaad is UNFINISHED, six tests red: do not merge it.
