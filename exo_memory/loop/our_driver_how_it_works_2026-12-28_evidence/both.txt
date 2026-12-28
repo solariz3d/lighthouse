@@ -1,0 +1,21 @@
+heading read as { s: 1, off: 0, c: 0.9661488881669812 }
+
+== our driver (car11, run 11), laps of 99.5 to 101 s: 35579 moments, road's part 58 %
+0-2 g: n 9826, 369 km/h, nose 2, flat 41 %, brake 29 %, flat gains 81 km/h/s
+2-5 g: n 8443, 327 km/h, nose 9, flat 60 %, brake 21 %, flat gains 61 km/h/s
+5-9 g: n 13223, 299 km/h, nose 13, flat 74 %, brake 5 %, flat gains 29 km/h/s
+9-14 g: n 4087, 461 km/h, nose 14, flat 31 %, brake 7 %, flat gains -55 km/h/s
+14-30 g: n 0, NaN km/h, nose NaN, flat NaN %, brake NaN %, flat gains NaN km/h/s
+
+== him, 16.173 89.235: 6932 moments, road's part 55 %
+0-2 g: n 1872, 433 km/h, nose 1, flat 0 %, brake 0 %, flat gains NaN km/h/s
+2-5 g: n 1311, 388 km/h, nose 7, flat 0 %, brake 0 %, flat gains NaN km/h/s
+5-9 g: n 1711, 334 km/h, nose 24, flat 0 %, brake 0 %, flat gains NaN km/h/s
+9-14 g: n 2021, 383 km/h, nose 28, flat 0 %, brake 0 %, flat gains NaN km/h/s
+14-30 g: n 17, 330 km/h, nose 52, flat 0 %, brake 0 %, flat gains NaN km/h/s
+
+our driver, foot flat: speed change foretold by its own wheel law against what it did, m/s2
+0-2 g: n 4014, load 2.9 g, wheels turned 1 deg, scrub 0.2; push 22.9; left 22.7; did 22.5
+2-5 g: n 5059, load 2.9 g, wheels turned 6 deg, scrub 4.0; push 22.9; left 18.9; did 17.0
+5-9 g: n 9845, load 6.6 g, wheels turned 9 deg, scrub 11.2; push 22.9; left 11.8; did 8.1
+9-14 g: n 1285, load 10.1 g, wheels turned 10 deg, scrub 17.2; push 22.9; left 5.8; did -15.1

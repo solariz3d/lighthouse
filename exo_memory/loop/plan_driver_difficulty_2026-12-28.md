@@ -1,0 +1,62 @@
+# Difficulty for our driver: his ideas in one place, and how to build it (librarian, L, 2026-12-28)
+
+HIS, 05:41: "it should be faster than me if we wanted it to be, and we should, research my ideas and goals for difficulty and how it should be implemented"
+Plan only. Nothing built or run. It gathers and updates December's two papers, which stay as the detail: the levels as data (`loop/plan_t180_lines_difficulty_2026-12-05.md`) and how a level is scored (`handback/p-d697-slider-P_2026-12-05.md`). Beside it: `loop/our_driver_how_it_works_2026-12-28.md`.
+
+**What he will see:** one difficulty slider in the hub with four names on it. Easy cars he sweeps over up the bank; at the top, a car that beats his own lap fairly, riding the banks and hardly turning.
+
+## His words, by what they settle (`briefs/t180_export_ai_line.md`, "brief"; `librarian/2026-12-06.md`, "notes")
+| what | his words | where |
+|---|---|---|
+| four names | "easy, which will be a decent, but slower pace, then amatuer or whatever, then fast which would be as fast as me, then speed racer, which is like 99.5 perfect line" | brief :217, 12-03 |
+| the top is past him | "once you get the AI good, like even beyond my pace perhaps, make the difficulty" · "take it even faster if it can without obviously cheating and being unfair to what real drivable t-180s can do" · tonight's 05:41 | :217 · :381, 12-07 |
+| pace and line together | "Easy bot will be slower overall pace and suboptimal lines, medium will be faster and better lines, and fastest will fast and almost perfect lines, perfect being like, the max speed through geodesics and more natural turns" | :334, 12-05 |
+| the top line | "will ride the banking on every turn, turning the least amount they need to to not overly scrub speed" | :280, 12-05 |
+| jumps the same at every level | "a solid chunk before each jump where the pace is turned up to 100 ... even on easier difficulties" | notes :508, 12-06 |
+| one setting, nothing else | "Just one difficulty setting and thats it for the tweaking"; gears and stabilizer set by themselves for the track | :382, 12-07 |
+| any track | "training each car on each track would take too long, since new tracks will be made every day with the builder" | :111, 12-03 |
+| who it is for | "most people will use them as background cars to make themselves feel cool overtaking them, a lot of people in the community arent the fastest" | :107, 12-02 |
+| never the same lap | "Not a carbon coppy each time ... but the same calbire of lines" | :274, 12-05 |
+| mistakes are rare | "should never crash like that by itself unless it his the small margin of error RNG" | `third_place/plan_driver_among_others_2026-12-28.md`, 12-28 |
+| picked in the hub | "can choose the car they are and the difficulty" | notes :672, 12-06 |
+
+## Where it stands: a slider today would not do what he wants
+- **What there is:** one number times the line's speed, everywhere (`t180_profile.lua`, `p.speed[i] * skill`). So a slower car is slow on the straights as well, on the same line. That is pace without line, which he ruled out on 12-05. A take-off speed is held whatever the number: his jump rule is half there.
+- **It is not the setting that keeps it behind him.** At 0.70 the driver is asked for his line in 90.1 s, or 90.6 once the speeds are held to the car's grip (`handback/p-d987-tracks-P_2026-12-27_evidence/targets.txt`); his best is 88.534. It drives 99.5 to 102. Turning the number up asks for more of what it cannot do: its wheels scrub too much in the corners. **The car first, then the slider.**
+
+## How it should be built
+1. **A perfect lap for every track, worked out from the road.** The line tool already works out the speeds a T-180's grip can hold on any track, the least speed that keeps it on an upside-down road, and the jump windows. Put his rule in it (the height that needs the least turning) and it gives the best lap that car can do there. No lap of his is needed for a new track.
+2. **A level is a share of that perfect lap, not of his lap.**
+   | name | what it is | on Thunderhead |
+   |---|---|---|
+   | speed racer | within 0.5 % of perfect | **under 88.3 s, so under his 88.534** |
+   | fast | him: his own usual gap to perfect | about 88.5 |
+   | amateur | about 10 % slower than him | about 97 |
+   | easy | about 20 % slower, clean, and it recovers | about 106 |
+   - **These times are the old car's.** The new one has about half the engine, so all four move once he has driven it; the shares stay.
+   - Perfect there is 87.861 s at the slowest: his own best sectors put together (`handback/p-d706-envelope-P_2026-12-07.md`). A better line makes it less, and speed racer goes down with it.
+   - The slider runs evenly in lap time; each name sits where its time falls (P's proposal, taken).
+3. **What the slider turns is how much of the car's grip the driver dares to use**, not its speed. An easy car goes flat out on the straights like anyone, brakes earlier and goes round slower. It is how the trade does it: skill multiplies "the actual available grip in calculations of cornering speed and braking distances" (Tomlinson and Melder, Game AI Pro ch. 38 §38.4, as read by A). Never under the speed that holds the car on the road.
+4. **And how high it rides.** Easy stays low to middle on the banks, the top level takes the least-turning height. Mine, and it falls out of his two ideas: **the high side is left open for whoever is faster**, so passing an easy car is going over it, which is the pass that feels best. At the top they all want the high side.
+5. **Jumps are at full at every level,** run-up, flight and run-out. A level changes the road between jumps, never a jump.
+6. **Never the same lap:** the seeded wander is built (`driver/field/`). Mistakes come from the seed, small and recoverable, about one a lap at easy, one in twenty laps at the top; none in a jump.
+7. **Fair, and checked:** the top level may do nothing his real T-180 cannot. The limits by speed, gear and slide were measured from 82 of his replays, with a check for each frame (same hand-back, `check()`). That is the old car; the new one needs its own.
+8. **No rubber band.** A car never speeds up or slows down because of where he is. Pure's makers rejected it: it "is not fair, and that unfairness is easy to spot".
+   - They also found a fixed range for each difficulty "was usually either too hard or too easy", and people ended up racing alone. Two answers that stay fair:
+   - **the field spreads around the setting** (iRacing does it with a range), so there is always somebody to catch and somebody coming;
+   - **the hub offers a level from your own clean laps** against the track's perfect lap, before the race and never during it. iRacing's Adaptive AI has the same aim ("one racer's Low might be another racer's Medium"); its page does not say how it works.
+
+## The order, one change at a time
+0. **The new car's real push** in place of its flat 20,000 N, about twice his car's at 460 km/h (`our_driver_how_it_works`, last part). Until then no lap of it is a fair one.
+1. The wheels feel the bank past 4 g, never more than the real tyre, with the speeds asked worked out again (`our_driver_how_it_works`, "To try"). Centrifuge first.
+2. The perfect lap by his height rule.
+3. **The top level first: under his lap on Thunderhead, inside the limits.** His order of 12-03: get it past him, then make the difficulty.
+4. The grip share in place of the speed number. Easy against fast, five laps each: his eye says whether the lines differ.
+5. The four names, the spread of a field, the hub.
+
+Needed from him, at step 3: laps in the new car. Every lap of his that we measure by is in the old one.
+**December's two open choices** (OWED): "99.5 perfect" is taken as 0.5 % off the car's best on that track, not a fixed time, since a fixed time cannot serve a new track and his word tonight wants it past him; the names sit where their times fall. He can turn either round.
+
+**Wrong if** he can tell the levels apart only by the clock; or easy falls off a road that fast holds; or speed racer beats him with a frame the check flags; or the perfect lap on a new track is slower than a lap he then drives there.
+
+Outside, read tonight: [Pure's AI, Jimenez](https://www.gamedeveloper.com/design/the-pure-advantage-advanced-racing-game-ai) · [iRacing Adaptive AI](https://www.iracing.com/2025-season-2-new-feature-adaptive-ai/) · [iRacing rosters, the skill range](https://www.iracing.com/ai-rosters/). Not found: a study of what players enjoy, or how Sophy's levels are made (forum talk only).

@@ -31,3 +31,6 @@ Planned 12-27 (`map_new_cars_cost_2026-12-27.md` Part 2, his idea of 03:23), NEV
 4. Full pictures packed.
 **Bar:** old beside new, he cannot tell which; the 24 clips are made with it on.
 Assetto: the cars he drives are their makers' files and stay as they are.
+
+- **HIS, 06:36:** "wouldnt this also make the hub itself run better and be less size, not just the map within assetto". Checked: L412 changed one file under the hub's `app/` (`world/kit/pack.js`), so nothing of it reaches the hub by itself, and the hub draws many of its copies from a list already. To try in the hub's inquiry: Alpha's lighter cut of the land, faces nobody can see taken out, pictures packed on the card. The large one stays the first: only what is seen from the hub.
+- 06:38: the builder is to get a light stand-in of the whole map of its own (`bar_fly_the_world_in_the_builder_2026-12-27.md`, top), so it need not borrow the hub's world any more.

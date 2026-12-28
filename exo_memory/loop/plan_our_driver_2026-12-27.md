@@ -6,7 +6,16 @@ Replaces the lean "the car maker's own opponents first" (mine, `librarian/2026-1
 
 **What he will see:** he makes a T-180 track in the builder, picks a race, and T-180s race him on it: they get round, sound right, use angle only where it pays, land the jump, and each drives a little differently.
 
-READ FIRST: `librarian/2026-12-06.md`:508 to :534 (his jump design, whole) · `research/fable_jumpsys_2026-12-07.md` · `handback/p-d706-zone-B_2026-12-07.md` · `handback/p-d706-jackfit-C_2026-12-07.md` · `handback/p-d706-exam-A_2026-12-07.md` · `handback/p-d706-field-C_2026-12-07.md` · his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road live, :258 a field that improvises, :334 one slider, :379 learn the technique, :380 to :387 the last days) · `research/t180_v013_against_the_builder_2026-12-25/05_our_ai_driver.md` (whole) and `04_opponent_upstream.md` · `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `loop/handoff_t180_ai_car21_2026-12-08-D.md` · `handback/p-l311-gears-B_2026-12-09.md` · `loop/plan_t180_lines_difficulty_2026-12-05.md` · `handback/p-d697-slider-P_2026-12-05.md`
+**ALL THE DRIVER'S PLANS, from this one page** (his, 12-28 05:53: "lets keep these plans somewhere safe"):
+1. This page: what it is for, the jump, the order.
+2. `loop/our_driver_how_it_works_2026-12-28.md`: how it works now, and what is wrong with it.
+3. `loop/his_line_the_road_and_the_foot_2026-12-28.md`: how he takes a corner.
+4. `loop/plan_driver_difficulty_2026-12-28.md`: the levels, the top one faster than him.
+5. `loop/plan_driver_line_among_others_2026-12-28.md`: its own line when free, a new one when it is taken.
+6. `third_place/plan_driver_among_others_2026-12-28.md`: the grid, seeing, passing, him in it; the order and the counts.
+What others have found (levels, packs), with links: `research/t180_driver_levels_and_packs_2026-12-28.md`. His words, all of them, by date: `briefs/t180_export_ai_line.md`. A new plan for the driver gets a line here in the same turn.
+
+READ FIRST: `loop/our_driver_how_it_works_2026-12-28.md` (how it works now, from its code; what December tried; what holds it back in a corner) · `loop/his_line_the_road_and_the_foot_2026-12-28.md` (how he takes a corner: height, nose in, foot down; and where ours holds back) · `librarian/2026-12-06.md`:508 to :534 (his jump design, whole) · `research/fable_jumpsys_2026-12-07.md` · `handback/p-d706-zone-B_2026-12-07.md` · `handback/p-d706-jackfit-C_2026-12-07.md` · `handback/p-d706-exam-A_2026-12-07.md` · `handback/p-d706-field-C_2026-12-07.md` · his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road live, :258 a field that improvises, :334 one slider, :379 learn the technique, :380 to :387 the last days) · `research/t180_v013_against_the_builder_2026-12-25/05_our_ai_driver.md` (whole) and `04_opponent_upstream.md` · `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `loop/handoff_t180_ai_car21_2026-12-08-D.md` · `handback/p-l311-gears-B_2026-12-09.md` · `loop/plan_t180_lines_difficulty_2026-12-05.md` · `handback/p-d697-slider-P_2026-12-05.md`
 
 ## Where we left it (checked in the record)
 - On the builder's oval: 15.640 to 15.652 s against his 15.181. His: "it was amazing, just about as fast as me if i was at home on my setup" (05:lineage, brief:135).
@@ -65,7 +74,7 @@ New car, checked in the read of its source (`research/t180_v013_against_the_buil
 2. **Ten at once, to see,** in the same sittings, with the driver as it is (car21 carries its own copy of the old car). The wide oval with 12 pits; 1, then 4, then 10 cars, each with its own line and pace: what ten cost in frames, how they leave the pits, where they get into each other. He watches. Then **onto the v0.13 car**, by what step 1 found: jacks and turbine given back to the AI.
 3. **The jump that works itself out.** To the spec below. First on jumps made in our builder, short to long, jack and no jack, fast and slow approaches, each landed at the first try. Then TH, no worse than car19f lands it, then what is really open: [L-S4], and [N2-3] as the exam.
 4. **A real field.** They see each other and him, hold a line or take another, look out for themselves. Ten on a track with jumps.
-5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider's two open choices are asked here.
+5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider: `loop/plan_driver_difficulty_2026-12-28.md` (its two open choices taken there, his to turn round).
 6. **Into the hub**, on the grid built this week. Open: how a player gets the car (it stands on the mod author's files: his leave, or each player's own copy; `loop/plan_t180_launcher_2026-12-05.md` 3.5). Later: servers.
 
 Small and carried along: a track gets a pit for each car (they export with 2); the speed per metre with the track (`d691-speed-profile-a`, never merged).
@@ -108,3 +117,6 @@ Wrong if: a jump needs a number set by hand for that one track, or ten cars are 
 
 ## Waiting beside this plan (2026-12-28)
 - For steps 2 and 4, among other cars, AI and human: the Third Place's proposal, `exo_memory/third_place/plan_driver_among_others_2026-12-28.md`, with his words of 02:00 to 02:07 (the near-fall at 1:48 of the film, the cars on one line instead of the grid, aware of each other). His: "dont start any work just plan and document". Read it when the next round is planned.
+- For step 5 (pace, "angle where it pays"): `loop/his_line_the_road_and_the_foot_2026-12-28.md`, his words and his lap of 12-28. What to try, and in which order: the end of `loop/our_driver_how_it_works_2026-12-28.md`.
+- Difficulty, whole: `loop/plan_driver_difficulty_2026-12-28.md` (his 05:41: the top level faster than him). The car's corners come before any slider.
+- From him, 12-28 06:27, for our builder and our driver both: on another author's track the car now and then clips the road in tight spirals and loses speed, "its not apparent why". Not looked at. Two suspects, mine: the road pressed the car's body onto it, or the road's facets there are long. His replay of such a lap beside the track's mesh would tell. The new car lets go of its downforce when the body is pressed within half a metre ("combats clipping", its `script.lua`), so it may be better now.
