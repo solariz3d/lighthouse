@@ -10,3 +10,10 @@
 - **Where the driver stands:** the jump that works itself out (Oscar's car, O-8b and O-8c): 3 of 3 on the bar's track, 8 of 8 on the one with many jumps. One run each: not yet repeated.
 - **Open, nobody's:** the pit exit (nine go at once, car 5 wedges at row 9552); a box on a slope is "not settled" for ever; a frame figure for ten in a hold of its own.
 - **Whole December cars** (a cleaner took their .kn5 and .dds on C:): Z:/consonance/e-d987/cars.
+
+# E's carry (D985 flight handed on, 2026-12-27)
+- **D985 flight:** T-180 `e-d985-flight` 83741a2f = Charlie's join 662a6f11 + the stores' paving 7d24c9b1. Builder not flown. Nothing mended.
+- **The hub's flight figures of tonight are not F7's:** the bench flew while an idle shot's standing eye chose near and far (`choosing.js`). First: in `frame-times/flight.js` end the idle shot before a pass, refuse a flight whose nearest place never changes, then both builds again (7 to 8 min each).
+- **The builder's flight, half written, never run:** records branch `e-d985-builder-flight` 833e8ce16, `buildflight.js`. Needs `cold`, `came` in flight.js and the call in run.js. More in the hand-back, point 7.
+- **Bar:** p95 6.9 ms, no frame over 25 ms once all is in; in F7 first, then the builder.
+- **D987 game** handed on the same evening: `p-d987-game-E_2026-12-27.md`, its carry.txt beside it.
