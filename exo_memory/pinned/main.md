@@ -33,16 +33,16 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-27 17:4x D
 - **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The next opens when the one before has only its join and landing left; the librarian maps it, I split. NOTHING opens on his screen meanwhile.
 - **1 = D980, ASSETTO, LANDED** (T-180 main 355c116c, no songs in it). 300 at the hub not reached (175 at noon).
-- **2 = D982, the HUB build, LANDED** and in his app as 121104df (songs on top, here only). input-late.log 132, 133: R's.
-- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); R lands. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.** A's hand-on does not ring LIB: I do.
-- **4 = D984, stores, stations, spawns**: joined; A writes its world, then R. **The script's letters (3 TTF and licence) are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand. No opening of Assetto without his word.
+- **2 = D982, the HUB build, LANDED**. input-late.log 132, 133: R's.
+- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); lands INSIDE D984. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.** A's hand-on does not ring LIB: I do.
+- **4 = D984, stores, stations, spawns**: A writes its world, C `mends` (c-d984-mends; D985's join stands on it); then R lands both, once. **The script's letters are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand. No Assetto without his word.
 - **5 = D985, pages and opponents** (on 9d3747d8): all green but O paint and P `ourplace` (maker's opponents out; C must have it in); then C join, A visit (ready, not run). **Opponents: only on tracks made for them, never our world (his 17:16)**.
 - **6, AFTER D985 lands, not beside it:** the world's weight on the disk (his 18:02), loop/map_lighter_world_2026-12-27.md; I split it. **7, after it:** our own driver, loop/plan_our_driver_2026-12-27.md.
 - **D986, the room's own, beside D985:** B a guard before the delete box, E finished work to Z:; R lands, LIB reads E's first list before a real run.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. His app since 12-27 12:4x is 121104df (D982 with the songs).
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. His app: 5c7e0c68, on it.
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
 - HOLD for his yes: O D939, A D940, C D942.
