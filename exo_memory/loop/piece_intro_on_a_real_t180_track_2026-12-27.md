@@ -10,3 +10,6 @@ READ FIRST: his words; `handback/p-d985-sideways-B_2026-12-27.md` (Bravo's recor
 - The car: his installed T-180s, read only, nothing of another author's in our repo.
 **Leads, not checked:** a real car needs the graphics card in the worker, not the 2D context; a small copy of the next car kept ready from the opening before, so the hub opens no later; with none kept (first opening) or no T-180 installed, our own car.
 **Wrong if** the hub opens later for it, the road could not be built in our builder, or the car floats over the bank.
+
+**HIS, 18:53:** "why cant we just make a downgraded version of each car that runs better but looks good still". TAKEN: a lighter copy of each T-180 he has, made once and kept on his machine, never put in our repo or shipped.
+- PRIOR ART: `app/home/world/roadside/ring/cars_cut.js` (with `cars_worker.js`) already cuts his installed cars lighter off the page's thread, for the marble cars; it drops the paint, so skins are the new part. His earlier word on the same: `loop/map_new_cars_cost_2026-12-27.md` Part 2 (03:23). One cutter for both.
