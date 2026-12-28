@@ -31,3 +31,9 @@ HIS: "the drawings look like a good base to work off of, but some of the cars wh
 - **How the jets are known:** `turbine.js` lays by `jets|<car>` in the intro's store when it builds a car's plumes; `keep.js` `pick()` hands it on. A car the hub has not built since then has one flame from the middle. NOT yet seen in the real hub: the test page wrote the same record itself.
 - **Checked:** fourteen cars looked at in film; the intro and turbine tests 51 pass, 0 fail.
 - **Left before it is the real intro:** the name "T-180 HUB" in this style, the opening and the end, how evenly it draws while the hub loads, other window shapes.
+
+## 11:19, the ending, his
+HIS: "it needs to do the t-180 360 transition and then the camera zooms into the hood as it rounds the first 360 and does another 180 facing the camera then white to open"
+- **Made on `lib-ink`** (newest commit): `scene.frame({ end })`, 2.8 s: 360 by 1.4 s with the camera down on the hood, 180 by 1.95 s, held facing, a white burst from the nose. `road.js` `stand()` keeps the feet on the road while it turns.
+- **Looked at:** twelve cars at the hood and facing; three whole films from three bends (`Z:/consonance/lib-1228/sketch/page/ending.mp4`; the hub in it is a clip joined on). Intro and turbine tests 51 pass, 0 fail; none of them covers the ending.
+- **Owed before it is in the hub:** `intro.js` and `worker.js` must start the ending when the load is done, hold the box 2.8 s, and fade from white; a skip opens at once; where the name T-180 HUB stands.
