@@ -1,0 +1,14 @@
+O-6c-jump-bar 12 lines
+JMP|row 5324 no 1|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|414 km/h at the lip|can be made|hold 0.22|over the edge 0.82 m|down 23.6 m past it after 1.64 s|nose -4.8 against the slope|7.4 m/s into it
+JMP|row 5324 no 1|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.23|down|14.4 m past the edge after 1.60 s|nose -3.4 against the slope|5.4 m/s into it|override 0.04 s|foreseen from the lip 33.8 m, nose -5.4
+JMP|row 5324 no 1|after|LANDED|in the air again 0.07 s of the first 2|362 km/h then
+JMP|row 5324 no 2|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|401 km/h at the lip|can be made|hold 0.25|over the edge 0.91 m|down 21.6 m past it after 1.68 s|nose -5.1 against the slope|7.0 m/s into it
+JMP|row 5324 no 2|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.22|down|15.1 m past the edge after 1.60 s|nose -3.5 against the slope|5.1 m/s into it|override 0.01 s|foreseen from the lip 29.0 m, nose -4.9
+JMP|row 5324 no 2|after|LANDED|in the air again 0.04 s of the first 2|350 km/h then
+JMP|row 5324 no 3|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|414 km/h at the lip|can be made|hold 0.22|over the edge 0.81 m|down 21.2 m past it after 1.62 s|nose -4.5 against the slope|6.7 m/s into it
+JMP|row 5324 no 3|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.22|down|11.2 m past the edge after 1.57 s|nose -3.1 against the slope|4.1 m/s into it|override 0.00 s|foreseen from the lip 22.0 m, nose -4.1
+JMP|row 5324 no 3|after|STRUCK|in the air again 0.24 s of the first 2|98 km/h then
+JMP|row 5324 no 4|foreseen|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|408 km/h at the lip|can be made|hold 0.25|over the edge 1.18 m|down 29.1 m past it after 1.72 s|nose -5.8 against the slope|8.3 m/s into it
+JMP|row 5324 no 4|came|gap 174.5 drop 1.4 ramp 7.5 slope -10.3|435 km/h at the lip|hold 0.23|down|15.4 m past the edge after 1.61 s|nose -3.3 against the slope|5.5 m/s into it|override 0.04 s|foreseen from the lip 36.1 m, nose -5.6
+JMP|row 5324 no 4|after|STRUCK|in the air again 0.31 s of the first 2|99 km/h then
+came 4 landed 2

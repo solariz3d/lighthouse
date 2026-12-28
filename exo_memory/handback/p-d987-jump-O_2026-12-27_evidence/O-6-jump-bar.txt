@@ -1,0 +1,11 @@
+O-6-jump-bar 9 lines
+JMP|row 5324 no 1|foreseen|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|464 km/h at the lip|can be made|hold 0.63|over the edge 0.86 m|down 17.9 m past it after 1.40 s|nose -5.6 against the slope|9.0 m/s into it
+JMP|row 5324 no 1|came|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|435 km/h at the lip|hold 0.66|LANDED|61.2 m past the edge after 1.98 s|nose -1.6 against the slope|19.8 m/s into it|override 0.37 s|foreseen from the lip 79.1 m, nose -7.2
+JMP|row 5324 no 1|after|in the air again 0.29 s of the first 2|287 km/h then
+JMP|row 5324 no 2|foreseen|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|454 km/h at the lip|can be made|hold 0.63|over the edge 0.74 m|down 13.7 m past it after 1.40 s|nose -5.4 against the slope|8.1 m/s into it
+JMP|row 5324 no 2|came|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|435 km/h at the lip|hold 0.66|LANDED|63.8 m past the edge after 2.00 s|nose -1.1 against the slope|19.8 m/s into it|override 0.35 s|foreseen from the lip 83.4 m, nose -9.0
+JMP|row 5324 no 2|after|in the air again 0.32 s of the first 2|282 km/h then
+JMP|row 5324 no 3|foreseen|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|443 km/h at the lip|can be made|hold 0.65|over the edge 1.13 m|down 19.1 m past it after 1.48 s|nose -5.9 against the slope|9.2 m/s into it
+JMP|row 5324 no 3|came|gap 174.3 drop 1.4 ramp 5.2 slope -8.2|434 km/h at the lip|hold 0.66|LANDED|61.1 m past the edge after 1.98 s|nose -1.8 against the slope|19.9 m/s into it|override 0.36 s|foreseen from the lip 80.9 m, nose -8.1
+JMP|row 5324 no 3|after|in the air again 0.35 s of the first 2|286 km/h then
+came 3 landed 0

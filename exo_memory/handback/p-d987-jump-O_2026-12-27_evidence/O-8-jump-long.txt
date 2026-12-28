@@ -1,0 +1,11 @@
+O-8-jump-long 9 lines
+JMP|row 3620 no 1|foreseen|gap 127.0 drop 2.5 ramp 5.1 slope -6.2|408 km/h at the lip|can be made|hold 0.17|over the edge 1.47 m|down 22.5 m past it after 1.22 s|nose -7.5 against the slope|9.9 m/s into it
+JMP|row 3620 no 1|came|gap 127.0 drop 2.5 ramp 5.1 slope -6.2|418 km/h at the lip|hold 0.17|down|9.7 m past the edge after 1.18 s|nose -6.8 against the slope|8.0 m/s into it|override 0.00 s|foreseen from the lip 12.6 m, nose -6.9
+JMP|row 4012 no 2|foreseen|gap 121.1 drop -0.8 ramp 6.2 slope -3.5|412 km/h at the lip|can be made|hold 0.17|over the edge 1.44 m|down 20.8 m past it after 1.14 s|nose -8.5 against the slope|11.2 m/s into it
+JMP|row 3620 no 1|after|LANDED|in the air again 0.08 s of the first 2|402 km/h then
+JMP|row 4012 no 2|came|gap 121.1 drop -0.8 ramp 6.2 slope -3.5|408 km/h at the lip|hold 0.18|down|10.2 m past the edge after 1.16 s|nose -7.9 against the slope|9.7 m/s into it|override 0.00 s|foreseen from the lip 11.3 m, nose -7.9
+JMP|row 4012 no 2|after|LANDED|in the air again 0.11 s of the first 2|373 km/h then
+JMP|row 12690 no 3|foreseen|gap 221.5 drop 0.3 ramp 11.6 slope -10.9|429 km/h at the lip|can be made|hold 0.17|over the edge 2.97 m|down 44.8 m past it after 2.18 s|nose -9.6 against the slope|13.4 m/s into it
+JMP|row 12690 no 3|came|gap 221.5 drop 0.3 ramp 11.6 slope -10.9|422 km/h at the lip|hold 0.17|down|2.5 m past the edge after 1.94 s|nose -3.9 against the slope|5.0 m/s into it|override 0.04 s|foreseen from the lip 0.5 m, nose -4.6
+JMP|row 12690 no 3|after|STRUCK|in the air again 0.68 s of the first 2|98 km/h then
+came 3 landed 2
