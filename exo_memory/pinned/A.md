@@ -7,6 +7,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **The queue is on main:** `consonance/tools/heavy-run.js`; name every run (`--cmd "A L412 ..."`). Over 3 GB goes through it, and a cap on node's heap does not cap the pictures: `a-l412-out/low.cjs` says what a run took.
 - **Before queueing for the whole program, ask what the look needs:** one square and the strip came out in a minute at 2 GB (`landnow.mjs`, `stripnow.mjs`), the whole way took 12 minutes and 9.
 - **A check that asks where the maker looked finds nothing.** Ask between its points, from outside, and on every piece at the end, not a sample.
+- **Before a maker is swapped, ask what the old one could not do wrong:** the halved squares ended at a sheet's line by themselves, mine did not. Every bright line in a difference picture needs its reason.
 - **Beside the bound, weigh the usual error:** the new land held every bound and still looked crumpled.
 - **Every browser run starts through a `guard.cjs`:** on D a wrapper, on L a preload (`node -r`). Read its first lines.
 - **Every new land:** ground over the tar, drops without a guard, and the flood. Trial lands never go into a branch that lands.
@@ -18,7 +19,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - The verdict line is `VERDICT: GREEN`, bare. No `python` here. Copy figures from the output.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **L412 the land and the strip, ASSETTO, 12-28, handed on:** `…/p-l412-land-A_2026-12-28.md`, T-180 `a-l412-land`. Land 38 % less, strip 29. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Left: the strip's stones stood from a list, if Echo's trial says a shape can be.
+- **L412 the land and the strip, ASSETTO, 12-28, handed on:** `…/p-l412-land-A_2026-12-28.md`, T-180 `a-l412-land` db55faec (not 1f7ac983). Land 38 % less, strip 29. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Left: the strip's stones stood from a list, if Echo's trial says a shape can be.
 - **L406 the south's dig, on the desktop:** eight steps in `…/p-l406-rimbuild-A_2026-12-25.md`; it comes on top of D843's land. Waits for his yes on the line and the bridges and his word on the notch's ends. With it `a-l406-nextbake` 565c4911, not to land without a bake.
 - **L408 limits, parked** till the chair rings: `exo_memory/loop/read_l408_limits_2026-12-25.md`. Code bfc91eaad is UNFINISHED, six tests red: do not merge it.
 - **The Well's pit wall:** thin dark lines in zigzag; look first at my c4a803ba (`ks` in `landskin.js`). A guess.
