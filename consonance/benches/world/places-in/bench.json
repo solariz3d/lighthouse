@@ -1,5 +1,5 @@
 {
-  "use_when": "You want to know whether every place of the hub's desert comes in: when each did, what held the loader in between, and whether one that did not come was ever asked for.",
+  "use_when": "You want to know whether every place of the hub's desert comes in: when each did, what held the loader up, and whether a missing one was ever asked for.",
   "words": ["does every place come in", "the loader watched to its end", "how many places stand, 17 of 53", "nothing came for 30 seconds", "a place he flies to is not there", "which places the idle shots ask for", "one flight round the whole map", "a shader reads too many pictures, 17 of 16", "something at a place is not drawn close by"],
   "inputs": {
     "checkout": { "what": "the T-180 checkout; only read", "required": true, "like": "after" },

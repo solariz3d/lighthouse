@@ -1,5 +1,5 @@
 {
-  "use_when": "A track's or a server's script moves or fuels a car, keeps a list or draws: see it work, or be refused, without opening Assetto Corsa.",
+  "use_when": "A track's or a server's script moves or fuels a car, keeps a list or shows a menu: see it work, or be refused, without opening Assetto Corsa.",
   "words": [
     "run a track's Lua script without the game",
     "does the game give this script the right to move or fuel a car",
