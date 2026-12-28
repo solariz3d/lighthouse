@@ -285,7 +285,7 @@ seat's in-flight file. Checkable from git history.*
 - Your hand-back ring retires you: once the turn that rang has ended, the app moves your thread to the attic and starts you
   fresh on the same id and letter, from your core, your map and the hand-back. A ring that is queued, because the seat it
   goes to is busy, retires you as a delivered one does; a refused ring retires nothing. So the ring is the last thing you do.
-  The fixed seats go fresh too: the chair and the librarian at each lap close and at 150k, Harmonia after each landing ring
+  The fixed seats go fresh too: the chair and the librarian after a hand-off they send forward, Harmonia after each landing ring
   (`BUILDING.md`, "Going fresh").
   Why: a builder fresh at each hand-back stayed under 160k at about half the cost of a seat that rode on (2026-12-15,
   `exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"); before the queued case retired, a builder that rang a busy seat

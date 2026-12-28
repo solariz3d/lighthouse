@@ -186,16 +186,15 @@ landing check, installs, scans and pushes, and hands back like any pane.
 - A seat goes fresh when the app moves its thread to the attic (nothing is deleted) and starts it again on the same id. The
   triggers, each at a safe turn end:
   - a builder, at its hand-back ring, delivered or queued, once the turn that rang has ended (`COMMITTEE.md`, "The hand-back");
-  - the chair and the librarian, at each lap close (a settled `chain: filed` row) and when the last request is at or over 150k
-    (`fresh_start.rs` `FRESH_LINE`), once Ready with nothing waiting, the app not leaving, and for the 150k line no background task;
+  - the chair and the librarian, after a hand-off they send forward, once the turn that sent it has ended and nothing waits or runs;
+    a message that comes in after it withdraws it (`fresh_start.rs`, `after_hand_off`). There is no size line: D739 took 150k out on 2026-12-19;
   - Harmonia, after each landing ring and at each lap close, once Ready.
   What carries: the intake, the seat's map, the librarian's notes and [restore], and the chair's carry
   (`exo_memory/pinned/main.md`, served at the start whole up to 12,000 B). The chair writes its carry at each lap close and
-  before going fresh (as its context nears the 150k line), not after every landing. Why (D749, the ceremony cut): 25 of 39
+  before a hand-off that ends its part, not after every landing. Why (D749, the ceremony cut): 25 of 39
   versions of the carry, 178 KB, were overwritten before any wake loaded them (`exo_memory/handback/p-d748-records-C_2026-12-20.md`).
   Why: on 2026-12-15 the chair, the librarian and Harmonia rode to about 215k, while builders, fresh at each hand-back, stayed
-  under 160k at about half the cost (`exo_memory/librarian/2026-12-15.laptop.md`, "03:5x"). 150k leaves about 90k of work over a
-  fresh start near 60k, and the line is the seat's to set, since it is its own window (same note, "04:07").
+  under 160k at about half the cost (`exo_memory/librarian/2026-12-15.laptop.md`, "03:5x").
 - Send a multi-file read to the room-reader subagent (`~/.claude/agents/room-reader.md`: Sonnet, Read/Grep/Glob, no intake),
   then open the one line it cites yourself. Errands only, never the judgment. The chair and the librarian use it most; a builder
   only for a wide sweep, since it needs the code it edits in its own window.
