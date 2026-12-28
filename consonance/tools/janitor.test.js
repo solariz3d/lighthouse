@@ -1792,7 +1792,7 @@ test('through a link: a folder the plan would delete whose parent was moved and 
 function outputBox() {
   const s = sandbox(); s.out = path.join(s.scr, 'q-d1-look-out'); s.moved = path.join(s.laps, 'q-d1-look-out');
   put(path.join(s.out, 'last', 'pair.jpg'), 'the picture'); put(path.join(s.out, 'run.log'), 'the figures'); age(s.out, 7 / 24);
-  put(path.join(s.data, 'janitor-read.json'), JSON.stringify({ read_by: 'x', sha256: 'x', scratch: s.scr, archive: s.arch })); fs.mkdirSync(s.arch, { recursive: true });
+  put(path.join(s.data, 'janitor-read.json'), JSON.stringify({ read_by: 'x', sha256: 'x', rules: J.RULES, scratch: s.scr, archive: s.arch })); fs.mkdirSync(s.arch, { recursive: true });
   s.o = (x = {}) => s.opts({ free: () => 1e13, aside: () => null, claudeProjects: path.join(s.root, 'none'), ...x });
   return s;
 }
@@ -1895,5 +1895,123 @@ test('outputs: a run is due three hours after the last that worked, and at once 
     assert.equal(due(0), true); say({ at: new Date(NOW).toISOString() });
     assert.deepEqual([due(2), due(3), due(0.5, 99 * GB)], [false, true, true]);
     say({ at: new Date(NOW + 3 * H).toISOString(), stood_aside: 'a hold' }); assert.equal(due(3.5), true, 'one that stood aside did no work');
+  } finally { scratch.rm(s.root); }
+});
+
+// ---- D986: finished work leaves C: by itself ----
+const GB = 2 ** 30, low = { free: () => 80 * GB };
+/** The room's checkout with a graph registered for a lap, one node each; `landed` puts its hand-back in the room. */
+function openLap(s, { lap = 'D7', landed = false, at = NOW, packet = '' } = {}) {
+  s.room = path.join(s.root, 'room'); const hb = `exo_memory/handback/p-${lap}.md`, pk = `exo_memory/loop/packet_${lap}.md`, g = `exo_memory/loop/graph_${lap}.json`;
+  put(path.join(s.room, g), JSON.stringify({ lap, nodes: [{ id: 'n', pane: 'Q', packet: pk, handback: hb }] })); put(path.join(s.room, pk), packet || 'an order'); if (landed) put(path.join(s.room, hb), 'done');
+  fs.appendFileSync(path.join(s.data, 'graph-registry.jsonl'), JSON.stringify({ at, by: 'chair', lap, path: g }) + '\n'); return hb;
+}
+const has = (p, d) => p.archive.some((x) => x.path === d);
+
+test('D986 a folder an open lap\'s order names stays, and goes once the lap\'s hand-back is in the room', () => {
+  const s = archiveBox(); try {
+    openLap(s, { packet: 'Read `C:/x/q-d1-lap/run.log` first.' }); const o = () => s.o({ room: s.room });
+    assert.match(whyKept(J.plan(o()), s.lap), /open lap/); assert.ok(has(J.plan(o()), s.build), 'what it does not name goes');
+    openLap(s, { packet: 'Read `C:/x/q-d1-lap/run.log` first.', landed: true }); assert.ok(has(J.plan(o()), s.lap));
+  } finally { scratch.rm(s.root); }
+});
+test('D986 a folder that only a hand-back not yet landed names stays, by its name or the start of it', () => {
+  for (const said of ['See C:/x/q-d1-lap.', 'The pictures are in `q-d1-l*`.']) { const s = archiveBox(); try {
+    const hb = openLap(s); put(path.join(s.scr, 'z-records', hb), said); assert.match(whyKept(J.plan(s.o({ room: s.room })), s.lap), /open lap/);
+  } finally { scratch.rm(s.root); } }
+});
+test('D986 an open lap keeps a landed worktree and an output folder too, and one that opened after the plan is seen at the act', async () => {
+  const s = scratchBox(['q-one']); try {
+    const o = s.p({ room: path.join(s.root, 'room') }), p = J.plan(o); assert.deepEqual(paths(p.classes.e), s.w); assert.ok(has(p, s.lap));
+    openLap(s, { packet: 'Work in q-one and q-d1-lap.' }); J.apply(p, o); const r = await J.archive(p, o);
+    assert.ok(fs.existsSync(s.w[0])); assert.ok(!fs.lstatSync(s.lap).isSymbolicLink()); assert.match(r.skipped.map((x) => x.why).join(), /open lap/); assert.deepEqual(J.plan(o).classes.e, []);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 a list of laps that does not read keeps everything, and a lap registered over a week ago holds nothing', () => {
+  const s = archiveBox(); try {
+    openLap(s, { packet: 'q-d1-lap', at: NOW - 8 * DAY }); const o = s.o({ room: s.room }); assert.ok(has(J.plan(o), s.lap));
+    fs.appendFileSync(path.join(s.data, 'graph-registry.jsonl'), '{ half'); assert.deepEqual(J.plan(o).archive, []); assert.match(whyKept(J.plan(o), s.lap), /could not be read/);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 a clean checkout whose unlanded work is pushed goes after three idle days with its branch kept; one not pushed stays', () => {
+  const s = scratchBox([]); try {
+    const un = repoWithWorktree(s, 'q-un', false); ageWt(un.wt, 4); assert.deepEqual(J.plan(s.p()).classes.e, []);
+    git(un.repo, 'update-ref', 'refs/remotes/origin/b-q-un', git(un.wt, 'rev-parse', 'HEAD')); ageWt(un.wt, 2.5); assert.deepEqual(J.plan(s.p()).classes.e, [], 'two and a half days is too soon');
+    ageWt(un.wt, 4); const p = J.plan(s.p()); assert.deepEqual(paths(p.classes.e), [un.wt]);
+    J.apply(p, s.p()); assert.equal(fs.existsSync(un.wt), false); assert.match(git(un.repo, 'branch', '--list', 'b-q-un'), /b-q-un/);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 the half-hour run takes landed checkouts only while the drive is low, and leaves a dirty one', async () => {
+  const s = scratchBox(['q-one', 'q-dirty']); try {
+    fs.writeFileSync(path.join(s.w[1], 'a.txt'), 'changed'); ageWt(s.w[1], 3); put(path.join(s.data, 'janitor-read.json'), JSON.stringify({ read_by: 'x', sha256: 'x', rules: J.RULES, scratch: s.scr, archive: s.arch }));
+    const o = (x) => s.p({ aside: () => null, claudeProjects: null, claudeAttic: null, ...x });
+    const l = await J.outputs(o()); assert.ok(fs.existsSync(s.w[0]), 'not low: the night does it'); assert.equal(l.checkouts, 0);
+    const m = await J.outputs(o({ free: (p) => (path.resolve(p) === path.resolve(s.scr) ? 80 : 1e4) * GB })); assert.equal(m.checkouts, 1); assert.deepEqual(s.w.map((w) => fs.existsSync(w)), [false, true]);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 each visit to the game goes by itself once it is over, its old path still opening; one not put back stays', async () => {
+  const s = outputBox(); try {
+    const v = (n, phase) => { const d = path.join(s.scr, 'in-assetto-visits', n); put(path.join(d, 'state.json'), phase); put(path.join(d, 'out', 'a.png'), n); age(d, 1); return d; };
+    const over = v('one', '{"phase":"done"}'), open = v('two', '{"phase":"begun"}'), torn = v('three', '{ half');
+    await J.outputs(s.o()); assert.equal(fs.readFileSync(path.join(over, 'out', 'a.png'), 'utf8'), 'one'); assert.equal(fs.readFileSync(path.join(s.arch, 'in-assetto-visits', 'one', 'out', 'a.png'), 'utf8'), 'one');
+    assert.deepEqual([over, open, torn].map((d) => fs.lstatSync(d).isSymbolicLink()), [true, false, false]);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 a list read under older rules is no longer a reading: nothing goes until this one is read', () => {
+  const s = archiveBox(); try {
+    J.writeList(J.plan(s.o()), s.o()); J.markRead('librarian', s.o()); assert.equal(J.wasRead(s.o()), true);
+    const f = path.join(s.data, 'janitor-read.json'), m = JSON.parse(fs.readFileSync(f, 'utf8')); delete m.rules; fs.writeFileSync(f, JSON.stringify(m)); assert.equal(J.wasRead(s.o()), false);
+  } finally { scratch.rm(s.root); }
+});
+
+/** His app's folder with four old builds beside the app, and the place for the ways back. */
+function appBox() {
+  const s = outputBox(); s.app = path.join(s.root, 'app'); s.ways = path.join(s.root, 'ways'); put(path.join(s.app, 't.exe'), 'now');
+  s.old = [1, 2, 3, 4].map((n) => { const f = put(path.join(s.app, `t.exe.before-${n}`), 'build ' + n); age(f, 10 - n); return f; });
+  s.later = Date.now() + 36e5; s.a = (x = {}) => s.o({ appDir: s.app, waysBack: s.ways, now: s.later, ...x }); return s;
+}
+test('D986 every old build is on the archive drive and the two newest stay beside the app', () => {
+  const s = appBox(); try {
+    const r = J.waysBack(s.a()); assert.deepEqual(r.errors, []); assert.deepEqual(fs.readdirSync(s.app).sort(), ['t.exe', 't.exe.before-3', 't.exe.before-4']);
+    for (const n of [1, 2, 3, 4]) assert.equal(fs.readFileSync(path.join(s.ways, 'app', `t.exe.before-${n}`), 'utf8'), 'build ' + n);
+    assert.deepEqual(J.waysBack(s.a()).copied, 0, 'a second run has nothing to do');
+  } finally { scratch.rm(s.root); }
+});
+test('D986 an old build stays where it is when its copy is damaged, when it was made just now, and when no place is set', () => {
+  const s = appBox(); try {
+    assert.equal(J.waysBack(s.a({ waysBack: null })).copied, 0); assert.equal(J.waysBack(s.a({ now: Date.now() })).copied, 0, 'it may still be being written');
+    const r = J.waysBack(s.a({ afterCopy: (at) => fs.writeFileSync(at, 'torn!!!') })); assert.equal(r.errors.length, 4); assert.equal(fs.readdirSync(s.app).length, 5); assert.deepEqual(fs.readdirSync(path.join(s.ways, 'app')), []);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 another build of the same name is never written over', () => {
+  const s = appBox(); try {
+    put(path.join(s.ways, 'app', 't.exe.before-1'), 'something else'); J.waysBack(s.a());
+    assert.deepEqual(['t.exe.before-1', 't.exe.before-1~2'].map((n) => fs.readFileSync(path.join(s.ways, 'app', n), 'utf8')), ['something else', 'build 1']);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 a world is copied to the ways back whole and stays in the game; a second one of its name goes beside the first', () => {
+  const s = appBox(); try {
+    const w = path.join(s.root, 'game', 'my_world'); put(path.join(w, 'data', 'a.ini'), 'one'); fs.mkdirSync(path.join(w, 'empty')); const a = J.keepWayBack(w, s.a());
+    assert.deepEqual([a, fs.readFileSync(path.join(a, 'data', 'a.ini'), 'utf8'), fs.existsSync(path.join(a, 'empty'))], [path.join(s.ways, 'worlds', 'my_world'), 'one', true]); assert.ok(fs.existsSync(path.join(w, 'data', 'a.ini')));
+    put(path.join(w, 'data', 'a.ini'), 'two'); assert.equal(J.keepWayBack(w, s.a()), path.join(s.ways, 'worlds', 'my_world~2')); assert.throws(() => J.keepWayBack(w, s.a({ waysBack: null })), /ways_back_dir/);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 asked where a folder went, the trail names the place of one that was moved, and the way back to a checkout git let go', async () => {
+  const s = scratchBox(['q-one']); try {
+    const o = s.p(), p = J.plan(o), head = git(s.w[0], 'rev-parse', 'HEAD'); J.apply(p, o); await J.archive(p, o);
+    assert.match(J.whereIs('q-d1', o).join('\n'), new RegExp('q-d1-lap.*' + path.join(s.laps, 'q-d1-lap').replace(/\\/g, '\\\\'))); assert.match(J.whereIs('Q-ONE', o).join('\n'), new RegExp('worktree add.*' + head.slice(0, 8))); assert.deepEqual(J.whereIs('q-nothing', o), []);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 the sizes counted beforehand are the true ones, largest first, a link not followed', { skip: process.platform !== 'win32' }, () => {
+  const s = archiveBox(); try {
+    put(path.join(s.scr, 'big', 'deep', 'a.bin'), Buffer.alloc(50000)); fs.symlinkSync(path.join(s.scr, 'big'), path.join(s.scr, 'q-link'), 'junction');
+    const r = J.countSizes(s.o({ countRoots: [s.scr] })); assert.equal(r.largest[0].path, path.join(s.scr, 'big')); assert.equal(r.largest[0].bytes, 50000); assert.equal(r.largest.find((x) => x.path === s.lap).bytes, J.survey(s.lap).bytes); assert.ok(!r.largest.some((x) => /q-link/.test(x.path)));
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(s.data, 'scratch-sizes.json'), 'utf8')).largest, r.largest);
+  } finally { scratch.rm(s.root); }
+});
+test('D986 an open order that names the shared folder keeps every visit in it', () => {
+  const s = outputBox(); try {
+    const d = path.join(s.scr, 'in-assetto-visits', 'one'); put(path.join(d, 'state.json'), '{"phase":"done"}'); age(d, 1); openLap(s, { packet: 'Look in in-assetto-visits.' });
+    assert.match(whyKept(J.plan(s.o({ room: s.room })), d), /open lap/); assert.ok(has(J.plan(s.o({ room: null })), d));
   } finally { scratch.rm(s.root); }
 });
