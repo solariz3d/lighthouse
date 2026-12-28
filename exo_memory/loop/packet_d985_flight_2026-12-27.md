@@ -7,6 +7,7 @@ SPLIT: Echo the flight, timed and mended; Alpha the visit made ready, at the sam
 
 ## His words
 - 27 December, 22:40: "because rememeber the whole point we are making the hub world as detailed in our app is because we can also build within the world within the track builder, the camera should be able to traverse the loaded in world without lag"
+- 27 December, 22:42: "but listen, if the world works better when i f7 fly around in it, it should probably work better also in track builder mode"
 - 26 December, 16:12: "i just realized it needs to load in good when flying around for the track builder version as well to build the track where you can see the props and environment"
 
 READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/bar_fly_the_world_in_the_builder_2026-12-27.md` whole (the bar); `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_builder_flies_and_needs_all_2026-12-26.md` whole; Charlie's hand-back `C:/consonance-scratch/c-d799-roads-rec/exo_memory/handback/p-d985-join-C_2026-12-27.md`; your own `C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d962-slowframes-E_2026-12-26.md`; the research `C:/Users/nname/Desktop/lighthouse/exo_memory/research/webgpu_loading_without_stops_2026-12-23.md` and `C:/Users/nname/Desktop/lighthouse/exo_memory/research/frame_rate_standards_and_beyond_2026-12-23.md`. Name in the hand-back what you opened.
@@ -14,14 +15,14 @@ READ FIRST: `C:/Users/nname/Desktop/lighthouse/exo_memory/loop/bar_fly_the_world
 ## Known
 - **Nobody has timed a flight on the finished map with the stores.** Charlie's timing (`Z:/consonance/c-d985/time.log`) ran the opening, the turn and the idle shots.
 - The bench `world/frame-times` flies the whole map on the hub's page (`--phases flight`, twice over). With `--page builder` it drags a handle and does not fly.
-- The builder draws the hub's own world through `app/preview/worldview.js`, with a renderer of its own.
+- **F7 and the builder draw one world.** F7 is the hub's free camera (`app/home/world/noclip.js`). Opened from the hub, the builder borrows the world that stands there and draws it from its own camera (`app/preview/hubview.js`); only where there is no hub does it make its own (`worldview.js`). On top of it the builder draws the road, and a depth picture of the world so that rocks hide it.
 - The join has the finished map, not the stores' paving: 7d24c9b1 merges into it without a conflict (tried at 662a6f11). His app runs 5c7e0c68; his songs under it are why nothing of it is ever pushed.
 
 ## What must come out
 1. **The hub's flight:** the join with 7d24c9b1 in it, beside 5c7e0c68, first pass and second.
-2. **The builder's flight, as a setting of the same bench:** a track open in the desert, from the hub to the dam, the town, the stores and back, at the speeds he has there, low and high, sharp turns, and a point laid on the way. First pass while the places come in, second with all in; the join beside 5c7e0c68.
+2. **The builder's flight, as a setting of the same bench, opened from the hub as he opens it:** a track open in the desert, from the hub to the dam, the town, the stores and back, at the speeds he has there, low and high, sharp turns, and a point laid on the way. First pass while the places come in, second with all in; the join beside 5c7e0c68.
 3. **Every frame over 25 ms, with the place it came at and what the page was doing.** And whether a place arrived in front of the eye.
-4. **What is slow is mended at its cause, and nothing he sees is lost.** A mend that would take more than this piece is not begun: it is written up, with its cause shown and the saving measured, to open the next inquiry.
+4. **F7 first.** What is slow in both is the world's and is mended there; what is slow in the builder alone is its extra work, and is mended there. **What is slow is mended at its cause, and nothing he sees is lost.** A mend that would take more than this piece is not begun: it is written up, with its cause shown and the saving measured, to open the next inquiry.
 5. **One line for him:** can he fly the world and build in it without lag, yes or no, and where not.
 
 **Bar:** the 95th at or under 6.9 ms, and no frame over 25 ms once the world is in. The goal stays above 360 a second.
