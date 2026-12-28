@@ -26,3 +26,6 @@ REPLACES the order in `handoff_lighthouse_2026-12-27-D.md` "The work": this goes
 **Bar:** 5 GB in the folder before 4 is counted; no picture worse; no slower in the game.
 TIER: prove it — seen at once: no; cheap to undo: yes
 **Wrong if** he sees a difference, a wheel feels one, or it got small by making something worse and nobody said so.
+
+## His small remarks, collected (no ring, no branch of their own)
+- **The hub's drive changes shade at a straight cut** (his picture, 00:3x; its name: "ashpalt different color wtf i think i like the lighter shade"). Read in the code, not yet proven by a changed picture: the hub's lane ends inside the gate at `startsAt` (`app/home/world/hub/roads.js:29`, `:36`), and the drive's own tar begins there (`outside/desert.js:183`). Two colours: lane 0.175 grey, tar `FRESH` 0.098 (`hub/roads_surface.js:19`). In his picture the light side is 3.5 to 4.3 times as bright, more than the colours alone give, so the two are likely LIT differently too (`lightOf` against `onLand`): look at both. Wanted: the lighter shade on both sides, no cut, by day and night. The Assetto twin copies the tar's number (`src/export/worldroads.js:53`): change it with the hub. Goes with the next hub build; NOT edited in the checkout while the world is written from it.
