@@ -64,7 +64,11 @@ async function opening(i, store) {
   say(`${n}: ${res} at ${at()} s; graphite ${F.skia_graphite}, direct composition ${A.directComposition}, webgpu ${F.webgpu} ${notes.join(' ')}`);
   const kept = path.join(data, 'shader-store.log'); if (fs.existsSync(kept)) { const l = fs.readFileSync(kept, 'utf8').trim().split('\n').filter((x) => /again|card/.test(x)); if (l.length) say('   the program: ' + l.join(' | ')); }
   if (page && !page.isClosed()) await page.screenshot({ path: path.join(o.out, `${n}.jpg`), type: 'jpeg', quality: 80 }).catch((e) => say(`   no picture: ${e.message}`));
-  if (page && !page.isClosed() && res !== 'STARTED') {   // what the browser itself says of its graphics, and what brings them back
+  if (page && !page.isClosed() && /^TOLD/.test(res)) {   // the button does what it says
+    const t0 = Date.now(), clear = await page.waitForFunction(() => !document.querySelector('.intro'), { timeout: 15000 }).then(() => true, () => false); say(`   the intro was off the message ${clear ? `${((Date.now() - t0) / 1000).toFixed(1)} s later` : 'never, in 15 s'}`); await page.screenshot({ path: path.join(o.out, `${n}_message.jpg`), type: 'jpeg', quality: 80 }).catch(() => null);
+    const t = Date.now(); await page.click('.world-gone button').catch((e) => say(`   the button: ${e.message}`)); while (b.connected && Date.now() - t < 9000) await sleep(100);
+    say(`   the button pressed: ${b.connected ? 'the program stayed' : `the program began itself again after ${((Date.now() - t) / 1000).toFixed(1)} s, ${await find(15) ? 'and its page is there' : 'and no page came'}`}`);
+  } else if (page && !page.isClosed() && res !== 'STARTED') {   // what the browser itself says of its graphics, and what brings them back
     say(`   the browser: ${JSON.stringify(F)} ${(g.devices || []).map((x) => x.deviceString || x.deviceId).join(', ')}`);
     for (const s of [0, 2, 5]) { await sleep(s * 1000); say(`   asked in the page at ${at()} s: ${await page.evaluate(ask).catch((e) => e.message)}`); }
     // a second page of the same browser has a process of its own: is it the browser that has no graphics, or only this page's process?
@@ -79,7 +83,8 @@ async function opening(i, store) {
   }
   if (b) b.disconnect(); kill(); await sleep(700);
   const l = path.join(d, 'web', 'EBWebView', 'chrome_debug.log'); if (fs.existsSync(l)) fs.copyFileSync(l, path.join(o.out, `${n}.browser.log`));   // where args ask for one: --enable-logging
-  fs.rmSync(path.join(d, 'web'), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+  // the browser may hold its folder a while longer: what stays is told, and stops nothing
+  try { fs.rmSync(path.join(d, 'web'), { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch (e) { say(`   its browser folder stays: ${e.code}`); }
 }
 (async () => {
   for (let i = 1; i <= o.starts; i++) for (const s of o.stores) {
