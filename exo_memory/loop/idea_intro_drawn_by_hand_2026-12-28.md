@@ -43,3 +43,8 @@ HIS: "nooo broo thats all wrong, dont zoom into the car until right before it en
 - **Wrong in mine (11:19):** I cut it in three: a 360, a stop on the hood, a quick 180.
 - **Now** (`lib-ink`, newest commit; replaces the 11:19 timing above): one turn of 540 degrees in 2.0 s at one speed, the camera back; it goes in on the hood from 1.72 s; white from 2.12 s, full by 2.46 s. Filmed with three cars; intro and turbine tests 51 pass, 0 fail, none covers the ending.
 - **Small faults left:** a trail of dots at the ends of twin flames while it spins; the smoke in the spin is loose balls.
+
+## 11:29, which way it spins
+HIS: "very close, except the spin must correspond to the turn it goes into right turns,it spins left, left turns it spins right"
+- **Made** (`lib-ink`, newest commit): `road.js` `turnIn()` finds the next bend the car goes into; the ending begins there and turns against it. The car stays part of the way up the bank. Filmed: a left, a right, a left (`page/ending.mp4`).
+- **What it costs:** the bends come 2.8 to 4.9 s apart (measured, 2 to 31 s of the drive), so once the hub is ready the car may drive on up to about 5 s before it spins, then 2.5 s. HIS to weigh when it is wired in.
