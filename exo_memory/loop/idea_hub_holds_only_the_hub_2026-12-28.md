@@ -19,3 +19,15 @@
 **Not known:** how much of the 10 GB it takes away. Measure one opening before and after, by program.
 TIER: check it — seen at once: yes; cheap to undo: yes
 **Wrong if** he looks out of the gate or from the roof and something is missing or rough that was not before; or the memory hardly moves.
+
+## The cars, in the same piece (his, 00:54: "but what about the optimized models of the cars too?")
+Planned 12-27 (`map_new_cars_cost_2026-12-27.md` Part 2, his idea of 03:23), NEVER BUILT. Built already: the one-draw copy from far off, small pictures for all but the chosen car and its neighbours.
+**Known** (`handback/p-d982-run-E_2026-12-27.md`, on D): the near car 1.4 ms still, 0.8 turning, by its paint over many points, not its triangles; the other 13 nothing; all cars' part of the CARD small (going round all 14 adds 0.3 GB). So lighter shapes buy memory, not frames; Echo said the same.
+**Not known, first to count:** the cars' part of the 10 GB of the machine's memory. `carcache.js` keeps each car and each skin it has read for the whole session. 14 cars here, 484 MB of main model files.
+**The new shots change it:** each shot has one car close and whole; the rest stand behind it.
+1. Count what the cars hold in memory: the hub with them and without.
+2. The one in the shot: whole, crisp, its paint 0.5 ms cheaper or more. Made ready before the cut, let go some shots later.
+3. The others: a middle version made as the hub loads, his files untouched: nothing that cannot be seen from outside, few points lost on flat parts.
+4. Full pictures packed.
+**Bar:** old beside new, he cannot tell which; the 24 clips are made with it on.
+Assetto: the cars he drives are their makers' files and stay as they are.
