@@ -37,3 +37,9 @@ HIS: "it needs to do the t-180 360 transition and then the camera zooms into the
 - **Made on `lib-ink`** (newest commit): `scene.frame({ end })`, 2.8 s: 360 by 1.4 s with the camera down on the hood, 180 by 1.95 s, held facing, a white burst from the nose. `road.js` `stand()` keeps the feet on the road while it turns.
 - **Looked at:** twelve cars at the hood and facing; three whole films from three bends (`Z:/consonance/lib-1228/sketch/page/ending.mp4`; the hub in it is a clip joined on). Intro and turbine tests 51 pass, 0 fail; none of them covers the ending.
 - **Owed before it is in the hub:** `intro.js` and `worker.js` must start the ending when the load is done, hold the box 2.8 s, and fade from white; a skip opens at once; where the name T-180 HUB stands.
+
+## 11:27, the first ending was wrong
+HIS: "nooo broo thats all wrong, dont zoom into the car until right before it ends, and plus the 180 spin it does is fast and not continuous from the 360. it basically a 360+180 degree spin"
+- **Wrong in mine (11:19):** I cut it in three: a 360, a stop on the hood, a quick 180.
+- **Now** (`lib-ink`, newest commit; replaces the 11:19 timing above): one turn of 540 degrees in 2.0 s at one speed, the camera back; it goes in on the hood from 1.72 s; white from 2.12 s, full by 2.46 s. Filmed with three cars; intro and turbine tests 51 pass, 0 fail, none covers the ending.
+- **Small faults left:** a trail of dots at the ends of twin flames while it spins; the smoke in the spin is loose balls.
