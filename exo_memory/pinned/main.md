@@ -31,11 +31,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-28 07:1x, L
-- **L412, the smaller map (Assetto):** both mains pushed 07:05 (T-180 0aea6d24, lighthouse b306c6ea). 15.34 -> 7.19 GB; on the drive 15.25 -> 3.47. LIB laid it into his game on L at 06:46; the old one is kept in `C:/consonance-scratch/lib-world-1228/game_before_l412`. **NOT checked:** put-back (eleven files with faces unmatched, its sums never reached), drawn against hit, six pictures, no drive, no loading time. Stopped at his word 07:26: Harmonia's first job next session, then L412 closes.
-- **D has the code, not the map:** `tools/world-make.cjs` makes it. A change in the writer's code wipes its finished parts (`moved`); solartower, cliffs, drift_hall and well read differently at every start, why is open.
+## State, 12-28 13:4x, D
+- **OPEN: the hub, then the map in Assetto made whole** (his go 08:55), `loop/map_hub_and_map_2026-12-28.md`. Round one, D988, landed and pushed (T-180 fb1b9457; `handback/p-d988-landing-R_2026-12-28.md`). **Round two is D989,** `loop/graph_D989.json`, nine nodes, registered 13:35, four roots delivered. E opens, minute, visit; A gamehall, memory; B roads, write; C looks, laying. The graph rings Harmonia at the end (`loop/order_d989_harmonia_2026-12-28.md`). Bars: the hub opens every time (4 of 13 hidden openings had no world), memory under 4 GB (peak 9.8), wheels on the road drawn.
+- **D989, what is mine:** B and C share ONE visit to his game, E times it at the end: they raise_pull, I check acs.exe and that he is told first. The first public package of the map waits for his word. His six songs: on 53f06e71, never pushed.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
-- **What comes next:** `loop/handoff_lighthouse_2026-12-28-L.md`: the hub, by the talk first, nothing ordered before his go; the full map timed in Assetto, base and with CSP effects (LIB's).
+- **After D989:** he tests hub and map, then the AI driver (his 08:55), `loop/plan_our_driver_2026-12-27.md`.
 - **The hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
