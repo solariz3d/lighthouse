@@ -8,7 +8,7 @@
  *       top      [middle x, middle z, half the width in metres]: from straight above, north (+z) up, west (+x) left
  *       eye, at  [x, y, z]: from a point in the air to another, lens in mm on 36 mm film
  *       ribbons  [{ p: [[x, y, z]], w, c, min, lift, bias }]: w metres wide and never under min pixels; bias, how many metres nearer it counts, so it is not lost in the ground
- *       labels   [{ at: [x, y, z], c, text }]: a dot and digits beside it; hidden where the land stands before it
+ *       labels   [{ at: [x, y, z], c, text }]: a dot and letters or digits beside it; hidden where the land stands before it
  *   save(file, picture)               a png
  *   read(file) -> { W, H, at(across, down) }   the colour at a place of a png, eight bits a colour, between the pixels too */
 const fs = require('fs');
@@ -123,10 +123,11 @@ function shoot({ grids, ribbons = [], labels = [], eye, at, lens = 30, top = nul
   return { W, H, px };
 }
 
-// digits, three across and five down, a bit a point
-const DIGITS = { 0: 0o75557, 1: 0o26227, 2: 0o71747, 3: 0o71717, 4: 0o55711, 5: 0o74717, 6: 0o74757, 7: 0o71122, 8: 0o75757, 9: 0o75717 };
+// letters and digits, three across and five down, a bit a point
+const DIGITS = { 0: 0o75557, 1: 0o26227, 2: 0o71747, 3: 0o71717, 4: 0o55711, 5: 0o74717, 6: 0o74757, 7: 0o71122, 8: 0o75757, 9: 0o75717,
+  A: 0o25755, B: 0o65656, C: 0o34443, D: 0o65556, E: 0o74647, F: 0o74644, G: 0o34553, H: 0o55755, I: 0o72227, J: 0o11152, K: 0o55655, L: 0o44447, M: 0o57755, N: 0o65555, O: 0o25552, P: 0o65644, Q: 0o25573, R: 0o65655, S: 0o34216, T: 0o72222, U: 0o55557, V: 0o55552, W: 0o55775, X: 0o55255, Y: 0o55222, Z: 0o71247, '-': 0o00700, '.': 0o00002 };
 function write(put, x0, y0, text) {
-  const on = []; [...String(text)].forEach((ch, n) => { for (let b = 0; b < 15; b++) if (DIGITS[ch] >> (14 - b) & 1) on.push([x0 + n * 8 + (b % 3) * 2, y0 + Math.floor(b / 3) * 2]); });
+  const on = []; [...String(text).toUpperCase()].forEach((ch, n) => { for (let b = 0; b < 15; b++) if (DIGITS[ch] >> (14 - b) & 1) on.push([x0 + n * 8 + (b % 3) * 2, y0 + Math.floor(b / 3) * 2]); });
   for (const [x, y] of on) for (let j = -1; j <= 2; j++) for (let i = -1; i <= 2; i++) put(x + i, y + j, [20, 20, 20]);
   for (const [x, y] of on) for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) put(x + i, y + j, [255, 255, 255]);
 }

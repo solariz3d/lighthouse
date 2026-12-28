@@ -12,7 +12,7 @@ const { route } = require('./route.js');
 
 const OWN = {   // the settings each job reads; any other is refused, so a wrong hope is seen at once
   heights: ['box', 'step'], profile: ['lines', 'line', 'smooth', 'every', 'side', 'above'], flood: ['lines', 'walls', 'smooth', 'climb', 'cell', 'from', 'least'],
-  picture: ['box', 'step', 'lines', 'line', 'over', 'drawn', 'smooth', 'eye', 'lens', 'size', 'marks'], fit: ['drawn'],
+  picture: ['box', 'step', 'lines', 'line', 'over', 'drawn', 'smooth', 'eye', 'lens', 'size', 'marks', 'points'], fit: ['drawn'],
   sight: ['lines', 'line', 'smooth', 'every', 'sees', 'up', 'aside', 'within'], settle: ['lines', 'line', 'smooth', 'every', 'side', 'part'],
   lay: ['plans', 'every', 'bank', 'grade'],
   route: ['lines', 'line', 'every', 'side', 'through', 'wide', 'grade', 'bend', 'loose', 'keep', 'clear'],
@@ -167,6 +167,12 @@ const OVER = [['cyan', [0, 235, 255]], ['yellow', [255, 240, 0]], ['lime', [130,
 function laid(world, lines, colour, { bias, min, wide = 0, onTop = false, lift = 0.6 }) {
   return lines.map((l, i) => ({ p: walk(l, 8).map(([x, z, y]) => { if (y !== null && !onTop) return [x, y, z]; const g = world.at(x, z); return [x, y === null ? g : Math.max(y, g), z]; }), w: l.w || wide || 8, c: colour(i), bias, min, lift }));
 }
+/** Places by name out of a .json { name: { x, z, r, c } } -> [{ name, x, z, r, c: [colour's name, colour] }]. r: a circle round it, in metres; c: a colour of the lines, else white */
+function pointsOf(file, half) {
+  const J = readJson(file, 'points'), all = J && typeof J === 'object' && !Array.isArray(J) ? Object.entries(J) : []; if (!all.length) throw refuse(file + ' holds no points: it is a .json { "name": { "x": metres, "z": metres, "r": metres, "c": a colour } }');
+  return all.map(([name, q]) => { if (!q || !Number.isFinite(q.x) || !Number.isFinite(q.z) || Math.max(Math.abs(q.x), Math.abs(q.z)) > half) throw refuse('the point ' + JSON.stringify(name) + ' has no x and z in metres on the land'); if (q.r !== undefined && !(q.r > 0)) throw refuse('the point ' + JSON.stringify(name) + ' has a circle of ' + q.r + ' m');
+    const c = [...FIRST, ...OVER].find(([n]) => n === (q.c || 'white')); if (!c) throw refuse('the point ' + JSON.stringify(name) + ' has a colour that is none of ' + [...FIRST, ...OVER].map(([n]) => n).join(', ')); return { name, x: q.x, z: q.z, r: q.r || 0, c }; });
+}
 function eyeOf(text, world) {
   const m = String(text).split(/\s+to\s+/); if (m.length !== 2) throw refuse('eye is x,y,z to x,y,z: where it stands, then what it looks at; y is the height in metres; got ' + JSON.stringify(text));
   const [eye, at] = m.map((v) => numbers(v, 3, 'eye is x,y,z to x,y,z, y the height in metres'));
@@ -199,10 +205,13 @@ function picture({ inputs, world, out, log }) {
     ...laid(world, first, colour(ONE), { bias: top ? 20000 : 12, min: 3, wide: 10, onTop: true, lift: 2 }), ...laid(world, over, colour(TWO), { bias: top ? 30000 : 16, min: 1.8, wide: 4, onTop: true, lift: 3 })];
   const marks = amount(inputs.marks, 500, 'marks', 0), labels = []; if (marks > 0 && marks < 10) throw refuse('marks is 0 for none, or 10 metres and up');
   if (marks) first.forEach((l, i) => { for (let s = 0; s <= l.s[l.s.length - 1]; s += marks) { const [x, z, y] = pointAt(l, s); labels.push({ at: [x, Math.max(y ?? -1e9, world.at(x, z)) + 4, z], c: colour(ONE)(i), text: String(s) }); } });
+  const points = inputs.points ? pointsOf(inputs.points, F) : []; for (const q of points) { labels.push({ at: [q.x, world.at(q.x, q.z) + 4, q.z], c: q.c[1], text: q.name });
+    if (q.r) ribbons.push(...laid(world, [lineOf(q.name, Array.from({ length: 49 }, (_, i) => [q.x + q.r * Math.cos(i / 24 * Math.PI), q.z + q.r * Math.sin(i / 24 * Math.PI)]), { w: 1 })], () => q.c[1], { bias: top ? 25000 : 12, min: 2, onTop: true, lift: 2 })); }
   const k = Math.max(dx / W, dz / H); if (top) { W = Math.max(1, Math.round(dx / k)); H = Math.max(1, Math.round(dz / k)); }
   save(path.join(out, 'picture.png'), shoot({ grids, ribbons, labels, ...(cam ? { ...cam, lens: amount(inputs.lens, 30, 'lens', 5, 400) } : { top: [(x0 + x1) / 2, (z0 + z1) / 2, dx / 2] }), W, H }));
   log('picture.png, ' + W + ' x ' + H + (top ? ', from above, north up, west left, ' + k.toFixed(2) + ' m a pixel, x ' + Math.round(x1) + ' (left) to ' + Math.round(x0) + ', z ' + Math.round(z1) + ' (top) to ' + Math.round(z0) : ', from ' + inputs.eye) + '; built roads are dark' + (paper ? '; under it ' + paper.at + ', ' + paper.k.toFixed(2) + ' m a pixel of its own, its ties off by ' + paper.off.map(one).join(', ') + ' m' : ''));
   first.forEach((l, i) => log('  ' + ONE[i % ONE.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m' + (marks ? ', a mark every ' + marks + ' m' : ''))); over.forEach((l, i) => log('  over it, ' + TWO[i % TWO.length][0] + ': ' + l.name + ', ' + Math.round(l.s[l.s.length - 1]) + ' m'));
+  points.forEach((q) => log('  ' + q.name + ': ' + q.c[0] + ', x ' + Math.round(q.x) + ', z ' + Math.round(q.z) + (q.r ? ', a circle of ' + one(q.r) + ' m' : '')));
 }
 
 // ---- sight ----
