@@ -30,20 +30,18 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-27 22:18 D
-- **HIS ORDER, 09:16, while he sleeps: one to five, one after the other** (loop/order_do_up_to_5_2026-12-27.md). The librarian maps, I split. Nothing opens on his screen.
-- **1 = D980 and 2 = D982 LANDED.** 300 at the hub in Assetto not reached (175 at noon).
-- **3 = D983, the map finished**: its world is IN HIS GAME since 17:38 (LIB); lands INSIDE D984. **A written, checked world goes in at once when his game is closed (LIB does it); his drive is the trial, no visit first.**
-- **4 = D984, stores, stations, spawns**: A writes its world, C `mends` (c-d984-mends; D985's join stands on it); then R lands both, once. **The script's letters are not in the branch: R commits them at the landing**, packet_d984_world. For him: name and look, which garage, where the stores stand.
-- **5 = D985, pages and opponents** (on 9d3747d8): all pieces green; C joins, then A visit. **Opponents: only on tracks made for them, never our world (his 17:16)**.
-- **D987, OUR DRIVER, DRIVEN 12-27, game closed 22:15, all green, with R to land.** The jump that works itself out: Thunderhead 3 of 3 (hold 0.23 s, 14.5 m past the edge), a Hazen Loop lap, 7 of 8 first tries on new tracks. Next piece: margin on long jumps (Hazen's third 1.4 m short), the swing after a fast touch (to 58°), O-9, O-4, the old car's spin on Centrifuge, the pit exit. Game not opened again without his word.
-- **THEN the lighter world** (map_lighter_world), after D985 lands; I split it.
-- **D986:** R lands both; no real move before D987 is on main (b/c/e/o-d706, c-d697 stay till then); LIB reads the list. `app/home/intro/**` is LIB's.
-- **R's order 22:18:** C's D985 timing if short, D986, D984, D987. LIB puts D984's world in, without `*.still`.
+## State, 12-28 00:1x, D closed
+- **D980 and D982 to D987 are LANDED and pushed:** T-180 main 77b2557a, driver main 3fd4933. No graph runs, nobody holds a packet.
+- **HIS WORD 12-27 22:47 and 23:30:** no new work on D; all landed, handed off and pushed, then LIB turns the PC off. He works on L from 12-28 midnight. **What comes next, and who knows it: `loop/handoff_chair_2026-12-27-D.md`,** beside the librarian's of the same date.
+- **First inquiry after it: the hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder. The flight bench flew with an idle shot most likely running: its figures of 12-27 answer nothing.
+- **A hub build's packet names his own use first:** open it cold with his cars, fly, build. We had timed opening, turning and idling; he saw the stutter in 30 s.
+- **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** D984's is in since 12-27 22:19. Opponents only on tracks made for them, never our world (his 17:16).
+- **Our driver:** Assetto not opened again without his word. Next piece in the handoff. **Then the lighter world** (map_lighter_world).
+- D986: the delete guard is live on D, not yet on L. `app/home/intro/**` is LIB's.
 - **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on, no order needed** (loop/change_light_work_while_he_drives_2026-12-26.md; his 16:24). New packets say this in place of "his game open stops nothing"; the builder or hub open: one hidden hub at a time.
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. His app: 5c7e0c68, on it.
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. 5c7e0c68 and d306fc84 (his app now) are on it: private page only.
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
 - HOLD for his yes: O D939, A D940, C D942.
