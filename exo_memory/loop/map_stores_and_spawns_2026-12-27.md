@@ -38,3 +38,5 @@ Order: 1 first; then 2 with 3, 4, and 5 side by side; 6 joins them.
 TIER: 1 to 3 prove it — seen at once: no; cheap to undo: yes. 4 to 6 check it — seen at once: yes; cheap to undo: yes.
 **Wrong if** he picks a place and lands in a wall, under the road or on a car; or a name comes up twice; or the store looks like a real chain's; or a race can be spoiled by the menu.
 **For him, one at a time, when he is up:** the brand's name and look, from the mock; which garage; where the stores stand.
+
+**RULED, his 18:50 of 12-27:** "sundew is a good name". The brand is Sundew; Fernway and Rainleaf are dropped.

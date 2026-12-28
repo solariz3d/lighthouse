@@ -18,11 +18,12 @@ READ FIRST: his words above, with their place in `C:/Users/nname/Desktop/lightho
 ## What must come out
 1. **Our world gets no driving line, now or later:** opponents race on tracks made for it (`C:/Users/nname/Desktop/lighthouse/exo_memory/loop/change_d985_opponents_purpose_tracks_2026-12-27.md`). If the last world written holds a note on opponents, it says so without "yet"; no world is written for this.
 2. **One skin made by Paint, laid ready beside, not in his cars,** and the list of what goes where.
-3. **One visit ready and NOT run,** short, joined with those already waiting: does a painted skin look in the game as in the hub; does a flat-coloured car take a larger picture; do the opponents start, each in its own skin and strength, on ONE purpose-made track that has a line, the one Bravo names in `C:/consonance-scratch/b-d799-hall-rec/exo_memory/handback/p-d985-purpose-B_2026-12-27.md`; if Bravo names none, that part is left out and said.
+3. **One visit ready and NOT run,** short, joined with those already waiting: does a painted skin look in the game as in the hub; does a flat-coloured car take a larger picture. **No opponents in it:** the car maker's own are out of the hub (his 18:25), ours come later and get their own visit.
 4. His yes is needed for each part of it, and the list says so.
 **Wrong if** the visit needs a second one, or it starts anything without his word.
 
 ## How to work
+- **What you make goes to `Z:/consonance/a-d985`** (his word, 18:12): pictures, films, worlds, kept builds, evidence. Only checkouts and their builds stay under `C:/consonance-scratch`. Frames and anything timed are read from C:, and go over when done.
 - **Yours:** the visit's list, and what it lays ready.
 - Code: a new branch `a-d985-visit` on Charlie's join, in `C:/consonance-scratch/a-d805-join`; what lies there now is committed first and stays as a branch. Records: `C:/consonance-scratch/a-d805-join-rec`, going on in your branch there.
 - **Assetto is not opened, for any reason,** and no AI car drives: that waits for his word. His game, cars, skins and settings are read, never written, by us or by a test.
