@@ -121,7 +121,7 @@
   "variations": [
     {
       "id": "drive-through",
-      "what": "a car rolls into a ring for the first time",
+      "what": "a car rolls into a ring that was not there before it",
       "set": {
         "drive": "0,0,0,120; 0,0,400,120",
         "seconds": "15"

@@ -69,3 +69,10 @@ test('a point that goes over and comes straight back is counted, one that goes o
 
 // ---- acts.js ----
 test('asked-of-the-world: the acts come in the order of their seconds, and one without a second is refused', () => { const { actsOf } = require('./acts.js'); assert.deepEqual(actsOf("8: el.fromProtos(); 1: el.toProto(1)").map((a) => [a.at, a.does]), [[1, 'el.toProto(1)'], [8, 'el.fromProtos()']]); assert.throws(() => actsOf('el.toProto(1)'), /an act is a second and what is done/); });
+
+test('left-out: what a hidden change leaves out a picture late is told from the same moment with everything drawn', () => {
+  const { apart, SWITCH } = require('./twice.js'), w = {}; new Function('window', SWITCH)(w); const s = w.__twice, pic = (car) => { const a = new Uint8ClampedArray(20 * 4).fill(100); if (car) a[28] = 180; return a; };
+  const drawn = (pose, side) => { s.pose = pose; s.side = side; return s.pick('car', pose > 1, true); };
+  drawn(1, 'late'); assert.equal(drawn(2, 'late'), false, 'one picture late the car is still left out'); s.side = 'off'; assert.equal(s.pick('car', true, true), true, 'with the change off it is drawn');
+  assert.deepEqual(apart(pic(false), pic(true), 5), { any: 1, seen: 1, worst: 80, box: [2, 1, 2, 1] });
+});
