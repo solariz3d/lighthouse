@@ -6,7 +6,7 @@ Replaces the lean "the car maker's own opponents first" (mine, `librarian/2026-1
 
 **What he will see:** he makes a T-180 track in the builder, picks a race, and T-180s race him on it: they get round, sound right, use angle only where it pays, land the jump, and each drives a little differently.
 
-READ FIRST: his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road live, :258 a field that improvises, :334 one slider, :379 learn the technique, :380 to :387 the last days) · `research/t180_v013_against_the_builder_2026-12-25/05_our_ai_driver.md` (whole) and `04_opponent_upstream.md` · `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `loop/handoff_t180_ai_car21_2026-12-08-D.md` · `handback/p-l311-gears-B_2026-12-09.md` · `loop/plan_t180_lines_difficulty_2026-12-05.md` · `handback/p-d697-slider-P_2026-12-05.md`
+READ FIRST: `librarian/2026-12-06.md`:508 to :534 (his jump design, whole) · `research/fable_jumpsys_2026-12-07.md` · `handback/p-d706-zone-B_2026-12-07.md` · `handback/p-d706-jackfit-C_2026-12-07.md` · `handback/p-d706-exam-A_2026-12-07.md` · `handback/p-d706-field-C_2026-12-07.md` · his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road live, :258 a field that improvises, :334 one slider, :379 learn the technique, :380 to :387 the last days) · `research/t180_v013_against_the_builder_2026-12-25/05_our_ai_driver.md` (whole) and `04_opponent_upstream.md` · `research/t180_driver_reads_geometry_at_runtime_2026-12-03.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `loop/handoff_t180_ai_car21_2026-12-08-D.md` · `handback/p-l311-gears-B_2026-12-09.md` · `loop/plan_t180_lines_difficulty_2026-12-05.md` · `handback/p-d697-slider-P_2026-12-05.md`
 
 ## Where we left it (checked in the record)
 - On the builder's oval: 15.640 to 15.652 s against his 15.181. His: "it was amazing, just about as fast as me if i was at home on my setup" (05:lineage, brief:135).
@@ -22,17 +22,45 @@ READ FIRST: his words `briefs/t180_export_ai_line.md` (whole; :111 sees the road
 - Every lap of his we measured by is on the old car.
 
 ## Why it stalled, and what is different now (my reading)
-It was tuned on one hard track by somebody else, in the game, several changes at a time, and he watched it crash. Now it starts on tracks our own builder makes, where the exact road is known; it is worked out without the game first; and it changes one thing at a time.
+The driving held; the jump did not (his 18:30, and the record: it stopped at a jump on all three real tracks, below). The nights went into landing one jump on one track by hand, and the part that works out any jump by itself was built and never driven.
 
-## The steps, each finished before the next
-0. **His out, the plumbing stays.** `loop/piece_take_out_mod_opponents_2026-12-27.md`. With inquiry 5.
-1. **Ours on the new car.** Our driver as its own module behind v0.13's door, car11's numbers. The builder writes the speed per metre with the track: branch `d691-speed-profile-a` 5d1086015 was never merged, and its car is v0.12, so its limits are read again from v0.13. This also cures the long straight into a tight bend. Done when it laps the wide oval clean, ten in a row, about as close to him as the old one was.
-2. **Any track the builder makes, no jumps.** Bends, bowls, hills, half-pipes, the weave, the long straight into the tight bend, then a few of his own. No tuning per track: a track it needs tuning for is a fault in the driver. Tracks get a pit for each car (they export with 2 now).
-3. **Drives like a T-180.** The old ladder, one at a time: gears that rev right; angle only where it pays; brakes by his slowing down, not his pedal; then grip. Here TH comes back as the hard exam, and here one new lap of his on the new car is wanted (his own offer, brief:371).
-4. **The jump.** Jacks and the nose held in the air on the new jet, landing the same way every time. The test track is the one he named, [N2-3] at stabilizer -3 (brief:370).
-5. **A field.** They see each other and him, each takes its own line each lap, one strength setting. The slider's two open choices are asked here, not before.
-6. **Into the hub.** The grid built this week gets ours. Open: how a player gets the car. Ours stands on the mod author's files, so it is his leave or each player's own copy of the car, never our upload of his files (`loop/plan_t180_launcher_2026-12-05.md` 3.5).
-Later: servers.
+## CORRECTED 18:4x at his word
+HIS, 18:30: "its the jumps that we needed to get right, im pretty sure its godlike on every track already, we still havent tested multiple at once, we should do like up to 10 at once to see, please look into what i said i wanted it to be in past plans"
+My first version made him re-prove the plain driving and put the jump fourth and the field fifth. Wrong order. His words, by date:
+
+**What it is for.** A car that holds a decent pace on any track, for people to race and overtake; his pace is the stretch (brief:107). It sees the road by itself, no training per track (:111).
+
+**The jump, his design of 12-06** (`librarian/2026-12-06.md`:508 to :520):
+- 03:24: a solid stretch before each jump at full pace, "even on easier difficulties".
+- 03:26: "instead of training the driver for each tracks jump/s, we make a system for the driver that automatically figures it out first try on jumps that are made well".
+- 03:34: "just like a line on the track, its line through the jump with the two parts of the function": the jack's pressure and release on the ground, then the turbine catches the nose in the air and guides it into the lip of the landing.
+- 03:44: "the system should be how I do jumps from the replays of each track, then it converges into a system that does it on any future track".
+- 03:46: work the trace back from the AI's own use of both.
+- brief:370: [N2-3] at -3 is "the ultimate test".
+
+**The field:** "say 12 other AIs at once, they need to not just follow my line like racing androids or something" (:258). A different line each lap, of the same calibre (:274). Two cars make "a new third line that emerges from the interaction between" (:337). It looks out for itself, "not needlessly ramming, but can if it needs to" (:131 to :133). Picked in the hub by car and difficulty like any racing game (`librarian/2026-12-06.md`:672).
+
+## Where the jump and the field really stand (checked)
+- **TH:** laps; car19f's landing was his "close to perfect" (12-07 06:16); 12-09 "doesnt land the jump consistently enough".
+- **[L-S4]:** tumbled at its first jump, 36 to 50 m long: a fixed jack hold where he uses none.
+- **[N2-3]:** stopped at jump 1 on both L runs, 0.77 to 0.81 s after the lip. Never got to jump 3.
+- **The jump that works itself out** (car20s, the solver choosing the jack for each jump) was built offline and cut before it ever drove (`handback/p-d706-zone-B_2026-12-07.md` status; `research/fable_jumpsys_2026-12-07.md`). **This is where we left the jumps.**
+- Its weak part: the sum for how the nose moves in the air held on TH's big jump and missed on his 46 no-jack flights (5.7° out, 1.6 m at the landing; `librarian/2026-12-06.md`:618).
+- **New, and it helps:** on the old car the jack pushed at full force whatever the charge, so a small kick could not be asked for. On v0.13 the push grows with the charge (05 row 11): his "certain pressure and release" is now a real control.
+- **Many cars:** two ran once, on a 16 s oval, no contact, but never met on track (12-03). The seeded line per car is built and tested, never merged (`c-d697-drift` 30fd82a59). The rule for a car ahead is written, not built (`handback/p-d706-field-C_2026-12-07.md`).
+
+## The steps
+0. **The mod's opponents out, the plumbing stays.** `loop/piece_take_out_mod_opponents_2026-12-27.md`, with inquiry 5.
+1. **Ten at once, to see.** First, with the driver as it is: car21 carries its own copy of the old car, so it needs no port. The wide oval with 12 pits; 1, then 4, then 10 cars, each with its own line and pace. We learn what ten cost in frames, how they leave the pits, and where they get into each other. He watches. Not known: whether the old build runs on CSP 0.3.1; the one-car run says.
+2. **Onto the v0.13 car**, jacks and turbine given back to the AI, driving otherwise unchanged. Players race the new car, and the jump's physics is there.
+3. **The jump that works itself out.** His two parts, solved for each jump from its shape and the speed the car really has; full pace on the run-up at every difficulty. The air sum is made again from the v0.13 source and the AI's own flights, which record both what it pressed and what happened. His recordings check it; they are not the table. First on jumps made in our builder, short to long, jack and no jack, each landed at the first try. Then TH, [L-S4], and [N2-3] as the exam.
+4. **A real field.** They see each other and him, hold a line or take another, look out for themselves. Ten on a track with jumps.
+5. **Pace and one difficulty setting.** Gears that rev right, angle where it pays, toward his times. The slider's two open choices are asked here.
+6. **Into the hub**, on the grid built this week. Open: how a player gets the car (it stands on the mod author's files: his leave, or each player's own copy; `loop/plan_t180_launcher_2026-12-05.md` 3.5). Later: servers.
+
+Small and carried along: a track gets a pit for each car (they export with 2); the speed per metre with the track (`d691-speed-profile-a`, never merged).
+
+Wanted from him, at step 3 only: his jumps on the new car with the recorder on, since every recording is of the old one.
 
 ## Prior attempts that failed, not to be walked again
 Writing a driver's inputs into the real car in an AI slot (the game refuses the steer, 74,264 of 74,264, `librarian/2026-12-06.md`:880); his tyre law on the scripted wheels (car22) and his steering controller (car23), no lap; replaying his lap by rote (car21t); four changes stacked in one car (car21d); two versions sharing one session (car21g).
@@ -41,4 +69,4 @@ Writing a driver's inputs into the real car in an AI slot (the game refuses the 
 Opens after the lighter world, his order of 12-26 22:08 (the map, then the AI) and one inquiry at a time. Step 0 goes now. No AC run without telling him first.
 
 ABSENT: nothing of ours has met v0.13.0. Nobody has measured what a field of ours costs in frames.
-Wrong if: step 2 needs a number set by hand for any one track, or he sees it on TH before it laps our own tracks clean.
+Wrong if: a jump needs a number set by hand for that one track, or ten cars are first tried after everything else is polished.
