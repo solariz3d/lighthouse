@@ -41,3 +41,5 @@ NEXT: Harmonia run the three checks when Echo has counted, and join and build wh
 - **A new piece of his rides on Alpha's branch:** the monument's cars and the aqueduct's roof, `loop/packet_d988_monument_2026-12-28.md`, handed back inside `letgo`'s hand-back. No branch of its own.
 - **Two things join that no node carries or that must not be lost:** `lib-old-levels` (both commits, d627e4de and 9193ccd5), and Bravo's mend of `src/export/kn5write.js` with `app/test/page-starts.test.js`: Bravo reports that main 04bf27fc cannot open the track builder without it. If `smallmap` is red, that mend goes in all the same, before any hub is built from main.
 - **A row for round two, ASSETTO, prove it (export):** the game's own monument stands its cars by the same place (`src/export/look/hallcars.js`) and wants the same change, with the numbers out of Alpha's hand-back, before the next write of the map. The same for the aqueduct's roof, if the game's map shows his fault too.
+
+- 10:2x, from the librarian: three small branches for the join, one table: `loop/update_d988_lib_branches_2026-12-28.md`. It replaces what stood here of `lib-old-levels` alone.
