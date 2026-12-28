@@ -31,6 +31,11 @@ test('one-shape: a wide and a square picture come out in the one shape asked for
   const r = await sheet({ rows: `${a}|${b}`, shape: '1:1' }), [size, left, right, low] = r.at([25, 50], [156, 50], [156, 95]);
   assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(size, [206, 106]); assert.ok(near(left, RED)); assert.ok(near(right, BLUE) && near(low, BLUE), 'both fill the square');
 });
+test('where-they-differ: a third picture is black where the two are alike and white where they are not, with the share of the dots', async () => {
+  const c = png('c.png', 200, 100, RED, BLUE), r = await sheet({ rows: `${a}=before|${c}=after`, differ: 'yes' }), [size, same, other] = r.at([212 + 25, 25], [212 + 75, 25]);
+  assert.strictEqual(r.exit, 0, r.said); assert.strictEqual(size[0], 312); assert.ok(near(same, [0, 0, 0])); assert.ok(near(other, [255, 255, 255])); assert.match(r.said, /a\.png and c\.png: mean 100\.00 of 255; over 10: 50\.0%, over 30: 50\.00%, over 60: 50\.000%/); assert.deepStrictEqual(r.left, ['sheet.jpg'], 'nothing of its own is left');
+  await assert.rejects(sheet({ rows: `${a}|${b}`, differ: 'yes' }), /not of one size/); await assert.rejects(sheet({ rows: a, differ: 'yes' }), /two pictures to a row/);
+});
 test('what cannot be drawn is refused by name: no rows, a picture that is not there, a part outside the picture', async () => {
   assert.throws(() => rowsOf(' ; '), /rows/); assert.throws(() => cropOf('0.9,0,0.2,1'), /crop/); await assert.rejects(sheet({ rows: 'nowhere.png' }), /no such picture.*nowhere/);
 });
