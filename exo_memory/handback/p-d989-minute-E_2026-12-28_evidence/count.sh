@@ -1,0 +1,3 @@
+# the packet's count: the old and the new by turns, one opening each to fill the browser's folder, then three each; the last of each also held against whole
+cd /c/consonance-scratch/e-d988-rec; . Z:/consonance/r-d988/env.sh; D=Z:/consonance/e-d989/count; mkdir -p $D
+timeout 830 node consonance/benches/bench.js use frame-times --checkouts C:/consonance-scratch/e-d989-base,C:/consonance-scratch/e-d988 --holds yes --window 2560x1440 --clock now --cars-from G:/SteamLibrary/steamapps/common/assettocorsa --holds-screen 2.77 --holds-seconds 60,60,0 --holds-again 3 --holds-held 8 --out $D > $D/log.txt 2>&1; echo "exit $? $(date +%T)"
