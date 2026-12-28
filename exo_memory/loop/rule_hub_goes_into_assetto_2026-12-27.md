@@ -9,7 +9,7 @@ This replaces "hub only for now" in `loop/hub_and_assetto_2026-12-26.md`. Its ru
 2. **The guard sees half.** `test/export_look.test.js` goes red when a file makes a material the exporter does not know (five are red now). It cannot see a change INSIDE a shader: the eight grounds and the ripples went by it.
 3. **A world is written only when ordered**, and nothing ties it to a hub build.
 
-What does cross by itself, once 1 is mended: shapes, places, roads and pictures, for the writer reads the hub's own code. What never will: a formula in our shaders. The game cannot run ours; each effect is made once in the game's own way, and after that it follows.
+What does cross by itself, once 1 is mended: shapes, places, roads and pictures, for the writer reads the hub's own code. What does not cross by itself: a formula in our shaders. **Corrected 12-28:** the game CAN run ours, from the map's script (`research/csp_as_its_makers_2026-12-28/03_drawing_and_sound.md` §1; read, not yet tried); each effect is still carried over once, and after that it follows.
 
 ## What is wanted
 1. **One line.** The exporter's branch joins T-180's main, and hub and world are both made from main from then on. Tried dry (`git merge-tree`, ae4959d3 with a5c34a42): three files clash, CHANGELOG.md, `hub/roads_yards.js`, `props/cars.js`. The exporter's own tests and the hub's named ones, once. PROVE IT.
