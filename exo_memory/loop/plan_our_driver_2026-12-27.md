@@ -105,3 +105,6 @@ Wrong if: a jump needs a number set by hand for that one track, or ten cars are 
 - **The tracks, for what each proves:** Thunderhead (the bar: the landing it already made 3 of 3) · Centrifuge (no jumps, long: lap after lap, fast and the same) · Hazen Loop (long, many jumps) · Sakura Speedway (a jump, on a track it was never made for). No tuning per track: a change that helps one is run on the others.
 - Track names stay out of T-180's public repo and its commits; labels there.
 - D985's and D984's work in motion goes on beside it; the game's window and the timing runs take turns.
+
+## Waiting beside this plan (2026-12-28)
+- For steps 2 and 4, among other cars, AI and human: the Third Place's proposal, `exo_memory/third_place/plan_driver_among_others_2026-12-28.md`, with his words of 02:00 to 02:07 (the near-fall at 1:48 of the film, the cars on one line instead of the grid, aware of each other). His: "dont start any work just plan and document". Read it when the next round is planned.
