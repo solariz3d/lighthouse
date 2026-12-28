@@ -48,3 +48,41 @@ HIS: "nooo broo thats all wrong, dont zoom into the car until right before it en
 HIS: "very close, except the spin must correspond to the turn it goes into right turns,it spins left, left turns it spins right"
 - **Made** (`lib-ink`, newest commit): `road.js` `turnIn()` finds the next bend the car goes into; the ending begins there and turns against it. The car stays part of the way up the bank. Filmed: a left, a right, a left (`page/ending.mp4`).
 - **What it costs:** the bends come 2.8 to 4.9 s apart (measured, 2 to 31 s of the drive), so once the hub is ready the car may drive on up to about 5 s before it spins, then 2.5 s. HIS to weigh when it is wired in.
+
+## 11:31 to 11:33, no spin; the line; real tracks
+HIS: "its also not going hard enough into the outside banking, it needs to follow a better line, the cars i mean"; "fk it remove the spin altogether, perhaps we can do more variations of turns instead"; "learn from real t-180 track sections"
+- **Replaces** the endings of 11:19, 11:27 and 11:29: no spin. Kept as my assumption: the camera goes in on the hood at the last moment, then white (about 0.95 s in all).
+- **The road** (`lib-ink`, newest commit, `tools/intro/make_track.js`): from `research/t180_real_track_research_2026-12-14.md` §brief 2 to 7. Eight kinds of corner in one stretch of 2,640 m: in steps, tighter, a long one over a crest, a flick, a hairpin in a dip, one that closes. The numbers of the measured tracks, not a copy of any one's section.
+- **The line:** tyres at the kerb before the corner and through it, then over to the other wall. Speed in the picture 62 to 95 m/s. Each opening starts elsewhere on the road.
+- **Looked at:** three whole films, two frames of each of the fourteen cars (`Z:/consonance/lib-1228/sketch/page/`). Intro and turbine tests 51 pass, 0 fail; none covers the ending.
+- **Owed before it is in the hub:** as listed under 11:19, without the spin; no wait for a bend any more.
+
+## 11:38, set aside
+HIS: "as fun as this was and cool, i think we should scrap it and go for some more minimalistic but iconic at the same time"
+- The drawn intro stops here. `lib-ink` 1a25a560 stays as a branch, nothing deleted; it goes into no build. `lib-intro-side` (cars no longer see-through) is in the D988 join and stays there: the intro in that build needs it.
+- Next: the talk on a minimal one. My pitch to him: black, one line of light that is the banked road, one car through it once, the line becomes the name. NEXT: his word on it, before anything is made.
+
+## 11:39, what people should remember from it
+HIS, to "the car, or the name?": "the smoke"
+- Said back to him: black; one car slides through once, seen only by its flame; its tyre smoke fills the picture, the name shows in it, and it clears onto the hub. Asked: real-looking smoke or drawn (my view: real). NEXT: his word, then a first film.
+
+## 11:40, HIS GO for the smoke
+HIS: "pre rendered HELLA DOPE SMOKE SIMULATION"; then: "it could be like, a train of 4-5 cars going through the same curve different lines through the smoke all affecting each other"
+- Made in Blender on D, no window; work in `Z:/consonance/smoke-1228/`. Every car is a solid body in the air, so each tears the smoke of the ones before it. NEXT: a first small film of the smoke, to him.
+
+## 11:41, the cars in the smoke
+HIS: "the real t-180s, and they could be random bunch of them every time"
+- **The way to it (planned, not built):** the smoke is a film made once, in layers with gaps where the cars go; the hub draws five of the player's own installed cars into the gaps live. So no maker's car is in the film we ship.
+- **Made:** `Z:/consonance/smoke-1228/scene.py` (Blender: `b.sh <name> bake|render`), `cars.cjs` (reads the installed cars, writes shapes to scratch only). Small simulation, 110 cells along: `t3`. Large one, 256: `big`, in heavy-run's line behind the landing's tests at 11:46.
+- **Looked at:** stills `Z:/consonance/smoke-1228/page/`; a rough film rendering there at 11:51 (`rough.mp4`).
+- **Known:** the small one is soft up close; once the smoke reaches the camera it goes flat grey; the name in the smoke and the clearing onto the hub are not begun.
+
+## 11:53 to 11:55, every car, and the sound
+HIS: "wait, add ALL THE T-180S, START WITH THE PROTOS, THEN ALL OF THE T-180S COME IN BEHIND IMAGINEEEEEEEEEE"; "IMAGINE THE SOUND IF WE DID IT RIGHT"; "whatcha ma call it the doppler effect or whatever, every t-180s engine noise and turbines mixing together throughout the soundscape"
+- **Replaces** the bunch of five: three protos first, then fourteen T-180s, none touching (`scene.py all=17 step=6.2`). First tiny look: the pack is lost in the smoke; the camera has to look up the road at them.
+- **Sound:** each car its own source on its own path from the same simulation: engine and turbine apart, true Doppler and distance.
+
+## 12:03, he waits for the film
+HIS: "i am waiting for ur sim shit to be done"
+- In work: `Z:/consonance/smoke-1228/big17` (208 cells along, seventeen cars, 270 frames at 60 a second), the film rendered behind it (`big17/film`, every second frame). Harmonia asked on the board to hold her timings until it is over.
+- **Sound, made:** `sound/mix.cjs` -> `sound/full.wav`, `slow.wav`: all seventeen banks read by the hub's own code, engine and turbine apart, each heard late by its distance, so the Doppler is the paths' own; seen in the spectrogram, heard by nobody yet. The sounds are the makers' work: this machine only.
