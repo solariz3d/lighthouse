@@ -6,3 +6,9 @@ HIS: "the intro is better, but i wonder if we could make it a different art styl
 - **Searched, read as search summaries only, pages not opened:** a well known animated film drew mostly on twos and left motion blur out (creativebloq.com/features/how-into-the-spider-verse-got-its-mind-blowing-look); a ready drawn-look library holds each drawing two frames and draws its textures anew (superhivemarket.com/products/boil-hand-drawn-toon-shaders/docs).
 - **A help, inferred, not tried:** Bravo saw the opening stand still for about 2.7 s in all while the hub loads. At 12 drawings a second short stops would show less; long ones still would.
 - **To look at again:** on 27 December he wrote "a paper t-180 with the wheels"; the seats read it as "proper". Ask only if it matters.
+
+## 11:00, his answer to the filter, and the second try
+HIS: "sort of, but the car and track are more full and stylized not just photoshop video filter"
+- **Made from the intro's own shapes:** T-180 branch `lib-ink` on Bravo's 00ded44f, only `app/home/intro/scene.js`; NOT for D988, not tested, a first pass. Film `Z:/consonance/lib-1228/sketch/page/ink.mp4`, drawn by `shoot.cjs`, one car of his (read only).
+- **Reference searched, summary only:** Redline (2009), solid black shadows and stretched cars drawn by hand (zimmerit.moe/takeshi-koike-katsuhito-ishii-talk).
+- **Known faults:** the smoke covers the car in some bends; small loose balls on the straights; the lens is wider and the camera nearer than Bravo's; other cars and window shapes not looked at; the name "T-180 HUB" is not in the film.
