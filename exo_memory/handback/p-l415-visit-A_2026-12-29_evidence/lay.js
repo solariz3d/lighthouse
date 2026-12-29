@@ -24,7 +24,7 @@ if (game && is(game)) {
 
 // the builder's code, of a day when it had the command that streams a world: near and streamed are both made by it
 const hasIt = (d) => d && is(path.join(d, 'tools/world-stream.cjs')) && is(path.join(d, 'src/export/worldstream.js')); let code = say('t180');
-if (!code) { const dirs = (() => { try { const at = scratch.scratchRoot(); return fs.readdirSync(at).map((d) => path.join(at, d)); } catch { return []; } })(), mains = dirs.map((d) => { try { return /^gitdir: (.+?)[\\/]\.git[\\/]worktrees[\\/]/.exec(fs.readFileSync(path.join(d, '.git'), 'utf8'))?.[1]; } catch { return null; } }).filter(Boolean); code = [...new Set([...mains, ...dirs])].find(hasIt); }
+if (!code) { const dirs = [...new Set([scratch.scratchRoot(), 'C:/consonance-scratch'])].flatMap((at) => { try { return fs.readdirSync(at).map((d) => path.join(at, d)); } catch { return []; } }), mains = dirs.map((d) => { try { return /^gitdir: (.+?)[\\/]\.git[\\/]worktrees[\\/]/.exec(fs.readFileSync(path.join(d, '.git'), 'utf8'))?.[1]; } catch { return null; } }).filter(Boolean); code = [...new Set([...mains, ...dirs])].find(hasIt); }
 if (!without.includes('near') || !without.includes('streamed')) { if (!hasIt(code)) no('the builder\'s code with the command that streams a world (tools/world-stream.cjs) is not on this machine', 'bring the builder\'s main up to date (git pull) or say --t180 <its folder>; or --without near --without streamed'); else yes('the builder\'s code: ' + code); }
 
 // the worlds
