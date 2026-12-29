@@ -16,3 +16,39 @@
 ## Mine, for him to judge
 Parts by what they are, in one order on every car: Body (and its second colour) · Wheels · Tyres · Brakes · Suspension · Steering wheel · Seat and cockpit · Glass · Lamps · Engine · Trim. A part with several looks opens into them. Skins he has saved keep opening as they are.
 **Wrong if** on any of his cars a click on one thing colours another, or the game shows it otherwise than the hub.
+
+---
+# HIS GO, 02:22
+**HIS:** "LETS attack this and fix this right"
+Said to him before it, and not changed by him: the eleven parts below, a part with several looks opens into them, saved skins open as they are, one look in the game first.
+
+## READ FIRST
+His words above · this file · `handback/p-d985-paint-O_2026-12-27.md` · `handback/p-d985-skin-B_2026-12-27.md` · `research/car_paint_layout_v013_2026-12-27.md` · `loop/bug_chrome_lost_after_paint_2026-12-28.md` · in T-180 (main d1de2dff): `app/home/paint/job.js`, `app/home/paint/mode.js`, `app/home/world/painting.js`, `app/home/world/kn5car.js`:98-200, `app/home/world/skinfinish.js`, `src/paint/skin/finish.js`, `src/paint/skin/index.js`
+
+## Found since, checked
+- **Every piece of every one of the 19 cars has a name of its own** (1,371 shown pieces, no name twice in a car). So a piece can be named exactly in a skin's file. None of the names on the one car I looked through needs special care; a rule for one that does (a comma, a quote) is still wanted, as `finish.js` has it for materials.
+- The hub colours by material and picture: `painting.js` makes one dress a material (`dressesOf`), and finds it by its picture's name (`of`). `mergeByMaterial` draws one group a material. So a piece cannot be coloured by itself today, nor glow by itself.
+- The finish goes by material in all three places: `finish.js` writes it, `skinfinish.js` reads it, the patch's template takes `MATERIALS` (`extension/config/cars/common/materials_carpaint.ini`:146-150).
+- A kept paint job names its parts by picture (`doc.data.parts`, kind `t180-paint`, v 1; `job.js`:83 refuses another v).
+- He is painting tonight: his cars hold saved skins of his own. They must open again as they were.
+
+## The way, mine; a better one is welcome, with its reason
+1. **One list of parts, in one place** (new file under `src/paint/`): from the car's own tree first (wheel, corner, steering wheel), then the maker's names of piece and material, then where it lies on the car, for the pieces named only "Cilindro" or "Cubo". Out: for each part its word, its looks (one a picture and material), and the names of its pieces. A second body colour is the body's second look. What nothing tells is "Trim", never a maker's word.
+2. **The hub draws and colours by it:** a group a material AND part, so a click, a glow, a colour and a finish take that and nothing else. Outside Paint a car is split no further than its skin asks for: draws cost frames.
+3. **The skin's file:** where a picture is worn by one part alone, all stays as it is now. Where several share it, the coloured part gets a section naming its pieces, with its colour. The part's own light and dark, where its picture has some, goes as a small picture of our own beside the file.
+4. **Read back:** the hub shows these sections of ours on the hub's cars as in Paint, or the car changes when Paint is left, as the chrome did.
+5. **Old skins:** v 1 opens, its colour on a picture goes to every part that wears it, and looks as it did.
+
+## The look in the game: mine, ready, waits for his hub to be closed
+`C:/consonance-scratch/lib-l413/list.json` by the bench `in-assetto`: the demo chassis with five ways of writing a section, and a second car with every kind of piece in its own colour. It answers: may a skin name pieces; a flat colour; a picture beside the file; a finish on one piece, by the patch's template or by one of ours. **3's exact wording waits for it; 1, 2 and 5 do not.** If a skin may not do it, 3 has no way and he is told before anything is installed.
+
+## Done when
+- **One sheet of all 19 cars, each part in its own colour with its word,** looked at by a seat car by car, and then by him. The bench `world/car-parts` lists the parts; a picture from it is wanted (the drawing is in `pictures/kn5-view`).
+- He points at the demo's steering wheel: it alone lights up, is called so, takes a colour, and the wheels keep theirs. The same in the game.
+- A skin he saved before opens unchanged.
+**Wrong if** on any of his cars a click on one thing colours another, or the game shows it otherwise than the hub.
+
+## Bounds
+His cars are only read; his saved skins are never written to in a try. Names of cars stay out of committed files, in T-180 above all: rules go by words, not by a list of his cars. T-180 is public: no lap ids, room paths or his words in it. Install only with his hub closed. Before any push: `push-check.cjs`.
+Tier: prove it for 3 and 5 (a file he keeps, seen late), check it for the rest.
+Not in it: the map's memory (`loop/map_game_memory_2026-12-29.md`), next after this.
