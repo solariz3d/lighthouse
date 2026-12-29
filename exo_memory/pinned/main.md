@@ -31,11 +31,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-28 13:4x, D
-- **OPEN: the hub, then the map in Assetto made whole** (his go 08:55), `loop/map_hub_and_map_2026-12-28.md`. D988 landed (T-180 fb1b9457). **D989, `loop/graph_D989.json`: eight of nine in by 17:40; when E hands on `visit` the graph rings Harmonia** (`loop/order_d989_harmonia_2026-12-28.md`, amended 049972842). Memory 7.6 GB of 4, card 3.0; the first minute is no more even.
-- **OWED after her landing: Echo's visit to his game** (5 openings, about 70 min; `Z:/consonance/e-d989/visit.sh`, `visit1.json`, `visit2.json`), only on his "go" in my pane, Steam started; told him 14:09 and 17:4x. The first public package of the map waits for his word. His six songs: on 53f06e71, never pushed.
+## State, 12-28 22:1x, D to L (`loop/handoff_chair_2026-12-28-D.md`)
+- **The hub and the map in Assetto** (his go 08:55): D988, D989 landed, T-180 46857b8b, his hub 1196e67c (six songs, private). 4 GB not met: 8.16 machine, 4.32 card. **Next: he tests both, then the AI driver.**
+- **D989 open for the visit to his game**, begun 22:0x on D, cut at 23:05: `handback/p-d989-visit-read-E_2026-12-28.md`. A run that needs his screen: tell him BEFORE he leaves to leave it unlocked; no "go", Steam is ours (his 12-28 evening). The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
-- **After D989:** he tests hub and map, then the AI driver (his 08:55), `loop/plan_our_driver_2026-12-27.md`.
+- The driver: `loop/plan_our_driver_2026-12-27.md`. What is kept on the disk is opened twice before it lands (the dam).
 - **The hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).

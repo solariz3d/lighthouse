@@ -1,0 +1,621 @@
+[
+ {
+  "name": "noon-hub",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-between",
+  "car": [
+   2214,
+   5.8,
+   963.6
+  ],
+  "facing": [
+   -0.89,
+   0,
+   -0.46
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-light",
+  "car": [
+   -3296,
+   6.2,
+   -4893.4
+  ],
+  "facing": [
+   0.97,
+   0,
+   -0.22
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-heavy",
+  "car": [
+   713.6,
+   5.5,
+   1296.7
+  ],
+  "facing": [
+   -0.93,
+   0,
+   0.37
+  ],
+  "calm": true
+ },
+ {
+  "name": "drive-seat",
+  "car": [
+   -77.65,
+   0.08,
+   289.78
+  ],
+  "facing": [
+   -0.26,
+   0,
+   0.97
+  ],
+  "calm": true
+ },
+ {
+  "name": "drive-tyre",
+  "eye": [
+   -80.17,
+   0.19,
+   290.71
+  ],
+  "look": [
+   -78.62,
+   0.16,
+   290.71
+  ],
+  "fov": 32
+ },
+ {
+  "name": "drive-far",
+  "eye": [
+   -69.88,
+   9.03,
+   260.8
+  ],
+  "look": [
+   -144.94,
+   0.03,
+   540.92
+  ],
+  "fov": 28
+ },
+ {
+  "name": "street-seat",
+  "car": [
+   126.98,
+   0.29,
+   1140.56
+  ],
+  "facing": [
+   0.41,
+   0,
+   0.91
+  ],
+  "calm": true
+ },
+ {
+  "name": "street-tyre",
+  "eye": [
+   125.6,
+   0.4,
+   1142.88
+  ],
+  "look": [
+   126.81,
+   0.37,
+   1141.9
+  ],
+  "fov": 32
+ },
+ {
+  "name": "street-far",
+  "eye": [
+   114.78,
+   9.24,
+   1113.16
+  ],
+  "look": [
+   232.73,
+   0.24,
+   1378.09
+  ],
+  "fov": 28
+ },
+ {
+  "name": "stand-seat",
+  "car": [
+   -717.01,
+   2.9,
+   2995.38
+  ],
+  "facing": [
+   -0.3,
+   0,
+   0.95
+  ],
+  "calm": true
+ },
+ {
+  "name": "stand-tyre",
+  "eye": [
+   -719.57,
+   3.01,
+   2996.2
+  ],
+  "look": [
+   -718.02,
+   2.98,
+   2996.27
+  ],
+  "fov": 32
+ },
+ {
+  "name": "stand-far",
+  "eye": [
+   -708.02,
+   11.85,
+   2966.76
+  ],
+  "look": [
+   -794.92,
+   2.85,
+   3243.43
+  ],
+  "fov": 28
+ },
+ {
+  "name": "solar-seat",
+  "car": [
+   -3064.5,
+   11.17,
+   657.37
+  ],
+  "facing": [
+   -0.7,
+   0,
+   -0.72
+  ],
+  "calm": true
+ },
+ {
+  "name": "solar-tyre",
+  "eye": [
+   -3064,
+   11.28,
+   654.73
+  ],
+  "look": [
+   -3064.8,
+   11.25,
+   656.06
+  ],
+  "fov": 32
+ },
+ {
+  "name": "solar-far",
+  "eye": [
+   -3043.57,
+   20.12,
+   678.86
+  ],
+  "look": [
+   -3245.9,
+   11.12,
+   471.11
+  ],
+  "fov": 28
+ },
+ {
+  "name": "rim-seat",
+  "car": [
+   924.12,
+   5,
+   1155.48
+  ],
+  "facing": [
+   -0.51,
+   0,
+   0.86
+  ],
+  "calm": true
+ },
+ {
+  "name": "rim-tyre",
+  "eye": [
+   921.43,
+   5.11,
+   1155.68
+  ],
+  "look": [
+   922.93,
+   5.08,
+   1156.11
+  ],
+  "fov": 32
+ },
+ {
+  "name": "rim-far",
+  "eye": [
+   939.5,
+   13.95,
+   1129.72
+  ],
+  "look": [
+   790.78,
+   4.95,
+   1378.68
+  ],
+  "fov": 28
+ },
+ {
+  "name": "gate-in",
+  "eye": [
+   -10.35,
+   1.4,
+   38.64
+  ],
+  "look": [
+   -16.05,
+   0,
+   59.89
+  ],
+  "fov": 50
+ },
+ {
+  "name": "gate-out",
+  "eye": [
+   -16.05,
+   2.2,
+   59.89
+  ],
+  "look": [
+   -10.35,
+   0,
+   38.64
+  ],
+  "fov": 50
+ },
+ {
+  "name": "gate-far",
+  "eye": [
+   -49.18,
+   14,
+   183.53
+  ],
+  "look": [
+   -12.94,
+   0,
+   48.3
+  ],
+  "fov": 24
+ },
+ {
+  "name": "round-high",
+  "eye": [
+   -69.88,
+   26,
+   260.8
+  ],
+  "look": [
+   -108.34,
+   0,
+   404.33
+  ],
+  "fov": 40
+ },
+ {
+  "name": "monument-far",
+  "eye": [
+   -34.8,
+   6,
+   265
+  ],
+  "look": [
+   -49.2,
+   14,
+   183.5
+  ],
+  "fov": 55
+ },
+ {
+  "name": "monument-near",
+  "eye": [
+   -42.9,
+   2.4,
+   214
+  ],
+  "look": [
+   -49,
+   12,
+   183.5
+  ],
+  "fov": 70
+ },
+ {
+  "name": "aqueduct-side",
+  "eye": [
+   715,
+   48,
+   560
+  ],
+  "look": [
+   640,
+   25,
+   452
+  ],
+  "fov": 50
+ },
+ {
+  "name": "aqueduct-hub",
+  "eye": [
+   200,
+   34,
+   172
+  ],
+  "look": [
+   336,
+   22.5,
+   263
+  ],
+  "fov": 50
+ },
+ {
+  "name": "noon-hub-costs",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true,
+  "each": 1.2,
+  "groups": [
+   {
+    "name": "all leaves",
+    "of": [
+     "material:look_leaf?"
+    ]
+   },
+   {
+    "name": "land",
+    "of": [
+     "LAND_?"
+    ]
+   },
+   {
+    "name": "roads",
+    "of": [
+     "ROADS_?",
+     "SIDE_?"
+    ]
+   },
+   {
+    "name": "places",
+    "of": [
+     "PLACE_?"
+    ]
+   },
+   {
+    "name": "hub",
+    "of": [
+     "HUB_?"
+    ]
+   },
+   {
+    "name": "ring",
+    "of": [
+     "RING_?"
+    ]
+   },
+   {
+    "name": "desert plants",
+    "of": [
+     "WILD_?"
+    ]
+   },
+   {
+    "name": "water, steam, wires, lamps",
+    "of": [
+     "FX_?"
+    ]
+   },
+   {
+    "name": "made in Blender",
+    "of": [
+     "material:made_?"
+    ]
+   },
+   {
+    "name": "marks",
+    "of": [
+     "MARKS_?"
+    ]
+   },
+   {
+    "name": "all out of reflections",
+    "of": [
+     "?"
+    ],
+    "how": "cubemap"
+   },
+   {
+    "name": "all out of mirrors",
+    "of": [
+     "?"
+    ],
+    "how": "secondary"
+   }
+  ]
+ },
+ {
+  "name": "noon-heavy-costs",
+  "car": [
+   713.6,
+   5.5,
+   1296.7
+  ],
+  "facing": [
+   -0.93,
+   0,
+   0.37
+  ],
+  "calm": true,
+  "each": 1.2,
+  "groups": [
+   {
+    "name": "all leaves",
+    "of": [
+     "material:look_leaf?"
+    ]
+   },
+   {
+    "name": "land",
+    "of": [
+     "LAND_?"
+    ]
+   },
+   {
+    "name": "roads",
+    "of": [
+     "ROADS_?",
+     "SIDE_?"
+    ]
+   },
+   {
+    "name": "places",
+    "of": [
+     "PLACE_?"
+    ]
+   },
+   {
+    "name": "hub",
+    "of": [
+     "HUB_?"
+    ]
+   },
+   {
+    "name": "ring",
+    "of": [
+     "RING_?"
+    ]
+   },
+   {
+    "name": "desert plants",
+    "of": [
+     "WILD_?"
+    ]
+   },
+   {
+    "name": "water, steam, wires, lamps",
+    "of": [
+     "FX_?"
+    ]
+   },
+   {
+    "name": "made in Blender",
+    "of": [
+     "material:made_?"
+    ]
+   },
+   {
+    "name": "marks",
+    "of": [
+     "MARKS_?"
+    ]
+   },
+   {
+    "name": "all out of reflections",
+    "of": [
+     "?"
+    ],
+    "how": "cubemap"
+   },
+   {
+    "name": "all out of mirrors",
+    "of": [
+     "?"
+    ],
+    "how": "secondary"
+   }
+  ]
+ },
+ {
+  "name": "night-hub",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true,
+  "clock": 0
+ },
+ {
+  "name": "night-between",
+  "car": [
+   2214,
+   5.8,
+   963.6
+  ],
+  "facing": [
+   -0.89,
+   0,
+   -0.46
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-light",
+  "car": [
+   -3296,
+   6.2,
+   -4893.4
+  ],
+  "facing": [
+   0.97,
+   0,
+   -0.22
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-heavy",
+  "car": [
+   713.6,
+   5.5,
+   1296.7
+  ],
+  "facing": [
+   -0.93,
+   0,
+   0.37
+  ],
+  "calm": true
+ }
+]
