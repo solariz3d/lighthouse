@@ -7,7 +7,7 @@ const { film } = require('../../lib/pagefilm.js');
 const { skinsOf } = require('./skins.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up', 'wheel', 'write', 'file', 'film', 'cut'];
+const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up', 'wheel', 'write', 'file', 'film', 'cut', 'run'];
 const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); if (!m) throw refuse('steps: a point is <x>,<y> in the window, not ' + s); return [Number(m[1]), Number(m[2])]; };
 
 const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
@@ -29,7 +29,7 @@ function stepsOf(s, film = false) {
     if (verb === 'drag') { const at = rest.split(' to ').map(spot); if (at.length < 2) throw refuse('steps: drag <x>,<y> to <x>,<y>'); return { verb, what: rest, at }; }
     return { verb, what: rest };
   });
-  if (!film && !steps.some((x) => ['shot', 'read', 'eval'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
+  if (!film && !steps.some((x) => ['shot', 'read', 'eval', 'run', 'film'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
   return steps;
 }
 
@@ -63,7 +63,7 @@ function carsOf0(game, want) {
   const kindOf = (d, id) => { const parts = id.toLowerCase().split('_'), k = parts.includes('proto') ? 'proto' : parts.includes('s125') ? 'novice' : null; return k && !/t180/i.test(id) && tagged(d) ? { [k]: true } : {}; };
   const cars = sub(dir).filter((id) => !/_d1$/i.test(id) && want.test(id) && bodies(path.join(dir, id)).length === 1).map((id) => { const d = path.join(dir, id); return { id, path: d, name: nameOf(d, id), brand: 'T-180', matched: ['id'], ...kindOf(d, id), skins: sub(path.join(d, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }; });
   if (!cars.length) throw refuse(`no car in ${game} matches ${want}`); const may = new Set(), files = new Map();
-  for (const c of cars) { const r = { kn5: path.join(c.path, bodies(c.path)[0]), skins: {} }; for (const s of c.skins) { const d = path.join(c.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.test(f)).sort().map((f) => path.join(d, f)); } files.set(c.path, r);
+  for (const c of cars) { const r = { kn5: path.join(c.path, bodies(c.path)[0]), skins: {} }; for (const s of c.skins) { const d = path.join(c.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.test(f) || /^ext_config\.ini$/i.test(f)).sort().map((f) => path.join(d, f)); } files.set(c.path, r);
     for (const f of [r.kn5, ...Object.values(r.skins).flat(), path.join(c.path, 'extension', 'car_coordinates.lua'), path.join(c.path, 'ui', 'ui_car.json'), path.join(c.path, 'sfx', c.id + '.bank')]) may.add(f); }
   return { cars, may, files };
 }
@@ -143,6 +143,7 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
         else if (verb === 'until') await page.waitForFunction((s, w) => { const e = document.querySelector(s); return !!e && (!w || e.textContent.includes(w)); }, { timeout: WAIT, polling: 200 }, what, words || '');
         else if (verb === 'gone') await page.waitForFunction((s) => !document.querySelector(s), { timeout: WAIT, polling: 200 }, what);
         else if (verb === 'read') log(`${tag}: ${what}: ${await page.$eval(what, (e) => (e.value !== undefined && e.value !== '' ? String(e.value) : e.textContent).trim())}`);
+        else if (verb === 'run') log(`${tag}: ${path.basename(what)}: ${JSON.stringify(await page.evaluate(`(async () => {${fs.readFileSync(path.resolve(what), 'utf8')}\n})()`))}`);
         else if (verb === 'eval') log(`${tag}: ${what.slice(0, 60)}: ${JSON.stringify(await page.evaluate(what))}`);
         else { const file = path.join(out, `${pre}${what}_${size[0]}x${size[1]}.png`), on = inputs.part ? await page.$(inputs.part) : page; if (!on) throw new Error('no ' + inputs.part + ' on the page'); await on.screenshot({ path: file }); log(file); }
       } catch (e) { log(`${tag}: ${verb} ${what}: ${String(e.message || e).slice(0, 300)}`); return false; }

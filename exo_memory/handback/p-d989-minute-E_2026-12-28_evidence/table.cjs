@@ -1,0 +1,6 @@
+const fs=require('fs');const at=(j,s)=>j.came.filter(c=>c[1]<=j.shown+s*1000).length;
+console.log('n tree opening | kept% 60s | kept% first 30s | late frames first 30s | >2 steps >16 >25 >50 | longest | places at 15,30,45,60');
+for(let k=1;k<=8;k++){const j=JSON.parse(fs.readFileSync(process.argv[2]+'/holds-'+k+'.json','utf8'));const F=(s)=>j.frames.filter(([t,d])=>t-d>=j.shown&&t<=j.shown+s*1000).map(x=>x[1]);const p=(a)=>(100*a.filter(x=>x<=2.82).length/a.length).toFixed(1);const a=F(60),b=F(30),o=(l,n)=>l.filter(x=>x>n).length;
+console.log(k,/base/.test(j.name)?'old':'new',/empty/.test(j.name)?'first':'again','|',p(a),'|',p(b),'|',o(b,2.82),'|',o(a,5.59),o(a,16),o(a,25),o(a,50),'(first 30:',o(b,16)+')','|',Math.max(...a).toFixed(0),'|',[15,30,45,60].map(s=>at(j,s)).join(' '),'| first shot at',(((j.making.find(m=>m[1].split('|')[1]&&m[0]>j.shown)||[0])[0]-j.shown)/1000).toFixed(0));
+if(k===2||k===4)for(const l of j.log){try{const q=JSON.parse(l);for(const x of q.long||[])if((x.did||[]).some(d=>/sent [1-9]\d|read|asked|file/.test(d)))console.log('     ',k,x.at,x.ms,x.places,x.did.join('; '))}catch{}}}
+const j=JSON.parse(fs.readFileSync(process.argv[2]+'/holds-2.json','utf8'));console.log('names in',j.came.map(c=>c[0]+'@'+((c[1]-j.shown)/1000).toFixed(0)).join(' '));

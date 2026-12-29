@@ -1,0 +1,77 @@
+## an empty browser folder: 14 cars, 60 s after the hub is shown (shown 13.3 s after the blank page; places still to come at the end)
+  the first 60 s: 21820 frames, 15607 kept 2.77 ms (72 % of them, 56 % of the time); median 2.4, p95 4.9 ms; over two steps 846, over 16 ms 42, over 25 3, over 50 0
+    0 to 10 s: 3996 frames, kept 3304, median 2.3, p95 3.6, longest 16
+    10 to 20 s: 3776 frames, kept 2876, median 2.3, p95 5.0, longest 22
+    20 to 30 s: 3962 frames, kept 3125, median 2.3, p95 3.9, longest 20
+    30 to 45 s: 4517 frames, kept 2465, median 2.7, p95 6.7, longest 48
+    45 to 60 s: 5569 frames, kept 3837, median 2.3, p95 4.8, longest 38
+  the longest, and what ran in each:
+      48 ms at 32.8 s, making lines: no script named
+      38 ms at 45.2 s, making garden, shot the first car, from inside the gate: no script named
+      29 ms at 45.5 s, making farms, shot the first car, from inside the gate: no script named
+      24 ms at 38.6 s, making nuclear: no script named
+      24 ms at 45.1 s, making garden, shot the first car, from inside the gate: no script named
+      23 ms at 38.7 s, making nuclear: no script named
+      23 ms at 43.2 s, making round_terraces, shot the first car, from inside the gate: no script named
+      23 ms at 41.7 s, making round_terraces, shot the first car, from inside the gate: no script named
+      22 ms at 13.4 s: no script named
+      22 ms at 43.1 s, making round_terraces, shot the first car, from inside the gate: no script named
+  memory, GB (private to the browser | page, browser and drawing in one process, -, other | in use | on the card, ours | the whole card):
+    most of the machine at 6.6 s: 7.87 | 4.24, 3.61, 0.00, 0.03 | 5.58 | 2.79 | 4.10
+    most of the card at 41.8 s: 7.79 | 3.05, 4.72, 0.00, 0.03 | 4.66 | 3.64 | 4.87
+     at 1.6 s: 7.25 | 3.50, 3.72, 0.00, 0.03 | 4.80 | 2.79 | 4.11
+     at 11.7 s: 6.34 | 2.59, 3.71, 0.00, 0.03 | 3.94 | 2.93 | 4.31
+     at 21.7 s: 6.47 | 2.54, 3.91, 0.00, 0.03 | 3.97 | 3.03 | 4.18
+     at 31.7 s: 6.62 | 2.43, 4.16, 0.00, 0.03 | 3.97 | 3.18 | 4.30
+     at 61.9 s: 7.62 | 3.00, 4.59, 0.00, 0.03 | 4.73 | 3.34 | 4.56
+  in the scene at the end, MB on the card by its sizes (targets, small buffers, shaders and stores left out):
+    the cars                              373 (69 shapes, 303 pictures), and 69 kept in the page
+    the places, far or whole               33 (33 shapes, 0 pictures), and 33 kept in the page
+    the places, near                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by places                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by more                         11 (0 shapes, 11 pictures), and 0 kept in the page
+    the hub and the land                 1242 (896 shapes, 346 pictures), and 676 kept in the page
+  the biggest:
+    hub desert                            816 (812 shapes, 3 pictures), and 592 kept in the page
+    hub proto-cars                        353 (12 shapes, 341 pictures), and 12 kept in the page
+    car 0                                  92 (6 shapes, 86 pictures), and 6 kept in the page
+    car 11                                 70 (5 shapes, 64 pictures), and 5 kept in the page
+    car 4                                  63 (8 shapes, 56 pictures), and 8 kept in the page
+    hub hub-garden                         52 (52 shapes, 0 pictures), and 52 kept in the page
+    car 1                                  28 (7 shapes, 21 pictures), and 7 kept in the page
+    car 10                                 23 (3 shapes, 21 pictures), and 3 kept in the page
+    car 3                                  21 (5 shapes, 16 pictures), and 5 kept in the page
+    car 6                                  20 (9 shapes, 11 pictures), and 9 kept in the page
+    car 5                                  16 (6 shapes, 11 pictures), and 6 kept in the page
+    place solartower                       16 (16 shapes, 0 pictures), and 16 kept in the page
+    car 13                                 14 (5 shapes, 8 pictures), and 5 kept in the page
+    car 9                                  14 (5 shapes, 8 pictures), and 5 kept in the page
+    hub hub-shell                          11 (11 shapes, 0 pictures), and 11 kept in the page
+    shared                                 11 (0 shapes, 11 pictures), and 0 kept in the page
+    place lines                            10 (10 shapes, 0 pictures), and 10 kept in the page
+    car 2                                   8 (7 shapes, 1 pictures), and 7 kept in the page
+    place cinema                            6 (6 shapes, 0 pictures), and 6 kept in the page
+    hub hub-room                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-roof                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-novice                          2 (0 shapes, 2 pictures), and 0 kept in the page
+    car 7                                   2 (2 shapes, 0 pictures), and 2 kept in the page
+    hub hub-roads                           2 (2 shapes, 0 pictures), and 2 kept in the page
+    car 8                                   1 (1 shapes, 0 pictures), and 1 kept in the page
+    place lookout                           1 (1 shapes, 0 pictures), and 1 kept in the page
+    car 12                                  1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub hub-heat                            1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub speakers                            0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    place rim_gap                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by cars                          0 (0 shapes, 0 pictures), and 0 kept in the page
+    place sand_fence                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub Mesh                                0 (0 shapes, 0 pictures), and 0 kept in the page
+    place loop_bridge                       0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub sky                                 0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub hub-floor                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark-bars                      0 (0 shapes, 0 pictures), and 0 kept in the page
+  reflections: 0 cars stand; without some of theirs for a time: 0
+  near versions made: none; 9 places in
+  script's heap: objects 344 MB, arrays 1550 MB after a collection (540, 1600 before it)
+  the hub's own word: {"small":{"pages":946,"slots":14922,"bytes":18331044},"letGo":231255304,"pictures":{"waiting":22,"waitingBytes":20496,"bytes":583499076}}; three's: {"attributes":8032,"attributesSize":486819888,"geometries":4250,"indexAttributes":1318,"indexAttributesSize":88999914,"indirectStorageAttributes":0,"indirectStorageAttributesSize":0,"programs":495,"programsSize":9020481,"readbackBuffers":0,"readbackBuffersSize":0,"renderTargets":44,"storageAttributes":25,"storageAttributesSize":2113088,"textures":410,"texturesSize":1654351989,"uniformBuffers":8493,"uniformBuffersSize":3159888,"total":2244465248}
+

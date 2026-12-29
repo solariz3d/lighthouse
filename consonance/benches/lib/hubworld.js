@@ -120,7 +120,7 @@ function realCars(ac, protos = false) {
   const cars = ids.map((id) => ({ id, path: path.join(dir, id), name: isProto(id) || isNovice(id) ? nameOf(id) : id, brand: 'T-180', matched: ['id'], proto: isProto(id), novice: isNovice(id), skins: subs(path.join(dir, id, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }));
   const lies = (p) => { const x = path.resolve(p), k = path.relative(inGame, x); return dir === inGame || k.startsWith('..') || path.isAbsolute(k) ? x : path.join(dir, k); };   // the hub asks by the game's own folders; in a copy kept the cars lie elsewhere
   const files = (p) => { const car = cars.find((c) => c.path === lies(p)); if (!car) throw refuse('not one of the cars'); const r = { kn5: path.join(car.path, body(car.id)[0]), skins: {} };
-    for (const s of car.skins) { const d = path.join(car.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.includes(ext(f))).sort().map((f) => path.join(d, f)); }
+    for (const s of car.skins) { const d = path.join(car.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.includes(ext(f)) || f.toLowerCase() === 'ext_config.ini').sort().map((f) => path.join(d, f)); }
     [path.join(car.path, 'extension', 'car_coordinates.lua'), path.join(car.path, 'ui', 'ui_car.json')].filter((x) => fs.existsSync(x)).forEach((x) => read.add(x));   // the two texts the app lets the hub read
     [r.kn5, ...Object.values(r.skins).flat()].forEach((f) => read.add(f)); return r; };
   return { cars, files, bytes: (p) => { const f = lies(p); if (!read.has(f)) throw refuse('not a file of the cars'); return fs.readFileSync(f); } };

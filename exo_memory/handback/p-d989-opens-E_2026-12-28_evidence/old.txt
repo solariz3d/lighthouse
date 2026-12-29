@@ -1,0 +1,7 @@
+1-large: STARTED at 5.6 s; graphite enabled_on, direct composition false, webgpu enabled {4.9 the window shows}
+2-large: STARTED at 4.6 s; graphite enabled_on, direct composition false, webgpu enabled {3.9 the window shows}
+3-large: STARTED at 3.7 s; graphite enabled_on, direct composition false, webgpu enabled {3.2 the window shows}
+4-large: STARTED at 3.5 s; graphite enabled_on, direct composition false, webgpu enabled {3.3 the window shows}
+5-large: STARTED at 3.8 s; graphite enabled_on, direct composition false, webgpu enabled {3.3 the window shows}
+6-large: STARTED at 3.8 s; graphite enabled_on, direct composition false, webgpu enabled {3.4 the window shows}
+COUNT {"large STARTED":6}

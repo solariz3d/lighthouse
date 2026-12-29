@@ -1,0 +1,4 @@
+[{"name":"monument-far","eye":[-34.8,6,265],"look":[-49.2,14,183.5],"fov":55},
+{"name":"monument-near","eye":[-42.9,2.4,214],"look":[-49,12,183.5],"fov":70},
+{"name":"aqueduct-side","eye":[715,48,560],"look":[640,25,452],"fov":50},
+{"name":"aqueduct-hub","eye":[200,34,172],"look":[336,22.5,263],"fov":50}]

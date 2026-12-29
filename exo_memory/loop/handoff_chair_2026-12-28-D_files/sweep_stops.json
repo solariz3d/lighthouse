@@ -1,0 +1,1858 @@
+[
+ {
+  "name": "noon-hub",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-between",
+  "car": [
+   2214,
+   5.8,
+   963.6
+  ],
+  "facing": [
+   -0.89,
+   0,
+   -0.46
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-light",
+  "car": [
+   -3296,
+   6.2,
+   -4893.4
+  ],
+  "facing": [
+   0.97,
+   0,
+   -0.22
+  ],
+  "calm": true
+ },
+ {
+  "name": "noon-heavy",
+  "car": [
+   713.6,
+   5.5,
+   1296.7
+  ],
+  "facing": [
+   -0.93,
+   0,
+   0.37
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-hub",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true,
+  "clock": 0
+ },
+ {
+  "name": "night-between",
+  "car": [
+   2214,
+   5.8,
+   963.6
+  ],
+  "facing": [
+   -0.89,
+   0,
+   -0.46
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-light",
+  "car": [
+   -3296,
+   6.2,
+   -4893.4
+  ],
+  "facing": [
+   0.97,
+   0,
+   -0.22
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-heavy",
+  "car": [
+   713.6,
+   5.5,
+   1296.7
+  ],
+  "facing": [
+   -0.93,
+   0,
+   0.37
+  ],
+  "calm": true
+ },
+ {
+  "name": "night-off-0",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true,
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "MOTION_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "TRACING_QUALITY3",
+    "value": "3"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "HIGH"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_TREES_LIGHTING",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_REFLECTION_LIGHT",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "SHADOWS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-tree-lamps",
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_TREES_LIGHTING",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-off-1",
+  "none": true,
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_TREES_LIGHTING",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "night-reflection-lamps",
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_REFLECTION_LIGHT",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-off-2",
+  "none": true,
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_REFLECTION_LIGHT",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "night-beams-08",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.08"
+   }
+  ]
+ },
+ {
+  "name": "night-off-3",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.2"
+   }
+  ]
+ },
+ {
+  "name": "night-beams-20",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-off-4",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "night-beams-32",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.32"
+   }
+  ]
+ },
+ {
+  "name": "night-off-5",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.2"
+   }
+  ]
+ },
+ {
+  "name": "night-glow",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-off-6",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "night-lamp-shadows",
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "SHADOWS",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "night-off-7",
+  "none": true,
+  "set": [
+   {
+    "module": "lighting_fx",
+    "section": "SHADOWS",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-0",
+  "car": [
+   -74.5,
+   0.1,
+   280.8
+  ],
+  "facing": [
+   0.26,
+   0,
+   -0.97
+  ],
+  "calm": true,
+  "clock": 12,
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "MOTION_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "TRACING_QUALITY3",
+    "value": "3"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "HIGH"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_TREES_LIGHTING",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_REFLECTION_LIGHT",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "SHADOWS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-no-pass",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-1",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-taa",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-2",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-sslr-24",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "24"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-3",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   }
+  ]
+ },
+ {
+  "name": "hub-sslr-36",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-4",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-sslr-60",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "60"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-5",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   }
+  ]
+ },
+ {
+  "name": "hub-sslr-half",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "0.5"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-6",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-hbao",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-7",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-assao-1",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-8",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "name": "hub-assao-2",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-9",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-ssao",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-10",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-light-half",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "0.5"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-11",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-light-whole",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-12",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-bounce",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-13",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-fog-blur",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-14",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-cmaa-medium",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "CMAA"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "MEDIUM"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-15",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "HIGH"
+   }
+  ]
+ },
+ {
+  "name": "hub-cmaa-high",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "CMAA"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-16",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   }
+  ]
+ },
+ {
+  "name": "hub-fxaa3",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "FXAA3"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-17",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   }
+  ]
+ },
+ {
+  "name": "hub-smaa",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "SMAA"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-18",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   }
+  ]
+ },
+ {
+  "name": "hub-no-far-shadows",
+  "set": [
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-19",
+  "none": true,
+  "set": [
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-no-cloud-shadows",
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-20",
+  "none": true,
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "hub-no-fine-clouds",
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "hub-off-21",
+  "none": true,
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-off-0",
+  "car": [
+   -3296,
+   6.2,
+   -4893.4
+  ],
+  "facing": [
+   0.97,
+   0,
+   -0.22
+  ],
+  "calm": true,
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "MOTION_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "TRACING_QUALITY3",
+    "value": "3"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "VOLUMETRIC_LIGHTS",
+    "key": "SCALE",
+    "value": "0.2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "HIGH"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_TREES_LIGHTING",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "PERFORMANCE",
+    "key": "ENABLE_REFLECTION_LIGHT",
+    "value": "0"
+   },
+   {
+    "module": "lighting_fx",
+    "section": "SHADOWS",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-no-pass",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-taa",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "BASIC",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-sslr-24",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "TAA",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "24"
+   }
+  ]
+ },
+ {
+  "name": "light-off-1",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   }
+  ]
+ },
+ {
+  "name": "light-sslr-36",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-sslr-60",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "60"
+   }
+  ]
+ },
+ {
+  "name": "light-sslr-half",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "STEPS_SIMPLE",
+    "value": "36"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "0.5"
+   }
+  ]
+ },
+ {
+  "name": "light-off-2",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SSLR",
+    "key": "SCALE",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-hbao",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-assao-1",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "HBAO",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-assao-2",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "QUALITY",
+    "value": "2"
+   },
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-off-3",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "ASSAO",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-ssao",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-light-half",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SSAO",
+    "key": "ENABLED2",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "0.5"
+   }
+  ]
+ },
+ {
+  "name": "light-light-whole",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "SCALE",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-off-4",
+  "none": true,
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-bounce",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "1"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-fog-blur",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "SS_LIGHTING",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "LIGHT_BOUNCE",
+    "key": "CARS",
+    "value": "0"
+   },
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "light-cmaa-medium",
+  "set": [
+   {
+    "module": "extra_fx",
+    "section": "FOG_BLUR",
+    "key": "ENABLED",
+    "value": "0"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "CMAA"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "MEDIUM"
+   }
+  ]
+ },
+ {
+  "name": "light-off-5",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   },
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "QUALITY",
+    "value": "HIGH"
+   }
+  ]
+ },
+ {
+  "name": "light-cmaa-high",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "CMAA"
+   }
+  ]
+ },
+ {
+  "name": "light-fxaa3",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "FXAA3"
+   }
+  ]
+ },
+ {
+  "name": "light-smaa",
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "SMAA"
+   }
+  ]
+ },
+ {
+  "name": "light-off-6",
+  "none": true,
+  "set": [
+   {
+    "module": "graphics_adjustments",
+    "section": "ANTIALIASING",
+    "key": "MODE",
+    "value": "DISABLED"
+   }
+  ]
+ },
+ {
+  "name": "light-no-far-shadows",
+  "set": [
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-no-cloud-shadows",
+  "set": [
+   {
+    "module": "smart_shadows",
+    "section": "CUSTOM_SHADOW_MATRICES",
+    "key": "FOURTH_CASCADE",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-no-fine-clouds",
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "DETAILED_CLOUD_SHADOWS",
+    "value": "1"
+   },
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "0"
+   }
+  ]
+ },
+ {
+  "name": "light-off-7",
+  "none": true,
+  "set": [
+   {
+    "module": "weather_fx",
+    "section": "PERFORMANCE",
+    "key": "EXTRA_CLOUDS_FIDELITY",
+    "value": "1"
+   }
+  ]
+ }
+]

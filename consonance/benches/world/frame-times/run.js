@@ -6,6 +6,7 @@
  * With lanes yes, or a change given to beside, the frames are taken running: script, the browser's drawing process and the card read apart, and a change
  * set beside the page as it ships (lanes.js).
  * With memory yes no frame is timed: what the open hub holds is listed by size, with who made it (memory.js).
+ * With holds yes: memory by process and by owner as the hub is met, and the steps its first minute kept (holds.js).
  * With trace yes the hub is opened and left alone, and the longest stops of its first minute are named thread by thread from the browser's own trace (trace.js). */
 const fs = require('fs');
 const path = require('path');
@@ -19,6 +20,7 @@ const { lanes, changeOf } = require('./lanes.js');
 const flight = require('./flight.js');
 const { memory, asked: memoryAsked } = require('./memory.js');
 const { trace } = require('./trace.js');
+const { holds } = require('./holds.js');
 
 /** "x,y,z; x,y,z; ...": a flight of one's own, in the world's metres */
 const lineOf = (text) => { const l = text.split(';').map((p) => p.trim()).filter(Boolean).map((p) => p.split(',').map(Number)); if (l.length < 2 || l.some((p) => p.length !== 3 || !p.every(Number.isFinite))) throw T.refuse('flight-path is two or more points x,y,z with ; between them'); return l; };
@@ -111,6 +113,12 @@ async function timed({ inputs, out, log }, ends) {
     ends.push(watch(HIS, (name) => { log((name ? name + ' was opened' : 'the look for his game and hub ended') + ': stopped, no figure from this run'); process.exit(2); })); }   // the browser and the hold end with this process
   if (asBuilder) { if (!strict) T.beHeavy([{ cargo: true, node: [] }], 'builder frame times'); if (strict) await quiet(log, 5); let bad = 0; for (const rate of inputs.rate === 'both' ? ['paced', 'uncapped'] : [inputs.rate]) for (const r of roots) bad = Math.max(bad, await require('./builder.js').builder(r, { inputs: { ...inputs, rate }, out, log })); return bad; }   // what drawing costs with the world under the road
   let wrong = 0;   // the exit of the opening and of the sheet
+  if (inputs.holds === 'yes') {   // exit 1 on a fault of the page
+    if (!/^\d+,\d+,\d+$/.test(inputs['holds-seconds']) || !/^[1-9]$/.test(inputs['holds-again']) || !(Number(inputs['holds-screen']) >= 0) || !(Number(inputs['holds-held']) >= 0) || !(Number(inputs['holds-every']) >= 1) || !(Number(inputs['holds-step']) > 0)) throw T.refuse('holds-seconds is three numbers with commas, holds-again 1 to 9; holds-every, holds-step, holds-screen and holds-held are numbers');
+    if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+    if (inputs['holds-begun-by'] && !fs.existsSync(path.join(inputs['holds-begun-by'], 'app/home/world/world.js'))) throw T.refuse('holds-begun-by is the folder of a checkout of the hub');
+    return holds(roots, { openHub, inputs, out, log });
+  }
   if (inputs.trace === 'yes') {   // the first minute as it is met: the stops named from the browser's own trace, and what a middle frame takes on each thread. Exit 1 on a fault of the page, or a trace that lost events
     if (roots.length !== 1 || !(Number(inputs['trace-seconds']) > 0 && Number(inputs['trace-seconds']) <= 240) || !(Number(inputs['trace-stops']) >= 1)) throw T.refuse('the trace takes one checkout; trace-seconds is 1 to 240 and trace-stops 1 or more');
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }

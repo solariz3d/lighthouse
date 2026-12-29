@@ -423,7 +423,11 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/frame-times/shots.js` (D832): every idle shot timed by itself, by name, with its three lanes; the last one also beside our own work.
 - `consonance/benches/world/frame-times/shots.test.js` (D832): its sums, and how it reads the viewer's line.
 - `consonance/benches/world/frame-times/surfaces.js` (D850): a list for `tour.js --tries`: each large surface of the hub in flat paint by turns, fewer pixels, and nothing drawn: which one the card's time goes to.
+- `consonance/benches/world/frame-times/buildflight.js` (D988): free flight in the builder over its small map, or stills of it; `buildflight.test.js`: its figures and when a flight is void.
+- `consonance/benches/world/frame-times/holds.js` (D988): what an open hub holds by process and by owner, and the steps its first minute kept; `holds.test.js`: its sums, without a browser.
 - `consonance/benches/world/film/acts.js` (D925): `actsOf`, `runActs`: the hub's own camera filmed while something is asked of the world at given seconds.
+- `consonance/benches/world/film/frame.js` (D988): idle shots framed while one hub stays open: each edit of the shot table is a new sheet in seconds.
+- `consonance/benches/world/car-beside-preview/run.js` (D988): the player's own cars as the hub shows them, each beside the preview of the skin it wears; into Paint and out again if asked. `bench.json`: its card, `check.test.js`: which cars it looks at, without a browser.
 - `consonance/benches/world/there-and-back/run.js` (D914): the hub through a race that a stand-in plays: how long until it is there again, and what it holds on the card meanwhile. `bench.json` its card, `check.test.js` its check.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.

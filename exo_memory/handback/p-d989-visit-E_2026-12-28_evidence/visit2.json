@@ -1,0 +1,14 @@
+{
+ "parts": [
+  {
+   "name": "full",
+   "track": "Z:/consonance/e-d989/t180b_world_new",
+   "stops": "full_stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "load-limit": 240,
+   "tour-limit": 600,
+   "settings": "C:/consonance-scratch/e-d988/app/home/settings/graphics_profiles.json#full"
+  }
+ ]
+}

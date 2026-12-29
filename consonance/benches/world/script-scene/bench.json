@@ -1,0 +1,32 @@
+{
+  "use_when": "A track's script loads cars or things into the scene, moves them or makes meshes of its own: see what stands there at the end, without opening Assetto Corsa.",
+  "words": [
+    "play a script that loads kn5 files, over the real cars",
+    "a prop, a statue or a car as decoration placed by a track script",
+    "getVertices, createMesh, setMaterialsFrom, findNodes, raycast without the game",
+    "does a thing the script places float, sink or go through a wall",
+    "write what a script made as a kn5 to draw it"
+  ],
+  "different_because": "track-script plays a script that moves the player's car, keeps lists or draws menus, and has no scene; this one has the scene's nodes, meshes and points, and no car that drives.",
+  "inputs": {
+    "script": { "what": "the script; it is only read", "required": true },
+    "scene": { "what": "kn5 files that stand already when it starts, with commas between", "required": true },
+    "game": { "what": "the folder of the game, for the cars a script reads (content/cars); only read", "default": "" },
+    "eye": { "what": "where the camera stands, x,y,z", "default": "0,2,0" },
+    "frames": { "what": "how many frames are played; a script that works a piece a frame wants many: three whole cars took 1300 and half a minute", "default": "300" },
+    "only": { "what": "a pattern: only meshes whose names it fits are written", "default": "" }
+  },
+  "out": "scene.kn5: every mesh shown at the end, near versions, in the world's metres, each in the one colour the script gave it or grey. Draw it with kn5-view. On the screen: what the script logged, and what stopped it. Exit 1 if it stopped, or if a mesh it made wears no paint.",
+  "reset": "Nothing is kept; the script, the scene and the game are only read.",
+  "notes": [
+    "A call this scene does not know stops the script and is named: put it into scene.lua after the patch's own reference.",
+    "alterVertices is refused: the game keeps one copy of a car's shape for all that show it, so it could bend the car somebody drives.",
+    "A node's place in the world is as old as the last frame, as in the game. Cost, light and paint are not judged here: those want the game.",
+    "A picture of other people's cars stays in the scratch folder."
+  ],
+  "variations": [
+    { "id": "loads", "what": "a script loads a file and moves it: what stands, and where", "set": { "script": "props.lua", "scene": "track.kn5" }, "job": "p-d989-gamehall-A_2026-12-28.md" },
+    { "id": "makes", "what": "a script makes a mesh of its own out of another's points", "set": { "script": "bends.lua", "scene": "track.kn5" }, "job": "p-d989-gamehall-A_2026-12-28.md" },
+    { "id": "refuses", "what": "a script calls what the game has not, or changes a shape others share", "set": { "script": "wrong.lua", "scene": "track.kn5" }, "job": "p-d989-gamehall-A_2026-12-28.md" }
+  ]
+}

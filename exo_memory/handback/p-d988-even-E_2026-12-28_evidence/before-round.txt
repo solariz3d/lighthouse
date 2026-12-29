@@ -1,0 +1,70 @@
+## an empty browser folder: 14 cars, 48 s after the hub is shown (shown 13.4 s after the blank page; places still to come at the end)
+  the first 60 s: 14317 frames, 4395 kept 2.77 ms (31 % of them, 22 % of the time); median 3.2, p95 4.8 ms; over two steps 440, over 16 ms 25, over 25 7, over 50 5
+    0 to 10 s: 3187 frames, kept 1497, median 3.0, p95 4.9, longest 16
+    10 to 20 s: 3000 frames, kept 679, median 3.2, p95 4.5, longest 15
+    20 to 30 s: 3049 frames, kept 1024, median 3.1, p95 4.7, longest 30
+    30 to 45 s: 4356 frames, kept 1021, median 3.2, p95 4.8, longest 57
+    45 to 60 s: 725 frames, kept 174, median 3.3, p95 6.9, longest 105
+  the longest, and what ran in each:
+     105 ms at 47.1 s, making solartower: world/world.js@48752 FrameRequestCallback 83 | world/world.js@48752 FrameRequestCallback 82
+      78 ms at 47.0 s, making solartower: world/world.js@48752 FrameRequestCallback 83
+      57 ms at 32.5 s: world/loop.js@4582 step 62
+      55 ms at 47.0 s, making solartower: world/world.js@48752 FrameRequestCallback 55
+      54 ms at 47.2 s, making solartower: world/world.js@48752 FrameRequestCallback 82 | world/loop.js@4582 step 6; world/world.js@48752 FrameRequestCallback 48
+      43 ms at 47.3 s, making solartower: world/loop.js@4582 step 6; world/world.js@48752 FrameRequestCallback 48
+      30 ms at 22.2 s: no script named
+      25 ms at 47.5 s, making solartower: no script named
+      24 ms at 47.7 s, making solartower: no script named
+      23 ms at 47.8 s, making solartower: no script named
+  memory, GB (private to the browser | page, browser and drawing in one process, -, other | in use | on the card, ours | the whole card):
+    most of the machine at 51.8 s: 8.52 | 3.45, 5.05, 0.00, 0.03 | 5.14 | 4.00 | 5.11
+    most of the card at 51.8 s: 8.52 | 3.45, 5.05, 0.00, 0.03 | 5.14 | 4.00 | 5.11
+     at 1.6 s: 7.44 | 3.71, 3.70, 0.00, 0.03 | 5.01 | 2.77 | 3.97
+     at 11.7 s: 6.00 | 2.89, 3.09, 0.00, 0.03 | 4.24 | 2.24 | 3.36
+     at 21.7 s: 6.07 | 2.79, 3.25, 0.00, 0.03 | 4.23 | 2.34 | 3.52
+     at 31.8 s: 6.56 | 2.86, 3.67, 0.00, 0.03 | 4.44 | 2.72 | 3.84
+  in the scene at the end, MB on the card by its sizes (targets, small buffers, shaders and stores left out):
+    the cars                              739 (69 shapes, 670 pictures), and 69 kept in the page
+    the places, far or whole               10 (10 shapes, 0 pictures), and 10 kept in the page
+    the places, near                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by places                        0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by more                         91 (0 shapes, 91 pictures), and 0 kept in the page
+    the hub and the land                 1152 (896 shapes, 255 pictures), and 676 kept in the page
+  the biggest:
+    hub desert                            816 (813 shapes, 3 pictures), and 592 kept in the page
+    hub proto-cars                        262 (12 shapes, 250 pictures), and 12 kept in the page
+    car 3                                 181 (5 shapes, 176 pictures), and 5 kept in the page
+    car 4                                 154 (8 shapes, 146 pictures), and 8 kept in the page
+    car 6                                 100 (9 shapes, 91 pictures), and 9 kept in the page
+    car 0                                  92 (6 shapes, 86 pictures), and 6 kept in the page
+    shared                                 91 (0 shapes, 91 pictures), and 0 kept in the page
+    car 11                                 70 (5 shapes, 64 pictures), and 5 kept in the page
+    hub hub-garden                         52 (52 shapes, 0 pictures), and 52 kept in the page
+    car 5                                  32 (6 shapes, 27 pictures), and 6 kept in the page
+    car 2                                  28 (7 shapes, 21 pictures), and 7 kept in the page
+    car 1                                  28 (7 shapes, 21 pictures), and 7 kept in the page
+    car 10                                 23 (3 shapes, 21 pictures), and 3 kept in the page
+    car 13                                 14 (5 shapes, 8 pictures), and 5 kept in the page
+    car 9                                  14 (5 shapes, 8 pictures), and 5 kept in the page
+    hub hub-shell                          11 (11 shapes, 0 pictures), and 11 kept in the page
+    place lines                            10 (10 shapes, 0 pictures), and 10 kept in the page
+    hub hub-room                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-roof                            3 (3 shapes, 0 pictures), and 3 kept in the page
+    hub hub-novice                          2 (0 shapes, 2 pictures), and 0 kept in the page
+    car 7                                   2 (2 shapes, 0 pictures), and 2 kept in the page
+    hub hub-roads                           2 (2 shapes, 0 pictures), and 2 kept in the page
+    car 8                                   1 (1 shapes, 0 pictures), and 1 kept in the page
+    car 12                                  1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub hub-heat                            1 (1 shapes, 0 pictures), and 1 kept in the page
+    hub speakers                            0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    shared by cars                          0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub Mesh                                0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub sky                                 0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub hub-floor                           0 (0 shapes, 0 pictures), and 0 kept in the page
+    hub bays-dark-bars                      0 (0 shapes, 0 pictures), and 0 kept in the page
+  reflections: 14 cars stand; without some of theirs for a time: 10: car 11 0.0 s (34 pieces), car 10 2.7 s (19 pieces, 1.2 s of it as the chosen one), car 9 0.0 s (22 pieces), car 8 3.6 s (16 pieces, 2.1 s of it as the chosen one), car 7 0.6 s (11 pieces), car 6 3.6 s (14 pieces, 2.4 s of it as the chosen one), car 5 1.2 s (14 pieces, 0.2 s of it as the chosen one), car 4 0.1 s (20 pieces), car 3 0.3 s (14 pieces), car 2 1.0 s (11 pieces)
+  near versions made: none; 2 places in
+  script's heap: objects 299 MB, arrays 1746 MB after a collection (454, 2054 before it)
+  the hub's own word: {"small":{"pages":886,"slots":10406,"bytes":12485484},"letGo":231255304,"pictures":{"waiting":41,"waitingBytes":500548096,"bytes":903664436}}; three's: {"attributes":4975,"attributesSize":423830024,"geometries":2017,"indexAttributes":829,"indexAttributesSize":84037482,"indirectStorageAttributes":0,"indirectStorageAttributesSize":0,"programs":427,"programsSize":7281669,"readbackBuffers":0,"readbackBuffersSize":0,"renderTargets":31,"storageAttributes":17,"storageAttributesSize":2111648,"textures":387,"texturesSize":1887493061,"uniformBuffers":7114,"uniformBuffersSize":3090608,"total":2407844492}
+

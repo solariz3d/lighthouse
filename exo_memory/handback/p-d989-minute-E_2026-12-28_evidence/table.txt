@@ -1,0 +1,12 @@
+n tree opening | kept% 60s | kept% first 30s | late frames first 30s | >2 steps >16 >25 >50 | longest | places at 15,30,45,60
+1 old first | 84.6 | 78.4 | 1823 | 559 14 2 0 (first 30: 11) | 30 | 0 9 9 10 | first shot at 30
+2 new first | 91.3 | 89.7 | 985 | 359 16 4 2 (first 30: 8) | 86 | 0 2 5 7 | first shot at 30
+      2 54.61 85.8 cinema sent 80.7 ms
+      2 54.69 80.4 cinema sent 73.4 ms
+3 new again | 78.4 | 84.5 | 1388 | 625 15 1 0 (first 30: 10) | 28 | 1 10 11 11 | first shot at 30
+4 old again | 80.6 | 66.0 | 2531 | 740 38 3 0 (first 30: 24) | 30 | 9 18 18 18 | first shot at 30
+5 old again | 79.6 | 66.9 | 2447 | 878 41 2 0 (first 30: 29) | 30 | 9 18 18 32 | first shot at 30
+6 new again | 88.7 | 86.1 | 1263 | 511 15 1 0 (first 30: 12) | 28 | 1 10 11 11 | first shot at 30
+7 new again | 78.2 | 85.6 | 1306 | 631 14 2 0 (first 30: 10) | 28 | 1 10 12 12 | first shot at 30
+8 old again | 76.3 | 68.0 | 2390 | 837 33 3 0 (first 30: 24) | 30 | 9 18 25 43 | first shot at 30
+names in protos@23 solartower@29 lines@35 hidden@38 loop_bridge@39 grandstand@52 town_streets@53

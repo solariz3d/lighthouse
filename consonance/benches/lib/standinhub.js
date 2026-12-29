@@ -14,6 +14,7 @@ build({ busy: () => false }); let clock = new URLSearchParams(location.search).g
 const frame = make(Array.from({ length: 12 }, (_, i) => ({ name: 's' + i, at: i })));
 customElements.define('t180-world', class extends HTMLElement { async connect() {
   let to = 0, t0 = 0, looks = 0, card = 0;   // a shot lasts four looks, not a time, so a busy machine misses none
+  window.addEventListener('pointermove', () => { t0 = 0; }, { capture: true, passive: true });   // as the hub does: input is an event of the window, and there is no call for it
   const at = [0], spin = (ms) => { const t = performance.now(); while (performance.now() - t < ms); };
   // a frame taken by hand: each thing costs [ms in script, ms on the card] while it is shown, so a bench that switches things off has something to find
   const thing = (name, script, onCard) => ({ name, visible: true, parent: null, layers: { mask: 1 }, cost: [script, onCard], traverse(f) { f(this); } }), things = [thing('hub-garden', 3, 0), thing('area-dam', 0, 6), thing('desert-land', 1, 2)];

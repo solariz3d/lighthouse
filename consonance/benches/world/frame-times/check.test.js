@@ -200,3 +200,6 @@ test('own-eyes: a thing is timed on and off from a spot of one\'s own, and nowhe
   const r = await use({ sheet: 'yes', eyes: 'pond: 0,3,12 to 0,0,0', flags: 'garden', 'flags-only': 'yes', openings: 'no', frames: '6', 'settle-seconds': '10' });
   assert.strictEqual(r.exit, 0, r.said); assert.deepStrictEqual(r.sheet.places.map((p) => [p.id, p.rows.map((x) => x.id)]), [['pond', ['flag-garden']]], r.said); assert.match(r.said, /1200 triangles/);
 });
+test('holds-begun-by: what is no checkout of the hub is refused before anything opens', async () => {
+  const none = path.join(P.base, 'no-hub'); fs.mkdirSync(none); await assert.rejects(use({ holds: 'yes', 'holds-begun-by': none }), /holds-begun-by is the folder of a checkout/);
+});

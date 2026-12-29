@@ -1,0 +1,6 @@
+1-large: STARTED at 15.5 s; graphite enabled_on, direct composition false, webgpu enabled {3.4 the window shows}
+FAILED Error: EPERM, Permission denied: \\?\Z:\consonance\e-d989\dozen\1-large\web '\\?\Z:\consonance\e-d989\dozen\1-large\web'
+    at Object.rmSync (node:fs:1221:18)
+    at opening (C:\consonance-scratch\e-d988-rec\consonance\benches\world\built-app\starts.js:85:6)
+    at async C:\consonance-scratch\e-d988-rec\consonance\benches\world\built-app\starts.js:90:5
+COUNT {"large STARTED":1}

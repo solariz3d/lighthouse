@@ -38,9 +38,9 @@ local function spread(l)
   return { frames = #l, mean = sum / #l, p50 = at(0.5), p95 = at(0.95), p99 = at(0.99), worst = l[#l] }
 end
 local function frames(s)
-  local l, t = {}, clock(); local last = t
-  repeat coroutine.yield(); local n = clock(); l[#l + 1] = (n - last) * 1000; last = n until n - t >= s
-  return spread(l)
+  local l, t, cs, gs, k = {}, clock(), 0, 0, 0; local last = t
+  repeat coroutine.yield(); local n = clock(); l[#l + 1] = (n - last) * 1000; last = n; local c, g; if ac.getPerformanceCPUAndGPUTime then c, g = ac.getPerformanceCPUAndGPUTime() end; if c and g then cs = cs + c; gs = gs + g; k = k + 1 end until n - t >= s
+  local r = spread(l); if k > 0 then r.cpu = cs / k; r.gpu = gs / k end; return r
 end
 
 -- how much the car trembles where it stands: what is left of its place when even movement is taken off, in mm
@@ -134,8 +134,19 @@ local function acts(stop, r)
   local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z)
 end
 
+-- settings of the patch, written as its own window writes them: it watches these files and takes them up while the game runs. They stay until another stop sets them; the visit puts the files back
+local function worn(stop, r)
+  r.set = {}
+  for _, s in ipairs(stop.set) do try('set ' .. s.module .. ' ' .. s.key, function()
+    local f = ac.getFolder(ac.FolderID.ExtCfgUser) .. '/' .. s.module .. '.ini'; ac.INIConfig.load(f, ac.INIFormat.Default):setAndSave(s.section, s.key, tostring(s.value))
+    local now = ac.INIConfig.load(f, ac.INIFormat.Default):get(s.section, s.key, ''); r.set[#r.set + 1] = { what = s.module .. ' ' .. s.section .. ' ' .. s.key, asked = tostring(s.value), now = tostring(now) }
+  end) end
+  wait(2.5); r.extraFX = ac.isModuleActive(ac.CSPModuleID.ExtraFX) and true or false
+end
+
 local function visit(stop)
-  local r = { name = stop.name }; R.stops[#R.stops + 1] = r
+  local r = { name = stop.name, bareOf = stop.none }; R.stops[#R.stops + 1] = r
+  if stop.set then worn(stop, r) end
   if stop.clock then try('hour', function() TOUR.hour = stop.clock; local function off() local d = (stop.clock - sim.timeTotalSeconds / 3600) % 24; return d > 12 and d - 24 or d end; if math.abs(off()) > 0.05 then r.moved = ac.setWeatherTimeOffset(sim.timePostOffset + off() * 3600, true) and true or false end end); wait(4) end
   r.hour = sim.timeTotalSeconds / 3600
   if stop.way then try('look ' .. stop.name, function() look({ eye = stop.way[1], look = stop.way[2], fov = stop.fov }) end); if cam then going(stop, r) else r.picture = 'no camera' end; save('sofar.json', R); return end
