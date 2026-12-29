@@ -2,14 +2,15 @@
 
 HIS, 22:01: "do it now, you have till 11:30 when i have to leave to work and everything has to make it to L"
 
-## FIRST: the map is PINK in Assetto, on D and surely on L too
-Seen 22:11 by the chair, Echo and me, in the game: road, rock, sand and ring are magenta, in the map of L412 and in the new one of D989. Likely cause: `pictures.kn5`, one file whose pictures all others borrow (since L412, so also the map in his game on L since 06:46). Echo proves it and makes the mend tonight. **Until a line here says MENDED: do not lay in `t180b_world_look.tar.zst`, it is the pink one.** No frame rate of tonight counts.
+## FIRST: the map in his game on L is PINK; the mended one is on the private page
+Since L412 one file, `pictures.kn5`, carried the pictures of all others, and the game does not lend them: road, rock, sand and ring magenta, on D seen in the game 22:11, on L surely the same since 06:46. MENDED by Echo (T-180 branch `e-d989-own-pictures`: d44106f5 each file its own pictures, d1de2dff the fountain jets by day) and seen right in the game on D at eight stops. **Lay in `map_mended.tar.zst.*`. The older `t180b_world_look.tar.zst.*` on the page is the pink one: do not load it down.**
+**Memory: with this map the game took 32.4 GB on D** (and the card 13.9 GB with every other program's). L has 32 GB of memory in all: whether it runs there is NOT known. First opening on L: nothing else open, and be ready for it to fail. If it does, that is the next inquiry's first piece, not a night's fight.
 
 ## L must apply
 1. Pull lighthouse and the T-180 (main 46857b8b). The app's own code: only the map's lines changed since L's last build; a rebuild can wait.
 2. **The private page** `d-to-l-private-2026-12-28`: `gh release download d-to-l-private-2026-12-28 -R solariz3d/t180-ai-driver` into an empty folder; check with `sha256sum -c --ignore-missing` against each `.sha256` on it (the sum of `w.tar.zst` is the two map pieces joined).
 3. **His hub:** with the hub closed, keep L's exe under another name, then lay `t180-track-builder-1196e67c.exe` (43f35adb…) over `t180-track-builder.exe` in `%LOCALAPPDATA%/T-180 Track Builder/`. Six songs are in it: **never on anything public.** Do not build it. Not opened on L by anybody: watch its first opening there.
-4. **The map in his game on L (NOT the first archive, see FIRST; the steps are the same for the mended one):** `cat t180b_world_look.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`. 7.2 GB unpacked, 3.44 GB to load down. With Assetto closed, move the present one aside and put the new one in the game's tracks; never write INTO the old folder. It arrives unpacked: `node tools/world-make.cjs --pack <folder>` in the T-180 checkout.
+4. **The map in his game on L:** the pieces `map_mended.tar.zst.00` and on, sums in `map-mended.sha256`. In Git Bash: `cat map_mended.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`: 123 files, one folder `t180b_world_look`, 8.2 GB. With Assetto closed, move the present one aside (never write INTO it) and put this one in the game's tracks, then `node tools/world-make.cjs --pack <folder>` in the T-180 checkout. Open it once and LOOK before telling him it is right.
 5. **Memory notes:** `memories-D-2026-12-28.tar`, all seats. Compare, take what is newer, never lay over.
 6. L keeps no leftovers: when 3 and 4 are checked, the downloads and the joined archive can go.
 7. **The branches that lay on D only** (three bundles on the same page; Harmonia's lines):
