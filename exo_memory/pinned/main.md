@@ -32,7 +32,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-28 22:1x, D to L (`loop/handoff_chair_2026-12-28-D.md`)
-- **The hub and the map in Assetto** (his go 08:55): D988, D989 landed, T-180 46857b8b, his hub 1196e67c (six songs, private). 4 GB not met: 8.16 machine, 4.32 card. **FIRST on L, his 23:12: the smoke film into the hub; the hub white between screens.** Then the driver's talk.
+- **The hub and the map in Assetto** (his go 08:55): D988, D989 landed, T-180 46857b8b, his hub 1196e67c + the smoke film (songs, private). 4 GB not met: 8.16 machine, 4.32 card. **FIRST on L, his 23:14: the hub white between screens.** Then the driver's talk.
 - **The map was MAGENTA in the game since L412 (shared pictures.kn5); mended, in his game on D 22:24, T-180 main d1de2dff.** It took 32.4 GB on D: fits L? No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Timed 23:08: hub 262, Full 201, worst 140; 300 not met, the card is the limit (`loop/goal_frame_rates.md`). The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).

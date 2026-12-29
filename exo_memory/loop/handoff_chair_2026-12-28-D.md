@@ -12,7 +12,7 @@
 
 ## State
 - **His order for today (08:55): "yes do 1 and 2 now, then after thats done, i will test hub and map, then after AI work".** 1 and 2 are the hub (lighter, steadier, opening every time) and the map in Assetto. D988 and D989 did them, with the misses below. **Next is his test, then the driver.** Nothing new is ordered before he has looked.
-- **D989 landed on D at 19:01:** T-180 main `46857b8b`, and `d1de2dff` with the map's mend since. His hub on D is `1196e67c`, his six songs in it: private page only, never pushed.
+- **D989 landed on D at 19:01:** T-180 main `46857b8b`, and `d1de2dff` with the map's mend since. His hub on D was `1196e67c` until 23:22, then the same with the smoke film, his six songs in it: private page only, never pushed.
 - **The mended map lies in his game on D since 22:24;** the older ones stand aside in `content/`, the pink one as `t180b_world_look.pink-d989`.
 - **D989 stays OPEN in the ledger** for the visit to the game. The librarian started it at 22:0x; I stopped it at 22:12, for the magenta. What it found: `handback/p-d989-visit-read-E_2026-12-28.md`, if Echo got that far. **The mended map was timed 22:53 to 23:08: 300 is not met.** Hub 262 with his settings, 201 with Full; the worst 140, the monument by night with Full; the card is the limit (`loop/goal_frame_rates.md`, top). Still OWED, on D: the sweep of single effects.
 
@@ -31,9 +31,8 @@ One opening each, in a hidden browser, not the built program (`handback/p-d989-l
 
 ## First on L, in this order
 1. Fetch and lay in, by the librarian's page. Say to him which hub and which map lie there only after looking in the folders.
-2. **His two finds of 23:12 and 23:14, before anything else is ordered** (the librarian's page has both whole). They are one inquiry, the hub, and one build with his songs:
-   - the smoke film into the hub in place of the old intro. It was made and never put in, and nobody had told him;
-   - the hub goes white when dragged to the other screen: `loop/bug_hub_white_between_monitors_2026-12-28.md`. The return is built on L, the drag is tried on D, which has two screens. Until that try it is not called mended.
+2. **His find of 23:14, before anything else is ordered:** the hub goes white when dragged to the other screen, `loop/bug_hub_white_between_monitors_2026-12-28.md`. The return is built on L, the drag is tried on D, which has two screens. Until that try it is not called mended.
+   - His other one, the smoke film missing from the hub, was done on D at 23:22 by the librarian: that exe is his hub now, on the private page too, and the next hub build stands on its branch (the librarian's page has the name; songs in it, never pushed).
    Whatever else he says of the hub and the map joins that list, whole, before a pane is rung.
 3. What is left of the visit, if he wants it on L: L reads milliseconds, not the rate, for its driver holds every program at 238 a second. The lists and scripts are in `handoff_chair_2026-12-28-D_files/`; **their paths are D's (`Z:/consonance/...`) and the old map, the trial maps and the views lie on D only.** How to run it: `handback/p-d989-visit-E_2026-12-28.md`. The game shuts itself on a locked screen.
 4. Then the talk about the driver, and no order before his go: `loop/plan_our_driver_2026-12-27.md`, from the top. The Centrifuge record it begins with is on the private page (`driver-centrifuge-B4.tar.zst`); the other runs stay on D.
