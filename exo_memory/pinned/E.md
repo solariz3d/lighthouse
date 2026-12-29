@@ -1,3 +1,23 @@
+# E's carry (L414 near handed on, 2026-12-29)
+- **The map's script keeps only near squares:** T-180 `e-l414-paint` de996f56, `src/export/script/shapes.lua`. The script's part on the card: 4.11 GB before, 1.72 to 2.06 after (1.04 is the game); claimed 12.0, now 3.2 to 4.3. Looks the same, as fast. A written world needs that ONE file (laid ready: `_evidence/shapes.lua`).
+- **What the game gives back (tried):** a mesh a script makes: all of it. **A buffer a script makes: never,** not by cleaning, not by emptying, not when given to a mesh. So: few buffers, used again, `createMesh(..., false, false)`. Emptying a buffer after `createMeshAsync` took it crashed the game.
+- **`loadKN5` keeps the file for good;** dispose gives nothing back.
+- **The patch's own streaming holds** (first opening writes its cache, works from the second): the Well 1.72 > 2.18 > 1.83 > 2.28 GB. That is the way for the files' 5.2 GB. **First: `roadside_land.kn5`, the cut rock walls, 520 MB, the heaviest single thing; his own guess, 05:01.** Not tried: holes after a jump, all files at once, frames.
+- **Owed:** the desktop's visit of three worlds (`_evidence/desktop.js`), never without his word.
+- **Bench `in-assetto`:** the camera now stands still 2.5 s after a stop while memory is read; before, the figure was the next stop's.
+- **To play a track's script without the game:** `test/export_shapes_played.test.js` with `T180_WASMOON=C:/consonance-scratch/lua/node_modules/wasmoon`; skipped without it.
+
+# E's carry (L414 weigh handed on, 2026-12-29)
+- **The map on the card: about 12 GB with the game** (11.8 at least, by parts on L; D 12.7 reckoned). Game alone 1.04. What is only hit: nothing on the card, 4 GB of ordinary memory.
+- **3.0 GB stand in no file:** `shapes.lua` welds 8,755 meshes while loading. Weigh with `kn5-weight --needs 0,300`; it counts them.
+- **A place on the roads needs 1.45 GB at most** of 8.2 drawn, 300 m to spare. Cure: keep only the near part; first the script's squares, then the files' pieces (the patch's streaming, block in `tools/world-ac.cjs`:210). Reckoned after: 4.2 GB.
+- **First trial, not done:** does the game give memory back when a script lets a mesh go? Everything hangs on it.
+- **"Claimed" holds the card's memory a second time.** Read the game's own share, never the whole card.
+- **L cannot open the whole map** (tiny track 6.5 GB of its free memory, then the parts). The places half runs whole, 8 GB free: trials go there. The whole is D's.
+- **Bench:** `in-assetto --least-free 2`; one opening a list, each waiting for room (`_evidence/inside2.sh`). `--documents` with the OneDrive path on L.
+- **Parts are hard links to his map:** never write into their files; take the folders away after.
+- Not run by me: the eight new tests of the two benches.
+
 # E's carry (D989: the pink map, cause and mend, 2026-12-28)
 - **Pictures shared through one kn5 are magenta with the Shaders Patch.** Every file carries its own. T-180 `e-d989-own-pictures` d1de2dff: `world-pictures.cjs --each` mends a written map, `world-make.cjs` writes `--apart`.
 - **A night rule names the day's value too** (`VALUE_n_OFF = ORIGINAL`), or the patch takes nought. The windows', signs' and lamps' rules lack it still; not gone through.
@@ -29,13 +49,6 @@
 - **Openings differ by themselves:** the old code kept 53 and 68 of 100 frames. One pair proves memory and reflections, never frame shares. The 56 to 66 ms stops of the count came in none of the next openings; cause not known.
 - **A timing stands in heavy-run's own line** (`--run --exclusive --timing`), all its openings in one turn. Never a loop that waits for no slot held: that moment does not come.
 - **Bench:** `frame-times --holds yes --holds-turn 3` for reflections; `--quiet no --rate paced` for a rough look while his hub is open.
-
-# E's carry (D988 count handed on, 2026-12-28)
-- **His hub b5dfdf5c, 2560x1440:** 10.2 GB private (6.5 in use), 4.3 on the card, the most after 5 minutes. Cars about 2 GB and 0.8; places coming in 2.2 and 0.8; drawing targets 2.25 of 3.64 on the card (places' shadows 753 MB, held layers 675).
-- **The program runs its graphics inside the browser process** (`--in-process-gpu`, `store.rs`:25): a graphics process of 0 is true there.
-- **Next, the stutter:** the cars' pictures sent to the card, 56 to 66 ms a frame, 4 or 5 in a row (`world.js`:483, "sent"); in both openings with cars, none with grey boxes. Then the frames while a place is made.
-- **Bench:** `frame-times --holds yes` (`holds.js`), three openings, 8.5 min; `--holds-seconds 0,60,0` for one. His tree: `C:/consonance-scratch/e-d988-his`, songs in it, never pushed.
-- **"Private" memory probably counts the card's too:** say which is meant beside any bar.
 
 # E's carry (L412 laid, 2026-12-28)
 - **A made mesh gets its paint** only under the paint's own name and then by `setMaterialsFrom`. `assignMaterialFrom` is silent and does nothing. Table: `p-l412-laid-E_2026-12-28.md`.
