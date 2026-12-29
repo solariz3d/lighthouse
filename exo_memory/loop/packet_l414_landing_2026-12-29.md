@@ -31,6 +31,9 @@ And for Echo's half `C:/Consonance/lighthouse/exo_memory/loop/map_game_memory_20
 | `a-l414-paint` | p-l414-panel-A |
 | `e-l414-rec` (lighthouse: the two benches) | p-l414-weigh-E |
 | `e-l414-paint` (the map's script) | p-l414-near-E |
+| `a-l414-rec` (lighthouse: Alpha's mend of the bench) | p-l414-panel-A |
+
+**Before the film of point 2, one thing about the bench, not about Paint:** its stand-in for `skin_look` gave no kn5, so a skin with graphics could not be saved in it. Alpha's mend is on `a-l414-rec`, its file and commit on the board under "BENCH L414:". Take it in first, or the film stops there. Alpha saw neither the saving of the two skins, nor the second car, nor the window at 900x600: your film is the first look at all three, so take one stretch of it at 900x600.
 They hold each other's first commits. Look at the tips and at the panes before you join: a hand-back may name an older head than its branch has. Say in yours which heads went in. Lines wanted in another's file are put in here. A red branch is left out and named; without Bravo's or Charlie's there is nothing to join: then say so and stop.
 
 ## What must come out
