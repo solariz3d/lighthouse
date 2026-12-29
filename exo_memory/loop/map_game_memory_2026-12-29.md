@@ -28,3 +28,8 @@ A cure must be in the map or our kit, not in a player's own settings, or the ins
 - Ordinary memory: inferred, mine: 8 GB, since the game with a tiny track takes 4.8. To be set after the weighing.
 - The weighing reads the game's own share of the card too, not the whole card's.
 Absent: any figure of the patch's makers for memory by triangle; a reading of the streamed twin of 12-26 by itself.
+
+## HIS, 03:54: "the maps memory was a glitch, it had to have been. lets finish the plans for paint, then figure out the map vram usage"
+- Order: Paint's plan first, then this, and the card's memory is what he wants looked at.
+- A glitch of one opening it is not: 27.8 GB on 12-26 (`handback/p-d919-visit-A_2026-12-26.md`), 30.8 and 32.4 on 12-28 (`handback/p-d989-visit-read-E_2026-12-28.md`). But all three are what the game CLAIMED for itself, read one way; how much of it was really in use has not been read. So he may still be right that the figure says more than is there: read both in the weighing.
+- On the card: 13.9, 12.7 and 13.9 GB, each with every other program's. The game's own share has never been read.

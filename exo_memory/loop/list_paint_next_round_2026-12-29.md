@@ -96,3 +96,10 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 - **Still not seen:** chrome on a sticker, the mirror, other players, far versions of a car, his own drive (skin `vinyl_test` lies with the demo).
 - Unexplained: on the Augury the pictures from the roadside show the car several times in a row; not on the demo. Left out of its film.
 - **Hub against game:** the Gigerbon's four domes (material 5, painted by nobody) are gold mirror in the hub and flat yellow in the game, in the maker's skin too. The hub is the one that is off. For the next round.
+
+## The talk, opened 03:54 (his: "lets finish the plans for paint, then figure out the map vram usage"). NOT a go to build.
+**What he will see:** a graphic lies on the body from the first moment, bent as vinyl, looking as it will; he slides, turns, sizes and stretches it with the track builder's exact drag, or types the number; he comes in to a hand's breadth; he paints by hand or through a stencil; he throws in a picture from a file, the clipboard or a drag; "place" lays the real sticker on from the top, removal rips it off. The same in the game.
+**Taken by me unless he says otherwise:** it bends round every edge, a key makes it stop at the panel's (asked 03:53, not answered); a graphic drawn by hand becomes a sticker too (his 03:20: "when you place an image, or draw a graphic"); the straight-on way stays as a button.
+**Asked, open:** is a graphic he makes kept to use on any car, or does it belong to the one skin? Mine: kept.
+**Still to ask, one at a time:** which rip (Crisp, Heavy, Zip).
+**Ours, not his:** how a sticker is stored (shapes as triangles, pictures and brush work with a picture of their own), what happens to skins saved before, the finish on a sticker (chrome not yet seen in the game), the Gigerbon's domes.
