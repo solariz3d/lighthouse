@@ -1,0 +1,55 @@
+# Plan: our driver, the next rounds (librarian, D, 2026-12-29 13:3x)
+
+HIS, 13:30: "after that, make plans to do more of the AI driver, bring that up now and make the plan from our previous plans and research"
+"After that" is the map's visit (D990). **Plan only: nothing opens before his GO.** It puts the six plans in one order; the detail stays in them (list: top of `loop/plan_our_driver_2026-12-27.md`). Nothing new was measured for this page.
+
+**What he will see:** he sits on the grid of a T-180 track among ten of ours. The lights go, they leave clean, they race him and each other, and they go by where there is room. Later: the top level beats his lap, fairly.
+
+## READ FIRST
+His words: `briefs/t180_export_ai_line.md` (whole; the newest at the end) · the six plans · `research/t180_driver_levels_and_packs_2026-12-28.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `research/t180_v013_against_the_builder_2026-12-25/02_car_numbers.md` ("Drive force by speed") · the hand-backs of the last driving night: `handback/p-d987-{jump-O,newcar-B,tracks-P,game-E,landing-R}_2026-12-27.md`. Code: the driver's repository, main 3fd4933.
+
+## Where it stands (the record of 12-27, new car, one night, each best result one run)
+| | |
+|---|---|
+| Alone | Thunderhead about 100 s against his 88.5 in the old car; Centrifuge 267.8; Sakura 180; Hazen Loop 300.9 |
+| Jumps | worked out by itself: Thunderhead 3 of 3, Sakura 1 of 1 at the first try, Hazen Loop 8 of 8 in one whole lap |
+| Ten at once | 9 of 10 finish, 26 of 26 jumps; they do not see each other and collide at the pit exit |
+| Never done | a start from the grid; seeing another car; passing; a person among them; [L-S4] and [N2-3] with this jump |
+| Wrong today | it never got the new car's smaller engine: over twice his push at 460 km/h (sums). Its wheels stop feeling the road's load at 4 g |
+
+## Two orders in our papers, and the one taken
+- The Third Place: the grid and the others first. The difficulty page: the car's push and corners first. His own: "it needs to start being good with other drives AI and human alike" (12-28 02:07), and "it should be faster than me if we wanted it to be, and we should" (05:41).
+- **Taken: the race first, but on the fair car.** The engine comes in at the start of round 1, since it changes every speed and so every jump and every pass learned after it. Grid and seeing do not hang on it and are made beside it. Being faster than him is round 3: it needs laps of his in the new car, and there are none on a T-180 track on D (his replays since 12-24, by name).
+- What would turn it: he would rather be beaten first than raced first.
+
+## Round 1: a clean start
+Four pieces that do not touch each other's files, then one evening in the game.
+1. **The honest car.** The new car's real push by speed in place of the flat 20,000 N; then the wheels feel the bank past 4 g, never more than the real tyre, with the asked speeds worked out again in the same step. Two changes, driven one after the other. Before it, with no game: does the 4 g limit account for 390 to 470 km/h on Centrifuge (`Z:/consonance/e-d987/runs/B-4-newcar-centrifuge`)?
+2. **It never falls off by itself.** Count from the ten-car runs how near the edge each comes and every big angle not after a landing; a margin from the edge for every road; the swing of up to 58 degrees after a touch at 435 km/h.
+3. **The grid.** The runner starts a race, his empty car last. One, four, ten: do they wait for the lights, leave straight, touch? What ten cost in frames.
+4. **Seeing, and not hitting what is ahead.** Each car knows how far, how far across, how fast closing. First it only writes it down (a lone lap comes out the same); then it holds its speed behind a car, stays on the road before it avoids one, and changes nothing for a car behind.
+**He gets:** a film of ten leaving the grid, and a grid he can sit in.
+
+## Round 2: racing
+5. **Going by.** Its own line while it is free. When it is not: a fan of ways across the road's width, scored by time lost, struck out if off the road, too slow to hold on, unsettled at a lip, or through another car. Each minds at most four others. Never a pass from a lip to a settled landing.
+6. **Him among them.** People are guessed as a widening space. Knocked, it saves itself and drives on. How hard they race him is his to feel.
+7. **Jumps in a pack,** the gap made before the lip; then the exams [L-S4] and [N2-3], stabilizer as his. The two runs owed since 12-27 (O-9, the five jumps; the mend for a jump beyond reach) go with it.
+
+## Round 3: faster than him, then the levels
+8. The best lap a T-180 can do on any track, by his height rule: the way that needs the least turning.
+9. The top level under his lap, and no frame that a real one could not do.
+10. One slider, four names, a share of that best lap; it turns how much grip a car dares to use and how high it rides, never the jumps, never how well it sees. No rubber band.
+Needed from him, here only: a few laps in the new car, on Classic, on Thunderhead.
+
+## Round 4: in the hub
+11. Pick track, cars and level, and race. Before anyone else gets it: the car stands on the mod author's files, so his leave, or each player's own copy. Online after that.
+
+## Kept from what failed (do not walk again)
+One change at a time: four stacked, twice, taught nothing. Nose further in alone did not pay. Taking the scrub away without new speeds threw it off. No number for one track. Never his inputs written into the real car in an AI slot.
+
+## Time
+The last driving night: 29 runs from 19:33 to 22:15, his screen the game's all the while. Round 1 needs about one such evening after the building. An evening when he is out or asleep, the screen unlocked; he is told first. It does not open before D990 is landed.
+
+ABSENT: whether ours waits for the lights; what ten cost in frames; whether the cars can tell each other their side through the patch (read, never run); any test of the new driver code.
+**Wrong if** after round 1 two of ours touch with no freeze and nothing had appeared inside the braking distance; or one leaves the road alone; or a lone lap changes by more than 1 % because it sees. The Third Place's list stands for round 2.
+**Open, his:** race first or faster first. How hard they race him waits for round 2.
