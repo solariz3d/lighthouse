@@ -85,3 +85,6 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 - A try-out to feel it, with speed and sound to set: `exo_memory/research/sticker_feel_2026-12-29/index.html` (one page; the sounds are made in it, no files). Its times: on 0.74 s (brought in, then laid), off about 0.56 s and the fall.
 - How: the sheet is rolled round a line that runs from its top edge to its bottom edge. `wrap.js` gives what that needs: each corner's place on the flat sticker and on the body.
 - For Paint: work goes on at once, never waits for the move; many at once (undo, clear) are short; no motion where the player asked for less.
+- **HIS, 03:24, after trying it:** "that is good, better ripping sound, and then, the shadow behind the sticker when you place or remove is bugged"
+- Shadow: the hand-made one (sank into the curve, doubled where the sheet folds) is gone; the light casts it now. In Paint use the scene's own light the same way.
+- Rip: built from single snaps that stand apart while the peel is slow and run together as it speeds up (bursts, then continuous with pull speed: search summary of arXiv 0804.1283 and 0812.0202, papers not opened), then the last edge's snap and the flap of the sheet. Three to choose from, Crisp, Heavy, Zip: his ears pick. About 10 ms to make one; `hear.cjs` beside the page gives the figures.
