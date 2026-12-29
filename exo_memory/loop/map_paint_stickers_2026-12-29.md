@@ -51,3 +51,14 @@ Whoever comes here has painted a flat template in another program: saved a file,
 His cars are read only; his saved skins are never written to in a try. Car names stay out of committed files. T-180 is public: no lap ids, room paths or his words in it. Install only with his hub closed. `push-check.cjs` before a push.
 TIER: prove it for what is stored (the kept job, the skin's files, `skin.rs` and `world.rs`, the library); check it for the rest.
 **Not in it:** opening a finished flat template as a base coat (worth a talk: it is what such people already own); sharing designs with others; the Gigerbon's domes, unless whoever has the hub's materials open sees it at once; the map's memory, next after this by his word.
+
+---
+# A FINISH ON A STICKER, SEEN IN THE GAME (librarian, L, 04:05 to 04:11)
+Two openings, two cars, everything put back (1,408 files). Pictures `C:/consonance-scratch/lib-chrome/out/` and `out2/sheet.jpg`; the skins `lib_finish_a`, `_b`, `_c` beside them. **The game is free again.**
+- **YES, a sticker takes a finish of its own,** by the names of its pieces, with the sections L413 writes: `[Material_CarPaint_<kind>]`, empty `CarPaintMaterial =`, `MESHES = <sticker>`, the colour, a white `txMaps`. So the writer that is there (`src/paint/skin/sections.js`) can serve.
+- **Whether the model or the finishes come first in the file made no difference** (both ways tried on the flat car).
+- **Chrome mirrors:** on the curved car sky above and ground below, beside a plain white one that stays even. On a flat panel it takes one tone of the sky and looks white: so it is with a mirror, and Paint has to show it so too. Metallic in blue: clearly metallic.
+- **Colour in numbers was used** (`RESOURCE_COLOR_0`), full and middling ones; whether a middling one is the picture's own tone is still not known (as in L413).
+- **A FAULT, OURS: a black Matte is not matte.** With the white `txMaps` it shines white to grey in the sun, on both cars. With `RESOURCE_COLOR_1 = 0.1, 0.1, 0.1` it stayed dark, but that one stood in the shade: so the cure is inferred. Paint writes Matte on a car's parts the same way since L413 (`parts_look` skins, `RESOURCE_COLOR_1 = 1, 1, 1`), so parts have it too. To do: Matte's own `txMaps`, tried at two or three values on the sunny side, dark and light colours, in the next opening.
+- Not seen: Pearl (its place was out of the picture), Gloss, a picture sticker with a finish.
+- On the front of the curved car the ring on the nose lies broken where two surfaces meet: one place more where the wrap has to be looked at.
