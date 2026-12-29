@@ -22,14 +22,14 @@ Name in the hand-back what you opened.
 | branch, T-180 off 12d8c2d9 | records branch, lighthouse | hand-back, in `C:/consonance-scratch/<letter>-d988-rec/exo_memory/handback/` |
 |---|---|---|
 | `e-d990-whole` (holds `a-d990-near` and `c-d990-steps`) | `e-d990-rec`, `a-d990-rec`, `c-d990-rec` | p-d990-whole-E, p-d990-gap-E, p-d990-carry-A, p-d990-far-C |
-| `b-d990-white` | `b-d990-rec` | p-d990-white-B |
+| `b-d990-white`, the tip that `p-d990-quick-B` names | `b-d990-rec` | p-d990-white-B, p-d990-quick-B |
 | `lib-skin-delete` fa5cd9cb (the librarian, 09:55: a skin made in Paint can be deleted, into the Recycle Bin) | none | `C:/Users/nname/Desktop/lighthouse/exo_memory/librarian/2026-12-29.desktop.md`, "09:55, deleting a skin" |
 
 It meets Bravo in `app/home/page.js`, `app/home/world/world.js` and `src-tauri/src/lib.rs`: keep both. Its delete is seen once in the built hub with a skin made for the try, never one of his; not seen before in a real hub.
 Look at the tips before you join. A red node is left out and named; the hub does not wait for the map, nor the map for the hub.
 
 ## What must come out
-1. **The hub first:** T-180 main with Bravo's piece on his private branch with his songs (`lib-his-1229-NEVER-PUSH` 64cad1d4 = `9ca85406` + the skins' delete + main 12d8c2d9 + the opening film at 60; the librarian lays that one in when his hub is closed, so look which hub is installed and what is newest of his then; never pushed, never merged into main), built, and laid in only while his hub is closed, the way back kept. All his songs and the stickers still in it. Open it once with the bench. Then the drag between the two screens once with the built one, said on the board first.
+1. **The hub first:** T-180 main with Bravo's piece on his private branch with his songs (`lib-his-1229-NEVER-PUSH` 64cad1d4 = `9ca85406` + the skins' delete + main 12d8c2d9 + the opening film at 60; the librarian lays that one in when his hub is closed, so look which hub is installed and what is newest of his then; never pushed, never merged into main), built, and laid in only while his hub is closed, the way back kept. All his songs and the stickers still in it. Open it once with the bench. Then the drag between the two screens with the built one, said on the board first, when both are on: the command is in p-d990-white-B, point 4 (Bravo could not: only one screen was on). His film of the opening is not in Bravo's base: point 7 there says where the lines meet.
 2. **The map's code onto main, switched off** in a map written anew, until he has seen the pictures. Look that it is off.
 3. **Nothing goes into his game.** The new map lies ready in the folder Echo names, sums checked; he gets the pictures today left, new right.
 4. **Tests of what changed, once.** No full suite: this is no release.
