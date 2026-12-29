@@ -1,0 +1,92 @@
+== run1/today
+loading: 30.6 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                    10.19              0.02   11.48    24.20                   11.17
+hub                                     10.24              0.02   11.49    24.29                   11.22
+nuclear                                 10.07              0.02   11.46    24.09                   11.06
+canyon-a                                 9.80              0.02   11.28    23.55                   10.79
+canyon-long                              9.80              0.02   11.28    23.55                   10.77
+canyon-wide                              9.80              0.02   11.28    23.56                   10.77
+far-off                                  9.79              0.02   11.28    23.55                   10.77
+pass                                    10.40              0.02   11.76    24.73                   11.45
+hub-back                                10.23              0.02   11.56    24.30                   11.28
+canyon-leap                              9.81              0.02   11.34    23.63                   10.80
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           176        5.7    6.6    6.7    7.0        3.50      5.58               100            191      98  card        taken
+hub                            218        4.6    5.5    5.7    6.8        2.93      4.53                99            174      98  card        taken
+nuclear                        345        2.9    3.9    4.1    4.6        2.16      2.88                99            195      98  card        taken
+canyon-a                       255        3.9    4.9    5.2   10.6        3.05      3.87                98            561      98  card        taken
+canyon-long                    528        1.9    2.7    2.9    4.3        1.71      1.88                98            433      96  card        taken
+canyon-wide                    227        4.4    5.3    5.5    6.8        3.15      4.32               100            392      98  card        taken
+far-off                        261        3.8    4.8    5.0    5.6        2.43      3.79                97            227      98  card        taken
+pass                           287        3.5    4.8    5.2   16.5           ?         ?                99            221      98  card        taken
+hub-back                       211        4.7    5.7    6.2   11.0        3.51      4.67                98            612      97  card        taken
+canyon-leap                    255        3.9    4.8    5.0    5.7        3.06      3.88               100            494      98  card        taken
+
+canyon-leap: after a leap of 5.0 km nothing was seen missing, from 0.02 s after it on
+  the longest frames: 16.5 ms at 1837 m, 7.6 ms at 2362 m, 6.7 ms at 1513 m, 6.5 ms at 70 m, 6.2 ms at 1708 m, 6.1 ms at 316 m, 6.1 ms at 3400 m, 6.0 ms at 1503 m, 6.0 ms
+== run3/mine
+loading: 24.8 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     4.58              0.02    7.71    14.73                    5.55
+hub                                      4.71              0.02    7.80    14.99                    5.68
+nuclear                                  4.28              0.02    7.39    14.16                    5.25
+canyon-a                                 4.01              0.02    7.14    13.58                    4.99
+canyon-long                              4.13              0.02    7.26    13.80                    5.19
+far-off                                  3.96              0.02    7.04    13.43                    5.00
+rim-93                                   4.65              0.02    7.84    14.98                    5.69
+pass                                     4.62              0.02    7.86    15.01                    5.60
+hub-back                                 4.72              0.02    7.91    15.05                    5.75
+canyon-leap                              4.03              0.03    7.16    13.61                    5.01
+hub-s1                                   4.59              0.03    7.88    14.91                    5.56
+hub-s25                                  4.87              0.03    8.05    15.31                    5.84
+far-off-s1                               3.79              0.03    6.88    13.14                    4.76
+far-off-s25                              4.10              0.03    7.31    13.85                    5.08
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           223        4.5    4.7    4.9    5.6        2.04      4.40                97            703      99  card        taken
+hub                            273        3.7    3.9    4.1    6.1        1.58      3.63                99            432      99  card        taken
+nuclear                        376        2.7    4.1    8.1   13.4        1.52      2.63                86           1195      88  processor   taken
+canyon-a                       243        4.1    4.6    6.1   11.1        1.90      4.06                99            614      95  card        taken
+canyon-long                    453        2.2    2.5    4.3   10.3        1.28      2.20                95            814      99  card        taken
+far-off                        295        3.4    3.6    3.7    5.5        1.43      3.35                99            273      99  card        taken
+rim-93                         331        3.0    3.4    4.0    9.9        2.51      2.98                97           1103      99  card        taken
+pass                           342        2.9    3.9    4.7   15.5           ?         ?                98            409      98  card        taken
+hub-back                       266        3.8    4.0    4.1    4.2        1.65      3.72               100            438      99  card        taken
+canyon-leap                    245        4.1    4.3    4.5    5.7        1.84      4.03                96            259      99  card        taken
+hub-s1                         278        3.6    3.8    3.9    4.0        1.53      3.57               100            522      99  card        taken
+hub-s25                        247        4.1    4.3    4.4    4.5        1.81      4.01                99            363      99  card        taken
+far-off-s1                     383        2.6    2.9    2.9    3.0        1.33      2.60               100            349      99  card        taken
+far-off-s25                    210        4.8    5.0    5.0    5.6        1.74      4.68                98            250      99  card        taken
+
+canyon-leap: after a leap of 5.0 km all stood by 1.87 s (1.60 s: not yet); the worst 0.23 s after it, 27 % of the picture not as at the end
+  the longest frames: 15.5 ms at 3868 m, 14.5 ms at 3753 m, 13.8 ms at 4033 m, 13.8 ms at 3362 m, 12.7 ms at 497 m, 12.4 ms at 3910 m, 10.7 ms at 3358 m, 10.5 ms at 3473 
+== run3/patch
+loading: 17.1 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     5.27              0.02    7.72    15.45                    6.31
+hub                                      5.32              0.02    7.74    15.55                    6.29
+nuclear                                  5.31              0.02    7.73    15.54                    6.28
+canyon-a                                 5.01              0.02    7.56    15.00                    5.98
+canyon-long                              5.01              0.02    7.56    15.01                    5.97
+far-off                                  5.00              0.02    7.56    15.00                    6.04
+rim-93                                   6.05              0.02    8.50    17.07                    7.09
+pass                                     6.07              0.02    8.54    17.18                    7.05
+hub-back                                 6.09              0.02    8.53    17.09                    7.13
+canyon-leap                              5.10              0.02    7.66    15.25                    6.08
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           190        5.3   10.1   15.8   18.4        0.00      0.00                82           1094      95  card        taken
+hub                            305        3.3    4.2    6.6   18.8        0.00      0.00                93            676      94  card        taken
+nuclear                        461        2.2    3.1    3.2    3.6        0.00      0.00                98            534      98  card        taken
+canyon-a                       499        2.0    2.8    3.1    5.3        0.00      0.00                98            840      98  card        taken
+canyon-long                    569        1.8    2.6    3.3    9.2        0.00      0.00                97            856      95  card        taken
+far-off                        487        2.1    3.0    3.3    5.6        0.00      0.00                97            702      98  card        taken
+rim-93                         413        2.4    3.1    3.4    3.9        0.00      0.00                98            878      98  card        taken
+pass                           419        2.4    3.3    3.8   11.8           ?         ?                99            396      97  card        taken
+hub-back                       310        3.2    4.1    5.9    9.6        0.00      0.00                95            294      96  card        taken
+canyon-leap                    495        2.0    2.8    3.2    7.7        0.00      0.00                93            924      96  card        taken
+
+canyon-leap: after a leap of 5.0 km all stood by 0.18 s (0.02 s: not yet); the worst 0.02 s after it, 6.9 % of the picture not as at the end
+  the longest frames: 11.8 ms at 3407 m, 11.1 ms at 3550 m, 10.6 ms at 3782 m, 9.3 ms at 3325 m, 7.9 ms at 3433 m, 7.9 ms at 3435 m, 6.9 ms at 3332 m, 6.9 ms at 3809 m, 6
