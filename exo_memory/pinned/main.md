@@ -11,8 +11,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
 
 ## Graph and dispatch lessons (each one cost a replan)
-- A builder's BASE line is its own worktree at the graph's base sha, never C:/Consonance/lighthouse.
-- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (graph_gates.rs `may_write_map`: `dir/**` "may write a MAP.md", so the hand-back's lines are not read; two reds on L403). `dir/` matches nothing.
+- **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (two reds on L403). `dir/` matches nothing.
 - Check every sink against every land_gate. `tests` is refused; map and scope need a BASE worktree. A trial that must not land gets no BASE line for its branch.
 - A red I accept goes into the landing packet by name BEFORE the last hand-on, or the ring says "land NO code".
 - A join waits for every in-edge: tell builders "what missed its must is taken out and named; GREEN means the branch can be merged".
@@ -20,32 +19,32 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; in a lap LIB is not rung (his, 12-28: `loop/rule_the_chair_does_not_ring_the_librarian_2026-12-28.md`). chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- **Read my own unsent packets at every close:** the town's order lay from 01:20 to 06:47 and nobody had it.
+- **Read my own unsent packets at every close.**
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
-- **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on. A branch with main merged in goes red on scope: join main in a local commit.
+- **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on; a second pass is a node with its own hand-back name, and the landing takes branch tips (L413). A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery or a fresh start, none until the pane has written a row of its own.
 - **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). His builder or hub open: only a timing and an install over it wait, and on L what its memory leaves no room for.
-- The graph file is `graph_<lap>.json`, no other name. Never tell him what is in his game without looking in the folder.
+- Never tell him what is in his game without looking in the folder.
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-28 22:1x, D to L (`loop/handoff_chair_2026-12-28-D.md`)
-- **The hub and the map in Assetto** (his go 08:55): D988, D989 landed, T-180 46857b8b, his hub 1196e67c + the smoke film (songs, private). 4 GB not met: 8.16 machine, 4.32 card. **FIRST on L, his 23:14: the hub white between screens.** Then the driver's talk.
-- **The map was MAGENTA in the game since L412 (shared pictures.kn5); mended, in his game on D 22:24, T-180 main d1de2dff.** It took 32.4 GB on D: fits L? No map into his game before one picture from the game is looked at.
-- **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Timed 23:08: hub 262, Full 201, worst 140; 300 not met, the card is the limit (`loop/goal_frame_rates.md`). The first public package of the map waits for his word.
+## State, 12-29 03:5x, on L (D: `loop/handoff_chair_2026-12-28-D.md`)
+- **L413 closed: Paint by things**, T-180 main 43e82647, his hub on L 61f4437d (songs, private). **No lap open. Paint's next round (`loop/list_paint_next_round_2026-12-29.md`) waits for his GO; LIB rings me.** Then the map's memory, 4 to 6 GB on the card (`loop/map_game_memory_2026-12-29.md`); talks: drivers to dress, our driver. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
+- **Into Harmonia's next landing, no ring before:** `r-l413-his` may go; LIB's lighthouse commits wait for the push. The `core-readout-display` red (Echo, one word) is on OWED.md.
+- **The mended map lies in his game on L since 01:33, not yet looked at;** it took 32.4 GB on D. No map into his game before one picture from the game is looked at.
+- **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Frame rates: `loop/goal_frame_rates.md`. The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
-- The driver: `loop/plan_our_driver_2026-12-27.md`. What is kept on the disk is opened twice before it lands (the dam).
+- Our driver: `loop/plan_our_driver_2026-12-27.md`; Assetto for a test is announced to him by LIB, and on L it waits for his word that the controller is in (his 03:08). What is kept on the disk is opened twice before it lands (the dam).
 - **The hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
-- **Our driver:** Assetto for a test is announced to him by LIB, not asked (his 12-04, 12-05). Next piece in the handoff.
 - `app/home/intro/**` is LIB's.
-- **A red on form twice rings nobody** (the cars sat 3 h), and a pane waiting for his go stops whole (Alpha, 06:36 to 08:30): look at each owing pane's last row at every wake.
+- **A red on form twice rings nobody**, and a pane waiting for his go stops whole: look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on** (loop/change_light_work_while_he_drives_2026-12-26.md).
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. 5c7e0c68 and d306fc84 (his app now) are on it: private page only.
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. 5c7e0c68, d306fc84, bd640809 and c7be659a (his hub now) are on it: private page only.
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
 - HOLD for his yes: O D939, A D940, C D942.
