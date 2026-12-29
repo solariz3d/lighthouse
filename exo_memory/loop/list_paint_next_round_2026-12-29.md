@@ -103,3 +103,5 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 **Asked, open:** is a graphic he makes kept to use on any car, or does it belong to the one skin? Mine: kept.
 **Still to ask, one at a time:** which rip (Crisp, Heavy, Zip).
 **Ours, not his:** how a sticker is stored (shapes as triangles, pictures and brush work with a picture of their own), what happens to skins saved before, the finish on a sticker (chrome not yet seen in the game), the Gigerbon's domes.
+**HIS, 03:57:** "also you should be able to change the finish of the designs you create or draw"
+- In the plan: each graphic, drawn ones too, has a finish of its own, changeable at any time after it is placed. A chrome sticker has to be seen in the game early: a sticker is a piece of its own there, so it can have its own material (inferred), but only plain ones have been seen.
