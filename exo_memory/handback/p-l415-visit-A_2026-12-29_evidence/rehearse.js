@@ -1,0 +1,15 @@
+// rehearse.js: the desktop's list gone through with the bench's pretended game: node rehearse.js <a new folder>. The real app script is played in Lua for each world; its pictures are drawn, with holes put in on purpose in the
+// streamed one: after a leap for 1.4 s, at one place of the photographed way, and a small one that never closes at the hub. The memory figures on the page are MADE UP (the pretended game has none).
+'use strict';
+const fs = require('fs'), path = require('path'), out = path.resolve(process.argv[2]), B = path.resolve(__dirname, '../../../consonance/benches/world/in-assetto'); if (fs.existsSync(out)) throw new Error(out + ' is there already');
+const { world, listOf, go, allBack } = require(path.join(B, 'rehearsal.js')), { play, draw } = require(path.join(B, 'play.js')), { pageOf } = require(path.join(B, 'page.js')), stops = JSON.parse(fs.readFileSync(path.join(__dirname, 'stops.json'), 'utf8'));
+(async () => {
+  const m = world(); m.out = path.join(out, 'out'); const names = ['today', 'near', 'streamed', 'glorious'], titles = { today: 'Today\'s map, as it lies in the game', near: 'Today\'s map with the near script', streamed: 'Today\'s map, near script and streamed files', glorious: 'The world of 26 December, the glorious one' };
+  const { tour, shots } = await play({ stops }); console.log('the tour by the app\'s clock:', tour.why, tour.notes.join('; ') || 'no notes', shots.length + ' pictures');
+  const holes = { streamed: (s) => (/^leap-.*-jump-/.test(s.name) && s.leapt < 1.4 ? 0.4 * (1 - s.leapt / 1.4) : s.name === 'canyon-back-seen-7' ? 0.2 : s.name === 'hub' ? 0.08 : 0), glorious: (s) => (s.name === 'farms' ? 0.5 : 0) }, tours = {};
+  for (const n of names) { const d = path.join(out, 'tours', n); draw(shots, d, holes[n]); fs.writeFileSync(path.join(d, 'done.json'), JSON.stringify(tour)); tours['t180b_d_' + n] = d; }
+  const map = path.join(out, 'tours.json'); fs.writeFileSync(map, JSON.stringify(tours)); process.env.PRETEND_TOUR = map; fs.copyFileSync(path.join(__dirname, 'stops.json'), path.join(m.top, 'stops.json'));
+  const r = await go(m, 'whole', { ...listOf(m, names.map((n) => ({ name: n, title: titles[n], track: 't180b_d_' + n, 'load-limit': 180, ...(n === 'near' || n === 'streamed' ? { beside: 'today' } : {}), ...(n === 'streamed' ? { twice: 'yes' } : {}) }))), settle: '4', watch: '4', 'visit-limit': '85' }); allBack(m);
+  fs.writeFileSync(path.join(out, 'said.txt'), r.said); console.log('exit', r.exit);
+  const parts = JSON.parse(fs.readFileSync(path.join(m.out, 'visit.json'), 'utf8')), top = { today: 12.7, near: 10.5, streamed: 4.6, glorious: 11.9 }; for (const p of parts) p.run.memory = { rows: stops.map((s, i) => ({ when: 'tour', stop: s.name, own: top[p.name] - (i % 4) * 0.2, used: top[p.name] * 1.3, game: top[p.name] * 2.2, card: top[p.name] + 1.2, free: 20, lent: 0.1, promise: 30 })) }; fs.writeFileSync(path.join(m.out, 'sheet-with-made-up-memory.html'), pageOf(parts)); console.log(path.join(m.out, 'sheet-with-made-up-memory.html'));
+})().catch((e) => { console.error(e); process.exit(1); });
