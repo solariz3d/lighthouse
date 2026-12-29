@@ -21,6 +21,8 @@ READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/map_paint_car_parts_2026-1
 | `a-l413-paint` | p-l413-panel-A |
 | `e-l413-paint` | p-l413-hubcars-E |
 
+**Which heads (added 03:02).** Of `c-l413-paint` take 39b077d4 or what p-l413-things-C names after it, never c8c9f224 or ee533407. Alpha (43fde4e9) and Bravo (aad091b3) handed on before that list was final and were taking it in at 03:01, so their hand-backs may name an older head than their branch has. Look at both branches' tips and at the two panes before you join: while either is still at it, begin with the others; then take the tip, and say in your hand-back which four heads went in.
+
 In that order. They hold each other's first commits, so much of it is there already. Each hand-back's "needs a line in another's file" is put in here. Charlie's benches come with `c-l413-rec`. A branch that is red is left out and named; without the list or the worker there is nothing to join: then say so and stop.
 
 ## What must come out
