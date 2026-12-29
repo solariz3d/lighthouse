@@ -3,11 +3,11 @@
 HIS, 22:01: "do it now, you have till 11:30 when i have to leave to work and everything has to make it to L"
 
 ## FIRST: the map in his game on L is PINK; the mended one is on the private page
-Since L412 one file, `pictures.kn5`, carried the pictures of all others, and the game does not lend them: road, rock, sand and ring magenta, on D seen in the game 22:11, on L surely the same since 06:46. MENDED by Echo (T-180 branch `e-d989-own-pictures`: d44106f5 each file its own pictures, d1de2dff the fountain jets by day) and seen right in the game on D at eight stops. **Lay in `map_mended.tar.zst.*`. The older `t180b_world_look.tar.zst.*` on the page is the pink one: do not load it down.**
+Since L412 one file, `pictures.kn5`, carried the pictures of all others, and the game does not lend them: road, rock, sand and ring magenta, on D seen in the game 22:11, on L surely the same since 06:46. MENDED by Echo, on T-180 main (d44106f5 each file its own pictures, d1de2dff the fountain jets by day) and seen right in the game on D at eight stops. **Lay in `map_mended.tar.zst.*`. The older `t180b_world_look.tar.zst.*` on the page is the pink one: do not load it down.**
 **Memory: with this map the game took 32.4 GB on D** (and the card 13.9 GB with every other program's). L has 32 GB of memory in all: whether it runs there is NOT known. First opening on L: nothing else open, and be ready for it to fail. If it does, that is the next inquiry's first piece, not a night's fight.
 
 ## L must apply
-1. Pull lighthouse and the T-180 (main 46857b8b). The app's own code: only the map's lines changed since L's last build; a rebuild can wait.
+1. Pull lighthouse and the T-180 (main d1de2dff: D989 with the mend of the map). The app's own code: only the map's lines changed since L's last build; a rebuild can wait.
 2. **The private page** `d-to-l-private-2026-12-28`: `gh release download d-to-l-private-2026-12-28 -R solariz3d/t180-ai-driver` into an empty folder; check with `sha256sum -c --ignore-missing` against each `.sha256` on it (the sum of `w.tar.zst` is the two map pieces joined).
 3. **His hub:** with the hub closed, keep L's exe under another name, then lay `t180-track-builder-1196e67c.exe` (43f35adb…) over `t180-track-builder.exe` in `%LOCALAPPDATA%/T-180 Track Builder/`. Six songs are in it: **never on anything public.** Do not build it. Not opened on L by anybody: watch its first opening there.
 4. **The map in his game on L:** the pieces `map_mended.tar.zst.00` and on, sums in `map-mended.sha256`. In Git Bash: `cat map_mended.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`: 123 files, one folder `t180b_world_look`, 8.2 GB. With Assetto closed, move the present one aside (never write INTO it) and put this one in the game's tracks, then `node tools/world-make.cjs --pack <folder>` in the T-180 checkout. Open it once and LOOK before telling him it is right.
@@ -22,7 +22,7 @@ In the download folder: `sha256sum -c d-only-bundles.sha256`. Then in each check
 
 The same two lines in lighthouse with `lighthouse-d-only-2026-12-28.bundle`, and in the driver's checkout with `driver-d-only-2026-12-28.bundle`. The branches then read `d/<name>`: his hub's code is `d/r-d989b-his-NEVER-PUSH` (1196e67c).
 
-**Never push from the T-180 one without the song check.** The song check's scripts are on D only, so on L: push no T-180 sha that is not on GitHub already until they are there. The 22 heads with songs, found by the song files themselves and not by name:
+**Never push from the T-180 one without the song check.** The song check is on the page: `push-check.cjs`. It wants the songs branch by its own name, so once in the T-180 checkout: `git branch c-d982-songs d/c-d982-songs` (never pushed). Then before any T-180 push: `node push-check.cjs <checkout> <sha>`, exit 0 or no push. The 22 heads with songs, found by the song files themselves and not by name:
 c-d982-his, c-d982-songs, lib-24h, lib-24h-now, lib-hub-songs, lib-hub-tonight, lib-idle-inside, lib-lamps-glow, lib-song-the-end-NEVER-PUSH, lib-songs-and-click, o-d967-app, o-d967-wait, r-d765-next, r-d765-stand, r-d765-way, r-d765-yard, r-d960-join, r-d964-join, r-d982-his, r-d988-his-NEVER-PUSH, r-d989-his-NEVER-PUSH, r-d989b-his-NEVER-PUSH.
 Four of them (c-d982-his, lib-hub-songs, lib-hub-tonight, r-d988-his-NEVER-PUSH) do not stand on any of the shas the order names. No commit that brings a song is on any GitHub branch of the T-180.
 
