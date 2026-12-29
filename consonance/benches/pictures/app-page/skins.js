@@ -13,7 +13,7 @@ function skinsOf(game) {
   const staged = new Map();
   function filesOf(b) { const n = b.readUInt32LE(0), head = JSON.parse(b.toString('utf8', 4, 4 + n)); let at = 4 + n; return { head, files: head.files.map((f) => { const bytes = b.subarray(at, at + f.len); at += f.len; if (bytes.length !== f.len) throw new Error('the body is short'); return { path: f.path, bytes }; }) }; }
   const does = {
-    skin_look({ car, from }) { const d = carDir(car), a = along(d, from), ini = a.find((f) => /ext_config\.ini$/i.test(f)); return { taken: [...names(path.join(d, 'skins')), ...names(keptDir(d)).map((f) => f.replace(/\.layers$/, ''))], ini: ini ? fs.readFileSync(ini, 'utf8') : '', files: a.map((f) => ({ name: path.basename(f), bytes: fs.statSync(f).size })) }; },
+    skin_look({ car, from }) { const d = carDir(car), a = along(d, from), ini = a.find((f) => /ext_config\.ini$/i.test(f)); return { taken: [...names(path.join(d, 'skins')), ...names(keptDir(d)).map((f) => f.replace(/\.layers$/, ''))], ini: ini ? fs.readFileSync(ini, 'utf8') : '', kn5: names(d).find((f) => /\.kn5$/i.test(f) && !/^collider\.kn5$/i.test(f)) || '', files: a.map((f) => ({ name: path.basename(f), bytes: fs.statSync(f).size })) }; },
     skin_kept({ car }) { const d = carDir(car); return names(keptDir(d)).map((f) => f.replace(/\.layers$/, '')).map((folder) => ({ folder, there: fs.existsSync(path.join(d, 'skins', folder)) })); },
     skin_layers({ car, folder }) { return fs.readFileSync(path.join(keptDir(carDir(car)), plain(folder) + '.layers')); },
   };
@@ -24,7 +24,7 @@ function skinsOf(game) {
     if (what !== 'skin_save') throw new Error(`no command ${what}`);
     const { head, files } = filesOf(id ? staged.get(id) : body); staged.delete(id); const car = carDir(head.dir), to = path.join(car, 'skins', plain(head.folder)), kept = path.join(keptDir(car), head.folder + '.layers'); if (fs.existsSync(to) || fs.existsSync(kept)) throw new Error(`there is a skin ${head.folder} already`);
     fs.mkdirSync(to); fs.mkdirSync(keptDir(car), { recursive: true }); const own = new Set();
-    for (const f of files) { if (f.path === 'kept/layers') { fs.writeFileSync(kept, f.bytes); continue; } const m = /^skin\/([^/\\]+)$/.exec(f.path); if (!m) throw new Error(`${f.path} is not a file of a skin`); own.add(m[1].toLowerCase()); fs.writeFileSync(path.join(to, m[1]), f.bytes); }
+    for (const f of files) { if (f.path === 'kept/layers') { fs.writeFileSync(kept, f.bytes); continue; } const m = /^skin\/([^/\\]+)$/.exec(f.path); if (!m) throw new Error(`${f.path} is not a file of a skin`); own.add(m[1].toLowerCase()); if (f.bytes.length) fs.writeFileSync(path.join(to, m[1]), f.bytes); }
     for (const f of along(car, head.from)) if (!own.has(path.basename(f).toLowerCase())) fs.copyFileSync(f, path.join(to, path.basename(f)));
     return null;
   };
