@@ -9,9 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L413 `things`** (`handback/p-l413-things-C_2026-12-29.md`), HUB, T-180 `c-l413-paint` 39b077d4 in `C:/consonance-scratch/c-l413`: `src/paint/parts.js`, what each piece of a car is and the thing in its part. See it: bench `world/car-parts --sheet parts`; makers' names: `--sheet trim --without body,glass`. Tests are Harmonia's: write them, say not run. Next: pieces welded into one (point 4 there).
+**Newest: L414 `car`** (`handback/p-l414-car-C_2026-12-29.md`), HUB, T-180 `c-l414-paint` 2256203e in `C:/consonance-scratch/c-l414`, records `c-l405-rec` (branch `c-l414-rec`): `src/paint/wrap.js`, `shapes.js`, `sticker.js`, `app/home/world/laying.js`, `carstickers.js`, `painteye.js`. NEXT: my second node, `packet_l414_feel`: sticker coming on and the rip, `P.stickers(list, feel)`. A piece "check it" gets 2 hub runs, a third with `--bug`; no test runs. Put all looks into one script (`c-l414-out/look.js`, `go2.sh`).
 
-**Before it: D989 `laying`** (`handback/p-d989-laying-C_2026-12-28.md`), HUB, T-180 `c-d989-hub` 9edb53a1, same two checkouts: `src-tauri/src/mapin.rs`, `gfx.rs`, `settings/mapin.js`, `tools/world-package.cjs`. Open: never pressed in a built app, no fetch over https. Echo puts the profiles' values in. Cargo: `CARGO_TARGET_DIR=Z:/consonance/c-d989/target`. NEXT: nothing given.
+**Before it: L413 `things`** (39b077d4, landed): `src/paint/parts.js`; bench `world/car-parts --sheet parts`. **D989 `laying`** (9edb53a1): `src-tauri/src/mapin.rs`, `gfx.rs`; never pressed in a built app.
 
 **Before it: D989 `looks`** (`handback/p-d989-looks-C_2026-12-28.md`), ASSETTO, T-180 `c-d989-looks` e8078ea4 in `C:/consonance-scratch/c-d988`, records `c-d988-rec` (branch `c-d989-rec`): wear, slabs, marble blocks, beams, rooms, fire and pulse. NOT seen in the game, no ms: VISIT OWED, `Z:/consonance/c-d989/visit/both.json`, Echo runs it at the end or the chair rings me a go. Each look off by a word in `src/export/look/which.js`; `look/there.js <track>` says which are in. A shader for the game: compile it first with d3dcompiler_47 (`Z:/consonance/c-d989/try/shade.cjs`).
 
