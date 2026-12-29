@@ -142,6 +142,39 @@ local function drive(stop, a, log)
   try('stop the car', function() physics.setCarVelocity(0, vec3()); physics.setGentleStop(0, true) end); wait(0.5); if a.ride and stop.eye then look(stop) end
 end
 
+-- the game's own driver takes the car for a while; then the game's replay is held still, moment by moment, and every take is photographed out of it: by a camera that goes along with the car, or by one
+-- that stands beside the road (stand: metres beside, above, ahead of where the car is half way through the take). The pictures lie at even steps, so they make a film
+local function lap(a, log)
+  local one = log('ai ' .. a.ai, { leave = physics.allowed() and true or false, seconds = {} }); if not one.leave then return end; if not ac.hasTrackSpline() then one.why = 'the track has no driving line'; return end
+  local c = ac.getCar(0); local was, nose = vec3(c.position.x, c.position.y + 0.1, c.position.z), vec3(-c.look.x, -c.look.y, -c.look.z)   -- back there afterwards: on a bank it would roll
+  local p, q = ac.trackProgressToWorldCoordinate(a.from), ac.trackProgressToWorldCoordinate(a.from + 0.002); local d = q - p; d:normalize()
+  if cam then cam:dispose(); cam = nil end
+  try('to the line', function() physics.setCarPosition(0, vec3(p.x, p.y + 0.4, p.z), vec3(-d.x, -d.y, -d.z)); physics.setGentleStop(0, false) end); wait(0.3)
+  try('the driver', function() physics.setCarAutopilot(true); if a.push then physics.setCarVelocity(0, vec3(d.x * a.push, d.y * a.push, d.z * a.push)) end end)
+  local t0, told = clock(), -1
+  repeat coroutine.yield(); local s = clock() - t0; if s - told >= 1 then told = s; local c = ac.getCar(0); one.seconds[#one.seconds + 1] = { t = s, kmh = c.speedKmh, along = ac.worldCoordinateToTrackProgress(c.position), at = { c.position.x, c.position.y, c.position.z } } end until clock() - t0 >= a.seconds
+  local t1 = clock(); try('the replay', function() one.on = ac.tryToToggleReplay(true, a.seconds) end); local w = clock(); repeat coroutine.yield() until sim.isReplayActive or clock() - w > 5
+  one.replay = sim.isReplayActive and true or false; one.frames = sim.replayFrames; one.frameMs = sim.replayFrameMs; one.taken = 0
+  if one.replay then
+    local last = sim.replayFrames - 1
+    local function hold(t) local f = math.max(0, math.min(last, last - (t1 - t0 - t) * 1000 / sim.replayFrameMs)); ac.setReplayPosition(math.floor(f), f - math.floor(f)) end
+    local function stay(t, n) for _ = 1, n do hold(t); coroutine.yield() end end
+    local function beside(o) local c = ac.getCar(0); local e = c.position + c.side * o[1] + c.up * o[2] + c.look * o[3]; return vec3(e.x, e.y, e.z) end
+    for k, f in ipairs(a.film) do
+      local eye; if f.stand then stay(f.at + f.seconds / 2, 6); eye = beside(f.stand) end
+      if not cam then look({ eye = { p.x, p.y + 1, p.z }, look = { q.x, q.y + 1, q.z } }) end; if not cam then break end
+      for i = 0, math.floor(f.seconds * a.fps) - 1 do
+        local t = f.at + i / a.fps; stay(t, 3); local function aim() local e = eye or beside(f.ride); local l = beside(f.look or { 0, 0.5, 0 }); local v = l - e; v:normalize(); cam.transform.position = e; cam.transform.look = v; cam.transform.up = up(v); cam.fov = f.fov or 45; cam.dofFactor = 0 end
+        for _ = 1, 4 do aim(); stay(t, 1) end; aim(); local done, why = false, nil   -- the car is shown a frame after the replay is set: aimed only once, the camera is now and then a step behind
+        if not try('film', function() ac.makeScreenshot(string.format('%s%s-%d-%04d.jpg', OUT, a.ai, k, i), ac.ScreenshotFormat.JPG, function(err) done, why = true, err end) end) then break end
+        local s = clock(); while not done and clock() - s < 5 do hold(t); coroutine.yield() end; if done and not why then one.taken = one.taken + 1 elseif not one.why then one.why = why and tostring(why) or 'a picture never came' end
+      end
+    end
+    one.film = clock() - w; try('out of the replay', function() ac.tryToToggleReplay(false) end); w = clock(); repeat coroutine.yield() until not sim.isReplayActive or clock() - w > 5
+  end
+  try('the driver goes', function() physics.setCarAutopilot(false); physics.setCarPosition(0, was, nose); physics.setCarVelocity(0, vec3()); physics.setGentleStop(0, true) end); wait(1)
+end
+
 local function acts(stop, r)
   r.acts = {}; local function log(what, one) one = one or {}; one.what = what; r.acts[#r.acts + 1] = one; return one end
   for i, a in ipairs(stop.acts) do
@@ -155,6 +188,7 @@ local function acts(stop, r)
     -- the patch starts a script again when its file is written; the folder is the visit's own copy of the track
     elseif a.again then local one = log('again ' .. a.again); one.done = try('again ' .. a.again, function() local f = ac.getFolder(ac.FolderID.CurrentTrack) .. '/' .. a.again; local was = io.load(f); if not was then error('it is not there') end; if not io.save(f, was) then error('it cannot be written') end end) and true or false
     elseif a.pass then drive(stop, a, log)
+    elseif a.ai then lap(a, log)
     elseif a.picture then log('picture ' .. a.picture, { name = stop.name .. '-' .. a.picture, picture = picture(stop, '-' .. a.picture) }) end
   end
   local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z)

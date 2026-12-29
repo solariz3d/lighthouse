@@ -1,0 +1,5 @@
+// the nodes of a car's model with their own turn: depth, kind, name, scale, place
+const fs=require('fs'),b=fs.readFileSync(process.argv[2]);let o=6;const i=()=>(o+=4,b.readInt32LE(o-4)),f=()=>(o+=4,b.readFloatLE(o-4)),s=()=>{const n=i();o+=n;return b.toString('utf8',o-n,o)};const v=i();if(v>5)i();for(let n=i();n--;){i();s();o+=0;const l=i();o+=l}
+for(let n=i();n--;){s();s();o+=2;if(v>4)i();for(let p=i();p--;){s();o+=40}for(let p=i();p--;){s();i();s()}}
+const out=[];(function node(d,par){const c=i(),name=s(),k=i();o+=1;let m=null;if(c===1){m=[];for(let q=0;q<16;q++)m.push(f())}else{o+=3;if(c===3){for(let q=i();q--;){s();o+=64}}const n=i();o+=n*(c===3?76:44);const t=i();o+=t*2;i();i();f();f();if(c===2){o+=16;o+=1}else{}}out.push({d,c,name,m,par});const me=out.length-1;for(let q=0;q<k;q++)node(d+1,me)})(0,-1);
+if(require.main===module)for(const n of out)if(n.d<=2||/^body/i.test(n.name))console.log(' '.repeat(n.d)+(n.c===1?'node':'mesh'),n.name,n.m?'scale '+Math.hypot(n.m[0],n.m[1],n.m[2]).toFixed(3)+' at '+n.m.slice(12,15).map(x=>x.toFixed(2)):'','in',n.par<0?'-':out[n.par].name)

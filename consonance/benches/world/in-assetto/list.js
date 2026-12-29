@@ -5,12 +5,12 @@
  *   unless-opened: the name of an earlier part; this one is only opened when that one never showed a picture */
 const fs = require('fs'), path = require('path');
 const V = require('./visit.js'), { pageOf } = require('./page.js');
-const MENU = 15, PICTURE = 3, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
+const MENU = 15, PICTURE = 3, FRAME = 0.35, TREMBLE = 3, QUICK = 40, TRIES = 3, CLOSE = 20, KEEP = 15, COPY = 120e6, COPY_SLOW = 50e6, MOST_MIN = 85;   // seconds, bytes a second. A hold on the machine lapses after 90 minutes
 const OWN = ['name', 'track', 'stops', 'hour', 'unless-opened', 'car', 'skin', 'skin-from', 'weather', 'wind', 'style', 'filter', 'settings', 'date', 'far', 'settle', 'watch', 'load-limit', 'tour-limit', 'twice'];
 
 /** the tour, by what each stop waits for; it goes by the clock, so slow frames hardly lengthen it */
 const lengthOf = (w) => w.reduce((n, p, i) => (i ? n + Math.hypot(...p.map((v, k) => v - w[i - 1][k])) : 0), 0);
-const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.set ? 2.5 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0) + (x.acts || []).reduce((n, a) => n + (a.wait || (a.key ? 0.24 : a.put ? 0.5 : a.fuel ? 0.2 : a.picture ? PICTURE : a.pass ? a.shots * PICTURE + 4 : 0)), 0);   // a moving pass, the groups, the passes (app.js)
+const ownOf = (s, x) => (x.clock !== undefined ? 4 : 0) + (x.set ? 2.5 : 0) + (x.way ? (x.first ? s.settle : 1.5) + lengthOf(x.way) / x.speed - s.settle - s.watch : 0) + (x.groups ? (2 * x.groups.length + 1) * ((x.each || 1.6) + 0.35) : 0) + (x.bare ? 4 * 3.1 : 0) + (x.acts || []).reduce((n, a) => n + (a.wait || (a.key ? 0.24 : a.put ? 0.5 : a.fuel ? 0.2 : a.picture ? PICTURE : a.pass ? a.shots * PICTURE + 4 : a.ai ? a.seconds + 8 + a.film.reduce((m, f) => m + f.seconds * a.fps * FRAME, 0) : 0)), 0);   // a moving pass, the groups, the passes (app.js)
 const tourOf = (s) => MENU + s.stops.reduce((n, x) => n + ownOf(s, x) + (x.car ? 2 * s.settle + TREMBLE : s.settle) + s.watch + PICTURE + (x.again ? x.again + PICTURE : 0), 0);
 /** { copy, tour, least, most } in seconds: least has no loading in it, for nobody knows that beforehand; most is every limit reached */
 function timeOf(s) { const tour = tourOf(s), first = s.twice ? tourOf({ ...s, stops: s.stops.slice(0, 1) }) : 0, again = s.twice ? 2 : 1, least = KEEP + s.bytes / COPY + tour + first + again * CLOSE / 2; return { copy: s.bytes / COPY, tour: tour + first, least, loads: again, most: KEEP + s.bytes / COPY_SLOW + again * ((TRIES - 1) * QUICK + s.loadLimit + CLOSE) + s.tourLimit + (s.twice ? first + 60 : 0) }; }

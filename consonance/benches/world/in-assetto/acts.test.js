@@ -75,3 +75,23 @@ test('a camera that goes along takes its row, and a car that never comes by is s
 test('a pass without a camera, a speed or a place is refused before the game is opened', () => {
   for (const [a, re] of [[{ ...PASS, within: 10 }, /there is none/], [{ ...PASS }, /within/], [{ ...PASS, speed: 900, within: 10 }, /speed/], [{ ...PASS, from: [1, 2], within: 10 }, /from/], [{ ...PASS, ride: [1, 0], at: [0, 0, 0] }, /ride/]]) assert.throws(read([a]), re);
 });
+// a driving line along +z, a kilometre long; the game's own driver goes 50 metres a second, and the replay shows the car where it was at the moment asked for
+const DRIVER = `local on, at, born, was = false, nil, 0, nil
+CAR.side, CAR.up = vec3(1, 0, 0), vec3(0, 1, 0) V = getmetatable(CAR.position)
+V.__add = function(a, b) return vec3(a.x + b.x, a.y + b.y, a.z + b.z) end V.__mul = function(a, k) return vec3(a.x * k, a.y * k, a.z * k) end function V:normalize() local l = self:length() self.x, self.y, self.z = self.x / l, self.y / l, self.z / l return self end
+sim.replayFrameMs, sim.replayFrames, sim.isReplayActive = 100, 0, false ac.hasTrackSpline = function() return true end ac.trackProgressToWorldCoordinate = function(p) return vec3(0, 0, p * 1000) end ac.worldCoordinateToTrackProgress = function(v) return v.z / 1000 end
+physics.setCarAutopilot = function(b) tell_ai = b if b then on, born = true, NOW else on = false end end
+local plain = ac.getCar ac.getCar = function() if on and not sim.isReplayActive then CAR.position = vec3(0, 0, (NOW - born) * 50) CAR.speedKmh = 180 sim.replayFrames = math.floor((NOW - born) * 10) + 1 end return CAR end
+ac.tryToToggleReplay = function(b) sim.isReplayActive = b return true end ac.setReplayPosition = function(f, c) CAR.position = vec3(0, 0, (f + c) * 5) end
+CAMS = {} local shot = ac.makeScreenshot ac.grabCamera = function() CAM = { transform = {}, dispose = function() end } return CAM end ac.makeScreenshot = function(n, f, back) SAID[#SAID + 1] = string.format('eye %.2f car %.2f', CAM.transform.position.z, CAR.position.z) shot(n, f, back) end
+`;
+const LAP = { ai: 'lap', from: 0, seconds: 10, push: 50, fps: 10, film: [{ at: 4, seconds: 1, ride: [2, 1, 3] }, { at: 6, seconds: 1, stand: [5, 1, 0] }] };
+test('a driven lap is filmed at even steps out of the replay, along with the car and from beside the road', async () => {
+  const { tour, said } = await play([LAP], DRIVER); assert.deepStrictEqual(tour.notes, []); const a = tour.stops[0].acts[0], eyes = said.filter((s) => s.startsWith('eye')).map((s) => s.match(/-?[\d.]+/g).map(Number)); assert.strictEqual(a.taken, 20, JSON.stringify(a));
+  const ride = eyes.slice(0, 10), stand = eyes.slice(10, 20); for (let i = 0; i < 10; i++) { assert.ok(Math.abs(ride[i][0] - ride[i][1] - 3) < 0.02, 'goes along'); assert.ok(Math.abs(stand[i][0] - stand[0][0]) < 0.02, 'stands'); if (i) for (const l of [ride, stand]) assert.ok(Math.abs(l[i][1] - l[i - 1][1] - 5) < 0.1, 'even steps ' + l.map((x) => x[1])); }
+  assert.ok(Math.abs(stand[5][1] - stand[0][0]) < 3, 'the car passes the camera half way'); assert.match(linesFor(tour), /ai lap .*20 pictures/); assert.strictEqual(tour.why, 'whole');
+});
+test('a driven lap without a line, a take or a camera is said or refused', async () => {
+  const { tour } = await play([LAP], DRIVER + 'ac.hasTrackSpline = function() return false end'); assert.match(tour.stops[0].acts[0].why, /no driving line/);
+  for (const [a, re] of [[{ ...LAP, seconds: 500 }, /seconds/], [{ ...LAP, film: [] }, /takes/], [{ ...LAP, film: [{ at: 9, seconds: 5, ride: [1, 1, 1] }] }, /within the drive/], [{ ...LAP, film: [{ at: 1, seconds: 1 }] }, /ride or stand/]]) assert.throws(read([a]), re);
+});
