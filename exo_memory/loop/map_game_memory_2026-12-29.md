@@ -98,3 +98,7 @@ His since 12-24 13:27 and 12-26 06:51. What is known of it: `research/assetto_wh
 - Steam's survey, November 2026, read on Valve's page by a helper: 6 GB or less 19.9 %, exactly 8 GB 35.0 %, 8 or more 78.3 %, 12 or more 40.7 %, 16 or more 19.9 %. It swings: 16 GB lost 9 points in that one month, so read it as rough.
 - Echo's reckoning after both cures is 4.2 GB at the worst place, one car: some 1.5 GB of room for other cars and skins. Not measured: a full grid, 4K.
 - No figure found for the big public maps' use of the card.
+
+## HIS, 05:54: "hmm is it because of the terraformation being heavy?"
+- **Mostly yes, for the files' half.** Land 1,722 MB and the cut walls beside the roads 520, of 5,216 drawn (43 %); places 1,488, made in Blender 724. (`p-l414-weigh-E_2026-12-29_evidence/weight.txt`.)
+- **The walls cost three times the land for each triangle:** 107 bytes against 36. That is what it looks like when neighbouring triangles do not share their points. Inferred from the sizes, the maker not opened. To look at in the next step, before streaming: `src/roadside/wall.js`, `rough.js` in the builder; if points can be joined with the same look, the walls shrink for every machine, hub too.
