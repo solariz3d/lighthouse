@@ -2,19 +2,19 @@
 
 `handoff_lighthouse_2026-12-28-D.md` comes first: what L must fetch and apply, the map, his hub. This page is for whoever splits the work.
 
-## READ THIS FIRST: the map L got this morning has no pictures in the game, and is mended by one command
+## READ THIS FIRST: the map L got this morning has no pictures in the game; the mended one is on the private page
 - Road, rock, sand and ring were bright magenta in Assetto, in the new map and in the old one (seen 22:10). **Every map written since L412 has it, L's too. He does not drive it before it is mended.**
 - **Cause, proven in the game by Echo:** all pictures lay in one file, `pictures.kn5`, and with the Shaders Patch the game does not lend them to the other files. A file given its own pictures back is right, those beside it are not.
-- **The mend on L, about a minute's work of the tool and then a look:** from T-180 at or after `d44106f5`: `node tools/world-pictures.cjs <the map> --each <new empty folder>`. Lay the new folder in under the name `t180b_world_look`, the old one kept beside it, then look at ONE picture from the game before he is told it is there.
-- **On D the mended map was seen at eight stops:** road, rock, ring, monument, aqueduct, farm road, wheel, night. Fault left at 22:20: the fountains' jets are black by day; Echo was on it. Its page: `handback/p-d989-visit-read-E_2026-12-28.md`.
+- **On L: lay in the mended map from the private page** (`map_mended.tar.zst.*`, the librarian's page, "L must apply" 4). The other way, without the download: from T-180 main `d1de2dff`, `node tools/world-pictures.cjs <the map> --each <new empty folder>`; that gives the pictures back, NOT the mend of the jets. Either way the present folder is kept beside it, and ONE picture from the game is looked at before he is told it is there.
+- **On D it lies in his game since 22:24** and was seen at eight stops: road, rock, ring, monument, aqueduct, farm road, wheel, night. The fountains' black jets are mended too (T-180 main `d1de2dff`, pushed). Echo's page: `handback/p-d989-visit-read-E_2026-12-28.md`.
 - **Not known: whether it fits on L.** On D the game took 32.4 GB of memory at its most, and the card held 13.9 GB with every other program's. L has 32 GB in all. That is the first thing to find out there, and if it does not fit, the next piece.
 - Figures of the mended map on D, one pass, his settings, the game not always the window in front, so only a first reading: 213 to 320 frames a second at eight stops, the hub 281 (3.6 ms), its drive the slowest; loading 24 s. His mark is 360. The old map's figures of tonight are of a broken picture and count for nothing.
 
 ## State
 - **His order for today (08:55): "yes do 1 and 2 now, then after thats done, i will test hub and map, then after AI work".** 1 and 2 are the hub (lighter, steadier, opening every time) and the map in Assetto. D988 and D989 did them, with the misses below. **Next is his test, then the driver.** Nothing new is ordered before he has looked.
-- **D989 landed on D at 19:01:** T-180 main `46857b8b`. His hub on D is `1196e67c`, his six songs in it: private page only, never pushed.
-- **The map lies in his game on D since 17:57;** the old one stands beside it as `content/t180b_world_look.before-d989`.
-- **D989 stays OPEN in the ledger** for the visit to the game. The librarian started it at 22:0x; I stopped it at 22:12, for the magenta. What it found: `handback/p-d989-visit-read-E_2026-12-28.md`, if Echo got that far. **When this page was written nobody had seen the new map in the game and no frame rate was known.**
+- **D989 landed on D at 19:01:** T-180 main `46857b8b`, and `d1de2dff` with the map's mend since. His hub on D is `1196e67c`, his six songs in it: private page only, never pushed.
+- **The mended map lies in his game on D since 22:24;** the older ones stand aside in `content/`, the pink one as `t180b_world_look.pink-d989`.
+- **D989 stays OPEN in the ledger** for the visit to the game. The librarian started it at 22:0x; I stopped it at 22:12, for the magenta. What it found: `handback/p-d989-visit-read-E_2026-12-28.md`, if Echo got that far. The timing itself is OWED, on D: at 22:28 the screen was locked, by Windows itself (the librarian's page, last point).
 
 ## What the hub's figures say, no better than they are
 One opening each, in a hidden browser, not the built program (`handback/p-d989-landing-R_2026-12-28.md`, 4):
@@ -51,7 +51,7 @@ One opening each, in a hidden browser, not the built program (`handback/p-d989-l
 
 ## What went wrong, so that L does not pay for it again
 - **An open question was carried as a done thing.** Oscar's hand-back said the shared pictures were never seen in the game. I read "GREEN", ordered two more pieces on top of it, and nobody opened the game. **A map is not laid into his game before one picture from the game has been looked at.**
-- **The visit waited from 17:39 for his go and his unlocked screen, and nobody had told him beforehand.** His: "bro should have just done it when no one was home". A run that needs his screen is told to him BEFORE he leaves: leave it unlocked. Starting Steam is ours. I wrote him "write go"; that was one gate too many.
+- **The visit waited from 17:39 for his go and his unlocked screen, and nobody had told him beforehand.** His: "bro should have just done it when no one was home". A run that needs his screen is told to him BEFORE he leaves, and the run keeps the screen awake: Windows locks D by itself. Starting Steam is ours. I wrote him "write go"; that was one gate too many.
 - I called the piece "check it" that changes the program's own start. It was "prove it"; Echo caught it.
 - The dam was lost by one line that emptied a picture still waiting to be written to the disk. I read that line and passed it. The second opening of the same folder showed it: **whatever is kept on the disk is opened twice.**
 - Memory was read from an opening in which the dam was missing, and looked better for it.
