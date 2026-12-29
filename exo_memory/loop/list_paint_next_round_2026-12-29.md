@@ -119,3 +119,10 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 - Mine: a merged layer keeps its pieces and can be taken apart again by the same menu; a design spread over the car (hood and door) merges, but cannot be saved to the library, and the menu says why; a single layer can be saved without a merge.
 - What stands: the layer engine groups, ungroups and merges (`src/layers/doc.js`:61, :66, :78 of T-180); Paint's page has no choosing of several layers, no menu on the right button and no library.
 - Settled so far: bend, finish, library. Open with him: the rip. Then the whole is shown, then his go.
+
+## L414 looked at in the game, 06:09 to 06:13 (librarian; three cars, bench `in-assetto`, pictures `C:/consonance-scratch/lib-l414/`)
+**Right:** all of it is there, in its place, on three cars: the chrome number with its stripe, the star by hand, the design on both sides of the curved car, the five finishes and the photograph on the car without a layout (so two sections of one name do both work). Chrome mirrors sky and ground and the 7 can be read. The game's files back as they were, by the bench. **So the build went into his hub at 06:14** (7fd5333e, way back `.before-stickers`).
+**For the next round, with Harmonia's eight of `handback/p-l414-landing-R_2026-12-29.md`, section 1:**
+- Curved car, its left side: a wedge is missing out of the plate of the 7, low down, and the stripe's front end is torn. The right side is whole. Charlie's mend was held to three cars by figures, this one place it missed. Hub pictures are too small to say if it shows there; the piece is the same file.
+- Black Matte is a dark slate in the sun, lighter and bluer than the car's own black panels. No shine any more. In the hub it is grey too.
+- Pearl goes white where the sun strikes flat. Real or too much: his eye.
