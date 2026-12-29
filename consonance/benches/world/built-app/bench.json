@@ -77,6 +77,14 @@
       "what": "with moves: hidden, or his: on the screens the player looks at, where the real mouse pulls the window from one to the other and an eye measures how white it gets. Only with his word, his game and hub closed, and a line on the board first",
       "default": "hidden"
     },
+    "waits": {
+      "what": "yes: for each place what the page waited on: shaders and how long each took, pictures and how many frames they were spread over, and the step of a frame. The page is begun once more for it",
+      "default": "no"
+    },
+    "enough": {
+      "what": "stop waiting once so many places are in; 0: all of them",
+      "default": "0"
+    },
     "args": {
       "what": "more switches for the browser, such as --disable-gpu for a machine without a card",
       "default": ""

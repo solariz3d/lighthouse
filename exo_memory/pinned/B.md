@@ -10,7 +10,8 @@
 
 **D990 white (HUB): see `handback/p-d990-white-B_2026-12-29.md`.** T-180 `b-d990-white` in `C:/consonance-scratch/b-d988`; out `Z:/consonance/b-d990`.
 - OPEN: the drag between his two screens (one was off): `seen.sh s_two …`, in its point 4. Then his 360 Hz screen: does the hub reach 360?
-- To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` again: it loses the card at the first change of size.
+- To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
+- `p-d990-quick-B`: the places are late because shaders are built again (12 MB held). Inside with Graphite off is safe but keeps none on disk: find why, and it is the whole cure. A check-it piece has 2 runs; a `--timing` is free.
 
 **L415 walls (ASSETTO): `handback/p-l415-walls-B_2026-12-29.md`.** To turn: `LEAN` in `worldwrite.js`. Next: the loose stones once each with a list.
 
@@ -21,7 +22,7 @@
 **D989 write (ASSETTO): see `handback/p-d989-write-B_2026-12-28.md`.** The map in `Z:/consonance/b-d989/map/t180b_world_look`. One part again: `part.sh`; all checks: `checks.sh`, 7 min.
 - To turn: `ROAD` in `worldwrite.js`, `SUNK` in `worldland.js`, `BESIDE` in `worldjoins.js`, `STEP` in `look/worn.js`. The figures ask on the road only: look at pictures of what lies beside it.
 
-**D988 smallmap, intro (HUB):** `handback/p-d988-smallmap-B_2026-12-28.md`, `p-d988-intro-B`; to turn: `LEVELS`, `LOOSE`, `TAR` in `src/export/smallmap.js`.
+**D988:** `p-d988-smallmap-B`, `p-d988-intro-B`.
 
 **L412 hit:** `handback/p-l412-hit-B_2026-12-28.md`; to turn: `BOUNDS` in `src/export/worldthin.js`, `standing` in `worldhit.js`.
 
