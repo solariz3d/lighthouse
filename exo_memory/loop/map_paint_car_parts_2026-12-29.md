@@ -52,3 +52,14 @@ His words above · this file · `handback/p-d985-paint-O_2026-12-27.md` · `hand
 His cars are only read; his saved skins are never written to in a try. Names of cars stay out of committed files, in T-180 above all: rules go by words, not by a list of his cars. T-180 is public: no lap ids, room paths or his words in it. Install only with his hub closed. Before any push: `push-check.cjs`.
 Tier: prove it for 3 and 5 (a file he keeps, seen late), check it for the rest.
 Not in it: the map's memory (`loop/map_game_memory_2026-12-29.md`), next after this.
+
+---
+# THE LOOK IN THE GAME, first (librarian, L, 02:39)
+Two cars, two test skins, eight pictures: `C:/consonance-scratch/lib-l413/out1/demo/pictures/` and `augury/pictures/`; the skins' files: `C:/consonance-scratch/lib-l413/demo/lib_parts_test/ext_config.ini` and `augury/`. Everything put back, 1,408 files as they were.
+- **YES, a skin's own `ext_config.ini` may colour single pieces by name,** and nothing beside them changes: the steering wheel alone; one front tyre alone, though all four wear one material; on the second car every kind of piece in its own colour.
+- **These forms took, all seen:**
+  1. `[SHADER_REPLACEMENT_...]` + `MESHES = <names, by comma>` + `RESOURCE_0 = txDiffuse` + `RESOURCE_COLOR_0 = 0, 1, 0`. The section may come many times under this same name.
+  2. the same with `RESOURCE_FILE_0 = <file>.png`, the file lying beside it in the skin's folder.
+  3. `[Material_CarPaint_Chrome]` with `MESHES =` and the two RESOURCE lines, no `CarPaintMaterial`; also with an empty `CarPaintMaterial =` (Matte); also through a template of our own that `EXTENDS` it.
+- Colours go from 0 to 1. **Not known:** whether 0.5 there is the picture's 0.5 (only full colours were tried); compare one middle colour with a picture of the same colour, or write a small picture always, which form 2 allows.
+- **NOT RIGHT YET: the finish.** In 3 the colour came, but pieces told Chrome do not mirror anything: they look as flat as plain colour. The game's paint asks for `txMaps` (its log, "Mapping resources for smCarPaint"), and this car's materials have none. Inferred: that is why. If so, skins already saved have the same fault in the game, by material too. A second look tries it; its answer comes under this.
