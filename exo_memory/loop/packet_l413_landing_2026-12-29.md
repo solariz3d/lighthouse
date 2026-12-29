@@ -16,7 +16,7 @@ READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/map_paint_car_parts_2026-1
 ## In, on T-180 d1de2dff
 | branch | hand-back, in `C:/consonance-scratch/<letter>-l405-rec/exo_memory/handback/` |
 |---|---|
-| `c-l413-paint` | p-l413-list-C |
+| `c-l413-paint`, the head its hand-back names after the second going over | p-l413-list-C |
 | `b-l413-paint` | p-l413-file-B |
 | `a-l413-paint` | p-l413-panel-A |
 | `e-l413-paint` | p-l413-hubcars-E |
@@ -25,7 +25,7 @@ In that order. They hold each other's first commits, so much of it is there alre
 
 ## What must come out
 1. **One branch of all four,** no line lost; the tests of what changed, once. No full suite, for this is no release.
-2. **Paint used once from end to end on the joined tree,** in a stand-in game (`pictures/app-page`, setting `skins`), on film: the demo chassis; its steering wheel pointed at: it alone lights up and is called so; a colour, and the wheels keep theirs; a finish on the wheels; saved; Paint left: the hub shows the same; the hub opened anew: still the same; the skin opened in Paint again. Then a copy of one of his own older skins: opens and looks as it did. In the same going, for no builder has seen them: the car with coloured parts in another bay, with its engine running, and at the Reflection Point; Paint and the hub side by side just after leaving.
+2. **Paint used once from end to end on the joined tree,** in a stand-in game (`pictures/app-page`, setting `skins`), on film: the demo chassis; its steering wheel pointed at: it alone lights up and is called so; a colour, and the wheels keep theirs; then a car whose Engine has pipes and a turbine: opened, each has its own word and takes its own colour (his, 02:39); a finish on the wheels; saved; Paint left: the hub shows the same; the hub opened anew: still the same; the skin opened in Paint again. Then a copy of one of his own older skins: opens and looks as it did. In the same going, for no builder has seen them: the car with coloured parts in another bay, with its engine running, and at the Reflection Point; Paint and the hub side by side just after leaving.
 3. **Charlie's sheet of all 19 cars, made once more from the joined tree,** and held beside the one in the hand-back.
 4. **One skin for the game, written by the joined code:** the demo and one car with many shared pictures, each with several parts coloured and one in chrome, laid in `C:/consonance-scratch/r-l413-out/skins/<car>/<skin>`, with a picture of each from the hub beside it. The librarian looks at them in the game with the bench `in-assetto`.
 5. **The hub build for him, made and lying ready,** on what is newest of his: today `bd640809` with his six songs and the smoke film. Local only. **It goes in only when both have been: the skins of point 4 seen right in the game, and his hub closed by himself.** The way back is kept as `.before-parts`. If either is still out when you are done, hand the build's path to the librarian in the hand-back, and say it is not in.
