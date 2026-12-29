@@ -1,3 +1,14 @@
+# E's carry (L415 stream handed on, 2026-12-29)
+- **The patch streams a file only where it wrote a cache for it:** `cache/kn5_streaming/<track>/kn5_<file>.bin`, at the FIRST opening. Look there before believing any figure. Four worlds said "land streamed"; no land cache existed, it was simply always loaded.
+- **What bars the land:** a settings section that names its meshes (our `MESHES = LAND_?`), most likely. With that gone still no cache in one world; suspects left: the same wish by material, a second streaming section, a minus in the names. First trial: one opening, one stop, a minute (`_evidence/whyland.js` lays such worlds).
+- **It works for the walls:** `roadside_land.kn5` 0.47 to 0.55 GB less, same look near by, no slower.
+- **Streamed whole, far versions go missing past about 1 km.** So only near pieces (Charlie's `world-stream.cjs --reach 800`), and `roads.kn5` left out: with its near pieces streamed the road is missing just after a leap and in the far view.
+- **Likely why (inferred):** the game stretches written distances by the field of view, the streaming does not: between the two nothing is drawn. Buildings first to look at.
+- **The whole game: about 7 GB with both cures as they stand, about 6 with the land coming and going.** Not 5. The whole map with both is laid by one command, never opened.
+- **Leaps:** all stands within 0.2 s; bench stop `jump` (Alpha's).
+- **PSNR does not see thin things missing** (46 dB with the far walls gone). Look at the pair.
+- **Bench fault:** EPERM renaming `state.json` at the end of a visit: the guard puts all back; `--put-back yes` closes it; the visit's memory figures are lost.
+
 # E's carry (L414 near handed on, 2026-12-29)
 - **The map's script keeps only near squares:** T-180 `e-l414-paint` de996f56, `src/export/script/shapes.lua`. The script's part on the card: 4.11 GB before, 1.72 to 2.06 after (1.04 is the game); claimed 12.0, now 3.2 to 4.3. Looks the same, as fast. A written world needs that ONE file (laid ready: `_evidence/shapes.lua`).
 - **What the game gives back (tried):** a mesh a script makes: all of it. **A buffer a script makes: never,** not by cleaning, not by emptying, not when given to a mesh. So: few buffers, used again, `createMesh(..., false, false)`. Emptying a buffer after `createMeshAsync` took it crashed the game.
@@ -49,11 +60,3 @@
 - **Openings differ by themselves:** the old code kept 53 and 68 of 100 frames. One pair proves memory and reflections, never frame shares. The 56 to 66 ms stops of the count came in none of the next openings; cause not known.
 - **A timing stands in heavy-run's own line** (`--run --exclusive --timing`), all its openings in one turn. Never a loop that waits for no slot held: that moment does not come.
 - **Bench:** `frame-times --holds yes --holds-turn 3` for reflections; `--quiet no --rate paced` for a rough look while his hub is open.
-
-# E's carry (L412 laid, 2026-12-28)
-- **A made mesh gets its paint** only under the paint's own name and then by `setMaterialsFrom`. `assignMaterialFrom` is silent and does nothing. Table: `p-l412-laid-E_2026-12-28.md`.
-- **The laying in:** T-180 `e-l412-laid` f5500900, `src/export/worldlaid.js`, `script/shapes.lua`, `tools/world-shapes.cjs`. Papa's `world-make.cjs --once` runs it.
-- **Not yet seen in the game:** that script with the whole world's lists; its loading time (3 to 4 s inferred). First stop of any next opening, with one that tells how far the game stretches written distances (2 times or more).
-- **238 on L is the driver's Max Frame Rate.** Time with a known load beside it: `_evidence/stand2.lua`, WAIT and the panes.
-- **Sizes come from files, never from a list's own count.** Close an earlier visit (`--put-back yes`, after asking `differs`) before standing in the line.
-- **Tyre packs:** 799 from the list since f5500900 (195 MB); 289 MB stay, once or twice in their shape, why not looked at. Put-back over a PART of the world does not tell what is gone from made.kn5: a "more" there is asked of the old file (`_evidence/covered.js`) before it is believed. Look first how the whole folder's put-back came out.
