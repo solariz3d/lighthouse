@@ -117,6 +117,31 @@ end
 
 -- the steps of a stop with acts. The game takes the way it is given for the car's tail, so a nose is turned about
 local function near(at) local p = ac.getCar(0).position; return math.sqrt((p.x - at[1]) ^ 2 + (p.y - at[2]) ^ 2 + (p.z - at[3]) ^ 2) end
+-- a drive-by: the car is sent off along its nose and kept at one speed, and a row of pictures is taken, as fast as the game gives them: from the stop's own eye while the car is
+-- within so many metres of what it looks at, or, with ride, by a camera that goes along with the car (metres beside it, above it, ahead of its middle), where one picture should show what the next one shows
+local function drive(stop, a, log)
+  local leave = physics.allowed() and true or false; if not leave then log('pass ' .. a.pass, { leave = false }); return end
+  local nx, nz, sent, taken, open, t0, tail = a.nose[1], a.nose[2], 0, 0, false, clock(), 0
+  local function spot(q) local p = ac.getCar(0).position; return vec3(p.x + nz * q[1] + nx * q[3], p.y + q[2], p.z - nx * q[1] + nz * q[3]) end
+  local function off() local p = ac.getCar(0).position; return (p.x - stop.look[1]) * nx + (p.z - stop.look[3]) * nz end
+  try('pass ' .. a.pass, function() physics.setCarPosition(0, v3(a.from), vec3(-nx, 0, -nz)); physics.setGentleStop(0, false) end); wait(0.3)
+  if a.ride and not cam then look({ eye = a.from, look = { a.from[1] + nx, a.from[2], a.from[3] + nz } }) end
+  t0 = clock()
+  while clock() - t0 < 20 do
+    local c = ac.getCar(0); if not try('keep the speed', function() physics.setCarVelocity(0, vec3(nx * a.speed, math.min(0, c.velocity.y), nz * a.speed)) end) then break end
+    if a.ride and cam then local e, l = spot(a.ride), spot(a.at); local d = l - e; d:normalize(); cam.transform.position = e; cam.transform.look = d; cam.transform.up = up(d); cam.fov = a.fov or 40; cam.dofFactor = 0 end
+    if a.ride and clock() - t0 > 1 or not a.ride and off() > -a.within then
+      if not a.ride and off() > a.within then break end
+      if not open and sent < a.shots then sent = sent + 1; open = true; local name = stop.name .. '-' .. a.pass .. '-' .. sent; local one = log('pass ' .. a.pass .. ' ' .. sent, { name = name, picture = 'no answer', kmh = c.speedKmh, after = clock() - t0 })
+        if not a.ride then one.along = off() end; if not try('picture ' .. name, function() ac.makeScreenshot(OUT .. name .. '.jpg', ac.ScreenshotFormat.JPG, function(err) one.picture = err and tostring(err) or 'taken'; taken = taken + 1; open = false end) end) then one.picture = 'refused'; open = false end end
+      if sent >= a.shots and not open then break end
+    end
+    coroutine.yield()
+  end
+  tail = clock(); while open and clock() - tail < 5 do coroutine.yield() end; if sent == 0 then log('pass ' .. a.pass, { picture = 'THE CAR NEVER CAME BY' }) end
+  try('stop the car', function() physics.setCarVelocity(0, vec3()); physics.setGentleStop(0, true) end); wait(0.5); if a.ride and stop.eye then look(stop) end
+end
+
 local function acts(stop, r)
   r.acts = {}; local function log(what, one) one = one or {}; one.what = what; r.acts[#r.acts + 1] = one; return one end
   for i, a in ipairs(stop.acts) do
@@ -129,6 +154,7 @@ local function acts(stop, r)
       if a.nose then one.turned = math.deg(math.acos(math.max(-1, math.min(1, (c.look.x * a.nose[1] + c.look.z * a.nose[2]) / math.max(1e-6, math.sqrt(c.look.x ^ 2 + c.look.z ^ 2)))))) end
     -- the patch starts a script again when its file is written; the folder is the visit's own copy of the track
     elseif a.again then local one = log('again ' .. a.again); one.done = try('again ' .. a.again, function() local f = ac.getFolder(ac.FolderID.CurrentTrack) .. '/' .. a.again; local was = io.load(f); if not was then error('it is not there') end; if not io.save(f, was) then error('it cannot be written') end end) and true or false
+    elseif a.pass then drive(stop, a, log)
     elseif a.picture then log('picture ' .. a.picture, { name = stop.name .. '-' .. a.picture, picture = picture(stop, '-' .. a.picture) }) end
   end
   local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z)

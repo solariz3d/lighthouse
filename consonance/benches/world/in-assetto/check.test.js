@@ -22,3 +22,8 @@ test('a-script: a part whose stop presses the script\'s keys is opened twice and
   acts('M"'); const bad = await go(m, 'whole', { ...it(), open: 'plan' }).catch((e) => ({ said: e.message })); assert.match(bad.said, /KeyIndex/); });
 test('a-lent-skin: it is worn for the visit and is not among his afterwards', async () => { const m = world(), from = path.join(m.top, 'ready/night_run'), skins = path.join(m.game, 'content/cars', m.inputs.car, 'skins'), had = fs.readdirSync(skins); fs.mkdirSync(from, { recursive: true }); for (const f of ['ui_skin.json', 'body.dds']) fs.writeFileSync(path.join(from, f), 'ours');
   const r = await go(m, 'whole', { 'skin-from': from }); assert.strictEqual(r.exit, 0, r.said); assert.match(r.said, /is lent to the car/); assert.deepStrictEqual(fs.readdirSync(skins), had); allBack(m); });
+test('a-drive-by: a part with a car sent past and one ridden along with is gone through, and one with no speed is refused', async () => {
+  const m = world(), by = { pass: 'by', from: [0, 0, -50], nose: [0, 1], speed: 50, shots: 3, within: 9 }, stops = (a) => fs.writeFileSync(path.join(m.top, 'stops.json'), JSON.stringify([{ name: 'pad', eye: [5, 1, 0], look: [0, 0, 0], acts: [a, { pass: 'along', from: [0, 0, -50], nose: [0, 1], speed: 50, shots: 3, ride: [2, 1, 0], at: [0, 0, 0] }] }])), it = () => listOf(m, [{ name: 'a', track: 't180b_a' }]);
+  stops(by); const r = await go(m, 'whole', it()); assert.strictEqual(r.exit, 0, r.said); allBack(m);
+  stops({ ...by, speed: 0 }); const bad = await go(m, 'whole', { ...it(), open: 'plan' }).catch((e) => ({ said: e.message })); assert.match(bad.said, /a pass has a speed/);
+});

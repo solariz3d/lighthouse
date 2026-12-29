@@ -68,3 +68,11 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 - To add to the bench `in-assetto`: **a drive-by**. One pass, two cameras: one parked at the roadside, taking a row of pictures as the car goes by; one going along beside the car, whose pictures one after another should show the same edge. What differs between those is the flicker.
 - Not known: whether taking a picture holds the game up for a moment, which would space the row unevenly.
 - In the same visit L413 needs after its join, not in one of its own. After it, his own drive with the skin on is the last word.
+
+## Laid as vinyl, 03:2x (his 03:13: "while harmonia lands it, is there any small jobs you want to attack yourself?")
+- **The wrap:** `exo_memory/research/stickers_2026-12-29/wrap.js`: the body's own triangles are unrolled from the point the sticker is put on, then evened out (as-rigid-as-possible, Liu and others 2008; from memory, the paper not opened). `make_skin.js` beside it writes a skin with it.
+- **Measured on three cars, 11 places, a 44 cm square:** thrown from the side it is pulled or squeezed by 0.1 to 63 % in the mean; laid, by 0 to 4.2 %, at most 54 ms a place (joining a car's triangles once: 0.1 to 0.6 s). Worst single triangle 30 %. It covers 97 to 104 % of its size: at one place it still lies double by a little.
+- Looked at on two cars in a grey render: the rings are round over the edges and curves. **Not yet seen in the game.**
+- For Paint: fast enough to follow the mouse. It bends round every edge by itself; "stop at the edge" would be a key (he has not said).
+- **The speed trap** is in the bench `in-assetto` as the act `pass`; played over a made-up game, not yet in the real one. The next visit lies ready: `C:/consonance-scratch/lib-sticker/list3.json`, two cars, 4 min planned; before it, his word that the controller is in.
+- Met on the way, not mine: the bench's own check lacks a test for `many-ways-one-visit` and `a-graphics-profile`.
