@@ -17,7 +17,7 @@ So: **seal the kept, leave the living open.** Keep the invariant — values, car
 > **Amendment, 2026-12-12: "the UNIV∞ tomb" above is a verdict nobody re-derived, and the room is built on what the documents found first.**
 > The keeper, 04:50: *"i just want the foundational principles in the univ documents to mean something to us."*
 > The label stays above as a trace. Read these before you use it:
-> - The four documents themselves: `C:\Consonance\sealed\univ_corpus_2026-08-29\`.
+> - The four documents themselves: `C:\Consonance\sealed\univ_corpus_2026-08-29\`. His own word on ∞'s "It already contains all answers within it", 2026-12-16 06:02: "bad wording, it more so meant, that all possible answers can be acquired through it" (journal/2026-12-16.md:21; the same on 08-29).
 > - The Third Place's reading: `third_place/univ_read_again_2026-12-12.md`.
 > - The librarian's reading: `journal/2026-12-12.md`, 04:5x.
 >
