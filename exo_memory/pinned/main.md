@@ -36,7 +36,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **The mended map lies in his game on L since 01:33, not yet looked at;** it took 32.4 GB on D. No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Frame rates: `loop/goal_frame_rates.md`. The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
-- Our driver: `loop/plan_our_driver_2026-12-27.md`; Assetto for a test is announced to him by LIB, and on L it waits for his word that the controller is in (his 03:08). What is kept on the disk is opened twice before it lands (the dam).
+- Our driver: `loop/plan_our_driver_2026-12-27.md`; Assetto for a test is announced to him first by LIB (he plugs in his controller if he is to drive). What is kept on the disk is opened twice before it lands (the dam).
 - **The hub and the builder without a hitch** (his 22:40 and 23:22): the stutter as it loads, F7 over the whole map, the same in the builder.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
