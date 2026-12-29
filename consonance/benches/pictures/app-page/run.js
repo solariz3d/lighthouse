@@ -7,7 +7,7 @@ const { film } = require('../../lib/pagefilm.js');
 const { skinsOf } = require('./skins.js');
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up', 'wheel', 'write', 'file', 'film', 'cut', 'run'];
+const WAIT = 90000, NAME = /^[\w-]+$/, VERBS = ['click', 'type', 'key', 'wait', 'until', 'gone', 'read', 'shot', 'eval', 'press', 'move', 'drag', 'hold', 'down', 'up', 'wheel', 'write', 'file', 'film', 'cut', 'run', 'keydown', 'keyup', 'listen'], WITH = { ctrl: 'Control', shift: 'Shift', alt: 'Alt' };
 const spot = (s) => { const m = /^\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*$/.exec(s); if (!m) throw refuse('steps: a point is <x>,<y> in the window, not ' + s); return [Number(m[1]), Number(m[2])]; };
 
 const sizesOf = (s) => list(s).map((x) => { const m = /^(\d{2,4})x(\d{2,4})$/.exec(x); if (!m) throw refuse('sizes: <wide>x<high>, not ' + x); return [Number(m[1]), Number(m[2])]; });
@@ -25,11 +25,12 @@ function stepsOf(s, film = false) {
     if (verb === 'type') { const i = rest.lastIndexOf(' = '); if (i < 0) throw refuse('steps: type <selector> = <words>'); return { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 3) }; }
     if (verb === 'until') { const i = rest.indexOf(' has '); return i < 0 ? { verb, what: rest } : { verb, what: rest.slice(0, i).trim(), words: rest.slice(i + 5).trim() }; }
     if (verb === 'hold') { const m = /^(\S+)\s+(\d+)$/.exec(rest); if (!m || Number(m[2]) > WAIT) throw refuse(`steps: hold <key>, or <key>+<key>, and the milliseconds, at most ${WAIT}`); return { verb, what: rest, keys: m[1].split('+'), ms: Number(m[2]) }; }
-    if (verb === 'press' || verb === 'move' || verb === 'down') return { verb, what: rest, at: [spot(rest)] };
+    if (verb === 'press') { const [, p, more] = /^(\S+)\s*(.*)$/.exec(rest), w = more.split(/\s+/).filter(Boolean), bad = w.find((x) => x !== 'right' && x !== 'twice' && !WITH[x]); if (bad) throw refuse(`steps: press <x>,<y>, and after it right, twice, ctrl, shift or alt, not ${bad}`); return { verb, what: rest, at: [spot(p)], right: w.includes('right'), twice: w.includes('twice'), keys: w.map((x) => WITH[x]).filter(Boolean) }; }
+    if (verb === 'move' || verb === 'down') return { verb, what: rest, at: [spot(rest)] };
     if (verb === 'drag') { const at = rest.split(' to ').map(spot); if (at.length < 2) throw refuse('steps: drag <x>,<y> to <x>,<y>'); return { verb, what: rest, at }; }
     return { verb, what: rest };
   });
-  if (!film && !steps.some((x) => ['shot', 'read', 'eval', 'run', 'film'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
+  if (!film && !steps.some((x) => ['shot', 'read', 'eval', 'run', 'film', 'listen'].includes(x.verb))) throw refuse('steps: nothing would come out; add a shot, a read or an eval');
   return steps;
 }
 
@@ -49,7 +50,7 @@ function standIn() {
 function gameCars() {
   let demo; const get = async (what, q) => { const r = await fetch('/__game/' + what + '?' + new URLSearchParams(q)); if (!r.ok) throw new Error('refused: ' + JSON.stringify(q)); return r; };
   Object.defineProperty(window, 'T180HomeDemo', { configurable: true, get: () => demo, set: (make) => { demo = (kind) => { const d = make(kind), was = d.invoke.bind(d); d.invoke = async (cmd, a, o) => {
-    if (window.__skins && (cmd.startsWith('skin_') || cmd === 'stage_files')) { const id = o && o.headers && o.headers['T180-Staged'], r = await fetch('/__skin/' + cmd, { method: 'POST', body: a instanceof Uint8Array ? a : JSON.stringify(a), headers: id ? { 'T180-Staged': id } : {} }); if (!r.ok) throw new Error(await r.text()); return cmd === 'skin_layers' ? r.arrayBuffer() : r.json(); }
+    if (window.__skins && (/^(skin|designs?)_/.test(cmd) || cmd === 'stage_files')) { const r = await fetch('/__skin/' + cmd, { method: 'POST', body: a instanceof Uint8Array ? a : JSON.stringify(a || {}), headers: (o && o.headers) || {} }); if (!r.ok) throw new Error(await r.text()); return cmd === 'skin_layers' || cmd === 'design_read' ? r.arrayBuffer() : r.json(); }
     if (cmd === 'home_scan') return { ...(await was(cmd, a)), ...(await (await get('scan', {})).json()) }; if (cmd === 'world_car') return (await get('car', { path: a.path })).json();
     if (cmd === 'world_read') return (await get('read', { path: a.path, ...(a.len ? { from: a.from || 0, len: a.len } : {}) })).arrayBuffer(); return was(cmd, a); }; return d; }; } });
 }
@@ -97,7 +98,7 @@ function contentOf(file) {
 
 function serve(root, game, change = null, content = null, skins = null) {   // change(url, bytes) -> bytes: a file as it is served, never on disk; skins: skins.js's, over a stand-in game
   const srv = http.createServer((q, s) => {
-    if (skins && q.method === 'POST' && q.url.startsWith('/__skin/')) { const got = []; q.on('data', (d) => got.push(d)).on('end', () => { try { const r = skins(q.url.slice(8), Buffer.concat(got), q.headers['t180-staged']); s.writeHead(200); s.end(Buffer.isBuffer(r) ? r : JSON.stringify(r)); } catch (e) { s.writeHead(400); s.end(String(e.message)); } }); return; }
+    if (skins && q.method === 'POST' && q.url.startsWith('/__skin/')) { const got = []; q.on('data', (d) => got.push(d)).on('end', () => { try { const r = skins(q.url.slice(8), Buffer.concat(got), q.headers['t180-staged'], { id: q.headers['t180-id'], replace: q.headers['t180-replace'] }); s.writeHead(200); s.end(Buffer.isBuffer(r) ? r : JSON.stringify(r)); } catch (e) { s.writeHead(400); s.end(String(e.message)); } }); return; }
     let p; try { p = path.normalize(path.join(root, decodeURIComponent(q.url.split('?')[0]))); } catch (e) { s.writeHead(400); s.end(); return; }
     if (game && q.url.startsWith('/__game/')) { const u = new URL(q.url, 'http://x'), b = game(u.pathname.slice(8), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
     if (content && q.url.startsWith('/__content/')) { const u = new URL(q.url, 'http://x'), b = content(u.pathname.slice(11), u.searchParams); s.writeHead(b === null ? 403 : 200, { 'cache-control': 'no-store' }); s.end(b === null ? '' : b); return; }
@@ -120,14 +121,16 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
     if (look) await page.evaluateOnNewDocument((v) => { try { localStorage.setItem('t180.settings.theme', JSON.stringify(v)); } catch (e) { /* a blank page has none */ } }, look);
     const walk = async () => {
     await page.goto(base + inputs.page.replace(/^\//, ''), { waitUntil: 'load' }); await page.evaluate(() => { document.title = 'zz-headless-test'; });
-    for (const st of steps) {
+    const one = async (st) => {
       const { verb, what, words } = st;
       try {
         // clicks are the page's own, at the thing itself, so one that something else covers is still a click; what is seen is for the picture to show
         if (verb === 'click') await page.$eval(what, (e) => e.click());
         else if (verb === 'type') await page.$eval(what, (e, v) => { e.focus(); e.value = v; for (const t of ['input', 'change']) e.dispatchEvent(new Event(t, { bubbles: true })); }, words);
         else if (verb === 'key') await page.keyboard.press(what);
-        else if (verb === 'press') await page.mouse.click(...st.at[0]);
+        else if (verb === 'press') { for (const k of st.keys) await page.keyboard.down(k); try { await page.mouse.click(...st.at[0], { button: st.right ? 'right' : 'left', count: st.twice ? 2 : 1 }); } finally { for (const k of st.keys) await page.keyboard.up(k); } }
+        else if (verb === 'keydown') await page.keyboard.down(what); else if (verb === 'keyup') await page.keyboard.up(what);
+        else if (verb === 'listen') await hear(path.resolve(what));
         else if (verb === 'down') { await page.mouse.move(...st.at[0]); await page.mouse.down(); }
         else if (verb === 'up') await page.mouse.up();
         else if (verb === 'wheel') { if (st.shift) await page.keyboard.down('Shift'); for (let k = 0; k < Math.abs(st.n); k++) { await page.mouse.wheel({ deltaY: st.n > 0 ? -120 : 120 }); await new Promise((r) => setTimeout(r, 40)); } if (st.shift) await page.keyboard.up('Shift'); }
@@ -147,7 +150,14 @@ async function visit({ browser, base, size, look, inputs, steps, out, pre, log }
         else if (verb === 'eval') log(`${tag}: ${what.slice(0, 60)}: ${JSON.stringify(await page.evaluate(what))}`);
         else { const file = path.join(out, `${pre}${what}_${size[0]}x${size[1]}.png`), on = inputs.part ? await page.$(inputs.part) : page; if (!on) throw new Error('no ' + inputs.part + ' on the page'); await on.screenshot({ path: file }); log(file); }
       } catch (e) { log(`${tag}: ${verb} ${what}: ${String(e.message || e).slice(0, 300)}`); return false; }
-    }
+      return true;
+    };
+    // steps from somebody who looks before each: <folder>/1.txt, 2.txt ... each done as it comes, then <n>.done with what the log got; a file with only the word end is the last, and so is a quarter of an hour of nothing
+    const hear = async (dir) => { fs.mkdirSync(dir, { recursive: true }); const say = log;
+      for (let n = 1; ; n++) { const f = path.join(dir, `${n}.txt`), since = Date.now(); while (!fs.existsSync(f)) { if (Date.now() - since > 900000) { log(`${tag}: listen: nothing came for a quarter of an hour`); return; } await new Promise((r) => setTimeout(r, 100)); }
+        await new Promise((r) => setTimeout(r, 60)); const text = fs.readFileSync(f, 'utf8').replace(/^#.*$/gm, '').replace(/\r?\n/g, ' ').trim(), said = []; if (text === 'end') { fs.writeFileSync(path.join(dir, `${n}.done`), 'end'); return; }
+        log = (l) => { said.push(l); say(l); }; try { let list = []; try { list = stepsOf(text, true); if (list.some((x) => x.verb === 'listen')) throw new Error('listen inside listen'); } catch (e) { log(`${tag}: listen: ${e.message}`); } for (const st of list) if (!await one(st)) break; } finally { log = say; } fs.writeFileSync(path.join(dir, `${n}.part`), said.join('\n') + '\n'); fs.renameSync(path.join(dir, `${n}.part`), path.join(dir, `${n}.done`)); } };
+    for (const st of steps) if (!await one(st)) return false;
     return true;
     };
     let went = false; if (inputs.film !== 'yes') went = await walk();
