@@ -91,3 +91,10 @@ His since 12-24 13:27 and 12-26 06:51. What is known of it: `research/assetto_wh
 - Checked: `shapes.lua` goes by the camera of the PC it runs on (`sim.cameraPosition`), so twelve players each hold their own surroundings, never the twelve together. What is hit (`ground.kn5`) is loaded whole for everybody and is not touched by the cure.
 - To be seen when the cure stands: watching another player's car is a jump of the camera, and flicking through twelve of them is twelve in a row: what is near stands first each time, and the card's figure does not climb.
 - NOT tried: our map on a server at all; whether a server's own checks take the track's scripts. Owed before the map is raced online: one evening with a second PC joined, his friend or D and L together.
+
+## HIS, 04:44: "also, in 2026, for the map we want, how much vram for assetto would you say is realistic"
+(04:44 too: "lets get the map fukn working good first before we worry about multiplayer": multiplayer is parked.)
+- **My answer: 5 GB for the whole game, never over 6.** The commonest card has 8 GB, and Windows with a browser and Discord holds 1.2 (D, 26 Dec) to 2.3 GB (L tonight, all less the game's own on the tiny track).
+- Steam's survey, November 2026, read on Valve's page by a helper: 6 GB or less 19.9 %, exactly 8 GB 35.0 %, 8 or more 78.3 %, 12 or more 40.7 %, 16 or more 19.9 %. It swings: 16 GB lost 9 points in that one month, so read it as rough.
+- Echo's reckoning after both cures is 4.2 GB at the worst place, one car: some 1.5 GB of room for other cars and skins. Not measured: a full grid, 4K.
+- No figure found for the big public maps' use of the card.
