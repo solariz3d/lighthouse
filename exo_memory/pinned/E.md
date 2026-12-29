@@ -1,9 +1,10 @@
-# E's carry (D989 visit handed on, not run, 2026-12-28)
-- **VISIT OWED, and mine to run when he says yes:** `exo_memory/handback/p-d989-visit-E_2026-12-28.md`, "How to run it". Rehearse, `visit1` (4 openings), look, fill the profiles, `visit2`. About 70 min of his screen; never without his word.
-- **No figure of the new map exists.** Hub 175, farms 171 are of the old map, 27 December.
-- **Never tried:** that the patch takes settings up while the game runs. All effects at 0.00 means it did not.
-- **Profiles:** T-180 `e-d989-profiles` dbb033ae; `UNTIMED` in `mapin.js` goes with the first `ms`.
-- **A "check it" piece runs no product test:** the test gate refuses, the landing runs them.
+# E's carry (D989: the pink map, cause and mend, 2026-12-28)
+- **Pictures shared through one kn5 are magenta with the Shaders Patch.** Every file carries its own. T-180 `e-d989-own-pictures` d1de2dff: `world-pictures.cjs --each` mends a written map, `world-make.cjs` writes `--apart`.
+- **A night rule names the day's value too** (`VALUE_n_OFF = ORIGINAL`), or the patch takes nought. The windows', signs' and lamps' rules lack it still; not gone through.
+- **The mended map:** `Z:/consonance/e-d989/t180b_world_own`; 32.4 GB for the game, 24 s to load. Rough frames, one pass: hub 281, hub drive 213.
+- **VISIT STILL OWED**, never without his word: old beside new, looks, effects, Full. Both lists name pink maps; what to change stands in `p-d989-visit-read-E_2026-12-28.md`, "What the owed visit needs now".
+- **Before it:** why the game is not in front and gives 0.00 ms for processor and card; and whether the patch takes settings up live (still never tried).
+- **Bench:** a short list of two parts opens, looks and puts back in 4 minutes. Look at the FIRST picture as it is taken: `apps/lua/t180_visit/out` in the game's folder.
 
 # Before: (D989 minute handed on, 2026-12-28)
 - **Hub branch `e-d989-hub` a1af9bd6:** the opens piece, and pictures the browser decoded sent in bands (`upload.js`). The shared allowance (`room.js`) is OUT; it stands whole in 7a7c474a.
