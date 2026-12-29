@@ -1,0 +1,127 @@
+== 2026-12-29T10-58-23-602Z
+73044 copies in 8755 squares, 0 shapes lost; read in 190 ms
+1349 squares stood 453 ms after a jump
+1 squares stood 2 ms after a jump
+1 squares stood 2 ms after a jump
+692 squares stood 451 ms after a jump
+604 squares stood 183 ms after a jump
+457 squares stood 157 ms after a jump
+415 squares stood 193 ms after a jump
+1 squares stood 2 ms after a jump
+1 squares stood 1 ms after a jump
+692 squares stood 392 ms after a jump
+576 squares stood 162 ms after a jump
+== 2026-12-29T10-57-53-115Z
+73044 copies stand in 8755 meshes, 62154131 points, 43013047 triangles, 3210 ms; 0 shapes lost, 0 squares empty
+== 2026-12-29T10-54-14-756Z
+73044 copies in 8755 squares, 0 shapes lost; read in 199 ms
+1349 squares stood 386 ms after a jump
+2 squares stood 2 ms after a jump
+1 squares stood 1 ms after a jump
+684 squares stood 348 ms after a jump
+607 squares stood 152 ms after a jump
+505 squares stood 151 ms after a jump
+399 squares stood 262 ms after a jump
+1 squares stood 1 ms after a jump
+1 squares stood 2 ms after a jump
+688 squares stood 322 ms after a jump
+570 squares stood 138 ms after a jump
+== 2026-12-29T10-51-02-482Z
+73044 copies stand in 8755 meshes, 62154131 points, 43013047 triangles, 2734 ms; 0 shapes lost, 0 squares empty
+== 2026-12-29T10-48-57-979Z
+trial: paint look_timber
+trial: phase 16
+trial: loaded trial/place_farms.kn5 in 112 ms: 1
+trial: phase 17
+trial: file let go in 0.8 ms
+trial: phase 18
+trial: loaded trial/place_farms.kn5 in 1 ms: 1
+trial: phase 19
+trial: file let go in 0.0 ms
+trial: phase 20
+trial: loaded trial/place_nuclear.kn5 in 97 ms: 1
+trial: phase 21
+trial: file let go in 0.0 ms
+== 2026-12-29T10-45-17-749Z
+trial: paint look_timber
+trial: phase 2
+trial: buffers made, script heap 0.0 MB, one holds 1760000 and 475212 bytes
+trial: phase 3
+trial: cleaned in 0.00 ms, script heap 0.0 MB
+trial: phase 4
+trial: buffers made, script heap 0.0 MB, one holds 1760000 and 475212 bytes
+trial: phase 5
+trial: cleaned in 0.00 ms, script heap 0.0 MB
+trial: phase 6
+trial: after moving the buffers hold 0 and 0 bytes
+trial: phase 6 FAILED: C++ exception
+trial: phase 7
+trial: let go, script heap 0.0 MB
+trial: phase 8
+trial: copied: mean 0.753, middle 0.695, 95th 1.038, worst 3.193 ms; the buffer still holds 40000 points
+trial: phase 9
+trial: let go, script heap 0.0 MB
+trial: phase 10
+trial: copied: mean 0.709, middle 0.658, 95th 0.925, worst 2.755 ms; the buffer still holds 40000 points
+trial: phase 11
+trial: let go, script heap 0.0 MB
+trial: phase 12
+trial: beside the frame: the call mean 0.339, middle 0.329, 95th 0.439, worst 0.571 ms
+== 2026-12-29T10-41-11-455Z
+trial: paint look_timber
+trial: phase 2
+trial: made 300 of 40000 points in 420 ms; filling mean 0.506, middle 0.451, 95th 0.636, worst 11.991 ms; making mean 0.892, middle 0.804, 95th 1.172, worst 6.670 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.011 ms
+trial: phase 3
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.014 ms; cleaning 0.0 ms
+trial: phase 4
+trial: made 300 of 40000 points in 330 ms; filling mean 0.389, middle 0.377, 95th 0.479, worst 0.650 ms; making mean 0.711, middle 0.668, 95th 0.908, worst 3.483 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.001 ms
+trial: phase 5
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.000, 95th 0.001, worst 0.093 ms; cleaning 0.0 ms
+trial: phase 6
+trial: async: the call itself mean 0.321, middle 0.307, 95th 0.399, worst 2.122 ms
+trial: async: the last one is there; from call to there mean 131.659, middle 133.788, 95th 239.925, worst 255.033 ms
+trial: phase 7
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.000, 95th 0.001, worst 0.007 ms; cleaning 0.0 ms
+trial: phase 10
+trial: made 300 of 40000 points in 304 ms; filling mean 0.352, middle 0.346, 95th 0.428, worst 0.805 ms; making mean 0.659, middle 0.620, 95th 0.770, worst 3.019 ms; paint mean 0.000, middle 0.000, 95th 0.000, worst 0.002 ms
+trial: filled anew three times: mean 0.218, middle 0.126, 95th 0.427, worst 0.732 ms
+trial: phase 11
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.006 ms; cleaning 0.0 ms
+trial: phase 12
+trial: made 300 of 40000 points in 348 ms; filling mean 0.413, middle 0.397, 95th 0.535, worst 0.936 ms; making mean 0.748, middle 0.679, 95th 0.961, worst 2.755 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.004 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.000, 95th 0.001, worst 0.006 ms; cleaning 0.1 ms
+trial: made 300 of 40000 points in 368 ms; filling mean 0.444, middle 0.447, 95th 0.597, worst 0.996 ms; making mean 0.782, middle 0.771, 95th 1.014, worst 5.607 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.002 ms
+trial: let go of 300 in 0 ms: mean 0.000, middle 0.000, 95th 0.001, worst 0.004 ms; cleaning 0.0 ms
+trial: made 300 of 40000 points in 376 ms; filling mean 0.439, middle 0.441, 95th 0.545, worst 0.708 ms; making mean 0.815, middle 0.771, 95th 1.037, worst 3.964 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.002 ms
+trial: let go of 300 in 0 ms: mean 0.000, middle 0.000, 95th 0.001, worst 0.005 ms; cleaning 0.0 ms
+trial: made 300 of 40000 points in 432 ms; filling mean 0.542, middle 0.516, 95th 0.759, worst 0.968 ms; making mean 0.898, middle 0.851, 95th 1.165, worst 3.580 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.039 ms
+trial: let go of 300 in 0 ms: mean 0.000, middle 0.000, 95th 0.001, worst 0.008 ms; cleaning 0.0 ms
+trial: made 300 of 40000 points in 419 ms; filling mean 0.520, middle 0.511, 95th 0.729, worst 1.055 ms; making mean 0.875, middle 0.833, 95th 1.152, worst 3.264 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.002 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.000, 95th 0.001, worst 0.004 ms; cleaning 0.1 ms
+trial: made 300 of 40000 points in 451 ms; filling mean 0.556, middle 0.518, 95th 0.807, worst 1.389 ms; making mean 0.945, middle 0.867, 95th 1.310, worst 3.321 ms; paint mean 0.001, middle 0.000, 95th 0.002, worst 0.008 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.009 ms; cleaning 0.1 ms
+trial: made 300 of 40000 points in 448 ms; filling mean 0.545, middle 0.517, 95th 0.827, worst 1.093 ms; making mean 0.948, middle 0.872, 95th 1.380, worst 4.373 ms; paint mean 0.000, middle 0.000, 95th 0.001, worst 0.002 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.000, 95th 0.001, worst 0.009 ms; cleaning 0.1 ms
+trial: made 300 of 40000 points in 455 ms; filling mean 0.565, middle 0.536, 95th 0.829, worst 1.202 ms; making mean 0.950, middle 0.903, 95th 1.273, worst 2.845 ms; paint mean 0.001, middle 0.000, 95th 0.001, worst 0.003 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.008 ms; cleaning 0.0 ms
+trial: made 300 of 40000 points in 516 ms; filling mean 0.628, middle 0.590, 95th 0.909, worst 1.325 ms; making mean 1.092, middle 1.043, 95th 1.501, worst 3.368 ms; paint mean 0.001, middle 0.001, 95th 0.002, worst 0.017 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.007 ms; cleaning 0.0 ms
+trial: made 300 of 40000 points in 489 ms; filling mean 0.599, middle 0.568, 95th 0.882, worst 1.385 ms; making mean 1.028, middle 0.992, 95th 1.499, worst 2.345 ms; paint mean 0.001, middle 0.000, 95th 0.001, worst 0.074 ms
+trial: let go of 300 in 0 ms: mean 0.001, middle 0.001, 95th 0.001, worst 0.007 ms; cleaning 0.0 ms
+== 2026-12-29T10-29-22-091Z
+== 2026-12-29T10-28-45-231Z
+== 2026-12-29T10-28-18-497Z
+73044 copies stand in 8755 meshes, 62154131 points, 43013047 triangles, 3200 ms; 0 shapes lost, 0 squares empty
+== 2026-12-29T10-26-52-325Z
+== 2026-12-29T10-25-41-731Z
+== 2026-12-29T10-24-24-318Z
+== 2026-12-29T10-24-00-344Z
+73044 copies stand in 8755 meshes, 62154131 points, 43013047 triangles, 3043 ms; 0 shapes lost, 0 squares empty
+== 2026-12-29T10-23-35-309Z
+== 2026-12-29T10-23-03-100Z
+== 2026-12-29T10-22-28-897Z
+== 2026-12-29T10-21-55-203Z
+== 2026-12-29T10-20-39-071Z
+== 2026-12-29T10-07-30-284Z
+== 2026-12-29T10-05-48-686Z
+== 2026-12-29T10-05-12-930Z

@@ -1,0 +1,246 @@
+== C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_world_look
+  7324.3 MB in all: points drawn 5216.2, points only hit 947.2, pictures 1160.8 (567, each once); 31021 meshes
+by file:
+   947.2  ground.kn5, 25.22 M triangles, 2674 meshes
+   723.8  made.kn5, 11.38 M triangles, 918 meshes
+   520.1  roadside_land.kn5, 4.86 M triangles, 1157 meshes
+   377.9  place_well.kn5, 4.73 M triangles, 366 meshes
+   364.6  hub.kn5, 4.20 M triangles, 310 meshes
+   277.9  land_2.kn5, 7.86 M triangles, 1014 meshes
+   263.5  land_5.kn5, 7.07 M triangles, 836 meshes
+   257.0  land_0.kn5, 7.11 M triangles, 847 meshes
+   223.6  land_4.kn5, 6.10 M triangles, 875 meshes
+   221.0  land_3.kn5, 6.08 M triangles, 705 meshes
+   182.8  land_1.kn5, 5.06 M triangles, 505 meshes
+   169.8  land_6.kn5, 4.51 M triangles, 492 meshes
+   159.8  place_solarfarm.kn5, 2.50 M triangles, 819 meshes
+   126.7  land_7.kn5, 3.52 M triangles, 383 meshes
+   116.1  place_farms.kn5, 1.84 M triangles, 589 meshes
+   109.1  roads.kn5, 2.95 M triangles, 4314 meshes
+    96.6  place_nuclear.kn5, 1.49 M triangles, 833 meshes
+    75.7  place_dam.kn5, 1.25 M triangles, 398 meshes
+    72.6  roadside_steel.kn5, 1.34 M triangles, 1002 meshes
+    66.4  fx_lit.kn5, 0.93 M triangles, 1478 meshes
+    65.5  place_cave.kn5, 1.14 M triangles, 130 meshes
+    60.5  place_lines.kn5, 0.95 M triangles, 886 meshes
+    50.5  place_grandstand.kn5, 0.70 M triangles, 286 meshes
+    49.8  place_protos.kn5, 0.41 M triangles, 49 meshes
+    40.8  place_cliffs.kn5, 0.66 M triangles, 69 meshes
+    38.4  wild_bursage.kn5, 0.76 M triangles, 608 meshes
+    37.0  place_round_terraces.kn5, 0.29 M triangles, 49 meshes
+    30.0  place_solartower.kn5, 0.46 M triangles, 192 meshes
+    27.0  place_circuit.kn5, 0.47 M triangles, 911 meshes
+    24.6  place_circuit_pits.kn5, 0.31 M triangles, 279 meshes
+    21.4  place_motel.kn5, 0.26 M triangles, 83 meshes
+    19.3  place_gaswest.kn5, 0.23 M triangles, 68 meshes
+    19.0  place_base.kn5, 0.32 M triangles, 646 meshes
+    18.7  place_garden.kn5, 0.16 M triangles, 52 meshes
+    15.8  place_gaseast.kn5, 0.21 M triangles, 44 meshes
+    15.1  rock_and_water.kn5, 0.22 M triangles, 1287 meshes
+    12.8  place_town_streets.kn5, 0.23 M triangles, 136 meshes
+    12.4  place_breakers.kn5, 0.17 M triangles, 41 meshes
+    12.0  place_gastown.kn5, 0.16 M triangles, 47 meshes
+    11.5  place_store_south.kn5, 0.14 M triangles, 45 meshes
+    11.2  wild_creosote.kn5, 0.23 M triangles, 495 meshes
+    11.0  ring.kn5, 0.18 M triangles, 129 meshes
+    10.7  roadside_sheet.kn5, 0.11 M triangles, 884 meshes
+    10.2  place_store_west.kn5, 0.12 M triangles, 44 meshes
+    10.0  marks.kn5, 0.17 M triangles, 569 meshes
+     9.2  place_drift.kn5, 0.14 M triangles, 80 meshes
+     9.1  roadside_stone.kn5, 0.16 M triangles, 349 meshes
+     8.8  wild_pebble.kn5, 0.06 M triangles, 110 meshes
+     8.5  wild_stone.kn5, 0.30 M triangles, 119 meshes
+     8.2  place_drift_hall.kn5, 0.15 M triangles, 8 meshes
+     7.9  place_mine.kn5, 0.08 M triangles, 46 meshes
+     7.3  place_hidden.kn5, 0.09 M triangles, 62 meshes
+     7.2  place_store_north.kn5, 0.09 M triangles, 36 meshes
+     7.1  place_visitors.kn5, 0.09 M triangles, 35 meshes
+     7.1  place_pendulum.kn5, 0.09 M triangles, 15 meshes
+     6.7  place_store_east.kn5, 0.10 M triangles, 45 meshes
+     6.5  place_round_vaults.kn5, 0.08 M triangles, 18 meshes
+     6.1  place_north_pool.kn5, 0.05 M triangles, 19 meshes
+     5.8  place_ears.kn5, 0.08 M triangles, 19 meshes
+     5.6  roadside_concrete.kn5, 0.10 M triangles, 183 meshes
+by distance:
+  3549.2  near: from 0 m, 66.13 M triangles, 14971 meshes
+   947.2  hit: from 0 m, 25.22 M triangles, 2674 meshes
+   157.4  far: from 900 m, 2.69 M triangles, 264 meshes
+   156.4  far: from 2500 m, 2.09 M triangles, 465 meshes
+   146.5  far: from 1203 m, 3.45 M triangles, 628 meshes
+   123.2  far: from 1953 m, 2.79 M triangles, 351 meshes
+   118.3  far: from 601 m, 2.95 M triangles, 189 meshes
+    83.2  far: from 245 m, 0.89 M triangles, 56 meshes
+    75.3  far: from 3453 m, 1.65 M triangles, 351 meshes
+    63.3  far: from 1126 m, 1.47 M triangles, 188 meshes
+    48.8  far: from 6453 m, 1.04 M triangles, 351 meshes
+    46.2  far: from 1726 m, 1.06 M triangles, 192 meshes
+    44.8  far: from 370 m, 1.14 M triangles, 1819 meshes
+    40.3  far: from 470 m, 0.59 M triangles, 1119 meshes
+    38.5  far: from 360 m, 0.41 M triangles, 26 meshes
+    35.9  far: from 1240 m, 0.98 M triangles, 838 meshes
+    29.8  far: from 125 m, 0.42 M triangles, 57 meshes
+    29.2  far: from 290 m, 0.43 M triangles, 860 meshes
+    25.1  far: from 3226 m, 0.54 M triangles, 188 meshes
+    24.7  far: from 420 m, 0.27 M triangles, 156 meshes
+    22.5  far: from 600 m, 0.30 M triangles, 262 meshes
+    22.4  far: from 2670 m, 0.35 M triangles, 471 meshes
+    18.4  far: from 713 m, 0.23 M triangles, 138 meshes
+    15.7  far: from 270 m, 0.23 M triangles, 603 meshes
+    14.7  far: from 6226 m, 0.31 M triangles, 188 meshes
+    12.3  far: from 380 m, 0.10 M triangles, 15 meshes
+    11.3  far: from 760 m, 0.17 M triangles, 204 meshes
+    10.9  far: from 1613 m, 0.32 M triangles, 17 meshes
+    10.1  far: from 433 m, 0.14 M triangles, 20 meshes
+     8.5  far: from 351 m, 0.06 M triangles, 12 meshes
+     8.1  far: from 465 m, 0.10 M triangles, 11 meshes
+     7.8  far: from 108 m, 0.10 M triangles, 20 meshes
+     7.6  far: from 1200 m, 0.09 M triangles, 372 meshes
+     7.6  far: from 740 m, 0.07 M triangles, 299 meshes
+     7.5  far: from 107 m, 0.11 M triangles, 19 meshes
+     6.7  far: from 700 m, 0.10 M triangles, 29 meshes
+     5.4  far: from 2405 m, 0.14 M triangles, 35 meshes
+     5.4  far: from 594 m, 0.07 M triangles, 5 meshes
+     4.9  far: from 197 m, 0.07 M triangles, 14 meshes
+     4.8  far: from 480 m, 0.05 M triangles, 31 meshes
+     4.7  far: from 1000 m, 0.06 M triangles, 260 meshes
+     4.6  far: from 524 m, 0.05 M triangles, 11 meshes
+     4.5  far: from 575 m, 0.06 M triangles, 4 meshes
+     4.3  far: from 1199 m, 0.07 M triangles, 87 meshes
+     4.3  far: from 1150 m, 0.06 M triangles, 74 meshes
+     3.9  far: from 3905 m, 0.09 M triangles, 35 meshes
+     3.9  far: from 605 m, 0.06 M triangles, 16 meshes
+     3.8  far: from 421 m, 0.05 M triangles, 4 meshes
+     3.7  far: from 560 m, 0.04 M triangles, 9 meshes
+     3.5  far: from 1750 m, 0.05 M triangles, 49 meshes
+     3.2  far: from 160 m, 0.04 M triangles, 62 meshes
+     3.2  far: from 103 m, 0.06 M triangles, 8 meshes
+     2.9  far: from 540 m, 0.05 M triangles, 347 meshes
+     2.9  far: from 155 m, 0.04 M triangles, 13 meshes
+     2.9  far: from 154 m, 0.04 M triangles, 14 meshes
+     2.8  far: from 460 m, 0.04 M triangles, 10 meshes
+     2.8  far: from 425 m, 0.04 M triangles, 15 meshes
+     2.8  far: from 6905 m, 0.06 M triangles, 35 meshes
+     2.7  far: from 227 m, 0.03 M triangles, 18 meshes
+     2.7  far: from 163 m, 0.05 M triangles, 13 meshes
+by material:
+   947.2  plain_hit, 25.22 M triangles, 2674 meshes
+   731.8  land_N_ground_b, 24.27 M triangles, 1593 meshes
+   672.1  land_N_far, 15.51 M triangles, 2745 meshes
+   641.4  look_bedrock, 6.45 M triangles, 2441 meshes
+   512.9  look_painted, 5.84 M triangles, 1028 meshes
+   358.0  made_spans, 5.87 M triangles, 406 meshes
+   318.4  land_N_rock_b, 7.54 M triangles, 1319 meshes
+   302.5  look_leaf_cut, 3.22 M triangles, 200 meshes
+   161.1  look_sand, 2.49 M triangles, 376 meshes
+   150.3  look_concrete, 2.18 M triangles, 936 meshes
+   110.8  look_metal, 1.81 M triangles, 1137 meshes
+    78.7  look_leaf, 1.21 M triangles, 216 meshes
+    67.7  look_worn_painted_0, 1.01 M triangles, 672 meshes
+    56.9  made_eco, 0.74 M triangles, 72 meshes
+    55.4  look_timber, 0.63 M triangles, 246 meshes
+    53.7  made_mine, 0.89 M triangles, 53 meshes
+    52.0  look_sprig, 1.03 M triangles, 1479 meshes
+    47.9  look_worn_concrete_0, 0.80 M triangles, 553 meshes
+    41.8  look_road_kept_4.38_edge2, 1.13 M triangles, 1536 meshes
+    38.3  made_rigs, 0.62 M triangles, 28 meshes
+    36.2  made_cars, 0.65 M triangles, 48 meshes
+    33.9  look_plain, 0.70 M triangles, 75 meshes
+    32.2  made_homes, 0.39 M triangles, 32 meshes
+    27.9  look_steel, 0.44 M triangles, 166 meshes
+    26.9  look_road_kept_4.38_edge0, 0.71 M triangles, 1268 meshes
+    25.7  made_fronts, 0.31 M triangles, 29 meshes
+    24.5  look_worn_painted_1, 0.41 M triangles, 364 meshes
+    24.4  made_pits, 0.36 M triangles, 22 meshes
+    24.3  look_asphalt, 0.46 M triangles, 207 meshes
+    23.5  look_gravel, 0.52 M triangles, 446 meshes
+    22.5  look_green, 0.34 M triangles, 66 meshes
+    22.4  look_lap, 0.48 M triangles, 161 meshes
+    19.9  made_build, 0.29 M triangles, 26 meshes
+    18.5  look_glow, 0.33 M triangles, 608 meshes
+    18.0  look_cliff, 0.36 M triangles, 230 meshes
+    17.2  made_stop, 0.25 M triangles, 41 meshes
+    16.7  look_sandstone, 0.23 M triangles, 76 meshes
+    15.3  look_worn_painted_2, 0.23 M triangles, 115 meshes
+    14.8  made_between, 0.27 M triangles, 17 meshes
+    14.2  look_worn_timber_0, 0.22 M triangles, 174 meshes
+    14.2  look_road_kept_4.38_edge3, 0.38 M triangles, 816 meshes
+    11.9  look_road_kept_4.38_edge1, 0.31 M triangles, 361 meshes
+    11.0  look_adobe, 0.19 M triangles, 47 meshes
+    10.8  look_worn_steel_0, 0.16 M triangles, 161 meshes
+    10.7  look_signs, 0.11 M triangles, 884 meshes
+    10.5  look_worn_painted_3, 0.17 M triangles, 85 meshes
+     8.7  made_cinema, 0.11 M triangles, 14 meshes
+     8.7  look_ashlar, 0.15 M triangles, 346 meshes
+     8.3  fx_lit_272, 0.13 M triangles, 7 meshes
+     7.8  look_worn_sandstone_0, 0.14 M triangles, 68 meshes
+     7.7  look_glass, 0.08 M triangles, 151 meshes
+     7.0  made_haul, 0.13 M triangles, 16 meshes
+     6.9  look_worn_painted_4, 0.09 M triangles, 68 meshes
+     6.7  made_field, 0.12 M triangles, 16 meshes
+     5.7  fx_lit_357, 0.07 M triangles, 8 meshes
+     5.0  look_worn_painted_5, 0.06 M triangles, 37 meshes
+     4.8  fx_lit_356, 0.07 M triangles, 7 meshes
+     4.7  look_mirror, 0.05 M triangles, 48 meshes
+     4.7  made_homes_bare, 0.06 M triangles, 5 meshes
+     4.7  mark_ground, 0.10 M triangles, 203 meshes
+by picture:
+    44.7  world_roads_edge0.dds, 8192 x 4096, DXGI 98, in 1 files
+    44.7  world_roads_edge1.dds, 8192 x 4096, DXGI 98, in 1 files
+    44.7  world_roads_edge2.dds, 8192 x 4096, DXGI 98, in 1 files
+    44.7  world_roads_edge3.dds, 8192 x 4096, DXGI 98, in 1 files
+    22.4  land_0.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_1.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_2.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_3.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_4.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_5.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_6.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  land_7.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  world_drive_edge0.dds, 4096 x 4096, DXGI 98, in 1 files
+    22.4  world_drive_edge1.dds, 4096 x 4096, DXGI 98, in 1 files
+     8.4  look_dam.dds, 4096 x 1536, DXGI 98, in 2 files
+     5.6  land_0_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_1_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_2_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_3_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_4_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_5_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_6_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  land_7_mask.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  look_green.dds, 2048 x 2048, DXGI 98, in 10 files
+     5.6  look_lake.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  world_lap.dds, 2048 x 2048, DXGI 98, in 4 files
+     5.6  made_field.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_small.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_small_bare.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_stop.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_fronts.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_fronts_bare.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_homes.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_homes_bare.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_cars.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_mine.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_rigs.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_pits.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_gear.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_spans.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_between.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_haul.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_cinema.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_yard.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_terrace_bare.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_vault_bare.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_build.dds, 2048 x 2048, DXGI 98, in 1 files
+     5.6  made_eco.dds, 2048 x 2048, DXGI 98, in 1 files
+     3.1  look_signs.dds, 1024 x 2304, DXGI 98, in 1 files
+     2.8  world_roads_mask.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_0.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_1.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_2.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_3.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_4.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_5.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_6.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_7.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_8.dds, 2048 x 1024, DXGI 98, in 1 files
+     2.8  look_houses_9.dds, 2048 x 1024, DXGI 98, in 1 files

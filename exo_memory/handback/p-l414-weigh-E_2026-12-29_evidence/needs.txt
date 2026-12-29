@@ -1,0 +1,26 @@
+== C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_world_look
+  7324.3 MB in all: points drawn 5216.2, points only hit 947.2, pictures 1160.8 (567, each once); 31021 meshes
+by sight:
+  1212.5  near, seen to 1000 m, 23.91 M triangles, 5871 meshes
+   947.2  hit, 25.22 M triangles, 2674 meshes
+   937.2  near, seen to 400 m, 11.88 M triangles, 5128 meshes
+   828.6  near, seen to 2600 m, 22.01 M triangles, 1958 meshes
+   659.1  far copy, seen farther, 12.68 M triangles, 5536 meshes
+   654.4  far copy, seen to 2600 m, 13.20 M triangles, 5658 meshes
+   474.2  near, seen to 150 m, 6.57 M triangles, 498 meshes
+   222.0  far copy, seen to 1000 m, 3.02 M triangles, 1977 meshes
+   131.5  far copy, seen to 400 m, 1.51 M triangles, 205 meshes
+    96.6  near, seen farther, 1.76 M triangles, 1516 meshes
+by shader:
+  2777.7  ksPerPixelMultiMap_NMDetail, 37.85 M triangles, 11821 meshes
+  1809.8  ksPerPixel, 43.63 M triangles, 9415 meshes
+   762.1  ksMultilayer, 24.99 M triangles, 1980 meshes
+   421.4  ksMultilayer_objsp, 10.29 M triangles, 5592 meshes
+   386.6  ksPerPixelAT, 4.80 M triangles, 1969 meshes
+     5.7  ksPerPixelNM, 0.19 M triangles, 236 meshes
+     0.1  ksPerPixelReflection, 0.00 M triangles, 8 meshes
+  2992.9 MB more in 8755 meshes that t180b_world_look's own script makes while it loads (extension/shapes): in none of the files above, and with them 10317.1 MB
+needed at a place on the roads, with 0 m to spare: 558 MB in the middle, 9 of 10 under 728, most 1076 at 954,13,1691, of 8209 drawn; 1073 places
+needed at a place on the roads, with 150 m to spare: 606 MB in the middle, 9 of 10 under 804, most 1295 at -69,0,238, of 8209 drawn; 1073 places
+needed at a place on the roads, with 300 m to spare: 670 MB in the middle, 9 of 10 under 894, most 1454 at -332,-1,-121, of 8209 drawn; 1073 places
+needed at a place on the roads, with 600 m to spare: 796 MB in the middle, 9 of 10 under 1128, most 1837 at 162,4,718, of 8209 drawn; 1073 places

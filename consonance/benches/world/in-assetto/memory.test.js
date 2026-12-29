@@ -1,0 +1,9 @@
+'use strict';
+// The game's own memory: what the helper's answer says, what the sheet tells of it, and that a machine that runs short closes the game.
+const { test } = require('node:test'), assert = require('node:assert');
+const { rowOf, ownOf } = require('./memory.js'), { linesOf } = require('./sheet.js'), { world, go, allBack, ours } = require('./rehearsal.js');
+
+test('an answer holds the game\'s own share of the card beside the whole card\'s, and the stop it was asked at', () => assert.deepStrictEqual(rowOf('tour:noon-hub;9000000000;1000;8000000000;5000000000;250000000;7000000000', 3e9), { when: 'tour', stop: 'noon-hub', game: 9, card: 1.048576, free: 3, used: 8, own: 5, lent: 0.25, promise: 7 }));
+test('a share that could not be read is unknown, never nought', () => { const r = rowOf('load;9000000000;;8000000000;;;', 3e9); assert.strictEqual(r.own, null); assert.deepStrictEqual(ownOf({ rows: [r] }), { used: 8, own: null, lent: null, promise: null }); });
+test('the sheet names the game\'s own share apart from the card with every program', () => { const said = linesOf({ track: 't', bytes: 0, hour: 12, runs: [{ how: 'whole', load: 1, memory: { rows: [rowOf('tour:hub;9000000000;13000;8000000000;5000000000;250000000;7000000000', 3e9)] }, tour: { stops: [] } }], back: { ok: true, strays: [], why: [], restored: [], moved: [] } }).join('\n'); assert.match(said, /the game's own: 5\.0 GB of the card at the most/); assert.match(said, /^hub +5\.00 +0\.25 +8\.00 +9\.00 +13\.63$/m); });
+test('a machine with less left than must stay free: the game is closed and all is put back', async () => { const m = world(), r = await go(m, 'hang', { 'least-free': '100000' }); assert.strictEqual(r.exit, 1); assert.match(r.said, /IT WAS CLOSED: the machine had less memory left/); allBack(m); assert.deepStrictEqual(await ours(m), []); });

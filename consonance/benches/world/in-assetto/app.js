@@ -6,7 +6,7 @@
  * after the other out of the world and back, each beside the whole. A stop with bare takes shadows, reflections and the mirror away, one on top of the other: not given back, so it comes last.
  * A stop with acts does things in the game, one after the other, as the one at the wheel would: presses keys, puts the car, sets what is in its tank, waits, reads where the car is and takes pictures.
  * What the kit gives it: lib.lua of ac_apps, installed with the patch. */
-const NAME = 't180_visit';
+const NAME = 't180_visit', READ = 2.5;   // s after a stop, for the memory to be read
 const lua = (v) => {
   if (v === null || v === undefined) return 'nil'; if (typeof v === 'number') { if (!Number.isFinite(v)) throw new Error('a stop holds a number that is none'); return String(v); } if (typeof v === 'boolean') return String(v);
   if (typeof v === 'string') return '"' + v.replace(/[\\"]/g, '\\$&').replace(/[\0-\x1f]/g, (c) => '\\' + String(c.charCodeAt(0)).padStart(3, '0')) + '"';
@@ -20,6 +20,7 @@ local OUT = ac.dirname() .. '/out/'
 local sim, clock = ac.getSim(), os.preciseClock
 local R = { stops = {}, notes = {} }
 local cam, born, over = nil, clock(), false
+local READ = ${READ}   -- the camera stays while the memory is read, or the figure would be the next stop's
 
 -- the wall clock to a fraction of a second, so that what is read outside the game can be laid beside it
 local ahead = 0
@@ -209,7 +210,7 @@ local function visit(stop)
   if stop.set then worn(stop, r) end
   if stop.clock then try('hour', function() TOUR.hour = stop.clock; local function off() local d = (stop.clock - sim.timeTotalSeconds / 3600) % 24; return d > 12 and d - 24 or d end; if math.abs(off()) > 0.05 then r.moved = ac.setWeatherTimeOffset(sim.timePostOffset + off() * 3600, true) and true or false end end); wait(4) end
   r.hour = sim.timeTotalSeconds / 3600
-  if stop.way then try('look ' .. stop.name, function() look({ eye = stop.way[1], look = stop.way[2], fov = stop.fov }) end); if cam then going(stop, r) else r.picture = 'no camera' end; save('sofar.json', R); return end
+  if stop.way then try('look ' .. stop.name, function() look({ eye = stop.way[1], look = stop.way[2], fov = stop.fov }) end); if cam then going(stop, r) else r.picture = 'no camera' end; save('sofar.json', R); wait(READ); return end
   for _, f in ipairs(stop.show or {}) do try('show ' .. f, function() ac.findMeshes(f):setVisible(true) end) end
   for _, f in ipairs(stop.hide or {}) do try('hide ' .. f, function() local m = ac.findMeshes(f); r.hidden = (r.hidden or 0) + m:size(); m:setVisible(false) end) end
   for _, p in ipairs(stop.paint or {}) do try('paint ' .. p.what, function() local m = ac.findMeshes(p.find); r.painted = (r.painted or 0) + m:size(); m:ensureUniqueMaterials():setMaterialTexture('txDiffuse', rgbm(p.rgb[1], p.rgb[2], p.rgb[3], 1)) end) end
@@ -225,7 +226,7 @@ local function visit(stop)
   r.from = wall(); r.time = frames(TOUR.watch); r.to = wall(); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   if stop.groups then costs(stop, r) end; if stop.bare then bare(stop, r) end
   if stop.car and not stop.calm then try('tremble', function() r.tremble = tremble(3) end) end
-  r.picture = picture(stop); if stop.again then wait(stop.again); r.again = picture(stop, '-again') end; save('sofar.json', R)
+  r.picture = picture(stop); if stop.again then wait(stop.again); r.again = picture(stop, '-again') end; save('sofar.json', R); wait(READ)
 end
 
 local function finish(why)
@@ -259,4 +260,4 @@ function script.update()
 end
 function script.windowMain() ui.text('visit') end
 `;
-module.exports = { NAME, MANIFEST, script, lua };
+module.exports = { NAME, READ, MANIFEST, script, lua };
