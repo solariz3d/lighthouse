@@ -86,3 +86,8 @@ His since 12-24 13:27 and 12-26 06:51. What is known of it: `research/assetto_wh
 3. **An app of ours, laid in by the hub:** files, a helper program beside the game, our own drawing with our own shader (`render.mesh`). For the card this goes no further than 1 by itself: it is wanted when a script may not do something, not because it frees more.
 4. **Our own drawing inside the game** (a DLL): the world by our own engine in Assetto's picture. No wall left in principle; shadows, mirrors, rain and lamps would be ours to build, and a crash of ours is a crash of the game.
 **What sends us up a step:** the trial says memory does not come back, or a near square cannot be made without a stop he feels. Then the next step gets its small trial, not a paper.
+
+## HIS, 04:40: "but what about multiplayer server where multiple people are connected in different spots at once at max a dozen"
+- Checked: `shapes.lua` goes by the camera of the PC it runs on (`sim.cameraPosition`), so twelve players each hold their own surroundings, never the twelve together. What is hit (`ground.kn5`) is loaded whole for everybody and is not touched by the cure.
+- To be seen when the cure stands: watching another player's car is a jump of the camera, and flicking through twelve of them is twelve in a row: what is near stands first each time, and the card's figure does not climb.
+- NOT tried: our map on a server at all; whether a server's own checks take the track's scripts. Owed before the map is raced online: one evening with a second PC joined, his friend or D and L together.
