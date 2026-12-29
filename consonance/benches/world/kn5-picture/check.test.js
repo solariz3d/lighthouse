@@ -52,3 +52,7 @@ test('what the track\'s own script stands from a list is drawn where the list ha
   const share = async (eye) => { const r = await go({ kn5: d, eye, dark: 'no' }); return +((/m (\d+\.\d)%/.exec(r.said) || [0, 0])[1]); };
   assert.ok(await share('2,1,22 to 2,1,30') > 2, 'a wall at the first place'); assert.ok(await share('2,6,22 to 2,6,30') > 2, 'one at the second'); assert.equal(await share('2,1,-52 to 2,1,-60'), 0); assert.ok(await share('22,1,24 to 22,1,30') < 1);
 });
+test('reach: a piece written to end at 5 m is gone from 8 m off, and there when the game counts each metre twice; its far version then waits', async () => {
+  const lod = (b, from, to) => { const c = Buffer.from(b); c.writeFloatLE(from, c.length - 25); c.writeFloatLE(to, c.length - 21); return c; }, d = path.join(base, 'reach.kn5'), at = kn5.indexOf(Buffer.concat([i32(1), str('root')])); fs.writeFileSync(d, Buffer.concat([kn5.subarray(0, at), i32(1), str('root'), i32(2), Buffer.from([1]), f32(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1), lod(mesh('left', 2), 0, 5), lod(mesh('right', -2), 5, 0)]));
+  const seen = async (reach) => { const r = await go({ kn5: d, eye: '0,1,-8 to 0,1,0', dark: 'no', ...(reach ? { reach } : {}) }); return [[14, 15, 16], [24, 25, 26]].map((l) => l.some((x) => isRed(r.at('eye1', x, 10)))); };
+  assert.deepEqual(await seen(), [false, true]); assert.deepEqual(await seen('2'), [true, false]); await assert.rejects(seen('0'), /over 0/); });

@@ -54,6 +54,10 @@
     "shifts": {
       "what": "the patch's noise picture (32 x 32, textures/common/noise.dds inside its dwrite.dll): ground with ksAlphaRef -193 is drawn with its repeat hidden as the patch does it. Without it a repeat shows that the game hides"
     },
+    "reach": {
+      "what": "how many times over the game counts a written distance: near pieces stay that much farther out, far ones come that much later. 1: as written. The game with nothing set draws to about 16 times from the driver's seat and 31 from the free camera; a track's script can turn it down. What the script stands from a list goes by its own distances",
+      "default": "1"
+    },
     "size": {
       "what": "width x height of a picture",
       "default": "960x540"
