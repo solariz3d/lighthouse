@@ -30,8 +30,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-29 04:15, on L (D: `loop/handoff_chair_2026-12-28-D.md`)
-- **L414 runs since 04:10** (`graph_L414.json`, seams `seams_l414_stickers_2026-12-29.md`): Paint's stickers: B stored, C car then feel (edge), A panel; E weighs the map on the card. When E's figures are in, **I order the cure** (`map_game_memory`, his 04:04): a new node by extend before the last hand-on, else the next lap. Landing order lies ready. T-180 main 43e82647; his hub on L 61f4437d (songs, private). Talks: drivers to dress, our driver. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
+## State, 12-29 04:45, on L (D: `loop/handoff_chair_2026-12-28-D.md`)
+- **L414 runs since 04:10** (`graph_L414.json`, seams `seams_l414_stickers_2026-12-29.md`): Paint's stickers: B stored, C car then feel (edge), A panel; E weighed the map (12 GB on the card, 3 by our own script), now node `near`: trial, then only near squares. **Next I order cure 2, the files' pieces near,** from its trial. Landing order lies ready. T-180 main 43e82647; his hub on L 61f4437d (songs, private). Talks: drivers to dress, our driver. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
 - `core-readout-display` red (Echo, one word) is on OWED.md.
 - **The mended map lies in his game on L since 01:33, not yet looked at;** it took 32.4 GB on D. No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Frame rates: `loop/goal_frame_rates.md`. The first public package of the map waits for his word.
