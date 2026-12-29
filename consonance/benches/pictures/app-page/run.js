@@ -63,7 +63,7 @@ function carsOf0(game, want) {
   const kindOf = (d, id) => { const parts = id.toLowerCase().split('_'), k = parts.includes('proto') ? 'proto' : parts.includes('s125') ? 'novice' : null; return k && !/t180/i.test(id) && tagged(d) ? { [k]: true } : {}; };
   const cars = sub(dir).filter((id) => !/_d1$/i.test(id) && want.test(id) && bodies(path.join(dir, id)).length === 1).map((id) => { const d = path.join(dir, id); return { id, path: d, name: nameOf(d, id), brand: 'T-180', matched: ['id'], ...kindOf(d, id), skins: sub(path.join(d, 'skins')).map((s) => ({ id: s, name: s, preview: null, livery: null })) }; });
   if (!cars.length) throw refuse(`no car in ${game} matches ${want}`); const may = new Set(), files = new Map();
-  for (const c of cars) { const r = { kn5: path.join(c.path, bodies(c.path)[0]), skins: {} }; for (const s of c.skins) { const d = path.join(c.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.test(f) || /^ext_config\.ini$/i.test(f)).sort().map((f) => path.join(d, f)); } files.set(c.path, r);
+  for (const c of cars) { const r = { kn5: path.join(c.path, bodies(c.path)[0]), skins: {} }; for (const s of c.skins) { const d = path.join(c.path, 'skins', s.id); r.skins[s.id] = fs.readdirSync(d).filter((f) => PICT.test(f) || /^(ext_config\.ini|t180_stickers\.kn5)$/i.test(f)).sort().map((f) => path.join(d, f)); } files.set(c.path, r);
     for (const f of [r.kn5, ...Object.values(r.skins).flat(), path.join(c.path, 'extension', 'car_coordinates.lua'), path.join(c.path, 'ui', 'ui_car.json'), path.join(c.path, 'sfx', c.id + '.bank')]) may.add(f); }
   return { cars, may, files };
 }
