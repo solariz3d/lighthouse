@@ -9,7 +9,7 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L413 `list`, second pass** (`handback/p-l413-list-C_2026-12-29.md`), HUB, T-180 `c-l413-paint` 39b077d4 in `C:/consonance-scratch/c-l413`: `src/paint/parts.js`, what each piece of a car is and the thing in its part. See it: bench `world/car-parts --sheet parts`; makers' names: `--sheet trim --without body,glass`. Tests are Harmonia's: write them, say not run. Next: pieces welded into one (point 6 there).
+**Newest: L413 `things`** (`handback/p-l413-things-C_2026-12-29.md`), HUB, T-180 `c-l413-paint` 39b077d4 in `C:/consonance-scratch/c-l413`: `src/paint/parts.js`, what each piece of a car is and the thing in its part. See it: bench `world/car-parts --sheet parts`; makers' names: `--sheet trim --without body,glass`. Tests are Harmonia's: write them, say not run. Next: pieces welded into one (point 4 there).
 
 **Before it: D989 `laying`** (`handback/p-d989-laying-C_2026-12-28.md`), HUB, T-180 `c-d989-hub` 9edb53a1, same two checkouts: `src-tauri/src/mapin.rs`, `gfx.rs`, `settings/mapin.js`, `tools/world-package.cjs`. Open: never pressed in a built app, no fetch over https. Echo puts the profiles' values in. Cargo: `CARGO_TARGET_DIR=Z:/consonance/c-d989/target`. NEXT: nothing given.
 
