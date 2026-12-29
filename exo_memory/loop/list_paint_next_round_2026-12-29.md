@@ -76,3 +76,11 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 - For Paint: fast enough to follow the mouse. It bends round every edge by itself; "stop at the edge" would be a key (he has not said).
 - **The speed trap** is in the bench `in-assetto` as the act `pass`; played over a made-up game, not yet in the real one. The next visit lies ready: `C:/consonance-scratch/lib-sticker/list3.json`, two cars, 4 min planned; before it, his word that the controller is in.
 - Met on the way, not mine: the bench's own check lacks a test for `many-ways-one-visit` and `a-graphics-profile`.
+
+## The feel of a sticker
+**HIS, 03:20:** "imagine if we even made a little animation, when you place an image, or draw a graphic, it like does a top down sticker placement animation with a subtle satisfying sound, and when you remove it, it gets pulled from the top down and ripped off"
+**HIS, a minute later:** "but thats when you place it, the drawing is like a ghost, but then the real stick comes on with the animation"
+- So: under the mouse, or while drawing, a **ghost** on the body; let go, and the **real sticker** comes down over it from its top edge, with a soft sound; taken off, it is pulled from the top edge down and ripped off.
+- A try-out to feel it, with speed and sound to set: `exo_memory/research/sticker_feel_2026-12-29/index.html` (one page; the sounds are made in it, no files). Its times: on 0.46 s, off about 0.56 s and the fall.
+- How: the sheet is rolled round a line that runs from its top edge to its bottom edge. `wrap.js` gives what that needs: each corner's place on the flat sticker and on the body.
+- For Paint: work goes on at once, never waits for the move; many at once (undo, clear) are short; no motion where the player asked for less.
