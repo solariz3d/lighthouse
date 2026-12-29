@@ -2,10 +2,13 @@
 
 `handoff_lighthouse_2026-12-28-D.md` comes first: what L must fetch and apply, the map, his hub. This page is for whoever splits the work.
 
-## READ THIS FIRST: the map in the game is magenta (seen 22:10)
-- Road, rock, sand and ring have no pictures in Assetto, in the new map AND in the old one (`Z:/consonance/e-d989/visit1`; I opened the new one's picture myself). The map L got this morning and the one packed tonight are written the same way: **expect the same there, and do not let him drive it before it is mended.** Inferred for his own folder, seen in the two copies.
-- Likely, not proven when this was written: since L412 all pictures lie in one file, `pictures.kn5`, and the others borrow from it (`src/export/worldonce.js`). Oscar left "does the patch allow that" open for a look in the game (`handback/p-l412-pictures-O_2026-12-28.md`, 2). The look was never made, and the map was laid in twice.
-- Echo has the search and a small tool that puts the pictures back into the files, to run on L too. Its page: `handback/p-d989-visit-read-E_2026-12-28.md`. **No frame time of tonight counts.**
+## READ THIS FIRST: the map L got this morning has no pictures in the game, and is mended by one command
+- Road, rock, sand and ring were bright magenta in Assetto, in the new map and in the old one (seen 22:10). **Every map written since L412 has it, L's too. He does not drive it before it is mended.**
+- **Cause, proven in the game by Echo:** all pictures lay in one file, `pictures.kn5`, and with the Shaders Patch the game does not lend them to the other files. A file given its own pictures back is right, those beside it are not.
+- **The mend on L, about a minute's work of the tool and then a look:** from T-180 at or after `d44106f5`: `node tools/world-pictures.cjs <the map> --each <new empty folder>`. Lay the new folder in under the name `t180b_world_look`, the old one kept beside it, then look at ONE picture from the game before he is told it is there.
+- **On D the mended map was seen at eight stops:** road, rock, ring, monument, aqueduct, farm road, wheel, night. Fault left at 22:20: the fountains' jets are black by day; Echo was on it. Its page: `handback/p-d989-visit-read-E_2026-12-28.md`.
+- **Not known: whether it fits on L.** On D the game took 32.4 GB of memory at its most, and the card held 13.9 GB with every other program's. L has 32 GB in all. That is the first thing to find out there, and if it does not fit, the next piece.
+- Figures of the mended map on D, one pass, his settings, the game not always the window in front, so only a first reading: 213 to 320 frames a second at eight stops, the hub 281 (3.6 ms), its drive the slowest; loading 24 s. His mark is 360. The old map's figures of tonight are of a broken picture and count for nothing.
 
 ## State
 - **His order for today (08:55): "yes do 1 and 2 now, then after thats done, i will test hub and map, then after AI work".** 1 and 2 are the hub (lighter, steadier, opening every time) and the map in Assetto. D988 and D989 did them, with the misses below. **Next is his test, then the driver.** Nothing new is ordered before he has looked.
