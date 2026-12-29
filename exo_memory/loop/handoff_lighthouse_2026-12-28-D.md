@@ -2,18 +2,37 @@
 
 HIS, 22:01: "do it now, you have till 11:30 when i have to leave to work and everything has to make it to L"
 
+## FIRST: the map is PINK in Assetto, on D and surely on L too
+Seen 22:11 by the chair, Echo and me, in the game: road, rock, sand and ring are magenta, in the map of L412 and in the new one of D989. Likely cause: `pictures.kn5`, one file whose pictures all others borrow (since L412, so also the map in his game on L since 06:46). Echo proves it and makes the mend tonight. **Until a line here says MENDED: do not lay in `t180b_world_look.tar.zst`, it is the pink one.** No frame rate of tonight counts.
+
 ## L must apply
 1. Pull lighthouse and the T-180 (main 46857b8b). The app's own code: only the map's lines changed since L's last build; a rebuild can wait.
 2. **The private page** `d-to-l-private-2026-12-28`: `gh release download d-to-l-private-2026-12-28 -R solariz3d/t180-ai-driver` into an empty folder; check with `sha256sum -c --ignore-missing` against each `.sha256` on it (the sum of `w.tar.zst` is the two map pieces joined).
 3. **His hub:** with the hub closed, keep L's exe under another name, then lay `t180-track-builder-1196e67c.exe` (43f35adb…) over `t180-track-builder.exe` in `%LOCALAPPDATA%/T-180 Track Builder/`. Six songs are in it: **never on anything public.** Do not build it. Not opened on L by anybody: watch its first opening there.
-4. **The map in his game on L:** `cat t180b_world_look.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`. 7.2 GB unpacked, 3.44 GB to load down. With Assetto closed, move the present one aside and put the new one in the game's tracks; never write INTO the old folder. It arrives unpacked: `node tools/world-make.cjs --pack <folder>` in the T-180 checkout.
+4. **The map in his game on L (NOT the first archive, see FIRST; the steps are the same for the mended one):** `cat t180b_world_look.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`. 7.2 GB unpacked, 3.44 GB to load down. With Assetto closed, move the present one aside and put the new one in the game's tracks; never write INTO the old folder. It arrives unpacked: `node tools/world-make.cjs --pack <folder>` in the T-180 checkout.
 5. **Memory notes:** `memories-D-2026-12-28.tar`, all seats. Compare, take what is newer, never lay over.
 6. L keeps no leftovers: when 3 and 4 are checked, the downloads and the joined archive can go.
+7. **The branches that lay on D only** (three bundles on the same page; Harmonia's lines):
+
+In the download folder: `sha256sum -c d-only-bundles.sha256`. Then in each checkout, beside and never over; the first line must come first, the bundles lean on what GitHub has:
+
+    git fetch origin
+    git fetch <download folder>/t180-d-only-2026-12-28.bundle 'refs/heads/*:refs/remotes/d/*'
+
+The same two lines in lighthouse with `lighthouse-d-only-2026-12-28.bundle`, and in the driver's checkout with `driver-d-only-2026-12-28.bundle`. The branches then read `d/<name>`: his hub's code is `d/r-d989b-his-NEVER-PUSH` (1196e67c).
+
+**Never push from the T-180 one without the song check.** The song check's scripts are on D only, so on L: push no T-180 sha that is not on GitHub already until they are there. The 22 heads with songs, found by the song files themselves and not by name:
+c-d982-his, c-d982-songs, lib-24h, lib-24h-now, lib-hub-songs, lib-hub-tonight, lib-idle-inside, lib-lamps-glow, lib-song-the-end-NEVER-PUSH, lib-songs-and-click, o-d967-app, o-d967-wait, r-d765-next, r-d765-stand, r-d765-way, r-d765-yard, r-d960-join, r-d964-join, r-d982-his, r-d988-his-NEVER-PUSH, r-d989-his-NEVER-PUSH, r-d989b-his-NEVER-PUSH.
+Four of them (c-d982-his, lib-hub-songs, lib-hub-tonight, r-d988-his-NEVER-PUSH) do not stand on any of the shas the order names. No commit that brings a song is on any GitHub branch of the T-180.
+
+Seven heads named `detached/...` (three lighthouse, four T-180) are commits that stood in a worktree on no branch. lighthouse `main` is not in its bundle: it goes by the push.
+
+8. `lib-drivein-uncommitted.patch` (on the page): my unfinished drive-in tyres, on T-180 04bf27fc.
 
 ## Where the work stands
 - **D989, round two of the hub and the map, is landed** (`handback/p-d989-landing-R_2026-12-28.md`). The hub opens with its world 12 times of 12, the dam stays. Memory with the dam in: 8.16 GB private, the card 4.32. The bar of 4 GB is not met.
 - **He has not yet judged the new hub or driven the new map.** His word on both comes first.
-- **The visit to Assetto on D** (the map timed, bare and with the effects): RUNNING since 22:02; the result is written here before the push.
+- **The visit to Assetto on D** (the map timed, bare and with the effects): ran 22:02 to 22:11 and was called off: both maps pink, nothing measured. To be run again whole on a mended map: `handback/p-d989-visit-E_2026-12-28.md`, `p-d989-visit-read-E_2026-12-28.md`.
 - **After his look:** the talk about the AI drivers (his order of 08:55): `third_place/plan_driver_among_others_2026-12-28.md`, `loop/plan_our_driver_2026-12-27.md`. No order before his GO.
 - **The smoke for the intro:** second film on his page; waits for his word on full or slow, and thicker or not. Its scene, scripts and sound are in `d-smoke-2026-12-28.tar.gz`; the simulated smoke itself stays on D (4.3 GB). The large run is D's.
 - The drawn intro is set aside at his word; `lib-ink` is kept, in no build.
