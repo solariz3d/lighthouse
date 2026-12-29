@@ -30,7 +30,7 @@ Look at the tips before you join. A red node is left out and named; the hub does
 2. **The map's code onto main, switched off** in a map written anew, until he has seen the pictures. Look that it is off.
 3. **Nothing goes into his game.** The new map lies ready in the folder Echo names, sums checked; he gets the pictures today left, new right.
 4. **Tests of what changed, once.** No full suite: this is no release.
-5. **Pushed, both mains,** after the credential scan and `node push-check.cjs <checkout> <sha>`; in lighthouse the film project's name looked for first; the librarian's and the chair's waiting commits go with it.
+5. **Pushed, both mains,** after the credential scan and `node Z:/consonance/d-to-l-1228/push-check.cjs <checkout> <sha>`; in lighthouse the film project's name looked for first; the librarian's and the chair's waiting commits go with it.
    **Never:** anything on fb68932f, 028f7e0a, 121104df, 5c7e0c68, d306fc84, bd640809, c7be659a, 9ca85406, b5dfdf5c, 53f06e71, f2b3dc59, 1196e67c (his songs), nor `backup/pre-redact-73e1429`.
 6. `call_librarian`.
 **For him, one line each:** the card before and now at the five places; is anything different in the picture; as fast as before or not; how large the map is; the hub dragged to the other screen; what is not met.
