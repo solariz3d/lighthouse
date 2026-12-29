@@ -41,7 +41,7 @@ function planOf(parts, limit) {
     `the whole visit: ${min(t.least)} and the ${t.loads} loadings, which nobody has timed yet; at the very most ${min(t.most)}` + (t.most > limit ? `: MORE THAN THE ${min(limit)} THE VISIT MAY TAKE, it would be refused` : '')];
 }
 /** how a part went, in one word for the table */
-const STATE = { whole: 'gone through', hang: 'hung', closed: 'crashed', byhand: 'closed by hand', stopped: 'too slow', late: 'out of time', quick: 'ended at once', off: 'called off' };
+const STATE = { whole: 'gone through', hang: 'hung', closed: 'crashed', byhand: 'closed by hand', stopped: 'too slow', late: 'out of time', quick: 'ended at once', off: 'called off', full: 'closed: too little memory left' };
 
 /** goes through the parts. `one(spec, folder, more)` is a single visit: { r, ok, telling }. After each part the sheet is written anew, so a visit that is stopped leaves what it had */
 async function runList({ parts, limit, out, sheet, log, one, now = Date.now }) {

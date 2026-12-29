@@ -11,6 +11,7 @@
     "a track in the game at night, or at any hour",
     "does a painted skin look in the game as in the hub, without laying it into his cars",
     "how long will a visit to the game take",
+    "how much of the graphics card and of the memory does the game itself take with a track, stop by stop",
     "what does each graphics setting or effect of the Shaders Patch cost, one at a time"
   ],
   "inputs": {
@@ -43,10 +44,11 @@
     "visit-limit": { "what": "minutes for a whole list, at most 85, for a hold on the machine lapses after 90. A list that could take longer with every limit reached is refused", "default": "60" },
     "tries": { "what": "how often a folder is opened at most when the game ends by itself within seconds. 1: one opening and never a second", "default": "3" },
     "stop-file": { "what": "a file that is the way to say no: if it is there, nothing is opened; if it comes while the game is open, the game is closed, all is put back, and the rest of a list is not opened" },
+    "least-free": { "what": "GB of memory that must stay free, and that Windows must still be able to promise: below it the game is closed and all is put back. 0: not watched", "default": "0" },
     "sheet": { "what": "the name of the page a list's results go on", "default": "sheet" },
     "steam": { "what": "no: do not ask that Steam is running (a pretend game needs none)", "default": "yes", "values": ["yes", "no"] }
   },
-  "out": "visit.txt: seconds to load, the most memory, the hour the game had, a line a stop (frames a second; mean, 95th, 99th and worst ms; what the game says the processor and the card took; the picture), the car's trembling, the telling lines of the game's and the patch's logs, and whether every file is back. Beside it visit.json and pictures. The copies of what was kept stay in the visit's own folder. Of a list: the sheet, a page (a table with a row a part, and every picture with its figures), visit.json, and a folder a part with its own visit.txt and pictures; written anew after each part.",
+  "out": "visit.txt: seconds to load, the most memory (claimed, in use, the game's own share of the card, the whole card's), the game's own at each stop, the hour the game had, a line a stop (frames a second; mean, 95th, 99th and worst ms; what the game says the processor and the card took; the picture), the car's trembling, the telling lines of the game's and the patch's logs, and whether every file is back. Beside it visit.json and pictures. The copies of what was kept stay in the visit's own folder. Of a list: the sheet, a page (a table with a row a part, and every picture with its figures), visit.json, and a folder a part with its own visit.txt and pictures; written anew after each part.",
   "reset": "Nothing is kept in the station. The visit puts every file back itself; if it is stopped, its guard does; and --put-back yes does it by hand. It refuses while an earlier one is not put back.",
   "notes": [
     "It takes the screen while the game is open, so the person at it is told first. It refuses while a game, Content Manager or the builder is open, on a locked screen, or without Steam.",
@@ -69,6 +71,7 @@
     { "id": "a-graphics-profile", "what": "one map under a graphics profile, and each effect put on and off within one opening", "set": { "list": "visit.json" }, "job": "p-d989-visit-E_2026-12-28.md" },
     { "id": "a-drive-by", "what": "a car sent past a camera at speed, and one going along with it, a row of pictures each: does anything on it flicker", "set": { "list": "visit.json" }, "job": "list_paint_next_round_2026-12-29.md" },
     { "id": "a-filmed-lap", "what": "the game's own driver on a driving line, filmed out of the replay by a camera that goes along and one beside the road", "set": { "list": "visit.json" }, "job": "list_paint_next_round_2026-12-29.md" },
+    { "id": "weighed-in-parts", "what": "a map in parts, one opening each, what each takes of the card and of memory; closed when the machine runs short", "set": { "list": "visit.json", "least-free": "2" }, "job": "packet_l414_weigh_2026-12-29.md" },
     { "id": "the-plan", "what": "how long a list takes, and what is wrong with it, with nothing touched", "set": { "list": "visit.json", "open": "plan" }, "job": "p-d906-visit-P_2026-12-26.md" }
   ]
 }
