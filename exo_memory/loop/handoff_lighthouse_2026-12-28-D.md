@@ -3,12 +3,12 @@
 HIS, 22:01: "do it now, you have till 11:30 when i have to leave to work and everything has to make it to L"
 
 ## FIRST: the map in his game on L is PINK; the mended one is on the private page
-Since L412 one file, `pictures.kn5`, carried the pictures of all others, and the game does not lend them: road, rock, sand and ring magenta, on D seen in the game 22:11, on L surely the same since 06:46. MENDED by Echo, on T-180 main (d44106f5 each file its own pictures, d1de2dff the fountain jets by day) and seen right in the game on D at eight stops. **Lay in `map_mended.tar.zst.*`. The older `t180b_world_look.tar.zst.*` on the page is the pink one: do not load it down.**
+Since L412 one file, `pictures.kn5`, carried the pictures of all others, and the game does not lend them: road, rock, sand and ring magenta, on D seen in the game 22:11, on L surely the same since 06:46. MENDED by Echo, on T-180 main (d44106f5 each file its own pictures, d1de2dff the fountain jets by day) and seen right in the game on D at eight stops. **Lay in `map_mended.tar.zst.*`. The pink one is off the page.**
 **Memory: with this map the game took 32.4 GB on D** (and the card 13.9 GB with every other program's). L has 32 GB of memory in all: whether it runs there is NOT known. First opening on L: nothing else open, and be ready for it to fail. If it does, that is the next inquiry's first piece, not a night's fight.
 
 ## L must apply
 1. Pull lighthouse and the T-180 (main d1de2dff: D989 with the mend of the map). The app's own code: only the map's lines changed since L's last build; a rebuild can wait.
-2. **The private page** `d-to-l-private-2026-12-28`: `gh release download d-to-l-private-2026-12-28 -R solariz3d/t180-ai-driver` into an empty folder; check with `sha256sum -c --ignore-missing` against each `.sha256` on it (the sum of `w.tar.zst` is the two map pieces joined).
+2. **The private page** `d-to-l-private-2026-12-28`: `gh release download d-to-l-private-2026-12-28 -R solariz3d/t180-ai-driver` into an empty folder; check with `sha256sum -c --ignore-missing` against each `.sha256` on it (`d-to-l-2026-12-28.sha256` still names three files of the pink map: skipped, they are gone).
 3. **His hub:** with the hub closed, keep L's exe under another name, then lay `t180-track-builder-1196e67c.exe` (43f35adb…) over `t180-track-builder.exe` in `%LOCALAPPDATA%/T-180 Track Builder/`. Six songs are in it: **never on anything public.** Do not build it. Not opened on L by anybody: watch its first opening there.
 4. **The map in his game on L:** the pieces `map_mended.tar.zst.00` and on, sums in `map-mended.sha256`. In Git Bash: `cat map_mended.tar.zst.0? > w.tar.zst`, then `/c/Windows/System32/tar.exe -xf w.tar.zst`: 123 files, one folder `t180b_world_look`, 8.2 GB. With Assetto closed, move the present one aside (never write INTO it) and put this one in the game's tracks, then `node tools/world-make.cjs --pack <folder>` in the T-180 checkout. Open it once and LOOK before telling him it is right.
 5. **Memory notes:** `memories-D-2026-12-28.tar`, all seats. Compare, take what is newer, never lay over.
@@ -28,6 +28,7 @@ Four of them (c-d982-his, lib-hub-songs, lib-hub-tonight, r-d988-his-NEVER-PUSH)
 
 Seven heads named `detached/...` (three lighthouse, four T-180) are commits that stood in a worktree on no branch. lighthouse `main` is not in its bundle: it goes by the push.
 
+9. `driver-centrifuge-B4.tar.zst` (on the page, sum in `d-to-l-4.sha256`): the new car's Centrifuge record the driver plan starts from; the other runs (11 GB) stay on D.
 8. `lib-drivein-uncommitted.patch` (on the page): my unfinished drive-in tyres, on T-180 04bf27fc.
 
 ## Where the work stands
@@ -35,7 +36,7 @@ Seven heads named `detached/...` (three lighthouse, four T-180) are commits that
 - **He has not yet judged the new hub or driven the new map.** His word on both comes first.
 - **The visit to Assetto on D** (the map timed, bare and with the effects): ran 22:02 to 22:11 and was called off: both maps pink, no frame rate counts. **Run on the mended map 22:53 to 23:08, whole:** hub 262 frames with his settings, 201 with Full; worst 140, the monument by night with Full. The goal of 300 is not met; figures in `loop/goal_frame_rates.md`. STILL OWED, on D: the sweep of single effects. How it is read: `handback/p-d989-visit-E_2026-12-28.md`, `p-d989-visit-read-E_2026-12-28.md`.
 - **After his look:** the talk about the AI drivers (his order of 08:55): `third_place/plan_driver_among_others_2026-12-28.md`, `loop/plan_our_driver_2026-12-27.md`. No order before his GO.
-- **The smoke for the intro:** second film on his page; waits for his word on full or slow, and thicker or not. Its scene, scripts and sound are in `d-smoke-2026-12-28.tar.gz`; the simulated smoke itself stays on D (4.3 GB). The large run is D's.
+- **FIRST PIECE ON L, HIS, 23:12, on opening the new hub: "WAit what isnt the newest intro in it also", "didnt u finish it".** The smoke film is made and was never put into the hub; the hub 1196e67c still opens with the old intro. So: the film with its sound into the hub, in place of the old intro (`app/home/intro/`, `app/home/opening.js`), the hub behind it when loaded, one press skips it; built on `d/r-d989b-his-NEVER-PUSH` for him. Both cuts are in the smoke pack: `page/the_smoke_2.mp4` (full speed) and `page/the_smoke_2_slow.mp4`. Mine: full speed goes in, unless he says slow; thicker or not can come later, with the large run on D. Its scene, scripts and sound are in `d-smoke-2026-12-28.tar.gz`; the simulated smoke itself stays on D (4.3 GB). The large run is D's.
 - The drawn intro is set aside at his word; `lib-ink` is kept, in no build.
 - **Owed:** the flight along a road (does fetching roadsides make a frame long; tried once, no answer); two small reds of Echo's (`OWED.md`); his yes for the empty `G:/t180-laying-d989`.
 - **On an owed visit to the game** (his, 22:01): it runs when nobody is home, after telling him, with no yes awaited; we start Steam ourselves. Only a locked screen stops it, and **Windows locks D by itself**: last key 22:01, the screen went dark after the game closed, locked 22:27 (inferred from the times and `DelayLockInterval` 0). So the screen must be kept awake from his leaving until the game opens; the bench does not do that yet: first piece of the next visit.
