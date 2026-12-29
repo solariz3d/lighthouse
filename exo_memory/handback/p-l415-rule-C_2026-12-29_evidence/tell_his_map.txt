@@ -1,0 +1,98 @@
+COMES AND GOES: 87 files of 93, 5142 MB of points of 5216 MB
+   land_0.kn5                     257 MB  3 materials
+   land_1.kn5                     183 MB  3 materials
+   land_2.kn5                     278 MB  3 materials
+   land_3.kn5                     221 MB  3 materials
+   land_4.kn5                     224 MB  3 materials
+   land_5.kn5                     263 MB  3 materials
+   land_6.kn5                     170 MB  3 materials
+   land_7.kn5                     127 MB  3 materials
+   roads.kn5                      109 MB  21 materials
+   roadside_stone.kn5               9 MB  2 materials
+   roadside_concrete.kn5            6 MB  1 materials
+   roadside_steel.kn5              73 MB  1 materials
+   roadside_lens.kn5                0 MB  1 materials
+   roadside_sheet.kn5              11 MB  1 materials
+   roadside_land.kn5              520 MB  1 materials
+   roadside_net.kn5                 3 MB  1 materials
+   hub.kn5                        365 MB  11 materials
+   ring.kn5                        11 MB  7 materials
+   place_protos.kn5                50 MB  8 materials
+   place_dam.kn5                   76 MB  19 materials
+   place_farms.kn5                116 MB  19 materials
+   place_solartower.kn5            30 MB  15 materials
+   place_grandstand.kn5            51 MB  15 materials
+   place_cliffs.kn5                41 MB  15 materials
+   place_solarfarm.kn5            160 MB  20 materials
+   place_lines.kn5                 60 MB  15 materials
+   place_nuclear.kn5               97 MB  20 materials
+   place_cave.kn5                  65 MB  14 materials
+   place_base.kn5                  19 MB  19 materials
+   place_hidden.kn5                 7 MB  19 materials
+   place_town_streets.kn5          13 MB  80 materials
+   place_lookout.kn5                1 MB  4 materials
+   place_goose_gate.kn5             2 MB  11 materials
+   place_goose_boat.kn5             3 MB  12 materials
+   place_goose_plane.kn5            1 MB  9 materials
+   place_loop_bridge.kn5            1 MB  4 materials
+   place_circuit_pits.kn5          25 MB  19 materials
+   place_circuit.kn5               27 MB  8 materials
+   place_circuit_bridge.kn5         1 MB  4 materials
+   place_circuit_needle.kn5         1 MB  5 materials
+   place_circuit_view.kn5           3 MB  10 materials
+   place_drift.kn5                  9 MB  6 materials
+   place_drift_hall.kn5             8 MB  3 materials
+   place_drift_paddock.kn5          2 MB  10 materials
+   place_garden.kn5                19 MB  16 materials
+   place_old_race.kn5               3 MB  12 materials
+   place_cinema.kn5                 4 MB  12 materials
+   place_sand_sofa.kn5              0 MB  8 materials
+   place_sand_letterbox.kn5         0 MB  7 materials
+   place_sand_tree.kn5              1 MB  5 materials
+   place_sand_fence.kn5             1 MB  5 materials
+   place_sand_phone.kn5             0 MB  8 materials
+   place_ears.kn5                   6 MB  11 materials
+   place_listening.kn5              0 MB  7 materials
+   place_dishes.kn5                 3 MB  15 materials
+   place_old_planes.kn5             4 MB  15 materials
+   place_cable_ferry.kn5            2 MB  15 materials
+   place_north_arch.kn5             1 MB  5 materials
+   place_north_pool.kn5             6 MB  12 materials
+   place_mine.kn5                   8 MB  16 materials
+   place_breakers.kn5              12 MB  13 materials
+   place_round_terraces.kn5        37 MB  9 materials
+   place_round_vaults.kn5           6 MB  8 materials
+   place_first_line.kn5             1 MB  8 materials
+   place_pendulum.kn5               7 MB  8 materials
+   place_well.kn5                 378 MB  60 materials
+   place_rim_notch.kn5              4 MB  5 materials
+   place_rim_gap.kn5                4 MB  5 materials
+   place_gaswest.kn5               19 MB  19 materials
+   place_gastown.kn5               12 MB  18 materials
+   place_gaseast.kn5               16 MB  15 materials
+   place_motel.kn5                 21 MB  22 materials
+   place_visitors.kn5               7 MB  17 materials
+   place_store_north.kn5            7 MB  14 materials
+   place_store_south.kn5           11 MB  14 materials
+   place_store_east.kn5             7 MB  14 materials
+   place_store_west.kn5            10 MB  14 materials
+   marks.kn5                       10 MB  3 materials
+   wild_creosote.kn5               11 MB  1 materials
+   wild_bursage.kn5                38 MB  1 materials
+   wild_grass.kn5                   2 MB  1 materials
+   wild_joshua.kn5                  5 MB  1 materials
+   wild_stone.kn5                   8 MB  1 materials
+   wild_pebble.kn5                  9 MB  1 materials
+   rock_and_water.kn5              15 MB  5 materials
+   made.kn5                       724 MB  24 materials
+   fx_wires.kn5                     3 MB  1 materials
+STAYS: 6 files, 74 MB of points
+   ground.kn5                       0 MB  what is hit lies in it: 1ROAD_ROADS_0
+   fx_water.kn5                     4 MB  it asks to be drawn last, and the order between streamed and not is not kept: fx_lace   (NOT SETTLED by the files: try it in the game)
+   fx_air.kn5                       1 MB  fx.lua finds a thing in it: FX_TURN_0
+   fx_moving.kn5                    0 MB  fx.lua finds a thing in it: FX_MOVE_0
+   fx_cars.kn5                      2 MB  hall_cars.lua finds a thing in it: FX_CAR_0
+   fx_lit.kn5                      66 MB  lit.lua finds a thing in it: FX_LIT_0_0_0
+said once more of what is worn, since a name does not reach a streamed mesh: DISABLE_FAR_PLANE_CLIPPING = 1 (24 materials)
+MATERIALS: 925 counted file by file, 209 by name; the patch's makers advise 1000 at most
+OF THOSE 8 WHOLE, OF THE OTHERS ONLY THE NEAR PIECES, gone by 800 m: 4048 MB of points in 78 files come and go (1722 MB of them whole files), by 1347 names (26987 letters); the other 1168 MB stay
