@@ -61,6 +61,7 @@
     "pictures": { "what": "yes: a picture of each side at each view of beside, in the results", "values": ["yes", "no"], "default": "no" },
     "holds": { "what": "yes: what the hub holds as it is met: memory by process, every few seconds, on the machine and on the card; whose each shape and picture is (a car, a place far or near, the hub); and how many frames of the first 60 s kept the screen's step, with what ran in the longest. Three openings: an empty browser folder, the same again, grey boxes for cars", "values": ["yes", "no"], "default": "no" },
     "holds-seconds": { "what": "how long each of the three is watched after the hub is shown, s, with commas; 0 leaves one out. The second long enough for the idle cameras to bring near versions in", "default": "60,330,60" },
+    "holds-begun-by": { "what": "with holds: a checkout that opens each browser folder first, twice, for the first of the three times, at the same address; so the checkout under test meets what that one left on the disk. Left out: an empty folder", "default": "" },
     "holds-turn": { "what": "with holds: s between two changes of car, once round the ring from when the hub is shown; 0 leaves the hub alone. For the reflections, which are told with every opening; its frames are not those of a hub left alone", "default": "0" },
     "holds-every": { "what": "s between two readings of the memory", "default": "4" },
     "holds-step": { "what": "the screen's own step, ms", "default": "2.77" },

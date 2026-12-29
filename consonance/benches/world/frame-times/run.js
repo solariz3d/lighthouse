@@ -116,6 +116,7 @@ async function timed({ inputs, out, log }, ends) {
   if (inputs.holds === 'yes') {   // exit 1 on a fault of the page
     if (!/^\d+,\d+,\d+$/.test(inputs['holds-seconds']) || !/^[1-9]$/.test(inputs['holds-again']) || !(Number(inputs['holds-screen']) >= 0) || !(Number(inputs['holds-held']) >= 0) || !(Number(inputs['holds-every']) >= 1) || !(Number(inputs['holds-step']) > 0)) throw T.refuse('holds-seconds is three numbers with commas, holds-again 1 to 9; holds-every, holds-step, holds-screen and holds-held are numbers');
     if (strict) { await quiet(log, 5); if (running().length) throw T.refuse('his game or hub was opened: stopped'); }
+    if (inputs['holds-begun-by'] && !fs.existsSync(path.join(inputs['holds-begun-by'], 'app/home/world/world.js'))) throw T.refuse('holds-begun-by is the folder of a checkout of the hub');
     return holds(roots, { openHub, inputs, out, log });
   }
   if (inputs.trace === 'yes') {   // the first minute as it is met: the stops named from the browser's own trace, and what a middle frame takes on each thread. Exit 1 on a fault of the page, or a trace that lost events
