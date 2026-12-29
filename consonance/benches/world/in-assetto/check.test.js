@@ -27,6 +27,11 @@ test('a-drive-by: a part with a car sent past and one ridden along with is gone 
   stops(by); const r = await go(m, 'whole', it()); assert.strictEqual(r.exit, 0, r.said); allBack(m);
   stops({ ...by, speed: 0 }); const bad = await go(m, 'whole', { ...it(), open: 'plan' }).catch((e) => ({ said: e.message })); assert.match(bad.said, /a pass has a speed/);
 });
+test('after-a-leap: a part leapt to and one gone along with pictures is gone through, and a leap without a place is refused', async () => {
+  const m = world(), stops = (l) => fs.writeFileSync(path.join(m.top, 'stops.json'), JSON.stringify(l)), it = () => listOf(m, [{ name: 'a', track: 't180b_a' }]), pad = { name: 'pad', eye: [5, 1, 0], look: [0, 0, 0] };
+  stops([pad, { ...pad, name: 'there', eye: [900, 1, 0], jump: 1 }, { name: 'way', way: [[0, 1, 0], [100, 1, 0]], speed: 100, ahead: 20, seen: 50 }]); const r = await go(m, 'whole', it()); assert.strictEqual(r.exit, 0, r.said); allBack(m);
+  stops([{ name: 'pad', jump: 1 }]); const bad = await go(m, 'whole', { ...it(), open: 'plan' }).catch((e) => ({ said: e.message })); assert.match(bad.said, /jump is seconds/);
+});
 test('a-filmed-lap: a part with a driven lap is gone through, and one whose take runs past the drive is refused', async () => {
   const m = world(), lap = (at) => fs.writeFileSync(path.join(m.top, 'stops.json'), JSON.stringify([{ name: 'pad', acts: [{ ai: 'lap', from: 0, seconds: 2, fps: 10, film: [{ at, seconds: 1, ride: [2, 1, 0] }] }] }])), it = () => listOf(m, [{ name: 'a', track: 't180b_a' }]);
   lap(0); const r = await go(m, 'whole', it()); assert.strictEqual(r.exit, 0, r.said); allBack(m); lap(5); const bad = await go(m, 'whole', { ...it(), open: 'plan' }).catch((e) => ({ said: e.message })); assert.match(bad.said, /within the drive/);
