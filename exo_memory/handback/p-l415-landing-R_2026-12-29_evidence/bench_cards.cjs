@@ -1,0 +1,1 @@
+const B=require(process.argv[2]+'/consonance/benches/bench.js');const c=B.readCards();const bad=c.map(x=>[x.name,B.problems(x,x.dir)]).filter(([,p])=>p.length);console.log(process.argv[2],c.length,'cards;',bad.length,'bad');for(const [n,p] of bad)console.log('  ',n,JSON.stringify(p));

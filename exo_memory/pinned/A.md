@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-29 04:4x, L, at L414 panel's hand-on)
+# A's carry (written 2026-12-29 06:3x, L, at L415 visit's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`.
 
@@ -13,7 +13,11 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Nothing waits for his game or his hub but a frame-time figure and an install (his, 12-26).
 - New source file: its `MAP.md` row in the same branch. Verdict line bare. No `python`. Copy figures from the output. No bare `cat >` : it waits for ever.
 
+- **The lock before EVERY command, a grep too** (12-29: four commands inside Echo's timing hold). Waiting: a sleeping loop on the hold file, in the background.
+- **A command that is printed for another to copy is read as printed:** mine lacked a space.
+
 ## Live threads (`…` is `exo_memory/handback`)
+- **L415 visit, ASSETTO, 12-29, handed on:** `…/p-l415-visit-A_2026-12-29.md`, records `a-l415-rec` (bench 32f344b00). If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. The leap ran in the real game and found what comes late; its figures do NOT find thin or far rock of like colour. The desktop's visit of four maps waits for his word.
 - **L414 panel, HUB, 12-29, handed on:** `…/p-l414-panel-A_2026-12-29.md`, T-180 `a-l414-paint` 3c7b65b1. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Open: a saved skin with graphics, the second car, 900x600: Harmonia's film. A long stroke is two rows.
 - **D989 memory, HUB, handed on:** `…/p-d989-memory-A_2026-12-28.md`, `a-d989-hub` 99585189. Next by size: the unread colour layer of the places' shadows (52 MB); 2.6 GB of the card's process nobody has told apart.
 - **D989 gamehall, ASSETTO, handed on:** `…/p-d989-gamehall-A_2026-12-28.md`, `a-d989-hall` 47b5e6b4. The cars' script has not run in the game.

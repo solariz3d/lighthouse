@@ -2,7 +2,7 @@
 /* visit.js: one visit to the game, from "is anything open" to "every file is back". All of it is written down in the visit's own folder as it goes (state.json, visit.log),
  * so that another process (guard.js) or another day (put-back) can end what this one began. */
 const fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
-const { keep, putBack, letGo, walk, writtenSince } = require('./keep.js');
+const { patiently, keep, putBack, letGo, walk, writtenSince } = require('./keep.js');
 const G = require('./game.js'), APP = require('./app.js'), { memoryOf } = require('./memory.js'), { loadOf, between } = require('./load.js');
 const refuse = (m) => Object.assign(new Error('refused: ' + m), { refused: true });
 /** nothing may be opened at all now, whatever the folder: the next one of a list is not tried either */
@@ -10,7 +10,7 @@ const refuseAll = (m) => Object.assign(refuse(m), { all: true });
 const STATE = 'state.json', MARK = '.visit.json', ROOM = 5e9;
 
 const readState = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, STATE), 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
-const setState = (dir, more) => { const s = { ...readState(dir), ...more }, f = path.join(dir, STATE); fs.writeFileSync(f + '.part', JSON.stringify(s, null, 1)); fs.renameSync(f + '.part', f); return s; };
+const setState = (dir, more) => { const s = { ...readState(dir), ...more }, f = path.join(dir, STATE); patiently(() => { fs.writeFileSync(f + '.part', JSON.stringify(s, null, 1)); fs.renameSync(f + '.part', f); }); return s; };
 const note = (dir, text, log) => { fs.appendFileSync(path.join(dir, 'visit.log'), new Date().toISOString() + ' ' + text + '\n'); if (log) log(text); };
 
 /** what a run of the game may touch. His setups, replays and pictures are only looked at from outside, never read */

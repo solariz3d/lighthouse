@@ -2,7 +2,7 @@
 /* in-assetto: a track folder is opened once in Assetto Corsa, looked at from the stops of a list, timed, and everything is put back; or a list of folders, one after the other (list.js). visit.js says how one goes. */
 const fs = require('fs'), path = require('path'), os = require('os');
 const scratch = require('../../../tools/scratch.js');
-const { NAMED } = require('./game.js'), V = require('./visit.js'), { linesOf, tellingLines } = require('./sheet.js'), L = require('./list.js');
+const { NAMED } = require('./game.js'), V = require('./visit.js'), { linesOf, tellingLines } = require('./sheet.js'), SEEN = require('./seen.js'), L = require('./list.js');
 const number = (v, what, lo, hi) => { const x = Number(v); if (!(x >= lo && x <= hi)) throw V.refuse(`${what} is a number from ${lo} to ${hi}; got ${v}`); return x; };
 const yes = (v, what) => { if (v !== 'yes' && v !== 'no') throw V.refuse(what + ' is yes or no'); return v === 'yes'; };
 const programOf = (v) => { if (!NAMED.test(v)) throw V.refuse('program is a bare name that ends in .exe; got ' + v); return v; };
@@ -28,6 +28,7 @@ function stopsOf(file) {
   for (const s of list) if (s.set) { const ok = (x) => /^(extra_fx|graphics_adjustments|lighting_fx|reflections_fx|smart_shadows|weather_fx)$/.test(x.module || '') && /^[A-Z0-9_]{1,60}$/.test(x.section || '') && /^[A-Z0-9_]{1,60}$/.test(x.key || '') && /^[\w.,+-]{1,60}$/.test(String(x.value ?? '')); if (!Array.isArray(s.set) || !s.set.length || !s.set.every(ok)) throw V.refuse(s.name + ': set is a list of { module, section, key, value }, of the patch\'s graphics modules'); }
   { const b = list.findIndex((s) => s.bare); if (b >= 0 && list.slice(b + 1).some((s) => !s.bare)) throw V.refuse(list[b].name + ': bare is not given back, so nothing else comes after it'); }
   for (const s of list) { if (s.hour !== undefined && !['noon', 'night'].includes(s.hour)) throw V.refuse(s.name + ': hour is noon or night; without it the stop is for both'); if (s.again !== undefined && !(s.again > 0 && s.again <= 60)) throw V.refuse(s.name + ': again is seconds to a second picture, 60 at most'); if (list.some((o) => o.name === s.name + '-again')) throw V.refuse(s.name + '-again is the name of its second picture'); }
+  for (const s of list) { if (s.jump !== undefined && !(s.jump >= 1 && s.jump <= 20 && s.eye && !s.way && !s.car && !s.acts)) throw V.refuse(s.name + ': jump is seconds, 1 to 20, for a stop with eye and look, and no way, car or acts'); if (s.seen !== undefined && !(s.way && s.seen >= 20 && s.seen <= 5000)) throw V.refuse(s.name + ': seen is metres from one picture to the next, 20 at least, for a stop with a way'); if (s.still !== undefined && !(s.seen && s.still > 0 && s.still <= 20)) throw V.refuse(s.name + ': still is seconds, 20 at most, for a way with seen'); if ((s.jump || s.seen) && list.some((o) => o !== s && o.name.startsWith(s.name + '-') && /^-(jump|seen|still)-\d+$/.test(o.name.slice(s.name.length)))) throw V.refuse(s.name + ': another stop has the name of one of its pictures'); }
   return list;
 }
 /** the stops that belong to an hour: one that says noon is not gone to by night */
@@ -51,7 +52,7 @@ async function run({ inputs: i, out, log }) {
   else if (i.open === 'plan') throw V.refuse('open plan is for a list');
   const place = { game: i.game || findGame(), exe: programOf(i.program), docs: i.documents || path.join(os.homedir(), 'Documents', 'Assetto Corsa'), visits, open: i.open === 'yes', keepTrack: yes(i['keep-track'], 'keep-track'), steam: yes(i.steam, 'steam'), tries: number(i.tries, 'tries', 1, 3), stopFile: i['stop-file'] ? path.resolve(i['stop-file']) : null, leastFree: number(i['least-free'] ?? 0, 'least-free', 0, 100000), log };
   const one = async (spec, folder, more = {}) => {
-    const r = await V.visit({ ...spec, ...place, ...more }), logs = {}; for (const f of ['errors.txt', 'custom_shaders_patch.log', 'log.txt']) { const p = path.join(r.dir, 'logs', f); if (fs.existsSync(p)) logs[f] = fs.readFileSync(p, 'latin1'); }
+    const r = await V.visit({ ...spec, ...place, ...more }), logs = {}; await SEEN.look(r.runs[r.runs.length - 1]?.tour, path.join(r.dir, 'out'), log); for (const f of ['errors.txt', 'custom_shaders_patch.log', 'log.txt']) { const p = path.join(r.dir, 'logs', f); if (fs.existsSync(p)) logs[f] = fs.readFileSync(p, 'latin1'); }
     const text = linesOf(r, logs).join('\n'); log('\n' + text); fs.writeFileSync(path.join(folder, 'visit.txt'), text + '\n'); fs.writeFileSync(path.join(folder, 'visit.json'), JSON.stringify(r, null, 1)); fs.cpSync(path.join(r.dir, 'out'), path.join(folder, 'pictures'), { recursive: true, force: true });
     log('kept by the visit: ' + r.dir); const last = r.runs[r.runs.length - 1]; return { r, ok: r.back.ok && !r.back.strays.length && (!last || last.how === 'whole'), telling: Object.entries(logs).flatMap(([f, t]) => tellingLines(t, r.track, 12).map((x) => f + ': ' + x)) };
   };

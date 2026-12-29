@@ -2,14 +2,16 @@
 
 **How to work here**
 - Heavy runs: only through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. On 12-28 four of mine past the line choked his laptop. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
-- Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing.
+- Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing. Write it as `--status >/dev/null && <run>`: on 12-29 I printed it and ran on, inside Echo's timing.
 - The app stops waiting background runs when memory is short: write scripts that take up where they stopped.
 - A wrapper must hand back the exit code.
 - Edit CRLF files by a node script that counts its matches. A syntax check does not see a name never imported.
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L414 `feel`** (`handback/p-l414-feel-C_2026-12-29.md`), HUB, `c-l414-paint` 00bd7c4c, records `c-l414-rec`: `app/home/world/stickerroll.js` (the sums), `stickerfeel.js`, `stickershade.js`, `sound/hand.js` `stick`. Four mends nobody has seen: the shadow of a lying graphic, layers in the air, a long word, nine at once. A "just do it" piece gets two runs, a third with `--bug`, then none: aim the first film at what he complained of, at full size. Run it again: `c-l414-out/go3.sh <name> <cars> 3 more`. NEXT: nothing given.
+**Newest: L415 `rule`** (`handback/p-l415-rule-C_2026-12-29.md`), ASSETTO, T-180 `c-l415-map` 54dfd0ca in `C:/consonance-scratch/c-l415`, records `c-l405-rec` (branch `c-l415-rec`): `src/export/worldstream.js`, `tools/world-stream.cjs` (`--tell`, `--out`, `--lay`, `--reach`), `world-make.cjs --near <m>` (off). Only pieces gone by 800 m stream: streamed far versions vanish past 1 km. Open for D, first: do `kn5_land_*.bin` appear in the cache (the land has never been seen to come and go); second: does the land whole stand with its material line, then all files can. By the sums it is 8 GB now and 5.6 with that. NEXT: nothing given.
+
+**Before it: L414 `feel`** (`handback/p-l414-feel-C_2026-12-29.md`), HUB, `c-l414-paint` 00bd7c4c, records `c-l414-rec`: `app/home/world/stickerroll.js` (the sums), `stickerfeel.js`, `stickershade.js`, `sound/hand.js` `stick`. Four mends nobody has seen: the shadow of a lying graphic, layers in the air, a long word, nine at once. A "just do it" piece gets two runs, a third with `--bug`, then none: aim the first film at what he complained of, at full size. Run it again: `c-l414-out/go3.sh <name> <cars> 3 more`. NEXT: nothing given.
 
 **Before it: L414 `car`** (`handback/p-l414-car-C_2026-12-29.md`), HUB, T-180 `c-l414-paint` 499973ed in `C:/consonance-scratch/c-l414`, records `c-l405-rec` (branch `c-l414-rec`): `src/paint/wrap.js`, `shapes.js`, `sticker.js`, `app/home/world/laying.js`, `carstickers.js`, `painteye.js`. Your own `MAP.md` rows go in the branch before hand_on (red once for it), away from a line others edit. A piece "check it" gets 2 hub runs, a third with `--bug`; no test runs. Put all looks into one script (`c-l414-out/look.js`, `go2.sh`).
 
