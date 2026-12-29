@@ -1,16 +1,17 @@
 {
-  "use_when": "What does each part in Paint really hold, on every car, and where does one hold things that do not belong together? Cars are only read.",
+  "use_when": "What is each piece of a car in Paint, on every car: which part does it belong to, and is a part what its word says? As a list, and as one sheet with every part in its own colour. Cars are only read.",
   "words": [
     "steering wheel and wheels are one part",
     "which pieces of a car share a picture or a material",
     "parts of a car by name, for painting",
-    "two parts of a car with the same name",
-    "what of a car cannot be painted",
+    "a sheet of all cars, each part in its own colour",
+    "what would a click on the car take",
+    "what is this piece of the car called",
     "check every car's parts at once"
   ],
   "inputs": {
     "checkout": {
-      "what": "the builder's checkout whose car reader and Paint are used",
+      "what": "the builder's checkout whose car reader and list of parts (src/paint/parts.js) are used",
       "required": true,
       "like": "my_checkout"
     },
@@ -24,29 +25,40 @@
       "default": ""
     },
     "show": {
-      "what": "mixed: only parts that hold more than one kind of thing; all: every part with its pieces",
-      "default": "mixed",
+      "what": "all: every part with its looks and pieces; shared: only looks whose picture another part wears too",
+      "default": "all",
       "choices": [
-        "mixed",
-        "all"
+        "all",
+        "shared"
       ]
     },
-    "by": {
-      "what": "what makes a part: picture, as Paint has it; material; piece, each kind of thing by itself, which is what a split would give",
-      "default": "picture",
+    "sheet": {
+      "what": "no; parts: each car in three pictures, every part in its own colour with its word beside it, in the third the body seen through; or some parts' keys with commas between (trim,lamps): the same pictures with the makers' own names on the pieces of those parts",
+      "default": "no"
+    },
+    "without": {
+      "what": "with a sheet: parts left out of the pictures, their keys with commas between, to see what they hide",
+      "default": ""
+    },
+    "each": {
+      "what": "with a sheet: yes also makes one picture a car, in cars/",
+      "default": "no",
       "choices": [
-        "picture",
-        "material",
-        "piece"
+        "no",
+        "yes"
       ]
+    },
+    "size": {
+      "what": "how large each picture is, in dots",
+      "default": "1000x620"
     }
   },
-  "out": "car-parts.txt: a line a car (parts, how many are mixed, names used twice, triangles with no part), then its parts with the pieces in each. car-parts.json with it. Exit 1 if a part is mixed.",
+  "out": "car-parts.txt: a line a car (pieces, parts, how many looks share their picture with another part, faults), then its parts with their looks and pieces; car-parts.json: the checkout's own list. With a sheet: sheet.jpg, a row a car. Exit 1 if a shown piece is in no part or in two, or two of a car have one name.",
   "reset": "Nothing is left: cars and checkout are only read.",
   "variations": [
     {
       "id": "every-car",
-      "what": "the faults of every car, a line each",
+      "what": "every part of every car, and the faults",
       "set": {
         "checkout": "my_checkout",
         "cars": "my_cars"
@@ -54,25 +66,37 @@
       "job": "p-d985-paint-O_2026-12-27.md"
     },
     {
-      "id": "one-car-whole",
-      "what": "all parts and pieces of one car",
+      "id": "what-is-shared",
+      "what": "which looks wear a picture that another part wears too",
       "set": {
         "checkout": "my_checkout",
         "cars": "my_cars",
-        "only": "first",
-        "show": "all"
+        "show": "shared"
       },
       "job": "p-d985-paint-O_2026-12-27.md"
     },
     {
-      "id": "after-a-split",
-      "what": "what the list would be with each kind of thing by itself",
+      "id": "the-sheet",
+      "what": "all cars in colours, to see at a glance what a click would take",
       "set": {
         "checkout": "my_checkout",
         "cars": "my_cars",
-        "by": "piece"
+        "sheet": "parts",
+        "each": "yes"
       },
-      "job": "p-d985-paint-O_2026-12-27.md"
+      "job": "p-l413-list-C_2026-12-29.md"
+    },
+    {
+      "id": "what-is-that-piece",
+      "what": "one car, the makers' names on the pieces of some parts, with the body off",
+      "set": {
+        "checkout": "my_checkout",
+        "cars": "my_cars",
+        "only": "first",
+        "sheet": "trim,lamps",
+        "without": "body,glass"
+      },
+      "job": "p-l413-list-C_2026-12-29.md"
     }
   ]
 }
