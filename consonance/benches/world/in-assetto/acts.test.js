@@ -30,9 +30,9 @@ ac = { getSim = function() return sim end, dirname = function() return '.' end, 
 physics = { allowed = function() return LEAVE end, setGentleStop = function() end, setCarVelocity = function() end, setCarFuel = function(_, l) CAR.fuel = l end, setCarPosition = function(_, p, d) CAR.position = p CAR.look = vec3(-d.x, 0, -d.z) end }
 script = {}
 `;
-async function play(acts, before = '') {
+async function play(acts, before = '', more = {}) {
   const L = await lua(); try {
-    await L.doString(GAME + before); await L.doString(script({ stops: [{ name: 'a', acts }, { name: 'after' }], settle: 0.1, watch: 0.1, limit: 200, hour: 12, far: 20000 }));
+    await L.doString(GAME + before); await L.doString(script({ stops: [{ name: 'a', acts, ...more }, { name: 'after' }], settle: 0.1, watch: 0.1, limit: 200, hour: 12, far: 20000 }));
     return JSON.parse(await L.doString(`for _ = 1, 60000 do NOW = NOW + 0.01 script.update() if SAVED['done.json'] then break end end
       local function j(v) if type(v) == 'table' then local l = {} if #v > 0 or next(v) == nil then for i, w in ipairs(v) do l[i] = j(w) end return '[' .. table.concat(l, ',') .. ']' end for k, w in pairs(v) do l[#l + 1] = string.format('%q', k) .. ':' .. j(w) end return '{' .. table.concat(l, ',') .. '}' end
         if type(v) == 'string' then return '"' .. v:gsub('[\\\\"]', '\\\\%0'):gsub('%c', ' ') .. '"' end if type(v) == 'number' and v ~= v then return 'null' end return tostring(v) end
@@ -60,4 +60,18 @@ test('without leave the car is not put, and that is said', async () => { const {
 test('steps that say nothing, two things, or a crooked nose are refused before the game is opened', () => {
   for (const [acts, re] of [[[], /list of steps/], [[{}], /a step is one of/], [[{ wait: 1, key: 'M' }], /a step is one of/], [[{ key: 'M"' }], /KeyIndex/], [[{ put: [1, 2], nose: [1, 0] }], /three numbers/], [[{ put: [1, 2, 3], nose: [3, 0] }], /one long/], [[{ put: [1, 2, 3] }], /nose/], [[{ wait: 0 }], /60 at most/], [[{ picture: 'x' }, { picture: 'x' }], /twice/], [[{ wait: 1, at: [0, 0, 0] }], /not known beside/]]) assert.throws(read(acts), re, JSON.stringify(acts));
   assert.throws(read([{ wait: 1 }], { car: [0, 0, 0] }), /no way and no car/); assert.strictEqual(read([{ key: 'M' }, { wait: 1 }, { read: 'r' }])().length, 1);
+});
+// the made-up car goes where its speed takes it, a hundredth of a second at a time
+const ROLL = "CAR.velocity = vec3() CAR.speedKmh = 0 physics.setCarVelocity = function(_, v) CAR.velocity = v CAR.position = vec3(CAR.position.x + v.x * 0.01, CAR.position.y, CAR.position.z + v.z * 0.01) CAR.speedKmh = math.sqrt(v.x ^ 2 + v.z ^ 2) * 3.6 end\nac.grabCamera = function() return { transform = {}, dispose = function() end } end\n";
+const PASS = { pass: 'by', from: [0, 0, -50], nose: [0, 1], speed: 50, shots: 5 };
+test('a car that is sent by is photographed only near what the camera looks at, at its speed', async () => {
+  const { tour } = await play([{ ...PASS, within: 10 }], ROLL, { eye: [6, 1, 0], look: [0, 0.5, 0] }), l = tour.stops[0].acts; assert.deepStrictEqual(tour.notes, []); assert.strictEqual(tour.why, 'whole'); assert.strictEqual(l.length, 5);
+  for (const a of l) assert.ok(a.picture === 'taken' && Math.abs(a.along) <= 10 && (a.kmh === 0 || Math.abs(a.kmh - 180) < 0.1), JSON.stringify(a)); assert.match(linesFor(tour), /pass by 5 .*taken, at 180 km\/h/);
+});
+test('a camera that goes along takes its row, and a car that never comes by is said', async () => {
+  const along = await play([{ ...PASS, ride: [3, 0.5, 0], at: [0, 0.5, 0] }], ROLL); assert.deepStrictEqual(along.tour.notes, []); assert.strictEqual(along.tour.stops[0].acts.filter((a) => a.picture === 'taken').length, 5);
+  const { tour } = await play([{ ...PASS, nose: [0, -1], within: 10 }], ROLL, { eye: [6, 1, 0], look: [0, 0.5, 0] }); assert.match(linesFor(tour), /THE CAR NEVER CAME BY/);
+});
+test('a pass without a camera, a speed or a place is refused before the game is opened', () => {
+  for (const [a, re] of [[{ ...PASS, within: 10 }, /there is none/], [{ ...PASS }, /within/], [{ ...PASS, speed: 900, within: 10 }, /speed/], [{ ...PASS, from: [1, 2], within: 10 }, /from/], [{ ...PASS, ride: [1, 0], at: [0, 0, 0] }, /ride/]]) assert.throws(read([a]), re);
 });
