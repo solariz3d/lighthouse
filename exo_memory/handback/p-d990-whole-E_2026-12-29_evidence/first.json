@@ -1,0 +1,37 @@
+{
+ "parts": [
+  {
+   "name": "ways",
+   "track": "G:/t180-land-trial/t180b_swift",
+   "stops": "ways_stops.json",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "tour-limit": 420
+  },
+  {
+   "name": "rain-today",
+   "track": "G:/t180-land-trial/t180b_land_a",
+   "stops": "rain_stops.json",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "weather": "sol_35_rain",
+   "tour-limit": 90
+  },
+  {
+   "name": "rain-ours",
+   "track": "G:/t180-land-trial/t180b_swift",
+   "stops": "rain_stops.json",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "weather": "sol_35_rain",
+   "tour-limit": 90,
+   "beside": "rain-today"
+  }
+ ]
+}

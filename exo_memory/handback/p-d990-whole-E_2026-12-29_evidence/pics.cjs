@@ -1,0 +1,5 @@
+// how many pictures each model carries itself, and how many of its materials name a picture it does not carry
+const fs=require('fs'),path=require('path');
+for(const d of process.argv.slice(2)){let own=0,lack=0,bytes=0,files=[];for(const f of fs.readdirSync(d).filter(f=>f.endsWith('.kn5'))){const fd=fs.openSync(path.join(d,f),'r');const rd=(o,n)=>{const b=Buffer.alloc(n);fs.readSync(fd,b,0,n,o);return b};let o=6;const i=()=>{const v=rd(o,4).readInt32LE(0);o+=4;return v},s=()=>{const n=i();const v=rd(o,n).toString('utf8');o+=n;return v};
+if(i()>5)i();const have=new Set();for(let n=i();n>0;n--){if(!i())continue;have.add(s());const z=i();bytes+=z;o+=z}let miss=new Set();for(let n=i();n>0;n--){s();s();o+=2;o+=4;for(let k=i();k>0;k--){s();o+=4+8+12+16}for(let k=i();k>0;k--){s();i();const t=s();if(t&&!have.has(t))miss.add(t)}}fs.closeSync(fd);own+=have.size;lack+=miss.size;if(miss.size)files.push(f+':'+miss.size)}
+console.log(d,'carried',own,(bytes/1e6).toFixed(0)+' MB','named but not carried',lack,'in',files.length,'files',files.slice(0,6).join(' '))}
