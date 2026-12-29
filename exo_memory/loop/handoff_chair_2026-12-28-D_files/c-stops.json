@@ -1,0 +1,525 @@
+[
+ {
+  "name": "hall-1-off",
+  "eye": [
+   28.05,
+   1.7,
+   12
+  ],
+  "look": [
+   -30,
+   2.6,
+   -14
+  ],
+  "fov": 62,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "hall-1-worn",
+  "eye": [
+   28.05,
+   1.7,
+   12
+  ],
+  "look": [
+   -30,
+   2.6,
+   -14
+  ],
+  "fov": 62,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "hall-2-off",
+  "eye": [
+   28.05,
+   1.7,
+   12
+  ],
+  "look": [
+   -30,
+   2.6,
+   -14
+  ],
+  "fov": 62,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "hall-2-worn",
+  "eye": [
+   28.05,
+   1.7,
+   12
+  ],
+  "look": [
+   -30,
+   2.6,
+   -14
+  ],
+  "fov": 62,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "beams-1-off",
+  "eye": [
+   8.05,
+   1.7,
+   44
+  ],
+  "look": [
+   0,
+   5,
+   0
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "beams-1-on",
+  "eye": [
+   8,
+   1.7,
+   44
+  ],
+  "look": [
+   0,
+   5,
+   0
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "beams-2-off",
+  "eye": [
+   8.05,
+   1.7,
+   44
+  ],
+  "look": [
+   0,
+   5,
+   0
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "beams-2-on",
+  "eye": [
+   8,
+   1.7,
+   44
+  ],
+  "look": [
+   0,
+   5,
+   0
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "floor-off",
+  "eye": [
+   -23.95,
+   1.5,
+   22
+  ],
+  "look": [
+   -34,
+   0.2,
+   34
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "floor-on",
+  "eye": [
+   -24,
+   1.5,
+   22
+  ],
+  "look": [
+   -34,
+   0.2,
+   34
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "ring-off",
+  "eye": [
+   -33.7,
+   2.4,
+   160.74
+  ],
+  "look": [
+   -49.18,
+   4.5,
+   183.53
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "ring-on",
+  "eye": [
+   -33.75,
+   2.4,
+   160.74
+  ],
+  "look": [
+   -49.18,
+   4.5,
+   183.53
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "shed-off",
+  "eye": [
+   901.55,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "shed-on",
+  "eye": [
+   901.5,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "shed-2-off",
+  "eye": [
+   901.55,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "shed-2-on",
+  "eye": [
+   901.5,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "shed-night-1-off",
+  "eye": [
+   901.55,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "clock": 0
+ },
+ {
+  "name": "shed-night-1-on",
+  "eye": [
+   901.5,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "shed-night-2-off",
+  "eye": [
+   901.55,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "shed-night-2-on",
+  "eye": [
+   901.5,
+   18.6,
+   1737.4
+  ],
+  "look": [
+   894.8,
+   18,
+   1739.9
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "door-night",
+  "eye": [
+   897.9,
+   18.4,
+   1737.9
+  ],
+  "look": [
+   894.2,
+   17.9,
+   1740
+  ],
+  "fov": 56,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ]
+ },
+ {
+  "name": "fire-off",
+  "eye": [
+   -634.95,
+   5.6,
+   1312
+  ],
+  "look": [
+   -641.1,
+   4.6,
+   1316.5
+  ],
+  "fov": 50,
+  "show": [
+   "OLD_?"
+  ],
+  "hide": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ]
+ },
+ {
+  "name": "fire-on",
+  "eye": [
+   -635,
+   5.6,
+   1312
+  ],
+  "look": [
+   -641.1,
+   4.6,
+   1316.5
+  ],
+  "fov": 50,
+  "show": [
+   "NEW_?",
+   "FX_ROOMS_?",
+   "FX_FIRE_?"
+  ],
+  "hide": [
+   "OLD_?"
+  ],
+  "again": 0.4
+ },
+ {
+  "name": "beacon",
+  "eye": [
+   2590,
+   30,
+   -760
+  ],
+  "look": [
+   2610.2,
+   33.5,
+   -774
+  ],
+  "fov": 40,
+  "again": 1.6
+ }
+]

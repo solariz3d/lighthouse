@@ -1,0 +1,43 @@
+{
+ "parts": [
+  {
+   "name": "today",
+   "track": "Z:/consonance/b-d989/t180b_roads_today",
+   "stops": "Z:/consonance/b-d989/today_stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "load-limit": 240,
+   "tour-limit": 480
+  },
+  {
+   "name": "new",
+   "track": "Z:/consonance/e-d989/t180b_world_new",
+   "stops": "new_stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "load-limit": 240,
+   "tour-limit": 800
+  },
+  {
+   "name": "looks",
+   "track": "Z:/consonance/c-d989/trial/t180b_looks",
+   "stops": "Z:/consonance/c-d989/visit/stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "load-limit": 240,
+   "tour-limit": 440
+  },
+  {
+   "name": "sweep",
+   "track": "Z:/consonance/e-d989/t180b_world_new",
+   "stops": "sweep_stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "load-limit": 240,
+   "tour-limit": 1400,
+   "settings": "C:/consonance-scratch/e-d988/app/home/settings/graphics_profiles.json#base",
+   "settle": 3,
+   "watch": 4
+  }
+ ]
+}
