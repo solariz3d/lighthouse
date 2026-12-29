@@ -63,3 +63,17 @@ Two cars, two test skins, eight pictures: `C:/consonance-scratch/lib-l413/out1/d
   3. `[Material_CarPaint_Chrome]` with `MESHES =` and the two RESOURCE lines, no `CarPaintMaterial`; also with an empty `CarPaintMaterial =` (Matte); also through a template of our own that `EXTENDS` it.
 - Colours go from 0 to 1. **Not known:** whether 0.5 there is the picture's 0.5 (only full colours were tried); compare one middle colour with a picture of the same colour, or write a small picture always, which form 2 allows.
 - **NOT RIGHT YET: the finish.** In 3 the colour came, but pieces told Chrome do not mirror anything: they look as flat as plain colour. The game's paint asks for `txMaps` (its log, "Mapping resources for smCarPaint"), and this car's materials have none. Inferred: that is why. If so, skins already saved have the same fault in the game, by material too. A second look tries it; its answer comes under this.
+
+---
+# THE LOOK IN THE GAME, second: the chrome (librarian, L, 02:41)
+`C:/consonance-scratch/lib-l413/out2/chrome.jpg`: above the tries, below a copy of a skin he saved. The tries' file: `C:/consonance-scratch/lib-l413/demo2/lib_finish_test/ext_config.ini`.
+- **The cause: these cars' materials have no `txMaps`, and without one the patch's paint mirrors nothing.** Chrome with `RESOURCE_1 = txMaps` and `RESOURCE_COLOR_1 = 1, 1, 1` in the same section mirrors sky and ground (turbine, wheel guards). Chrome without it stays flat (struts). A white `txDetail` beside it was tried on the turbine only: no difference seen that I would build on.
+- **Chrome by material, as Paint writes it today, is flat too:** the body top in the try, and both of the skins he saved. So it is an old fault of ours, not one of the split.
+- **So point 3 also says:** every finish we write, by piece or by material, gives a white `txMaps` where the material has none of its own. Where the maker gave one, it stays. Seen with Chrome only; Metallic, Pearl, Gloss and Matte are to be seen in the look after the join.
+- Skins he has saved get it when they are saved again; nothing of his is written over by us.
+- Not known still: a middle grey by `RESOURCE_COLOR` against the same grey as a picture. The two pieces I gave it to face different ways. A small picture is the sure way.
+
+# HIS, 02:39, for the one list of parts
+**HIS:** "I seen for the augury, the turbine and the piping is one piece when it could be seperate"
+- Checked: the pipes are a piece of their own there, five tubes, in another material than the turbine. He saw my test, which gave the whole engine one colour.
+- **So the part Engine has to open far enough:** the pipes by themselves, with a word of their own (Pipes), never "Engine 2". The same wherever a car's maker made a clear thing its own piece: he looks for things, not for materials.
