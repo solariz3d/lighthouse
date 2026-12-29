@@ -44,3 +44,20 @@
 
 **Wrong if** a skin cannot bring its own model into the game, or the edge crawls or flickers there. Then the hub has it and the game gets the 8,192 picture (85 MB).
 **First:** one sticker on one car in the game, put into the same visit L413 needs anyway.
+
+## SEEN IN THE GAME, 03:01 to 03:06 (his 02:58: "well lets try it, cant you do it yourself to not interrupt the workers")
+The demo chassis, body coloured red by the skin, race numbers of 44 cm on its sides. Three openings, all put back (1,408 files). Makers: `C:/consonance-scratch/lib-sticker/make.js`, `make2.js`; pictures `out/`, `out2/`.
+1. **A skin may bring its own model.** In its own `ext_config.ini`, the model beside it, both ways took:
+   ```
+   [MODEL_REPLACEMENT_...]
+   FILE = <car>.kn5
+   INSERT = t180_stickers.kn5
+   INSERT_AFTER = Body        ; or INSERT_IN = Body and SKINS = <skin>; inside Body the model must undo Body's own turn
+   ```
+   So the cars without a layout can wear graphics.
+2. **Distances to the edge do NOT come out in the game.** With its own cut-off shaders the edge falls in two steps: the shape with a pale outline round it, in all three tries (ksPerPixelAT with blend 0 and 2, ksPerPixel with the test on). Packed as BC3 the edges are also wavy; my calculation had taken unpacked distances. My 02:55 "beats 8192" holds for the drawing, not for the game.
+3. **What won: the shape cut out as triangles**, each flat shape clipped against the car's own triangles, plain opaque ksPerPixel, no picture. 505 triangles for the 7 and its ring. Straight edges and true corners at 17 degrees from 35 cm; dots of 1.7 mm (as fine as 8,192) show steps there.
+4. **A picture of its own on a sticker** (blend 1): clean; 1,024 dots on 44 cm is 0.43 mm a dot, 1.4 MB. For photographs and brush work.
+5. **Seams between panels:** a lift along each face's own normal left hairline gaps; a lift along the mean normal of all copies of a corner closed them.
+
+**Not seen:** a car in motion (flicker); nearer than about 10 cm across (my three nearest cameras looked at the sky); a car with a dense, curved body; a finish such as chrome on a sticker; a mirror, a replay, another player's screen; the far versions of a car. The number is thrown on from the side, so its ring goes out of round over the body's edge: laying it down as vinyl is laid is still to be made.
