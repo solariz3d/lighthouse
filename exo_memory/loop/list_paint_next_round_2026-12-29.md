@@ -45,7 +45,7 @@
 **Wrong if** a skin cannot bring its own model into the game, or the edge crawls or flickers there. Then the hub has it and the game gets the 8,192 picture (85 MB).
 **First:** one sticker on one car in the game, put into the same visit L413 needs anyway.
 
-## SEEN IN THE GAME, 03:01 to 03:06 (his 02:58: "well lets try it, cant you do it yourself to not interrupt the workers")
+## SEEN IN THE GAME, 03:01 to 03:04 (his 02:58: "well lets try it, cant you do it yourself to not interrupt the workers")
 The demo chassis, body coloured red by the skin, race numbers of 44 cm on its sides. Three openings, all put back (1,408 files). Makers: `C:/consonance-scratch/lib-sticker/make.js`, `make2.js`; pictures `out/`, `out2/`.
 1. **A skin may bring its own model.** In its own `ext_config.ini`, the model beside it, both ways took:
    ```
