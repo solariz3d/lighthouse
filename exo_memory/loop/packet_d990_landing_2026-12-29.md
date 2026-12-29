@@ -21,7 +21,7 @@ Name in the hand-back what you opened.
 ## In
 | branch, T-180 off 12d8c2d9 | records branch, lighthouse | hand-back, in `C:/consonance-scratch/<letter>-d988-rec/exo_memory/handback/` |
 |---|---|---|
-| `e-d990-whole` (holds `a-d990-near` and `c-d990-steps`) | `e-d990-rec`, `a-d990-rec`, `c-d990-rec` | p-d990-whole-E, p-d990-gap-E, p-d990-carry-A, p-d990-far-C |
+| `e-d990-whole` (holds `a-d990-near` and `c-d990-steps`) | `e-d990-rec`, `a-d990-rec`, `c-d990-rec` | p-d990-whole-E, p-d990-gap-E, p-d990-carry-A, p-d990-swift-A (its tip is on `a-d990-near`; if Echo's join does not hold it, it goes in after), p-d990-far-C |
 | `b-d990-white`, the tip that `p-d990-quick-B` names | `b-d990-rec` | p-d990-white-B, p-d990-quick-B |
 | `lib-skin-delete` fa5cd9cb (the librarian, 09:55: a skin made in Paint can be deleted, into the Recycle Bin) | none | `C:/Users/nname/Desktop/lighthouse/exo_memory/librarian/2026-12-29.desktop.md`, "09:55, deleting a skin" |
 
