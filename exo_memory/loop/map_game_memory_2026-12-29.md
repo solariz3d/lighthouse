@@ -77,3 +77,12 @@ READ FIRST: `handback/p-l414-weigh-E_2026-12-29.md` (in Echo's records branch un
 3. **If no:** the patch's own copies share one shape on the card (`loadKN5`; 700 copies of a 1.1 MB file moved the card 0.1 GB, `handback/p-l412-trial-E_2026-12-28.md`:31), but cost frames by the thousand (2.4 ms at 10,000, :9): near squares only, then.
 4. **On D, one visit, both worlds in the same list:** the glorious one (`Z:/consonance/p-d920`, if it still lies there) and today's, the same stops, the three figures and the frame times. That proves or sinks his hunch, and is the "before" for the cure.
 **From now on:** no world goes in his game without the open game's three figures beside the last one's.
+
+## HIS, 04:38: no bounds from what others think Assetto can do
+**HIS:** "remember, we do not always have to stay in the bounds of what people think is possible with assetto modding, there is always a better path, we are in the best time to find them. What i am saying, if we cant figure this out, we could use csp to make our own apps to mod assetto to be the way we need it for our map to work"
+His since 12-24 13:27 and 12-26 06:51. What is known of it: `research/assetto_whole_world_and_deeper_mod_2026-12-26.md`, "How deep can our own mod go". The ladder, each step only when a MEASURED wall stands before it:
+1. **Our script in the track** (Echo, now). It is a mod of ours already, and players install nothing.
+2. **The patch's own cheap copies** (`[TREES]`, many drawn in one go) for what the script writes out most: trunks, palms, bursage. Tried once: 11,300 stood in 0.38 s where the list said and cast shade, but came out too dark; column "Patch's trees" in `handback/p-l412-trial-E_2026-12-28.md`.
+3. **An app of ours, laid in by the hub:** files, a helper program beside the game, our own drawing with our own shader (`render.mesh`). For the card this goes no further than 1 by itself: it is wanted when a script may not do something, not because it frees more.
+4. **Our own drawing inside the game** (a DLL): the world by our own engine in Assetto's picture. No wall left in principle; shadows, mirrors, rain and lamps would be ours to build, and a crash of ours is a crash of the game.
+**What sends us up a step:** the trial says memory does not come back, or a near square cannot be made without a stop he feels. Then the next step gets its small trial, not a paper.
