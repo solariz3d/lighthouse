@@ -61,3 +61,10 @@ The demo chassis, body coloured red by the skin, race numbers of 44 cm on its si
 5. **Seams between panels:** a lift along each face's own normal left hairline gaps; a lift along the mean normal of all copies of a corner closed them.
 
 **Not seen:** a car in motion (flicker); nearer than about 10 cm across (my three nearest cameras looked at the sky); a car with a dense, curved body; a finish such as chrome on a sticker; a mirror, a replay, another player's screen; the far versions of a car. The number is thrown on from the side, so its ring goes out of round over the body's edge: laying it down as vinyl is laid is still to be made.
+
+## The moving car: a speed trap
+**HIS, 03:06:** "how will you test a moving car with a screen shot, haha maybe get an ai driver to drive in a straight line, set up like a speed trap type shit"
+- His idea holds, and needs no driver: the patch lets a script give a car a speed (`physics.setCarVelocity`, `extension/internal/lua-sdk/ac_track_script/lib.lua`:14192), and the bench's app already puts the car in its place. The test ground has no AI line.
+- To add to the bench `in-assetto`: **a drive-by**. One pass, two cameras: one parked at the roadside, taking a row of pictures as the car goes by; one going along beside the car, whose pictures one after another should show the same edge. What differs between those is the flicker.
+- Not known: whether taking a picture holds the game up for a moment, which would space the row unevenly.
+- In the same visit L413 needs after its join, not in one of its own. After it, his own drive with the skin on is the last word.
