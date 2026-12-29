@@ -31,9 +31,12 @@ One opening each, in a hidden browser, not the built program (`handback/p-d989-l
 
 ## First on L, in this order
 1. Fetch and lay in, by the librarian's page. Say to him which hub and which map lie there only after looking in the folders.
-2. He tests the hub and the map. What he says is the next inquiry's list, whole, before anybody is rung.
+2. **His two finds of 23:12 and 23:14, before anything else is ordered** (the librarian's page has both whole). They are one inquiry, the hub, and one build with his songs:
+   - the smoke film into the hub in place of the old intro. It was made and never put in, and nobody had told him;
+   - the hub goes white when dragged to the other screen: `loop/bug_hub_white_between_monitors_2026-12-28.md`. The return is built on L, the drag is tried on D, which has two screens. Until that try it is not called mended.
+   Whatever else he says of the hub and the map joins that list, whole, before a pane is rung.
 3. What is left of the visit, if he wants it on L: L reads milliseconds, not the rate, for its driver holds every program at 238 a second. The lists and scripts are in `handoff_chair_2026-12-28-D_files/`; **their paths are D's (`Z:/consonance/...`) and the old map, the trial maps and the views lie on D only.** How to run it: `handback/p-d989-visit-E_2026-12-28.md`. The game shuts itself on a locked screen.
-4. Then the driver: `loop/plan_our_driver_2026-12-27.md`, from the top. Its first two steps are on D: the Centrifuge record (`Z:/consonance/e-d987/runs`) and the car's real push. Look whether the first is on the private page before planning on L.
+4. Then the talk about the driver, and no order before his go: `loop/plan_our_driver_2026-12-27.md`, from the top. The Centrifuge record it begins with is on the private page (`driver-centrifuge-B4.tar.zst`); the other runs stay on D.
 
 ## Left over from D989, for one later piece, not five rings
 - HUB: the flight along a road was never measured: the bench ran 5 minutes without a word. So nobody knows whether fetching roadsides in flight makes a frame long.
