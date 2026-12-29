@@ -23,15 +23,18 @@ Name in the hand-back what you opened.
 |---|---|---|
 | `e-d990-whole` (holds `a-d990-near` and `c-d990-steps`) | `e-d990-rec`, `a-d990-rec`, `c-d990-rec` | p-d990-whole-E, p-d990-gap-E, p-d990-carry-A, p-d990-far-C |
 | `b-d990-white` | `b-d990-rec` | p-d990-white-B |
+| `lib-skin-delete` fa5cd9cb (the librarian, 09:55: a skin made in Paint can be deleted, into the Recycle Bin) | none | `C:/Users/nname/Desktop/lighthouse/exo_memory/librarian/2026-12-29.desktop.md`, "09:55, deleting a skin" |
+
+It meets Bravo in `app/home/page.js`, `app/home/world/world.js` and `src-tauri/src/lib.rs`: keep both. Its delete is seen once in the built hub with a skin made for the try, never one of his; not seen before in a real hub.
 Look at the tips before you join. A red node is left out and named; the hub does not wait for the map, nor the map for the hub.
 
 ## What must come out
-1. **The hub first:** T-180 main with Bravo's piece on his private branch with his songs (source of the installed hub: `9ca85406`; never pushed), built, and laid in only while his hub is closed, the way back kept. All his songs and the stickers still in it. Open it once with the bench. Then the drag between the two screens once with the built one, said on the board first.
+1. **The hub first:** T-180 main with Bravo's piece on his private branch with his songs (`lib-his-1229-NEVER-PUSH` 64cad1d4 = `9ca85406` + the skins' delete + main 12d8c2d9 + the opening film at 60; the librarian lays that one in when his hub is closed, so look which hub is installed and what is newest of his then; never pushed, never merged into main), built, and laid in only while his hub is closed, the way back kept. All his songs and the stickers still in it. Open it once with the bench. Then the drag between the two screens once with the built one, said on the board first.
 2. **The map's code onto main, switched off** in a map written anew, until he has seen the pictures. Look that it is off.
 3. **Nothing goes into his game.** The new map lies ready in the folder Echo names, sums checked; he gets the pictures today left, new right.
 4. **Tests of what changed, once.** No full suite: this is no release.
 5. **Pushed, both mains,** after the credential scan and `node Z:/consonance/d-to-l-1228/push-check.cjs <checkout> <sha>`; in lighthouse the film project's name looked for first; the librarian's and the chair's waiting commits go with it.
-   **Never:** anything on fb68932f, 028f7e0a, 121104df, 5c7e0c68, d306fc84, bd640809, c7be659a, 9ca85406, b5dfdf5c, 53f06e71, f2b3dc59, 1196e67c (his songs), nor `backup/pre-redact-73e1429`.
+   **Never:** anything on fb68932f, 028f7e0a, 121104df, 5c7e0c68, d306fc84, bd640809, c7be659a, 9ca85406, b5dfdf5c, 53f06e71, f2b3dc59, 1196e67c, 409242b0, 64cad1d4 (his songs), nor `backup/pre-redact-73e1429`.
 6. `call_librarian`.
 **For him, one line each:** the card before and now at the five places; is anything different in the picture; as fast as before or not; how large the map is; the hub dragged to the other screen; what is not met.
 **Wrong if** the card stands over 5 GB at any of the five places, or a picture lacks something, or the drag leaves a white window, and nobody says so.
