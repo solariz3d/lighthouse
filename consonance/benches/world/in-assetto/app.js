@@ -1,5 +1,6 @@
 'use strict';
 /* app.js: the small Lua app that makes the tour from inside the game. It runs on the patch's own app kit, lives in a folder of its own and writes only into it (out/):
+ * A stop with jump is leapt to: what is seen is photographed from the first moment on, before anything has settled. A stop with a way and seen is photographed on the way, and then again standing at the same places.
  *   started.json   the first picture stood        done.json   the tour is over (or why it is not)        <stop>.jpg   a picture a stop
  * It goes from the pits to the track, then stop by stop: puts the car or takes the camera, waits, reads the time of every frame, takes the picture. Then it closes the game.
  * A stop with a way is not stood at but gone along, at a car's pace, by the camera alone: every second and the worst frames are written down with the place they fell in. A stop with groups switches one
@@ -74,6 +75,41 @@ local function picture(stop, more)
   return 'refused'
 end
 
+-- a picture that is asked for and not waited for: what came of it stands in "one" later
+local function shot(name, one)
+  one.name = name; one.picture = 'no answer'; one.open = true
+  if not try('picture ' .. name, function() ac.makeScreenshot(OUT .. name .. '.jpg', ac.ScreenshotFormat.JPG, function(err) one.picture = err and tostring(err) or 'taken'; one.open = false end) end) then one.picture = 'refused'; one.open = false end
+  return one
+end
+local function answered(one) local t = clock(); while one and one.open and clock() - t < 5 do coroutine.yield() end end
+
+-- a leap of the camera, from where it was: a row of pictures from the first moment on, as fast as the game gives them, after two seconds two a second. What was missing in them is told outside the game,
+-- beside the picture the stop itself takes at its end. The first is asked for two frames after the leap, or it could still show the place that was left
+local function leap(stop, r, from)
+  local e, t0, asked, one = stop.eye, clock(), -1, nil; r.leap = { metres = math.sqrt((e[1] - from[1]) ^ 2 + (e[2] - from[2]) ^ 2 + (e[3] - from[3]) ^ 2), row = {} }
+  coroutine.yield(); r.leap.first = (clock() - t0) * 1000; coroutine.yield()
+  while clock() - t0 < stop.jump do
+    local t = clock() - t0; if not (one and one.open) and t - asked >= (t < 2 and 0.1 or 0.5) then asked = t; one = shot(stop.name .. '-jump-' .. (#r.leap.row + 1), { after = t }); r.leap.row[#r.leap.row + 1] = one end
+    coroutine.yield()
+  end
+  answered(one)
+end
+
+-- a way that is photographed: at speed, every stop.seen metres, the camera held for three frames so that the place is known to the metre; then standing at each of the same places. It is not timed, for the pictures cost frames
+local function seen(stop, r, all, put)
+  local t0, held, k, one = clock(), 0, 1, nil; r.from = wall(); r.seen = { metres = all, speed = stop.speed, step = stop.seen, row = {} }
+  while true do
+    coroutine.yield(); local m, at = (clock() - t0 - held) * stop.speed, k * stop.seen; if m >= all then break end
+    if at < all and m >= at then local h = clock(); k = k + 1; put(at); coroutine.yield()
+      if one and one.open then r.seen.row[#r.seen.row + 1] = { at = at, picture = 'the one before it was not done' } else one = shot(stop.name .. '-seen-' .. (k - 1), { at = at }); r.seen.row[#r.seen.row + 1] = one end
+      put(at); coroutine.yield(); put(at); coroutine.yield(); held = held + clock() - h
+    else put(m) end
+  end
+  answered(one)
+  for i, o in ipairs(r.seen.row) do put(o.at); wait(i == 1 and math.max(TOUR.settle, stop.still or 1.5) or stop.still or 1.5); if o.picture == 'taken' then o.still = o.name:gsub('%-seen%-', '-still-', 1); o.stood = picture({ name = o.still }) end end
+  r.to = wall(); r.front = sim.isWindowForeground; r.picture = picture(stop)
+end
+
 -- nobody drives: the car is held where it stands, and one that has rolled away all the same ends the visit
 local home = nil
 local function hold() local ok = physics.allowed() and true or false; R.held = ok; if ok then try('hold the car', function() physics.setGentleStop(0, true) end) end; local p = ac.getCar(0).position; home = vec3(p.x, p.y, p.z) end
@@ -82,10 +118,10 @@ local function gone() local p = ac.getCar(0).position; local d = math.sqrt((p.x 
 -- the camera goes along a way, stop.way, at stop.speed metres a second, looking stop.ahead metres on; dips and bends are followed, never cut
 local function going(stop, r)
   local w, at = stop.way, { 0 }; for i = 2, #w do at[i] = at[i - 1] + math.sqrt((w[i][1] - w[i - 1][1]) ^ 2 + (w[i][2] - w[i - 1][2]) ^ 2 + (w[i][3] - w[i - 1][3]) ^ 2) end
-  local all, k, j = at[#w], 1, 1
+  local all, k, j, was = at[#w], 1, 1, 0
   local function place(m, i) while i < #w - 1 and at[i + 1] < m do i = i + 1 end; local f = math.min(1, math.max(0, (m - at[i]) / math.max(1e-6, at[i + 1] - at[i]))); return vec3(w[i][1] + (w[i + 1][1] - w[i][1]) * f, w[i][2] + (w[i + 1][2] - w[i][2]) * f, w[i][3] + (w[i + 1][3] - w[i][3]) * f), i end
-  local function put(m) local e, l; e, k = place(m, k); l, j = place(math.min(all, m + stop.ahead), j); local d = l - e; if d:length() > 0.5 then d:normalize(); cam.transform.look = d; cam.transform.up = up(d) end; cam.transform.position = e; return e end
-  put(0); wait(stop.first and TOUR.settle or 1.5)
+  local function put(m) local e, l; if m < was then k, j = 1, 1 end; was = m; e, k = place(m, k); l, j = place(math.min(all, m + stop.ahead), j); local d = l - e; if d:length() > 0.5 then d:normalize(); cam.transform.look = d; cam.transform.up = up(d) end; cam.transform.position = e; return e end
+  put(0); wait(stop.first and TOUR.settle or 1.5); if stop.seen then return seen(stop, r, all, put) end
   local t0, last, l, secs, n, sum, worst = clock(), clock(), {}, {}, 0, 0, 0; local worsts, sec = {}, 0; r.from = wall()
   while true do
     coroutine.yield(); local now = clock(); local ms, m = (now - last) * 1000, (now - t0) * stop.speed; last = now
@@ -220,8 +256,9 @@ local function visit(stop)
   end
   -- not given back: what never threw a shadow would throw one after it
   for _, f in ipairs(stop.shadeless or {}) do try('shadeless ' .. f, function() local m = ac.findNodes('trackRoot:yes'):findMeshes(f); r.shadeless = (r.shadeless or 0) + m:size(); m:setShadows(false) end) end
+  local from = cam and cam.transform.position or ac.getCar(0).position; from = { from.x, from.y, from.z }
   try('look ' .. stop.name, function() look(stop) end)
-  wait(stop.car and TOUR.settle * 2 or TOUR.settle)
+  if stop.jump and cam then leap(stop, r, from) else wait(stop.car and TOUR.settle * 2 or TOUR.settle) end
   if stop.acts then acts(stop, r) end
   r.from = wall(); r.time = frames(TOUR.watch); r.to = wall(); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   if stop.groups then costs(stop, r) end; if stop.bare then bare(stop, r) end
