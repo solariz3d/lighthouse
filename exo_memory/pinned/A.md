@@ -21,8 +21,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **D990 carry, ASSETTO, 12-29, handed on:** `…/p-d990-carry-A_2026-12-29.md`, T-180 `a-d990-near` 427a4d1c. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: which cure makes the far roads whole (Echo's visit runs my `roads_look.cjs`); ours not seen since its triangles were reordered; night, rain, replay not looked at.
 - **L415 visit, ASSETTO, 12-29, handed on:** `…/p-l415-visit-A_2026-12-29.md`, records `a-l415-rec` (bench 32f344b00). If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. The leap ran in the real game and found what comes late; its figures do NOT find thin or far rock of like colour. The desktop's visit of four maps waits for his word.
 - **L414 panel, HUB, 12-29, handed on:** `…/p-l414-panel-A_2026-12-29.md`, T-180 `a-l414-paint` 3c7b65b1. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Open: a saved skin with graphics, the second car, 900x600: Harmonia's film. A long stroke is two rows.
-- **D989 memory, HUB, handed on:** `…/p-d989-memory-A_2026-12-28.md`, `a-d989-hub` 99585189. Next by size: the unread colour layer of the places' shadows (52 MB); 2.6 GB of the card's process nobody has told apart.
-- **L412 the land and the strip, ASSETTO, handed on:** `…/p-l412-land-A_2026-12-28.md`, `a-l412-land` db55faec (not 1f7ac983). Left: the strip's stones stood from a list.
+- **D989 memory, HUB, handed on:** `…/p-d989-memory-A_2026-12-28.md`. Next by size: the unread colour layer of the places' shadows (52 MB).
+- **L412 the land and the strip, handed on:** `…/p-l412-land-A_2026-12-28.md`, `a-l412-land` db55faec.
 - **L406 the south's dig, on the desktop:** eight steps in `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line and the bridges and his word on the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
 - **L408 limits, parked** till the chair rings: `exo_memory/loop/read_l408_limits_2026-12-25.md`. bfc91eaad is UNFINISHED: do not merge.
 
