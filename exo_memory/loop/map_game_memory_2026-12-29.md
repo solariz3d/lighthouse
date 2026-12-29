@@ -54,3 +54,26 @@ Absent: any figure of the patch's makers for memory by triangle; a reading of th
 - On L his settings lie in `C:/Users/zackn/OneDrive/Documents/Assetto Corsa`: the bench needs `--documents` with that path, without it it refuses.
 - The map in his game stays as it is until he has seen the lighter one.
 TIER: check it for the weighing; prove it for a map that is written anew.
+
+---
+# COLLATED, 04:4x: his hunch, Echo's figures, and what comes next (librarian, L)
+**HIS, 04:34:** "i swear the first few builds of the map i drove on were good on my 5080 smooth no crash, so something we did \"optimizing\" actually makes the need for infinite vram"; then "look for when i said ITS GLORIOUS or something"
+READ FIRST: `handback/p-l414-weigh-E_2026-12-29.md` (in Echo's records branch until landed), whole.
+
+| world | in the files | the game claimed | on D's card, every program |
+|---|---|---|---|
+| **26 Dec, 14:52, "IT IS GLORIOUS"** (d920; 125.6 M triangles) | not found written down | 27.6 to 27.8 GB | 13.9 at the visit |
+| 26 Dec, 17:50 to 23:18 (5d33a0ad; 147 M) | 11.45 GB | not read | 15.7 of 16.3 on his drive: the evening it came apart in layers |
+| 28 Dec, small on the disk (L412), its pictures mended | 7.3 GB | **32.4** | 13.9 at the visit |
+
+- **He is right about ordinary memory.** The files are smaller by over a third than on the evening of the 26th, and the game claims more than on the glorious day. L412 keeps each repeated shape once on the disk, and `extension/.../shapes.lua` writes every copy out again as the track loads (its lines 1, 25, 42): 8,755 meshes, 3.0 GB on the card, some 6.7 GB claimed (Echo's fifth row less the tiny track).
+- **On the card it is a saving we did not get, not a growth we made:** 5.2 GB in the files and 3.0 by the script are 8.2 GB of drawn points, against 9.8 less pictures 1.07 = 8.8 on the evening of the 26th. We made it small to download and told ourselves it was light. Nobody weighed the open game after it.
+- The glorious world was near the edge already: 13.9 of 16.3 GB. What pushed it over that evening was more world (147 against 125.6 M triangles), with our own runs beside him at 16:24. No crash on D is written down anywhere I looked.
+- **Not proven:** stops standing still and drives are not the same reading; different worlds, days and settings.
+
+## Next, by his go of 04:04
+1. **The small trial first** (Echo, "What would sink it"): make and let go of a few hundred squares, the bench reading the card and the memory. Does the game give it back? L can do it.
+2. **If yes: `shapes.lua` keeps only the near squares** (Echo's cure 1: 2.5 GB of card, some 5 of ordinary memory). Then the files' pieces (cure 2). Reckoned: 4.2 GB at the worst place, 3.3 in the middle: inside his 4 to 6.
+3. **If no:** the patch's own copies share one shape on the card (`loadKN5`; 700 copies of a 1.1 MB file moved the card 0.1 GB, `handback/p-l412-trial-E_2026-12-28.md`:31), but cost frames by the thousand (2.4 ms at 10,000, :9): near squares only, then.
+4. **On D, one visit, both worlds in the same list:** the glorious one (`Z:/consonance/p-d920`, if it still lies there) and today's, the same stops, the three figures and the frame times. That proves or sinks his hunch, and is the "before" for the cure.
+**From now on:** no world goes in his game without the open game's three figures beside the last one's.
