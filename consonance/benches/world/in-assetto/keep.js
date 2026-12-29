@@ -33,7 +33,7 @@ function keep(places, store) {
     }
     note.places.push({ name: place.name, dir: place.dir, light: place.light || [], there: fs.existsSync(place.dir), files: rows, dirs });
   }
-  fs.writeFileSync(path.join(store, NOTE + '.part'), JSON.stringify(note)); fs.renameSync(path.join(store, NOTE + '.part'), path.join(store, NOTE));   // whole or not there
+  fs.writeFileSync(path.join(store, NOTE + '.part'), JSON.stringify(note)); patiently(() => fs.renameSync(path.join(store, NOTE + '.part'), path.join(store, NOTE)));   // whole or not there
   return note;
 }
 
@@ -73,4 +73,4 @@ async function writtenSince(dir, since, but = []) {
     await Promise.all(list.map(async (e) => { const p = path.join(d, e.name); if (e.isSymbolicLink() || skip.includes(p.toLowerCase())) return; if (e.isDirectory()) { waiting.push(p); return; } let s; try { s = await fs.promises.stat(p); } catch (x) { if (x.code === 'ENOENT') return; throw x; } seen++; if (s.mtimeMs >= since) out.push(p); })); };
   while (waiting.length) await Promise.all(waiting.splice(0, 32).map(one)); return { files: out.sort(), seen };
 }
-module.exports = { keep, putBack, letGo, differs, writtenSince, walk, sumOf, BIG, SMALL };
+module.exports = { patiently, keep, putBack, letGo, differs, writtenSince, walk, sumOf, BIG, SMALL };
