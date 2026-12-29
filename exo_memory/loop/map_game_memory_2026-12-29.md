@@ -33,3 +33,24 @@ Absent: any figure of the patch's makers for memory by triangle; a reading of th
 - Order: Paint's plan first, then this, and the card's memory is what he wants looked at.
 - A glitch of one opening it is not: 27.8 GB on 12-26 (`handback/p-d919-visit-A_2026-12-26.md`), 30.8 and 32.4 on 12-28 (`handback/p-d989-visit-read-E_2026-12-28.md`). But all three are what the game CLAIMED for itself, read one way; how much of it was really in use has not been read. So he may still be right that the figure says more than is there: read both in the weighing.
 - On the card: 13.9, 12.7 and 13.9 GB, each with every other program's. The game's own share has never been read.
+
+---
+# HIS GO, 04:04: beside Paint, not after it
+**HIS:** "but also cant you get the main lap going perhaps for the measuring Vram of the map, and how to get it down to low af and running good without comprimising performance, i cant believe this is coming back to fuck us bad"
+**What he will see:** the map takes 4 to 6 GB of the card at most, looks as it does, and runs no slower than today.
+
+**READ FIRST, more:** `research/assetto_big_map_by_patch_2026-12-24.md` (streaming, and its four corrections at the top) · `research/csp_as_its_makers_2026-12-28/01_inside.md`:75-99 · `loop/goal_frame_rates.md` · benches `world/kn5-weight` and `world/in-assetto`.
+
+## First the figure, then the cure
+1. **What the game itself takes of the card.** Never read so far: 13.9, 12.7 and 13.9 GB were every program's together. Windows gives it a program at a time: `Get-Counter '\GPU Process Memory(*)\Dedicated Usage'`, by process number (tried on L 04:05, it answers). The bench `in-assetto` reads only claimed ordinary memory (`memory.js`:8): give it the card's share of the game, and the ordinary memory really in use beside the claimed.
+2. **The weighing, half and half,** as written above under "First": the game with a tiny track; only what is hit; only what is drawn; the whole. Now three figures each: the card, in use, claimed.
+3. **Only then the cure,** the largest thing first. By files alone 5.2 GB of the 6.4 are the points of what is drawn. A cure is shown by the three figures, the frame times at the same stops before and after, and pictures side by side.
+**Wrong if** the card's figure falls and a stop is slower than today, a hole or a jump is seen while driving, or anything looks poorer beside the picture of today.
+
+## Bounds
+- What can be read from the files needs no game and can begin at once.
+- **One opening of the game at a time.** This seat has one short visit now (a chrome sticker, 3 minutes); the weighing after it. It is announced to him before it opens, never while he plays.
+- L has 31.8 GB of memory and the whole map claimed 32.4 on D: on L in parts, with no build or suite beside it; the whole is D's if L cannot.
+- On L his settings lie in `C:/Users/zackn/OneDrive/Documents/Assetto Corsa`: the bench needs `--documents` with that path, without it it refuses.
+- The map in his game stays as it is until he has seen the lighter one.
+TIER: check it for the weighing; prove it for a map that is written anew.
