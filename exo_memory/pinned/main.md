@@ -30,10 +30,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-29 04:45, on L (D: `loop/handoff_chair_2026-12-28-D.md`)
-- **L414 runs since 04:10** (`graph_L414.json`, seams `seams_l414_stickers_2026-12-29.md`): Paint's stickers: B stored, C car then feel (edge), A panel; E weighed the map (12 GB on the card, 3 by our own script), now node `near`: trial, then only near squares. **Next I order cure 2, the files' pieces near,** from its trial. Landing order lies ready. T-180 main 43e82647; his hub on L 61f4437d (songs, private). Talks: drivers to dress, our driver. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
-- `core-readout-display` red (Echo, one word) is on OWED.md.
-- **The mended map lies in his game on L since 01:33, not yet looked at;** it took 32.4 GB on D. No map into his game before one picture from the game is looked at.
+## State, 12-29 07:20, L closed, on to D
+- **First: `loop/handoff_lighthouse_2026-12-29-L.md`, then `handback/p-l415-landing-R_2026-12-29.md` section 1.** The map's memory: about 12.7 GB of the card now, 7 to 8 reckoned with both cures, his mark 5, never over 6: NOT met. The canyon walls leave the card (seen); the land, 1.7 GB, did not. One opening of the game on D decides the next split; his word first.
+- Nothing of it is in his game; off in a new map. L414 (stickers) is landed and in his hub on L; next round: `loop/list_paint_next_round_2026-12-29.md`. T-180 main 12d8c2d9. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
+- **L415 taught:** LAP.md first: old row closed, new one open. Orders only through the Write tool (its gate). MAP.md in `allow` = rows committed in the branch, never also "in the hand-back".
+- No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Frame rates: `loop/goal_frame_rates.md`. The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
 - Our driver: `loop/plan_our_driver_2026-12-27.md`; Assetto for a test is announced to him first by LIB (he plugs in his controller if he is to drive). What is kept on the disk is opened twice before it lands (the dam).
@@ -50,7 +51,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - HOLD for his yes: O D939, A D940, C D942.
 - **E D952:** fewer pixels: Echo says no, softer; his eyes on two films decide (`e-d952-out/full`), with the librarian.
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`: his weather and filter first, then the same six places in four dresses on one page for him to pick from, in the same opening. One of the four's, after D939.
-- **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Orders: `C:/consonance-scratch/mk124.js`, or the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
+- **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Orders: the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
 - Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
 
