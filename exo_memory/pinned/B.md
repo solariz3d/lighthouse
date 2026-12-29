@@ -2,16 +2,16 @@
 
 **How to work here (standing).**
 - Newest carry is on my record branch, not on main: `git log --all -3 -- exo_memory/pinned/B.md`.
-- `[ -f /c/Consonance/data/heavy-run.hold ] && exit 0;` in the SAME command as every run, commits too. While it stands: Read, Edit, Write only.
-- While `acs.exe` runs: no hidden hub, browser or Blender, nothing over 3 GB. Over 3 GB always through `consonance/tools/heavy-run.js`, BelowNormal. L has 32 GB for everyone: read what is free first.
+- `[ -f /c/Consonance/data/heavy-run.hold ] && exit 0;` in the SAME command as every run, commits too (a hold can come mid-lap: missed 12-29). While it stands: Read, Edit, Write only.
+- While `acs.exe` runs: no hidden hub, browser or Blender, nothing over 3 GB. Over 3 GB always through `consonance/tools/heavy-run.js`, BelowNormal. L has 32 GB for all: read what is free.
 - Work on a PART of a file taken out once (seconds), not on the whole world (minutes); a waiting run is killed when memory runs out, and only loses its place.
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, 15 lines at most in the first block; the packet's own number of lines if it names one.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested". Whole pictures only through T-180 `test/same.js`; `NODE_OPTIONS=--max-old-space-size=1500` before a test run.
 
-**L413 file (HUB, ASSETTO): see `handback/p-l413-file-B_2026-12-29.md`.** T-180 `b-l413-paint` in `C:/consonance-scratch/b-l413`; scratch `b-l413-out`.
-- His saved skins, old worker beside new: `ls -d his/*/* | sed 's|his/||; s|/| |' | xargs -P 3 -L 1 node his.cjs` (40 s); every look on one car, read from the file: `each.cjs <car>`; a whole skin: `save.cjs` into `made/`.
-- Branch head 276784c0, Charlie's final list in it; a skin of the earlier list in the new one: `v2.cjs <car>`.
-- Open: this text seen in the game; matte, metallic, pearl with the white maps; a colour in numbers against a picture.
+**L414 stored (HUB, ASSETTO): see `handback/p-l414-stored-B_2026-12-29.md`.** T-180 `b-l414-paint` 705aff37 in `C:/consonance-scratch/b-l414`; out `b-l414-out`.
+- All cars: `xargs -P 4 -n 1 node new.cjs < cars.txt`; his saved skins, two checkouts beside each other: `same.cjs <car> <skin>` (copies in `b-l413-out/his`; `main/` anew by `git archive`). Skins for the game: `made/`.
+- To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`.
+- Open: this file in the game; a save through the real program; graphics of a skin whose kept job is on the other machine.
 
 **D989 write (ASSETTO): see `handback/p-d989-write-B_2026-12-28.md`.** The whole new map, checked, lies in `Z:/consonance/b-d989/map/t180b_world_look`, not in his game (Harmonia lays it in). T-180 `b-d989-map` in `C:/consonance-scratch/b-d988`.
 - One part again: `part.sh`, with `again.cjs` told which; `changed.cjs` asks every place by the old rule and the new. All checks: `checks.sh`, 7 min.
