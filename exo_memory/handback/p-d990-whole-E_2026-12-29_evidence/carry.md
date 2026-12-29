@@ -1,0 +1,11 @@
+# E's carry (D990 whole handed on, 2026-12-29)
+- **The whole map in the game, today / our own script / the patch's streaming:** hub 10.24 / 4.47 / 5.29 GB of the card; most at any stop 10.40 / 4.74 / 7.50. Canyon 266 / 259 / 555 frames. Ours is the only one under 5 while driving.
+- **Ours has wrong paint in small things** (hub's light strips brown, floor circles gone, shade roofs at nuclear, holes in a shadow), from its first run, on today's map too. Alpha mends it: `packet_d990_paint`. Nothing goes into his map before that is seen.
+- **Look for wrong paint, not only for holes.** Crop the full-size pictures, three side by side; a shrunken pair hid it from three of us, twice.
+- **A cure that is twice as quick: look at its picture first.** `model` was 503 frames because the land was not drawn.
+- **A setting tried inside one opening can stay behind** (`back` changed the shared paint): put the one that changes paint LAST, or give it its own opening.
+- **What is in his game is `G:/t180-land-trial/t180b_land_a`** (same bytes): 3,711 MB packed. `b-d989/map` is an OLDER build with shared pictures.
+- **Lay a trial:** `_evidence/lay.sh`, `swift.sh`, `pack.sh` (pack it as his is, or loading times are not comparable); lists `visit.mjs`, `lists.mjs`; two halves in one sitting, 28 minutes for 8 openings.
+- **Git Bash turns `/E` into a drive path** (robocopy copied nothing, and a pipe to tail gave exit 0): `cp -r`, and `set -o pipefail`. `python` here is only the shop's stand-in: use node.
+- **Wants a second look:** the fall from far-off into the canyon differs at its last place in all three maps, today's too.
+- **Trial worlds on G:** `t180b_new` (Charlie's map), `t180b_new_swift` (ours), `t180b_new_patch`; `t180b_new_script`, `t180b_e2_all`, `t180b_e3_seat` may go.
