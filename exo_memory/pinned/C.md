@@ -4,12 +4,12 @@
 - Heavy runs: only through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. On 12-28 four of mine past the line choked his laptop. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
 - Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing.
 - The app stops waiting background runs when memory is short: write scripts that take up where they stopped.
-- Try a script on a small made-up case before it waits in line. A wrapper must hand back the exit code.
+- A wrapper must hand back the exit code.
 - Edit CRLF files by a node script that counts its matches. A syntax check does not see a name never imported.
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L413 `list`** (`handback/p-l413-list-C_2026-12-29.md`), HUB, T-180 `c-l413-paint` c8c9f224 in `C:/consonance-scratch/c-l413`: `src/paint/parts.js`, what each piece of a car is. See it: bench `world/car-parts --sheet parts`; what a piece is called: `--sheet trim --without body,glass`. Tests of a "check it" piece are Harmonia's: the gate refuses mine, write them and say they were not run.
+**Newest: L413 `list`, second pass** (`handback/p-l413-list-C_2026-12-29.md`), HUB, T-180 `c-l413-paint` 39b077d4 in `C:/consonance-scratch/c-l413`: `src/paint/parts.js`, what each piece of a car is and the thing in its part. See it: bench `world/car-parts --sheet parts`; makers' names: `--sheet trim --without body,glass`. Tests are Harmonia's: write them, say not run. Next: pieces welded into one (point 6 there).
 
 **Before it: D989 `laying`** (`handback/p-d989-laying-C_2026-12-28.md`), HUB, T-180 `c-d989-hub` 9edb53a1, same two checkouts: `src-tauri/src/mapin.rs`, `gfx.rs`, `settings/mapin.js`, `tools/world-package.cjs`. Open: never pressed in a built app, no fetch over https. Echo puts the profiles' values in. Cargo: `CARGO_TARGET_DIR=Z:/consonance/c-d989/target`. NEXT: nothing given.
 

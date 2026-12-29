@@ -33,7 +33,7 @@
       ]
     },
     "sheet": {
-      "what": "no; parts: each car in three pictures, every part in its own colour with its word beside it, in the third the body seen through; or some parts' keys with commas between (trim,lamps): the same pictures with the makers' own names on the pieces of those parts",
+      "what": "no; parts: each car in six pictures, every part in its own colour and every thing in it (pipes, turbine) in a shade of that with its word beside it, from the third on the body seen through, the last three near: a front wheel, the tail, the cockpit; or some parts' keys with commas between (trim,lamps): the same pictures with the makers' own names on the pieces of those parts",
       "default": "no"
     },
     "without": {
@@ -53,7 +53,7 @@
       "default": "1000x620"
     }
   },
-  "out": "car-parts.txt: a line a car (pieces, parts, how many looks share their picture with another part, faults), then its parts with their looks and pieces; car-parts.json: the checkout's own list. With a sheet: sheet.jpg, a row a car. Exit 1 if a shown piece is in no part or in two, or two of a car have one name.",
+  "out": "car-parts.txt: a line a car (pieces, parts, things, how many looks share their picture with another part, faults), then its parts with their things, looks and pieces; car-parts.json: the checkout's own list. With a sheet: sheet.jpg, two rows a car. Exit 1 if a shown piece is in no part or in two, or two of a car have one name.",
   "reset": "Nothing is left: cars and checkout are only read.",
   "variations": [
     {
