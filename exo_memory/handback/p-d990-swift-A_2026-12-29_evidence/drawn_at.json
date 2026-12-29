@@ -1,0 +1,2141 @@
+[
+ {
+  "way": "today",
+  "stop": "hub",
+  "k": 31,
+  "ms": 4.6,
+  "gpu": 4.53,
+  "view": {
+   "draws": 5018,
+   "tris": 22020033,
+   "points": 24540817
+  },
+  "round": {
+   "draws": 14712,
+   "tris": 60273482,
+   "points": 63030690
+  },
+  "near200": {
+   "draws": 412,
+   "tris": 3301035,
+   "points": 5883462
+  },
+  "near1500": {
+   "draws": 1731,
+   "tris": 8510343,
+   "points": 11988493
+  },
+  "by": [
+   [
+    "land_0.kn5",
+    {
+     "draws": 426,
+     "tris": 4742031,
+     "points": 2897079
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 437,
+     "tris": 4415121,
+     "points": 2663702
+    }
+   ],
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "made.kn5",
+    {
+     "draws": 208,
+     "tris": 1958521,
+     "points": 2632821
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 145,
+     "tris": 1869241,
+     "points": 1155164
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 319,
+     "tris": 1562619,
+     "points": 3623303
+    }
+   ],
+   [
+    "place_well.kn5",
+    {
+     "draws": 90,
+     "tris": 911534,
+     "points": 1646214
+    }
+   ],
+   [
+    "roadside_steel.kn5",
+    {
+     "draws": 219,
+     "tris": 485759,
+     "points": 532853
+    }
+   ]
+  ]
+ },
+ {
+  "way": "today",
+  "stop": "nuclear",
+  "k": 31,
+  "ms": 2.9,
+  "gpu": 2.88,
+  "view": {
+   "draws": 1226,
+   "tris": 4245550,
+   "points": 3890504
+  },
+  "round": {
+   "draws": 14483,
+   "tris": 57981471,
+   "points": 59498634
+  },
+  "near200": {
+   "draws": 194,
+   "tris": 547745,
+   "points": 679936
+  },
+  "near1500": {
+   "draws": 962,
+   "tris": 5278157,
+   "points": 4476548
+  },
+  "by": [
+   [
+    "land_5.kn5",
+    {
+     "draws": 197,
+     "tris": 2150028,
+     "points": 1386233
+    }
+   ],
+   [
+    "place_nuclear.kn5",
+    {
+     "draws": 253,
+     "tris": 830239,
+     "points": 1050133
+    }
+   ],
+   [
+    "land_7.kn5",
+    {
+     "draws": 46,
+     "tris": 738966,
+     "points": 415948
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 80,
+     "tris": 349273,
+     "points": 827720
+    }
+   ],
+   [
+    "roadside_steel.kn5",
+    {
+     "draws": 52,
+     "tris": 81209,
+     "points": 88670
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 84,
+     "tris": 36966,
+     "points": 26569
+    }
+   ],
+   [
+    "rock_and_water.kn5",
+    {
+     "draws": 289,
+     "tris": 17444,
+     "points": 48179
+    }
+   ],
+   [
+    "marks.kn5",
+    {
+     "draws": 145,
+     "tris": 16414,
+     "points": 16951
+    }
+   ]
+  ]
+ },
+ {
+  "way": "today",
+  "stop": "canyon-a",
+  "k": 31,
+  "ms": 3.9,
+  "gpu": 3.87,
+  "view": {
+   "draws": 9155,
+   "tris": 36929094,
+   "points": 37546103
+  },
+  "round": {
+   "draws": 14267,
+   "tris": 57384034,
+   "points": 58026930
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 654,
+   "tris": 4034641,
+   "points": 3320894
+  },
+  "by": [
+   [
+    "land_5.kn5",
+    {
+     "draws": 431,
+     "tris": 4521926,
+     "points": 2843766
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 357,
+     "tris": 4032309,
+     "points": 2462026
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 259,
+     "tris": 3401496,
+     "points": 2068741
+    }
+   ],
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 224,
+     "tris": 2324562,
+     "points": 1425297
+    }
+   ],
+   [
+    "made.kn5",
+    {
+     "draws": 238,
+     "tris": 2278790,
+     "points": 3254662
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 224,
+     "tris": 1850397,
+     "points": 1144866
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 188,
+     "tris": 1523226,
+     "points": 911107
+    }
+   ]
+  ]
+ },
+ {
+  "way": "today",
+  "stop": "canyon-long",
+  "k": 62,
+  "ms": 1.9,
+  "gpu": 1.88,
+  "view": {
+   "draws": 155,
+   "tris": 947826,
+   "points": 908625
+  },
+  "round": {
+   "draws": 14731,
+   "tris": 60681232,
+   "points": 63468726
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 654,
+   "tris": 4034641,
+   "points": 3320894
+  },
+  "by": [
+   [
+    "land_6.kn5",
+    {
+     "draws": 34,
+     "tris": 430697,
+     "points": 280439
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 21,
+     "tris": 266834,
+     "points": 182662
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 23,
+     "tris": 161087,
+     "points": 347551
+    }
+   ],
+   [
+    "roadside_steel.kn5",
+    {
+     "draws": 18,
+     "tris": 48276,
+     "points": 53577
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 14,
+     "tris": 10706,
+     "points": 7454
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 4,
+     "tris": 9840,
+     "points": 5084
+    }
+   ],
+   [
+    "roadside_stone.kn5",
+    {
+     "draws": 15,
+     "tris": 9607,
+     "points": 11247
+    }
+   ],
+   [
+    "roadside_concrete.kn5",
+    {
+     "draws": 5,
+     "tris": 3900,
+     "points": 4569
+    }
+   ]
+  ]
+ },
+ {
+  "way": "today",
+  "stop": "far-off",
+  "k": 31,
+  "ms": 3.8,
+  "gpu": 3.79,
+  "view": {
+   "draws": 6219,
+   "tris": 25389940,
+   "points": 24049907
+  },
+  "round": {
+   "draws": 14275,
+   "tris": 57393304,
+   "points": 58048906
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 534,
+   "tris": 3427415,
+   "points": 2715096
+  },
+  "by": [
+   [
+    "land_2.kn5",
+    {
+     "draws": 525,
+     "tris": 5363904,
+     "points": 3215766
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 426,
+     "tris": 4742031,
+     "points": 2897079
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 357,
+     "tris": 3610868,
+     "points": 2251616
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 421,
+     "tris": 2035530,
+     "points": 4541463
+    }
+   ],
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 331,
+     "tris": 1637290,
+     "points": 1909857
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 123,
+     "tris": 1588721,
+     "points": 968331
+    }
+   ],
+   [
+    "made.kn5",
+    {
+     "draws": 161,
+     "tris": 1250208,
+     "points": 1571580
+    }
+   ],
+   [
+    "place_well.kn5",
+    {
+     "draws": 90,
+     "tris": 911534,
+     "points": 1646214
+    }
+   ]
+  ]
+ },
+ {
+  "way": "patch",
+  "stop": "hub",
+  "k": 1.5,
+  "ms": 3.3,
+  "gpu": null,
+  "view": {
+   "draws": 1959,
+   "tris": 5808981,
+   "points": 8265460
+  },
+  "round": {
+   "draws": 5489,
+   "tris": 12817478,
+   "points": 15782406
+  },
+  "near200": {
+   "draws": 412,
+   "tris": 3301035,
+   "points": 5883462
+  },
+  "near1500": {
+   "draws": 891,
+   "tris": 5075119,
+   "points": 7816097
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 567209,
+     "points": 456104
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 99,
+     "tris": 534118,
+     "points": 419212
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 379,
+     "tris": 357070,
+     "points": 252855
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 37,
+     "tris": 329064,
+     "points": 882196
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 23,
+     "tris": 224327,
+     "points": 149893
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 28,
+     "tris": 190092,
+     "points": 169279
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 39,
+     "tris": 188855,
+     "points": 97716
+    }
+   ]
+  ]
+ },
+ {
+  "way": "patch",
+  "stop": "nuclear",
+  "k": 1.5,
+  "ms": 2.2,
+  "gpu": null,
+  "view": {
+   "draws": 547,
+   "tris": 1759969,
+   "points": 1737818
+  },
+  "round": {
+   "draws": 4823,
+   "tris": 11364173,
+   "points": 12175862
+  },
+  "near200": {
+   "draws": 194,
+   "tris": 547745,
+   "points": 679936
+  },
+  "near1500": {
+   "draws": 563,
+   "tris": 2752072,
+   "points": 2538789
+  },
+  "by": [
+   [
+    "land_5.kn5",
+    {
+     "draws": 71,
+     "tris": 835696,
+     "points": 623521
+    }
+   ],
+   [
+    "place_nuclear.kn5",
+    {
+     "draws": 242,
+     "tris": 765758,
+     "points": 964190
+    }
+   ],
+   [
+    "land_7.kn5",
+    {
+     "draws": 16,
+     "tris": 78053,
+     "points": 61320
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 68,
+     "tris": 41319,
+     "points": 29338
+    }
+   ],
+   [
+    "fx_lit.kn5",
+    {
+     "draws": 1,
+     "tris": 12475,
+     "points": 14467
+    }
+   ],
+   [
+    "rock_and_water.kn5",
+    {
+     "draws": 60,
+     "tris": 8209,
+     "points": 22387
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 10,
+     "tris": 5880,
+     "points": 3038
+    }
+   ],
+   [
+    "marks.kn5",
+    {
+     "draws": 26,
+     "tris": 3943,
+     "points": 5243
+    }
+   ]
+  ]
+ },
+ {
+  "way": "patch",
+  "stop": "canyon-a",
+  "k": 1.5,
+  "ms": 2,
+  "gpu": null,
+  "view": {
+   "draws": 3438,
+   "tris": 7679449,
+   "points": 8934002
+  },
+  "round": {
+   "draws": 4953,
+   "tris": 11650947,
+   "points": 12830377
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 367,
+   "tris": 2526186,
+   "points": 2087549
+  },
+  "by": [
+   [
+    "place_farms.kn5",
+    {
+     "draws": 101,
+     "tris": 806281,
+     "points": 1145589
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 96,
+     "tris": 682794,
+     "points": 485616
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 565,
+     "tris": 637239,
+     "points": 445108
+    }
+   ],
+   [
+    "land_5.kn5",
+    {
+     "draws": 92,
+     "tris": 544630,
+     "points": 449458
+    }
+   ],
+   [
+    "place_grandstand.kn5",
+    {
+     "draws": 125,
+     "tris": 514486,
+     "points": 789144
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 41,
+     "tris": 479920,
+     "points": 333468
+    }
+   ],
+   [
+    "hub.kn5",
+    {
+     "draws": 46,
+     "tris": 467442,
+     "points": 699653
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 77,
+     "tris": 330951,
+     "points": 289610
+    }
+   ]
+  ]
+ },
+ {
+  "way": "patch",
+  "stop": "canyon-long",
+  "k": 1.5,
+  "ms": 1.8,
+  "gpu": null,
+  "view": {
+   "draws": 148,
+   "tris": 918243,
+   "points": 840534
+  },
+  "round": {
+   "draws": 4953,
+   "tris": 11650947,
+   "points": 12830377
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 367,
+   "tris": 2526186,
+   "points": 2087549
+  },
+  "by": [
+   [
+    "land_6.kn5",
+    {
+     "draws": 34,
+     "tris": 430697,
+     "points": 280439
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 21,
+     "tris": 266834,
+     "points": 182662
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 19,
+     "tris": 133018,
+     "points": 280443
+    }
+   ],
+   [
+    "roadside_steel.kn5",
+    {
+     "draws": 13,
+     "tris": 44364,
+     "points": 49021
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 14,
+     "tris": 10732,
+     "points": 7469
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 4,
+     "tris": 9840,
+     "points": 5084
+    }
+   ],
+   [
+    "roadside_stone.kn5",
+    {
+     "draws": 15,
+     "tris": 9607,
+     "points": 11247
+    }
+   ],
+   [
+    "roadside_concrete.kn5",
+    {
+     "draws": 5,
+     "tris": 3900,
+     "points": 4569
+    }
+   ]
+  ]
+ },
+ {
+  "way": "patch",
+  "stop": "far-off",
+  "k": 1.5,
+  "ms": 2.1,
+  "gpu": null,
+  "view": {
+   "draws": 2075,
+   "tris": 4587238,
+   "points": 4762911
+  },
+  "round": {
+   "draws": 4748,
+   "tris": 10560014,
+   "points": 11432576
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 232,
+   "tris": 1942908,
+   "points": 1601975
+  },
+  "by": [
+   [
+    "land_4.kn5",
+    {
+     "draws": 122,
+     "tris": 1065923,
+     "points": 791049
+    }
+   ],
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 175,
+     "tris": 517457,
+     "points": 840736
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 485,
+     "tris": 506170,
+     "points": 354275
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 453265,
+     "points": 359074
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 101,
+     "tris": 373866,
+     "points": 324298
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 29,
+     "tris": 373565,
+     "points": 245456
+    }
+   ],
+   [
+    "place_circuit.kn5",
+    {
+     "draws": 33,
+     "tris": 124643,
+     "points": 114999
+    }
+   ],
+   [
+    "place_drift.kn5",
+    {
+     "draws": 47,
+     "tris": 119514,
+     "points": 162740
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "hub",
+  "k": 1.5,
+  "ms": 3.7,
+  "gpu": 3.63,
+  "view": {
+   "draws": 1959,
+   "tris": 5808981,
+   "points": 8265460
+  },
+  "round": {
+   "draws": 5489,
+   "tris": 12817478,
+   "points": 15782406
+  },
+  "near200": {
+   "draws": 412,
+   "tris": 3301035,
+   "points": 5883462
+  },
+  "near1500": {
+   "draws": 891,
+   "tris": 5075119,
+   "points": 7816097
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 567209,
+     "points": 456104
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 99,
+     "tris": 534118,
+     "points": 419212
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 379,
+     "tris": 357070,
+     "points": 252855
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 37,
+     "tris": 329064,
+     "points": 882196
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 23,
+     "tris": 224327,
+     "points": 149893
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 28,
+     "tris": 190092,
+     "points": 169279
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 39,
+     "tris": 188855,
+     "points": 97716
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "nuclear",
+  "k": 1.5,
+  "ms": 2.7,
+  "gpu": 2.63,
+  "view": {
+   "draws": 547,
+   "tris": 1759969,
+   "points": 1737818
+  },
+  "round": {
+   "draws": 4823,
+   "tris": 11364173,
+   "points": 12175862
+  },
+  "near200": {
+   "draws": 194,
+   "tris": 547745,
+   "points": 679936
+  },
+  "near1500": {
+   "draws": 563,
+   "tris": 2752072,
+   "points": 2538789
+  },
+  "by": [
+   [
+    "land_5.kn5",
+    {
+     "draws": 71,
+     "tris": 835696,
+     "points": 623521
+    }
+   ],
+   [
+    "place_nuclear.kn5",
+    {
+     "draws": 242,
+     "tris": 765758,
+     "points": 964190
+    }
+   ],
+   [
+    "land_7.kn5",
+    {
+     "draws": 16,
+     "tris": 78053,
+     "points": 61320
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 68,
+     "tris": 41319,
+     "points": 29338
+    }
+   ],
+   [
+    "fx_lit.kn5",
+    {
+     "draws": 1,
+     "tris": 12475,
+     "points": 14467
+    }
+   ],
+   [
+    "rock_and_water.kn5",
+    {
+     "draws": 60,
+     "tris": 8209,
+     "points": 22387
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 10,
+     "tris": 5880,
+     "points": 3038
+    }
+   ],
+   [
+    "marks.kn5",
+    {
+     "draws": 26,
+     "tris": 3943,
+     "points": 5243
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "canyon-a",
+  "k": 1.5,
+  "ms": 4.1,
+  "gpu": 4.06,
+  "view": {
+   "draws": 3438,
+   "tris": 7679449,
+   "points": 8934002
+  },
+  "round": {
+   "draws": 4953,
+   "tris": 11650947,
+   "points": 12830377
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 367,
+   "tris": 2526186,
+   "points": 2087549
+  },
+  "by": [
+   [
+    "place_farms.kn5",
+    {
+     "draws": 101,
+     "tris": 806281,
+     "points": 1145589
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 96,
+     "tris": 682794,
+     "points": 485616
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 565,
+     "tris": 637239,
+     "points": 445108
+    }
+   ],
+   [
+    "land_5.kn5",
+    {
+     "draws": 92,
+     "tris": 544630,
+     "points": 449458
+    }
+   ],
+   [
+    "place_grandstand.kn5",
+    {
+     "draws": 125,
+     "tris": 514486,
+     "points": 789144
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 41,
+     "tris": 479920,
+     "points": 333468
+    }
+   ],
+   [
+    "hub.kn5",
+    {
+     "draws": 46,
+     "tris": 467442,
+     "points": 699653
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 77,
+     "tris": 330951,
+     "points": 289610
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "canyon-long",
+  "k": 2.5,
+  "ms": 2.2,
+  "gpu": 2.2,
+  "view": {
+   "draws": 155,
+   "tris": 948344,
+   "points": 910051
+  },
+  "round": {
+   "draws": 5909,
+   "tris": 15426710,
+   "points": 16050949
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 570,
+   "tris": 3662803,
+   "points": 2980840
+  },
+  "by": [
+   [
+    "land_6.kn5",
+    {
+     "draws": 34,
+     "tris": 430697,
+     "points": 280439
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 21,
+     "tris": 266834,
+     "points": 182662
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 23,
+     "tris": 161087,
+     "points": 347551
+    }
+   ],
+   [
+    "roadside_steel.kn5",
+    {
+     "draws": 16,
+     "tris": 46422,
+     "points": 51445
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 14,
+     "tris": 10706,
+     "points": 7454
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 4,
+     "tris": 9840,
+     "points": 5084
+    }
+   ],
+   [
+    "roadside_stone.kn5",
+    {
+     "draws": 15,
+     "tris": 9607,
+     "points": 11247
+    }
+   ],
+   [
+    "roadside_concrete.kn5",
+    {
+     "draws": 5,
+     "tris": 3900,
+     "points": 4569
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "far-off",
+  "k": 1.5,
+  "ms": 3.4,
+  "gpu": 3.35,
+  "view": {
+   "draws": 2075,
+   "tris": 4587238,
+   "points": 4762911
+  },
+  "round": {
+   "draws": 4748,
+   "tris": 10560014,
+   "points": 11432576
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 232,
+   "tris": 1942908,
+   "points": 1601975
+  },
+  "by": [
+   [
+    "land_4.kn5",
+    {
+     "draws": 122,
+     "tris": 1065923,
+     "points": 791049
+    }
+   ],
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 175,
+     "tris": 517457,
+     "points": 840736
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 485,
+     "tris": 506170,
+     "points": 354275
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 453265,
+     "points": 359074
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 101,
+     "tris": 373866,
+     "points": 324298
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 29,
+     "tris": 373565,
+     "points": 245456
+    }
+   ],
+   [
+    "place_circuit.kn5",
+    {
+     "draws": 33,
+     "tris": 124643,
+     "points": 114999
+    }
+   ],
+   [
+    "place_drift.kn5",
+    {
+     "draws": 47,
+     "tris": 119514,
+     "points": 162740
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "hub",
+  "k": 1,
+  "ms": 3.6,
+  "gpu": 3.57,
+  "view": {
+   "draws": 1664,
+   "tris": 5219212,
+   "points": 7580577
+  },
+  "round": {
+   "draws": 4541,
+   "tris": 10928067,
+   "points": 13911607
+  },
+  "near200": {
+   "draws": 391,
+   "tris": 3165532,
+   "points": 5651153
+  },
+  "near1500": {
+   "draws": 742,
+   "tris": 4251398,
+   "points": 6693963
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 444770,
+     "points": 351323
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 98,
+     "tris": 376919,
+     "points": 304517
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 327,
+     "tris": 363099,
+     "points": 256613
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 30,
+     "tris": 267473,
+     "points": 754062
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 23,
+     "tris": 173135,
+     "points": 89594
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 21,
+     "tris": 171015,
+     "points": 118540
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 28,
+     "tris": 138782,
+     "points": 126838
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "hub",
+  "k": 2.5,
+  "ms": 4.1,
+  "gpu": 4.01,
+  "view": {
+   "draws": 2288,
+   "tris": 7334909,
+   "points": 9797778
+  },
+  "round": {
+   "draws": 7126,
+   "tris": 18397482,
+   "points": 20933493
+  },
+  "near200": {
+   "draws": 412,
+   "tris": 3301035,
+   "points": 5883462
+  },
+  "near1500": {
+   "draws": 1114,
+   "tris": 5926056,
+   "points": 8867913
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 120,
+     "tris": 932643,
+     "points": 686621
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 99,
+     "tris": 811831,
+     "points": 643579
+    }
+   ],
+   [
+    "place_solartower.kn5",
+    {
+     "draws": 140,
+     "tris": 405538,
+     "points": 542557
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 31,
+     "tris": 360012,
+     "points": 288074
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 407,
+     "tris": 352264,
+     "points": 249145
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 29,
+     "tris": 348502,
+     "points": 218474
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 37,
+     "tris": 329064,
+     "points": 882196
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "far-off",
+  "k": 1,
+  "ms": 2.6,
+  "gpu": 2.6,
+  "view": {
+   "draws": 1671,
+   "tris": 3492354,
+   "points": 3628785
+  },
+  "round": {
+   "draws": 3895,
+   "tris": 8238987,
+   "points": 9162568
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 119,
+   "tris": 1001967,
+   "points": 777708
+  },
+  "by": [
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 79,
+     "tris": 542114,
+     "points": 876903
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 86,
+     "tris": 533606,
+     "points": 452478
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 447,
+     "tris": 496874,
+     "points": 347525
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 418371,
+     "points": 328802
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 25,
+     "tris": 287015,
+     "points": 197528
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 101,
+     "tris": 277777,
+     "points": 245301
+    }
+   ],
+   [
+    "place_circuit.kn5",
+    {
+     "draws": 33,
+     "tris": 124643,
+     "points": 114999
+    }
+   ],
+   [
+    "place_lines.kn5",
+    {
+     "draws": 145,
+     "tris": 111069,
+     "points": 150214
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours",
+  "stop": "far-off",
+  "k": 2.5,
+  "ms": 4.8,
+  "gpu": 4.68,
+  "view": {
+   "draws": 2431,
+   "tris": 6065532,
+   "points": 5638897
+  },
+  "round": {
+   "draws": 5785,
+   "tris": 14744520,
+   "points": 15090594
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 440,
+   "tris": 2968618,
+   "points": 2410709
+  },
+  "by": [
+   [
+    "land_4.kn5",
+    {
+     "draws": 213,
+     "tris": 2258276,
+     "points": 1488660
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 106,
+     "tris": 607173,
+     "points": 506495
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 557852,
+     "points": 448214
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 530,
+     "tris": 492814,
+     "points": 345418
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 29,
+     "tris": 373565,
+     "points": 245456
+    }
+   ],
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 144,
+     "tris": 262034,
+     "points": 419099
+    }
+   ],
+   [
+    "roadside_land.kn5",
+    {
+     "draws": 51,
+     "tris": 177824,
+     "points": 358334
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 23,
+     "tris": 131978,
+     "points": 118123
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours2",
+  "stop": "hub",
+  "k": 1.5,
+  "ms": 4,
+  "gpu": 3.93,
+  "view": {
+   "draws": 1959,
+   "tris": 5808981,
+   "points": 8265460
+  },
+  "round": {
+   "draws": 5489,
+   "tris": 12817478,
+   "points": 15782406
+  },
+  "near200": {
+   "draws": 412,
+   "tris": 3301035,
+   "points": 5883462
+  },
+  "near1500": {
+   "draws": 891,
+   "tris": 5075119,
+   "points": 7816097
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 181,
+     "tris": 2451260,
+     "points": 4455357
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 567209,
+     "points": 456104
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 99,
+     "tris": 534118,
+     "points": 419212
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 379,
+     "tris": 357070,
+     "points": 252855
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 37,
+     "tris": 329064,
+     "points": 882196
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 23,
+     "tris": 224327,
+     "points": 149893
+    }
+   ],
+   [
+    "land_1.kn5",
+    {
+     "draws": 28,
+     "tris": 190092,
+     "points": 169279
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 39,
+     "tris": 188855,
+     "points": 97716
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours2",
+  "stop": "canyon-a",
+  "k": 1.5,
+  "ms": 4.2,
+  "gpu": 4.09,
+  "view": {
+   "draws": 3438,
+   "tris": 7679449,
+   "points": 8934002
+  },
+  "round": {
+   "draws": 4953,
+   "tris": 11650947,
+   "points": 12830377
+  },
+  "near200": {
+   "draws": 79,
+   "tris": 544429,
+   "points": 498892
+  },
+  "near1500": {
+   "draws": 367,
+   "tris": 2526186,
+   "points": 2087549
+  },
+  "by": [
+   [
+    "place_farms.kn5",
+    {
+     "draws": 101,
+     "tris": 806281,
+     "points": 1145589
+    }
+   ],
+   [
+    "land_4.kn5",
+    {
+     "draws": 96,
+     "tris": 682794,
+     "points": 485616
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 565,
+     "tris": 637239,
+     "points": 445108
+    }
+   ],
+   [
+    "land_5.kn5",
+    {
+     "draws": 92,
+     "tris": 544630,
+     "points": 449458
+    }
+   ],
+   [
+    "place_grandstand.kn5",
+    {
+     "draws": 125,
+     "tris": 514486,
+     "points": 789144
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 41,
+     "tris": 479920,
+     "points": 333468
+    }
+   ],
+   [
+    "hub.kn5",
+    {
+     "draws": 46,
+     "tris": 467442,
+     "points": 699653
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 77,
+     "tris": 330951,
+     "points": 289610
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours2",
+  "stop": "far-off",
+  "k": 1.5,
+  "ms": 3.3,
+  "gpu": 3.29,
+  "view": {
+   "draws": 2075,
+   "tris": 4587238,
+   "points": 4762911
+  },
+  "round": {
+   "draws": 4748,
+   "tris": 10560014,
+   "points": 11432576
+  },
+  "near200": {
+   "draws": 0,
+   "tris": 0,
+   "points": 0
+  },
+  "near1500": {
+   "draws": 232,
+   "tris": 1942908,
+   "points": 1601975
+  },
+  "by": [
+   [
+    "land_4.kn5",
+    {
+     "draws": 122,
+     "tris": 1065923,
+     "points": 791049
+    }
+   ],
+   [
+    "place_solarfarm.kn5",
+    {
+     "draws": 175,
+     "tris": 517457,
+     "points": 840736
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 485,
+     "tris": 506170,
+     "points": 354275
+    }
+   ],
+   [
+    "land_0.kn5",
+    {
+     "draws": 96,
+     "tris": 453265,
+     "points": 359074
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 101,
+     "tris": 373866,
+     "points": 324298
+    }
+   ],
+   [
+    "land_6.kn5",
+    {
+     "draws": 29,
+     "tris": 373565,
+     "points": 245456
+    }
+   ],
+   [
+    "place_circuit.kn5",
+    {
+     "draws": 33,
+     "tris": 124643,
+     "points": 114999
+    }
+   ],
+   [
+    "place_drift.kn5",
+    {
+     "draws": 47,
+     "tris": 119514,
+     "points": 162740
+    }
+   ]
+  ]
+ },
+ {
+  "way": "ours2",
+  "stop": "high-hub",
+  "k": 1.5,
+  "ms": 3.3,
+  "gpu": 3.31,
+  "view": {
+   "draws": 945,
+   "tris": 2693536,
+   "points": 3877578
+  },
+  "round": {
+   "draws": 5362,
+   "tris": 11718458,
+   "points": 13210247
+  },
+  "near200": {
+   "draws": 4,
+   "tris": 55804,
+   "points": 59487
+  },
+  "near1500": {
+   "draws": 785,
+   "tris": 3996078,
+   "points": 5209130
+  },
+  "by": [
+   [
+    "hub.kn5",
+    {
+     "draws": 101,
+     "tris": 1131840,
+     "points": 1816517
+    }
+   ],
+   [
+    "place_protos.kn5",
+    {
+     "draws": 30,
+     "tris": 267473,
+     "points": 754062
+    }
+   ],
+   [
+    "land_3.kn5",
+    {
+     "draws": 26,
+     "tris": 218528,
+     "points": 154534
+    }
+   ],
+   [
+    "wild_stone.kn5",
+    {
+     "draws": 11,
+     "tris": 160530,
+     "points": 83082
+    }
+   ],
+   [
+    "roads.kn5",
+    {
+     "draws": 94,
+     "tris": 116853,
+     "points": 77725
+    }
+   ],
+   [
+    "land_2.kn5",
+    {
+     "draws": 34,
+     "tris": 107080,
+     "points": 64728
+    }
+   ],
+   [
+    "wild_bursage.kn5",
+    {
+     "draws": 52,
+     "tris": 78866,
+     "points": 118311
+    }
+   ],
+   [
+    "place_solartower.kn5",
+    {
+     "draws": 49,
+     "tris": 75521,
+     "points": 128315
+    }
+   ]
+  ]
+ }
+]

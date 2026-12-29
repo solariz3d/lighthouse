@@ -1,0 +1,40 @@
+meshes the game loaded itself: ms for a million triangles more in view, today beside the patch's way
+  hub          22.02 and 5.81 million: 0.076
+  nuclear      4.25 and 1.76 million: 0.274
+  canyon-a     36.93 and 7.68 million: 0.064
+  canyon-long  0.95 and 0.92 million: too few to tell
+  far-off      25.39 and 4.59 million: 0.081
+
+stop              excess ms | in view, ours: million triangles / thousand meshes, by paint
+hub 1.5               0.33 | all of ours 5.28/1.41  land rock 0.09/0.02  land ground 0.43/0.04  land far 1.05/0.20  the rest 3.72/1.15  | stays 0.53
+nuclear 1.5           0.43 | all of ours 1.74/0.48  land rock 0.05/0.01  land ground 0.30/0.02  land far 0.57/0.05  the rest 0.82/0.40  | stays 0.02
+canyon-a 1.5          2.06 | all of ours 6.77/2.66  land rock 0.41/0.05  land ground 0.85/0.05  land far 1.43/0.37  the rest 4.09/2.20  | stays 0.91
+canyon-long 2.5       0.40 | all of ours 0.95/0.15  land rock 0.24/0.03  land ground 0.46/0.03  land far 0.00/0.00  the rest 0.25/0.09  | stays 0.00
+far-off 1.5           1.25 | all of ours 4.34/1.71  land rock 0.32/0.04  land ground 0.78/0.04  land far 1.26/0.29  the rest 1.97/1.33  | stays 0.25
+hub 1                 0.31 | all of ours 4.72/1.22  land rock 0.08/0.01  land ground 0.34/0.03  land far 0.76/0.21  the rest 3.55/0.97  | stays 0.50
+hub 2.5               0.60 | all of ours 6.74/1.65  land rock 0.20/0.04  land ground 0.84/0.07  land far 1.45/0.18  the rest 4.25/1.36  | stays 0.59
+far-off 1             0.58 | all of ours 3.26/1.39  land rock 0.19/0.02  land ground 0.34/0.02  land far 1.08/0.30  the rest 1.65/1.05  | stays 0.23
+far-off 2.5           2.48 | all of ours 5.79/1.88  land rock 0.68/0.10  land ground 1.80/0.11  land far 1.47/0.26  the rest 1.84/1.41  | stays 0.28
+
+how well each follows the excess (r; ms for one more; ms at none)
+   0.937    3.83   -0.02  land rock: triangles
+   0.932    4.62   -0.04  land rock: points
+   0.909   28.42   -0.03  land rock: meshes
+   0.881    2.67   -0.08  land ground: points
+   0.872    1.49   -0.08  land ground: triangles
+   0.752   21.21   -0.03  land ground: meshes
+   0.708    0.77   -0.14  all of ours: meshes
+   0.674    0.90   -0.06  the rest: meshes
+   0.630    1.21   -0.12  land far: points
+   0.622    1.03   -0.10  land far: triangles
+   0.605    4.14    0.08  land far: meshes
+   0.512    0.20    0.05  all of ours: triangles
+   0.318    0.89    0.61  stays in the files, view
+   0.210    0.06    0.62  all of ours: points
+   0.103    0.06    0.80  the rest: triangles
+   0.073    0.02    0.71  round: triangles
+   0.018    0.02    0.85  round: meshes
+   0.002    0.00    0.93  shade, any distance
+  -0.026   -0.01    0.97  the rest: points
+  -0.074   -0.08    1.06  shade, any distance: meshes
+  -0.315   -0.18    1.53  shade within 1500
