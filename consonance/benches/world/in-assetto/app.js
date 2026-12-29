@@ -258,11 +258,14 @@ local function visit(stop)
   for _, f in ipairs(stop.shadeless or {}) do try('shadeless ' .. f, function() local m = ac.findNodes('trackRoot:yes'):findMeshes(f); r.shadeless = (r.shadeless or 0) + m:size(); m:setShadows(false) end) end
   local from = cam and cam.transform.position or ac.getCar(0).position; from = { from.x, from.y, from.z }
   try('look ' .. stop.name, function() look(stop) end)
+  -- one of the game's own cameras, and how wide the driver sees; the next stop with a view says its own, and his settings are put back with the rest
+  if stop.view then try('view ' .. stop.name, function() ac.setCurrentCamera(stop.view.camera); if stop.view.fov then ac.setFirstPersonCameraFOV(stop.view.fov) else ac.resetFirstPersonCameraFOV() end end) end
   if stop.jump and cam then leap(stop, r, from) else wait(stop.car and TOUR.settle * 2 or TOUR.settle) end
   if stop.acts then acts(stop, r) end
   r.from = wall(); r.time = frames(TOUR.watch); r.to = wall(); r.front = sim.isWindowForeground; r.fps = sim.fps; r.clip = sim.cameraClipFar
   if stop.groups then costs(stop, r) end; if stop.bare then bare(stop, r) end
   if stop.car and not stop.calm then try('tremble', function() r.tremble = tremble(3) end) end
+  r.view = { camera = tonumber(sim.cameraMode), fov = sim.cameraFOV, detail = sim.worldDetailLevel }
   r.picture = picture(stop); if stop.again then wait(stop.again); r.again = picture(stop, '-again') end; save('sofar.json', R); wait(READ)
 end
 

@@ -1,0 +1,21 @@
+ruler in the map, near pieces streamed (second visit)
+rule-10            loaded: 60 stand, the last at 138.4007, first missing -      streamed: 60 stand, the last at 138.4007, first missing -
+rule-20            loaded: 54 stand, the last at 78.1236, first missing 85.936  streamed: 54 stand, the last at 78.1236, first missing 85.936
+rule-30            loaded: 49 stand, the last at 48.5086, first missing 53.3595 streamed: 49 stand, the last at 48.5086, first missing 53.3595
+rule-40            loaded: 46 stand, the last at 36.4452, first missing 40.0898 streamed: 46 stand, the last at 36.4452, first missing 40.0898
+rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    streamed: 44 stand, the last at 30.12, first missing 33.132
+rule-93            loaded: 44 stand, the last at 30.12, first missing 33.132    streamed: 44 stand, the last at 30.12, first missing 33.132
+rule-60-m100       loaded: 20 stand, the last at 3.058, first missing 3.3637    streamed: 20 stand, the last at 3.058, first missing 3.3637
+rule-60-m50        loaded: 13 stand, the last at 1.5692, first missing 1.7261   streamed: 13 stand, the last at 1.5692, first missing 1.7261
+rule-60-m33        loaded: 8 stand, the last at 0.9744, first missing 1.0718    streamed: 8 stand, the last at 0.9744, first missing 1.0718
+rule-20-m33        loaded: 18 stand, the last at 2.5272, first missing 2.78     streamed: 18 stand, the last at 2.5272, first missing 2.78
+rule-93-m33        loaded: 8 stand, the last at 0.9744, first missing 1.0718    streamed: 8 stand, the last at 0.9744, first missing 1.0718
+rule-60-noboost    loaded: 37 stand, the last at 15.4563, first missing 17.002  streamed: 29 stand, the last at 7.2105, first missing 7.9315
+bare world, the outside camera, by WORLD_DETAIL
+detail 0 rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    
+detail 1 rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    
+detail 2 rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    
+detail 4 rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    
+detail 5 rule-60            loaded: 44 stand, the last at 30.12, first missing 33.132    
+far plane 20 km and 3 km: the same picture, 44 plates outside, 37 from the seat
+the seat, by eye, fov 50 to 120: 37 plates (15.5 stands, 17.0 does not); chase at fov 45: 38 (17.0 stands, 18.7 does not)
