@@ -19,12 +19,12 @@ function sideOf(parts) {
   const cell = (p, at) => {
     const s = stopsOf(p).find((x) => x.name === at); if (!s) return `<b>${safe(name(p))}</b><p class="bad">it did not get here</p>`; const m = (p.run.memory?.rows || []).filter((r) => r.stop === at).pop(), d = p.differs?.stops?.[at], from = p.differs && parts.find((x) => x.name === p.differs.from);
     const says = [m && Number.isFinite(m.own) ? n(m.own, 2) + ' GB of the card' : 'card not read', s.time ? `${n(1000 / s.time.mean)} frames a second, worst frame ${n(s.time.worst, 1)} ms` : '', d === undefined ? '' : `${pc(d)} of the picture is other than in "${name(from)}"`].filter(Boolean).join('; ');
-    let out = `<b>${safe(name(p))}</b>` + (s.picture === 'taken' ? image(p, at, says, d > 0.01) : `<p class="bad">no picture: ${safe(s.picture || 'none')}</p>${safe(says)}`);
+    let out = `<b>${safe(name(p))}</b>` + (s.picture === 'taken' ? image(p, at, says, d > 0.001) : `<p class="bad">no picture: ${safe(s.picture || 'none')}</p>${safe(says)}`);
     if (s.leap) { const t = s.leap.told || {}; out += `<p>${safe(leapWords(s.leap))}</p>` + (t.worst && t.share > t.limit ? image(p, t.worst, `the worst, ${t.at.toFixed(2)} s after the leap: ${pc(t.share)} not as above`, true) : ''); }
     if (s.seen) { const t = s.seen.told || {}; out += `<p>${safe(seenWords(s.seen))}</p>` + (t.worst ? image(p, t.worst, `driving past, ${Math.round(t.at)} m along`, t.over.length) + image(p, t.still, 'the same place, standing there') : ''); }
     return out;
   };
-  return `<h2>Side by side</h2>\n${head}\n${stops.map((at) => `<h3>${safe(at)}</h3>\n${side(on.map((p) => cell(p, at)))}`).join('\n')}\n<h2>Each by itself</h2>\n`;
+  return `<h2>Side by side</h2>\n${head}\n<p>How much of a picture is other is measured roughly. It finds a hole; it does not find thin or far rock of the colour of what is behind it, and a car that rests a little otherwise counts. Red says look here. No red does not say that nothing is missing: look at the far-off pictures yourself.</p>\n${stops.map((at) => `<h3>${safe(at)}</h3>\n${side(on.map((p) => cell(p, at)))}`).join('\n')}\n<h2>Each by itself</h2>\n`;
 }
 function pageOf(parts) {
   const pictures = (p) => (p.run?.tour?.stops || []).flatMap((s) => [s, ...(s.again ? [{ name: s.name + '-again', picture: s.again }] : []), ...(s.acts || []).filter((a) => a.picture)]).map((s) => `<figure>${s.picture === 'taken' ? `<a href="${safe(p.name)}/pictures/${safe(s.name)}.jpg"><img loading="lazy" src="${safe(p.name)}/pictures/${safe(s.name)}.jpg" alt="${safe(s.name)}"></a>` : '<p class="bad">no picture: ' + safe(s.picture || 'none') + '</p>'}<figcaption>${safe(s.name)}${s.time ? `: ${n(1000 / s.time.mean)} frames a second, ${n(s.time.mean, 1)} ms, worst ${n(s.time.worst, 1)}` : ''}</figcaption></figure>`).join('\n');

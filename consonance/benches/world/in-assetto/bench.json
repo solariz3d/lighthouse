@@ -61,7 +61,7 @@
     "Times mean something only when nothing else is running: start it through heavy-run with --exclusive --timing.",
     "A list: a folder that hangs, crashes or is not whole is written down and the next goes on. The rest are not opened when a file is not back, when a game or the builder was opened meanwhile, when the time is over, or when the person at the screen closes the game after its first picture. While one is still loading, closing it only ends that one.",
     "Between two parts the desktop is back for a moment while the next folder is copied in.",
-    "Pictures are compared small, in squares of an eightieth of their width, brought to one brightness: a missing thing smaller than that is not found, and clouds or moving parts count as other. The words beside a picture say where to look; the picture decides."
+    "Pictures are compared small, in squares of an eightieth of their width, brought to one brightness: a missing thing smaller than that is not found, nor thin or far rock of the colour of what is behind it, and clouds or moving parts count as other. The words beside a picture say where to look; the picture decides."
   ],
   "variations": [
     { "id": "the-whole-tour", "what": "opened, gone round, closed, and all put back", "set": { "track": "t180b_world", "stops": "stops" }, "job": "p-d896-first-P_2026-12-26.md" },

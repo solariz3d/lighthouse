@@ -3,7 +3,8 @@
  *   look(tour, dir)            every stop with a leap: each picture of its row beside the stop's own last one; every way with seen: each picture beside the one taken standing at the same place
  *   beside(part, other, out)   the pictures two folders of a list took at stops of the same name
  * share: how much of the picture is other, 0 to 1. The pictures are made small first (Windows does it: no program of ours has to be able to read JPG), one is brought to the other's brightness, for the
- * game's own exposure goes on moving after a leap, and then they are compared in squares of a eightieth of the width. So a missing thing smaller than such a square is NOT found: the pictures are there to be looked at. */
+ * game's own exposure goes on moving after a leap, and then they are compared in squares of a eightieth of the width. So a missing thing smaller than such a square is NOT found, nor one that looks like what is behind it: the far version of
+ * the walls was missing in the game (29 December) and gave 0.00 %, and at four times the fineness still less than two good pictures differ by. The pictures are there to be looked at. */
 const fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
 const W = 160, H = 100, CELL = 2, OTHER = 18, LEAST = 0.0025, RESTLESS = 0.05;
 const SMALL = `$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Drawing; $out=[IO.File]::Create($env:SEEN_OUT); $r=New-Object Drawing.Rectangle 0,0,${W},${H}
