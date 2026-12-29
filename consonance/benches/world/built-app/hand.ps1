@@ -1,6 +1,7 @@
 # hand.ps1 <program's file name without .exe> <file for what the eye sees>: a hand and an eye on the player's own screens, told what to do a line at a time.
 #   where                     the program's window: left top right bottom full(1/0) process
 #   drag x1 y1 x2 y2 ms       the real mouse: press, pull, let go
+#   screens                   the whole desk: left and width, so one screen or more
 #   grab <file>               a picture of the window's place on the screen
 # All the while the eye writes, some fifteen times a second, how much of the window's place is white and how bright it is: ms;white %;brightness 0-255;left;top;width;height. No window: its last place.
 param([string]$Name, [string]$Eye)
@@ -12,6 +13,7 @@ public static class Hand {
   [DllImport("user32.dll")] static extern bool EnumWindows(F f, IntPtr p); [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h); [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h); [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
   [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out R r); [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out int id); [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
   [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] static extern void mouse_event(uint f, int x, int y, uint d, IntPtr e);
+  [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);
   static string name; static R last; static bool full; static int proc; static volatile bool over;
   public static bool Where() {
     var ids = new HashSet<int>(); foreach (var p in Process.GetProcessesByName(name)) ids.Add(p.Id); bool found = false;
@@ -24,6 +26,7 @@ public static class Hand {
     while ((s = Console.In.ReadLine()) != null) { var a = s.Split(' '); try {
       if (a[0] == "where") Console.WriteLine(Where() ? last.l + " " + last.t + " " + last.r + " " + last.b + " " + (full ? 1 : 0) + " " + proc : "none");
       else if (a[0] == "drag") { int x1 = int.Parse(a[1]), y1 = int.Parse(a[2]), x2 = int.Parse(a[3]), y2 = int.Parse(a[4]), ms = int.Parse(a[5]), steps = Math.Max(4, ms / 12); SetCursorPos(x1, y1); Thread.Sleep(80); mouse_event(2, 0, 0, 0, IntPtr.Zero); Thread.Sleep(80); try { for (int i = 1; i <= steps; i++) { SetCursorPos(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps); Thread.Sleep(12); } Thread.Sleep(120); } finally { mouse_event(4, 0, 0, 0, IntPtr.Zero); } Console.WriteLine("let go"); }
+      else if (a[0] == "screens") Console.WriteLine(GetSystemMetrics(76) + " " + GetSystemMetrics(78) + " " + GetSystemMetrics(80));
       else if (a[0] == "grab") { Where(); using (var b = Shot()) b.Save(s.Substring(5), ImageFormat.Jpeg); Console.WriteLine("grabbed"); }
       else Console.WriteLine("what"); } catch (Exception e) { Console.WriteLine("error " + e.Message); } }
     over = true; th.Join(); }

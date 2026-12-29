@@ -1,0 +1,27 @@
+17.3 the world stands, 2560,1440
+21.5    he stands: {"foot":null,"fly":{"eye":[-17.217470029832036,3.9642681710269843,64.25647292912765],"target":[-16.959805225941064,3.8699315252880053,63.29485478968427]}}
+26.1    page: THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+Message: A valid external Instance reference no longer exists.
+Reason: unknown
+26.1    page: the hub's graphics device was lost: unknown, A valid external Instance reference no longer exists.
+26.2 LOST at move 4
+27.2    no picture lost_4: Protocol error (Page.captureScreenshot): Session closed. Most likely the page has been closed.
+27.2    1 s after: null
+27.2    the program or its page went
+28.1    a page is there
+28.4    page: the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')
+28.4    page: the world did not load, so the Drive page keeps its placeholder: Cannot read properties of null (reading 'getSupportedExtensions')
+28.4    page: the hub did not come back whole: Cannot read properties of null (reading 'getSupportedExtensions')
+28.6    the program or its page went
+30.5    a page is there
+30.5 AN OPENING PLAYS after a loss
+38.6 BACK after 12.4 s: {"world":true,"covered":false,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"{\"foot\":null,\"fly\":null}","tab":"drive","card":true}
+38.6 moves done, lost and back 1 times
+38.6    hub's log: {"what":"device lost","time":"2026-12-29T17:18:55.501Z","at":20.9,"reason":"unknown","message":"A valid external Instance reference no longer exists.","size":[2560,1396],"ratio":1,"window":[2560,1440],"screen":[2560,1440],"front":true,"hidden":false,"shown":true,"open":true,"step":"first frame","sizes":5,"sized":0.6,"backend":"webgpu"}
+38.6    hub's log: {"time":"2026-12-29T17:18:56.007Z","what":"hub begins again","why":"the browser has no graphics card any more","ms":506,"over":null}
+38.6    the program: 2026-12-29_171831Z the large store is on
+38.6    the program: 2026-12-29_171856Z the browser lost the graphics card while the hub stood; started again, try 1 of 2, with the large store
+38.6    the program: 2026-12-29_171857Z the window takes the dark one's screen, full size
+38.6    the program: 2026-12-29_171857Z the browser came up without the graphics card; started again, try 2 of 2, without the large store
+38.6    the program: 2026-12-29_171859Z the window takes the dark one's screen, full size
+38.6    the browser: 0 lines of it: 

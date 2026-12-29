@@ -1,0 +1,105 @@
+   0.2 [1] shaders kept before it opens: 0 files, 0.0 MB
+  16.7 [1] the hub stands 16.4 s after the start
+  33.9 [1] the places: 0 of 59, 34 s after the start; none new for 12 s
+ 125.0 [1] frames 34537 ; over 25 ms from start to end: 14
+ 125.0 [1] PLACE breakers: never came
+ 125.0 [1]   its close version, asked for at 32.9 s: NOT IN after 90 s; 54.9 ms at 37.2 s (making solartower) | 49.9 ms at 37.2 s (making solartower) | 49.4 ms at 36.9 s (making solartower) | 44.1 ms at 71.9 s (making dam) | 42.8 ms at 81.1 s (making round_terraces)
+ 125.0 [1] FAILED: {}
+ 125.0 [1] OUT grandstand: ASKED FOR by the hub
+ 125.0 [1] OUT cliffs: ASKED FOR by the hub
+ 125.0 [1] OUT solarfarm: ASKED FOR by the hub
+ 125.0 [1] OUT cave: nothing asks for it
+ 125.0 [1] OUT base: ASKED FOR by the hub
+ 125.0 [1] OUT hidden: nothing asks for it
+ 125.0 [1] OUT town_streets: ASKED FOR by the hub
+ 125.0 [1] OUT goose_gate: nothing asks for it
+ 125.0 [1] OUT goose_boat: nothing asks for it
+ 125.0 [1] OUT goose_plane: nothing asks for it
+ 125.0 [1] OUT circuit_pits: nothing asks for it
+ 125.0 [1] OUT circuit: nothing asks for it
+ 125.0 [1] OUT circuit_bridge: nothing asks for it
+ 125.0 [1] OUT circuit_needle: nothing asks for it
+ 125.0 [1] OUT circuit_view: nothing asks for it
+ 125.0 [1] OUT drift: nothing asks for it
+ 125.0 [1] OUT drift_hall: nothing asks for it
+ 125.0 [1] OUT drift_paddock: nothing asks for it
+ 125.0 [1] OUT garden: ASKED FOR by the hub
+ 125.0 [1] OUT old_race: nothing asks for it
+ 125.0 [1] OUT sand_sofa: nothing asks for it
+ 125.0 [1] OUT sand_letterbox: nothing asks for it
+ 125.0 [1] OUT sand_tree: nothing asks for it
+ 125.0 [1] OUT sand_fence: nothing asks for it
+ 125.0 [1] OUT sand_phone: nothing asks for it
+ 125.0 [1] OUT ears: ASKED FOR by the hub
+ 125.0 [1] OUT listening: nothing asks for it
+ 125.0 [1] OUT dishes: nothing asks for it
+ 125.0 [1] OUT old_planes: nothing asks for it
+ 125.0 [1] OUT cable_ferry: nothing asks for it
+ 125.0 [1] OUT north_arch: nothing asks for it
+ 125.0 [1] OUT north_pool: nothing asks for it
+ 125.0 [1] OUT mine: ASKED FOR by the hub
+ 125.0 [1] OUT breakers: ASKED FOR by the hub
+ 125.0 [1] OUT round_vaults: ASKED FOR by the hub
+ 125.0 [1] OUT first_line: nothing asks for it
+ 125.0 [1] OUT pendulum: ASKED FOR by the hub
+ 125.0 [1] OUT well: nothing asks for it
+ 125.0 [1] OUT rim_notch: nothing asks for it
+ 125.0 [1] OUT gastown: nothing asks for it
+ 125.0 [1] OUT gaseast: ASKED FOR by the hub
+ 125.0 [1] OUT motel: ASKED FOR by the hub
+ 125.0 [1] OUT visitors: nothing asks for it
+ 125.0 [1] OUT store_north: ASKED FOR by the hub
+ 125.0 [1] OUT store_south: nothing asks for it
+ 125.0 [1] OUT store_east: nothing asks for it
+ 125.0 [1] OUT store_west: nothing asks for it
+ 125.0 [1] shots that ran 10 ; page errors 0
+ 128.4 [1] closed by its window ; shaders kept after it: 793 files, 44.2 MB
+ 128.4 [2] shaders kept before it opens: 793 files, 44.2 MB
+ 138.4 [2] the hub stands 10.0 s after the start
+ 177.8 [2] the places: 10 of 59, 49 s after the start; none new for 12 s
+ 269.0 [2] frames 31687 ; over 25 ms from start to end: 18
+ 269.0 [2] PLACE breakers: never came
+ 269.0 [2]   its close version, asked for at 48.7 s: NOT IN after 90 s; 272.8 ms at 84.7 s (making farms) [loop.js step 10] | 169.7 ms at 85 s (making farms) [loop.js step 15] | 127 ms at 84.5 s (making farms) [loop.js step 11] | 46.7 ms at 61.6 s (making grandstand) | 41.3 ms at 61.5 s (making grandstand)
+ 269.0 [2] FAILED: {}
+ 269.0 [2] OUT cliffs: ASKED FOR by the hub
+ 269.0 [2] OUT cave: nothing asks for it
+ 269.0 [2] OUT base: ASKED FOR by the hub
+ 269.0 [2] OUT hidden: nothing asks for it
+ 269.0 [2] OUT goose_gate: nothing asks for it
+ 269.0 [2] OUT goose_boat: nothing asks for it
+ 269.0 [2] OUT goose_plane: nothing asks for it
+ 269.0 [2] OUT circuit_pits: nothing asks for it
+ 269.0 [2] OUT circuit: nothing asks for it
+ 269.0 [2] OUT circuit_bridge: nothing asks for it
+ 269.0 [2] OUT circuit_needle: nothing asks for it
+ 269.0 [2] OUT circuit_view: nothing asks for it
+ 269.0 [2] OUT drift: nothing asks for it
+ 269.0 [2] OUT drift_hall: nothing asks for it
+ 269.0 [2] OUT drift_paddock: nothing asks for it
+ 269.0 [2] OUT old_race: nothing asks for it
+ 269.0 [2] OUT sand_sofa: nothing asks for it
+ 269.0 [2] OUT sand_letterbox: nothing asks for it
+ 269.0 [2] OUT sand_tree: nothing asks for it
+ 269.0 [2] OUT sand_fence: nothing asks for it
+ 269.0 [2] OUT sand_phone: nothing asks for it
+ 269.0 [2] OUT ears: ASKED FOR by the hub
+ 269.0 [2] OUT listening: nothing asks for it
+ 269.0 [2] OUT dishes: nothing asks for it
+ 269.0 [2] OUT old_planes: nothing asks for it
+ 269.0 [2] OUT cable_ferry: nothing asks for it
+ 269.0 [2] OUT north_arch: nothing asks for it
+ 269.0 [2] OUT north_pool: nothing asks for it
+ 269.0 [2] OUT breakers: ASKED FOR by the hub
+ 269.0 [2] OUT round_vaults: ASKED FOR by the hub
+ 269.0 [2] OUT first_line: nothing asks for it
+ 269.0 [2] OUT pendulum: ASKED FOR by the hub
+ 269.0 [2] OUT well: nothing asks for it
+ 269.0 [2] OUT rim_notch: nothing asks for it
+ 269.0 [2] OUT gastown: nothing asks for it
+ 269.0 [2] OUT visitors: nothing asks for it
+ 269.0 [2] OUT store_south: nothing asks for it
+ 269.0 [2] OUT store_east: nothing asks for it
+ 269.0 [2] OUT store_west: nothing asks for it
+ 269.0 [2] shots that ran 13 ; page errors 0
+ 272.3 [2] closed by its window ; shaders kept after it: 951 files, 54.6 MB
+ 272.3 page errors 0 ; the own data folder unchanged: true

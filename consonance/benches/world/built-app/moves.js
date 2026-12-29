@@ -19,12 +19,13 @@ const end = (code, why) => {
 const tell = (line) => new Promise((r) => { const t = setTimeout(() => r('no answer'), 15000); hand.stdout.once('data', (d) => { clearTimeout(t); r(String(d).trim()); }); hand.stdin.write(line + '\n'); });
 // one move: the page's own button, or on his screens the window pulled by its bar to the other screen, and every second time made full size first
 async function move(i) {
+  if (o.fall) { const c = await b.target().createCDPSession(); c.send("Browser.crashGpuProcess").catch(() => null); return say("   the drawing process made to fall"); }
   if (!hand) return Promise.race([page.evaluate(() => window.__TAURI__.window.getCurrentWindow().toggleMaximize()).catch((e) => say(`   move: ${e.message}`)), sleep(3000)]);
   let w = (await tell('where')).split(' ').map(Number); if (!(w.length > 4)) return say('   no window to pull');
   if (!w[4] && i % 4 !== 0) { await page.evaluate(() => window.__TAURI__.window.getCurrentWindow().toggleMaximize()).catch(() => null); await sleep(1500); w = (await tell('where')).split(' ').map(Number); }
   const bar = await page.evaluate(() => { for (let x = innerWidth * 0.75; x > 80; x -= 10) { const e = document.elementFromPoint(x, 14); if (e && e.closest('header') && !e.closest('button, a, select, input') && e.hasAttribute('data-tauri-drag-region')) return Math.round(x); } return null; }).catch(() => null);
   if (bar === null) return say('   no bar to pull it by');
-  const mid = (w[0] + w[2]) / 2, to = mid < 0 ? 1280 : -1280; say(`   pulled from ${mid < 0 ? 'the left' : 'the right'} screen to the other, ${w[4] ? 'from full size' : 'as it is'}: ${await tell(`drag ${w[0] + bar} ${w[1] + 14} ${to} 300 700`)}, now ${await tell('where')}`);
+  const [left, wide, many] = (await tell('screens')).split(' ').map(Number), mid = (w[0] + w[2]) / 2, half = left + wide / 2, to = many > 1 ? (mid < half ? left + wide * 0.75 : left + wide * 0.25) : left + wide * (i % 2 ? 0.35 : 0.65); say(`   pulled ${many > 1 ? `from ${mid < half ? 'the left' : 'the right'} screen to the other` : 'on the one screen there is'}, ${w[4] ? 'from full size' : 'as it is'}: ${await tell(`drag ${w[0] + bar} ${w[1] + 14} ${Math.round(to)} 300 700`)}, now ${await tell('where')}`);
 }
 setTimeout(() => end(2, 'TIME UP'), (o.most - 10) * 1000);
 const find = async (s) => {
@@ -38,10 +39,11 @@ const find = async (s) => {
 };
 const look = () => page ? Promise.race([page.evaluate(async () => {
   const w = document.querySelector('t180-world'), m = document.querySelector('.world-gone'), win = window.__TAURI__.window.getCurrentWindow();
-  return { world: !!(w && w.W && w.W.solar), covered: !!document.querySelector('.intro'), told: m ? m.innerText.replace(/\s+/g, ' ') : '', size: [innerWidth, innerHeight], shown: await win.isVisible().catch(() => null), stood: w && w.stood ? JSON.stringify(w.stood()) : '', tab: document.body.dataset.tab, card: !!(await navigator.gpu.requestAdapter().catch(() => null)) };
+  return { world: !!(w && w.W && w.W.solar), covered: !!document.querySelector('.intro, .hub-dark'), over: document.getElementById('builder-frame') ? 'builder' : document.body.dataset.mode || '', opening: !!document.querySelector('.intro'), told: m ? m.innerText.replace(/\s+/g, ' ') : '', size: [innerWidth, innerHeight], said: (() => { const f = document.getElementById('builder-frame'), t = f && f.contentDocument && f.contentDocument.body ? f.contentDocument.body.innerText : ''; return (/A track from your last session[^\n]*/.exec(t) || [''])[0]; })(), shown: await win.isVisible().catch(() => null), stood: w && w.stood ? JSON.stringify(w.stood()) : '', tab: document.body.dataset.tab, card: !!(await navigator.gpu.requestAdapter().catch(() => null)) };
 }).catch(() => null), sleep(3000).then(() => null)]) : Promise.resolve(null);
+let lostOnce = false, toldOpening = false;
 const stands = (v) => !!(v && v.world && !v.covered);
-const until = async (f, s) => { let v = null; for (const E = Date.now() + s * 1000; Date.now() < E; await sleep(200)) { if (!page || page.isClosed() || !b.connected) { say('   the program or its page went'); if (!await find(25)) return null; say('   a page is there'); } v = await look(); if (f(v)) return v; } return null; };
+const until = async (f, s) => { let v = null; for (const E = Date.now() + s * 1000; Date.now() < E; await sleep(200)) { if (!page || page.isClosed() || !b.connected) { say('   the program or its page went'); if (!await find(25)) return null; say('   a page is there'); } v = await look(); if (v && v.opening && lostOnce && !toldOpening) { toldOpening = true; say('AN OPENING PLAYS after a loss'); } if (f(v)) return v; } return null; };
 const shot = async (n) => { if (hand) await tell(`grab ${path.join(o.out, `${n}_screen.jpg`)}`); if (!page) return; const r = await Promise.race([page.screenshot({ path: path.join(o.out, `${n}.jpg`), type: 'jpeg', quality: 80 }).then(() => '', (e) => e.message), sleep(4000).then(() => 'no answer in 4 s')]); if (r) say(`   no picture ${n}: ${r}`); };
 (async () => {
   if (/^(acs|t180-track-builder)\.exe/im.test(spawnSync('tasklist', { encoding: 'utf8' }).stdout)) return end(5, 'STOPPED: the game or the builder is open');
@@ -57,10 +59,13 @@ const shot = async (n) => { if (hand) await tell(`grab ${path.join(o.out, `${n}_
   const lost = () => lines('input-late.log').filter((x) => /device lost/.test(x)).length;
   let back = 0;
   for (let i = 1, seen = lost(); i <= o.moves; i++) {
+    const still = (on) => page.evaluate((v) => { const w = document.querySelector("t180-world"); if (w && w.show) w.show(v); }, on).catch(() => null);
+    if (o.calm) { await still(false); await sleep(o.calm); }
     await move(i);
+    if (o.calm) { await sleep(400); await still(true); }
     for (let k = 0; k < o.gap / 100 && lost() === seen; k++) await sleep(100);
     if (lost() === seen) continue;
-    seen = lost(); const t = Date.now(); say(`LOST at move ${i}`);
+    seen = lost(); lostOnce = true; const t = Date.now(); say(`LOST at move ${i}`);
     await sleep(1000); await shot(`lost_${i}`); say(`   1 s after: ${JSON.stringify(await look())}`);
     v = await until((x) => stands(x) || (x && x.told), o.wait);
     if (!stands(v)) { say(`NOT BACK in ${o.wait} s: ${JSON.stringify(v || await look())}`); await shot(`dead_${i}`); return end(3); }

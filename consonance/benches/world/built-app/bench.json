@@ -61,6 +61,14 @@
       "what": "with moves: how many times the graphics may be lost and come back before it ends",
       "default": "1"
     },
+    "calm": {
+      "what": "with moves: ms the world is paused before each, to ask whether the loss comes from what is still being drawn; 0: it draws on",
+      "default": "0"
+    },
+    "fall": {
+      "what": "with moves: yes makes the browser's drawing process fall instead of changing the window's size",
+      "default": "no"
+    },
     "stand": {
       "what": "with moves: a script for the page once the world stands, such as one that walks him somewhere, so that the place after the return can be held against it",
       "default": ""
@@ -70,7 +78,7 @@
       "default": "hidden"
     },
     "args": {
-      "what": "with starts or moves: more switches for the browser, such as --disable-gpu for a machine without a card",
+      "what": "more switches for the browser, such as --disable-gpu for a machine without a card",
       "default": ""
     },
     "most": {
