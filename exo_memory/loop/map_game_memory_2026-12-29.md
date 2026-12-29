@@ -57,7 +57,7 @@ TIER: check it for the weighing; prove it for a map that is written anew.
 
 ---
 # COLLATED, 04:4x: his hunch, Echo's figures, and what comes next (librarian, L)
-**HIS, 04:34:** "i swear the first few builds of the map i drove on were good on my 5080 smooth no crash, so something we did \"optimizing\" actually makes the need for infinite vram"; then "look for when i said ITS GLORIOUS or something"
+**HIS, 04:34:** "i swear the first few builds of the map i drove on were good on my 5080 smooth no crash, so something we did "optimizing" actually makes the need for infinite vram"; then "look for when i said ITS GLORIOUS or something"
 READ FIRST: `handback/p-l414-weigh-E_2026-12-29.md` (in Echo's records branch until landed), whole.
 
 | world | in the files | the game claimed | on D's card, every program |
