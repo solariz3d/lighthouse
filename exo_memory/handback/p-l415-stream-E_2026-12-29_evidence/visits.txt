@@ -1,0 +1,511 @@
+##### walls
+part                      GB    copy   tour  load limit   most   (seconds)
+walls-off               1.71      14    203     120        539
+walls-on                1.71      14    232     120        848
+
+the whole visit: 9 min and the 3 loadings, which nobody has timed yet; at the very most 24 min
+
+=== walls-off
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-21-44-272Z\kept
+the track is in the game (1.71 GB)
+the game is open (38984)
+the first picture stood after 11.4 s
+the visit: whole
+put back: 17 files restored, 55 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_walls_off: 1.71 GB
+the tour was gone through
+loading: 11.4 s from the start to the first picture
+the most memory: 5.9 GB for the game, 4.8 GB on the card with every other program's; the machine had 11.4 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 3.2 GB of the card at the most, 0.1 GB lent to the card out of the machine's memory; 2.3 GB in use of what it had claimed; Windows could promise 12.0 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     3.06              0.02    2.11     5.74                    4.24
+hub                                      3.07              0.02    2.11     5.74                    4.31
+canyon-a                                 3.14              0.02    2.13     5.78                    4.57
+canyon-b                                 3.14              0.02    2.13     5.78                    4.56
+canyon-c                                 3.14              0.02    2.13     5.79                    4.67
+at-500                                   3.14              0.02    2.14     5.79                    4.56
+far-off                                  3.15              0.02    2.15     5.80                    4.63
+canyon-run                               3.15              0.02    2.16     5.84                    4.61
+canyon-back                              3.15              0.02    2.16     5.84                    4.68
+canyon-a-2                               3.15              0.02    2.16     5.85                    4.68
+seat-2                                   3.15              0.02    2.19     5.86                    4.64
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           238        4.2    4.6    4.9    5.6        0.00      0.00                76            215      51  neither     taken
+hub                            238        4.2    4.4    4.7    5.5        0.00      0.00                69            104      46  neither     taken
+canyon-a                       237        4.2    4.6    4.9   19.7        0.00      0.00                50             92      77  neither     taken
+canyon-b                       238        4.2    4.6    4.9    5.4        0.00      0.00                51            127      85  neither     taken
+canyon-c                       238        4.2    4.6    4.8    5.1        0.00      0.00                49             95      60  neither     taken
+at-500                         238        4.2    4.6    4.8    5.2        0.00      0.00                42             71      78  neither     taken
+far-off                        212        4.7    5.8    6.2    7.0        0.00      0.00                98            280      99  card        taken
+canyon-run                     234        4.3    4.6    5.2  194.6           ?         ?                69            152      79  neither     taken
+canyon-back                    238        4.2    4.5    4.7    6.3           ?         ?                63            143      78  neither     taken
+canyon-a-2                     238        4.2    4.6    4.8    5.1        1.87      3.25                67            141      76  neither     taken
+seat-2                         238        4.2    4.5    4.7    5.6        1.91      2.38                69             95      53  neither     taken
+
+canyon-run: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+     500 m    181   194.6     69    63  neither
+  the longest frames: 194.6 ms at 425 m, 53.0 ms at 433 m, 22.0 ms at 1098 m, 17.5 ms at 1905 m, 10.0 ms at 1907 m, 9.7 ms at 844 m, 8.5 ms at 1902 m, 7.6 ms at 1094 m, 7.3 ms at 929 m, 7.0 ms at 950 
+
+canyon-back: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+  the longest frames: 6.3 ms at 1379 m, 5.7 ms at 110 m, 5.7 ms at 1899 m, 5.2 ms at 39 m, 5.2 ms at 1326 m, 5.2 ms at 168 m, 5.1 ms at 2548 m, 5.1 ms at 1000 m, 5.1 ms at 793 m, 5.1 ms at 2610 m, 5.1
+AT SOME STOPS THE GAME WAS NOT IN FRONT: its times there say little
+
+custom_shaders_patch.log:
+  5760     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_walls_off\models.vao-patch`
+  5961     M ð Applying VAO patch `content/tracks/t180b_w_walls_off\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 206.54 ms   (6 alike)
+  8135  7280 ð Updating cache storage C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\cache\csp_configs\t180b_w_walls_off.zip: 1 new entries: 6115.70 Î¼s
+  ... and 17 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (17 had been changed, 55 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-21-44-272Z
+
+=== walls-on
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-24-45-473Z\kept
+the track is in the game (1.71 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (18908)
+the first picture stood after 8.2 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_walls_on.zip, cache/kn5_streaming/t180b_w_walls_on/kn5_
+the game is open (21872)
+the first picture stood after 12.4 s
+the visit: whole
+put back: 17 files restored, 59 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_walls_on: 1.71 GB
+opened twice; the first time: the tour was gone through, loading 8.2 s
+the tour was gone through
+loading: 12.4 s from the start to the first picture
+the most memory: 4.9 GB for the game, 4.1 GB on the card with every other program's; the machine had 12.9 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 2.7 GB of the card at the most, 0.0 GB lent to the card out of the machine's memory; 1.7 GB in use of what it had claimed; Windows could promise 12.3 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.52              0.02    1.50     4.58                    4.11
+hub                                      2.52              0.02    1.51     4.56                    4.04
+canyon-a                                 2.61              0.02    1.64     4.76                    4.03
+canyon-b                                 2.65              0.02    1.67     4.82                    4.02
+canyon-c                                 2.63              0.02    1.62     4.77                    4.01
+at-500                                   2.64              0.02    1.65     4.80                    4.03
+far-off                                  2.65              0.02    1.66     4.82                    4.09
+canyon-run                               2.68              0.02    1.67     4.87                    4.04
+canyon-back                              2.67              0.02    1.67     4.90                    4.13
+canyon-a-2                               2.67              0.02    1.67     4.87                    4.06
+seat-2                                   2.62              0.02    1.61     4.75                    4.01
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           234        4.3    4.8    5.3    6.1        3.18      3.07                92            786      57  processor   taken
+hub                            238        4.2    4.5    4.7    5.1        1.44      2.11                59             94      50  neither     taken
+canyon-a                       236        4.2    4.5    4.9   27.7        2.30      3.58                77            573      81  neither     taken
+canyon-b                       238        4.2    4.6    4.9    5.3        1.58      3.52                59            140      88  neither     taken
+canyon-c                       238        4.2    4.6    4.8    5.3        1.51      2.39                57            122      64  neither     taken
+at-500                         238        4.2    4.5    4.8    5.2        1.57      3.37                65             97      86  neither     taken
+far-off                        205        4.9    6.0    6.3    6.8        2.24      4.77                96            264      99  card        taken
+canyon-run                     238        4.2    4.5    4.8    7.8           ?         ?                65            155      83  neither     taken
+canyon-back                    238        4.2    4.5    4.8    8.4           ?         ?                62            148      82  neither     taken
+canyon-a-2                     237        4.2    4.5    4.8   14.5        2.26      3.63                78            317      82  neither     taken
+seat-2                         238        4.2    4.5    4.7    5.2        2.50      2.82                86            438      60  processor   taken
+
+canyon-run: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+  the longest frames: 7.8 ms at 1619 m, 5.6 ms at 1331 m, 5.4 ms at 740 m, 5.3 ms at 2617 m, 5.2 ms at 2322 m, 5.2 ms at 1773 m, 5.2 ms at 745 m, 5.1 ms at 768 m, 5.1 ms at 1015 m, 5.1 ms at 1014 m, 5
+
+canyon-back: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+  the longest frames: 8.4 ms at 398 m, 6.1 ms at 1569 m, 6.0 ms at 453 m, 5.9 ms at 456 m, 5.9 ms at 449 m, 5.8 ms at 399 m, 5.4 ms at 2380 m, 5.2 ms at 911 m, 5.2 ms at 1989 m, 5.2 ms at 74 m, 5.1 ms
+
+custom_shaders_patch.log:
+  9747     M ð¹ [ConfigsCache] Loaded cached version of `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_w_walls_on\extension\ext_config.ini`
+  9763     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_walls_on\models.vao-patch`
+  9945     M ð Applying VAO patch `content/tracks/t180b_w_walls_on\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 181.89 ms
+  10105     M ð Applying VAO patch `content/tracks/t180b_w_walls_on\models.vao-patch` to âKN5: land_2.kn5, class: Node [1]â: 1014 meshes, 16.87 ms   (4 alike)
+  ... and 5 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (17 had been changed, 59 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-24-45-473Z
+
+walls-off              gone through
+walls-on               gone through
+the sheet: C:\consonance-scratch\e-l415-out\run_walls\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_walls
+##### mix
+heavy-run: waiting on 12fb81f6 pid 34756 (B L415 walls: the roadside file written once, since 2026-12-29T12:36:56.198Z) — this run must be alone; it stops nobody while it waits
+heavy-run: waiting on 12fb81f6 pid 34756 (B L415 walls: the roadside file written once, since 2026-12-29T12:36:56.198Z) — this run must be alone; it stops nobody while it waits
+heavy-run: waiting on 12fb81f6 pid 34756 (B L415 walls: the roadside file written once, since 2026-12-29T12:36:56.198Z) — this run must be alone; it stops nobody while it waits
+part                      GB    copy   tour  load limit   most   (seconds)
+open-mix                3.20      27    290     150        997
+
+the whole visit: 6 min and the 2 loadings, which nobody has timed yet; at the very most 17 min
+
+=== open-mix
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-40-12-305Z\kept
+the track is in the game (3.20 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (41260)
+the first picture stood after 11.8 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_open_mix.zip, cache/kn5_streaming/t180b_w_open_mix/kn5_
+the game is open (26108)
+the first picture stood after 8.7 s
+the visit: whole
+put back: 17 files restored, 132 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_open_mix: 3.20 GB
+opened twice; the first time: the tour was gone through, loading 11.8 s
+the tour was gone through
+loading: 8.7 s from the start to the first picture
+the most memory: 8.0 GB for the game, 6.2 GB on the card with every other program's; the machine had 9.6 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 4.4 GB of the card at the most, 0.2 GB lent to the card out of the machine's memory; 3.1 GB in use of what it had claimed; Windows could promise 8.9 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     4.26              0.02    2.91     7.70                    5.88
+hub                                      4.27              0.02    2.92     7.72                    5.88
+farms                                    4.26              0.02    2.92     7.70                    5.86
+nuclear                                  4.26              0.02    2.92     7.71                    5.87
+canyon-a                                 4.35              0.02    3.04     7.90                    6.03
+canyon-b                                 4.40              0.02    3.10     7.99                    6.01
+canyon-c                                 4.32              0.02    3.01     7.88                    5.94
+far-off                                  4.35              0.02    3.04     7.92                    5.99
+canyon-run                               4.41              0.02    3.09     8.01                    6.24
+canyon-back                              4.41              0.02    3.09     8.01                    6.11
+leap-hub                                 4.30              0.02    3.02     7.85                    6.06
+leap-canyon                              4.36              0.02    3.04     7.93                    6.03
+leap-east                                4.29              0.02    3.02     7.84                    5.96
+seat-2                                   4.30              0.02    3.03     7.85                    5.97
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           230        4.4    5.1    6.2    8.5        3.51      3.59                96            447      83  processor   taken
+hub                            238        4.2    4.5    4.8    5.5        2.27      3.75                80            165      88  neither     taken
+farms                          236        4.2    4.5    4.8   35.4        1.96      3.81                69            212      90  neither     taken
+nuclear                        238        4.2    4.5    4.7    5.3        1.78      3.75                68            126      92  neither     taken
+canyon-a                       223        4.5    5.7    6.9    9.2        3.35      4.41                94            744      97  card        taken
+canyon-b                       238        4.2    4.5    4.9    5.2        2.06      4.04                84            234      96  card        taken
+canyon-c                       237        4.2    4.5    4.8    7.2        2.45      4.15                90            232      95  card        taken
+far-off                        197        5.1    6.3    6.5    7.2        2.58      4.92                96            234      99  card        taken
+canyon-run                     236        4.2    4.6    5.2    8.3           ?         ?                84            223      84  neither     taken
+canyon-back                    237        4.2    4.5    4.9   14.9           ?         ?                79            207      81  neither     taken
+leap-hub                       238        4.2    4.4    4.7    5.7        2.55      3.36                79            116      73  neither     taken
+leap-canyon                    238        4.2    4.5    4.8    5.4        1.95      3.66                65            150      89  neither     taken
+leap-east                      238        4.2    4.5    4.7    4.9        1.95      3.47                70            128      82  neither     taken
+seat-2                         226        4.4    5.5    6.5    8.8        3.62      3.33                98            470      69  processor   taken
+
+leap-hub: after a leap of 5.0 km nothing was seen missing, from 0.01 s after it on
+    0.01 s    0.1 % not yet as at the end   leap-hub-jump-1
+leap-canyon: after a leap of 4.3 km all stood by 0.19 s (0.01 s: not yet); the worst 0.01 s after it, 19 % of the picture not as at the end
+    0.01 s   19.1 % not yet as at the end   leap-canyon-jump-1
+leap-east: after a leap of 6.9 km nothing was seen missing, from 0.01 s after it on
+
+canyon-run: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+  the longest frames: 8.3 ms at 1576 m, 7.6 ms at 1577 m, 7.3 ms at 2167 m, 7.2 ms at 1493 m, 6.7 ms at 1439 m, 6.7 ms at 1494 m, 6.4 ms at 2409 m, 6.3 ms at 1575 m, 6.2 ms at 1493 m, 6.1 ms at 1583 m
+
+canyon-back: 2643 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+  the longest frames: 14.9 ms at 1630 m, 7.4 ms at 1633 m, 6.5 ms at 1628 m, 6.2 ms at 1630 m, 6.0 ms at 1831 m, 5.8 ms at 2118 m, 5.7 ms at 2128 m, 5.7 ms at 2132 m, 5.7 ms at 2175 m, 5.6 ms at 1900 
+
+custom_shaders_patch.log:
+  3842     M ð¹ [ConfigsCache] Loaded cached version of `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_w_open_mix\extension\ext_config.ini`
+  3865     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_open_mix\models.vao-patch`
+  4046     M ð Applying VAO patch `content/tracks/t180b_w_open_mix\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 180.58 ms   (24 alike)
+  7952     M ð¹   Missing texture: content/gui/NationFlags/.png
+  ... and 4 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (17 had been changed, 132 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-40-12-305Z
+
+open-mix               gone through
+the sheet: C:\consonance-scratch\e-l415-out\run_mix\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_mix
+##### ways
+part                      GB    copy   tour  load limit   most   (seconds)
+west-noline             1.71      14    130      90        667
+west-near               1.71      14    130      90        667
+
+the whole visit: 6 min and the 4 loadings, which nobody has timed yet; at the very most 23 min
+
+=== west-noline
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-45-21-543Z\kept
+the track is in the game (1.71 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (27404)
+the first picture stood after 10.5 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_west_noline.zip, cache/kn5_streaming/t180b_w_west_nolin
+the game is open (31388)
+the first picture stood after 6.3 s
+the visit: whole
+put back: 17 files restored, 96 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_west_noline: 1.71 GB
+opened twice; the first time: the tour was gone through, loading 10.5 s
+the tour was gone through
+loading: 6.3 s from the start to the first picture
+the most memory: 4.6 GB for the game, 4.1 GB on the card with every other program's; the machine had 12.0 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 2.6 GB of the card at the most, 0.0 GB lent to the card out of the machine's memory; 1.6 GB in use of what it had claimed; Windows could promise 11.4 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.46              0.02    1.42     4.40                    4.03
+hub                                      2.46              0.02    1.42     4.40                    3.95
+canyon-b                                 2.54              0.02    1.49     4.54                    4.08
+far-off                                  2.56              0.02    1.54     4.60                    4.10
+leap-hub                                 2.47              0.02    1.47     4.46                    4.00
+leap-canyon                              2.55              0.02    1.60     4.62                    4.07
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           235        4.3    4.7    5.1   17.7        2.85      2.86                91            254      61  processor   taken
+hub                            237        4.2    4.5    4.8    9.2        1.42      2.05                59             90      47  neither     taken
+canyon-b                       236        4.2    4.5    5.1   21.3        1.74      3.79                66            141      95  card        taken
+far-off                        212        4.7    5.8    6.1    6.4        2.01      4.60                95            349      99  card        taken
+leap-hub                       238        4.2    4.5    4.7    5.6        1.39      2.14                61             93      49  neither     taken
+leap-canyon                    238        4.2    4.5    4.7    5.0        1.53      3.48                59            125      85  neither     taken
+
+leap-hub: after a leap of 5.1 km nothing was seen missing, from 0.01 s after it on
+leap-canyon: after a leap of 4.3 km all stood by 0.18 s (0.01 s: not yet); the worst 0.01 s after it, 12 % of the picture not as at the end
+    0.01 s   12.3 % not yet as at the end   leap-canyon-jump-1
+AT SOME STOPS THE GAME WAS NOT IN FRONT: its times there say little
+
+custom_shaders_patch.log:
+  3665     M ð¹ [ConfigsCache] Loaded cached version of `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_w_west_noline\extension\ext_config.ini`
+  3680     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_west_noline\models.vao-patch`
+  3859     M ð Applying VAO patch `content/tracks/t180b_w_west_noline\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 179.31 ms   (6 alike)
+  ... and 5 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (17 had been changed, 96 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-45-21-543Z
+
+=== west-near
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-47-08-314Z\kept
+the track is in the game (1.71 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (36176)
+the first picture stood after 7.2 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_west_near.zip, cache/kn5_streaming/t180b_w_west_near/kn
+the game is open (5752)
+the first picture stood after 6.2 s
+the visit: whole
+put back: 17 files restored, 96 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_west_near: 1.71 GB
+opened twice; the first time: the tour was gone through, loading 7.2 s
+the tour was gone through
+loading: 6.2 s from the start to the first picture
+the most memory: 4.6 GB for the game, 4.3 GB on the card with every other program's; the machine had 14.7 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 2.6 GB of the card at the most, 0.0 GB lent to the card out of the machine's memory; 1.5 GB in use of what it had claimed; Windows could promise 13.8 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.46              0.02    1.40     4.37                    4.06
+hub                                      2.46              0.02    1.40     4.38                    3.98
+canyon-b                                 2.54              0.02    1.53     4.56                    4.06
+far-off                                  2.57              0.02    1.53     4.60                    4.16
+leap-hub                                 2.47              0.02    1.44     4.42                    3.99
+leap-canyon                              2.55              0.02    1.53     4.56                    4.26
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           238        4.2    4.5    4.7    5.0        1.74      2.28                63             95      57  neither     taken
+hub                            238        4.2    4.5    4.6    4.9        1.48      2.22                63             93      54  neither     taken
+canyon-b                       238        4.2    4.5    4.8    5.0        1.45      3.51                63            224      89  neither     taken
+far-off                        206        4.9    5.9    6.3    7.1        1.79      4.74                96            244      99  card        taken
+leap-hub                       238        4.2    4.4    4.6    4.9        1.48      2.17                63             89      51  neither     taken
+leap-canyon                    236        4.2    4.6    4.9   13.1        1.33      3.48                56            128      90  neither     taken
+
+leap-hub: after a leap of 5.1 km nothing was seen missing, from 0.01 s after it on
+leap-canyon: after a leap of 4.3 km all stood by 0.18 s (0.01 s: not yet); the worst 0.01 s after it, 12 % of the picture not as at the end
+    0.01 s   12.3 % not yet as at the end   leap-canyon-jump-1
+
+custom_shaders_patch.log:
+  3559     M ð¹ [ConfigsCache] Loaded cached version of `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_w_west_near\extension\ext_config.ini`
+  3577     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_west_near\models.vao-patch`
+  3764     M ð Applying VAO patch `content/tracks/t180b_w_west_near\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 187.87 ms   (6 alike)
+  5542     M ð¹   Missing texture: content/gui/NationFlags/.png
+  ... and 4 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (17 had been changed, 96 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-47-08-314Z
+
+west-noline            gone through
+west-near              gone through
+the sheet: C:\consonance-scratch\e-l415-out\run_ways\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_ways
+##### why
+part                      GB    copy   tour  load limit   most   (seconds)
+why-a                   1.71      14     25      60        269
+why-b                   1.71      14     25      60        269
+
+the whole visit: 3 min and the 2 loadings, which nobody has timed yet; at the very most 9 min
+
+=== why-a
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-49-35-190Z\kept
+the track is in the game (1.71 GB)
+the game is open (41164)
+the first picture stood after 7.0 s
+the visit: whole
+put back: 14 files restored, 47 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_why_a: 1.71 GB
+the tour was gone through
+loading: 7.0 s from the start to the first picture
+the most memory: 5.8 GB for the game, 4.4 GB on the card with every other program's; the machine had 8.2 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 3.1 GB of the card at the most, 0.1 GB lent to the card out of the machine's memory; 2.5 GB in use of what it had claimed; Windows could promise 8.5 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+hub                                      3.07              0.02    2.15     5.83                    4.41
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+hub                            237        4.2    4.6    4.9    6.2        2.77      2.89                 ?              ?      58  ?           taken
+
+custom_shaders_patch.log:
+  3416     M â ï¸ [KN5Stream] Failed to load cache: Failed to open file
+  3433     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_why_a\models.vao-patch`
+  3609     M ð Applying VAO patch `content/tracks/t180b_w_why_a\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 181.93 ms   (6 alike)
+  4436  6628 ð Updating cache storage C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\cache\csp_configs\t180b_w_why_a.zip: 1 new entries: 5184.10 Î¼s
+  5413  a7bc ð¹ KN5 can be skipped entirely: content/tracks/t180b_w_why_a/land_2.kn5   (3 alike)
+  5413  a7bc ð¹ KN5 can be skipped entirely: content/tracks/t180b_w_why_a/roadside_land.kn5
+  ... and 16 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (14 had been changed, 47 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-49-35-190Z
+
+=== why-b
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-50-01-955Z\kept
+the track is in the game (1.71 GB)
+the game is open (9772)
+the first picture stood after 7.2 s
+the visit: whole
+put back: 14 files restored, 37 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_why_b: 1.71 GB
+the tour was gone through
+loading: 7.2 s from the start to the first picture
+the most memory: 5.8 GB for the game, 4.7 GB on the card with every other program's; the machine had 12.8 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 3.1 GB of the card at the most, 0.1 GB lent to the card out of the machine's memory; 2.5 GB in use of what it had claimed; Windows could promise 12.9 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+hub                                      3.12              0.02    2.11     5.78                    4.69
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+hub                            237        4.2    4.7    5.0   10.1        2.13      2.14                 ?              ?      52  ?           taken
+
+custom_shaders_patch.log:
+  3582     M â ï¸ [KN5Stream] Failed to load cache: Failed to open file
+  3593     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_why_b\models.vao-patch`
+  3781     M ð Applying VAO patch `content/tracks/t180b_w_why_b\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 193.04 ms   (6 alike)
+  4604  9fe0 ð Updating cache storage C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\cache\csp_configs\t180b_w_why_b.zip: 1 new entries: 3552.60 Î¼s
+  5605  5c84 ð¹ KN5 can be skipped entirely: content/tracks/t180b_w_why_b/land_2.kn5   (3 alike)
+  5605  5c84 ð¹ KN5 can be skipped entirely: content/tracks/t180b_w_why_b/roadside_land.kn5
+  ... and 11 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (14 had been changed, 37 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-50-01-955Z
+
+why-a                  gone through
+why-b                  gone through
+the sheet: C:\consonance-scratch\e-l415-out\run_why\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_why
+##### mat
+part                      GB    copy   tour  load limit   most   (seconds)
+west-mat                1.71      14    105      60        566
+
+the whole visit: 3 min and the 2 loadings, which nobody has timed yet; at the very most 10 min
+
+=== west-mat
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-50-49-616Z\kept
+the track is in the game (1.71 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (14632)
+the first picture stood after 7.2 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_west_mat.zip, cache/kn5_streaming/t180b_w_west_mat/kn5_
+the game is open (40100)
+the first picture stood after 6.0 s
+the visit: whole
+put back: 16 files restored, 72 new ones moved into the visit's folder; all 1408 are as they were (1299 by their sums, the rest by size and time)
+
+t180b_w_west_mat: 1.71 GB
+opened twice; the first time: the tour was gone through, loading 7.2 s
+the tour was gone through
+loading: 6.0 s from the start to the first picture
+the most memory: 4.8 GB for the game, 4.2 GB on the card with every other program's; the machine had 14.6 GB left
+the game had 32 logical processors, priority AboveNormal
+the hour in the game: 12:00, day 362 of the year; its light comes from -0.05, -1.00, -0.00
+the game's own: 2.6 GB of the card at the most, 0.0 GB lent to the card out of the machine's memory; 1.6 GB in use of what it had claimed; Windows could promise 14.0 GB more at the least
+
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.41              0.02    1.46     4.45                    3.70
+hub                                      2.47              0.02    1.45     4.45                    4.05
+far-off                                  2.54              0.02    1.59     4.59                    4.11
+leap-canyon                              2.58              0.02    1.62     4.81                    4.09
+canyon-b                                 2.58              0.02    1.61     4.69                    4.15
+
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           238        4.2    4.5    4.8    5.0        2.21      2.67                77            345      56  neither     taken
+hub                            238        4.2    4.4    4.6    5.7        1.36      1.89                59             82      51  neither     taken
+far-off                        209        4.8    6.0    6.5    6.9        1.92      4.61                91            286      99  card        taken
+leap-canyon                    237        4.2    4.5    4.8    7.9        1.61      3.62                57            240      88  neither     taken
+canyon-b                       238        4.2    4.5    4.6    4.8        1.50      3.59                62            116      90  neither     taken
+
+leap-canyon: after a leap of 2.0 km all stood by 0.19 s (0.01 s: not yet); the worst 0.01 s after it, 10 % of the picture not as at the end
+    0.01 s   10.2 % not yet as at the end   leap-canyon-jump-1
+
+custom_shaders_patch.log:
+  3448     M ð¹ [ConfigsCache] Loaded cached version of `C:\Program Files (x86)\Steam\steamapps\common\assettocorsa\content\tracks\t180b_w_west_mat\extension\ext_config.ini`
+  3466     M â Archive with vertex AO patch opened: `content/tracks/t180b_w_west_mat\models.vao-patch`
+  3647     M ð Applying VAO patch `content/tracks/t180b_w_west_mat\models.vao-patch` to âKN5: slab.kn5, class: Node [1]â: 0 meshes, 181.07 ms   (6 alike)
+  ... and 6 more kinds, in the log
+
+log.txt:
+
+PUT BACK: 1408 files are as they were, 1299 by their sums (16 had been changed, 72 new ones were moved into the visit's folder)
+kept by the visit: in-assetto-visits\2026-12-29T12-50-49-616Z
+
+west-mat               gone through
+the sheet: C:\consonance-scratch\e-l415-out\run_mat\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_mat
+##### west
+part                      GB    copy   tour  load limit   most   (seconds)
+west-on                 1.71      14    232     150        968
+
+the whole visit: 5 min and the 2 loadings, which nobody has timed yet; at the very most 17 min
+
+=== west-on
+1408 files noted, with their sums and copies, in in-assetto-visits\2026-12-29T12-32-28-828Z\kept
+the track is in the game (1.71 GB)
+the first of two openings: one stop, so that the patch lays by what it will load from
+the game is open (33832)
+the first picture stood after 11.1 s
+the visit: whole
+the second opening found extension/internal/python/functions.txt.bak, cache/cars_data/abarth500.zip, cache/clouds.bin, cache/csp_configs/t180b_w_west_on.zip, cache/kn5_streaming/t180b_w_west_on/kn5_ro
+the game is open (21900)
+the first picture stood after 5.9 s
+the visit: whole
+west-on: EPERM: operation not permitted, rename 'in-assetto-visits\2026-12-29T12-32-28-828Z\state.json.part' -> 'C:\Users\zackn\AppData\Local\Temp\in-assetto-visits\2
+
+west-on                not opened: EPERM: operation not permitted, rename 'in-assetto-visits\2026-12-29T12-32-28-828Z\state.json.part' -> 'C:\Users\zackn\AppData\Loca
+the sheet: C:\consonance-scratch\e-l415-out\run_west\sheet.html
+results: C:\consonance-scratch\e-l415-out\run_west
