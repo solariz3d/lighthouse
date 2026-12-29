@@ -10,6 +10,7 @@
 
 **L413 file (HUB, ASSETTO): see `handback/p-l413-file-B_2026-12-29.md`.** T-180 `b-l413-paint` in `C:/consonance-scratch/b-l413`; scratch `b-l413-out`.
 - His saved skins, old worker beside new: `ls -d his/*/* | sed 's|his/||; s|/| |' | xargs -P 3 -L 1 node his.cjs` (40 s); every look on one car, read from the file: `each.cjs <car>`; a whole skin: `save.cjs` into `made/`.
+- Branch head 276784c0, Charlie's final list in it; a skin of the earlier list in the new one: `v2.cjs <car>`.
 - Open: this text seen in the game; matte, metallic, pearl with the white maps; a colour in numbers against a picture.
 
 **D989 write (ASSETTO): see `handback/p-d989-write-B_2026-12-28.md`.** The whole new map, checked, lies in `Z:/consonance/b-d989/map/t180b_world_look`, not in his game (Harmonia lays it in). T-180 `b-d989-map` in `C:/consonance-scratch/b-d988`.
