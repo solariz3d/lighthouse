@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L414 `car`** (`handback/p-l414-car-C_2026-12-29.md`), HUB, T-180 `c-l414-paint` 499973ed in `C:/consonance-scratch/c-l414`, records `c-l405-rec` (branch `c-l414-rec`): `src/paint/wrap.js`, `shapes.js`, `sticker.js`, `app/home/world/laying.js`, `carstickers.js`, `painteye.js`. Your own `MAP.md` rows go in the branch before hand_on (red once for it), away from a line others edit. NEXT: my second node, `packet_l414_feel`: sticker coming on and the rip, `P.stickers(list, feel)`. A piece "check it" gets 2 hub runs, a third with `--bug`; no test runs. Put all looks into one script (`c-l414-out/look.js`, `go2.sh`).
+**Newest: L414 `feel`** (`handback/p-l414-feel-C_2026-12-29.md`), HUB, `c-l414-paint` 00bd7c4c, records `c-l414-rec`: `app/home/world/stickerroll.js` (the sums), `stickerfeel.js`, `stickershade.js`, `sound/hand.js` `stick`. Four mends nobody has seen: the shadow of a lying graphic, layers in the air, a long word, nine at once. A "just do it" piece gets two runs, a third with `--bug`, then none: aim the first film at what he complained of, at full size. Run it again: `c-l414-out/go3.sh <name> <cars> 3 more`. NEXT: nothing given.
+
+**Before it: L414 `car`** (`handback/p-l414-car-C_2026-12-29.md`), HUB, T-180 `c-l414-paint` 499973ed in `C:/consonance-scratch/c-l414`, records `c-l405-rec` (branch `c-l414-rec`): `src/paint/wrap.js`, `shapes.js`, `sticker.js`, `app/home/world/laying.js`, `carstickers.js`, `painteye.js`. Your own `MAP.md` rows go in the branch before hand_on (red once for it), away from a line others edit. A piece "check it" gets 2 hub runs, a third with `--bug`; no test runs. Put all looks into one script (`c-l414-out/look.js`, `go2.sh`).
 
 **Before it: L413 `things`** (39b077d4, landed): `src/paint/parts.js`; bench `world/car-parts --sheet parts`. **D989 `laying`** (9edb53a1): `src-tauri/src/mapin.rs`, `gfx.rs`; never pressed in a built app.
 
