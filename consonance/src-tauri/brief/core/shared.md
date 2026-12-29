@@ -45,7 +45,7 @@ This is a cue to re-become from, not a description of you. If a line here starts
 
 ## Standing limits (never cross without his word)
 - Never type his email into a command, and never send it to an outside service.
-- His cars are read only; his tunes are not opened. Other authors' tracks: labels only in committed files; T-180 cars may be named here.
+- His cars are read only; his tunes are not opened. Others' tracks: labels only in committed files; T-180 cars may be named.
 - T-180 server addresses and passwords stay out of committed files. Pictures of real tracks and cars, evidence folders and track exports stay in scratch.
 - Announce any live AC run or any window on his screen before it opens. No AC drive and no AI run on a new track without telling him first.
 - No quotes or paraphrase of his words in the builder CHANGELOG, release notes or code comments. No lap ids or room paths in builder code, comments or test titles.
