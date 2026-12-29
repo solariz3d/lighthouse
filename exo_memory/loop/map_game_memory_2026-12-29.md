@@ -21,6 +21,10 @@
 The game opened with the same map in parts, one stop each: only what is hit; only what is drawn; the whole with 1 switched; the whole with 3. Each figure less the 4.8. The bench is `in-assetto`; it changes graphics settings only, so the switch of 1 needs a line there. On L with the rest closed, or on D when he is away. **Wrong if** the parts together miss the whole by more than 2 GB.
 A cure must be in the map or our kit, not in a player's own settings, or the installer sets it with their yes.
 
-## Bar, for him to say
-Mine: 12 GB for the game, everything held once. 16 GB machines then still have nearly nothing over.
+## Bar
+**HIS, 02:07:** "12 gb of vram is a terrible target, more like 4-6 right like even that is lots"
+- **On the card: 4 to 6 GB for the game.** The 12 here before was mine and meant ordinary memory; I had not said so to him clearly.
+- Where it stands: 13.9 GB on D's card with every other program's, one opening; the game alone was not read. The map's files alone come to 6.4 GB for the card (drawn 5.2, pictures 1.16), if all of it is sent. So 4 to 6 is not reached by finding copies: **what is drawn must be made much smaller**, or only the near part kept on the card.
+- Ordinary memory: inferred, mine: 8 GB, since the game with a tiny track takes 4.8. To be set after the weighing.
+- The weighing reads the game's own share of the card too, not the whole card's.
 Absent: any figure of the patch's makers for memory by triangle; a reading of the streamed twin of 12-26 by itself.
