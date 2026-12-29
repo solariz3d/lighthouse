@@ -49,8 +49,28 @@
       "what": "with starts: yes takes the card away from the first page on purpose, so that the program's second start is seen to work",
       "default": "no"
     },
+    "moves": {
+      "what": "not 0: one opening, whose window then goes from full size to small and back so many times, as in a drag to another screen, until the graphics are lost; what brings the hub back is told",
+      "default": "0"
+    },
+    "gap": {
+      "what": "with moves: ms between two of them",
+      "default": "1200"
+    },
+    "backs": {
+      "what": "with moves: how many times the graphics may be lost and come back before it ends",
+      "default": "1"
+    },
+    "stand": {
+      "what": "with moves: a script for the page once the world stands, such as one that walks him somewhere, so that the place after the return can be held against it",
+      "default": ""
+    },
+    "screen": {
+      "what": "with moves: hidden, or his: on the screens the player looks at, where the real mouse pulls the window from one to the other and an eye measures how white it gets. Only with his word, his game and hub closed, and a line on the board first",
+      "default": "hidden"
+    },
     "args": {
-      "what": "with starts: more switches for the browser, such as --disable-gpu for a machine without a card",
+      "what": "with starts or moves: more switches for the browser, such as --disable-gpu for a machine without a card",
       "default": ""
     },
     "most": {
@@ -62,7 +82,8 @@
   "reset": "The program is closed and the hidden desktop goes with it. The browser folder and the data folder stay in the results folder, never the user's own.",
   "notes": [
     "Needs CONSONANCE_PUPPETEER. Queue it with heavy-run.js on the one-hidden-hub tree, for two hubs on one card spoil each other's frames.",
-    "making is the name of the last place begun, not proof of whose work a step was.", "A place's own time holds what else ran in it: read the script named beside a step before you blame the place.",
+    "making is the name of the last place begun, not proof of whose work a step was.",
+    "A place's own time holds what else ran in it: read the script named beside a step before you blame the place.",
     "A yard no shot shows loads its close version for a visitor only; the bench asks for it at the end."
   ],
   "variations": [
@@ -105,6 +126,15 @@
         "until": "card"
       },
       "job": "p-d989-opens-E_2026-12-28.md"
+    },
+    {
+      "id": "lost-by-moving",
+      "what": "the window from full size to small and back until the browser loses the graphics, and whether the hub comes back by itself",
+      "set": {
+        "exe": "t180-track-builder.exe",
+        "moves": "40"
+      },
+      "job": "p-d990-white-B_2026-12-29.md"
     }
   ]
 }
