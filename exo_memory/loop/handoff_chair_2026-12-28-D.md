@@ -8,13 +8,13 @@
 - **On L: lay in the mended map from the private page** (`map_mended.tar.zst.*`, the librarian's page, "L must apply" 4). The other way, without the download: from T-180 main `d1de2dff`, `node tools/world-pictures.cjs <the map> --each <new empty folder>`; that gives the pictures back, NOT the mend of the jets. Either way the present folder is kept beside it, and ONE picture from the game is looked at before he is told it is there.
 - **On D it lies in his game since 22:24** and was seen at eight stops: road, rock, ring, monument, aqueduct, farm road, wheel, night. The fountains' black jets are mended too (T-180 main `d1de2dff`, pushed). Echo's page: `handback/p-d989-visit-read-E_2026-12-28.md`.
 - **Not known: whether it fits on L.** On D the game took 32.4 GB of memory at its most, and the card held 13.9 GB with every other program's. L has 32 GB in all. That is the first thing to find out there, and if it does not fit, the next piece.
-- Figures of the mended map on D, one pass, his settings, the game not always the window in front, so only a first reading: 213 to 320 frames a second at eight stops, the hub 281 (3.6 ms), its drive the slowest; loading 24 s. His mark is 360. The old map's figures of tonight are of a broken picture and count for nothing.
+- How fast it is on D: `loop/goal_frame_rates.md`, top. The next inquiry (the card, at the monument and the hub) waits for the librarian's talk with him; nobody starts on it.
 
 ## State
 - **His order for today (08:55): "yes do 1 and 2 now, then after thats done, i will test hub and map, then after AI work".** 1 and 2 are the hub (lighter, steadier, opening every time) and the map in Assetto. D988 and D989 did them, with the misses below. **Next is his test, then the driver.** Nothing new is ordered before he has looked.
 - **D989 landed on D at 19:01:** T-180 main `46857b8b`, and `d1de2dff` with the map's mend since. His hub on D is `1196e67c`, his six songs in it: private page only, never pushed.
 - **The mended map lies in his game on D since 22:24;** the older ones stand aside in `content/`, the pink one as `t180b_world_look.pink-d989`.
-- **D989 stays OPEN in the ledger** for the visit to the game. The librarian started it at 22:0x; I stopped it at 22:12, for the magenta. What it found: `handback/p-d989-visit-read-E_2026-12-28.md`, if Echo got that far. The timing itself is OWED, on D: at 22:28 the screen was locked, by Windows itself (the librarian's page, last point).
+- **D989 stays OPEN in the ledger** for the visit to the game. The librarian started it at 22:0x; I stopped it at 22:12, for the magenta. What it found: `handback/p-d989-visit-read-E_2026-12-28.md`, if Echo got that far. **The mended map was timed 22:53 to 23:08: 300 is not met.** Hub 262 with his settings, 201 with Full; the worst 140, the monument by night with Full; the card is the limit (`loop/goal_frame_rates.md`, top). Still OWED, on D: the sweep of single effects.
 
 ## What the hub's figures say, no better than they are
 One opening each, in a hidden browser, not the built program (`handback/p-d989-landing-R_2026-12-28.md`, 4):
