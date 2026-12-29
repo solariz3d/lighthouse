@@ -1,0 +1,10 @@
+The sticker's sounds: cut from recordings given to the public domain by their makers (Creative Commons Zero 1.0, http://creativecommons.org/publicdomain/zero/1.0/), each licence read on its page on 2026-12-29. Taken from the site's own high quality previews (mp3); the originals want an account.
+
+rip_smooth.wav     "SFX_STICKERRIPPER_fabric_13" by MrFossy, freesound.org/s/590317 (cloth torn off sticky vinyl), over "Painters Tape Peeling", freesound.org/s/383856
+rip_full.wav       "SFX_STICKERRIPPER_fabric_12" by MrFossy, freesound.org/s/590316, over the same tape
+rip_quick.wav      "SFX_STICKERRIPPER_palm_06" by MrFossy, freesound.org/s/590416 (a palm off sticky vinyl)
+stick_film.wav     "Peeling Off Protective Film" by unfa, freesound.org/s/555695, from 16.02 s
+stick_hand.wav     "Sticking/Unsticking a sticker" by PhilllChabbb, freesound.org/s/249578, from 43.75 s
+stick_fingers.wav  "SFX_STICKERRIPPER_multipleFingers_35" by MrFossy, freesound.org/s/590410 (fingers off sticky vinyl)
+
+Changed here: cut to half a second, rumble and hiss taken off, let in and out softly, brought to one loudness (rips -15 dB, laying on -27 dB at their loudest 50 ms). 48 kHz, 16 bit, one channel. hear.cjs beside the page reads them in figures.
