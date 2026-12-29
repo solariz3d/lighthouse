@@ -11,12 +11,12 @@ SPLIT: the four are done when this starts: Charlie the one list of parts and the
 - 29 December, 02:05: "THE steering wheel, and the wheels are the same part on the demo chasis, whyyyy, the paint is so close to being amazing, but we need to do a pass on the cars and all of their parts to make sure they make sense, it is so close to being perfect"
 - 29 December, 02:22: "LETS attack this and fix this right"
 
-READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/map_paint_car_parts_2026-12-29.md` whole, from "HIS GO" down it is the order; `C:/Consonance/lighthouse/exo_memory/loop/seams_l413_paint_parts_2026-12-29.md`; `C:/Consonance/lighthouse/exo_memory/handback/p-d985-paint-O_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/handback/p-d985-skin-B_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/research/car_paint_layout_v013_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/loop/bug_chrome_lost_after_paint_2026-12-28.md`; in T-180 (main d1de2dff) `app/home/paint/job.js`, `app/home/paint/mode.js`, `app/home/world/painting.js`, `app/home/world/kn5car.js`:98-200, `app/home/world/skinfinish.js`, `src/paint/skin/finish.js`, `src/paint/skin/index.js`; then the four hand-backs.
+READ FIRST: `C:/Consonance/lighthouse/exo_memory/loop/map_paint_car_parts_2026-12-29.md` whole, from "HIS GO" down it is the order; `C:/Consonance/lighthouse/exo_memory/loop/seams_l413_paint_parts_2026-12-29.md`; `C:/Consonance/lighthouse/exo_memory/handback/p-d985-paint-O_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/handback/p-d985-skin-B_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/research/car_paint_layout_v013_2026-12-27.md`; `C:/Consonance/lighthouse/exo_memory/loop/bug_chrome_lost_after_paint_2026-12-28.md`; in T-180 (main d1de2dff) `app/home/paint/job.js`, `app/home/paint/mode.js`, `app/home/world/painting.js`, `app/home/world/kn5car.js`:98-200, `app/home/world/skinfinish.js`, `src/paint/skin/finish.js`, `src/paint/skin/index.js`; `C:/Consonance/lighthouse/exo_memory/loop/change_l413_things_a_person_paints_2026-12-29.md` whole; then the five hand-backs.
 
 ## In, on T-180 d1de2dff
 | branch | hand-back, in `C:/consonance-scratch/<letter>-l405-rec/exo_memory/handback/` |
 |---|---|
-| `c-l413-paint`, the head its hand-back names after the second going over | p-l413-list-C |
+| `c-l413-paint`, the head named in the second hand-back | p-l413-things-C (the first, p-l413-list-C, is overtaken) |
 | `b-l413-paint` | p-l413-file-B |
 | `a-l413-paint` | p-l413-panel-A |
 | `e-l413-paint` | p-l413-hubcars-E |
@@ -26,7 +26,7 @@ In that order. They hold each other's first commits, so much of it is there alre
 ## What must come out
 1. **One branch of all four,** no line lost; the tests of what changed, once. No full suite, for this is no release.
 2. **Paint used once from end to end on the joined tree,** in a stand-in game (`pictures/app-page`, setting `skins`), on film: the demo chassis; its steering wheel pointed at: it alone lights up and is called so; a colour, and the wheels keep theirs; then a car whose Engine has pipes and a turbine: opened, each has its own word and takes its own colour (his, 02:39); a finish on the wheels; saved; Paint left: the hub shows the same; the hub opened anew: still the same; the skin opened in Paint again. Then a copy of one of his own older skins: opens and looks as it did. In the same going, for no builder has seen them: the car with coloured parts in another bay, with its engine running, and at the Reflection Point; Paint and the hub side by side just after leaving.
-3. **Charlie's sheet of all 19 cars, made once more from the joined tree,** and held beside the one in the hand-back.
+3. **Charlie's sheet of all 19 cars, with the things and their words, made once more from the joined tree,** and held beside the one in p-l413-things-C.
 4. **One skin for the game, written by the joined code:** the demo and one car with many shared pictures, each with several parts coloured and one in chrome, laid in `C:/consonance-scratch/r-l413-out/skins/<car>/<skin>`, with a picture of each from the hub beside it. The librarian looks at them in the game with the bench `in-assetto`.
 5. **The hub build for him, made and lying ready,** on what is newest of his: today `bd640809` with his six songs and the smoke film. Local only. **It goes in only when both have been: the skins of point 4 seen right in the game, and his hub closed by himself.** The way back is kept as `.before-parts`. If either is still out when you are done, hand the build's path to the librarian in the hand-back, and say it is not in.
 **Wrong if** on any of his cars a click on one thing colours another, a skin he saved opens otherwise than it was, or the game shows it otherwise than the hub and nobody says so.
