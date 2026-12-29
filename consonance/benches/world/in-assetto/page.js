@@ -19,7 +19,7 @@ function sideOf(parts) {
   const cell = (p, at) => {
     const s = stopsOf(p).find((x) => x.name === at); if (!s) return `<b>${safe(name(p))}</b><p class="bad">it did not get here</p>`; const m = (p.run.memory?.rows || []).filter((r) => r.stop === at).pop(), d = p.differs?.stops?.[at], from = p.differs && parts.find((x) => x.name === p.differs.from);
     const says = [m && Number.isFinite(m.own) ? n(m.own, 2) + ' GB of the card' : 'card not read', s.time ? `${n(1000 / s.time.mean)} frames a second, worst frame ${n(s.time.worst, 1)} ms` : '', d === undefined ? '' : `${pc(d)} of the picture is other than in "${name(from)}"`].filter(Boolean).join('; ');
-    let out = `<b>${safe(name(p))}</b>` + (s.picture === 'taken' ? image(p, at, says) : `<p class="bad">no picture: ${safe(s.picture || 'none')}</p>${safe(says)}`);
+    let out = `<b>${safe(name(p))}</b>` + (s.picture === 'taken' ? image(p, at, says, d > 0.01) : `<p class="bad">no picture: ${safe(s.picture || 'none')}</p>${safe(says)}`);
     if (s.leap) { const t = s.leap.told || {}; out += `<p>${safe(leapWords(s.leap))}</p>` + (t.worst && t.share > t.limit ? image(p, t.worst, `the worst, ${t.at.toFixed(2)} s after the leap: ${pc(t.share)} not as above`, true) : ''); }
     if (s.seen) { const t = s.seen.told || {}; out += `<p>${safe(seenWords(s.seen))}</p>` + (t.worst ? image(p, t.worst, `driving past, ${Math.round(t.at)} m along`, t.over.length) + image(p, t.still, 'the same place, standing there') : ''); }
     return out;
