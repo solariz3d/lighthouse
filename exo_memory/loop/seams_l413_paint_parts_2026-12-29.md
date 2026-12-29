@@ -30,14 +30,5 @@ So that all four start at once. HUB, and the skin's file for ASSETTO. The shapes
 One repository, so each other's branches can be read at once: `c-l413-paint`, `b-l413-paint`, `a-l413-paint`, `e-l413-paint`. Take a seam's commit into your branch by a merge when it stands; until then work against the shape with a small stand-in of your own that does not stay. **First commits, before anything else:** Charlie `parts.js`, Alpha `carcut.js`, Bravo `readSections`.
 
 ---
-# Added 02:5x: a thing has its own word, also inside a part (chair)
-**HIS, 02:39:** "I seen for the augury, the turbine and the piping is one piece when it could be seperate"
-**HIS, 02:44:** "but see there has to be other parts of cars that have that same problem, you need awareness of what people might want things to be different. like an example i seen from a few cars was the steering wheel and the base paint being the same."
-
-As it stood, a look had no word: the panel shows swatches and numbers inside a part, so the pipes could be reached but were called nothing. Changed in seam 1, the rest stands:
-- **A look carries `word`:** what the thing is, in a person's word, `'Pipes'`, `'Turbine'`, `'Exhausts'`; `''` only where nothing tells it. No word twice within one part, no number behind a word, never a maker's word for a material.
-- **One look is one THING:** where pieces of the same material and picture are clearly two things a person would paint differently, they are two looks, told apart by their pieces. The key then ends in `|<word, lowercase>`, so that keys stay single. Where one thing is made of several materials, its looks may share a word only if the panel can take them together: then they carry the same `thing`, a short key, and the panel shows one entry for all of them. Without `thing` a look stands by itself.
-- The eleven parts and their order stay as they are.
-- **How far to open:** as far as somebody painting a car would point and say "that, in another colour". Not down to screws.
-
-Charlie writes it (`parts.js`). Bravo hands `word` and `thing` through as they come, in `parts` and in `hit`'s look. Alpha shows and says the words.
+# Seam 1 changed, 02:5x
+The one shape is the librarian's: `exo_memory/loop/change_l413_things_a_person_paints_2026-12-29.md`. A look carries `thing` (a key) and `thingWord`; its key is `<part>|<thing>|<material>|<picture>`; a click takes the thing, one step wider the whole part. What stood here for a few minutes (`word` on a look, a key ending in the word; 9975d9bed) is withdrawn.
