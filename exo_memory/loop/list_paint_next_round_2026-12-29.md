@@ -30,3 +30,17 @@
 - Where it would count: many different painted cars in one race. Then the far ones take the small copy.
 - The cars use 20 to 65 % of their picture; the rest is the maker's empty space, and not ours to change.
 - The map is another matter: its pictures are 1.16 of its 7.3 GB, the shapes are the rest (`loop/map_game_memory_2026-12-29.md`).
+
+## HIS, 02:55: "there has to be a way to make the 8192 optimized black magic solution, to knock the ai haters away, we change the game of what is possible"
+**The way, mine: a graphic is not baked into the car's one picture. It is a sticker of its own.**
+1. **Shapes, letters and numbers keep the distance to their edge, not dots** (Valve, 2007, Chris Green: https://cdn.akamai.steamstatic.com/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf). Run on a test drawing, the same 10 cm of a race number, at the Augury's density: today's dots 3.3 mm, 17.5 KB, 3.03 % of the view wrong; dots at 8,192 (1.7 mm), 65.5 KB, 1.27 %; distances at 3.3 mm, 8.8 KB, 0.12 %; distances at 6 mm, 2.7 KB, 0.15 % but its corners are cut by 1.65 mm. `C:/consonance-scratch/lib-sharp/sharp.js`, `sharp.png`. Calculated, not drawn by a card.
+2. **A photograph or a brushed piece gets a small picture of its own**, as fine as is wanted, only as large as the graphic.
+3. **The sticker is a thin skin of the car's own triangles under it**, so it bends as vinyl does, and it needs no layout from the maker: the four cars without one could wear graphics too.
+
+**What the game offers (read, not seen):**
+- `[MODEL_REPLACEMENT_...]` takes `INSERT=<model>.kn5` and a `SKINS =` line; the patch's own rims do it so (`extension/config/cars/common/custom_rims.ini`:20-30). None of the skins on his disk inserts a model. Whether a skin's own ini may is **not known**.
+- The paint file has a stickers picture on a second set of coordinates (`materials_carpaint.ini`:183-186); it needs the model to have that second set.
+- Valve's way needs only an ordinary cut-off by alpha, by its paper; whether one of the game's own shaders cuts it cleanly is **not known**.
+
+**Wrong if** a skin cannot bring its own model into the game, or the edge crawls or flickers there. Then the hub has it and the game gets the 8,192 picture (85 MB).
+**First:** one sticker on one car in the game, put into the same visit L413 needs anyway.
