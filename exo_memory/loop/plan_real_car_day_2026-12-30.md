@@ -1,0 +1,31 @@
+# Plan: the real Mach 6 driven by us, one long day while he sleeps (librarian, D, 2026-12-30 12:1x)
+
+HIS, 12:10: "going to bed soon, can we plan for a long days work while i sleep? Do you think we can make the real model work as good as the fake one?"
+HIS GO: not yet given for this plan. D993 (the third drive) is open already and goes on.
+
+**The inquiry:** our driver takes the real Mach 6, as an AI car, round Thunderhead (no dogbowls) as well as the parked driver takes the made-up one. Parked: 97.4 s alone, four cars in a race. His lap in the real one: 101.2 s.
+
+## The steps, each only after the one before it holds
+1. **D993, the third drive:** new gears, line, lean, speeds, hands. Clean to just before the jump.
+2. **The jump and the whole lap,** at 0.7 of his speeds. Alpha: as asked now it would reach the edge at 394 km/h, he does 411 to 415; so the run-up is asked for by itself.
+3. **Three laps in one go,** no fall, the same car.
+4. **Faster:** 0.7, 0.8, 0.9, 1.0; a step up only after clean laps. With it his one angle held in an arc (`one_angle_held_in_an_arc_2026-12-30.md`).
+5. **Two of them at once,** then the racing brain of `race-driver-1` on top. Never tried with real cars; what it costs in frames is measured there.
+
+**The day is good if** step 3 stands by the evening. Step 4 begun is more than expected; 5 is not expected today.
+
+## How the day runs
+- One drive at a time, about 2 minutes; his files saved before and compared after, each time.
+- Between drives the panes mend side by side; a drive carries every mend that is ready.
+- **The same spot throws it three times: stop driving,** find it outside the game first, against the recording.
+- The game cannot open, or his files do not come back SAME: no more drives, he is told when he wakes.
+- He is not rung or asked while he sleeps. No release, nothing installed over his own cars.
+- Landed, pushed and packed for L by 22:00, the car's own files with it (`handoff_lighthouse_2026-12-30-D.md`).
+
+## What may keep it below the made-up one
+- An AI car's wheels turn 40 degrees at most; in his lap the rear asks for more some 2 % of the time, 59 the most.
+- The spring preload is missing on an AI car. Not weighed yet.
+
+**Wrong if** the mended car, with gears and lean right, is still thrown at places where it is asked for less than the car holds: then it is the seat itself, not the driving.
+TIER: check it for the drives; prove it for what restores his files.
+SOURCES: board 11:58 to 12:07 (Alpha, Charlie, Echo on D993) · loop/parked_driver_his_list_2026-12-30.md · loop/change_the_ai_slot_first_2026-12-30.md · librarian/2026-12-30.laptop.md:151
