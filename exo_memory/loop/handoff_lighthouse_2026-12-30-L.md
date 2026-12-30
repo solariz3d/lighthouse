@@ -13,7 +13,12 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
 **FIRST (his, 07:12): the real car driven as an AI car, not the player's. The desktop begins with whether an AI car's wheels can be turned: `loop/change_the_ai_slot_first_2026-12-30.md`. It holds over the hand-backs' next steps.**
-Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands at the close is added here before L goes off.**
+Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands (07:20; HIS, 07:19: "no more work on L after what is in motion lands, we are nearing 8am"):**
+- **Built, handed on, landing now:** hands (Bravo), feet (Charlie), air and speeds (Alpha), the seam and the probe (Echo), joined as branch `l417-real` of the driver's repository; the driver's main stays at 2a1e4bb. Read the four `handback/p-l417-*_2026-12-30.md`.
+- **Driven in the game: the probe only** (07:08 to 07:10, player's seat). Stick, gas, brake and first gear answer; jacks, corner pedal and override in part; no gear change was asked for. His files the same.
+- **Last piece on L:** Charlie's standing test, does an AI car's wheels turn (`loop/packet_l417_slot_2026-12-30.md`), branch `c-l417-slot`, stops at 07:40 as it stands. **Its run is the desktop's first job;** he is told before the game opens.
+- **To ask him:** may the copy run on his tune (stabilizer -4; the probe ran on the standard setup, 6)?
+- The scripts behind this morning's figures of his lap (`arc.py`, `smooth.py`, `bank_slide.py`, `hands_try.json`) are in `l417-real/his_lap_measured`; on D the three `.py` go back into `lib-s125`, the `.json` into `C:/consonance-scratch/b-l417-out`.
 `loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
 
 **The hands' next round, after the first lap at 0.7:** one angle held through the arc (HIS, 06:59): `loop/one_angle_held_in_an_arc_2026-12-30.md`.
