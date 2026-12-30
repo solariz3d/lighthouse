@@ -1,0 +1,92 @@
+carry: 1649 pieces in 1078 files, 0 of 4 paints lost; read in 14 ms
+carry: at the start: 43 files stood after 157 ms; 43 files, 16 MB there
+carry: late: 24 files stood after 47 ms; 72 files, 23 MB there
+carry: probe: empty 000000000000000000000000000000000000803f000000000000000000000000000000000000000000000000 000000000000000000000000000000000000803f000000000000000000000000000000000000000000000000
+carry: probe: bytes for 2: 88 size field 2
+carry: probe: ROADS_0_1 323 a32fcfc37144824051a69c447017a43aecfe7f3f0a7ab73bec51f83d05e00dc1017f6b0000000000f9ffff00 222fcfc35844824056a69c444fd5a33aecfe7f3fe476b73bb22ff83d05e00dc1017f6b0000000000f9ffff00 862fcfc3a644824025a69c44bbb8a33aecfe7f3fe658b73bec51f8
+carry: probe: ROADS_1_455 59 4f3f16c595bae34058d46ec33e8ca73ce7f17f3f95a9613b7b14fe3ed7dc89c0f37cb50000000000b6ffff00 d87e16c53388e6408ead70c37f6c183b01ff7f3f13b7a3bb0000e03ed7dc89c0f37fb50000000000b6ffff00 cc4c16c5c414e440ba046dc3992dab3c7df17f3f7e44233b7b14f
+carry: probe: HUB_0_8 146 9f74bfc00000000031334a42000000000000803f0000000059b4723c4055703cff7f7f0000000000feffff00 6b10eac000000000ba6f5942000000000000803f00000000dcbe6f3c40cc783cff7f7f0000000000feffff00 a8bfcec000000000f0595a42000000000000803f0000000078a4713c
+carry: probe: HUB_GREEN_0_45 32766 37389d4073e43241887d9e406fa23b3fdafacebe7a110cbf0080813e0000033ed4a1d80000000000ffffff00 d8969f40fe5d334190f6a0406fa23b3fdafacebe7a110cbf0080be3e0000033ed4a1d80000000000ffffff00 6f789c407c7730413a12a1406fa23b3fdafacebe7a110cb
+carry: probe: ours CARRY_979 785 9c1306c52e317a435f605ec41adcf1bdecfd803e0ae4753f2e051c3f20fc363dfe808f0000000000cbcbff00 ff1006c50ea67f43bbb95ec41adcf1bdecfd803e0ae4753f9b051c3f2017363dfe808f0000000000ccccff00 e87406c50b397a434c905ec4825005be0b3b623e9470773f3
+carry: probe: made there 77 fov 93
+carry: now 52 files, 19 MB, most 23; stretch 1.50, fov 93.00, mode 0; script 0.435 ms a frame, worst 156.72; lua 0 MB; at -24 1 32
+carry: late: 156 files stood after 210 ms; 176 files, 123 MB there
+carry: now 161 files, 131 MB, most 131; stretch 1.50, fov 60.00, mode 6; script 0.322 ms a frame, worst 12.01; lua 0 MB; at -2760 237 4248
+carry: late: 45 files stood after 43 ms; 206 files, 146 MB there
+carry: now 50 files, 18 MB, most 146; stretch 1.50, fov 60.00, mode 6; script 0.028 ms a frame, worst 5.19; lua 0 MB; at 60 14 120
+carry: late: 156 files stood after 236 ms; 180 files, 128 MB there
+carry: now 161 files, 131 MB, most 146; stretch 1.50, fov 60.00, mode 6; script 0.208 ms a frame, worst 11.57; lua 0 MB; at -2760 237 4248
+carry: 25319 pieces in 11778 files, 0 of 920 paints lost; read in 30 ms
+carry: at the start: 2203 files stood after 6922 ms; 2203 files, 815 MB there
+carry: late: 251 files stood after 234 ms; 2758 files, 954 MB there
+carry: now 2575 files, 888 MB, most 954; stretch 1.50, fov 93.00, mode 0; script 17.968 ms a frame, worst 6921.63; lua 0 MB; at -24 1 32
+carry: late: 78 files stood after 6 ms; 2575 files, 888 MB there
+carry: now 2540 files, 883 MB, most 954; stretch 1.50, fov 60.00, mode 6; script 0.013 ms a frame, worst 2.12; lua 0 MB; at 60 14 120
+carry: now 2613 files, 974 MB, most 974; stretch 1.50, fov 60.00, mode 6; script 0.161 ms a frame, worst 2.89; lua 0 MB; at 60 14 120
+carry: late: 810 files stood after 476 ms; 3213 files, 1228 MB there
+carry: now 1928 files, 683 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.752 ms a frame, worst 7.86; lua 0 MB; at 3300 60 1200
+carry: late: 946 files stood after 507 ms; 2712 files, 1059 MB there
+carry: now 2712 files, 1059 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.749 ms a frame, worst 10.58; lua 0 MB; at -2760 237 4248
+carry: now 1820 files, 683 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.151 ms a frame, worst 2.69; lua 0 MB; at -2760 237 4248
+carry: late: 742 files stood after 383 ms; 2571 files, 997 MB there
+carry: now 2140 files, 816 MB, most 1228; stretch 2.50, fov 25.00, mode 6; script 0.773 ms a frame, worst 12.94; lua 0 MB; at -2760 237 4248
+carry: late: 582 files stood after 249 ms; 2668 files, 1040 MB there
+carry: now 1752 files, 647 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.475 ms a frame, worst 13.05; lua 0 MB; at -2760 1000 4248
+carry: late: 1357 files stood after 827 ms; 2783 files, 1032 MB there
+carry: now 2246 files, 749 MB, most 1228; stretch 1.50, fov 93.00, mode 0; script 1.217 ms a frame, worst 13.51; lua 0 MB; at 924 6 1156
+carry: now 2270 files, 751 MB, most 1228; stretch 1.50, fov 93.00, mode 0; script 0.010 ms a frame, worst 0.64; lua 0 MB; at 924 6 1156
+carry: late: 928 files stood after 419 ms; 2976 files, 1001 MB there
+carry: now 2119 files, 665 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.724 ms a frame, worst 12.65; lua 0 MB; at -1791 273 -893
+carry: now 2158 files, 672 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.072 ms a frame, worst 1.29; lua 0 MB; at -1677 194 -808
+carry: now 2186 files, 668 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.099 ms a frame, worst 2.22; lua 0 MB; at -1564 126 -725
+carry: now 2195 files, 660 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.062 ms a frame, worst 0.87; lua 0 MB; at -1467 62 -652
+carry: now 2201 files, 642 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.062 ms a frame, worst 0.80; lua 0 MB; at -1379 16 -587
+carry: now 2204 files, 630 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.049 ms a frame, worst 0.72; lua 0 MB; at -1288 16 -520
+carry: now 2254 files, 646 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.112 ms a frame, worst 1.57; lua 0 MB; at -1197 18 -453
+carry: now 2287 files, 668 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.089 ms a frame, worst 1.92; lua 0 MB; at -1107 18 -385
+carry: now 2337 files, 715 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.131 ms a frame, worst 2.42; lua 0 MB; at -1012 18 -315
+carry: now 2349 files, 704 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.073 ms a frame, worst 0.73; lua 0 MB; at -917 16 -244
+carry: now 2348 files, 697 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.061 ms a frame, worst 1.06; lua 0 MB; at -820 14 -171
+carry: now 2414 files, 776 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.170 ms a frame, worst 2.23; lua 0 MB; at -717 12 -96
+carry: now 2433 files, 791 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.112 ms a frame, worst 2.08; lua 0 MB; at -615 10 -20
+carry: now 2558 files, 958 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.296 ms a frame, worst 1.60; lua 0 MB; at -513 10 56
+carry: now 2570 files, 967 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.091 ms a frame, worst 1.15; lua 0 MB; at -417 10 127
+carry: now 2575 files, 968 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.085 ms a frame, worst 1.11; lua 0 MB; at -327 10 194
+carry: now 2580 files, 972 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.073 ms a frame, worst 1.56; lua 0 MB; at -231 10 266
+carry: now 2576 files, 980 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.072 ms a frame, worst 0.97; lua 0 MB; at -134 10 337
+carry: now 2597 files, 1009 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.104 ms a frame, worst 1.92; lua 0 MB; at -40 10 407
+carry: now 2616 files, 1023 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.077 ms a frame, worst 1.87; lua 0 MB; at 49 10 474
+carry: now 2625 files, 1039 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.110 ms a frame, worst 1.37; lua 0 MB; at 137 10 539
+carry: now 2591 files, 1025 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.080 ms a frame, worst 1.50; lua 0 MB; at 225 10 604
+carry: now 2481 files, 876 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.095 ms a frame, worst 1.55; lua 0 MB; at 314 10 670
+carry: now 2477 files, 875 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.048 ms a frame, worst 1.04; lua 0 MB; at 399 11 734
+carry: now 2439 files, 816 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.079 ms a frame, worst 1.57; lua 0 MB; at 486 12 798
+carry: now 2415 files, 807 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.049 ms a frame, worst 0.98; lua 0 MB; at 573 14 863
+carry: now 2414 files, 818 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.069 ms a frame, worst 0.98; lua 0 MB; at 662 15 929
+carry: now 2384 files, 801 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.041 ms a frame, worst 0.75; lua 0 MB; at 752 15 995
+carry: now 2318 files, 743 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.070 ms a frame, worst 1.42; lua 0 MB; at 846 21 1065
+carry: now 2298 files, 745 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.066 ms a frame, worst 1.20; lua 0 MB; at 944 29 1139
+carry: now 2289 files, 752 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.063 ms a frame, worst 1.21; lua 0 MB; at 1039 38 1209
+carry: now 2256 files, 753 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.049 ms a frame, worst 0.86; lua 0 MB; at 1136 48 1281
+carry: now 2201 files, 726 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.076 ms a frame, worst 2.06; lua 0 MB; at 1234 55 1354
+carry: now 2167 files, 718 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.066 ms a frame, worst 1.79; lua 0 MB; at 1323 60 1420
+carry: now 2145 files, 713 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.037 ms a frame, worst 0.72; lua 0 MB; at 1402 64 1479
+carry: now 2127 files, 723 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.073 ms a frame, worst 2.00; lua 0 MB; at 1479 115 1536
+carry: now 2118 files, 724 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.044 ms a frame, worst 0.60; lua 0 MB; at 1550 135 1588
+carry: now 2089 files, 718 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.047 ms a frame, worst 1.02; lua 0 MB; at 1619 154 1640
+carry: now 2081 files, 721 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.037 ms a frame, worst 0.94; lua 0 MB; at 1652 164 1664
+carry: late: 1119 files stood after 488 ms; 2849 files, 1048 MB there
+carry: now 2582 files, 979 MB, most 1228; stretch 1.50, fov 60.00, mode 6; script 0.886 ms a frame, worst 12.90; lua 0 MB; at 60 14 120
+carry: late: 935 files stood after 1861 ms; 3374 files, 1356 MB there
+carry: now 1823 files, 685 MB, most 1356; stretch 1.50, fov 60.00, mode 6; script 0.893 ms a frame, worst 15.04; lua 0 MB; at -2760 237 4248
+carry: now 2231 files, 922 MB, most 1356; stretch 1.00, fov 60.02, mode 6; script 0.411 ms a frame, worst 12.61; lua 0 MB; at 60 14 120
+carry: late: 1188 files stood after 569 ms; 2615 files, 1054 MB there
+carry: now 2185 files, 854 MB, most 1356; stretch 1.00, fov 60.02, mode 6; script 0.590 ms a frame, worst 8.21; lua 0 MB; at 60 14 120
+carry: now 2185 files, 854 MB, most 1356; stretch 1.00, fov 60.02, mode 6; script 0.011 ms a frame, worst 0.16; lua 0 MB; at 60 14 120
+carry: late: 1433 files stood after 712 ms; 3618 files, 1358 MB there
+carry: now 3077 files, 1115 MB, most 1358; stretch 2.50, fov 60.04, mode 6; script 1.505 ms a frame, worst 12.44; lua 0 MB; at 60 14 120
+carry: late: 856 files stood after 391 ms; 3845 files, 1431 MB there
+carry: now 1359 files, 465 MB, most 1431; stretch 1.00, fov 60.02, mode 6; script 0.723 ms a frame, worst 10.80; lua 0 MB; at -2760 1000 4248
+carry: now 1359 files, 465 MB, most 1431; stretch 1.00, fov 60.02, mode 6; script 0.015 ms a frame, worst 0.09; lua 0 MB; at -2760 1000 4248
+carry: late: 1226 files stood after 576 ms; 2603 files, 987 MB there
+carry: now 2067 files, 788 MB, most 1431; stretch 2.50, fov 60.04, mode 6; script 1.176 ms a frame, worst 12.27; lua 0 MB; at -2760 1000 4248

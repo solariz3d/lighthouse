@@ -1,0 +1,25 @@
+'use strict';
+/* excess.cjs: what our own way costs beyond what the same triangles cost under the patch's, at each stop, held against what our pieces are there.
+ *   node excess.cjs <track folder, its models whole>
+ * First the rule for meshes the game loaded itself: ms = a(stop) + b * million triangles in view, from today's map beside the patch's at the same stop. Then ours less that. */
+const fs = require('fs'), path = require('path'), src = fs.readFileSync(path.join(__dirname, 'drawn_at.cjs'), 'utf8');
+const folder = process.argv[2], S = require('C:/consonance-scratch/a-d988/src/export/worldstream.js'), stream = new Set(S.ruleOf(folder).stream);
+// the reader and the stops of drawn_at.cjs, not its table
+const head = src.slice(src.indexOf('function heads'), src.indexOf('console.log(`${all.length}')), eyes = src.slice(src.indexOf('const eyes'), src.indexOf('// [way, stop'));
+const { all, stops } = new Function('fs', 'path', 'folder', `${head}\n${eyes}\nreturn { all, stops: eyes };`)(fs, path, folder);
+const ours = (m) => stream.has(m.file) && !m.name.startsWith('CARRIES_') && (m.lo > 0 || m.hi <= 10000);
+const seenIn = (eye, look, fov) => { const f = look.map((v, i) => v - eye[i]), l = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= l; const s = [-f[2], 0, f[0]], sl = Math.hypot(...s); for (let i = 0; i < 3; i++) s[i] /= sl; const u = [s[1] * f[2] - s[2] * f[1], s[2] * f[0] - s[0] * f[2], s[0] * f[1] - s[1] * f[0]], tv = Math.tan(fov * Math.PI / 360), th = tv * 16 / 9, nv = Math.hypot(1, tv), nh = Math.hypot(1, th), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  return (m) => { const v = m.ball.map((c, i) => c - eye[i]), w = dot(v, f), x = Math.abs(dot(v, s)), y = Math.abs(dot(v, u)); return w >= -m.r && (x - w * th) / nh <= m.r && (y - w * tv) / nv <= m.r; }; };
+const at = (stop, k) => { const [eye] = stops[stop], inside = seenIn(...stops[stop]), on = all.filter((m) => { const d = Math.hypot(...m.ball.map((c, i) => c - eye[i])); m.d = d; return d >= m.lo * k && d < m.hi * k; }); return { on, view: on.filter(inside) }; };
+const T = (l) => l.reduce((s, m) => s + m.tris, 0) / 1e6;
+const today = { hub: 4.53, nuclear: 2.88, 'canyon-a': 3.87, 'canyon-long': 1.88, 'far-off': 3.79 }, patch = { hub: 3.3, nuclear: 2.2, 'canyon-a': 2.0, 'canyon-long': 1.8, 'far-off': 2.1 }, rate = {};
+console.log('meshes the game loaded itself: ms for a million triangles more in view, today beside the patch\'s way');
+for (const s of Object.keys(today)) { const a = T(at(s, s === 'canyon-long' ? 62 : 31).view), b = T(at(s, 1.5).view); rate[s] = (today[s] - patch[s]) / (a - b); console.log(`  ${s.padEnd(12)} ${a.toFixed(2)} and ${b.toFixed(2)} million: ${a - b > 1 ? rate[s].toFixed(3) : 'too few to tell'}`); }
+const PER = 0.07, runs = [['hub', 1.5, 3.63], ['nuclear', 1.5, 2.63], ['canyon-a', 1.5, 4.06], ['canyon-long', 2.5, 2.20], ['far-off', 1.5, 3.35], ['hub', 1, 3.57], ['hub', 2.5, 4.01], ['far-off', 1, 2.60], ['far-off', 2.5, 4.68]];
+const kinds = { 'all of ours': () => true, 'land rock': (m) => /_rock_b$/.test(m.mat), 'land ground': (m) => /_ground_b$/.test(m.mat), 'land far': (m) => /^land_\d+_far$/.test(m.mat), 'the rest': (m) => !/^land_\d/.test(m.mat) };
+const rows = runs.map(([s, k, ms]) => { const { on, view } = at(s, k), base = T(at(s, 1.5).view), l = view.filter(ours), o = on.filter(ours), x = ms - (patch[s] + PER * (T(view) - base)), q = { stop: `${s} ${k}`, excess: x };
+  for (const [n, is] of Object.entries(kinds)) { const v = l.filter(is); q[`${n}: triangles`] = T(v); q[`${n}: points`] = v.reduce((a, m) => a + m.points, 0) / 1e6; q[`${n}: meshes`] = v.length / 1000; }
+  q['round: triangles'] = T(o); q['round: meshes'] = o.length / 1000; q['shade within 1500'] = T(o.filter((m) => m.shade && m.d - m.r < 1500)); q['shade, any distance'] = T(o.filter((m) => m.shade)); q['shade, any distance: meshes'] = o.filter((m) => m.shade).length / 1000; q['stays in the files, view'] = T(view.filter((m) => !ours(m))); return q; });
+console.log('\nstop              excess ms | in view, ours: million triangles / thousand meshes, by paint'); for (const q of rows) console.log(`${q.stop.padEnd(16)} ${q.excess.toFixed(2).padStart(9)} | ${Object.keys(kinds).map((n) => `${n} ${q[`${n}: triangles`].toFixed(2)}/${q[`${n}: meshes`].toFixed(2)}`).join('  ')}  | stays ${q['stays in the files, view'].toFixed(2)}`);
+const xs = rows.map((q) => q.excess), fit = (key) => { const v = rows.map((q) => q[key]), n = v.length, mx = v.reduce((a, b) => a + b) / n, my = xs.reduce((a, b) => a + b) / n; let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (v[i] - mx) * (xs[i] - my); sxx += (v[i] - mx) ** 2; syy += (xs[i] - my) ** 2; } return { key, r: sxx ? sxy / Math.sqrt(sxx * syy) : 0, slope: sxx ? sxy / sxx : 0, at0: my - (sxx ? sxy / sxx : 0) * mx }; };
+console.log('\nhow well each follows the excess (r; ms for one more; ms at none)'); for (const f of Object.keys(rows[0]).slice(2).map(fit).sort((a, b) => b.r - a.r)) console.log(`  ${f.r.toFixed(3).padStart(6)}  ${f.slope.toFixed(2).padStart(6)}  ${f.at0.toFixed(2).padStart(6)}  ${f.key}`);

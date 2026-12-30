@@ -1,0 +1,36 @@
+{
+ "parts": [
+  {
+   "name": "today",
+   "track": "G:/t180-land-trial/t180b_carry_0",
+   "stops": "trial_stops.json",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 120,
+   "tour-limit": 220
+  },
+  {
+   "name": "two-files",
+   "track": "G:/t180-land-trial/t180b_carry_1",
+   "stops": "trial_stops.json",
+   "beside": "today",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 120,
+   "tour-limit": 220
+  },
+  {
+   "name": "whole",
+   "track": "G:/t180-land-trial/t180b_carry_2",
+   "stops": "whole_stops.json",
+   "beside": "today",
+   "hour": 12,
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 150,
+   "tour-limit": 360
+  }
+ ]
+}

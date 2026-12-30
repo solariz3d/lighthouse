@@ -1,0 +1,46 @@
+steps of the land by paint:
+  0..2400 ground_b: 35 pieces, 0.89 million triangles
+  0..2000 ground_b: 151 pieces, 2.81 million triangles
+  0..2000 rock_b: 121 pieces, 0.40 million triangles
+  0..2400 rock_b: 14 pieces, 0.03 million triangles
+  0..1200 rock_b: 545 pieces, 3.15 million triangles
+  0..1200 ground_b: 628 pieces, 11.50 million triangles
+  0..600 ground_b: 751 pieces, 8.32 million triangles
+  0..600 rock_b: 617 pieces, 3.74 million triangles
+  0..1600 ground_b: 9 pieces, 0.22 million triangles
+  0..1600 rock_b: 8 pieces, 0.10 million triangles
+  0..1700 ground_b: 2 pieces, 0.07 million triangles
+  0..1700 rock_b: 2 pieces, 0.01 million triangles
+  0..3300 ground_b: 6 pieces, 0.16 million triangles
+  0..3300 rock_b: 2 pieces, 0.00 million triangles
+  600..1100 far: 189 pieces, 2.95 million triangles
+  1100..1700 far: 188 pieces, 1.47 million triangles
+  1200..2000 far: 628 pieces, 3.45 million triangles
+  1600..20000 ground_b: 9 pieces, 0.22 million triangles
+  1600..20000 rock_b: 8 pieces, 0.10 million triangles
+  1700..3200 far: 188 pieces, 0.98 million triangles
+  1700..20000 ground_b: 2 pieces, 0.07 million triangles
+  1700..20000 rock_b: 2 pieces, 0.01 million triangles
+  2000..3500 far: 351 pieces, 2.79 million triangles
+  2400..3900 far: 35 pieces, 0.14 million triangles
+  3200..6200 far: 188 pieces, 0.54 million triangles
+  3300..4800 far: 6 pieces, 0.01 million triangles
+  3500..6500 far: 351 pieces, 1.65 million triangles
+  3900..6900 far: 35 pieces, 0.09 million triangles
+  4800..7800 far: 6 pieces, 0.01 million triangles
+  6200..20000 far: 188 pieces, 0.31 million triangles
+  6500..20000 far: 351 pieces, 1.04 million triangles
+  6900..20000 far: 35 pieces, 0.06 million triangles
+  7800..20000 far: 6 pieces, 0.01 million triangles
+
+MB of points held (what is wanted within 250 m), and in brackets million triangles standing all round, for the land's stretch 1.5, 2, 2.5, 3, 4
+  seat         855 (12.5)   910 (13.9)   977 (15.8)   1067 (18.2)   1245 (22.9)
+  hub          829 (12.1)   867 (13.8)   962 (15.6)   1039 (18.0)   1198 (22.7)
+  nuclear      639 (10.2)   726 (12.2)   805 (14.5)   841 (16.4)   933 (19.4)
+  canyon-a     629 (10.4)   684 (11.9)   729 (13.5)   768 (15.0)   875 (17.8)
+  far-off      577 (9.2)   646 (10.7)   710 (12.5)   746 (14.1)   837 (16.7)
+  hub-long     829 (12.1)   867 (13.8)   962 (15.6)   1039 (18.0)   1198 (22.7)
+  hub-after    829 (12.1)   867 (13.8)   962 (15.6)   1039 (18.0)   1198 (22.7)
+  canyon-leap  629 (10.4)   684 (11.9)   729 (13.5)   768 (15.0)   875 (17.8)
+  hub-night    829 (12.1)   867 (13.8)   962 (15.6)   1039 (18.0)   1198 (22.7)
+exit 0

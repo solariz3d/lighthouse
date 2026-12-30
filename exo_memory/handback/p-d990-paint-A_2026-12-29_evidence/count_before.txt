@@ -1,0 +1,8 @@
+28118 pieces, 922 paints. A name that stands for several paints: 12546 pieces; of those with the shader swapped by the settings: 1002. Not to be cut off at the far plane: 5657, seen beyond 1200 m: 4100
+   look_glow: 860 pieces in 47 models
+   look_window_20: 20 pieces in 2 models
+   look_window_110: 4 pieces in 2 models
+   look_window_100: 44 pieces in 3 models
+   look_window_46: 46 pieces in 14 models
+   look_window_15: 19 pieces in 6 models
+   look_window_150: 9 pieces in 5 models
