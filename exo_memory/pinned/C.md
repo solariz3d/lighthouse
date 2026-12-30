@@ -9,17 +9,19 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D993 `gears`** (`handback/p-d993-gears-C_2026-12-30.md`), ASSETTO, driver repository `c-d993-gears` 8e1c339 in `C:/consonance-scratch/c-d993`, records `c-d988-rec` (branch `c-d993-rec`): a change of gear is left alone in neutral; no change down with light wheels or between two banks. All looks at once, 3 s: `Z:/consonance/c-d993/run.sh`. Not in the game yet: read the SHIFT lines and rows 1650 to 1800 of the third drive. NEXT: Echo joins.
+**Newest: D994 `jump`** (`handback/p-d994-jump-C_2026-12-30.md`), ASSETTO, driver repository `c-d994-jump` 06cc3fb in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d994-rec`): the jacks lift an AI car (seen); the flight at -3, `t180_air.lua`, never in the game; keeps 2 m/s of climb to spare. `real_lap` does not fly the car: read landings from `air_try` only. Trial, 1 s: `bash Z:/consonance/c-d994/air.sh -3` (`CARTXT=`, `SPD=`, `ROOT=` choose the files). Car's figures and table: `Z:/consonance/c-d994/car`. Read first after the drive: `JMP|...|came` beside `foreseen`, the bounce. NEXT: Echo joins.
 
-**Before it: D992 `wheels`** (`handback/p-d992-wheels-C_2026-12-30.md`), ASSETTO, driver repository `c-d992-wheels` 24176a5 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d992-rec`): `driver/real/wheels_car.js`, `t180_wheels.lua`: four wheels of the real car as an AI car, to 40 degrees. Not in the game yet: read the `WHEELS` lines of the first drive, the front first. NEXT: Echo joins.
+**Before it: D993 `gears`** (`handback/p-d993-gears-C_2026-12-30.md`), ASSETTO, driver repository `c-d993-gears` 8e1c339 in `C:/consonance-scratch/c-d993`, records `c-d988-rec` (branch `c-d993-rec`): a change of gear is left alone in neutral; no change down with light wheels or between two banks. All looks at once, 3 s: `Z:/consonance/c-d993/run.sh`. Driven in the third drive: 14 changes, none taken back. NEXT: Echo joins.
 
-**Before it: D991 `slot`** (`handback/p-d991-slot-C_2026-12-30.md`, parts six, seven): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run. Steam open first.
+**Before it: D992 `wheels`** (`p-d992-wheels-C`), driver branch `c-d992-wheels` 24176a5: `wheels_car.js`, `t180_wheels.lua`, four wheels to 40 degrees; fast enough in the second drive.
 
-**Before it: L417 `feet`** (`handback/p-l417-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-real` 0d221fb in `C:/consonance-scratch/c-l416`, records `c-l405-rec` (branch `c-l417-rec`): `driver/real/t180_feet.lua`, bench `feet_bench.js` (two seconds, needs his recording and the car's data folder, both in the archives of `l-to-d-private-2026-12-30`). Tried against his lap, never in the game. Settings at the top of the file. NEXT: the first drive, on D, at a share of 0.7.
+**D991 `slot`** (`p-d991-slot-C`): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run.
 
-**Before it: L416 `passes`** (`handback/p-l416-passes-C_2026-12-30.md`) and **`room`** (`p-l416-room-C`), both landed: bench `world/race-paths` (`--passes yes`: how a pass was made; it has never yet said "by line"), `driver/race/room.js`. **The bench owes two mends, Echo's finds:** `run.js`:45 names the car by `passes[0]`, not by the pass nearest `m.t`; and lap 1's first 500 m from the grid read as another way. A new track's line needs `tools/read_track.cjs` from T-180 8868531e, gone from main.
+**L417 `feet`** (`p-l417-feet-C`): `t180_feet.lua`, bench `feet_bench.js` (needs his recording and the car's data folder).
 
-**Before it: D990 `far`** (`handback/p-d990-far-C_2026-12-29.md`), ASSETTO, T-180 `c-d990-steps` 1a294ec5 in `C:/consonance-scratch/c-d988`, records `c-d988-rec` (branch `c-d990-rec`): `worldwrite.js` `RUNGS`, `leafBoth`, `SKYLINE`; `worldcoarse.js` `slabOf`. Whole map `Z:/consonance/c-d990/map`, not laid in, not seen in the game. One part again: `again.cjs`, then `goon.sh` there (gives way to a game or a hold). Benches: `kn5-weight --eyes --follows`, `kn5-picture --reach 16` is today's game, 1.5 with the script. When a turn in the game is coming, do not take the slot at all. NEXT: Echo joins.
+**L416 `passes`, `room`** (`p-l416-passes-C`, `p-l416-room-C`), landed. **Bench `world/race-paths` owes two mends:** `run.js`:45 names the car by `passes[0]`, not by the pass nearest `m.t`; lap 1's first 500 m from the grid read as another way.
+
+**D990 `far`** (`p-d990-far-C`), T-180 `c-d990-steps` 1a294ec5 in `C:/consonance-scratch/c-d988`. Whole map `Z:/consonance/c-d990/map`, not laid in, not seen in the game. One part again: `again.cjs`, then `goon.sh` there.
 
 **Before it, each in its hand-back:** L415 `rule`, L414 `feel` and `car`, L413 `things`, D989 `laying` and `looks` (VISIT OWED, `Z:/consonance/c-d989/visit/both.json`), D988 `faults`, `shots`. Your own `MAP.md` rows go in the branch before hand_on.
 
