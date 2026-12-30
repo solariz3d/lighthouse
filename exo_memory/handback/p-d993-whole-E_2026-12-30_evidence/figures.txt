@@ -1,0 +1,40 @@
+# trial on the track's own road, 0.7: hands_road.js --line Z:/consonance/e-d993/third/line/t180_profile_thunderhead_raceway__no_dogbowls.csv --up Z:/consonance/e-d993/third/line/t180_up_thunderhead_raceway__no_dogbowls.csv --steer Z:/consonance/e-d993/cars/e_d993_whole/data --tree C:/Users/nname/Downloads/t180-fresh --track G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway --layout no_dogbowls --ground Z:/consonance/e-d993/third/ground.txt --speeds Z:/consonance/e-
+rows 60-5200 smooth: whole; most off 1.9 m, most slide 18 deg; nearest wheel to an edge 2.1 m at row 3029; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 7: LEAVES at row 3866; most off 40.0 m, most slide 74 deg; nearest wheel to an edge -31.8 m at row 3865; over an edge at 3861; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 1: whole; most off 1.8 m, most slide 22 deg; nearest wheel to an edge 1.7 m at row 3808; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 2: whole; most off 2.6 m, most slide 26 deg; nearest wheel to an edge 1.7 m at row 448; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 3: whole; most off 1.4 m, most slide 23 deg; nearest wheel to an edge 2.3 m at row 3813; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 4: whole; most off 2.7 m, most slide 21 deg; nearest wheel to an edge 1.2 m at row 3037; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 5: whole; most off 1.7 m, most slide 23 deg; nearest wheel to an edge 2.5 m at row 2312; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 6: LEAVES at row 3864; most off 39.9 m, most slide 48 deg; nearest wheel to an edge -31.9 m at row 3863; over an edge at 3848; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 8: whole; most off 22.9 m, most slide 85 deg; nearest wheel to an edge -15.0 m at row 3257; over an edge at 3215 3274; no wheel pressed 1.9 % of the time
+rows 60-5200 rough, seed 9: LEAVES at row 1966; most off 40.0 m, most slide 76 deg; nearest wheel to an edge -31.3 m at row 1965; over an edge at 1876 1944; no wheel pressed 0.1 % of the time
+rows 60-5200 rough, seed 10: whole; most off 2.1 m, most slide 22 deg; nearest wheel to an edge 1.9 m at row 3037; over an edge at none; no wheel pressed 0.0 % of the time
+rows 60-5200 rough, seed 11: LEAVES at row 3913; most off 39.7 m, most slide 71 deg; nearest wheel to an edge -35.0 m at row 3912; over an edge at 3838 3906; no wheel pressed 0.8 % of the time
+rows 60-5200 rough, seed 12: LEAVES at row 3987; most off 40.0 m, most slide 90 deg; nearest wheel to an edge -34.6 m at row 3986; over an edge at 3959; no wheel pressed 0.2 % of the time
+
+# real_lap.js
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  the log lasts to the end of the drive
+    row 10 to 5200 in 88 s, up to 322 km/h, 1.8 m off at most; gears 1 2 3; the wheels to 12, 12, 12, 12 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -2
+
+# the start on copies
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+
+# the reader on the second drive
+how far, by the game's record: row 10 to 1901 of 5200, 1.89 km in 32 s, up to 335 km/h at row 1518; there, at 171 km/h and 13.5 m off its line, a wheel lost the road, and from row 1907 it fell; ended by in_the_air; his folders the same
+the line: 13.5 m off at most, row 1901, 171 km/h; the nose went OVER 50 degrees off its way at row 1783, 267 km/h
+gears: 68 changes; 17.1 s in 1, 10.3 s in 2, 4.4 s in 3

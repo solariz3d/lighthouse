@@ -1,0 +1,6 @@
+# E's carry (D992 second drive read, 2026-12-30)
+- **The real Mach 6 drove 1.9 km by itself, to 335 km/h** (E-53, driver `e-d992-again` 63009ea). His files the same. Order: no third drive laid and no hands rebuilt before the chair has read the page.
+- **The paddle works; the box then falls back to first.** While it changes, the game says neutral (gear 0); `shift()` in seam.lua (gear < 2) then asks for first, and t180_feet asks for first too. 60 changes in 28 s. Mend: a change under way is left alone. Teach the made-up boxes (real_check.lua, real_seat.lua) to say neutral while they change, and see them go red first.
+- **The patch keeps only 1,000 log lines of a car's script.** Our log ends there, the driver does not. Read a drive from the game's own record: `_evidence/way.js`, `throw.js` (wheel angles are columns wa0..3). real_drive.js still reads the log and says too little.
+- **Next place:** rows 1650 to 1800, where the bank changes sides: left of the line from row 1690, all wheels light at 1719, then sideways.
+- **The placing refuses a car that carries another line than the order names.** lay.cjs checks it now; run restore_try.cjs for every new car.

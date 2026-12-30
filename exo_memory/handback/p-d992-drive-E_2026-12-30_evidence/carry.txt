@@ -1,0 +1,9 @@
+# E's carry (D992 first drive read, second laid ready, 2026-12-30)
+- **The real Mach 6 drove as an AI car:** 0.73 km clean, to 270 km/h, then a rear wheel over the top edge of the bank. His files the same.
+- **The next drive lies ready, never started:** `bash Z:/consonance/e-d992/second/go.sh`, only on the chair's word. Driver branch `e-d992-again` 63009ea, car `Z:/consonance/e-d992/cars/e_d992_three`. Stop file `second/work/STOP`.
+- **Read first after it:** the SHIFT lines in the game's log (did the paddle take 2nd?), then real_drive.js, then `edge.js` for the way beside the road's edge.
+- **The road leans up to 3 degrees and more against the `up` file.** At six times its weight that is 4 m/s2. Anything reckoned in the line's plane and pressed in the car's must turn between the two.
+- **The trial with the real line, the real edge and a 3 degree lean says where the car goes over** (row 722 there, 736 in the game): `whole.js`. Run it before every drive. On a rough road it still goes over: the hands stray up to 4 m, 8 with another seed. Tighter hands are the next piece.
+- **A trial that drives his path and knows no edge calls a lap "whole" that is off the road.**
+- **After a fall the game puts the car in the pits,** and our script had gone silent by then; who drove there is not known.
+- **The test gate** wants LAP= and BUG= in the command, and refuses the whole command, files written in it too.

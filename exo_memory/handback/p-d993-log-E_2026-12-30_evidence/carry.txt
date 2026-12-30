@@ -1,0 +1,5 @@
+# E's carry (D993 log handed on, 2026-12-30)
+- **Read a drive with one command:** `node driver/real/real_drive.js <run folder>`; the whole way with `real_record.js <run folder> 20`. Both go by the game's record, which holds every picture. Driver branch `e-d993-log` 8060ba8.
+- **The patch keeps 1,000 log lines of a script.** `real_lap.js` is red when a drive would want more. The rows now come two to a line; a longer line than 484 characters has never been seen in the game: look at the first rows after the next drive.
+- **Exit code 3221225477 is how every run ends that our app closes** (45 of 45). A 0 means somebody or something else closed it. It is not a fault of a drive.
+- **Next, the whole:** packet_d993_whole. Join gears (C), hands (B), line (A), log; build; the trial with the falling road; the third drive laid; restore_try on copies with THIS car before the hand-on; the order's line and the car's line the same.
