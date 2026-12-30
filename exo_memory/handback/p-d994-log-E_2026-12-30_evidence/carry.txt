@@ -1,0 +1,11 @@
+# E's carry (D994, the log piece handed on, 2026-12-30)
+- **Next is the whole car** (packet_d994_whole): one branch `e-d994-whole` of `e-d994-log` 60621ea, `a-d994-runup`, `c-d994-jump`, `b-d994-hands`; then the car, the drive laid ready, not started before the chair's GO.
+- **The stabilizer is -3 on every track** (his word, 12:36). As a setting of the build, not by hand: `tune.js` carries the setup's `[WING_1] VALUE` into the copy's aero.ini, then pins MIN and MAX to it (lines 107 and 129). A recorded lap's setup says -4, so the build must overrule it. Say what the trial shows at -3.
+- **Order a drive with** `node driver/real/real_order.js <built car> --track <t> --layout <l> --pit <csv> --out <queue>/<name>`: a whole lap and 300 m; `--from after-jump` for the rest of the lap from a stand. It works out rows, times and laps itself.
+- **An order must ask for more laps than it drives:** the lap count alone ends a run at the line. real_order.js sees to it.
+- **Before every drive:** `real_lap.js <car> --track <id>` flies the line's gap now. `JMP|...|came|` must be among its lines; without it the flight was blind (the fault at the lip in t180_air.lua, told to Charlie 12:3x; look whether his branch has the mend).
+- **The parked car stands 4.4 m from the line at row 9614.** A whole lap passes it at speed, and a touch ends the run.
+- **Read a drive with** `node driver/real/real_drive.js <run> --tree C:/Users/nname/Downloads/t180-fresh`.
+- **The tyres' figure in the reader is a reckoning:** it goes to 112 %, so it is too small somewhere. Bravo is at the tyres.
+- Tests of this lap are not run by us: Harmonia, once, at the landing. New ones in end992.test.js.
+- Alpha's whole-lap table: `Z:/consonance/a-d994/car/`, lip asked at 382.

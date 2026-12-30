@@ -1,0 +1,107 @@
+# D994 the whole car: what the last pass printed (bash final.sh e_d994_whole drives), driver 5b5318c
+
+## the build
+  pinned, for the game chooses these for an AI car: stabilizer -3, as the build was told (the setup says -4), final drive 2.333
+built from 5b5318c Join the gear held over the lip into the whole car (D994)
+table: Z:/consonance/c-d994/car
+
+## the whole way outside the game
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 358 km/h, down by row 5505, over to the hands by row 5549
+    AIR|row 5322|let go 0.057 s before the lip, held 0.57 of 0.57 s, 359 km/h, it reaches
+    JMP|row 5322|came|gap 177.5 drop 0.5 ramp 7.9 slope -10.9|359 km/h at the lip|hold 0.57|down|1.0 m past the edge after 1.85 s|nose 0.3 against the slope|-0.6 m/s into it|override 0.00 s|foreseen from the lip 0.8 m, nose -1.5
+    the log: 821 lines, 1552 rows
+    row 10 to 9939 in 168 s, up to 360 km/h, 2.2 m off at most; gears 1 2 3 4; the wheels to 17, 17, 17, 17 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+
+## from after the jump
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the log: 429 lines, 804 rows
+    row 5624 to 9929 in 80 s, up to 347 km/h, 1.7 m off at most; gears 1 2 3 4; the wheels to 11, 11, 11, 11 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+
+## the run-up in that trial: row, phase, km/h, asked, gear asked, gear in, burner
+5023.3 ground 117.4 116 1 1 0
+5039.3 ground 129.4 128 1 1 0
+5057.1 ground 144.6 143 1 1 0
+5077.2 ground 162.9 162 1 1 0
+5099.6 ground 182.3 183 1 1 0
+5124.6 ground 201.2 204 2 0 1
+5151.9 ground 221.9 236 2 2 1
+5173.9 runup 251.0 264 2 2 1
+5188.7 runup 269.3 282 2 2 1
+5204.4 runup 285.7 299 3 0 1
+5220.6 runup 286.8 314 3 3 1
+5237.3 runup 302.4 327 3 3 1
+5254.9 runup 317.1 341 3 3 1
+5273.3 runup 331.3 353 3 3 1
+5292.4 runup 345.0 365 3 3 1
+5312.4 runup 358.0 377 3 3 1
+5332.7 air 357.4 382 3 3 0
+
+## the flight, air_try.js at -3
+ok   at 340 km/h | held 0.65 s, over the edge by 0.9 m, down 13.3 m past the edge after 2.06 s, nose -1.5 against the slope, 7.5 m/s into it, burner 0.44-0.46 0.55-0.56 0.60-0.61 0.65-0.66 0.70-0.71 0.74-0.76 0.79-0.80 0.85-0.86 0
+ok   at 350 km/h | held 0.62 s, over the edge by 0.9 m, down 13.4 m past the edge after 2.00 s, nose -0.4 against the slope, 7.6 m/s into it, burner 0.46-0.47 0.56-0.58 0.82-0.83 0.84-0.85 0.88-1.03, gears 3
+ok   at 360 km/h | held 0.60 s, over the edge by 0.7 m, down 12.5 m past the edge after 1.94 s, nose -0.3 against the slope, 7.4 m/s into it, burner 0.44-0.46 0.55-0.56 0.79-0.80 0.83-0.84 0.85-1.02, gears 3
+ok   at 366 km/h | held 0.57 s, over the edge by 0.8 m, down 13.9 m past the edge after 1.92 s, nose -0.5 against the slope, 7.2 m/s into it, burner 0.52-0.53 0.79-0.80 0.82-0.83 0.84-0.94 0.95-1.02 1.03-1.04, gears 3
+ok   at 370 km/h | held 0.57 s, over the edge by 0.8 m, down 14.2 m past the edge after 1.90 s, nose -0.1 against the slope, 7.2 m/s into it, burner 0.47-0.48 0.76-0.77 0.78-0.79 0.80-0.82 0.83-0.84 0.85-1.01, gears 3
+ok   at 380 km/h | held 0.55 s, over the edge by 0.8 m, down 15.6 m past the edge after 1.86 s, nose -0.2 against the slope, 7.0 m/s into it, burner 0.48-0.49 0.77-0.78 0.79-0.81 0.83-0.92 0.93-1.01, gears 3
+ok   at 382 km/h | held 0.55 s, over the edge by 0.7 m, down 13.9 m past the edge after 1.84 s, nose -0.1 against the slope, 7.0 m/s into it, burner 0.44-0.45 0.73-0.74 0.75-0.77 0.78-0.79 0.80-0.81 0.83-0.99, gears 3
+ok   at 390 km/h | held 0.30 s, over the edge by 0.8 m, down 16.4 m past the edge after 1.82 s, nose 0.7 against the slope, 6.9 m/s into it, burner 0.15-0.16 0.64-0.65 0.66-0.69 0.71-0.76 0.77-0.78 0.80-0.82 0.84-0.94 0.95-0.96 1.
+ok   to spare, this one at 300 km/h, the jacks give 2 m/s less | held 0.80 s, over the edge by 0.3 m, down 4.0 m past the edge after 2.24 s, nose -4.6 against the slope, 6.2 m/s into it, burner none, gears 3
+ok   to spare, this one at 300 km/h, the peak of the table is not there | held 0.80 s, over the edge by 0.8 m, down 7.9 m past the edge after 2.28 s, nose 0.5 against the slope, 8.9 m/s into it, burner 0.79-0.80 0.81-0.84 0.85-0.9
+ok   to spare, this one at 320 km/h, the jacks give 2 m/s less | held 0.72 s, over the edge by 0.5 m, down 9.3 m past the edge after 2.15 s, nose -3.8 against the slope, 5.8 m/s into it, burner none, gears 3
+ok   to spare, this one at 320 km/h, the peak of the table is not there | held 0.72 s, over the edge by 0.9 m, down 10.9 m past the edge after 2.17 s, nose 0.6 against the slope, 8.6 m/s into it, burner 0.80-0.97 0.98-1.00 1.01-1.
+ok   to spare, this one at 336 km/h, the jacks give 2 m/s less | held 0.65 s, over the edge by 0.2 m, down 4.8 m past the edge after 2.00 s, nose -2.9 against the slope, 4.0 m/s into it, burner none, gears 3
+ok   to spare, this one at 336 km/h, the peak of the table is not there | held 0.65 s, over the edge by 0.9 m, down 12.5 m past the edge after 2.08 s, nose -1.2 against the slope, 7.6 m/s into it, burner 0.53-0.54 0.62-0.64 0.74-0
+ok   to spare, this one at 345 km/h, the jacks give 2 m/s less | held 0.65 s, over the edge by 0.8 m, down 17.6 m past the edge after 2.08 s, nose -3.5 against the slope, 5.9 m/s into it, burner none, gears 3
+ok   to spare, this one at 345 km/h, the peak of the table is not there | held 0.65 s, over the edge by 0.9 m, down 12.9 m past the edge after 2.03 s, nose 0.8 against the slope, 8.0 m/s into it, burner 0.77-0.95 0.96-1.00 1.13-1.
+ok   to spare, this one at 350 km/h, the jacks give 2 m/s less | held 0.62 s, over the edge by 0.5 m, down 12.0 m past the edge after 1.99 s, nose -2.9 against the slope, 4.6 m/s into it, burner none, gears 3
+ok   to spare, this one at 350 km/h, the peak of the table is not there | held 0.62 s, over the edge by 0.9 m, down 13.4 m past the edge after 2.00 s, nose -0.4 against the slope, 7.6 m/s into it, burner 0.46-0.47 0.56-0.58 0.82-0
+ok   to spare, this one at 355 km/h, the jacks give 2 m/s less | held 0.60 s, over the edge by 0.2 m, down 6.7 m past the edge after 1.91 s, nose -2.3 against the slope, 3.3 m/s into it, burner none, gears 3
+ok   to spare, this one at 355 km/h, the peak of the table is not there | held 0.60 s, over the edge by 0.7 m, down 11.5 m past the edge after 1.96 s, nose -0.5 against the slope, 7.3 m/s into it, burner 0.53-0.54 0.80-0.82 0.83-0
+ok   to spare, this one at 360 km/h, the jacks give 2 m/s less | held 0.60 s, over the edge by 0.5 m, down 14.9 m past the edge after 1.97 s, nose -2.7 against the slope, 4.6 m/s into it, burner none, gears 3
+ok   to spare, this one at 360 km/h, the peak of the table is not there | held 0.60 s, over the edge by 0.7 m, down 12.5 m past the edge after 1.94 s, nose -0.3 against the slope, 7.4 m/s into it, burner 0.44-0.46 0.55-0.56 0.79-0
+ok   to spare, this one at 365 km/h, the jacks give 2 m/s less | held 0.60 s, over the edge by 0.7 m, down 19.0 m past the edge after 1.98 s, nose -3.1 against the slope, 5.3 m/s into it, burner 1.18-1.19, gears 3
+ok   to spare, this one at 365 km/h, the peak of the table is not there | held 0.60 s, over the edge by 0.8 m, down 13.3 m past the edge after 1.92 s, nose 0.6 against the slope, 7.2 m/s into it, burner 0.67-0.68 0.71-0.74 0.76-0.
+ok   to spare, this one at 370 km/h, the jacks give 2 m/s less | held 0.57 s, over the edge by 0.4 m, down 14.8 m past the edge after 1.91 s, nose -2.4 against the slope, 4.0 m/s into it, burner none, gears 3
+ok   to spare, this one at 370 km/h, the peak of the table is not there | held 0.57 s, over the edge by 0.8 m, down 14.2 m past the edge after 1.90 s, nose -0.1 against the slope, 7.2 m/s into it, burner 0.47-0.48 0.76-0.77 0.78-0
+ok   to spare, this one at 382 km/h, the jacks give 2 m/s less | held 0.55 s, over the edge by 0.5 m, down 19.2 m past the edge after 1.89 s, nose -2.4 against the slope, 4.3 m/s into it, burner none, gears 3
+ok   to spare, this one at 382 km/h, the peak of the table is not there | held 0.55 s, over the edge by 0.7 m, down 13.9 m past the edge after 1.84 s, nose -0.1 against the slope, 7.0 m/s into it, burner 0.44-0.45 0.73-0.74 0.75-0
+ok   to spare, this one at 400 km/h, the jacks give 2 m/s less | held 0.30 s, over the edge by 0.6 m, down 21.7 m past the edge after 1.83 s, nose -2.0 against the slope, 5.1 m/s into it, burner 0.73-0.75 0.84-0.85 0.93-0.94 1.00-
+ok   to spare, this one at 400 km/h, the peak of the table is not there | held 0.30 s, over the edge by 0.6 m, down 24.9 m past the edge after 1.86 s, nose -2.7 against the slope, 5.0 m/s into it, burner 1.00-1.02 1.05-1.06 1.10-1
+ok   to spare, this one at 412 km/h, the jacks give 2 m/s less | held 0.30 s, over the edge by 0.6 m, down 23.8 m past the edge after 1.79 s, nose -1.9 against the slope, 5.1 m/s into it, burner 0.66-0.67 0.70-0.71 0.82-0.83 0.91-
+ok   to spare, this one at 412 km/h, the peak of the table is not there | held 0.30 s, over the edge by 0.6 m, down 25.0 m past the edge after 1.80 s, nose -2.0 against the slope, 5.1 m/s into it, burner 0.67-0.68 0.70-0.71 0.82-0
+
+## both drives on copies
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
