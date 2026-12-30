@@ -18,12 +18,14 @@ The old records do not show the button (`research/realtyre_fable_2026-12-07/3_hi
 
 ## What ours does (driver ca32833)
 1. **It has the button and hardly used it:** 20 of 953 log rows of the third drive (`packet_d994_jump_2026-12-30.md`:25). At 0.7 the gas alone reaches the speed asked, and then the rule says no.
-2. **It comes later than he does:** not over 18 degrees (`t180_feet.lua`, SLIDE_ON). In the spiral that is about half a second after him.
+2. **It comes later than he does, which may be right (see 1 below):** not over 18 degrees (`t180_feet.lua`, SLIDE_ON). In the spiral that is about half a second after him.
 3. **The hands do not know it is on:** no word of it in `t180_hands.lua`. His "you have to correct" is missing there.
 4. **The speeds do not know where it is on:** `speeds.js`:125 spreads it evenly, his share of the time over every metre, except before a lip.
 
 ## What to make, with the step past 0.7 (mine)
-1. **Press by where the nose is going, not where it is:** when it is coming back and will be under about 12 degrees within some 0.6 s. Let go when it goes further out. The heat limits stay.
+1. **The moment of the press: by the clock, not by copying him.** HIS, 12:31: "the starting mid turn could just be my sub optimal timing for it. I could wait till its straighter to extract as much forward momentum without scrubbing speed as possibel". This replaces my first version, which had it press as early as he does.
+   - His own lap leans his way: 0.55 s into that press, nose 35 to 14, he went from 312 to 319; just before, without it, nose 36 to 11, from 312 to 321 in about the same time. Once the nose was under 10 it came. One bend, so a hint and no proof.
+   - So our 18 degrees stays for now. Outside the game, the same bends with the press at 35 coming back, 18, 12 and 8: the quickest at the bend's end is taken, as a rule in degrees. Let go when the nose goes further out; the heat limits stay.
 2. **The hands told of it:** what the push does to the nose and the path in a bend, read from his lap (same speed and load, with and without), put in as a rule: the stick comes off as the nose comes in, then one angle held.
 3. **Line and speeds planned with it:** on a long bend the car sets itself early, then holds 6 to 11 degrees; the table has the override where the nose can be that straight, and nowhere else.
 One change, one drive, in this order: 1 with 2, then 3. For any track: angles and loads, no rows.
