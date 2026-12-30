@@ -1,0 +1,8 @@
+# E's carry (D996 whole handed on, 2026-12-30)
+- **Four drives lie ready, only on the chair's GO, one at a time:** `bash Z:/consonance/e-d996/whole/drives/<1-thunderhead|2-thunderhead-override|3-centrifuge|4-three-laps>/go.sh`. Look first in each `work/` whether the chair has started one already. Driver `e-d996-whole` 625fa4d.
+- **Before each start:** no game, Content Manager or launcher open, Steam running, no other run, half a minute since the last game. NOT SAME, or the game will not open: no more drives, the board at once.
+- **After 1 and 2:** `real_beside.js <run 1> <run 2>`. The plain car presses the override too (13 times a lap in the trial, the other 18).
+- **Look first:** Thunderhead rows 860 to 1190 (first spiral), the jump (held 0.53 s), row 2227 on; Centrifuge rows 29780 to 29885; the second lap of drive 4.
+- **The hands stand off the line in a long bend, the farther the faster:** that is what stops the override, not where it is asked for. Bravo's, before 0.9.
+- **A pair for comparing is built from ONE commit, both:** a change in the one car's table moved a row in the other's.
+- **All again:** `car.sh`, `lay.cjs`, `last.list`, `hands.list` in Z:/consonance/e-d996/whole; the whole pass is two minutes.
