@@ -1,12 +1,13 @@
-# E's carry (D993 whole handed on, 2026-12-30)
-- **The real car has driven twice in the game: 0.73 km, then 1.89 km. The third drive lies ready, not started:** `bash Z:/consonance/e-d993/third/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d993/third/work/STOP`. Driver branch `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`.
-- **Read it with one command** (go.sh runs it by itself): `node driver/real/real_drive.js Z:/consonance/e-d993/third/runs/E-54-third-drive`; the whole way with `real_record.js <run> 20`; beside the trial with `hands_road.js --run <run> ... --rows a,b`.
-- **Look first at:** rows 1634 to 1760 (place, asked speed, lean); whether each second row of the log is whole (lines up to 488 characters, 484 seen); rows 3210 to 3280 and 3840 to 3990, where the rough trial goes over.
-- **Line, up and speeds are one set.** Never move the line without making the other two: `Z:/consonance/a-d993/final.sh`.
-- **The run's clock starts at loading, not at the lights:** 13 s went by before the lights. Drive + 13 s must be well under limit_s.
-- **A new trial file named hands_*.lua goes into the car** unless TRIALS in build.js names it. Read the list of the car's files after every build.
-- **The skin in the grid row is drawn by chance.** It is no change of the order.
-- **Exit code 3221225477 is how every run ends that our app closes.** Not a fault.
+# E's carry (D993, the third drive read, 2026-12-30)
+- **The real Mach 6 drove all of what it was asked: row 10 to 5200, 5.19 km in 88 s** (E-54, driver `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`). His files the same. He watched it: "it drove rlly nice and consistent to the jump, but was super ultra slow".
+- **Next is the jump and one whole lap, then speed** (plan_real_car_day_2026-12-30.md, 12:20). No mending was ordered with the reading.
+- **The table stops the car before the lip on purpose** (rows 5150 on, `why` = stop) and holds 147 km/h at 4960 to 5035 where he drove 194 to 204. Both must go before a jump. The lip is asked for by itself, never times the share.
+- **Rows 4250 to 4560 are where more speed will bite first:** 164 m/s2 in the hollow at 4280, then 4.9 m left of the line. The trial does not show it, even begun in the game's state.
+- **Roughness 0.4 in the trial is too much** up to row 4230: 0.2 to 0.35. At 0.4 it threw cars the game did not.
+- **Positive "off" is LEFT** in way.js, hands_game.js and hands_road.js.
+- **`_evidence/rough.js` gives Bravo's 3.1 on the second drive** (raw, span 0.035), so its figures compare with his.
+- **Line, up and speeds are one set.** Never move the line without the other two: `Z:/consonance/a-d993/final.sh`.
+- **The run's clock starts at loading, 12 s before the lights.** Exit code 3221225477 is how every run ends that our app closes.
 - **A new drive needs a new folder:** copy third/, new run name in lay.cjs, go.sh, restore_try.cjs, then lay, then restore_try on copies with that exact order.
 
 # E's carry (L417 seam handed on, 2026-12-30)
