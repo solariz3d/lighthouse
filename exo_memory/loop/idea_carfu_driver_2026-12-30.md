@@ -15,8 +15,8 @@ HIS, 12-03 04:58, the same idea's first word: "carfu is a term in the community,
   | the tap before the lip | beside you in the last moment before take-off, a light touch at your tail so you leave the ground turned | it knows every lip, and how a car a few degrees off flies |
   | the lean | above or below you on a bank, it takes your room by degrees until you lift or go wide | beside each other, holding a side |
   | the door | past you, across your nose at the way out | the late cut |
-  | the hop | jacks up, over your tap or over you | the jacks, on jumps only |
-- **You can answer it:** it shows itself a breath before (a feint, a flick of the nose), so a good player lifts, jacks over it or taps first.
+- **No jump jacks for it.** HIS, 05:58: "dont need to worry about using jump jacks to carfu that is too crazy lol". I had put one in the table; it is out.
+- **You can answer it:** it shows itself a breath before (a feint, a flick of the nose), so a good player lifts, moves over or taps first.
 - **Off unless chosen.** The ordinary field keeps to: no touching at a lip, nobody put off the road. Among people on a server it is not ours to put in.
 - **It needs first:** cars that hold beside each other without fear; the fair engine or the real car; and a touch that does in the game what it does in the head: how much a tap turns a car at 440 km/h at a lip is not measured. That is the first small test: two of ours, one touch.
 - **Wrong if** it feels like being rammed, or if the same trick comes at the same corner every lap, or if it loses races to land hits.
