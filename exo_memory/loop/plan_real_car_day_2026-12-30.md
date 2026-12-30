@@ -62,3 +62,11 @@ HIS: "but it cant just be made to drive thunderhead, but any track, its the same
 3. **A second track he has not prepared for us,** as soon as one whole lap of Thunderhead stands, before the speed goes past 0.8. Centrifuge first: long and without a jump, so it asks only this one question; then Sakura (a jump), then Hazen Loop (many). All three are in his game and on his list of 12-27. At a low share. Nothing changed for it by hand.
 4. After that every mend is tried on both roads outside the game before it is driven.
 **Wrong if** the second track needs a hand-made file or a number of its own: then it is still a Thunderhead driver, and that is what is worked on, before speed.
+
+## 12:26, a correction to "12:22, any track": the tool is there already
+**REPLACES** "the line came from laps he drove there ... no second track on D with the files", as far as it says nothing else exists. I wrote it without looking for the tool.
+- **`driver/lines/roadline.js`** (D987, pane P) makes a line, speeds, the road's up and the way out of the pits from a track's own meshes: no lap in it, one set of numbers for every track. Before it: the builder's `tools/read_track.cjs`, then `lines/pitarea.js`. How: `driver/README.md`, "A line for any road".
+- `handback/p-d987-tracks-P_2026-12-27.md`:5: made for four tracks. On Thunderhead it asks 91.0 s where the known line asks 90.6 (the made-up car's speeds, not the real one's).
+- **Centrifuge's line is on D:** `C:/consonance-scratch/e-l416-lines/out` (36,327 rows, no jump, 12 pit places). The reader is in `e-l416-lines/tree/tools/read_track.cjs`. The meshes of Centrifuge, Sakura and Hazen Loop are in his game on G:.
+- **So piece 2 is a joining, not a building:** roadline.js, then `real/line_room.js`, then `real/speeds.js rows`, behind one command. `speeds.js` takes the car's figures by speed from one recorded lap of his; its head says it holds on any road.
+- Checked: the files, their heads, and that the columns look like what `race/room.js` readLine reads. **Not run:** the chain itself, on any track. Known from D987: the old car spun in some hard-braked right-hand bends of a long road, and tyres burst when their skin reached 300 C on Centrifuge; whether the real car's do is not known.
