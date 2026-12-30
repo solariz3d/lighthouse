@@ -122,6 +122,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `t180_driver_levels_and_packs_2026-12-28.md`: Racing AI: levels of difficulty, and cars finding their line among others (web, and where tonight's driver work is kept; librarian, L, 2026-12-28)
 - `t180_driver_reacts_to_other_cars_2026-12-03.md`: A T-180 AI driver that reacts to other cars, AI and player: what a CSP car physics script can see, two behaviours, and a staged build (reader for the 
 - `t180_driver_reads_geometry_at_runtime_2026-12-03.md`: A T-180 driver that reads the track's geometry at runtime: what a CSP car physics script can see, and a staged build (reader for the librarian, L, 202
+- `t180_third_line_two_drivers_2026-12-30.md`: The third line: what the papers say about two racers changing each other, and how to test it (librarian, L, 2026-12-30)
 - `t180_garage_research_2026-12-10.md`: The garage theme: research for L316 (night item 4), pane A, 2026-12-10
 - `t180_hub_design_philosophy_2026-12-21.md`: The T-180 hub's design philosophy, from his words (refresher, 2026-12-21 L)
 - `t180_math_tools_2026-09-28.md`: Open math references and tools for the T-180 builder: what can be copied, what can only be cited, what computes. A research agent briefed by the libra
