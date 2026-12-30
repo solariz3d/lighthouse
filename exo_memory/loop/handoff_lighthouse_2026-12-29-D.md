@@ -6,12 +6,21 @@ HIS, 22:59: "i have to leave at 11:30 so make it 10" (the last look in the game,
 The map now runs on 4.06 to 4.75 GB of the card, was 9.8 to 10.2, and looks as today's but for two things. Whether it goes into his game is his word: see "His answer" below.
 
 ## L must apply
-1. Pull lighthouse and the T-180. The T-180's D990 landing may still be on its way at midnight: the board on D and `handback/*d990*land*` tell; until then its branches are in the bundles.
+1. Pull lighthouse and the T-180: D990 is landed there, main 8f322f8c, read on GitHub 23:22.
 2. **The private page** `d-to-l-private-2026-12-29` (as last night's: `gh release download ... -R solariz3d/t180-ai-driver`, sums checked). Harmonia lays it; if it is not there yet, D is still at it.
 3. **His hub:** `hub-eye.exe`, sum begins 0de875a951c8e414: skins can be deleted, the window may be grabbed, the opening film at 60, Paint's camera stays under the light. With the hub closed, keep L's exe under another name first. His songs are in it: never on anything public.
-4. **The map:** `t180b_new_rock`, 3.1 GB on the disk. L has the smaller card, so L gains the most. Move the present one aside, never write into it; open once and LOOK at a picture from the game before telling him it is right.
+4. **The map:** `map_new_rock.tar.zst.00` to `.02`, joined with `cat`, sums first; 3.1 GB on the disk once packed. **Take it only after Harmonia's board line says the page is whole: the first upload was cut at its end** (check: 12,032 files, `t180b_new_rock.sha256`). In his game the folder is called **`t180b_world_look`**, whatever the archive calls it. Lay `t180b-map.json` from the page into it as **`.t180b-map.json`** (with the dot): the hub knows the map as ours by it. The old one out of the Assetto folder first, with its two cache files: "His answer on the map", below. L has the smaller card, so L gains the most. Open once and LOOK at a picture from the game before telling him it is right.
 5. L keeps no leftovers when 3 and 4 are checked.
 6. Never push from the T-180 one without `push-check.cjs`. Heads with his songs since last night: every commit of `lib-his-1229-NEVER-PUSH` (409242b0, 64cad1d4, f6cc55ba, 14ebc0f1), beside last night's list.
+
+## Also on the private page, laid by the librarian (sums in `d-to-l-lib.sha256`)
+- **`ai_driver_hazenloop_replay.zip`, asked for by him** (HIS, 23:21: "also the hazen loop replay of the ai Driver making the jumps"). Have it ready to watch FIRST. In it: `replay/AI_driver_hazenloop_all_jumps.acreplay` to `Documents/Assetto Corsa/replay`, and `cars/o_d987_t180_jump` to the game's `content/cars`: the replay does not open without that car. It also needs hazenloop and the Sports-125 on L. The run is O-8c: 8 jumps of 8. The replay itself was not opened again on D.
+- `driver-runs-1229.tar.zst`: the ten-car run (P-5b), car21's ten, Thunderhead and Hazen: what round 1 of the driver's plan counts without the game. With last night's `driver-centrifuge-B4.tar.zst` its first counts can be made on L.
+- **`skins-made-on-D-1229.zip`: the four skins he made on D today** (Mach 4 `hub`, Gladiator `hub` and `blue`, Krysha `hub_2`). `skins/<car>/skins/<name>` to the game's `content/cars`, `paint/<car>/<name>.layers` to the hub's data folder (`%APPDATA%/com.solariz3d.t180-track-builder/paint`), so that Paint opens them layer by layer. Never over one of L's with the same name: look first, and keep both.
+- `drivein-uncommitted.patch`: an unsaved change to the drive-in, on T-180 04bf27fc, four files. Whether main has it already was not looked at. `lighthouse-builder-flight-1229.bundle`: one commit of 12-27 that lies on no main.
+- `memories-D-2026-12-29.tar`: all seats' notes; take what is newer, never lay over. New: `old-map-out-first.md`.
+- `intro-recipe-1229.tar.zst`: the smoke film's scripts and the 60 film; the rendering is D's.
+- `pictures-and-scripts-1229.tar.zst`: the pairs shown to him, and today's small scripts.
 
 ## Where the work stands
 - **D990, the map's memory.** Figures, today / new: card 9.79 to 10.24 / 4.06 to 4.75 GB; frames seat 186 / 228, hub 241 / 275, hub by night 226 / 239, nuclear 368 / 344, low sun 399 / 355, canyon 288 / 240, from high up 282 / 206, rim road at 360 km/h 371. One opening each, eight hours apart. STILL DIFFERENT: ponds and glass roofs mirror sky, not cliff (no cure known); far lamps show at night that today's map hides. Pairs: `Z:/consonance/a-d990/for_him`, on D.
