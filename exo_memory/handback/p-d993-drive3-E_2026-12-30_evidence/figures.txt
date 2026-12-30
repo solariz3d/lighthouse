@@ -1,0 +1,271 @@
+# E-54, the third drive: the figures behind the page (run folder Z:/consonance/e-d993/third/runs/E-54-third-drive)
+
+## his files: node harness/tools/place286.js verify <run>/work, after the restore
+Documents: 2131 files before; equal 2131, differ 0, missing 0, added 0 -> SAME
+AC: 54289 files before; equal 54289, differ 0, missing 0, added 0 -> SAME
+
+## the reader: node driver/real/real_drive.js <run>
+how far, by the game's record: row 10 to 5200 of 5200, 5.19 km in 88 s, up to 322 km/h at row 1480; at the end 80 km/h; ended by end_at; his folders the same
+the line: 4.9 m off at most, row 4434, 302 km/h; the nose never over 50 degrees off its way
+gears: 14 changes; 31.3 s in 1, 43.3 s in 2, 13.4 s in 3
+pedals and gears: gas took, brake took, clutch untried, steer took, gear took
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -4; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.6; fastest in the record 208 degrees a second, at 36.6 s
+front right turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.5; fastest in the record 213 degrees a second, at 36.0 s
+rear left   turned: stood up to 15, told up to 14 degrees; 19 in 20 within 0.6; fastest in the record 204 degrees a second, at 36.6 s
+rear right  turned: stood up to 14, told up to 14 degrees; 19 in 20 within 0.6; fastest in the record 203 degrees a second, at 36.1 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h no reading; 50 to 150 422 (401 to 445); 150 to 250 398 (356 to 441); over 250 362 (289 to 418)
+the nose for a full stick, rad/s, the car for ANSWER: 80-140 km/h 3.3 for 3.6 (0.93); 140-200 km/h 3.6 for 3.2 (1.11); 200-260 km/h 4.2 for 3.3 (1.26); 260-330 km/h 3.1 for 4.0 (0.78)
+swings: none
+
+[exited with code 0]
+
+## roughness, what the tyres do not explain: node rough.js
+span 0.035
+second rows 150-1712: 14057 moments; left over, m/s2: raw 3.1, over 0.1 s 2.1, over 0.3 s 1.8, standing -0.2; the push itself 21.7
+third  rows 150-1712: 14770 moments; left over, m/s2: raw 2.5, over 0.1 s 1.6, over 0.3 s 1.4, standing 0.6; the push itself 26.1
+third  rows 1712-4230: 23963 moments; left over, m/s2: raw 5.5, over 0.1 s 3.5, over 0.3 s 2.1, standing 0.2; the push itself 23.7
+third  rows 4230-4640: 2882 moments; left over, m/s2: raw 8.2, over 0.1 s 5.5, over 0.3 s 4.2, standing -1.1; the push itself 32.4
+third  rows 4640-5150: 6659 moments; left over, m/s2: raw 1.7, over 0.1 s 1.0, over 0.3 s 0.7, standing -0.2; the push itself 14.1
+span 0.05
+second rows 150-1712: 14058 moments; left over, m/s2: raw 2.8, over 0.1 s 2.0, over 0.3 s 1.8, standing -0.2; the push itself 21.7
+third  rows 150-1712: 14772 moments; left over, m/s2: raw 2.2, over 0.1 s 1.6, over 0.3 s 1.4, standing 0.6; the push itself 26.0
+third  rows 1712-4230: 24052 moments; left over, m/s2: raw 4.6, over 0.1 s 3.2, over 0.3 s 2.0, standing 0.2; the push itself 23.4
+third  rows 4230-4640: 2882 moments; left over, m/s2: raw 7.0, over 0.1 s 5.2, over 0.3 s 4.0, standing -0.9; the push itself 32.2
+third  rows 4640-5150: 6669 moments; left over, m/s2: raw 1.5, over 0.1 s 1.0, over 0.3 s 0.7, standing -0.2; the push itself 14.1
+
+## roughness, how far it wanders: hands_road.js --run <run> --rows 150,4230 --rough R --seed S, its last line
+r_0.2_1: rows 150-4230 rough, seed 1: whole; most off 3.8 m, most slide 27 deg; nearest wheel to an edge 0.5 m at row 3018; over an edge at none; no wheel pressed 0.0 % of the time
+r_0.2_2: rows 150-4230 rough, seed 2: whole; most off 3.5 m, most slide 24 deg; nearest wheel to an edge 1.0 m at row 2997; over an edge at none; no wheel pressed 0.0 % of the time
+r_0.4_1: rows 150-4230 rough, seed 1: LEAVES at row 3210; most off 11.1 m, most slide 92 deg; nearest wheel to an edge -1.3 m at row 3031; over an edge at 2980 3039 3113; no wheel pressed 0.0 % of the time
+r_0.4_2: rows 150-4230 rough, seed 2: LEAVES at row 3206; most off 13.8 m, most slide 91 deg; nearest wheel to an edge -3.4 m at row 3118; over an edge at 2987 3097; no wheel pressed 0.2 % of the time
+r_0.7_1: rows 150-4230 rough, seed 1: LEAVES at row 1885; most off 7.2 m, most slide 90 deg; nearest wheel to an edge 2.6 m at row 1214; over an edge at none; no wheel pressed 0.0 % of the time
+r_0.7_2: rows 150-4230 rough, seed 2: LEAVES at row 1922; most off 39.3 m, most slide 86 deg; nearest wheel to an edge -35.5 m at row 1921; over an edge at 1889; no wheel pressed 0.0 % of the time
+r_0_0: rows 150-4230 smooth: whole; most off 2.1 m, most slide 19 deg; nearest wheel to an edge 1.9 m at row 3028; over an edge at none; no wheel pressed 0.0 % of the time
+
+## game beside trial, rows 1600 to 1800
+ row | game: off across slide stick press lean | trial: off across slide stick press lean  wants
+1600 |      -0.4    0.0  -7.5    13    46   2.8 |      -0.4    0.0  -7.6    22    31   2.1  -11.8
+1610 |      -0.5    0.1  -7.9    12    33   5.8 |      -0.4   -0.3  -9.4    11    29   1.7   -7.7
+1620 |      -0.4    0.6  -6.7     8    21   0.4 |      -0.5   -1.0  -9.2    -1    34  -0.1   -4.7
+1630 |      -0.3    0.3  -6.6     8    44  -1.2 |      -0.7   -1.7  -6.8    -0    42   0.2   -3.1
+1640 |      -0.3    0.4  -5.5     6    35   3.1 |      -0.9   -1.5  -4.3     5    29   2.3   -2.5
+1650 |      -0.2    0.4  -4.9     5    43   2.6 |      -1.1   -0.8  -3.3     2    38   2.8   -1.6
+1660 |      -0.2    0.3  -3.6     2    28   2.7 |      -1.1    0.0  -2.5     0    30   2.5   -0.9
+1670 |      -0.1    0.3  -2.3    -1    30   2.3 |      -1.1    0.6  -1.6     0    31   3.3   -0.3
+1680 |      -0.0    0.5  -1.3    -2    26   0.7 |      -1.0    1.0  -0.9    -1    21   3.0    0.3
+1690 |       0.1    0.5  -0.0    -5    28  -4.5 |      -0.8    1.2  -0.2    -7    32   1.1    2.3
+1700 |       0.1    0.1   2.1   -11    14   1.1 |      -0.7    1.3   1.5   -13    17   0.9    5.0
+1710 |       0.1    0.1   4.4   -15    -9  -0.4 |      -0.5    1.3   3.8   -18     9   2.0    8.2
+1720 |       0.1    0.0   9.1   -19    44  -3.0 |      -0.3    1.4   6.3   -16    26   0.9    9.3
+1730 |       0.3    0.9   9.9   -13    17  -5.6 |      -0.1    1.7   8.2   -21    42  -0.9   11.2
+1740 |       0.5    0.7  11.3   -21    66  -4.4 |       0.2    1.8   9.2   -16    42  -0.9   10.4
+1750 |       0.6    0.7   9.6   -12    12  -0.3 |       0.4    1.6   8.9   -10    34  -0.4    8.1
+1760 |       0.7   -0.1   9.6   -20    45  -2.8 |       0.6    1.0   7.9   -18    32  -0.3    8.3
+1770 |       0.8   -0.7  10.8   -23    18  -4.7 |       0.7    0.3   8.8   -34    24  -1.2   13.0
+1780 |       0.7   -0.7  13.9   -30    21  -1.9 |       0.7   -0.3  11.8   -33    29  -2.1   15.6
+1790 |       0.6   -2.1  17.8   -34    60  -3.7 |       0.6   -0.8  14.1   -20    52  -1.7   13.4
+1800 |       0.7    0.4  12.5   -11    59  -3.7 |       0.5    0.1  13.1    -4    72  -0.2    8.6
+rows 1600-1800 smooth: whole; most off 1.1 m, most slide 14 deg; nearest wheel to an edge 2.5 m at row 1660; over an edge at none; no wheel pressed 0.0 % of the time
+
+## game beside trial, rows 4180 to 4640
+ row | game: off across slide stick press lean | trial: off across slide stick press lean  wants
+4180 |      -0.1    0.2   1.4    -5    18  -0.8 |      -0.1    0.2   1.4   -11    30  -0.7    3.7
+4200 |      -0.1    0.1   3.4    -7    19  -1.1 |      -0.1    0.5   3.7    -9    18  -0.7    4.9
+4220 |       0.0    0.2   4.8   -11    23  -1.4 |       0.1    0.8   4.7   -12    22   0.1    6.0
+4240 |       0.2   -0.3   7.0   -18    30  -1.8 |       0.3    0.5   6.9   -14    46  -1.2    7.8
+4260 |       0.5   -0.6   5.8   -27   100  -2.9 |       0.4    0.6   6.4   -15   122  -1.4    5.5
+4280 |       1.1   -0.2   4.2   -29   164   0.6 |       0.7    1.4   3.3    -9   174   1.0    2.2
+4300 |       1.7   -3.1   3.6   -27    60  -4.8 |       0.8   -0.8   2.2   -11    81  -2.3    2.0
+4320 |       1.7   -1.3   3.2    -9    46  -2.7 |       0.5   -1.2   1.9    -2    50  -0.3    0.6
+4340 |       2.0    0.4   1.0    -0     7  -4.3 |       0.2   -1.0   1.2    -2    46  -1.0    0.8
+4360 |       2.6   -0.3  -0.5     4    45 -14.5 |       0.1   -0.6  -0.0     9    92  -1.2   -2.1
+4380 |       3.2    0.6  -2.1    15    35 -11.9 |      -0.0    0.1  -1.4     9    64  -1.5   -2.3
+4400 |       4.1    2.0  -4.1    12    96  -8.0 |       0.1    0.4  -2.0    12   106  -0.2   -3.2
+4420 |       4.8   -0.5  -2.3    10   102  -8.6 |       0.1    0.2  -2.1     5   100   0.3   -1.1
+4440 |       4.9   -2.5  -0.8     2    48 -10.0 |       0.1   -0.1  -0.7    -3    74  -0.6    1.4
+4460 |       4.8   -2.9   0.5    -6    69 -10.1 |       0.1    0.2   1.1    -7    68   0.5    2.7
+4480 |       4.2   -3.8   2.8   -17    42  -7.8 |       0.2    0.6   3.1   -14    42   0.8    5.6
+4500 |       3.5   -3.3   6.2   -12    50  -7.7 |       0.4    0.7   5.1   -14    44  -0.9    6.7
+4520 |       2.8   -3.3   7.2   -20    49  -9.7 |       0.6    0.6   6.6   -16    48  -5.1    7.8
+4540 |       2.2   -3.2  10.1   -22    59 -10.0 |       0.7    0.6   8.3   -23    50  -6.3   10.3
+4560 |       1.6   -2.3  11.6   -26    62  -6.7 |       0.9    0.9   9.0   -26    57  -3.8   10.6
+4580 |       1.2   -1.7  11.9   -28    66  -4.5 |       1.1    0.5   9.2   -27    69  -2.8   10.2
+4600 |       0.8   -1.4  10.6   -39    72  -3.1 |       1.2    0.0   9.6   -28    79  -2.3    9.7
+4620 |       0.5   -1.2  11.3   -40    64  -2.0 |       1.1   -0.5   9.9   -26    66  -2.1    9.4
+4640 |       0.3   -0.3  11.9   -30    59  -1.8 |       0.9   -1.0  10.6   -26    55  -2.0   10.2
+rows 4180-4640 smooth: whole; most off 1.2 m, most slide 11 deg; nearest wheel to an edge 4.0 m at row 4523; over an edge at none; no wheel pressed 0.0 % of the time
+
+## the trial begun at row 4340 in the game's state
+ row | game: off across slide stick press lean | trial: off across slide stick press lean  wants
+4340 |       2.0    0.4   1.0    -0     7  -4.3 |       2.0    0.4   1.0    -2    31  -5.4    0.8
+4370 |       2.8    0.4  -1.4     7    86  -6.3 |       2.0    0.2   1.1     5    74  -8.6   -0.9
+4400 |       4.1    2.0  -4.1    12    96  -8.0 |       2.5    2.0  -0.3    11   107  -5.7   -3.5
+4430 |       4.9   -1.6  -1.6     6    85 -12.0 |       3.1    0.9  -1.5     1    83  -4.2   -0.3
+4460 |       4.8   -2.9   0.5    -6    69 -10.1 |       3.0   -0.8   1.2    -6    71  -3.2    2.2
+4490 |       3.8   -4.2   5.8   -18    37  -5.8 |       2.7   -0.7   4.8    -8    50  -1.9    5.3
+4520 |       2.8   -3.3   7.2   -20    49  -9.7 |       2.4   -1.2   7.1   -18    48  -7.9    8.9
+4550 |       1.8   -3.2  11.2   -31    47  -6.1 |       2.1   -0.4  10.2   -20    63  -6.8   10.3
+4580 |       1.2   -1.7  11.9   -28    66  -4.5 |       2.0   -0.2   9.9   -29    70  -3.8   10.6
+4610 |       0.7   -1.7  10.8   -41    69  -2.8 |       1.8   -0.8  10.2   -29    70  -3.1   10.1
+4640 |       0.3   -0.3  11.9   -30    59  -1.8 |       1.3   -1.4  11.1   -28    54  -2.9   11.0
+rows 4340-4640 smooth: whole; most off 3.1 m, most slide 11 deg; nearest wheel to an edge 4.6 m at row 4640; over an edge at none; no wheel pressed 0.0 % of the time
+
+## the game's record there: hands_game.js
+ row   off  across  km/h | slide  yaw | lean | press: line  car | push: rule  car | stick | gear springs (m/s, deg, rad/s, m/s2)
+ 4180  -0.1    0.2    274 |   1.4  0.22 | -0.8 |       21.8  17.9 |       3.4   4.7 |    -5 | 2 0.07 0.07 0.06 0.07
+ 4190  -0.1    0.2    276 |   2.5  0.31 | -2.8 |       21.1  23.1 |       6.7   8.0 |    -8 | 2 0.07 0.08 0.06 0.08
+ 4200  -0.1    0.1    278 |   3.4  0.28 | -1.1 |       19.7  19.1 |       8.8  11.7 |    -7 | 2 0.06 0.07 0.06 0.07
+ 4210  -0.0    0.3    280 |   4.3  0.31 |  0.9 |       23.0  24.1 |      11.5  15.4 |   -10 | 2 0.07 0.08 0.07 0.08
+ 4220   0.0    0.2    281 |   4.8  0.37 | -1.4 |       27.9  22.8 |      12.6  17.2 |   -11 | 2 0.06 0.08 0.06 0.08
+ 4230   0.1    0.3    282 |   5.8  0.43 | -0.5 |       42.6  28.1 |      16.0  20.8 |   -14 | 2 0.06 0.09 0.07 0.09
+ 4240   0.2   -0.3    282 |   7.0  0.55 | -1.8 |       60.9  29.6 |      19.3  26.0 |   -18 | 2 0.06 0.09 0.07 0.09
+ 4250   0.3   -0.2    282 |   7.2  0.29 | -3.1 |       81.0 102.7 |      32.6  39.5 |   -18 | 2 0.12 0.14 0.13 0.13
+ 4260   0.5   -0.6    281 |   5.8  0.40 | -2.9 |      120.4 100.3 |      26.4  32.6 |   -27 | 2 0.11 0.14 0.12 0.12
+ 4270   0.7   -0.7    280 |   4.9  0.50 | -2.5 |      153.1 142.3 |      28.0  28.3 |   -33 | 2 0.14 0.17 0.14 0.15
+ 4280   1.1   -0.2    280 |   4.2  0.27 |  0.6 |      153.6 164.0 |      26.2  28.4 |   -29 | 2 0.14 0.20 0.20 0.14
+ 4290   1.5   -1.6    280 |   3.5  0.36 | -3.5 |      113.0 138.8 |      19.9  16.3 |   -28 | 2 0.13 0.17 0.16 0.15
+ 4300   1.7   -3.1    282 |   3.6  0.38 | -4.8 |       84.0  59.7 |      13.2  22.9 |   -27 | 2 0.08 0.13 0.13 0.09
+ 4310   1.6   -2.8    283 |   4.8  0.29 | -2.9 |       58.4  64.4 |      17.8  24.1 |   -20 | 2 0.06 0.12 0.12 0.09
+ 4320   1.7   -1.3    286 |   3.2  0.01 | -2.7 |       45.3  45.5 |      10.5  15.6 |    -9 | 2 0.07 0.13 0.11 0.07
+ 4330   1.8   -0.5    289 |   2.1  0.01 | -4.6 |       47.8  40.8 |       6.7   9.2 |    -5 | 2 0.07 0.11 0.11 0.07
+ 4340   2.0    0.4    291 |   1.0 -0.07 | -4.3 |       60.4   6.7 |       2.4   7.6 |    -0 | 2 0.04 0.05 0.06 0.03
+ 4350   2.3    0.2    291 |   0.4  0.00 | -8.6 |       70.6 142.3 |       2.4  -3.5 |    -0 | 3 0.16 0.15 0.18 0.19
+ 4360   2.6   -0.3    289 |  -0.5 -0.18 | -14.5 |       77.8  44.6 |      -1.5 -14.1 |     4 | 3 0.08 0.15 0.09 0.12
+ 4370   2.8    0.4    288 |  -1.4 -0.16 | -6.3 |       77.3  86.2 |      -6.0  22.9 |     7 | 3 0.14 0.12 0.20 0.11
+ 4380   3.2    0.6    294 |  -2.1 -0.37 | -11.9 |       79.8  34.9 |      -6.4 -20.7 |    15 | 3 0.05 0.11 0.10 0.06
+ 4390   3.6    0.8    302 |  -3.4 -0.28 | -11.4 |       88.4  85.1 |     -15.1 -28.3 |    10 | 3 0.11 0.14 0.12 0.09
+ 4400   4.1    2.0    305 |  -4.1 -0.28 | -8.0 |       96.2  95.5 |     -19.2 -25.9 |    12 | 3 0.12 0.13 0.16 0.11
+ 4410   4.5    0.3    309 |  -3.1 -0.20 | -9.1 |      103.4 115.9 |     -16.3 -16.5 |    11 | 3 0.12 0.14 0.15 0.12
+ 4420   4.8   -0.5    307 |  -2.3 -0.16 | -8.6 |       97.3 102.4 |     -11.3  -9.1 |    10 | 3 0.12 0.15 0.15 0.11
+ 4430   4.9   -1.6    303 |  -1.6 -0.06 | -12.0 |       85.5  85.2 |      -7.2 -11.5 |     6 | 3 0.11 0.13 0.13 0.10
+ 4440   4.9   -2.5    301 |  -0.8 -0.05 | -10.0 |       76.9  48.3 |      -2.8  -1.6 |     2 | 3 0.09 0.11 0.11 0.06
+ 4450   4.9   -2.4    298 |  -0.5  0.04 | -10.7 |       66.8 105.2 |      -2.4  -4.8 |    -3 | 3 0.11 0.14 0.15 0.12
+ 4460   4.8   -2.9    298 |   0.5  0.16 | -10.1 |       61.9  68.9 |       2.1   1.1 |    -6 | 3 0.10 0.12 0.12 0.11
+ 4470   4.6   -3.3    298 |   1.4  0.28 | -9.0 |       55.0  85.4 |       6.1  11.2 |   -11 | 3 0.12 0.13 0.12 0.11
+ 4480   4.2   -3.8    298 |   2.8  0.52 | -7.8 |       48.4  42.1 |       9.0  13.7 |   -17 | 3 0.08 0.10 0.10 0.10
+ 4490   3.8   -4.2    298 |   5.8  0.65 | -5.8 |       38.5  37.1 |      17.9  25.9 |   -18 | 3 0.08 0.10 0.08 0.09
+ 4500   3.5   -3.3    297 |   6.2  0.35 | -7.6 |       39.6  49.8 |      21.0  31.7 |   -12 | 3 0.09 0.11 0.10 0.10
+ 4510   3.1   -3.1    297 |   6.5  0.43 | -6.3 |       39.2  36.3 |      19.7  26.0 |   -14 | 3 0.07 0.10 0.08 0.10
+ 4520   2.8   -3.3    297 |   7.2  0.62 | -9.7 |       49.9  49.0 |      23.8  32.7 |   -20 | 3 0.08 0.11 0.10 0.11
+ 4530   2.5   -3.6    297 |   8.9  0.78 | -10.3 |       46.5  34.2 |      25.7  33.5 |   -24 | 3 0.07 0.10 0.07 0.09
+ 4540   2.2   -3.2    295 |  10.1  0.63 | -10.0 |       55.4  59.2 |      34.4  45.3 |   -22 | 3 0.09 0.12 0.10 0.11
+ 4550   1.8   -3.2    292 |  11.2  0.84 | -6.1 |       53.6  47.3 |      34.0  41.9 |   -31 | 3 0.07 0.11 0.08 0.11
+ 4560   1.6   -2.3    288 |  11.6  0.63 | -6.7 |       54.7  62.1 |      38.7  49.9 |   -26 | 3 0.10 0.12 0.09 0.12
+ 4570   1.3   -2.1    284 |  12.0  0.85 | -3.3 |       61.5  54.3 |      37.4  47.8 |   -34 | 3 0.09 0.11 0.08 0.11
+ 4580   1.2   -1.7    281 |  11.9  0.63 | -4.5 |       66.3  66.5 |      40.3  51.6 |   -28 | 3 0.10 0.12 0.09 0.12
+ 4590   1.0   -1.4    279 |  11.0  0.64 | -2.7 |       70.5  73.0 |      39.3  50.4 |   -36 | 3 0.11 0.12 0.10 0.12
+ 4600   0.8   -1.4    277 |  10.6  0.75 | -3.1 |       72.0  72.4 |      37.9  49.5 |   -39 | 3 0.10 0.12 0.10 0.12
+ 4610   0.7   -1.7    275 |  10.8  0.77 | -2.8 |       70.1  68.7 |      37.6  49.6 |   -41 | 3 0.10 0.12 0.10 0.12
+ 4620   0.5   -1.2    274 |  11.3  0.81 | -2.0 |       67.8  64.2 |      37.6  49.9 |   -40 | 3 0.10 0.11 0.09 0.12
+ 4630   0.4   -1.3    273 |  11.6  0.81 | -3.7 |       62.7  53.1 |      35.4  46.8 |   -34 | 3 0.10 0.11 0.07 0.12
+ 4640   0.3   -0.3    272 |  11.9  0.66 | -1.8 |       55.9  58.9 |      37.8  50.6 |   -30 | 3 0.11 0.10 0.07 0.12
+ 4650   0.3   -0.2    272 |  10.9  0.43 | -0.1 |       50.7  53.0 |      33.6  44.8 |   -21 | 3 0.10 0.10 0.07 0.12
+ 4660   0.3    0.3    272 |   8.7  0.28 | -3.4 |       40.6  48.8 |      26.9  36.5 |   -16 | 3 0.10 0.10 0.07 0.11
+
+## the whole way, every 50 rows (way.js of the second drive)
+t 0.0 row 7 | off its line 9.9 | off the old line 11.9 | 1 km/h gear 0 | wheel inside the edge 8.8 | ground 1.0 1.0 1.0 1.0
+t 14.9 row 57 | off its line 0.3 | off the old line 2.7 | 161 km/h gear 1 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 15.8 row 107 | off its line 0.1 | off the old line 2.5 | 224 km/h gear 2 | wheel inside the edge 4.3 | ground 1.0 1.0 1.0 1.0
+t 16.5 row 157 | off its line -0.0 | off the old line 2.5 | 232 km/h gear 2 | wheel inside the edge 5.4 | ground 1.0 1.0 1.0 1.0
+t 17.4 row 207 | off its line 0.1 | off the old line 2.6 | 184 km/h gear 1 | wheel inside the edge 4.3 | ground 1.0 1.0 1.0 1.0
+t 18.5 row 257 | off its line -0.1 | off the old line 0.3 | 167 km/h gear 1 | wheel inside the edge 6.0 | ground 1.0 1.0 1.0 1.0
+t 19.5 row 307 | off its line -0.2 | off the old line -3.4 | 187 km/h gear 1 | wheel inside the edge 6.7 | ground 1.0 1.0 1.0 1.0
+t 20.4 row 357 | off its line -0.1 | off the old line -4.9 | 203 km/h gear 1 | wheel inside the edge 9.4 | ground 1.0 1.0 1.0 1.0
+t 21.3 row 407 | off its line -0.0 | off the old line -2.4 | 201 km/h gear 2 | wheel inside the edge 8.4 | ground 1.0 1.0 1.0 1.0
+t 22.2 row 457 | off its line 0.1 | off the old line -0.1 | 194 km/h gear 2 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 23.1 row 507 | off its line -0.5 | off the old line -0.8 | 208 km/h gear 2 | wheel inside the edge 4.1 | ground 1.0 1.0 1.0 1.0
+t 24.0 row 557 | off its line -0.2 | off the old line -1.0 | 222 km/h gear 2 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 24.7 row 607 | off its line -0.1 | off the old line -1.0 | 235 km/h gear 2 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 25.5 row 657 | off its line 0.1 | off the old line -1.2 | 244 km/h gear 2 | wheel inside the edge 3.5 | ground 1.0 1.0 1.0 1.0
+t 26.2 row 707 | off its line -0.1 | off the old line -1.2 | 252 km/h gear 2 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 26.9 row 757 | off its line -0.1 | off the old line -1.3 | 261 km/h gear 2 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 27.6 row 807 | off its line -0.2 | off the old line -0.2 | 270 km/h gear 2 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 28.2 row 857 | off its line -0.0 | off the old line 0.2 | 276 km/h gear 2 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 28.9 row 907 | off its line 0.2 | off the old line -1.4 | 280 km/h gear 2 | wheel inside the edge 3.5 | ground 1.0 1.0 1.0 1.0
+t 29.5 row 957 | off its line -0.1 | off the old line -1.1 | 286 km/h gear 2 | wheel inside the edge 4.0 | ground 1.0 1.0 1.0 1.0
+t 30.1 row 1007 | off its line -0.2 | off the old line -0.1 | 290 km/h gear 2 | wheel inside the edge 4.0 | ground 1.0 1.0 1.0 1.0
+t 30.8 row 1057 | off its line -0.2 | off the old line -0.5 | 293 km/h gear 2 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 31.4 row 1107 | off its line -0.1 | off the old line -0.6 | 296 km/h gear 3 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 32.0 row 1157 | off its line -0.1 | off the old line -0.5 | 300 km/h gear 3 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 32.6 row 1207 | off its line -0.1 | off the old line -0.9 | 303 km/h gear 3 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 33.2 row 1257 | off its line -0.0 | off the old line -1.9 | 307 km/h gear 3 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 33.7 row 1307 | off its line -0.1 | off the old line -2.2 | 311 km/h gear 3 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 34.3 row 1357 | off its line -0.2 | off the old line -1.4 | 314 km/h gear 3 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 34.9 row 1407 | off its line -0.0 | off the old line -0.7 | 317 km/h gear 3 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 35.4 row 1457 | off its line -0.2 | off the old line -1.1 | 319 km/h gear 3 | wheel inside the edge 4.1 | ground 1.0 1.0 1.0 1.0
+t 36.0 row 1507 | off its line -0.0 | off the old line -0.3 | 315 km/h gear 3 | wheel inside the edge 3.7 | ground 1.0 1.0 1.0 1.0
+t 36.6 row 1557 | off its line -0.3 | off the old line 1.5 | 292 km/h gear 3 | wheel inside the edge 4.8 | ground 1.0 1.0 1.0 1.0
+t 37.2 row 1607 | off its line -0.4 | off the old line 2.6 | 273 km/h gear 3 | wheel inside the edge 9.7 | ground 1.0 1.0 1.0 1.0
+t 37.9 row 1657 | off its line -0.2 | off the old line 3.0 | 269 km/h gear 3 | wheel inside the edge 3.4 | ground 1.0 1.0 1.0 1.0
+t 38.6 row 1707 | off its line 0.1 | off the old line 2.3 | 269 km/h gear 3 | wheel inside the edge 10.6 | ground 1.0 1.0 1.0 1.0
+t 39.3 row 1757 | off its line 0.7 | off the old line 1.0 | 246 km/h gear 2 | wheel inside the edge 7.6 | ground 1.0 1.0 1.0 1.0
+t 40.0 row 1807 | off its line 0.8 | off the old line 0.9 | 237 km/h gear 2 | wheel inside the edge 7.4 | ground 1.0 1.0 1.0 1.0
+t 40.8 row 1857 | off its line 0.4 | off the old line 3.2 | 250 km/h gear 2 | wheel inside the edge 4.1 | ground 1.0 1.0 1.0 1.0
+t 41.5 row 1907 | off its line 0.5 | off the old line 2.6 | 235 km/h gear 2 | wheel inside the edge 4.1 | ground 1.0 1.0 1.0 1.0
+t 42.3 row 1957 | off its line 0.5 | off the old line 2.5 | 199 km/h gear 2 | wheel inside the edge 8.0 | ground 1.0 1.0 1.0 1.0
+t 43.3 row 2007 | off its line -0.1 | off the old line 1.0 | 171 km/h gear 2 | wheel inside the edge 4.0 | ground 1.0 0.0 0.0 0.0
+t 44.4 row 2057 | off its line 0.0 | off the old line -0.3 | 169 km/h gear 1 | wheel inside the edge 5.9 | ground 1.0 1.0 1.0 1.0
+t 45.4 row 2107 | off its line -0.1 | off the old line -0.1 | 177 km/h gear 1 | wheel inside the edge 6.0 | ground 1.0 1.0 1.0 1.0
+t 46.4 row 2157 | off its line -0.0 | off the old line 0.3 | 183 km/h gear 1 | wheel inside the edge 7.8 | ground 1.0 1.0 1.0 1.0
+t 47.4 row 2207 | off its line 0.2 | off the old line 1.0 | 200 km/h gear 1 | wheel inside the edge 6.5 | ground 1.0 1.0 1.0 1.0
+t 48.2 row 2257 | off its line -0.0 | off the old line 0.9 | 202 km/h gear 2 | wheel inside the edge 7.4 | ground 1.0 1.0 1.0 1.0
+t 49.2 row 2307 | off its line -0.6 | off the old line -1.5 | 191 km/h gear 2 | wheel inside the edge 2.9 | ground 1.0 1.0 1.0 1.0
+t 50.1 row 2357 | off its line 0.7 | off the old line -0.7 | 206 km/h gear 2 | wheel inside the edge 7.9 | ground 1.0 1.0 1.0 1.0
+t 50.9 row 2407 | off its line 0.3 | off the old line 1.3 | 224 km/h gear 2 | wheel inside the edge 4.9 | ground 1.0 1.0 1.0 1.0
+t 51.7 row 2457 | off its line -0.2 | off the old line 1.3 | 242 km/h gear 2 | wheel inside the edge 3.5 | ground 1.0 1.0 1.0 1.0
+t 52.4 row 2507 | off its line 0.0 | off the old line -0.5 | 253 km/h gear 2 | wheel inside the edge 5.5 | ground 1.0 1.0 1.0 1.0
+t 53.2 row 2557 | off its line 0.1 | off the old line -1.8 | 250 km/h gear 2 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 53.9 row 2607 | off its line 0.1 | off the old line 0.5 | 257 km/h gear 2 | wheel inside the edge 5.9 | ground 1.0 1.0 1.0 1.0
+t 54.6 row 2657 | off its line 0.1 | off the old line 1.3 | 265 km/h gear 2 | wheel inside the edge 4.0 | ground 1.0 1.0 1.0 1.0
+t 55.3 row 2707 | off its line -0.0 | off the old line 0.3 | 253 km/h gear 2 | wheel inside the edge 7.6 | ground 1.0 1.0 1.0 1.0
+t 56.0 row 2757 | off its line -0.4 | off the old line -1.6 | 259 km/h gear 2 | wheel inside the edge 4.8 | ground 1.0 1.0 1.0 1.0
+t 56.7 row 2807 | off its line -0.1 | off the old line -2.4 | 271 km/h gear 2 | wheel inside the edge 4.4 | ground 1.0 1.0 1.0 1.0
+t 57.3 row 2857 | off its line -0.2 | off the old line -2.0 | 251 km/h gear 2 | wheel inside the edge 4.6 | ground 1.0 1.0 1.0 1.0
+t 58.1 row 2907 | off its line -0.9 | off the old line -1.3 | 219 km/h gear 2 | wheel inside the edge 4.6 | ground 1.0 1.0 1.0 1.0
+t 58.9 row 2957 | off its line -0.6 | off the old line -0.8 | 213 km/h gear 2 | wheel inside the edge 4.2 | ground 1.0 1.0 1.0 1.0
+t 59.8 row 3007 | off its line -0.4 | off the old line 0.4 | 211 km/h gear 2 | wheel inside the edge 4.9 | ground 1.0 1.0 1.0 1.0
+t 60.6 row 3057 | off its line 0.1 | off the old line -1.1 | 222 km/h gear 2 | wheel inside the edge 4.9 | ground 1.0 1.0 1.0 1.0
+t 61.4 row 3107 | off its line 0.4 | off the old line -1.9 | 240 km/h gear 2 | wheel inside the edge 3.1 | ground 1.0 1.0 1.0 1.0
+t 62.2 row 3157 | off its line 0.3 | off the old line -0.4 | 219 km/h gear 2 | wheel inside the edge 6.0 | ground 1.0 1.0 1.0 1.0
+t 63.0 row 3207 | off its line 0.0 | off the old line 1.5 | 208 km/h gear 2 | wheel inside the edge 4.5 | ground 1.0 1.0 1.0 1.0
+t 64.0 row 3257 | off its line -0.1 | off the old line 2.5 | 172 km/h gear 1 | wheel inside the edge 8.2 | ground 1.0 1.0 1.0 1.0
+t 65.0 row 3307 | off its line -0.1 | off the old line 3.0 | 195 km/h gear 1 | wheel inside the edge 3.8 | ground 1.0 1.0 1.0 1.0
+t 65.9 row 3357 | off its line -0.1 | off the old line 3.2 | 217 km/h gear 2 | wheel inside the edge 5.0 | ground 1.0 1.0 1.0 1.0
+t 66.7 row 3407 | off its line 0.1 | off the old line 3.2 | 206 km/h gear 2 | wheel inside the edge 7.4 | ground 1.0 1.0 1.0 1.0
+t 67.7 row 3457 | off its line 0.1 | off the old line 3.1 | 173 km/h gear 1 | wheel inside the edge 6.7 | ground 1.0 1.0 1.0 1.0
+t 68.9 row 3507 | off its line 0.4 | off the old line 2.0 | 126 km/h gear 1 | wheel inside the edge 5.9 | ground 1.0 1.0 1.0 1.0
+t 70.3 row 3557 | off its line -0.1 | off the old line -0.3 | 134 km/h gear 1 | wheel inside the edge 7.2 | ground 1.0 1.0 1.0 1.0
+t 71.5 row 3607 | off its line -0.5 | off the old line -2.2 | 153 km/h gear 1 | wheel inside the edge 9.4 | ground 1.0 1.0 1.0 1.0
+t 72.6 row 3657 | off its line -0.0 | off the old line -1.1 | 162 km/h gear 1 | wheel inside the edge 7.5 | ground 1.0 1.0 1.0 1.0
+t 73.7 row 3707 | off its line 0.3 | off the old line 0.2 | 184 km/h gear 1 | wheel inside the edge 9.0 | ground 1.0 1.0 1.0 1.0
+t 74.6 row 3757 | off its line -0.0 | off the old line 1.0 | 198 km/h gear 1 | wheel inside the edge 7.6 | ground 1.0 1.0 1.0 1.0
+t 75.5 row 3807 | off its line 0.8 | off the old line 2.2 | 191 km/h gear 1 | wheel inside the edge 4.8 | ground 1.0 1.0 1.0 1.0
+t 76.5 row 3857 | off its line 0.4 | off the old line 0.5 | 194 km/h gear 1 | wheel inside the edge 7.1 | ground 1.0 1.0 1.0 1.0
+t 77.4 row 3907 | off its line -0.0 | off the old line 1.4 | 204 km/h gear 2 | wheel inside the edge 5.8 | ground 1.0 1.0 1.0 1.0
+t 78.2 row 3957 | off its line -0.2 | off the old line 2.9 | 214 km/h gear 2 | wheel inside the edge 3.6 | ground 1.0 1.0 1.0 1.0
+t 79.0 row 4007 | off its line -0.1 | off the old line 2.4 | 220 km/h gear 2 | wheel inside the edge 7.4 | ground 1.0 1.0 1.0 1.0
+t 79.8 row 4057 | off its line -0.1 | off the old line 2.3 | 237 km/h gear 2 | wheel inside the edge 9.6 | ground 1.0 1.0 1.0 1.0
+t 80.6 row 4107 | off its line -0.1 | off the old line 2.7 | 254 km/h gear 2 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 81.2 row 4157 | off its line -0.2 | off the old line 2.0 | 268 km/h gear 2 | wheel inside the edge 7.1 | ground 1.0 1.0 1.0 1.0
+t 81.9 row 4207 | off its line -0.0 | off the old line 0.3 | 279 km/h gear 2 | wheel inside the edge 8.6 | ground 1.0 1.0 1.0 1.0
+t 82.5 row 4257 | off its line 0.3 | off the old line -2.0 | 281 km/h gear 2 | wheel inside the edge 8.9 | ground 1.0 1.0 1.0 1.0
+t 83.2 row 4307 | off its line 1.6 | off the old line -0.5 | 283 km/h gear 2 | wheel inside the edge 5.7 | ground 1.0 1.0 1.0 1.0
+t 83.8 row 4357 | off its line 2.5 | off the old line 2.8 | 289 km/h gear 3 | wheel inside the edge 9.6 | ground 1.0 1.0 1.0 1.0
+t 84.5 row 4407 | off its line 4.4 | off the old line 4.4 | 309 km/h gear 3 | wheel inside the edge 10.0 | ground 1.0 1.0 1.0 1.0
+t 85.1 row 4457 | off its line 4.8 | off the old line 4.4 | 298 km/h gear 3 | wheel inside the edge 9.5 | ground 1.0 1.0 1.0 1.0
+t 85.7 row 4507 | off its line 3.2 | off the old line 4.2 | 297 km/h gear 3 | wheel inside the edge 7.2 | ground 1.0 1.0 1.0 1.0
+t 86.3 row 4557 | off its line 1.7 | off the old line 2.2 | 289 km/h gear 3 | wheel inside the edge 5.2 | ground 1.0 1.0 1.0 1.0
+t 86.9 row 4607 | off its line 0.7 | off the old line -0.4 | 275 km/h gear 3 | wheel inside the edge 4.4 | ground 1.0 1.0 1.0 1.0
+t 87.6 row 4657 | off its line 0.4 | off the old line 0.7 | 271 km/h gear 3 | wheel inside the edge 4.1 | ground 1.0 1.0 1.0 1.0
+t 88.2 row 4707 | off its line 0.1 | off the old line 2.3 | 276 km/h gear 3 | wheel inside the edge 5.4 | ground 1.0 1.0 1.0 1.0
+t 88.9 row 4757 | off its line -0.2 | off the old line 1.5 | 258 km/h gear 3 | wheel inside the edge 8.6 | ground 1.0 1.0 1.0 1.0
+t 89.6 row 4807 | off its line -0.5 | off the old line 0.1 | 247 km/h gear 2 | wheel inside the edge 5.5 | ground 1.0 1.0 1.0 1.0
+t 90.4 row 4857 | off its line -0.5 | off the old line -0.5 | 209 km/h gear 2 | wheel inside the edge 4.3 | ground 1.0 1.0 1.0 1.0
+t 91.3 row 4907 | off its line -0.7 | off the old line -0.8 | 175 km/h gear 1 | wheel inside the edge 5.4 | ground 1.0 1.0 1.0 1.0
+t 92.6 row 4957 | off its line -0.3 | off the old line -1.6 | 109 km/h gear 1 | wheel inside the edge 3.9 | ground 1.0 1.0 1.0 1.0
+t 94.3 row 5007 | off its line -0.0 | off the old line -1.7 | 103 km/h gear 1 | wheel inside the edge 4.7 | ground 1.0 1.0 1.0 1.0
+t 95.9 row 5057 | off its line 0.1 | off the old line -2.0 | 113 km/h gear 1 | wheel inside the edge 4.2 | ground 1.0 1.0 1.0 1.0
+t 97.3 row 5107 | off its line 0.0 | off the old line -2.4 | 142 km/h gear 1 | wheel inside the edge 6.5 | ground 1.0 1.0 1.0 1.0
+t 98.5 row 5157 | off its line -0.2 | off the old line -1.1 | 140 km/h gear 1 | wheel inside the edge 6.4 | ground 1.0 1.0 1.0 1.0
+nearest to an edge 2.59 at row 2301

@@ -1,0 +1,11 @@
+# E's carry (D993, the third drive read, 2026-12-30)
+- **The real Mach 6 drove all of what it was asked: row 10 to 5200, 5.19 km in 88 s** (E-54, driver `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`). His files the same. He watched it: "it drove rlly nice and consistent to the jump, but was super ultra slow".
+- **Next is the jump and one whole lap, then speed** (plan_real_car_day_2026-12-30.md, 12:20). No mending was ordered with the reading.
+- **The table stops the car before the lip on purpose** (rows 5150 on, `why` = stop) and holds 147 km/h at 4960 to 5035 where he drove 194 to 204. Both must go before a jump. The lip is asked for by itself, never times the share.
+- **Rows 4250 to 4560 are where more speed will bite first:** 164 m/s2 in the hollow at 4280, then 4.9 m left of the line. The trial does not show it, even begun in the game's state.
+- **Roughness 0.4 in the trial is too much** up to row 4230: 0.2 to 0.35. At 0.4 it threw cars the game did not.
+- **Positive "off" is LEFT** in way.js, hands_game.js and hands_road.js.
+- **`_evidence/rough.js` gives Bravo's 3.1 on the second drive** (raw, span 0.035), so its figures compare with his.
+- **Line, up and speeds are one set.** Never move the line without the other two: `Z:/consonance/a-d993/final.sh`.
+- **The run's clock starts at loading, 12 s before the lights.** Exit code 3221225477 is how every run ends that our app closes.
+- **A new drive needs a new folder:** copy third/, new run name in lay.cjs, go.sh, restore_try.cjs, then lay, then restore_try on copies with that exact order.
