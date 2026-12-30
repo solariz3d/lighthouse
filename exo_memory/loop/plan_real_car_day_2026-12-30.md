@@ -43,3 +43,9 @@ HIS: "feel free to open assetto when u need, also, by some miracle if you figure
 - **Read by me as:** done = the real car laps again and again without falling, near his 101.2 s. Three slow clean laps are not it: then the drives go on to step 4.
 - Then, and not before: the hub map's frames, with its card memory and its size no higher than they stand. The librarian opens it, with a map of its own; the chair starts nothing of it by itself.
 - Nothing of the hub is timed while Assetto drives.
+
+## 12:20, the third drive stands, and the order after it
+HIS, he watched it: "it drove rlly nice and consistent to the jump, but was super ultra slow"; "had to see and i was surprised"
+- Step 1 holds: 5.2 km to row 5200, no wall, no fall, within about 1 m of its line nearly all the way, 3.1 the most of the rows I looked at; 15 gear steps; his files SAME.
+- Slow because it was told to be: at 14 places on the way it had the speed asked for within 2 km/h, 0.7 of the best the new line gives. Rows 300 to 5180: ours 79.8 s, his 49.8.
+- **REPLACES step 3 before step 4:** the jump and one whole lap first; then the speed goes up at once, 0.7 to 0.8, 0.9, and three laps in one go are asked for at the fastest share that holds. No three slow laps for their own sake.
