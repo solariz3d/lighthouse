@@ -30,8 +30,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-29 23:15: D990 is landing on D, L wakes at midnight
-- **First: `loop/handoff_lighthouse_2026-12-29-D.md`, `loop/update_d990_close_for_L_2026-12-29.md`.** T-180 main 8f322f8c; Harmonia ends the page `d-to-l-private-2026-12-29` and the last push. The map: 4.06 to 4.75 GB (was 9.8 to 10.2), looks as today's but ponds and glass roofs mirror sky.
+## State, 12-29 23:15: D990 is landed, L wakes at midnight
+- **First: `loop/handoff_lighthouse_2026-12-29-D.md`, `loop/update_d990_close_for_L_2026-12-29.md`.** T-180 main 8f322f8c; the page `d-to-l-private-2026-12-29` is whole. bcc6008d: never push. The map: 4.06 to 4.75 GB (was 9.8 to 10.2), looks as today's but ponds and glass roofs mirror sky.
 - In his game on D since 23:18, his yes (old one: `G:/t180-maps-kept`); L lays it by the handoff. OWED: the drag over two screens. **Next piece, unopened:** the frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`). Paint's next round: `loop/list_paint_next_round_2026-12-29.md`.
 - **L415 taught:** LAP.md first: old row closed, new one open. Orders only through the Write tool (its gate). MAP.md in `allow` = rows committed in the branch, never also "in the hand-back".
 - No map into his game before one picture from the game is looked at.
