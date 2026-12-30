@@ -6,7 +6,7 @@ Our race driver landed and is parked as the opponent (L416, tag `race-driver-1`)
 ## Read back by me at 07:26, from origin and the private page
 - Lighthouse main 54c1fd46a, and this page after it. All six `*l417*rec` branches are in it.
 - Driver: main 2a1e4bb, unmoved; `l417-real` 98f53f4; `c-l417-slot` 421459e, beside it; `a-`, `b-`, `c-`, `e-l417-real`.
-- Private page `l-to-d-private-2026-12-30`: six archives, their sums the same as on L.
+- Private page `l-to-d-private-2026-12-30`: six archives, their sums the same as on L. A seventh file, small, came after them: "D must apply" 8.
 
 ## D must apply, in this order
 1. Both repositories up to date: lighthouse main (at or after 54c1fd46a), driver main 2a1e4bb.
@@ -16,6 +16,7 @@ Our race driver landed and is parked as the opponent (L416, tag `race-driver-1`)
 5. Anything that opens the game: tell him first.
 6. **Python, his word (01:23 and 06:46): a plain `python` must work in every seat.** Look: `python --version` in Git Bash and in PowerShell. If it says "Python was not found", the Store's shortcut is in front: remove `python.exe` and `python3.exe` (0 bytes each) from `%LOCALAPPDATA%\Microsoft\WindowsApps`, install 3.12 with winget (`Python.Python.3.12`) if there is none, and copy its `python.exe` to `python3.exe` beside it. Done on L 06:4x.
 7. **The push gate can be passed by without a word (Harmonia, 07:28 on L; cause not found, not mended).** Her last push had her hold check on line one and `git push` on line two: it went up with no row in `push-gate.jsonl`. Replayed by her with a scratch log: the two lines give rc 0 and no row; the push alone gives its row. `push-gate.js` itself, fed the two lines, reads them, so the fault is in the wrapper, `gate()` in `~/.claude/settings.json` (PreToolUse). **Until it is mended, on both machines: a push goes ALONE in its command, and its row is looked for after it.** Try D's wrapper the same way, not checked there; then a red test in `consonance/hooks/gate-front.test.js`, then the mend. The same `gate()` also stands in front of the delete gate: try that with two lines too.
+8. **Also on the private page, laid by the librarian at 07:4x:** `memories-and-late-L-2026-12-30.tar`, its sum in `l-to-d-lib-2026-12-30.sha256` (not in the six archives' sums file). In it: `memories/`, nine notes of four seats changed since the last ones L sent: compare, never lay over, the `MEMORY.md` ones line by line · `harmonia/pinned_harmonia.patch`, her carry's corrected lines, never committed: hers to apply · `probe_E-46/`, the recorder's file and the replay of Echo's one run, which the archive left out.
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
 HIS, 07:12: "i dont want it to drive the players literal car, but as an AI driving the real car, not as the players car, unless we are just doing that for the sake of testing". `loop/change_the_ai_slot_first_2026-12-30.md` holds over the map (`loop/map_driver_in_the_real_car_2026-12-30.md`) and over the builders' own next steps.
