@@ -32,7 +32,7 @@
 2. **Choosing.** While its own line is free it drives it, unchanged. When it is not: a fan of ways across the road's width, each scored; the best is taken and kept until another is clearly better. The question is "can I still have my line?", for the car ahead too.
 3. **Blocking.** One move to cover its line, then it holds it; no weaving. My rule, put to him twice; he answered with the go and did not change it. One setting, so he can.
 4. **How hard.** "no sacrifice no victory": they race, a touch is allowed and so is losing the car. Still his of 12-03: "not needlessly ramming, but can if it needs to", and the road before the pass.
-5. **The start.** Every run leaves from the pit boxes and the ten ran into each other there. Two must come out apart and yet meet.
+5. **The start.** Every run leaves from the pit boxes and the ten ran into each other there. Two must come out apart and yet meet. The grid is the better answer: see "Added 01:21".
 6. **The picture.** Both paths from above over the lone laps, and the film. No bench of ours draws two drivers' paths: make it one.
 
 ## Prior art
@@ -41,8 +41,19 @@ Each answering the other in turn until it rests, a fan of ways scored, the bank 
 ## Not known
 Whether one car's script can read what another's has stored (the patch offers it; ours only wrote, `driver/measure/measure.lua`:50) · what the choosing costs in frames · whether the wide way on a Thunderhead bank holds at speed · any ten-car planner of this kind.
 
+## Added 01:21: the start from the grid
+**HIS:** "it could be good to start the framework for the starting spawns of the ai starting in the grid of the tracks, and that they dont ram into each other finding their lines."
+And his of 12-28 02:04: "they should all have been put onto the starting grid, and should be aware of each others presences" (`third_place/plan_driver_among_others_2026-12-28.md`).
+**What he will see:** the cars stand on the grid, the lights go, they leave side by side and come onto their lines one by one, without hitting each other.
+- **Checked:** Thunderhead's road file (`thtrack.kn5`, the one `no_dogbowls` loads) names 48 places `AC_START_…` and 48 `AC_PIT_…`. The runner refuses `SPAWN_SET=START` (`harness/tools/gate286.js`:139). The driver's code looks at `sim.isSessionStarted` (`driver/parts/carout-air/20_driver.lua`:404, :616, :855). Whether that holds it until the lights in a race: NOT known, one run tells.
+- **The runner:** a second way in, `START`, asked for by name; the pit way and its checks stay as they are. His empty car on the last place, so nobody comes up behind it (mine). A contact with it still ends the run.
+- **Leaving:** no second system. The car's place on the grid is a way beside its line, and it asks the same question, can I have my line? Until the answer is yes it stays in its own column, straight; the car ahead has the first claim. A car never cuts across one beside it.
+- **For any track:** from the track's own places, nothing written for Thunderhead. A track with too few places is refused by name.
+- **Order:** the lone laps and the first two-car race do not wait for it. As soon as it stands, races 2 and 3 both start from the grid (never one of each). Then four from the grid.
+- **Wrong if** a car moves before the lights, or two touch before the first corner, or the picture shows one cutting across another.
+
 ## Leave alone tonight
-The engine that is too strong, the grid start, the landing's swing, the hub. On the list: `loop/plan_driver_next_rounds_2026-12-29.md`.
+The engine that is too strong, the landing's swing, the hub. (The grid start stood here until 01:21; his word took it in: next section.) On the list: `loop/plan_driver_next_rounds_2026-12-29.md`.
 A jump: nobody begins a pass from the lip until the car has settled (mine; the plans of 12-28 say the same).
 
 ## Rules for the night
