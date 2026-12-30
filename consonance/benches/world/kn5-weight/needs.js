@@ -20,4 +20,11 @@ function told(files, made, margins) {
   const places = placesOn(files), drawn = files.flatMap(([, r]) => r.meshes.filter((m) => m.drawn)), all = drawn.reduce((s, m) => s + m.bytes, 0) + (made ? made.bytes : 0), n = (v) => (v / 1e6).toFixed(0); if (!places.length) return ['needs: no file named road..., so no place to ask from'];
   return margins.map((more) => { if (!(more >= 0)) throw new Error('needs is metres, several with a comma between; got ' + more); const v = places.map((p) => [reach(drawn, p, more) + (made ? reach(made.meshes, p, more) : 0), p]).sort((a, b) => a[0] - b[0]), q = (k) => n(v[Math.floor(k * (v.length - 1))][0]); return `needed at a place on the roads, with ${more} m to spare: ${q(0.5)} MB in the middle, 9 of 10 under ${q(0.9)}, most ${q(1)} at ${v[v.length - 1][1].map(Math.round).join(',')}, of ${n(all)} drawn; ${places.length} places`; });
 }
-module.exports = { madeOf, reach, placesOn, told };
+// eyes: 'name: x,y,z' with ; between -> [{ name, at }]
+const eyesOf = (text) => text.split(';').map((s) => s.trim()).filter(Boolean).map((s) => { const m = /^([^:]+):\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)$/.exec(s); if (!m) throw new Error('eyes are name: x,y,z with ; between; got ' + s); return { name: m[1].trim(), at: m.slice(2).map(Number) }; });
+// what each of those eyes needs, near or high up, and the files that weigh the most there
+function toldAt(files, made, margins, eyes, top = 8) {
+  const drawn = files.map(([f, r]) => [f.replace(/\.kn5$/i, ''), r.meshes.filter((m) => m.drawn)]); if (made) drawn.push(["the script's shapes", made.meshes]); const n = (v) => (v / 1e6).toFixed(0);
+  return margins.flatMap((more) => eyes.map(({ name, at }) => { const l = drawn.map(([f, m]) => [f, reach(m, at, more)]).sort((a, b) => b[1] - a[1]); return `needed at ${name}, with ${more} m to spare: ${n(l.reduce((s, q) => s + q[1], 0))} MB; most of it ${l.slice(0, top).map(([f, v]) => `${f} ${n(v)}`).join(', ')}`; }));
+}
+module.exports = { eyesOf, toldAt, madeOf, reach, placesOn, told };

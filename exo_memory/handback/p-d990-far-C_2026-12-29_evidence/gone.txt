@@ -1,0 +1,4 @@
+GONE, drawn in the old and nothing there in the new: 0 kinds of 5 cubes or more (0 smaller)
+NEW, drawn in the new and nothing there in the old: 0 kinds of 5 cubes or more (0 smaller)
+all of it: Z:\consonance\c-d990\checks\gone\gone-or-new.json
+results: Z:\consonance\c-d990\checks\gone

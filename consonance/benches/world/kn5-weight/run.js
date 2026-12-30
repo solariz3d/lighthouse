@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
-const { readKn5, seenFrom, apart } = require('./read.js'), STANDS = require('./stands.js'), NEEDS = require('./needs.js');
+const { readKn5, seenFrom, apart } = require('./read.js'), STANDS = require('./stands.js'), NEEDS = require('./needs.js'), FOLLOWS = require('./follows.js');
 const mb = (v) => (v / 1e6).toFixed(1).padStart(8);
 
 if (!isMainThread && workerData && workerData.weigh) {
@@ -38,7 +38,8 @@ async function run({ inputs, out, log }) {
   const sums = lists.map((_, k) => { say(`== ${where[k]}`); return tables(names.filter((n) => got.get(n).out[k]).map((n) => [n, got.get(n).out[k]]), by, Number(inputs.top), say); }); let bad = 0;
   // what a script of the map makes while the game loads it is on the card and in no file; and how much of all that a place on the roads can show at all
   where.slice(0, 2).forEach((w, k) => { const made = NEEDS.madeOf(w), files = names.filter((n) => got.get(n).out[k]).map((n) => [n, got.get(n).out[k]]); if (made) say(`${mb(made.bytes)} MB more in ${made.meshes.length} meshes that ${path.basename(w)}'s own script makes while it loads (extension/shapes): in none of the files above, and with them ${mb(sums[k] + made.bytes).trim()} MB`);
-    if (inputs.needs && inputs.needs !== 'no') for (const line of NEEDS.told(files, made, inputs.needs.split(',').map(Number))) say(line); });
+    if (inputs.needs && inputs.needs !== 'no') { const more = inputs.needs.split(',').map(Number); for (const line of NEEDS.told(files, made, more)) say(line); if (inputs.eyes) for (const line of NEEDS.toldAt(files, made, more, NEEDS.eyesOf(inputs.eyes))) say(line); } });
+  if (inputs.follows === 'yes') where.slice(0, 2).forEach((w, k) => { say(`== ${w}`); for (const line of FOLLOWS.told(FOLLOWS.followed(names.filter((n) => got.get(n).out[k]).map((n) => [n, got.get(n).out[k]])))) say(line); });
   if (lists.length > 1) { say(`== the second beside the first: ${mb(sums[0] - sums[1]).trim()} MB less`); const weight = (r) => r.meshes.reduce((s, m) => s + m.bytes, 0);
     for (const n of names) { const { out: [a, b], looks } = got.get(n); if (!a || !b) { say(`${n}: only in the ${a ? 'first' : 'second'}`); continue; } if (looks && (looks.lost || looks.more)) bad++; say(`${mb(weight(a))} -> ${mb(weight(b)).trim()} MB of points, ${a.meshes.length} -> ${b.meshes.length} meshes${looks ? `; from the spots ${looks.draws[0]} -> ${looks.draws[1]} draws, ${looks.both} triangles the same, ${looks.lost} lost, ${looks.more} added` : ''}  ${n}`); } }
   fs.writeFileSync(path.join(out, 'weight.txt'), lines.join('\n') + '\n'); return bad ? 1 : 0;
