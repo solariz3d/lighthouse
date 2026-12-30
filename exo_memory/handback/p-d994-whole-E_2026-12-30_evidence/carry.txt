@@ -1,0 +1,11 @@
+# E's carry (D994, the whole car handed on, 2026-12-30)
+- **Two drives lie ready, not started, only on the chair's GO:** the whole lap `bash Z:/consonance/e-d994/drives/whole/go.sh` first; `drives/rest/go.sh` (row 5624 on, from a stand) if the jump throws it. Stop files `work/STOP` beside each. Driver `e-d994-whole` 5b5318c, car `Z:/consonance/e-d994/cars/e_d994_whole`, stabilizer -3.
+- **The reader runs by itself** into `read.txt` beside go.sh. Read first: `JMP|...|came` with `foreseen`, the bounce, rows 5560 to 5800, then 4300 to 4560.
+- **Foreseen:** the lip at 350 to 358 km/h (382 asked, 284 needed), held about 0.6 s, down 12 to 13 m past the edge. Holds that long at that speed are not seen in the game yet.
+- **real_lap.js cannot say where the car comes down:** in the air it follows the line, about 1 m past the edge whatever the hold. Only air_try.js says it.
+- **A figure that stays the same when its cause changes is the trial's own.** That is how I found it.
+- **A new pass is one command:** `bash Z:/consonance/e-d994/final.sh <car> <drives folder>`, 76 s, parts side by side. It wants a new car name and a new folder. Copies in `_evidence/` of p-d994-whole-E.
+- **The stabilizer:** `build.js --stab -3`; `speeds.js --stab` must say the same.
+- **For the speed lap:** the table counts no gear change (0.25 s each), the burner comes in late (row 5112), third meets the limiter at about 352 km/h. Our own car pushed 26 m/s2 with the burner at 90 to 180 km/h (9 samples), t180_car.txt says 8.
+- **The parked car stands 4.4 m from the line at row 9614;** a touch ends the run.
+- Tests of this lap: Harmonia, once, at the landing.
