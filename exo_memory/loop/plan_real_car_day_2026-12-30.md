@@ -104,3 +104,6 @@ HIS: "it seems to be already close to that, updated the day plan, once the AI dr
 **Wrong if** a car alone drives another line than it does today; or two beside each other weave or brake for nothing; or a pass comes from extra speed; or he cannot see a third line in the picture from above.
 **For him when he wakes:** a film of the best race, and the paths from above.
 SOURCES: the three pages above · `loop/plan_driver_next_rounds_2026-12-29.md` · `loop/map_third_line_thunderhead_2026-12-30.md` · `third_place/plan_driver_among_others_2026-12-28.md` · `loop/parked_driver_his_list_2026-12-30.md`
+
+## 12:28, the turbine override goes with the step past 0.7
+HIS: "only fire it when the nose is closer to straight as u can ... the point is to stay as straight as u can through the turn to turbine". Whole, with his lap measured: `loop/turbine_override_his_way_2026-12-30.md`. Not into D994 (its run-up already asks for all of it); it opens the speed lap, since at 0.7 the gas alone is enough and the button has little to do.
