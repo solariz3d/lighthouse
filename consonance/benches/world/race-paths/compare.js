@@ -24,10 +24,10 @@ function ownWay(runs) {
 function meetings(a, b, L, near = 40) {
   const T = new Map(b.track.map((x) => [Math.round(x.t * 50), x])), out = []; let m = null;
   for (const x of a.track) { let y = null; for (const k of [0, 1, -1, 2, -2]) if ((y = T.get(Math.round(x.t * 50) + k))) break; if (!y || !x.on || !y.on) continue;
-    const gap = x.u + (x.base - 1) * L.n - y.u - (y.base - 1) * L.n; if (Math.abs(gap) > near) continue; const d = Math.hypot(x.p[0] - y.p[0], x.p[1] - y.p[1], x.p[2] - y.p[2]);
+    const gap = ((x.row - y.row) % L.n + 1.5 * L.n) % L.n - L.n / 2; if (Math.abs(gap) > near) continue; const d = Math.hypot(x.p[0] - y.p[0], x.p[1] - y.p[1], x.p[2] - y.p[2]);
     if (!m || x.t - m.to > 2.5) out.push(m = { from: x.t, to: x.t, least: Infinity, passes: [], side: null, beside: 0, touches: 0 }); if (m.ahead === undefined && Math.abs(gap) > 2) m.ahead = Math.sign(gap);
     if (Math.abs(gap) > 2 && m.ahead && Math.sign(gap) !== m.ahead) { m.ahead = Math.sign(gap); const by = gap > 0 ? [x, y] : [y, x]; m.passes.push({ t: x.t, who: gap > 0 ? 0 : 1, row: x.row, lap: x.lap, side: by[0].off > by[1].off ? 'left' : 'right', across: Math.abs(x.off - y.off) }); }
-    if (Math.abs(gap) < LONG) m.beside += (x.t - m.to > 0 ? x.t - m.to : 0) * x.kmh / 3.6; m.to = x.t; if (d < m.least) Object.assign(m, { least: d, t: x.t, a: x, b: y, across: Math.abs(x.off - y.off) }); }
+    if (Math.abs(gap) < LONG) m.beside += (x.t - m.to > 0 ? x.t - m.to : 0) * x.kmh / 3.6; m.to = x.t; if (d < m.least) Object.assign(m, { least: d, gap, t: x.t, a: x, b: y, across: Math.abs(x.off - y.off) }); }
   for (const g of out) { let last = -9; for (const t of a.hits) if (t >= g.from - 0.2 && t <= g.to + 0.2 && t - last > 1 && b.hits.some((q) => Math.abs(q - t) < 0.15)) { const x = a.track.reduce((p, q) => (Math.abs(q.t - t) < Math.abs(p.t - t) ? q : p)), y = b.track.reduce((p, q) => (Math.abs(q.t - t) < Math.abs(p.t - t) ? q : p)); if (Math.hypot(x.p[0] - y.p[0], x.p[1] - y.p[1], x.p[2] - y.p[2]) < 9) { g.touches++; last = t; } } }
   return out;
 }

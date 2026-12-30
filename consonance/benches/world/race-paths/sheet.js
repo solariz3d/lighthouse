@@ -36,6 +36,7 @@ function draw(o, png) {
   // 2. the places where they met: the road laid out straight, both drive to the right, across drawn larger than along
   const gx = 1500, gw = (W - M - gx - 40) / 2, top = 230, gh = 376, before = 150, after = 150;
   if (!meets.length && cars.length > 1) text(`In lap ${lap} the two were never within 40 m of each other.`, gx, top + 20, 32, SOFT);
+  let scale = null;
   meets.forEach((m, i) => { const x0 = gx + (i % 2) * (gw + 40), y0 = top + Math.floor(i / 2) * gh, ph = 236, py = y0 + 82, sx = gw / (before + after), R0 = Math.round(m.a.row) - before, all = [...Array(before + after + 1).keys()];
     const row = (r) => rows[((Math.round(r) % n) + n) % n], mid = (r) => { const e = row(r).edge; return e ? (e[0] - e[1]) / 2 : 0; }, half = Math.max(8, ...all.map((d) => { const e = row(R0 + d).edge; return e ? (e[0] + e[1]) / 2 : 0; })) + 1, sy = ph / (2 * half), X = (d) => x0 + d * sx, Y = (d, off) => py + ph / 2 - (off - mid(R0 + d)) * sy;
     badge(i, x0 + 24, y0 + 28, 22); text(m.head, x0 + 60, y0 + 4, 30, INK, 'l', 1); text(m.tell, x0 + 60, y0 + 42, 25, SOFT);
@@ -43,12 +44,12 @@ function draw(o, png) {
     let run = []; const flush = () => { if (run.length > 1) { const l = run.map((d) => [X(d), Y(d, row(R0 + d).edge[0])]), r = run.map((d) => [X(d), Y(d, -row(R0 + d).edge[1])]); fill(ROAD, [...l, ...r.slice().reverse()]); poly(RIM, 2, 0, l); poly(RIM, 2, 0, r); } run = []; }; for (const d of all) { const q = row(R0 + d); if (q.edge && !q.air) run.push(d); else flush(); } flush();
     const strand = (get, c, w, dash) => { let s = []; for (let d = 0; d <= before + after; d += 1) { const r = ((R0 + d) % n + n) % n; if (r % BIN) continue; const v = get(r / BIN, R0 + d); if (v === undefined) { poly(c, w, dash, s); s = []; } else s.push([X(d), Y(d, v)]); } poly(c, w, dash, s); };
     cars.forEach((c, j) => strand((b) => own[j].get(b), HUE[cars[j].slot].c, 3, 1));
-    const now = [m.a, m.b], trk = now.map((q, j) => cars[j].track.filter((t) => Math.abs(t.t - m.t) < 6 && t.on).map((t) => ({ d: t.u - (now[0].u - now[0].row) - (now[j].base !== now[0].base ? (now[0].base - now[j].base) * n : 0) - R0, off: t.off, t: t.t })));
+    const now = [m.a, m.b], trk = now.map((q, j) => cars[j].track.filter((t) => Math.abs(t.t - m.t) < 6 && t.on).map((t) => ({ d: t.u - q.u + now[0].row - (j ? m.gap : 0) - R0, off: t.off, t: t.t })));
     trk.forEach((t, j) => { poly(HUE[cars[j].slot].c, j ? 4 : 9, 0, t.map((q) => [X(q.d), Y(q.d, q.off)])); });
     const body = (q, c, a) => { const x = X(q.d), y = Y(q.d, q.off), l = LONG / 2 * sx, w = WIDE / 2 * sy, b = [[x - l, y - w], [x + l * 0.5, y - w], [x + l * 1.15, y], [x + l * 0.5, y + w], [x - l, y + w]]; fill(PAPER + (a < 1 ? '@0.6' : ''), b); fill(c + (a < 1 ? `@${a}` : ''), b); if (a === 1) ops.push(`O\t${PAPER}\t2\t${pts(b)}`); };
     for (const s of [-1, 1, 0]) trk.forEach((t, j) => { if (!t.length) return; const q = t.reduce((a, b) => (Math.abs(b.t - m.t - s) < Math.abs(a.t - m.t - s) ? b : a)); if (Math.abs(q.t - m.t - s) < 0.2) body(q, HUE[cars[j].slot].c, s ? 0.35 : 1); });
-    ops.push('CLIP'); if (i === 0) { const b = [x0 + 14, py + ph - 14]; fill(PAPER + '@0.85', [[x0 + 4, b[1] - 5 * sy - 10], [b[0] + 50 * sx + 78, b[1] - 5 * sy - 10], [b[0] + 50 * sx + 78, py + ph - 4], [x0 + 4, py + ph - 4]]); poly(SOFT, 2.5, 0, [[b[0], b[1]], [b[0], b[1] - 5 * sy]]); poly(SOFT, 2.5, 0, [[b[0], b[1]], [b[0] + 50 * sx, b[1]]]); text('5 m', b[0] + 8, b[1] - 5 * sy - 4, 22, SOFT); text('50 m', b[0] + 50 * sx + 8, b[1] - 24, 22, SOFT); } });
-  if (meets.length) text('The road laid out straight, both drive to the right. Full cars: the nearest moment; pale: a second before and after.', gx, top + Math.ceil(meets.length / 2) * gh - 42, 25, SOFT);
+    ops.push('CLIP'); if (i === 0) scale = [50 * sx, 5 * sy]; });
+  if (meets.length) { const y = top + Math.ceil(meets.length / 2) * gh - 42, b = y + 100; text('The road laid out straight, both drive to the right. Full cars: the nearest moment; pale: a second before and after.', gx, y, 25, SOFT); poly(SOFT, 2.5, 0, [[gx + 4, b - scale[1]], [gx + 4, b], [gx + 4 + scale[0], b]]); text('5 m', gx + 14, b - scale[1] - 4, 22, SOFT); text('50 m', gx + scale[0] + 14, b - 18, 22, SOFT); }
 
   // 3. the strip: metres from its own way, all round
   const s = { x: M + 70, y: 1476, w: W - 2 * M - 70, h: 330 }, X = (r) => s.x + r / n * s.w, dev = cars.map((c, i) => { const out = []; if (offs[i]) for (let b = 0; b * BIN < n; b++) { const a = offs[i].bins.get(b), q = own[i].get(b); out.push(a === undefined || q === undefined ? null : a - q); } return out; }), big = Math.max(4, Math.min(16, Math.ceil(at(dev.flat().filter((v) => v !== null).map(Math.abs), 0.985) / 2) * 2 || 4)), Y = (v) => s.y + s.h / 2 - Math.max(-big, Math.min(big, v)) / big * s.h / 2;
@@ -56,6 +57,7 @@ function draw(o, png) {
   rows.forEach((r, i) => { if (r.air && !rows[(i - 1 + n) % n].air) { let j = i; while (rows[j % n].air) j++; fill('#f3f3f1', [[X(i), s.y], [X(j), s.y], [X(j), s.y + s.h], [X(i), s.y + s.h]]); text('jump', (X(i) + X(j)) / 2, s.y + 6, 22, SOFT, 'c'); } });
   for (const v of [-big, -big / 2, 0, big / 2, big]) { poly(v ? LINE : AXIS, v ? 1 : 2, 0, [[s.x, Y(v)], [s.x + s.w, Y(v)]]); text(v === 0 ? '0' : Math.abs(v), s.x - 14, Y(v) - 16, 24, SOFT, 'r'); } text('left', M - 34, s.y - 4, 22, SOFT); text('right', M - 34, s.y + s.h - 24, 22, SOFT);
   for (let m = 0; m * 1000 <= n; m++) { poly(AXIS, 2, 0, [[X(m * 1000), s.y + s.h], [X(m * 1000), s.y + s.h + 8]]); text(m ? `${m} km` : 'start', X(m * 1000), s.y + s.h + 12, 24, SOFT, m ? 'c' : 'l'); }
+  if (!dev.some((d) => d.some((v) => v !== null))) text('No lone laps were given, or none was clean: nothing to measure from.', s.x + 40, s.y + s.h / 2 - 60, 28, SOFT);
   meets.forEach((m, i) => { const x = X(m.a.row % n); poly(SOFT, 1.5, 1, [[x, s.y], [x, s.y + s.h]]); });
   dev.forEach((d, i) => { let l = []; d.forEach((v, b) => { if (v === null) { poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); l = []; } else l.push([X(b * BIN), Y(v)]); }); poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); });
   meets.forEach((m, i) => badge(i, X(m.a.row % n), s.y + s.h - 26, 18));

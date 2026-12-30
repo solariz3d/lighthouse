@@ -41,11 +41,12 @@ function record(folder, car, L) {
   const track = [], left = []; let k = null, u = null, lap = 0, was = null, away = false;
   for (const x of s) {
     if (x.mode === 6) { was = null; k = null; continue; }   // on the way out of the pits
-    const jumped = was && Math.hypot(...sub(x.p, was.p)) > Math.max(25, 3 * (Math.max(x.kmh, was.kmh) / 3.6) * (x.t - was.t)); if (jumped) { left.push({ t: x.t, row: k + 1, lap, why: 'put back' }); k = null; }
+    const jumped = was && Math.hypot(...sub(x.p, was.p)) > Math.max(25, 3 * (Math.max(x.kmh, was.kmh) / 3.6) * (x.t - was.t)); if (jumped) { left.push({ t: x.t, row: k + 1, lap: track[track.length - 1].lap, why: 'put back' }); k = null; }
     let b = -1, bd = Infinity; if (k !== null) { const reach = 30 + Math.ceil((x.kmh / 3.6) * Math.max(0.05, x.t - was.t) * 1.5); for (let i = -20; i <= reach; i++) { const d = d2(k + i, x.p); if (d < bd) { bd = d; b = (k + i + n) % n; } } }
     if (b < 0 || bd > 900) for (let i = 0; i < n; i++) { const d = d2(i, x.p); if (d < bd) { bd = d; b = i; } }
     const r = rows[b], q = sub(x.p, r.p), row = (b + Math.max(-1, Math.min(1, dot(q, r.T))) + n) % n, off = dot(q, r.L), h = dot(q, r.U);
-    if (u === null) { u = row; lap = row > n * 0.6 ? 0 : 1; } else { let step = row - (((u % n) + n) % n); if (step > n / 2) step -= n; if (step < -n / 2) step += n; u += step; }
+    if (u === null) { u = row; lap = row > n * 0.6 ? 0 : 1; } else if (jumped) u = (Math.floor(u / n) + (row > n * 0.6 ? 0 : 1)) * n + row;   // put back: that lap is broken, the next line crossed begins another
+    else { let step = row - (((u % n) + n) % n); if (step > n / 2) step -= n; if (step < -n / 2) step += n; u += step; }
     const l = Math.floor(u / n) + (track.length ? track[0].base : lap), edge = r.edge, on = !(bd > 900) && (Math.abs(off) < FAR || (edge && !r.air)) && (r.air || !(x.ground > 0.5) || Math.abs(h) < DEEP) && !(edge && !r.air && x.ground > 0.5 && (off > edge[0] + 1 || off < -edge[1] - 1));
     if (!on && !away && track.length && x.kmh > 20 && !jumped) left.push({ t: x.t, row: b + 1, lap: l, why: 'left the road' }); away = !on;
     track.push({ t: x.t, base: track.length ? track[0].base : lap, lap: l, row, u, off, h, kmh: x.kmh, on, p: x.p, air: r.air }); was = x; k = b; }
