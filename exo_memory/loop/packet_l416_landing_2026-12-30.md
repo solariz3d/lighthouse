@@ -17,13 +17,16 @@ READ FIRST (under `C:/Consonance/lighthouse/exo_memory/` where no drive is named
 - his words: `briefs/t180_export_ai_line.md`:132, :133, :219, :258, :274, :337
 - `handback/p-d987-landing-R_2026-12-27.md` (the last landing in this repository) · `handback/p-d987-tracks-P_2026-12-27.md` · `handback/p-d987-game-E_2026-12-27.md` and its `_evidence/carry.txt` · `handback/p-d987-jump-O_2026-12-27.md`; `driver/README.md`, `driver/field/`, `driver/lines/`, `"harness/README.md"`
 - `loop/change_l416_grid_any_number_and_skins_E_2026-12-30.md`, `loop/update_l416_any_track_2026-12-30.md`: what is made fits any T-180 track, by his word of 01:24
-- this lap's five hand-backs
+- `loop/change_l416_pass_by_line_not_by_pace_2026-12-30.md`: the second half of the night, at his word of 03:39
+- this lap's hand-backs, five and then four (`p-l416-speed-A`, `-way-B`, `-passes-C`, `-pass-E`)
 Name in the hand-back what you opened.
 
 ## In
 | branch | off | hand-back, in `C:/consonance-scratch/<letter>-l405-rec/exo_memory/handback/` |
 |---|---|---|
-| `e-l416-race` (t180-ai-driver): the other four are in it | 3fd4933 | p-l416-race-E |
+| **`e-l416-pass`** (t180-ai-driver), if p-l416-pass-E is there, green, and its first line names this branch: `e-l416-race`, `a-l416-speed`, `b-l416-way` are in it | 3fd4933 | p-l416-pass-E |
+| `e-l416-race` (t180-ai-driver), if not: the first four are in it. Then `e-l416-pass`, `a-l416-speed`, `b-l416-way` go up under their own names, scanned | 3fd4933 | p-l416-race-E |
+| `lib-recorder` cc36952 (t180-ai-driver), the librarian's practice recorder 0.3.0: the keeper needs it on the desktop today. Always in | 3fd4933 | none; `practice/README.md` |
 | `a-l416-see`, `b-l416-choose`, `c-l416-room`, `e-l416-game` (t180-ai-driver): only if the race branch is not there | 3fd4933 | p-l416-see-A, -choose-B, -room-C, -game-E |
 | `a-l416-rec`, `b-l416-rec`, `c-l416-rec` (with the bench), `e-l416-rec` (lighthouse) | 149f809b | the same |
 Look at the tips before you join. The lines for `driver/README.md` and CHANGELOG.md are in the hand-backs; this repository has no MAP.md.
