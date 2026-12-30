@@ -1,12 +1,13 @@
-# E's carry (D992 whole handed on, 2026-12-30)
-- **The first drive of the real Mach 6 as an AI car lies ready, never started:** `bash Z:/consonance/e-d992/first/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d992/first/work/STOP`. Driver branch `e-d992-whole` 52191d1, car `Z:/consonance/e-d992/cars/e_d992_whole`.
-- **After it, one command says it all:** `node driver/real/real_drive.js Z:/consonance/e-d992/first/runs/E-52-first-drive` (go.sh runs it by itself). Then `hands_drive.js` on the run's custom_shaders_patch.log for each swing.
-- **Read in this order:** did gas and gear take; does the steering model say 1; what each wheel STOOD at beside told, and how fast (under 75 degrees a second the hands cannot drive it at 0.7: lower the share first); the height standing beside driving.
-- **`real_lap.js` drives a built car's own files along its line outside the game in 2 s.** Run it after every build, before any order.
-- **script.update of the run's app stands near Lua's 60 outer names.** One more and the app does not load, in the game too. Put new things in a function of their own; end992.test.js goes red at once.
-- **The grid's places are 6 and 12 m beside the line:** MOVE_CAR1 sets the car on the line at row 10, ahead of the parked car.
-- **A second drive needs a new folder:** go.sh refuses to start twice. Copy `first/`, new run name in `lay.cjs`, then `node lay.cjs <car>`.
-- **Never search the scratch drive with wildcards two folders deep:** it takes minutes. Named folders only.
+# E's carry (D993 whole handed on, 2026-12-30)
+- **The real car has driven twice in the game: 0.73 km, then 1.89 km. The third drive lies ready, not started:** `bash Z:/consonance/e-d993/third/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d993/third/work/STOP`. Driver branch `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`.
+- **Read it with one command** (go.sh runs it by itself): `node driver/real/real_drive.js Z:/consonance/e-d993/third/runs/E-54-third-drive`; the whole way with `real_record.js <run> 20`; beside the trial with `hands_road.js --run <run> ... --rows a,b`.
+- **Look first at:** rows 1634 to 1760 (place, asked speed, lean); whether each second row of the log is whole (lines up to 488 characters, 484 seen); rows 3210 to 3280 and 3840 to 3990, where the rough trial goes over.
+- **Line, up and speeds are one set.** Never move the line without making the other two: `Z:/consonance/a-d993/final.sh`.
+- **The run's clock starts at loading, not at the lights:** 13 s went by before the lights. Drive + 13 s must be well under limit_s.
+- **A new trial file named hands_*.lua goes into the car** unless TRIALS in build.js names it. Read the list of the car's files after every build.
+- **The skin in the grid row is drawn by chance.** It is no change of the order.
+- **Exit code 3221225477 is how every run ends that our app closes.** Not a fault.
+- **A new drive needs a new folder:** copy third/, new run name in lay.cjs, go.sh, restore_try.cjs, then lay, then restore_try on copies with that exact order.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
