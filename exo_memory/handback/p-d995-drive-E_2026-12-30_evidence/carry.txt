@@ -1,0 +1,9 @@
+# E's carry (D995 drive handed on, 2026-12-30)
+- **The real Mach 6 went round Thunderhead by itself (E-56): 160.0 s from a stand at 0.7, over the jump, his files the same.** Page: handback/p-d994-drive4-E.
+- **Before 0.8, bring the lip speed down:** it lands at 382 km/h and goes into the bend at 106 % of the full table; the jump needs 284.
+- **An order needs only the car:** `real_order.js <car> --out <queue>/<name>` (e-d995-drive 3bca34b). It says how many minutes the queue must stay open: put that in go.sh, 15 is too short for Hazen Loop.
+- **Look for the parked car before a new line is driven:** the new lines pass it at 2.3 m (Thunderhead) and 2.7 (Sakura). Under 4 m the order ends the drive before it.
+- **The patch drops a script's log after 1,000 lines, silently.** On a longer track, count the lines first with real_lap.js --log.
+- **The app writes to disk every 5 s:** a look at it off the game must last longer than that, or it seems to write nothing.
+- **loadK in the app's record is not newtons;** the load is in the driver's own lines (load0..3).
+- **Next for me:** packet_d995_whole, the cars for three tracks, when the other three are in.
