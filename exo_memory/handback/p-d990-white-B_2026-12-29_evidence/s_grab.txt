@@ -1,0 +1,11 @@
+17.9 the world stands, 2560,1440
+20.7    pulled on the one screen there is, from full size: let go, now 153 281 1569 1150 0 13164
+25.1    pulled on the one screen there is, from full size: let go, now 908 281 2324 1150 0 13164
+29.4    pulled on the one screen there is, from full size: let go, now 153 281 1569 1150 0 13164
+32.3    pulled on the one screen there is, as it is: let go, now 714 286 2130 1155 0 13164
+36.7    pulled on the one screen there is, from full size: let go, now 153 281 1569 1150 0 13164
+41.0    pulled on the one screen there is, from full size: let go, now 908 281 2324 1150 0 13164
+42.7 moves done, lost and back 0 times
+42.7    the program: 2026-12-29_172252Z the large store is on
+42.7    the browser: 0 lines of it: 
+42.7 THE EYE: 483 looks at the screen, the window's place white in 0 of them

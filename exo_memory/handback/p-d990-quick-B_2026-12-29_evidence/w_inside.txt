@@ -1,0 +1,47 @@
+   0.2 [1] shaders kept before it opens: 0 files, 0.0 MB
+  19.8 [1] the hub stands 19.6 s after the start
+  66.3 [1] the places: 10 of 59, 66 s after the start; none new for 0 s
+  67.6 [1] WAITS before the hub stood: 14.1 s, 1443 frames of 9.59 ms | shaders 152 (and 6 the blocking way), middle 930 ms, slowest 3788, one at least under way for 5.2 s, 140.4 s in sum | pictures 1493 MB in 26 frames, 0.2 s of them, other 51 MB, the calls 0.14 s
+  67.6 [1] WAITS from there to the first place begun: 16.9 s, 2705 frames of 6.26 ms | shaders 32 (and 1 the blocking way), middle 127 ms, slowest 1017, one at least under way for 7.6 s, 7.6 s in sum | pictures 59 MB in 9 frames, 0.1 s of them, other 78 MB, the calls 0.29 s
+  67.6 [1] WAITS protos: 2.8 s, 446 frames of 6.22 ms | shaders 16 (and 0 the blocking way), middle 159 ms, slowest 413, one at least under way for 2.5 s, 2.5 s in sum | pictures 11 MB in 5 frames, 0.0 s of them, other 13 MB, the calls 0.04 s
+  67.6 [1] WAITS solartower: 5.0 s, 789 frames of 6.35 ms | shaders 35 (and 0 the blocking way), middle 98 ms, slowest 675, one at least under way for 3.9 s, 3.9 s in sum | pictures 78 MB in 27 frames, 0.2 s of them, other 23 MB, the calls 0.09 s
+  67.6 [1] WAITS lines: 2.9 s, 470 frames of 6.14 ms | shaders 17 (and 0 the blocking way), middle 96 ms, slowest 144, one at least under way for 1.3 s, 1.3 s in sum | pictures 263 MB in 126 frames, 0.8 s of them, other 16 MB, the calls 0.09 s
+  67.6 [1] WAITS loop_bridge: 0.3 s, 36 frames of 7.44 ms | shaders 1 (and 0 the blocking way), middle 174 ms, slowest 174, one at least under way for 0.2 s, 0.2 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 1 MB, the calls 0.00 s
+  67.6 [1] WAITS lookout: 0.4 s, 66 frames of 6.43 ms | shaders 2 (and 0 the blocking way), middle 167 ms, slowest 167, one at least under way for 0.2 s, 0.2 s in sum | pictures 33 MB in 17 frames, 0.1 s of them, other 4 MB, the calls 0.02 s
+  67.6 [1] WAITS cinema: 3.3 s, 545 frames of 6.14 ms | shaders 6 (and 0 the blocking way), middle 122 ms, slowest 238, one at least under way for 0.8 s, 0.8 s in sum | pictures 22 MB in 3 frames, 0.0 s of them, other 20 MB, the calls 0.07 s
+  67.6 [1] WAITS rim_gap: 1.3 s, 207 frames of 6.12 ms | shaders 2 (and 0 the blocking way), middle 158 ms, slowest 158, one at least under way for 0.3 s, 0.3 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 6 MB, the calls 0.02 s
+  67.6 [1] WAITS round_terraces: 4.5 s, 735 frames of 6.14 ms | shaders 3 (and 0 the blocking way), middle 38 ms, slowest 709, one at least under way for 0.8 s, 0.8 s in sum | pictures 19 MB in 3 frames, 0.0 s of them, other 22 MB, the calls 0.06 s
+  67.6 [1] WAITS grandstand: 3.1 s, 500 frames of 6.24 ms | shaders 7 (and 0 the blocking way), middle 294 ms, slowest 321, one at least under way for 1.6 s, 1.6 s in sum | pictures 15 MB in 5 frames, 0.0 s of them, other 10 MB, the calls 0.03 s
+  67.6 [1] WAITS town_streets: 1.2 s, 206 frames of 6.07 ms | shaders 0 (and 0 the blocking way), middle 0 ms, slowest 0, one at least under way for 0.0 s, 0.0 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 5 MB, the calls 0.01 s
+  67.6 [1] WAITS in all, to the 10. place: 45.9 s, 7373 frames of 6.22 ms | shaders 124 (and 1 the blocking way), middle 109 ms, slowest 1017, one at least under way for 19.5 s, 19.5 s in sum | pictures 505 MB in 195 frames, 1.2 s of them, other 221 MB, the calls 0.79 s
+  67.6 [1] TENTH PLACE in 60.0 s after the page began, 45.9 s after the hub stood: 45.9 s, 7373 frames of 6.22 ms | shaders 124 (and 1 the blocking way), middle 109 ms, slowest 1017, one at least under way for 19.5 s, 19.5 s in sum | pictures 505 MB in 195 frames, 1.2 s of them, other 221 MB, the calls 0.79 s
+  67.6 [1] frames 7686 ; over 25 ms from start to end: 15
+  67.6 [1] PLACE protos: made from 31.0 s, in at 33.8 s; its longest steps: 51.4 ms at 31.3 s (making protos) | 37.5 ms at 33.9 s (making protos) | 20.7 ms at 31.2 s (making protos) | 18.2 ms at 33.8 s (making protos) | 17.3 ms at 31.3 s (making protos)
+  67.6 [1]   its close version, asked for at 60.7 s: in; 18.1 ms at 60.9 s (making motel) | 17 ms at 61.2 s (making motel) | 12.8 ms at 61.1 s (making motel)
+  67.6 [1] FAILED: {}
+  67.6 [1] shots that ran 3 ; page errors 0
+  70.9 [1] closed by its window ; shaders kept after it: 577 files, 36.6 MB
+  70.9 [2] shaders kept before it opens: 577 files, 36.6 MB
+  81.2 [2] the hub stands 10.2 s after the start
+ 105.5 [2] the places: 10 of 59, 35 s after the start; none new for 0 s
+ 106.8 [2] WAITS before the hub stood: 9.0 s, 637 frames of 13.96 ms | shaders 172 (and 6 the blocking way), middle 46 ms, slowest 441, one at least under way for 2.8 s, 14.8 s in sum | pictures 1520 MB in 27 frames, 0.4 s of them, other 65 MB, the calls 0.18 s
+ 106.8 [2] WAITS from there to the first place begun: 2.5 s, 401 frames of 6.24 ms | shaders 12 (and 1 the blocking way), middle 7 ms, slowest 13, one at least under way for 0.1 s, 0.1 s in sum | pictures 13 MB in 3 frames, 0.0 s of them, other 20 MB, the calls 0.04 s
+ 106.8 [2] WAITS protos: 2.1 s, 330 frames of 6.34 ms | shaders 22 (and 0 the blocking way), middle 6 ms, slowest 27, one at least under way for 0.2 s, 0.2 s in sum | pictures 11 MB in 18 frames, 0.1 s of them, other 10 MB, the calls 0.03 s
+ 106.8 [2] WAITS solartower: 3.0 s, 445 frames of 6.73 ms | shaders 31 (and 0 the blocking way), middle 5 ms, slowest 14, one at least under way for 0.2 s, 0.2 s in sum | pictures 52 MB in 25 frames, 0.2 s of them, other 14 MB, the calls 0.06 s
+ 106.8 [2] WAITS lines: 3.5 s, 547 frames of 6.33 ms | shaders 16 (and 0 the blocking way), middle 7 ms, slowest 13, one at least under way for 0.1 s, 0.1 s in sum | pictures 272 MB in 127 frames, 0.8 s of them, other 19 MB, the calls 0.12 s
+ 106.8 [2] WAITS loop_bridge: 0.2 s, 33 frames of 6.12 ms | shaders 1 (and 0 the blocking way), middle 9 ms, slowest 9, one at least under way for 0.0 s, 0.0 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 1 MB, the calls 0.00 s
+ 106.8 [2] WAITS lookout: 0.3 s, 43 frames of 6.20 ms | shaders 2 (and 0 the blocking way), middle 5 ms, slowest 5, one at least under way for 0.0 s, 0.0 s in sum | pictures 31 MB in 16 frames, 0.1 s of them, other 2 MB, the calls 0.01 s
+ 106.8 [2] WAITS cinema: 1.1 s, 173 frames of 6.24 ms | shaders 6 (and 0 the blocking way), middle 8 ms, slowest 12, one at least under way for 0.0 s, 0.0 s in sum | pictures 3 MB in 1 frames, 0.0 s of them, other 5 MB, the calls 0.02 s
+ 106.8 [2] WAITS rim_gap: 0.2 s, 36 frames of 6.42 ms | shaders 2 (and 0 the blocking way), middle 5 ms, slowest 5, one at least under way for 0.0 s, 0.0 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 1 MB, the calls 0.00 s
+ 106.8 [2] WAITS nuclear: 4.4 s, 720 frames of 6.17 ms | shaders 20 (and 0 the blocking way), middle 132 ms, slowest 670, one at least under way for 3.4 s, 3.4 s in sum | pictures 22 MB in 1 frames, 0.0 s of them, other 21 MB, the calls 0.07 s
+ 106.8 [2] WAITS round_terraces: 1.0 s, 155 frames of 6.60 ms | shaders 3 (and 0 the blocking way), middle 7 ms, slowest 18, one at least under way for 0.0 s, 0.0 s in sum | pictures 11 MB in 3 frames, 0.0 s of them, other 7 MB, the calls 0.02 s
+ 106.8 [2] WAITS gaswest: 1.1 s, 181 frames of 6.13 ms | shaders 1 (and 0 the blocking way), middle 145 ms, slowest 145, one at least under way for 0.1 s, 0.1 s in sum | pictures 0 MB in 0 frames, 0.0 s of them, other 6 MB, the calls 0.02 s
+ 106.8 [2] WAITS in all, to the 10. place: 23.6 s, 3747 frames of 6.30 ms | shaders 119 (and 1 the blocking way), middle 7 ms, slowest 740, one at least under way for 4.9 s, 4.9 s in sum | pictures 420 MB in 195 frames, 1.2 s of them, other 131 MB, the calls 0.46 s
+ 106.8 [2] TENTH PLACE in 32.6 s after the page began, 23.6 s after the hub stood: 23.6 s, 3747 frames of 6.30 ms | shaders 119 (and 1 the blocking way), middle 7 ms, slowest 740, one at least under way for 4.9 s, 4.9 s in sum | pictures 420 MB in 195 frames, 1.2 s of them, other 131 MB, the calls 0.46 s
+ 106.8 [2] frames 4073 ; over 25 ms from start to end: 8
+ 106.8 [2] PLACE protos: made from 11.5 s, in at 13.6 s; its longest steps: 23.3 ms at 11.8 s (making protos) | 20.9 ms at 12 s (making protos) | 19.5 ms at 11.8 s (making protos) | 19.1 ms at 11.9 s (making protos) | 19 ms at 12 s (making protos)
+ 106.8 [2]   its close version, asked for at 33.3 s: in; 14.2 ms at 33.4 s (making solarfarm)
+ 106.8 [2] FAILED: {}
+ 106.8 [2] shots that ran 0 ; page errors 0
+ 110.1 [2] closed by its window ; shaders kept after it: 670 files, 39.0 MB
+ 110.1 page errors 0 ; the own data folder unchanged: true

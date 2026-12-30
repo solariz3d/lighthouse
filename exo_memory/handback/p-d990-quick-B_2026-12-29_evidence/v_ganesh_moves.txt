@@ -1,0 +1,5 @@
+4.6    page: loaded anew
+16.6 the world stands, 2560,1440
+46.5 moves done, lost and back 0 times
+46.5    the program: 2026-12-29_174734Z the large store is on
+46.5    the browser: 0 lines of it: 

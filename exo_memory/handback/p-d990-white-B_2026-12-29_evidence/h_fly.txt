@@ -1,0 +1,22 @@
+5.5    page: loaded anew
+23.9 the world stands, 2560,1440
+28.1    he stands: {"foot":null,"fly":{"eye":[-16.542076795258556,3.7169921312174456,61.73587106261127],"target":[-16.284411991367584,3.6226554854784667,60.774252923167886]}}
+28.6    page: THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+Message: A valid external Instance reference no longer exists.
+Reason: unknown
+28.6    page: the hub's graphics device was lost: unknown, A valid external Instance reference no longer exists.
+28.8 LOST at move 1
+29.8    no picture lost_1: Protocol error (Page.captureScreenshot): Session closed. Most likely the page has been closed.
+29.8    1 s after: null
+29.8    the program or its page went
+30.2    a page is there
+30.6    page: loaded anew
+37.7    page: the hub is back, 9.1 s after its device was lost
+38.5 BACK after 9.8 s: {"world":true,"covered":false,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"{\"foot\":null,\"fly\":{\"eye\":[-16.542076795258556,3.7169921312174456,61.73587106261127],\"target\":[-16.284411991367584,3.6226554854784667,60.774252923167886]}}","tab":"drive","card":true}
+38.6 moves done, lost and back 1 times
+38.6    hub's log: {"what":"device lost","time":"2026-12-29T17:13:13.751Z","at":22.8,"reason":"unknown","message":"A valid external Instance reference no longer exists.","size":[1400,816],"ratio":1,"window":[1400,860],"screen":[2560,1440],"front":true,"hidden":false,"shown":true,"open":true,"step":"first frame","sizes":2,"sized":0.3,"backend":"webgpu"}
+38.6    hub's log: {"time":"2026-12-29T17:13:14.272Z","what":"hub begins again","why":"the browser has no graphics card any more","ms":521,"over":null}
+38.6    hub's log: {"time":"2026-12-29T17:13:22.840Z","what":"hub back","s":9.1,"how":"the program began again"}
+38.6    the program: 2026-12-29_171247Z the large store is on
+38.6    the program: 2026-12-29_171314Z the browser lost the graphics card while the hub stood; started again, try 1 of 2, with the large store
+38.6    the browser: 1 lines of it: [5612:16276:1229/111322.839:INFO:CONSOLE:463] "the hub is back, 9.1 s after its device was lost", source: http://tauri.localhost/app/home/page.js (463)

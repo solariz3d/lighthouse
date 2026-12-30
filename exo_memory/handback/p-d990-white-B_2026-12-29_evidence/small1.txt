@@ -1,0 +1,5 @@
+3.9    page: loaded anew
+17.7 the world stands, 2560,1440
+72.3 moves done, lost and back 0 times
+72.3    the program: 2026-12-29_165313Z the last start with the large store did not reach the hub; this one goes without it (misses 1, faults 0)
+72.4    the browser: 0 lines of it: 

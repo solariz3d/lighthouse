@@ -1,0 +1,31 @@
+18.7 the world stands, 2560,1440
+18.7    the drawing process made to fall
+20.5    page: THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+Message: A valid external Instance reference no longer exists.
+Reason: unknown
+20.5    page: the hub's graphics device was lost: unknown, A valid external Instance reference no longer exists.
+20.6 LOST at move 1
+22.5    1 s after: {"world":false,"covered":true,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"{\"foot\":null,\"fly\":null}","tab":"drive","card":true}
+31.0    page: the hub is back, 10.5 s after its device was lost
+31.8 BACK after 11.2 s: {"world":true,"covered":false,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"{\"foot\":null,\"fly\":null}","tab":"drive","card":true}
+31.8    the drawing process made to fall
+32.6    page: THREE.THREE.WebGPURenderer: WebGPU Device Lost:
+Message: A valid external Instance reference no longer exists.
+Reason: unknown
+32.6    page: the hub's graphics device was lost: unknown, A valid external Instance reference no longer exists.
+32.6 LOST at move 2
+33.7    1 s after: {"world":false,"covered":true,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"","tab":"drive","card":false}
+35.1    the program or its page went
+35.8    a page is there
+36.1    page: loaded anew
+46.4    page: the hub is back, 13.8 s after its device was lost
+47.1 BACK after 14.5 s: {"world":true,"covered":false,"over":"","opening":false,"told":"","size":[2560,1440],"said":"","shown":true,"stood":"{\"foot\":null,\"fly\":null}","tab":"drive","card":true}
+47.2 moves done, lost and back 2 times
+47.2    hub's log: {"what":"device lost","time":"2026-12-29T17:16:17.430Z","at":14.6,"reason":"unknown","message":"A valid external Instance reference no longer exists.","size":[2560,1396],"ratio":1,"window":[2560,1440],"screen":[2560,1440],"front":true,"hidden":false,"shown":true,"open":true,"step":"first frame","sizes":1,"sized":2.6,"backend":"webgpu"}
+47.2    hub's log: {"what":"hub back","time":"2026-12-29T17:16:27.953Z","s":10.5,"tries":1}
+47.2    hub's log: {"what":"device lost","time":"2026-12-29T17:16:29.537Z","at":11.7,"reason":"unknown","message":"A valid external Instance reference no longer exists.","size":[2560,1396],"ratio":1,"window":[2560,1440],"screen":[2560,1440],"front":true,"hidden":false,"shown":true,"open":true,"step":"first frame","sizes":1,"sized":2.1,"backend":"webgpu"}
+47.2    hub's log: {"time":"2026-12-29T17:16:32.043Z","what":"hub begins again","why":"the browser has no graphics card any more","ms":2506,"over":null}
+47.2    hub's log: {"time":"2026-12-29T17:16:43.369Z","what":"hub back","s":13.8,"how":"the program began again"}
+47.2    the program: 2026-12-29_171557Z the large store is on
+47.2    the program: 2026-12-29_171632Z the browser lost the graphics card while the hub stood; started again, try 1 of 2, with the large store
+47.2    the browser: 1 lines of it: [18860:5032:1229/111643.370:INFO:CONSOLE:463] "the hub is back, 13.8 s after its device was lost", source: http://tauri.localhost/app/home/page.js (463)

@@ -1,0 +1,10 @@
+4.9    the program or its page went
+5.7    a page is there
+6.4    page: loaded anew
+18.7 the world stands, 2560,1440
+21.9    page: graphics: pressed Extend
+23.5    he stands: {"foot":null,"fly":null}
+31.5 moves done, lost and back 0 times
+31.5    the program: 2026-12-29_171326Z the large store is on
+31.5    the program: 2026-12-29_171330Z the browser came up without the graphics card; started again, try 1 of 2, with the large store
+31.5    the browser: 0 lines of it: 

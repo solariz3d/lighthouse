@@ -1,0 +1,9 @@
+4.0    page: loaded anew
+4.6    page: the world did not start: Cannot read properties of null (reading 'getSupportedExtensions')
+4.6    page: the world did not load, so the Drive page keeps its placeholder: Cannot read properties of null (reading 'getSupportedExtensions')
+5.1    page: the hub's graphics device was lost: destroyed, Device was destroyed.
+5.1    page: the world did not load, so the Drive page keeps its placeholder: the graphics device was lost
+33.7 the world never stood
+33.7    hub's log: {"what":"device lost","time":"2026-12-29T16:52:26.565Z","at":0.1,"reason":"destroyed","message":"Device was destroyed.","size":null,"ratio":null,"window":[2560,1440],"screen":[2560,1440],"front":true,"hidden":false,"shown":true,"open":false,"step":"renderer.init","sizes":0,"sized":null,"backend":"webgpu"}
+33.7    the program: 2026-12-29_165222Z the large store is on
+33.7    the browser: 2 lines of it: [9824:2752:1229/105226.564:INFO:CONSOLE:215] "the hub's graphics device was lost: destroyed, Device was destroyed.", source: http://tauri.localhost/app/home/world/world.js (215) | [9824:2752:1229/105226.565:INFO:CONSOLE:241] "the world did not load, so the Drive page keeps its placeholder: the graphics device was lost", source: http://tauri.localhost/app/home/page.js (241)
