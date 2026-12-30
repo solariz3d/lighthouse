@@ -31,7 +31,7 @@ HIS, 12:29: "and then you can see my telemetry and stablizers, jumpjack power an
 ## Where the two part, for you to weigh
 1. **Ours comes down 27 to 29 m past the edge, he -2 to 23** (`p-l417-body-A`, 5). His word is the top of the slope. The least hold allowed (0.49, `shown`) is the likely reason; his own clean ones are 0.49 to 0.62.
 2. **Does our override in the air come out as short taps like his, or one long press?** Lay ours beside the table.
-3. **Nothing of ours chooses the stabilizer.** It flies with what the car has, -4 here. For a new track that is half of his way. Not this lap: say only whether an AI car's can be set at all, and what the flight sum says for -5 to 0 at one lip. It goes on the inquiry's list, for Sakura and Hazen Loop.
+3. **(Answered 12:36: -3 on every track, `change_d994_stabilizer_minus3_C_2026-12-30.md`.)** Nothing of ours chooses the stabilizer. It flies with what the car has, -4 here. For a new track that is half of his way. Not this lap: say only whether an AI car's can be set at all, and what the flight sum says for -5 to 0 at one lip. It goes on the inquiry's list, for Sakura and Hazen Loop.
 4. The hair of steering for a landing into a bend: not built, not now; same list.
 **Wrong if** any of his times is written in as a number for this jump: they are what a right answer should look like.
 SOURCES: C:/consonance-scratch/lib-s125/hisjumps.cjs · exo_memory/briefs/t180_export_ai_line.md · exo_memory/handback/p-d987-jump-O_2026-12-27.md · exo_memory/handback/p-l417-body-A_2026-12-30.md

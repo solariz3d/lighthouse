@@ -115,3 +115,6 @@ HIS: "ideally we should be able to do 12+ technically as many AI as we want on t
 - **Each car minds the few near it, four at most** (`plan_driver_line_among_others_2026-12-28.md`, "How", 8), so twelve do not cost twelve times twelve.
 - **Places:** Thunderhead has 48 on its grid. Centrifuge and Hazen Loop have 12, and his own car takes one, so 11 of ours fit there (`p-l416-game-E_2026-12-30.md`, "The grid").
 - If twelve real ones are too heavy: some real, the rest the made-up car (his 12:12 thought). Decided by the figures, and by him.
+
+## 12:36, his rule for every jump
+HIS: "do like -3 stabilizer universally, then all jumps can be landed by modulating the power and timing of the release of the jump jacks, then the pitch is caught on the other side by the turbine override". **The car flies at -3 on every track;** nothing chooses a stabilizer. Whole, with the sum: `loop/change_d994_stabilizer_minus3_C_2026-12-30.md`.
