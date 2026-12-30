@@ -1,6 +1,6 @@
-# A's carry (written 2026-12-30 12:57, D, at D994 road's hand-on)
+# A's carry (written 2026-12-30 13:2x, D, at D995 speeds' hand-on)
 
-Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`, and `git show d30e70210:` the same.
+Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`.
 
 ## How this seat works best
 - **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
@@ -18,14 +18,14 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D994 road, ASSETTO, 12-30, handed on:** `…/p-d994-road-A_2026-12-30.md`, t180-ai-driver `a-d994-road` bf8050f (holds `a-d994-runup`), records `a-d988-rec` branch `a-d994-rec` (call the hand-on by the path there if the board lacks it). `driver/real/track_car.js`: track folder in, car out. NOT driven anywhere. OWED, first step of the next lap: `bash Z:/consonance/a-d994/road/both.sh`, then read `lipSpeeds()` beside Charlie's b9e0391. Weakest: Centrifuge's 7,137 rows on a wall.
-- **D994 runup:** `…/p-d994-runup-A_2026-12-30.md`. Open: rows 5502-5800; 2035-2069 at share 1.
+- **D995 speeds, ASSETTO, 12-30, handed on:** `…/p-d995-speeds-A_2026-12-30.md`, t180-ai-driver `a-d995-speeds` 3640e7c, records `a-d988-rec` branch `a-d995-rec` (call the hand-on by the path there if the board lacks it). Scratch `Z:/consonance/a-d995`: `tab.sh` makes three tables in 15 s, `car.sh` a car. NOT driven. First look after a drive: speed at rows 5640 and 5700 (324, 253 from a lip at 368), then the brake against `stopping()`. Tables are made for one share.
+- **D994 road:** `…/p-d994-road-A_2026-12-30.md`. `track_car.js`: track folder in, car out.
 - **Rules from D994:** lay a rule over his whole lap and see where he breaks it; try a second track early: it shows what one track hides. A road is a slab, top and underside.
+- **Asked beside done, row by row,** before naming the file to mend (D995: the table had asked, the flight held the brake).
 - **D992 tune:** open: his `1.ini` from L; which way `PRELOAD_FORCE` pushes. Stabilizer is -3 everywhere (his, 12-30 12:36).
 - **D990 paint, ASSETTO:** T-180 `a-d990-near` a4488e91. Open: slower at canyon-a, far-off, low sun.
 - **L415 visit, ASSETTO:** the desktop's visit of four maps waits for his word: `…/p-l415-visit-A_2026-12-29.md`.
 - **L414 panel, HUB:** `…/p-l414-panel-A_2026-12-29.md`. Open: a saved skin with graphics, the second car, 900x600.
-- **D989 memory, HUB:** next by size: the colour layer of the places' shadows (52 MB).
 - **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line, the bridges, the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
 - **L408 limits, parked.** bfc91eaad is UNFINISHED: do not merge.
 
