@@ -1,27 +1,34 @@
-# Handoff, L to D, 2026-12-30 (librarian, 06:4x; L is off by 08:00)
+# Handoff, L to D, 2026-12-30 (librarian; written whole at 07:3x, after both landings; L is off by 08:00)
 
 ## In one line
-Our race driver landed (L416): up to four cars from the grid, seeing each other, passing on the brakes without the false speed. It is parked as the dedicated opponent, and **the next build is our driver in his real Mach 6, at his go.**
+Our race driver landed and is parked as the opponent (L416, tag `race-driver-1`). The parts for our driver in his real Mach 6 landed too (L417), **no lap driven with them. The desktop begins with one question: do an AI car's wheels turn.**
+
+## Read back by me at 07:26, from origin and the private page
+- Lighthouse main 54c1fd46a, and this page after it. All six `*l417*rec` branches are in it.
+- Driver: main 2a1e4bb, unmoved; `l417-real` 98f53f4; `c-l417-slot` 421459e, beside it; `a-`, `b-`, `c-`, `e-l417-real`.
+- Private page `l-to-d-private-2026-12-30`: six archives, their sums the same as on L.
 
 ## D must apply, in this order
-1. Both repositories up to date: lighthouse main (at or after 1894d2954), driver main 2a1e4bb.
+1. Both repositories up to date: lighthouse main (at or after 54c1fd46a), driver main 2a1e4bb.
 2. **The recorder, BEFORE he drives:** `loop/d_must_apply_2026-12-30.md`. He may drive the new Mach 6 there for telemetry.
-3. **The private page** `l-to-d-private-2026-12-30`, four archives and their sums: the commands and what each holds are in `handback/p-l416-landing-R_2026-12-30.md` §1, 2. His 27 files of tonight's lap (101.218 s, Classic, not his best by his word) are in `lib-s125/his_1230`, in the readers' archive.
+3. **The private page** `l-to-d-private-2026-12-30`, six archives and their sums (two new, of L417: `handback/p-l417-landing-R_2026-12-30.md` §2): the commands and what each holds are in `handback/p-l416-landing-R_2026-12-30.md` §1, 2. His 27 files of tonight's lap (101.218 s, Classic, not his best by his word) are in `lib-s125/his_1230`, in the readers' archive.
 4. **The second "Mach 6" in his Content Manager is ours** (HIS, 04:4x: "for some reason it duplicated the whole car"). `content/cars/o_d987_t180_jump/ui/ui_car.json`: on L its name is now "ZZ AI test car (not for driving)". Do the same on D if the car is there; keep the old file. It stays while the Hazen Loop replay needs it; ask him once whether it may go.
 5. Anything that opens the game: tell him first.
 6. **Python, his word (01:23 and 06:46): a plain `python` must work in every seat.** Look: `python --version` in Git Bash and in PowerShell. If it says "Python was not found", the Store's shortcut is in front: remove `python.exe` and `python3.exe` (0 bytes each) from `%LOCALAPPDATA%\Microsoft\WindowsApps`, install 3.12 with winget (`Python.Python.3.12`) if there is none, and copy its `python.exe` to `python3.exe` beside it. Done on L 06:4x.
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
-**FIRST (his, 07:12): the real car driven as an AI car, not the player's. The desktop begins with whether an AI car's wheels can be turned: `loop/change_the_ai_slot_first_2026-12-30.md`. It holds over the hand-backs' next steps.**
-Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands (07:20; HIS, 07:19: "no more work on L after what is in motion lands, we are nearing 8am"):**
-- **Built, handed on, landing now:** hands (Bravo), feet (Charlie), air and speeds (Alpha), the seam and the probe (Echo), joined as branch `l417-real` of the driver's repository; the driver's main stays at 2a1e4bb. Read the four `handback/p-l417-*_2026-12-30.md`.
-- **Driven in the game: the probe only** (07:08 to 07:10, player's seat). Stick, gas, brake and first gear answer; jacks, corner pedal and override in part; no gear change was asked for. His files the same.
-- **Last piece on L:** Charlie's standing test, does an AI car's wheels turn (`loop/packet_l417_slot_2026-12-30.md`), branch `c-l417-slot`, stops at 07:40 as it stands. **Its run is the desktop's first job;** he is told before the game opens.
-- **To ask him:** may the copy run on his tune (stabilizer -4; the probe ran on the standard setup, 6)?
-- The scripts behind this morning's figures of his lap (`arc.py`, `smooth.py`, `bank_slide.py`, `hands_try.json`) are in `l417-real/his_lap_measured`; on D the three `.py` go back into `lib-s125`, the `.json` into `C:/consonance-scratch/b-l417-out`.
-`loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
+HIS, 07:12: "i dont want it to drive the players literal car, but as an AI driving the real car, not as the players car, unless we are just doing that for the sake of testing". `loop/change_the_ai_slot_first_2026-12-30.md` holds over the map (`loop/map_driver_in_the_real_car_2026-12-30.md`) and over the builders' own next steps.
 
-**The hands' next round, after the first lap at 0.7:** one angle held through the arc (HIS, 06:59): `loop/one_angle_held_in_an_arc_2026-12-30.md`.
+1. **Do an AI car's wheels turn?** Charlie's standing test, built, never in the game: three cars on the grid, a minute and a half, nobody drives. The five commands: `handback/p-l417-slot-C_2026-12-30.md`; the two blanks to fill in: `handback/p-l417-landing-R_2026-12-30.md` §2.1. Tell him before the game opens. **A no counts only where the control car moved.** Charlie's page also says what each no leaves.
+2. **If yes: our driver in that AI car.** Hands, feet, air and speeds as they are; a new seam; the hands' `ANSWER` measured again there; the missing spring preload needs its own answer. If only the front turns, that is not his car: his to decide.
+3. **The player's seat is a test bench only:** Echo's newer probe, straight and stop, a lap at share 0.7, when one of them answers something sooner.
+4. **If nothing turns them:** tell him so. The parked driver stays the opponent and is finished by his list below, its engine first: it pulls about 1.5 times his car's.
+
+**What the one run on L said** (Echo's probe, 07:08, player's seat): stick, gas, brake and first gear answer; jacks, corner pedal and override in part; no gear change was asked for. His files the same after it.
+**To ask him:** may a copy of the car run on his own tune (stabilizer -4)? The probe ran on the standard setup, 6.
+**The scripts of this morning's figures** (`arc.py`, `smooth.py`, `bank_slide.py`, `hands_try.json`): in `t180-his-lap-measured-l417.tar.zst`; the three `.py` go into `lib-s125`, the `.json` into `C:/consonance-scratch/b-l417-out`.
+
+**The hands' next round, after the first lap:** the angle found at turn-in, held, more of it on the flat and less on a bank, the line one arc (HIS, 06:59 to 07:07): `loop/one_angle_held_in_an_arc_2026-12-30.md`.
 
 ## Parked, his list for when it is taken up again (first thing first)
 **All he asked of it, row by row, in or not in: `loop/parked_driver_his_list_2026-12-30.md`. Open that first.** (The shut door is in no file yet; m17 below is the late cut only.)
@@ -30,7 +37,7 @@ Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **
 3. Cars 2 and 3 rub off the grid; the third line's repeat (its answer today: cannot tell); a second track.
 
 ## His design of tonight, to be read before any of it is planned
-- The levels as a funnel, one brain for all, the scared braking a fault at every level: `loop/plan_driver_difficulty_2026-12-28.md`, the parts of 12-30.
+- The levels as a funnel, one brain for all, the scared braking a fault at every level; the lower ones turn in too soon or too late, which costs something else on a bank (07:04, 07:05): `loop/plan_driver_difficulty_2026-12-28.md`, the parts of 12-30.
 - Carfu, a second setting apart from the level: Clean, Aggressive, Dirty (the villain wants to win first, you second): `loop/idea_carfu_driver_2026-12-30.md`. An idea, no GO.
 
 ## L itself
