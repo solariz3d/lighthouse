@@ -1,3 +1,14 @@
+# E's carry (L417 seam handed on, 2026-12-30)
+- **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
+- **Seen in the game (E-46):** stick, gas, brake, first gear. Nose 3.7 rad/s for a full stick at 62 km/h, 5.3 at 122, 0.1 s late; path 0.20 and 0.33 s behind the nose. 200 km/h NOT seen: the steps carried it 2 m aside.
+- **A car braked to a stand sleeps:** rods out 1.2 m, burner on, and no wheel's load changed. Try pushes on a rolling car. Read the car's body, never only the thing you pressed.
+- **A jack loads while held, fires when let go** (2 s for the whole).
+- **The copy stands on the STANDARD setup:** stabilizer 6, his lap was at -4. Whether his tune may be used is his to say.
+- **A part that does not fit is red in 5 s outside the game:** `real_check.js --car <car> --track <id>`.
+- **Print which commit each part came from** at every build: mine was one commit old within a minute, Bravo saw it.
+- **First next:** the newer probe (rolls, smaller steps, two gears), never in the game yet; then the whole car, straight and stop.
+- **The old queue has an open order (E-4):** a queue of one's own for one run.
+
 # E's carry (L416 pass handed on, 2026-12-30)
 - **THE CAR IS NOT 2 x 3 M.** The driver takes its size from colliders.ini, which is the underside only. Bodies touched at 2.4 to 3.5 m between the middles, 2.9 when level: reckon about 2.9 x 5. Every "there is room for two" was a metre too kind, in every version. FIRST thing next: the real size (t180_see.lua halfWidth/halfLength, BODY and SPACE_M in t180_choose.lua), then the outside races again, then the game.
 - **Then take the scared braking out, not before.** `e-l416-pass-next` dbf1735 has the mend (a pass is given up only for a touch within one second). With the wrong size it put a car off the road and two more after it (E-42, lap 2, 8.2 to 8.35 km: the road narrows, the passer slides over while still beside the other).
@@ -34,15 +45,3 @@
 - **The patch asks "Did Assetto Corsa just crash?"** when a game starts under half a minute after one of ours, and waits for a click. Its switch is off during a run (`cfg/extension/general.ini`, put back).
 - **Second track laid, not run:** order `E-4-second-track-grid`, on hold; "never before the races". Take `"hold": true` out when they are done. Its line is in `C:/consonance-scratch/e-l416-lines/out`, made by `roadline.js`; the road reader is not in the builder's main any more: `git show d26ef854:tools/read_track.cjs`.
 - **No tests at "check it":** a hook refuses them; `BUG="<what was seen>"` for a fault met.
-
-# E's carry (D990 whole handed on, 2026-12-29)
-- **The whole map in the game, today / our own script / the patch's streaming:** hub 10.24 / 4.47 / 5.29 GB of the card; most at any stop 10.40 / 4.74 / 7.50. Canyon 266 / 259 / 555 frames. Ours is the only one under 5 while driving.
-- **Ours has wrong paint in small things** (hub's light strips brown, floor circles gone, shade roofs at nuclear, holes in a shadow), from its first run, on today's map too. Alpha mends it: `packet_d990_paint`. Nothing goes into his map before that is seen.
-- **Look for wrong paint, not only for holes.** Crop the full-size pictures, three side by side; a shrunken pair hid it from three of us, twice.
-- **A cure that is twice as quick: look at its picture first.** `model` was 503 frames because the land was not drawn.
-- **A setting tried inside one opening can stay behind** (`back` changed the shared paint): put the one that changes paint LAST, or give it its own opening.
-- **What is in his game is `G:/t180-land-trial/t180b_land_a`** (same bytes): 3,711 MB packed. `b-d989/map` is an OLDER build with shared pictures.
-- **Lay a trial:** `_evidence/lay.sh`, `swift.sh`, `pack.sh` (pack it as his is, or loading times are not comparable); lists `visit.mjs`, `lists.mjs`; two halves in one sitting, 28 minutes for 8 openings.
-- **Git Bash turns `/E` into a drive path** (robocopy copied nothing, and a pipe to tail gave exit 0): `cp -r`, and `set -o pipefail`. `python` here is only the shop's stand-in: use node.
-- **Wants a second look:** the fall from far-off into the canyon differs at its last place in all three maps, today's too.
-- **Trial worlds on G:** `t180b_new` (Charlie's map), `t180b_new_swift` (ours), `t180b_new_patch`; `t180b_new_script`, `t180b_e2_all`, `t180b_e3_seat` may go.
