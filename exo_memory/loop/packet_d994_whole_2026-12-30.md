@@ -17,7 +17,7 @@ READ FIRST:
 
 ## What must come out
 1. **One branch,** `e-d994-whole`: your log with `a-d994-runup`, `c-d994-jump` and `b-d994-hands` merged in. What misses its part is taken out and named. Alpha's `a-d994-road` is not in it.
-2. **The car,** built from it with Alpha's table, and driven outside the game round the whole lap at share 0.7, jump and all: where it goes over an edge, if it does.
+2. **The car,** built from it with Alpha's table, and driven outside the game round the whole lap at share 0.7, jump and all: where it goes over an edge, if it does. **Its stabilizer is pinned at -3, not -4** (his word of 12:36, any track; `exo_memory/loop/change_d994_stabilizer_minus3_C_2026-12-30.md`): only our copy, his own car and tune are not touched. The trial and the flight are tried with the same -3 the car has.
 3. **Two drives laid ready and NOT started,** each with its own command and stop file:
    - the whole one: from row 10 over the jump, round, and over the start;
    - the short one: from after the landing round over the start, for the case that the jump throws it.
