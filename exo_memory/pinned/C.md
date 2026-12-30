@@ -1,15 +1,17 @@
-# C's carry, 2026-12-30, on L (rewritten whole: git has the older one)
+# C's carry, 2026-12-30, on D (rewritten whole: git has the older one)
 
 **How to work here**
-- Heavy runs: only through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. On 12-28 four of mine past the line choked his laptop. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
-- Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing. Write it as `--status >/dev/null && <run>`: on 12-29 I printed it and ran on, inside Echo's timing.
+- Heavy runs: only through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
+- Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing. Write it as `--status >/dev/null && <run>`.
 - The app stops waiting background runs when memory is short: write scripts that take up where they stopped.
-- A wrapper must hand back the exit code. Remove the old output before a run that should write it: three times on 12-30 I read a stale one as new.
+- A wrapper must hand back the exit code. Remove the old output before a run that should write it.
 - Edit CRLF files by a node script that counts its matches. A syntax check does not see a name never imported.
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L417 `slot`** (`handback/p-l417-slot-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-slot` 03eb8cc in `C:/consonance-scratch/c-l416`, records `c-l417-slot-rec`: `driver/slot/`, a standing test: do an AI car's wheels turn (camber, toe items, plain steer), the player's car as the control. His word 07:12: the real car as an AI car, not the player's. Never run in the game. NEXT: the desktop runs it, first of all.
+**Newest: D992 `wheels`** (`handback/p-d992-wheels-C_2026-12-30.md`), ASSETTO, driver repository `c-d992-wheels` 24176a5 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d992-rec`): `driver/real/wheels_car.js`, `t180_wheels.lua`: four wheels of the real car as an AI car, to 40 degrees. Not in the game yet: read the `WHEELS` lines of the first drive, the front first. NEXT: Echo joins.
+
+**Before it: D991 `slot`** (`handback/p-d991-slot-C_2026-12-30.md`, parts six, seven): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run. Steam open first.
 
 **Before it: L417 `feet`** (`handback/p-l417-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-real` 0d221fb in `C:/consonance-scratch/c-l416`, records `c-l405-rec` (branch `c-l417-rec`): `driver/real/t180_feet.lua`, bench `feet_bench.js` (two seconds, needs his recording and the car's data folder, both in the archives of `l-to-d-private-2026-12-30`). Tried against his lap, never in the game. Settings at the top of the file. NEXT: the first drive, on D, at a share of 0.7.
 
