@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D997 `way`** (`handback/p-d997-way-C_2026-12-30.md`), ASSETTO, driver repository `c-d997-way` 38699dd in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d997-rec`): `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Not driven. Read first: Centrifuge rows 29789 to 29819. Still open: one smooth arc. The lock allows a "check it" piece two runs, a third only with `--bug`. NEXT: Echo joins.
+**Newest: D998 `hump`** (`handback/p-d998-hump-C_2026-12-30.md`), ASSETTO, driver repository `c-d998-hump` c567930 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d998-rec`): after a hump the car hops on its springs, 0.32 s a hop, until the bend presses harder; 210 to 250 km/h hops half as long as 166. Feet: no brake or gear change on light wheels. Not driven. Tools in `Z:/consonance/c-d998`: `cache.js`, `ring.js`, `feet_try.js` (raw road, real feet, 5 s). NEXT: Echo joins.
+
+**D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Its wide places are where the body touches the road (Echo). Still open: one smooth arc. The lock allows a "check it" piece two runs, a third only with `--bug`. NEXT: Echo joins.
 
 **D996 `feet`** (`p-d996-feet-C`), 5180a3a: hold planned from the measured push; driven, all jumps landed. Jump tools: `Z:/consonance/c-d997` `data.js`, `climb.js`, `start.js`.
 
@@ -17,9 +19,7 @@
 
 **D994 `jump`** (`p-d994-jump-C`), 06cc3fb: flown once in the game, 0.55 s at 368 km/h, foreseen 18.9 m, came 18.6.
 
-**D993 `gears`** (`p-d993-gears-C`), `c-d993-gears` 8e1c339: a change is left alone in neutral.
-
-**Before it: D992 `wheels`** (`p-d992-wheels-C`), driver branch `c-d992-wheels` 24176a5: `wheels_car.js`, `t180_wheels.lua`, four wheels to 40 degrees; fast enough in the second drive.
+**D992 wheels, D993 gears:** in their hand-backs.
 
 **D991 `slot`** (`p-d991-slot-C`): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run.
 
