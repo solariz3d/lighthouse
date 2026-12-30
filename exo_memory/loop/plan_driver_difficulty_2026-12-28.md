@@ -61,3 +61,17 @@ Needed from him, at step 3: laps in the new car. Every lap of his that we measur
 **Wrong if** he can tell the levels apart only by the clock; or easy falls off a road that fast holds; or speed racer beats him with a frame the check flags; or the perfect lap on a new track is slower than a lap he then drives there.
 
 Outside, read tonight: [Pure's AI, Jimenez](https://www.gamedeveloper.com/design/the-pure-advantage-advanced-racing-game-ai) · [iRacing Adaptive AI](https://www.iracing.com/2025-season-2-new-feature-adaptive-ai/) · [iRacing rosters, the skill range](https://www.iracing.com/ai-rosters/). Not found: a study of what players enjoy, or how Sophy's levels are made (forum talk only).
+
+## Added 12-30 05:4x: how the top differs from the bottom in traffic
+HIS, 05:35, watching the races: "i realized as well, the fastest AI difficulty and how they drive, is drastically different than the novice to ameteur ones. The fastest of the fastest drivers are basically always finding the same line, and the only deviation off of it (the highest banked line), is when overtaking around it some how in intelligent spots where the banking might not be the fastest or to cut of the car its passing, not to brake check it, but to find the gap and pass it"
+
+- **So a level is also how a car leaves its line, not only how much grip it uses.** It goes with points 3 and 4 above and changes neither.
+  | | the line | when it leaves it |
+  |---|---|---|
+  | top | all on the same one, the high one | only to pass, and only where leaving it costs little; crosses in front once past, never brakes there |
+  | easy, amateur | each its own, lower, wandering | without meaning to |
+- **"Never the same lap" (point 6) is for the lower names.** At the top the wander goes to nearly nothing; the odd small mistake stays.
+- **Where leaving the line costs little can be counted for any track,** from the road alone or from one lone lap to each side. Known on Thunderhead (B-8, one drive a line, `handback/p-l416-way-B_2026-12-30.md` on Bravo's branch): 3517, 4.7 m beside costs nothing; 8862, 6673 and 2057 have a way in that is quicker. Tonight's cars weigh ways everywhere alike: 43 to 56 % of the time low on the banks.
+- **What follows (mine):** two equal cars on one line do not pass each other by pace. At the top a pass comes out of the one ahead losing something: a small mistake, a bend it had to cover. The chaser's craft is to be close enough when it comes.
+- **Cutting off:** over to the line only when its tail is clear by what the other needs without lifting; then it drives its own speed.
+- **Wrong if** the top cars, alone in a stretch, are more than 0.5 m apart in line; or a top car is off the line on a bank with nobody within a second of it.
