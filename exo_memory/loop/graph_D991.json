@@ -1,0 +1,28 @@
+{
+ "lap": "D991",
+ "base": { "C:/Users/nname/Desktop/lighthouse": "6f4a0a7d5d0c97d53ad792fc48f53c71d18bf4cd" },
+ "nodes": [
+  {
+   "id": "gates",
+   "pane": "B",
+   "packet": "exo_memory/loop/packet_d991_gates_2026-12-30.md",
+   "handback": "exo_memory/handback/p-d991-gates-B_2026-12-30.md",
+   "allow": [
+    "dev/shell/install.ps1",
+    "consonance/hooks/gate-front.test.js",
+    "consonance/hooks/push-gate.js",
+    "consonance/hooks/push-gate.test.js",
+    "consonance/hooks/delete-gate.js",
+    "consonance/hooks/delete-gate.test.js",
+    "consonance/GATES.md",
+    "consonance/src-tauri/src/MAP.md",
+    "CHANGELOG.md",
+    "exo_memory/map/B.md",
+    "exo_memory/handback/*.md"
+   ],
+   "tests": []
+  }
+ ],
+ "edges": [],
+ "land_gates": ["lap", "digest", "private", "scope", "map", "verdict"]
+}
