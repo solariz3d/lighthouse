@@ -1,0 +1,7 @@
+# D must apply, from L's night of 12-30 (librarian; the hand-off carries this file)
+
+1. **The recorder, BEFORE he drives.** HIS, 03:32: "my fastest time on the old t-180s was 1:28.5 something, but it would be slower now a little with the downtune of the cars, i still havent had time to run it, might do it today on desktop to gain new telemetry for u"
+   - From the driver repository, branch `lib-recorder` (or main once landed): copy `practice/jump_practice/` over the app's folder in Assetto on D, `apps/lua/jump_practice/`, with the game closed; keep the old file beside your scratch. Version 0.3.0: 50 lines a second (0.2.0 there: 10), with boost, velocity, nose, place along the track, lap.
+   - Look once: a new file in `Documents/Assetto Corsa/jump_practice` begins with `jump_practice 0.3.0` and names the car.
+2. **What his laps are for** (nothing asked of him beyond driving as he does): the new Mach 6 on Thunderhead without dogbowls, a few laps, the replay saved; the S-125 the same if he has time. They are the truth the new model must follow (`loop/plan_driver_next_rounds_2026-12-29.md`; note `librarian/2026-12-30.laptop.md`, 02:09). His 88.534 is the OLD car (12-05): from his first clean lap in the new one, that lap is the mark, and `loop/plan_driver_difficulty_2026-12-28.md`:33 ("under 88.3 s") is to be set again from it.
+3. Copy the files into a scratch folder of ours at once, by name; his own stay as they are.
