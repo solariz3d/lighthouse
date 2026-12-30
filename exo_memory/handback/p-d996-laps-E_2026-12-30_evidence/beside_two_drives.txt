@@ -1,0 +1,19 @@
+A: E-56-whole-lap lap 1, 160.009 s by the game, from a stand
+B: E-59-thunderhead lap 1, 159.228 s by the game, from a stand
+the cars differ in 10 files: lods.ini, t180_air.lua, t180_feet.lua, t180_hands.lua, t180_jump.lua, t180_profile_thunderhead_raceway__no_dogbowls.csv, t180_real.lua, t180_speeds.lua, t180_speeds_thunderhead_raceway__no_dogbowls.csv, t180_up_thunderhead_raceway__no_dogbowls.csv
+rows 10 to 9628: A 159.9 s, B 159.2 s; B is quicker by 0.78 s
+ rows           A s     B s   B-A s  so far   A off  B off  (m, the farthest off)
+   10-1010    18.51   18.38   -0.13   -0.13    -0.4   -0.4
+ 1010-2010    12.82   13.05   +0.23   +0.10     1.0    0.5
+ 2010-3010    16.33   16.81   +0.48   +0.58     1.5   -2.3
+ 3010-4010    19.85   19.12   -0.74   -0.15     0.7    0.6
+ 4010-5010    14.20   13.75   -0.45   -0.60     1.3   -1.3
+ 5010-6010    14.27   15.30   +1.02   +0.42     2.8    2.5
+ 6010-7010    20.36   20.01   -0.35   +0.07     0.6   -0.6
+ 7010-8010    18.14   17.91   -0.23   -0.16    -0.7   -0.8
+ 8010-9010    17.89   17.35   -0.54   -0.70     0.8    0.7
+ 9010-9628     7.57    7.49   -0.08   -0.78    -0.5   -0.5
+A is quicker, most first (A against B): rows 5610 to 5810 0.63 s (at most 376 against 329 km/h); rows 5110 to 5610 0.47 s (at most 382 against 359 km/h); rows 1610 to 2110 0.45 s (at most 281 against 291 km/h); rows 8410 to 8610 0.30 s (at most 224 against 207 km/h); rows 2610 to 2810 0.19 s (at most 272 against 261 km/h); rows 6010 to 6210 0.18 s (at most 202 against 205 km/h)
+B is quicker, most first (A against B): rows 3810 to 4310 0.47 s (at most 283 against 300 km/h); rows 8610 to 9010 0.47 s (at most 237 against 244 km/h); rows 8210 to 8410 0.35 s (at most 202 against 210 km/h); rows 6910 to 7210 0.34 s (at most 279 against 296 km/h); rows 6310 to 6510 0.31 s (at most 179 against 191 km/h); rows 3410 to 3710 0.28 s (at most 185 against 189 km/h)
+A goes farther off by over 0.5 m: rows 5625 to 5870, at row 5827 A -1.7, B 0.4; rows 2026 to 2080, at row 2067 A 1.5, B -0.2; rows 4269 to 4302, at row 4291 A 1.3, B -0.0; rows 5959 to 5987, at row 5976 A -0.8, B -0.2; rows 3801 to 3809, at row 3807 A 0.6, B 0.0; rows 1819 to 1843, at row 1827 A 0.9, B 0.3
+B goes farther off by over 0.5 m: rows 4312 to 4465, at row 4322 A -0.0, B -1.2; rows 2255 to 2298, at row 2269 A -0.8, B -2.0

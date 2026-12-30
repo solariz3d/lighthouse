@@ -1,0 +1,7 @@
+// a record of three laps made from one real lap: from row 320 on laid end to end, with the game's lap line at each crossing, the later laps' clock run 2 and 1 % quicker, so that each lap is its own
+const fs=require('fs'),S='Z:/consonance/e-d995/whole/drives/2-thunderhead/runs/E-59-thunderhead',O='Z:/consonance/e-d996/three';
+fs.mkdirSync(O+'/rec',{recursive:true});fs.cpSync(S+'/work/removed/car/data',O+'/work/removed/car/data',{recursive:true});for(const f of ['run.out','done.json','run.ini','custom_shaders_patch.log'])fs.copyFileSync(S+'/'+f,O+'/'+f);
+const {record}=require('C:/consonance-scratch/e-d994/driver/real/real_record.js'),r=record(S),t0=r.T0+r.S.find(s=>s.row>=320).t,t1=r.T0+r.S[r.S.length-1].t,L=r.T0+r.laps[0].t,F=[1,.98,.99],D=t1-t0+.01;let k=0,off=0,last=0;
+for(let p=0;p<3;p++){if(p)off+=(p===1?D-(1-F[0])*0:D*F[p-1]);const at=t=>p?t1+.01+(p===2?D*F[1]:0)+(t-t0)*F[p]:t;
+ for(const f of fs.readdirSync(S+'/rec').filter(x=>/^rec_/.test(x)).sort()){const out=[];for(const l of fs.readFileSync(S+'/rec/'+f,'utf8').split('\n')){if(!l)continue;const c=l.split('\t');if(c[0]==='H'||c[0]==='C'){if(!p)out.push(l);continue}const t=+c[1];if((p&&t<=t0)||t>t1||c[3]==='end')continue;const T=at(t);if(c[0]==='E'&&c[3]==='lap'){const ms=Math.round(1000*(T-(last||r.T0)));last=T;c[9]=`lap=${p+1};ms=${ms}`;console.log('laid in: lap',p+1,ms)}c[1]=T.toFixed(3);out.push(c.join('\t'))}
+ if(out.length)fs.writeFileSync(`${O}/rec/rec_${String(k++).padStart(4,'0')}.tsv`,out.join('\n')+'\n')}}
