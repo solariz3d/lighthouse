@@ -16,7 +16,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **L416 see, ASSETTO, 12-30, handed on:** `…/p-l416-see-A_2026-12-30.md`, t180-ai-driver `a-l416-see` 3f1ac6a, records `a-l416-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Echo has the races. Open: why the picture stands still up to 0.4 s; the swing on landing (the librarian's trial).
+- **L416 see, ASSETTO, 12-30, handed on:** `…/p-l416-see-A_2026-12-30.md`, t180-ai-driver `a-l416-see` abe88bf, records `a-l416-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Echo has the races. Place, speed and direction now come from the physics (`driver/race/car.lua`), not the picture. Open: the pass is not reliable (Bravo); `A-8-all-grid` unread by me.
 - **D990 paint, ASSETTO, handed on:** `…/p-d990-paint-A_2026-12-29.md`, T-180 `a-d990-near` a4488e91. Open: what mirrors does not see made meshes; slower at canyon-a, far-off, low sun: `t180b_new_stay` and today's in ONE sitting.
 - **L415 visit, ASSETTO:** the desktop's visit of four maps waits for his word: `…/p-l415-visit-A_2026-12-29.md`.
 - **L414 panel, HUB:** `…/p-l414-panel-A_2026-12-29.md`. Open: a saved skin with graphics, the second car, 900x600.
