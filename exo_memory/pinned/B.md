@@ -13,7 +13,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: the places are late because shaders are built again (12 MB held). Inside with Graphite off is safe but keeps none on disk: find why, and it is the whole cure. A check-it piece has 2 runs; a `--timing` is free.
 
-**L416 choose (ASSETTO): `handback/p-l416-choose-B_2026-12-30.md`.** t180-ai-driver `b-l416-choose`, `driver/race/`. Take `b49081f` or newer. Raced: B-6. To turn: `SET` in `t180_choose.lua`; the pace gap decides most (1 against 0.92). Tune with `duel.js --lone --slow 0.92 --starts 40`; a bad race: play it again through the chooser. Open: asking for the answer does little.
+**L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level` on the real drivers' laps, 24 starts, then `--first 100`; always race the old version beside it. Queued: B-9-way-chase.
 
 **L415 walls (ASSETTO): `handback/p-l415-walls-B_2026-12-29.md`.** To turn: `LEAN` in `worldwrite.js`. Next: each loose stone once, with a list.
 

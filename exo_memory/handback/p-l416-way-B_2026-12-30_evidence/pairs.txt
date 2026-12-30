@@ -1,0 +1,5 @@
+# abl.sh <name> '<set json>': three real pairs, 24 starts, one line
+S="C:/Users/zackn/AppData/Local/Temp/claude/fdb7d12f3434a8ed/12fb81f6-f4c0-4ef8-aad8-f0cdce091925/scratchpad"; P=$1; N=${N:-24}
+one(){ LN=$S/l_$2.csv,$S/l_$3.csv SH=$4 bash $S/lv.sh $P$1 --starts $N --first ${FI:-0} --laps 3 --workers 1 --out $S/$P$1 --set "$5" > $S/$P$1.t; }
+one 1 A-10_1 A-10_2 1,1,0.85,1 "$2" & one 2 A-10_1 A-10_3 1,1,1,0.8 "$2" & one 3 A-11_1 A-10_4 1,0.8,0.75,1 "$2" & wait
+echo "$P $2: past $(node $S/worth.cjs ${P}1 ${P}2 ${P}3 | sed 's/\x1b\[[0-9;]*m//g' | sed 's/.*past in \([0-9]*\) after \([0-9]*\) s.*touches \([0-9]*\)/\1 (\2 s, \3 t)/' | tr '\n' ' ') by line $(cat $S/${P}[123].t | grep -o 'quicker line [0-9]*' | awk '{s+=$3} END {print s}')"

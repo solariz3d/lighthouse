@@ -1,0 +1,32 @@
+  237 classic                        lap 2 won   -1.3 m, at the end   -4 km/h | reckoned   - | off -1.5 | own laps differ by 0.5 m
+  415 classic                        lap 1 won  -21.9 m, at the end   -0 km/h | reckoned   - | off -3.1 | own laps differ by 12.1 m
+ 1792 classic                        lap 2 won  -10.2 m, at the end  -16 km/h | reckoned   - | off 3.8 | own laps differ by 2.5 m
+ 2057 tight in tight wide out        lap 1 won    3.5 m, at the end   -0 km/h | reckoned   1 | off -1.5 | own laps differ by 7.3 m
+ 2057 classic                        lap 3 won    1.6 m, at the end    2 km/h | reckoned   - | off 3.1 | own laps differ by 7.3 m
+ 2272 classic                        lap 2 won   -7.4 m, at the end   -1 km/h | reckoned   - | off 2.5 | own laps differ by 7.4 m
+ 2970 classic                        lap 1 won   -8.4 m, at the end   -8 km/h | reckoned   - | off -3.7 | own laps differ by 1.9 m
+ 3517 tight in tight wide out        lap 2 won    1.4 m, at the end   -5 km/h | reckoned   9 | off 4.6 | own laps differ by 1.7 m
+ 3517 classic                        lap 4 won    3.8 m, at the end   -7 km/h | reckoned   - | off 4.8 | own laps differ by 1.7 m
+ 3623 wide in tight tight out        lap 1 won   -6.6 m, at the end   -4 km/h | reckoned  18 | off 3.6 | own laps differ by 6.8 m
+ 3623 classic                        lap 3 won   -9.5 m, at the end   -9 km/h | reckoned   - | off 4.1 | own laps differ by 6.8 m
+ 3781 classic                        lap 2 won  -16.8 m, at the end    2 km/h | reckoned   - | off 5.5 | own laps differ by 16.9 m
+ 4306 classic                        lap 1 won  -50.5 m, at the end  -74 km/h | reckoned   - | off 7.6 | own laps differ by 11.4 m
+ 4649 classic                        lap 2 won    6.2 m, at the end   -4 km/h | reckoned   - | off 3.8 | own laps differ by 71.5 m
+ 5948 classic                        lap 1 won   -4.6 m, at the end  -14 km/h | reckoned   - | off -3.0 | own laps differ by 1.0 m
+ 6158 line in tight tight out        lap 2 won    2.3 m, at the end    2 km/h | reckoned   3 | off -2.1 | own laps differ by 5.4 m
+ 6158 classic                        lap 4 won   -1.2 m, at the end   -1 km/h | reckoned   - | off -2.8 | own laps differ by 5.4 m
+ 6386 line in tight tight out L      lap 1 won    0.8 m, at the end   -9 km/h | reckoned  -3 | off 3.2 | own laps differ by 5.9 m
+ 6386 classic                        lap 3 won   -3.8 m, at the end   -4 km/h | reckoned   - | off 2.9 | own laps differ by 5.9 m
+ 6673 line in tight wide out         lap 2 won    6.3 m, at the end    7 km/h | reckoned   1 | off -1.5 | own laps differ by 4.2 m
+ 6673 classic                        lap 4 won    2.5 m, at the end    7 km/h | reckoned   - | off -2.9 | own laps differ by 4.2 m
+ 6948 tight in tight line out R      lap 1 won   -5.9 m, at the end   -0 km/h | reckoned  -2 | off -2.3 | own laps differ by 2.3 m
+ 6948 classic                        lap 3 won    1.7 m, at the end   -6 km/h | reckoned   - | off -3.9 | own laps differ by 2.3 m
+ 7600 line in wide wide out L        lap 2 won   -6.4 m, at the end   28 km/h | reckoned  -6 | off 3.5 | own laps differ by 1.5 m
+ 7600 classic                        lap 4 won   -0.1 m, at the end   27 km/h | reckoned   - | off 3.4 | own laps differ by 1.5 m
+ 8245 wide in tight tight out L      lap 1 won   -9.0 m, at the end    5 km/h | reckoned  -3 | off 4.9 | own laps differ by 0.2 m
+ 8245 classic                        lap 3 won  -12.1 m, at the end    1 km/h | reckoned   - | off 2.9 | own laps differ by 0.2 m
+ 8626 tight in line tight out L      lap 2 won    1.8 m, at the end   -3 km/h | reckoned  -5 | off 3.9 | own laps differ by 1.6 m
+ 8626 classic                        lap 4 won  -13.0 m, at the end  -31 km/h | reckoned   - | off 7.0 | own laps differ by 1.6 m
+ 8862 wide in wide wide out          lap 1 won    7.1 m, at the end   20 km/h | reckoned   2 | off -2.9 | own laps differ by 4.1 m
+ 8862 wide in tight tight out L      lap 3 won   13.6 m, at the end    4 km/h | reckoned  -2 | off 5.4 | own laps differ by 4.1 m
+ 9021 classic                        lap 2 won  -40.2 m, at the end   -0 km/h | reckoned   - | off 7.9 | own laps differ by 25.3 m
