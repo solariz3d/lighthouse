@@ -1,0 +1,4 @@
+// the turn a car takes with it over a lip, and how crooked it comes down: node air.cjs <log> <lip row> <name>
+const fs=require('fs'),[L,lip,N]=process.argv.slice(2),R=[];for(const x of fs.readFileSync(L,'latin1').split('REAL\t').slice(1)){const c=x.split('\t');if(c.length>31)R.push({t:+c[0],r:+c[1],off:+c[2],ph:c[3],turn:+c[7],sl:+c[8],load:[28,29,30,31].reduce((s,i)=>s+parseFloat(c[i]),0)})}
+const A=R.filter(q=>q.r>=+lip-8&&q.r<+lip+260),i=A.findIndex(q=>q.load<1),a=A[i];let j=i;while(A[j+1].load<1)j++;const b=A[j],B=A[i-1],T=b.t-a.t;
+console.log(`${N}: last turn on the road ${B.turn} and ${A[i-2].turn} rad/s; air ${T.toFixed(2)} s; nose against its way ${(a.sl*57.3).toFixed(1)} -> ${(b.sl*57.3).toFixed(1)} degrees, that is ${((b.sl-a.sl)/T).toFixed(3)} rad/s; off ${a.off} -> ${b.off} m`);

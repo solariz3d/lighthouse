@@ -1,0 +1,5 @@
+LAP 1: 159.228 s by the game, from a stand; up to 359 km/h; 2.5 m off at most, row 5573; tyres 109 % at most, row 5779; skin 76, core 40 C at most; jump at row 5324: 343 km/h, 2.06 s in the air, 20.2 m past the edge, settled after 1.26 s, then 2.5 m off at most
+LAP 2: 153.729 s by the game, flying; up to 359 km/h; 2.5 m off at most, row 5573; tyres 112 % at most, row 5779; skin 76, core 40 C at most; jump at row 5324: 343 km/h, 2.02 s in the air, the landing not told, settled after 1.24 s, then 2.5 m off at most
+LAP 3: 155.127 s by the game, flying; up to 359 km/h; 2.5 m off at most, row 5573; tyres 111 % at most, row 5779; skin 76, core 40 C at most; jump at row 5324: 343 km/h, 2.04 s in the air, the landing not told, settled after 1.25 s, then 2.5 m off at most
+LAP 4: after the last whole lap, 5.6 s and 311 rows: NOT A WHOLE LAP; up to 284 km/h; 0.2 m off at most, row 220; tyres 81 % at most, row 306; skin 31, core 30 C at most
+flying laps: 153.729, 155.127 s; the quickest 153.729, 1.398 s between them

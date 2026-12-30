@@ -1,0 +1,8 @@
+# E's carry (D996 laps handed on, 2026-12-30)
+- **All three drives of D995 went round at the first start** (page p-d995-drives-E): Thunderhead 159.228 s at 0.7, Centrifuge 524.373 at 0.6, Sakura to its end at 0.5. His lap: 101.218 s.
+- **Three laps:** car built with `--set laps=3`, then `real_order.js <car> --laps 3`. go.sh opens the queue for the minutes the order says (16 on Thunderhead, 39 on Centrifuge).
+- **Side by side:** `real_beside.js <run> <run or his .tsv>`; it names the files in which the cars differ. Change one thing between two drives, or it cannot say what did it.
+- **A lap's time is the game's:** the `lap` line in the record. Its line may fall a row before our row 0.
+- **How to lay drives again:** `car.sh`, `lay.cjs`, `restore_try.cjs`, `light.list`, `hands.list` in Z:/consonance/e-d995/whole; the whole pass is 71 s.
+- **A share of speed is no share of grip where the road leans;** row 2293 is made at row 2231, where the car leaves the road.
+- **Next for me:** packet_d996_whole, when Alpha, Bravo and Charlie are in.

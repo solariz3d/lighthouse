@@ -1,0 +1,19 @@
+A: E-59-thunderhead lap 1, 159.228 s by the game, from a stand
+B: the recording, lap 1 of 1 whole, 101.218 s by the game, rolling
+the cars: not compared, a recording holds no car
+rows 300 to 9628: A 151.5 s, B 98.4 s; B is quicker by 53.07 s (one began from a stand: the first 300 rows are left out, and it may still be slower for some way after)
+ rows           A s     B s   B-A s  so far   A off  B off  (m, the farthest off)
+  300-1300    14.16    8.91   -5.26   -5.26    -0.4    1.9
+ 1300-2300    15.40   10.18   -5.23  -10.48    -2.3   -5.7
+ 2300-3300    15.96    9.89   -6.07  -16.56    -1.4    3.7
+ 3300-4300    17.87   11.68   -6.20  -22.75     0.5    6.7
+ 4300-5300    15.27   10.54   -4.73  -27.48    -1.3    4.8
+ 5300-6300    16.77   11.36   -5.41  -32.89     2.5   -9.1
+ 6300-7300    17.10   10.91   -6.19  -39.08    -0.8   -4.8
+ 7300-8300    18.80   11.66   -7.15  -46.23     0.7   -3.7
+ 8300-9300    16.51   10.85   -5.66  -51.89    -0.5    4.7
+ 9300-9628     3.62    2.44   -1.19  -53.07    -0.4   -2.5
+A is quicker, most first (A against B): nowhere by 0.05 s in 100 rows
+B is quicker, most first (A against B): rows 6300 to 6800 4.04 s (at most 234 against 352 km/h); rows 5800 to 6300 3.82 s (at most 217 against 339 km/h); rows 3300 to 3800 3.75 s (at most 207 against 426 km/h); rows 7300 to 7800 3.71 s (at most 271 against 352 km/h); rows 8300 to 8800 3.46 s (at most 237 against 337 km/h); rows 7800 to 8300 3.44 s (at most 273 against 444 km/h)
+A goes farther off by over 0.5 m: rows 2268 to 2302, at row 2283 A -2.3, B -0.0; rows 4818 to 4834, at row 4825 A -0.8, B -0.0; rows 4915 to 4921, at row 4918 A -0.7, B -0.0; rows 8212 to 8215, at row 8214 A 0.6, B 0.0
+B goes farther off by over 0.5 m: rows 4976 to 6921, at row 6246 A 0.2, B -9.1; rows 3248 to 4516, at row 3611 A 0.2, B 6.7; rows 1219 to 2262, at row 2225 A 0.2, B -5.7; rows 8273 to 9627, at row 9077 A -0.0, B 4.7; rows 7403 to 8194, at row 8090 A -0.1, B -3.7; rows 2316 to 2894, at row 2555 A 0.1, B 3.7
