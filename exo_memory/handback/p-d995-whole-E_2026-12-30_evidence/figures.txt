@@ -1,0 +1,178 @@
+D995 whole, E: figures. Branch e-d995-whole; cars built from cfc4bfc.
+== cf
+laid on the road: 1.10 m at most
+36326 of 36327 rows moved, 10.20 m at most; nearest to an edge, away from the jumps: 9.33 m at row 9656 before, 4.49 m at row 26326 after
+share 1: 309.48 s; jumps: none
+walls: a metre to either side looked at too
+built: Z:\consonance\e-d995\whole\cf\cars\e_d995_cf
+cf exit 0 from cfc4bfc dirty: 0
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the log: 797 lines, 1490 rows
+    row 10 to 36637 in 525 s, up to 329 km/h, 1.5 m off at most; gears 1 2 3; the wheels to 7, 7, 7, 7 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+rows 13622-18293 smooth: whole; most off 0.8 m, most slide 8 deg; nearest wheel to an edge 5.1 m at row 15052; over an edge at none; no wheel pressed 0.0 % of the time
+rows 31786-36297 smooth: whole; most off 0.8 m, most slide 9 deg; nearest wheel to an edge 5.7 m at row 33152; over an edge at none; no wheel pressed 0.0 % of the time
+rows 22704-27375 smooth: whole; most off 1.0 m, most slide 10 deg; nearest wheel to an edge 3.2 m at row 26332; over an edge at none; no wheel pressed 0.0 % of the time
+rows 27245-31916 smooth: whole; most off 1.8 m, most slide 9 deg; nearest wheel to an edge 5.9 m at row 29262; over an edge at none; no wheel pressed 0.0 % of the time
+rows 20-4670 smooth: whole; most off 0.8 m, most slide 9 deg; nearest wheel to an edge 4.7 m at row 787; over an edge at none; no wheel pressed 0.0 % of the time
+rows 18163-22834 smooth: whole; most off 0.7 m, most slide 9 deg; nearest wheel to an edge 6.2 m at row 20907; over an edge at none; no wheel pressed 0.0 % of the time
+rows 4540-9211 smooth: whole; most off 1.2 m, most slide 9 deg; nearest wheel to an edge 3.6 m at row 9202; over an edge at none; no wheel pressed 0.0 % of the time
+rows 9081-13752 smooth: whole; most off 0.8 m, most slide 9 deg; nearest wheel to an edge 3.6 m at row 9202; over an edge at none; no wheel pressed 0.0 % of the time
+ROUND: 36327 rows at 0.6; worst 1.8 m off at row 29781
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 277 files before; equal 277, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+1993 files and folders, counted here by sum and time; different after: 0 
+== th
+the car: 0.6 s
+the line given: Z:\consonance\a-d994\road\today_laid\t180_profile_thunderhead_raceway__no_dogbowls.csv
+share 1: 111.10 s; jumps: lip row 5322 asked at 345 km/h at the least, 379 at share 1; the jump takes 360, with the jacks held longer 288
+walls: a metre to either side looked at too
+built: Z:\consonance\e-d995\whole\th\cars\e_d995_th
+th exit 0 from cfc4bfc dirty: 0
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+ok  the jacks are held for the speed it leaves the lip at row 5322 with
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 337 km/h, down by row 5503, over to the hands by row 5545
+    AIR|row 5322|let go 0.055 s before the lip, held 0.62 of 0.63 s, 338 km/h, it reaches, planned for 339 km/h
+    JMP|row 5322|came|gap 177.5 drop 0.7 ramp 7.8 slope -10.6|337 km/h at the lip|hold 0.62|down|0.9 m past the edge after 1.97 s|nose 0.1 against the slope|-0.1 m/s into it|override 0.00 s|foreseen from the lip 1.2 m, nose -3.3
+    the log: 822 lines, 1550 rows
+    row 10 to 9939 in 167 s, up to 348 km/h, 2.0 m off at most; gears 1 2 3 4; the wheels to 13, 13, 13, 13 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+rows 7221-8555 smooth: whole; most off 0.8 m, most slide 12 deg; nearest wheel to an edge 3.1 m at row 8338; over an edge at none; no wheel pressed 0.0 % of the time
+rows 4814-6148 smooth: whole; most off 0.8 m, most slide 12 deg; nearest wheel to an edge 3.1 m at row 5907; over an edge at none; no wheel pressed 0.0 % of the time
+rows 8425-9599 smooth: whole; most off 0.6 m, most slide 12 deg; nearest wheel to an edge 3.1 m at row 9243; over an edge at none; no wheel pressed 0.0 % of the time
+rows 3610-4944 smooth: whole; most off 1.0 m, most slide 20 deg; nearest wheel to an edge 3.0 m at row 3947; over an edge at none; no wheel pressed 0.0 % of the time
+rows 1203-2537 smooth: whole; most off 0.9 m, most slide 13 deg; nearest wheel to an edge 2.5 m at row 1237; over an edge at none; no wheel pressed 0.0 % of the time
+rows 20-1333 smooth: whole; most off 0.9 m, most slide 11 deg; nearest wheel to an edge 2.8 m at row 901; over an edge at none; no wheel pressed 0.0 % of the time
+rows 6018-7351 smooth: whole; most off 0.9 m, most slide 12 deg; nearest wheel to an edge 3.2 m at row 6732; over an edge at none; no wheel pressed 0.0 % of the time
+rows 2407-3740 smooth: whole; most off 1.0 m, most slide 12 deg; nearest wheel to an edge 3.0 m at row 3107; over an edge at none; no wheel pressed 0.0 % of the time
+ROUND: 9629 rows at 0.7; worst 1.0 m off at row 2935
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== sk
+laid on the road: 1.17 m at most
+21493 of 21747 rows moved, 8.81 m at most; nearest to an edge, away from the jumps: 10.42 m at row 17517 before, 5.00 m at row 6511 after
+share 1: 207.61 s; jumps: lip row 17967 asked at 280 km/h at the least, 440 at share 1; the jump takes 266, with the jacks held longer 216
+walls: a metre to either side looked at too
+built: Z:\consonance\e-d995\whole\sk\cars\e_d995_sk
+sk exit 0 from cfc4bfc dirty: 0
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+RED wheel 0 is turned by its own rod: 4.1 degrees at most
+RED wheel 1 is turned by its own rod: 4.1 degrees at most
+RED wheel 2 is turned by its own rod: 4.1 degrees at most
+RED wheel 3 is turned by its own rod: 4.1 degrees at most
+RED gas, brake and more than two gears are asked for: 1 2
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 17967: run-up, air, landing, and the hands and feet have it again
+ok  the jacks are held for the speed it leaves the lip at row 17967 with
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 17967 with 274 km/h, down by row 18101, over to the hands by row 18147
+    AIR|row 17967|let go 0.057 s before the lip, held 0.56 of 0.57 s, 275 km/h, it reaches, planned for 271 km/h
+    JMP|row 17967|came|gap 131.1 drop -3.6 ramp 8.5 slope -4.6|274 km/h at the lip|hold 0.56|down|1.0 m past the edge after 1.78 s|nose -0.1 against the slope|0.2 m/s into it|override 0.00 s|foreseen from the lip 1.2 m, nose -11.4
+    the log: 791 lines, 1498 rows
+    row 10 to 22057 in 424 s, up to 286 km/h, 0.9 m off at most; gears 1 2; the wheels to 4, 4, 4, 4 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+rows 19028-21717 smooth: whole; most off 0.5 m, most slide 6 deg; nearest wheel to an edge 6.5 m at row 20798; over an edge at none; no wheel pressed 0.0 % of the time
+rows 20-2848 smooth: whole; most off 0.5 m, most slide 7 deg; nearest wheel to an edge 9.4 m at row 660; over an edge at none; no wheel pressed 0.0 % of the time
+rows 16310-19158 smooth: whole; most off 0.6 m, most slide 6 deg; nearest wheel to an edge 5.8 m at row 18607; over an edge at none; no wheel pressed 0.0 % of the time
+rows 8155-11003 smooth: whole; most off 0.4 m, most slide 7 deg; nearest wheel to an edge 5.4 m at row 9568; over an edge at none; no wheel pressed 0.0 % of the time
+rows 13591-16440 smooth: whole; most off 0.5 m, most slide 6 deg; nearest wheel to an edge 7.3 m at row 14563; over an edge at none; no wheel pressed 0.0 % of the time
+rows 10873-13721 smooth: whole; most off 0.4 m, most slide 7 deg; nearest wheel to an edge 7.6 m at row 11747; over an edge at none; no wheel pressed 0.0 % of the time
+rows 5436-8285 smooth: whole; most off 0.9 m, most slide 7 deg; nearest wheel to an edge 3.8 m at row 6508; over an edge at none; no wheel pressed 0.0 % of the time
+rows 2718-5566 smooth: whole; most off 0.4 m, most slide 6 deg; nearest wheel to an edge 8.7 m at row 4963; over an edge at none; no wheel pressed 0.0 % of the time
+ROUND: 21747 rows at 0.5; worst 0.9 m off at row 7264
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 281 files before; equal 281, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+1997 files and folders, counted here by sum and time; different after: 0 
+== bad starts, row [begun: table speed, m off, deg slide, deg askew, drop]; cf5/cf6 = Centrifuge at 0.5/0.6, sk5/sk6 = Sakura
+cf5 12400 [1,-2,-2,-3,0] most off 3.3 m over an edge at none
+cf5 12400 [1,2,2,3,0] most off 3.7 m over an edge at none
+cf5 13150 [1,-2,-2,-3,0] most off 3.0 m over an edge at none
+cf5 13150 [1,2,2,3,0] most off 3.0 m over an edge at none
+cf5 13300 [1,-2,-2,-3,0] most off 22.1 m over an edge at 13391 13451 13511 13571 13630
+cf5 13300 [1,2,2,3,0] most off 2.8 m over an edge at none
+cf5 1500 [1,-2,-2,-3,0] most off 3.1 m over an edge at none
+cf5 1500 [1,2,2,3,0] most off 3.4 m over an edge at none
+cf5 29760 [1,-2,-2,-3,0] most off 4.1 m over an edge at none
+cf5 29760 [1,2,2,3,0] most off 2.6 m over an edge at none
+cf6 12400 [1,-2,-2,-3,0] most off 3.9 m over an edge at none
+cf6 12400 [1,2,2,3,0] most off 6.4 m over an edge at none
+cf6 13150 [1,-2,-2,-3,0] most off 3.1 m over an edge at none
+cf6 13150 [1,2,2,3,0] most off 3.4 m over an edge at none
+cf6 13300 [1,-2,-2,-3,0] most off 6.0 m over an edge at none
+cf6 13300 [1,2,2,3,0] most off 3.0 m over an edge at none
+cf6 1500 [1,-2,-2,-3,0] most off 3.3 m over an edge at none
+cf6 1500 [1,2,2,3,0] most off 3.9 m over an edge at none
+cf6 29760 [1,-2,-2,-3,0] most off 5.7 m over an edge at none
+cf6 29760 [1,2,2,3,0] most off 2.6 m over an edge at none
+sk5 12000 [1,-2,-2,-3,0] most off 3.1 m over an edge at none
+sk5 12000 [1,2,2,3,0] most off 2.8 m over an edge at none
+sk5 16000 [1,-2,-2,-3,0] most off 2.4 m over an edge at none
+sk5 16000 [1,2,2,3,0] most off 3.2 m over an edge at none
+sk5 18150 [1,-2,-2,-3,0] most off 3.5 m over an edge at none
+sk5 18150 [1,2,2,3,0] most off 3.4 m over an edge at none
+sk5 4000 [1,-2,-2,-3,0] most off 2.8 m over an edge at none
+sk5 4000 [1,2,2,3,0] most off 2.6 m over an edge at none
+sk5 8000 [1,-2,-2,-3,0] most off 3.4 m over an edge at none
+sk5 8000 [1,2,2,3,0] most off 2.6 m over an edge at none
+sk6 12000 [1,-2,-2,-3,0] most off 3.4 m over an edge at none
+sk6 12000 [1,2,2,3,0] most off 2.8 m over an edge at none
+sk6 16000 [1,-2,-2,-3,0] most off 2.3 m over an edge at none
+sk6 16000 [1,2,2,3,0] most off 3.8 m over an edge at none
+sk6 18150 [1,-2,-2,-3,0] most off 3.5 m over an edge at none
+sk6 18150 [1,2,2,3,0] most off 3.4 m over an edge at none
+sk6 4000 [1,-2,-2,-3,0] most off 2.9 m over an edge at none
+sk6 4000 [1,2,2,3,0] most off 2.8 m over an edge at none
+sk6 8000 [1,-2,-2,-3,0] most off 4.1 m over an edge at none
+sk6 8000 [1,2,2,3,0] most off 2.7 m over an edge at none
+== the hold before the mend
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+RED the jacks are held for the speed it leaves the lip at row 5322 with: planned for 295 km/h, 338 there
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 337 km/h, down by row 5503, over to the hands by row 5545
+    AIR|row 5322|let go 0.055 s before the lip, held 0.79 of 0.80 s, 338 km/h, it reaches, planned for 295 km/h
+    JMP|row 5322|came|gap 177.5 drop 0.7 ramp 7.8 slope -10.6|337 km/h at the lip|hold 0.79|down|0.9 m past the edge after 1.97 s|nose 0.1 against the slope|-0.1 m/s into it|override 0.00 s|foreseen from the lip 1.2 m, nose -3.3
+    the log: 822 lines, 1550 rows
+    row 10 to 9939 in 167 s, up to 348 km/h, 2.0 m off at most; gears 1 2 3 4; the wheels to 13, 13, 13, 13 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3

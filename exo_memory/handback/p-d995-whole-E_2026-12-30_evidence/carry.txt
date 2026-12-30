@@ -1,0 +1,10 @@
+# E's carry (D995 whole handed on, 2026-12-30)
+- **Three drives lie ready, only on the chair's GO, one at a time:** `bash Z:/consonance/e-d995/whole/drives/<1-centrifuge|2-thunderhead|3-sakura>/go.sh`. Stop file `work/STOP`, reader `read.txt`, both beside it. Driver `e-d995-whole` ecc3753.
+- **Before each start:** no game, Content Manager or launcher open, Steam running, no other run going. Files not SAME, or the game will not open: no more drives, the board at once. The same spot throws it three times: no more there.
+- **Centrifuge is at 0.6 on purpose:** at 0.5 a bad start at row 13300 goes over the edge.
+- **Look first:** the first 1.5 s after each touch; Centrifuge rows 13125 to 13347 and 29740 to 29820; tyre heat.
+- **Joined parts make faults no part has:** the later gear change fell where the hold is planned, and it held 0.79 s for 0.62. Run the joined car and read its AIR line (`planned for`).
+- **hands_road.js --begin: the first number is a speed that OVERRIDES the table until it comes down.** Give 1 for the table's own speed.
+- **real_lap.js is RED at a slow share** (under 5 degrees of wheel, two gears): a bar, not a fault. Sakura at 0.5 has it.
+- **All again:** `car.sh`, `lay.cjs`, `restore_try.cjs`, `light.list` and `hands.list` in Z:/consonance/e-d995/whole; the whole pass is 71 s.
+- **On the list:** Sakura's line passes the parked car at 2.7 m; `track_car.js --line` writes no pit line.
