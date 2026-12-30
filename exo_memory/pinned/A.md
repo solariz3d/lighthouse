@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-29 12:4x, D, at D990 swift's hand-on)
+# A's carry (written 2026-12-29 23:1x, D, at D990 paint's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`.
 
@@ -15,11 +15,13 @@ Open the file before trusting a line here. A copy in main may be older than the 
 
 - **The lock before EVERY command, a grep too** (12-29: four commands inside Echo's timing hold). Waiting: a sleeping loop on the hold file, in the background.
 - **A new test runs on the old code first:** green there, it shows nothing. Old readings at many places are an experiment: fit them before guessing.
+- **A cause that fits every picture is still a reading** (D990 paint, wrong twice). Ask what one would see if the thing were simply not there, and look before the mend. A thing right one way and wrong the other goes back to the way that is right.
+- **His game's times count only with its window in front:** `front.ps1` in D990 paint's `_evidence`.
 - **A command that is printed for another to copy is read as printed:** mine lacked a space.
 - **Picture before figure, and a figure too good is the first sign** (12-29: an empty map read as a saving). A test's stand-in gets only what the real thing was seen to give: a track script has no `ffi.cast`, `copy`, `new`; it has `ac.fillStructWithBytes`.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D990 swift, ASSETTO, 12-29, handed on:** `…/p-d990-swift-A_2026-12-29.md`, T-180 `a-d990-near` 3ab648c2. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: which `SWIFT` cure makes our near land quick; the part `ways` of `Z:/consonance/a-d990/swift/swift_list.json` tells, on his go. Before it: `…/p-d990-carry-A_2026-12-29.md`.
+- **D990 paint, ASSETTO, 12-29, handed on:** `…/p-d990-paint-A_2026-12-29.md`, T-180 `a-d990-near` a4488e91, map `G:/t180-land-trial/t180b_new_rock`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: what mirrors does not see made meshes (cause unknown); slower at canyon-a, far-off, low sun: open `t180b_new_stay` (all but the rock) and today's in ONE sitting to say why; `shapes.kn5` has lamp paints too.
 - **L415 visit, ASSETTO, handed on:** `…/p-l415-visit-A_2026-12-29.md`, records `a-l415-rec`. The desktop's visit of four maps waits for his word.
 - **L414 panel, HUB, handed on:** `…/p-l414-panel-A_2026-12-29.md`, `a-l414-paint` 3c7b65b1. Open: a saved skin with graphics, the second car, 900x600.
 - **D989 memory, HUB, handed on:** `…/p-d989-memory-A_2026-12-28.md`. Next by size: the unread colour layer of the places' shadows (52 MB).
