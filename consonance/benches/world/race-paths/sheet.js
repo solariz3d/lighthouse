@@ -35,7 +35,7 @@ function draw(o, png) {
 
   // 2. the places where they met: the road laid out straight, both drive to the right, across drawn larger than along
   const gx = 1500, gw = (W - M - gx - 40) / 2, top = 230, gh = 376, before = 150, after = 150;
-  if (!meets.length) text(`In lap ${lap} the two were never within 40 m of each other.`, gx, top + 20, 32, SOFT);
+  if (!meets.length && cars.length > 1) text(`In lap ${lap} the two were never within 40 m of each other.`, gx, top + 20, 32, SOFT);
   meets.forEach((m, i) => { const x0 = gx + (i % 2) * (gw + 40), y0 = top + Math.floor(i / 2) * gh, ph = 236, py = y0 + 82, sx = gw / (before + after), R0 = Math.round(m.a.row) - before, all = [...Array(before + after + 1).keys()];
     const row = (r) => rows[((Math.round(r) % n) + n) % n], mid = (r) => { const e = row(r).edge; return e ? (e[0] - e[1]) / 2 : 0; }, half = Math.max(8, ...all.map((d) => { const e = row(R0 + d).edge; return e ? (e[0] + e[1]) / 2 : 0; })) + 1, sy = ph / (2 * half), X = (d) => x0 + d * sx, Y = (d, off) => py + ph / 2 - (off - mid(R0 + d)) * sy;
     badge(i, x0 + 24, y0 + 28, 22); text(m.head, x0 + 60, y0 + 4, 30, INK, 'l', 1); text(m.tell, x0 + 60, y0 + 42, 25, SOFT);
@@ -59,7 +59,7 @@ function draw(o, png) {
   meets.forEach((m, i) => { const x = X(m.a.row % n); poly(SOFT, 1.5, 1, [[x, s.y], [x, s.y + s.h]]); });
   dev.forEach((d, i) => { let l = []; d.forEach((v, b) => { if (v === null) { poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); l = []; } else l.push([X(b * BIN), Y(v)]); }); poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); });
   meets.forEach((m, i) => badge(i, X(m.a.row % n), s.y + s.h - 26, 18));
-  text(end[0], M, H - 96, 34, INK, 'l', 1); text(end[1], M, H - 50, 27, SOFT);
+  if (end) { text(end[0], M, H - 96, 34, INK, 'l', 1); text(end[1], M, H - 50, 27, SOFT); }
   const f = png.replace(/\.png$/, '.ops.txt'); fs.writeFileSync(f, ops.join('\n') + '\n'); execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'draw.ps1'), f, png], { windowsHide: true }); fs.unlinkSync(f); return { W, H };
 }
 module.exports = { draw, HUE };

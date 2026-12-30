@@ -2,14 +2,14 @@
 /* read.js: a race record against a road's line. Every car's place comes from where it was (x, y, z) and not from what its script said, so runs of any driver compare.
  *   line(profile, ups, road) -> { n, rows: [{ p, T, U, L, air, edge: [left, right] or null }] }   road: room.js --sections, for the road's edges; may be ''
  *   record(folder, car, line) -> { car, laps: Map lap -> { bins: Map bin -> off, clean, from, to, time }, track: [{ t, lap, row, u, off, h, kmh, on, x, y, z }], left: [..], walls }
- *   RACE lines of the car's own script, when it writes them: changes(folder, car) -> [{ t, row, why, ... }] */
+ *   RACE lines of the car's own script, when it writes them: changes(folder, car, its track) -> [{ t, row, why, ... }] */
 const fs = require('fs');
 const path = require('path');
 const T = require('../../lib/tree.js');
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => add(a, b, -1), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
 const BIN = 5;        // m of road in one comparison
-const FAR = 16;       // m from the line, or
+const FAR = 16;       // m from the line where the road's edges are not known, or
 const DEEP = 3;       // m over or under it on the ground: the car is no longer on this road
 const must = (f, what) => { if (!f || !fs.existsSync(f)) throw T.refuse(`${what}: there is nothing at ${f || '(not given)'}`); return f; };
 
@@ -46,7 +46,7 @@ function record(folder, car, L) {
     if (b < 0 || bd > 900) for (let i = 0; i < n; i++) { const d = d2(i, x.p); if (d < bd) { bd = d; b = i; } }
     const r = rows[b], q = sub(x.p, r.p), row = (b + Math.max(-1, Math.min(1, dot(q, r.T))) + n) % n, off = dot(q, r.L), h = dot(q, r.U);
     if (u === null) { u = row; lap = row > n * 0.6 ? 0 : 1; } else { let step = row - (((u % n) + n) % n); if (step > n / 2) step -= n; if (step < -n / 2) step += n; u += step; }
-    const l = Math.floor(u / n) + (track.length ? track[0].base : lap), edge = r.edge, on = !(bd > 900) && Math.abs(off) < FAR && (r.air || !(x.ground > 0.5) || Math.abs(h) < DEEP) && !(edge && !r.air && x.ground > 0.5 && (off > edge[0] + 1 || off < -edge[1] - 1));
+    const l = Math.floor(u / n) + (track.length ? track[0].base : lap), edge = r.edge, on = !(bd > 900) && (Math.abs(off) < FAR || (edge && !r.air)) && (r.air || !(x.ground > 0.5) || Math.abs(h) < DEEP) && !(edge && !r.air && x.ground > 0.5 && (off > edge[0] + 1 || off < -edge[1] - 1));
     if (!on && !away && track.length && x.kmh > 20 && !jumped) left.push({ t: x.t, row: b + 1, lap: l, why: 'left the road' }); away = !on;
     track.push({ t: x.t, base: track.length ? track[0].base : lap, lap: l, row, u, off, h, kmh: x.kmh, on, p: x.p, air: r.air }); was = x; k = b; }
   const laps = new Map(); for (let i = 0; i < track.length; i++) { const a = track[i]; let g = laps.get(a.lap); if (!g) laps.set(a.lap, g = { bins: new Map(), clean: true, from: a.t, to: a.t }); g.to = a.t; if (!a.on) { g.clean = false; continue; }
@@ -59,9 +59,11 @@ function record(folder, car, L) {
 }
 
 /** what the race car's script wrote at each change of mind: RACE|car|t|row|off|own|chosen|why|other|ahead|across|closing */
-function changes(folder, car) {
+function changes(folder, car, track) {
   const f = path.join(folder, 'custom_shaders_patch.log'); if (!fs.existsSync(f)) return []; const out = [];
-  for (const m of fs.readFileSync(f, 'utf8').matchAll(/RACE\|([^\r\n]*)/g)) { const c = m[1].split('|'); if (Number(c[0]) !== car || !Number.isFinite(Number(c[1]))) continue; const why = (c[6] || '').trim(), z = out[out.length - 1]; if (z && z.why === why) continue; out.push({ t: +c[1], row: +c[2], off: +c[3], own: +c[4], chosen: c[5] === '' ? NaN : Number(c[5]), why }); }
-  return out;
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/RACE\|([^\r\n]*)/g)) { const c = m[1].split('|'); if (Number(c[0]) !== car || !Number.isFinite(Number(c[1]))) continue; const why = (c[6] || '').replace(/^=\s*/, '').trim(); out.push({ t: +c[1], row: +c[2], off: +c[3], own: +c[4], chosen: c[5] === '' ? NaN : Number(c[5]), why }); }
+  // the script's clock is not the record's: the difference is the middle one of where the same place was passed
+  const d = []; for (const x of out) { let best = null; for (const s of track) if (Math.abs(s.row - x.row) < 4 && Math.abs(s.off - x.off) < 1.5 && Math.abs(s.t - x.t) < 20 && (!best || Math.abs(s.row - x.row) < Math.abs(best.row - x.row))) best = s; if (best) d.push(x.t - best.t); }
+  d.sort((a, b) => a - b); const by = d.length ? d[d.length >> 1] : 0; for (const x of out) x.t -= by; return out.filter((x, i) => !i || x.why !== out[i - 1].why);
 }
 module.exports = { line, record, changes, BIN };
