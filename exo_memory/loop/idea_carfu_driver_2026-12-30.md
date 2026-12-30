@@ -25,3 +25,16 @@ HIS, 12-03 04:58, the same idea's first word: "carfu is a term in the community,
 HIS, 05:59: "yeah we could put the carfu measure from like, clean, to dirty, but idk what the middle words would be"
 - Put to him (mine): **Clean** (leaves room, no touching) · **Rubbin'** (side by side touches, holds its ground; from his "rubbing is racing") · **Rough** (leans on you, closes the door) · **Dirty** (the tap before a jump, off the turn). His to choose.
 - So the ordinary race is Rubbin'; carfu proper begins at Rough. Even Dirty keeps the page's rule: subtle, and never at its own race's cost.
+
+## Three characters, not amounts of contact (this replaces the four words above)
+HIS, 06:01: "it should be more than that, i want dirty to be like, evil villian archetype, aggresive is like, utilitarian violence for their line, and clean is like, base AI brain, it can still be aggressive just in a clean way" (before it he turned down "rubbin" and "scrappy")
+
+| | what it wants (my reading) | contact |
+|---|---|---|
+| **Clean** | to win. The base brain, the late cut and all; hard but fair | happens, never meant |
+| **Aggressive** | its line. You are in the way of it, nothing personal | as much as the line needs, then it is done with you |
+| **Dirty** | you. The villain | chosen: the moment that costs you most, the tap before the lip, off the turn |
+
+- **So the rule "a move only where it serves its own line" is Aggressive's, not Dirty's.** The villain will give up a little of its own race to ruin yours, and waits for the right place. It stays subtle and elegant (his 05:57).
+- Mine, for the villain: it remembers. Pass it or tap it and it comes for you; it leaves the others alone. One villain in a field is a story, ten is a derby: in a full field set to Dirty, a few are villains and the rest Aggressive.
+- **Wrong if** a player cannot tell from the seat, without being told, which of the three is behind them.
