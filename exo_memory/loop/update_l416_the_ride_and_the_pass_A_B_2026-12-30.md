@@ -1,0 +1,7 @@
+# Update, L416, Alpha and Bravo: the ride's damping holds, and the pass did not come again (librarian, L, 12-30 03:0x)
+
+L-9 (`cars/l_d416_ride`: L-8's car with the real tyre's damping under the scripted wheels), 0.94 in front, three laps from the grid:
+- **Freeze:** he dragged the window for 4.61 s; both cars drove 605 m on, 0.1 and 0.2 m beside their line after it. The mend is proved.
+- **Damping, Alpha's to take in:** two places in `Wheel` (`kD = 700`, `derivativeFilter = 0.005`; and a fresh start when the ray comes back from no hit). A wheel off the road 3.2 % of the time (L-8: 4.6 and 4.0; A-6: 5.6 and 4.9); on the worst 200 m, rows 5000 on, 18 and 23 % against 37 and 42. The body's heave is the same: that is the road. Laps and 6 landings the same. Whether it LOOKS calmer is his to say; not heard yet.
+- **No pass, Bravo:** the same cars, paces and chooser as L-8, which passed on lap 1 and was 10.8 s clear; here 0.1 to 0.4 s behind for three laps, both 101.5 s. So L-8's pass hangs on the start, and I called it too soon. The quicker one drives 97.3 alone in front: some 4 s a lap are lost behind the other. B-5 (0.92, without the mend) the same: no pass.
+SOURCES: C:/consonance-scratch/l416-game/runs/L-9-ride-grid · C:/consonance-scratch/l416-game/runs/L-8-live-grid · C:/consonance-scratch/l416-game/runs/B-5-past-grid · C:/consonance-scratch/l416-game/cars/l_d416_ride/data/t180_driver.lua
