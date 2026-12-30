@@ -1,0 +1,50 @@
+# the restore's own lines (run.out), then my second compare at 11:37 against the copy of 11:21
+Documents: 2131 files before; equal 2131, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 54289 files before; equal 54289, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+Documents 2131 and AC 54289, SAME twice (place286.js verify, 11:37)
+
+# the reader
+how far: row 10 to 837 of 5200 (0.83 km) in 18 s, up to 270 km/h; 0 km/h at the end; ended by nothing the record names; his folders the same
+pedals and gears: gas took, brake took, clutch untried, steer took, gear NOT TAKEN; gears driven 1
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -4; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 7, told up to 7 degrees; 19 in 20 within 0.3; never far enough behind to say how fast
+front right turned: stood up to 7, told up to 7 degrees; 19 in 20 within 0.4; never far enough behind to say how fast
+rear left   turned: stood up to 10, told up to 10 degrees; 19 in 20 within 0.7; never far enough behind to say how fast
+rear right  turned: stood up to 10, told up to 10 degrees; 19 in 20 within 0.4; never far enough behind to say how fast
+height over the road, mm, the middle and 9 in 10: under 20 km/h 424 (398 to 444); 50 to 150 413 (407 to 422); 150 to 250 394 (317 to 422); over 250 310 (245 to 323)
+the nose for a full stick, rad/s, the car for ANSWER: 140-200 km/h 5.0 for 3.2 (1.54); 200-260 km/h 3.2 for 3.3 (0.97)
+the line: 37.0 m off at most, row 837, 0 km/h; no swing; the slide went OVER 50 degrees at row 10, 1 km/h
+
+# the crash stretch in the trial beside the game, old hands, then mended
+row    200  220  240  260  280  300  320  340  360  380  400  420  440  460  480  500  520  540  560  580  600  620  640  660  680  700  720  740  760  780
+game   0.5  1.1  1.4  1.0  0.7  0.6  0.1 -0.8 -1.7 -2.5 -2.5 -1.8 -1.3 -0.5  0.4  1.1  1.2  0.7  0.4  0.4  0.6  0.7  0.9  1.0  1.3  1.7  2.3               
+trial  0.3  0.5  0.4  0.1 -0.2 -0.5 -1.0 -1.5 -1.6 -0.9  0.6  1.7  2.1  2.5  2.7  2.7  2.2  1.2  0.4 -0.0 -0.1  0.2  0.6  1.2  1.6  2.1  2.5  2.6  2.4  2.0
+trial  0.3  0.5  0.4  0.2  0.1 -0.1 -0.5 -1.0 -1.2 -0.8  0.1  0.5  0.5  0.7  0.9  1.2  1.1  0.8  0.6  0.7  1.0  1.0  1.0  0.9  0.8  0.7  0.7  0.6  0.2 -0.3
+
+# the whole way to row 5200 in the trial
+w_k3.2-0-100-7.txt: rough 0 rate 100: nearest wheel to an edge -0.05 m at row 3814 (202 km/h); farthest off the line 3.7 m; a wheel over an edge at rows: 3812
+w_k3.2-1-200-8.txt: rough 1 rate 200: nearest wheel to an edge -4.05 m at row 549.3 (239.5 km/h); farthest off the line 7.8 m; a wheel over an edge at rows: 516 577 1291 1353 1649 1873 1933 2624 3210 4302 4659
+w_k4.5-0-100-7.txt: rough 0 rate 100: nearest wheel to an edge 1.06 m at row 3214.1 (275.1 km/h); farthest off the line 3.5 m; a wheel over an edge at rows: none
+w_k4.5-0-200-7.txt: rough 0 rate 200: nearest wheel to an edge 1.06 m at row 3214.1 (275.1 km/h); farthest off the line 3.5 m; a wheel over an edge at rows: none
+w_k4.5-1-200-7.txt: rough 1 rate 200: nearest wheel to an edge -0.53 m at row 2652.6 (268.6 km/h); farthest off the line 4.1 m; a wheel over an edge at rows: 1222 2633
+w_k4.5-1-200-8.txt: rough 1 rate 200: nearest wheel to an edge -3.18 m at row 4329.8 (308.3 km/h); farthest off the line 7.6 m; a wheel over an edge at rows: 523 1654 2624 3209 4305
+w_k6-0-100-7.txt: rough 0 rate 100: nearest wheel to an edge 0.99 m at row 3214.4 (275.1 km/h); farthest off the line 3.3 m; a wheel over an edge at rows: none
+w_k6-0-200-7.txt: rough 0 rate 200: nearest wheel to an edge 0.99 m at row 3214.4 (275.1 km/h); farthest off the line 3.3 m; a wheel over an edge at rows: none
+w_k6-1-200-7.txt: rough 1 rate 200: nearest wheel to an edge -0.23 m at row 2652.3 (268.6 km/h); farthest off the line 4.1 m; a wheel over an edge at rows: 2643
+w_k6-1-200-8.txt: rough 1 rate 200: nearest wheel to an edge -1.82 m at row 4332.3 (308.7 km/h); farthest off the line 7.7 m; a wheel over an edge at rows: 536 1655 2625 3210 4314
+w_mid_0_200.txt: rough 0 rate 200: nearest wheel to an edge -0.38 m at row 749.8 (275.2 km/h); farthest off the line 2.6 m; a wheel over an edge at rows: 722 1850 3812
+w_mid_1_100.txt: rough 1 rate 100: nearest wheel to an edge -2.15 m at row 4963.9 (208.8 km/h); farthest off the line 4.8 m; a wheel over an edge at rows: 454 689 750 1845 2624 3104 3811 3940 4942
+w_mid_1_200.txt: rough 1 rate 200: nearest wheel to an edge -2.15 m at row 4963.6 (209.6 km/h); farthest off the line 4.8 m; a wheel over an edge at rows: 454 689 750 1845 2624 3104 3811 3939 4941
+w_new_0_200.txt: rough 0 rate 200: nearest wheel to an edge -0.05 m at row 3814 (202 km/h); farthest off the line 3.7 m; a wheel over an edge at rows: 3812
+w_new_1_100.txt: rough 1 rate 100: nearest wheel to an edge -1.65 m at row 1234.6 (315.9 km/h); farthest off the line 4.0 m; a wheel over an edge at rows: 576 688 1204 1266 2625 3807 4126 4669 4948
+w_new_1_200.txt: rough 1 rate 200: nearest wheel to an edge -1.65 m at row 1234.6 (315.9 km/h); farthest off the line 4.1 m; a wheel over an edge at rows: 576 688 1204 1266 2625 3807 4126 4669 4947
+w_old_0_200.txt: rough 0 rate 200: nearest wheel to an edge -1.58 m at row 1849.2 (273.5 km/h); farthest off the line 2.6 m; a wheel over an edge at rows: 722 1829 3809 3914
+w_old_1_100.txt: rough 1 rate 100: nearest wheel to an edge -2.27 m at row 4964.1 (208.8 km/h); farthest off the line 4.6 m; a wheel over an edge at rows: 196 454 688 748 1215 1829 2624 3104 3223 3809 3920 4110 4939
+w_old_1_200.txt: rough 1 rate 200: nearest wheel to an edge -2.25 m at row 3944.3 (233 km/h); farthest off the line 4.6 m; a wheel over an edge at rows: 196 454 688 748 1215 1829 2624 3104 3223 3809 3919 4109 4940
+
+# the next car
+    row 10 to 5200 in 80 s, up to 340 km/h, 3.8 m off at most; gears 1 2 3; the wheels to 8, 8, 8, 8 degrees
+  wheels_toe_lr.ini new
+  wheels_toe_rr.ini new
+  ctrl_4ws.ini new
+built from 63009ea The line for a car that strays keeps 4.5 m from the road's edges

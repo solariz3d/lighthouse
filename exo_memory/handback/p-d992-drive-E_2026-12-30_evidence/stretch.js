@@ -1,0 +1,18 @@
+// the game's own stretch in the trial: node stretch.js <hands file> [set json] [--to row] : the track's line, the speeds the car had, the lean it stood at; off by row beside the game's
+const fs=require('fs'),W='C:/consonance-scratch/e-d992/',L='C:/consonance-scratch/l416-base/lines/',id='thunderhead_raceway__no_dogbowls';
+const {lua,steer}=require(W+'driver/real/hands_lua.js'),{read}=require(W+'driver/real/hands_drive.js'),H=require(W+'driver/real/hands_laps.js'),{dot,cross,sub,unit}=H;
+const pf=L+`t180_profile_${id}.csv`,uf=L+`t180_up_${id}.csv`,R=H.road(pf,uf),D='Z:/consonance/e-d992/first/runs/E-52-first-drive/';
+const a=process.argv.slice(2),hands=a[0],set=JSON.parse(a[1]&&a[1][0]==='{'?a[1]:'{}'),nolean=a.includes('nolean');
+const S=read(fs.readFileSync(D+'custom_shaders_patch.log','utf8')).S.filter(x=>x.t>0&&x.t<14.12);
+const cols=fs.readFileSync(D+'rec/rec_0000.tsv','utf8').split(/\r?\n/).find(l=>l.startsWith('H\tcols_S')).split('\t')[2].split(',');const c=k=>1+cols.indexOf(k);
+const lean={},cnt={};let k=10;for(const f of fs.readdirSync(D+'rec').sort())for(const l of fs.readFileSync(D+'rec/'+f,'utf8').split(/\r?\n/)){const p=l.split('\t');if(p[0]!=='A'||p[2]!=='1'||+p[1]<13.8||+p[1]>27.38||p.length<=cols.length)continue;
+ const P=['x','y','z'].map(q=>+p[c(q)]),pi=+p[c('pitch')]/57.29578,ro=+p[c('roll')]/57.29578,h=+p[c('hdg')]/57.29578,fw=[Math.sin(h)*Math.cos(pi),Math.sin(pi),Math.cos(h)*Math.cos(pi)],r0=unit(cross(fw,[0,1,0])),u0=cross(r0,fw),up=u0.map((v,i)=>v*Math.cos(ro)-r0[i]*Math.sin(ro));
+ let best=1e9;for(let q=k-3;q<k+8;q++){const d=sub(P,R.at(q)),e=dot(d,d);if(e<best){best=e;k=q}}const q=R.w(k);lean[q]=(lean[q]||0)+dot(up,R.E[q]);cnt[q]=(cnt[q]||0)+1}
+const LE=[];let last=0;for(let q=0;q<900;q++){if(cnt[q])last=lean[q]/cnt[q];LE.push(nolean?0:last)}
+const spd=(r)=>{let i=S.findIndex(x=>x.row>=r);if(i<0)return S[S.length-1].kmh/3.6;if(i===0)return Math.max(8,S[0].kmh/3.6);const A=S[i-1],B=S[i];return Math.max(8,(A.kmh+(r-A.row)/(B.row-A.row)*(B.kmh-A.kmh))/3.6)};
+const T='{"grip":1.011,"arm":0.848,"peak":0.262,"nose":37.0,"home":26.7,"damp":3.82}',tyre=Object.entries(JSON.parse(T)).map(([x,y])=>x+'='+y).join(',');
+let sim=fs.readFileSync(W+'driver/real/hands_try.lua','utf8').replace(/\r\n/g,'\n');const rep=(x,y)=>{if(sim.split(x).length!==2)throw new Error('not once '+x);sim=sim.replace(x,()=>y)};
+rep('local lean = (JOB.lean or 0) * (math.floor(x / 150) % 2 == 0 and 1 or -1)','local lean = math.asin(JOB.leans[k] or 0)');rep('from = 20, metres = R.n - 320','from = 60, metres = 740');
+const head=`${steer('Z:/consonance/e-d992/cars/e_d992_whole/data')}\n${fs.readFileSync(W+'driver/real/hands_wheels.lua','utf8')}\nHands=(function()\n${fs.readFileSync(hands,'utf8')}\nend)()\n${Object.entries(set).map(([x,y])=>`Hands.SET.${x}=${y}`).join('\n')}\nJOB={kind='lap',car='wheels',tyre={${tyre}},limit={cap=40,rate=200},rough=0,leans={${LE.map(x=>x.toFixed(5)).join(',')}}}\nLINE=[=[\n${fs.readFileSync(pf,'utf8').trim().split(/\r?\n/).slice(1).join('\n')}\n]=]\nUP=[=[\n${fs.readFileSync(uf,'utf8').trim().split(/\r?\n/).slice(1).join('\n')}\n]=]\nSPEED=[=[\n${R.P.map((_,i)=>spd(i).toFixed(2)+' 0').join('\n')}\n]=]\nHELD=''\n`;
+lua([],head+sim).then(o=>{const q=o[0],at=(r)=>q.reduce((b,x)=>Math.abs(x[1]-1-r)<Math.abs(b[1]-1-r)?x:b),g=(r)=>S.reduce((b,x)=>Math.abs(x.row-r)<Math.abs(b.row-r)?x:b);
+ const rows=[];for(let r=200;r<=780;r+=20)rows.push(r);console.log('row  '+rows.map(r=>String(r).padStart(5)).join(''));console.log('game '+rows.map(r=>(r<738?g(r).off_m.toFixed(1):'').padStart(5)).join(''));console.log('trial'+rows.map(r=>at(r)[2].toFixed(1).padStart(5)).join(''))}).catch(e=>console.log(e.message));

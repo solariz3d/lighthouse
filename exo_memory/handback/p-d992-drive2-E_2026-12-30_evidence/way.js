@@ -1,0 +1,10 @@
+// the whole way from the game's own record: node way.js <run folder> <line csv the car carried> <from s> <step rows> : row, off that line, off the old line, speed, and how far the nearest wheel is inside the road's edge
+const fs=require('fs'),L='C:/consonance-scratch/l416-base/lines/',id='thunderhead_raceway__no_dogbowls',room=require('C:/consonance-scratch/e-d992/driver/race/room.js');
+const [D,line,from,step]=process.argv.slice(2),uf=L+`t180_up_${id}.csv`,old=room.readLine(L+`t180_profile_${id}.csv`,uf),R=room.readLine(line,uf),M=room.readMesh('C:/Users/nname/Downloads/t180-fresh','G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway','no_dogbowls');
+const cols=fs.readFileSync(D+'/rec/rec_0000.tsv','utf8').split(/\r?\n/).find(l=>l.startsWith('H\tcols_S')).split('\t')[2].split(','),c=k=>1+cols.indexOf(k),sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let k=10,last=-99,worst=[9,0];const E={};const edge=(q)=>{q=Math.round(q/5)*5;if(!(q in E)){const r=old[q];if(!r||r.air||!r.U)return E[q]=null;const s=room.cut(M,r),l=room.walk(s,1),g=room.walk(s,-1);E[q]=l&&g?[l.end,g.end]:null}return E[q]};
+for(const f of fs.readdirSync(D+'/rec').sort())for(const l of fs.readFileSync(D+'/rec/'+f,'utf8').split(/\r?\n/)){const p=l.split('\t');if(p[0]!=='A'||p[2]!=='1'||+p[1]<+from||p.length<=cols.length)continue;const P=['x','y','z'].map(q=>+p[c(q)]);
+ let b=1e9;for(let q=Math.max(0,k-3);q<k+12;q++){const d=sub(P,old[q].p),e=dot(d,d);if(e<b){b=e;k=q}}if(b>2500){console.log('t',p[1],'more than 50 m from the line');break}
+ const o=dot(sub(P,old[k].p),old[k].L||[0,0,0]),n=dot(sub(P,R[k].p),R[k].L||[0,0,0]),e=edge(k),h=e?Math.min(e[0]-o,e[1]+o)-0.9:NaN;if(h<worst[0])worst=[h,k];
+ if(k-last>=+step){last=k;console.log(`t ${(+p[1]).toFixed(1)} row ${k} | off its line ${n.toFixed(1)} | off the old line ${o.toFixed(1)} | ${(+p[c('kmh')]).toFixed(0)} km/h gear ${p[c('gear')]} | wheel inside the edge ${h.toFixed(1)} | ground ${['lk0','lk1','lk2','lk3'].map(q=>(+p[c(q)]).toFixed(1)).join(' ')}`)}}
+console.log('nearest to an edge',worst[0].toFixed(2),'at row',worst[1]);

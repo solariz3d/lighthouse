@@ -1,0 +1,42 @@
+== first/runs/E-52-first-drive
+how far, by the game's record: row 10 to 734 of 5200, 0.73 km in 14 s, up to 270 km/h at row 725; there, at 269 km/h and 2.5 m off its line, a wheel lost the road, and from row 770 it fell; ended by nothing the record names; his folders the same
+after that the game put the car elsewhere, 21 s after the lights, and ran on for 31 s: not counted here
+the line: 2.7 m off at most, row 391, 206 km/h; the nose never over 50 degrees off its way
+gears: 0 changes; 14.0 s in 1
+pedals and gears: gas took, brake took, clutch untried, steer took, gear NOT TAKEN
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -4; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 7, told up to 7 degrees; 19 in 20 within 0.3; fastest in the record 34 degrees a second, at 6.4 s
+front right turned: stood up to 7, told up to 7 degrees; 19 in 20 within 0.3; fastest in the record 32 degrees a second, at 6.5 s
+rear left   turned: stood up to 10, told up to 10 degrees; 19 in 20 within 0.7; fastest in the record 61 degrees a second, at 6.5 s
+rear right  turned: stood up to 10, told up to 10 degrees; 19 in 20 within 0.3; fastest in the record 25 degrees a second, at 6.5 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h 424 (398 to 444); 50 to 150 413 (407 to 422); 150 to 250 395 (319 to 422); over 250 310 (302 to 323)
+the nose for a full stick, rad/s, the car for ANSWER: 140-200 km/h 5.0 for 3.2 (1.54); 200-260 km/h 3.2 for 3.3 (0.97)
+swings: none
+
+== second/runs/E-53-second-drive
+how far, by the game's record: row 10 to 1901 of 5200, 1.89 km in 32 s, up to 335 km/h at row 1518; there, at 171 km/h and 13.5 m off its line, a wheel lost the road, and from row 1907 it fell; ended by in_the_air; his folders the same
+the line: 13.5 m off at most, row 1901, 171 km/h; the nose went OVER 50 degrees off its way at row 1783, 267 km/h
+gears: 68 changes; 17.1 s in 1, 10.3 s in 2, 4.4 s in 3
+THE DRIVER'S LINES END at 15.8 s of 31.8: what follows is of that part only
+pedals and gears: gas took, brake took, clutch NOT TAKEN, steer took, gear took
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -4; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 9, told up to 9 degrees; 19 in 20 within 0.6; fastest in the record 213 degrees a second, at 29.6 s
+front right turned: stood up to 10, told up to 10 degrees; 19 in 20 within 0.3; fastest in the record 212 degrees a second, at 29.6 s
+rear left   turned: stood up to 11, told up to 11 degrees; 19 in 20 within 0.4; fastest in the record 213 degrees a second, at 30.0 s
+rear right  turned: stood up to 11, told up to 11 degrees; 19 in 20 within 0.4; fastest in the record 209 degrees a second, at 29.2 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h 429 (402 to 448); 50 to 150 416 (409 to 426); 150 to 250 397 (359 to 419); over 250 no reading
+the nose for a full stick, rad/s, the car for ANSWER: 140-200 km/h 4.6 for 3.2 (1.42); 200-260 km/h 6.1 for 3.3 (1.86)
+swings: none
+
+== the log check on the car of the second drive, then on the new build
+Z:/consonance/e-d993/lap_old.txt:RED the log lasts to the end of the drive: 1694 lines, the patch keeps 1,000; the last row told is 5199.97
+Z:/consonance/e-d993/lap_new.txt:ok  the log lasts to the end of the drive
+new log: 490 lines, longest 488
+
+== exit code of the game beside how the run ended, all runs of the queue with both
+      2 0 | the app ended it: no | ended by the runner: [33mfalse[39m
+      1 1 | the app ended it: no | ended by the runner: [33mtrue[39m
+      5 3221225477 | the app ended it: reason=cap | ended by the runner: [33mfalse[39m
+      2 3221225477 | the app ended it: reason=contact | ended by the runner: [33mfalse[39m
+     37 3221225477 | the app ended it: reason=laps | ended by the runner: [33mfalse[39m
+      1 3221225477 | the app ended it: reason=stalled | ended by the runner: [33mfalse[39m
