@@ -82,3 +82,10 @@ The last driving night: 29 runs from 19:33 to 22:15, his screen the game's all t
 ABSENT: whether ours waits for the lights; what ten cost in frames; whether the cars can tell each other their side through the patch (read, never run); any test of the new driver code.
 **Wrong if** after round 1 two of ours touch with no freeze and nothing had appeared inside the braking distance; or one leaves the road alone; or a lone lap changes by more than 1 % because it sees. The Third Place's list stands for round 2.
 **Answered 12-30:** faster first, once L416 is in (top of this page). How hard they race him waits for round 2.
+
+## Added 12-30 05:0x: the override, with his lap to follow
+- HIS, 05:00: "we also havent added the turbine override or turbine into the ai driver, it should be, it should help it get even faster, but it needs to be balanced still. waiting till the straights to activate it, then turning past a certain angle using it is a waste scrubbing too much speed". The same as 12-04 03:25 (`briefs/t180_export_ai_line.md`:232).
+- **His lap of tonight in the new Mach 6 does it** (`C:/consonance-scratch/lib-s125/burner.js`, L only): 11 holds, 24 % of the lap, always flat out; pressed as the nose comes back out of a bend, then a mean of 5 to 12 degrees; at 20 to 30 degrees held 9 % of the time, at 5 to 10 degrees 48 %. It about doubles what he gains: 62 to 89 km/h a second with it, 30 to 49 without, from 250 to 450 km/h. The longest hold 7.0 s (rows 396 to 1187).
+- **Together with the real engine, never before it:** our flat push is already about 1.55 times his on the finish straight. Real push without the override, plus the override by his rule, inside the car's own heat model (`script_turbojet.lua`).
+- HIS, 04:53, on the whole: "just how we have now, but it drives the real car". Order given to him: the player's seat first, then an opponent's `STEER_JOINT` standing still, then opponents. In the real car the override is simply there. (note `librarian/2026-12-30.laptop.md`, 04:52)
+- **Wrong if** it is held in a bend past 20 degrees of nose, or the turbine overheats in three laps, or a lap with it is not quicker than one without.
