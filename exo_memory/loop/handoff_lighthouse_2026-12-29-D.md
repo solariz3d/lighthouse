@@ -13,6 +13,13 @@ The map now runs on 4.06 to 4.75 GB of the card, was 9.8 to 10.2, and looks as t
 5. L keeps no leftovers when 3 and 4 are checked.
 6. Never push from the T-180 one without `push-check.cjs`. Heads with his songs since last night: every commit of `lib-his-1229-NEVER-PUSH` (409242b0, 64cad1d4, f6cc55ba, 14ebc0f1), beside last night's list.
 
+## Also on the private page, laid by the librarian (sums in `d-to-l-lib.sha256`)
+- **`ai_driver_hazenloop_replay.zip`, asked for by him** (HIS, 23:21: "also the hazen loop replay of the ai Driver making the jumps"). Have it ready to watch FIRST. In it: `replay/AI_driver_hazenloop_all_jumps.acreplay` to `Documents/Assetto Corsa/replay`, and `cars/o_d987_t180_jump` to the game's `content/cars`: the replay does not open without that car. It also needs hazenloop and the Sports-125 on L. The run is O-8c: 8 jumps of 8. The replay itself was not opened again on D.
+- `driver-runs-1229.tar.zst`: the ten-car run (P-5b), car21's ten, Thunderhead and Hazen: what round 1 of the driver's plan counts without the game. With last night's `driver-centrifuge-B4.tar.zst` its first counts can be made on L.
+- `memories-D-2026-12-29.tar`: all seats' notes; take what is newer, never lay over. New: `old-map-out-first.md`.
+- `intro-recipe-1229.tar.zst`: the smoke film's scripts and the 60 film; the rendering is D's.
+- `pictures-and-scripts-1229.tar.zst`: the pairs shown to him, and today's small scripts.
+
 ## Where the work stands
 - **D990, the map's memory.** Figures, today / new: card 9.79 to 10.24 / 4.06 to 4.75 GB; frames seat 186 / 228, hub 241 / 275, hub by night 226 / 239, nuclear 368 / 344, low sun 399 / 355, canyon 288 / 240, from high up 282 / 206, rim road at 360 km/h 371. One opening each, eight hours apart. STILL DIFFERENT: ponds and glass roofs mirror sky, not cliff (no cure known); far lamps show at night that today's map hides. Pairs: `Z:/consonance/a-d990/for_him`, on D.
 - **For the canyon's frames:** the add-on's own loader draws it twice as fast (555 against 259) but takes 7.5 GB; why ours is slower there is narrowed, not known: `handback/p-d990-swift-A_2026-12-29.md`.
