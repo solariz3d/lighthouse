@@ -1,0 +1,10 @@
+# E's carry (D993 whole handed on, 2026-12-30)
+- **The real car has driven twice in the game: 0.73 km, then 1.89 km. The third drive lies ready, not started:** `bash Z:/consonance/e-d993/third/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d993/third/work/STOP`. Driver branch `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`.
+- **Read it with one command** (go.sh runs it by itself): `node driver/real/real_drive.js Z:/consonance/e-d993/third/runs/E-54-third-drive`; the whole way with `real_record.js <run> 20`; beside the trial with `hands_road.js --run <run> ... --rows a,b`.
+- **Look first at:** rows 1634 to 1760 (place, asked speed, lean); whether each second row of the log is whole (lines up to 488 characters, 484 seen); rows 3210 to 3280 and 3840 to 3990, where the rough trial goes over.
+- **Line, up and speeds are one set.** Never move the line without making the other two: `Z:/consonance/a-d993/final.sh`.
+- **The run's clock starts at loading, not at the lights:** 13 s went by before the lights. Drive + 13 s must be well under limit_s.
+- **A new trial file named hands_*.lua goes into the car** unless TRIALS in build.js names it. Read the list of the car's files after every build.
+- **The skin in the grid row is drawn by chance.** It is no change of the order.
+- **Exit code 3221225477 is how every run ends that our app closes.** Not a fault.
+- **A new drive needs a new folder:** copy third/, new run name in lay.cjs, go.sh, restore_try.cjs, then lay, then restore_try on copies with that exact order.
