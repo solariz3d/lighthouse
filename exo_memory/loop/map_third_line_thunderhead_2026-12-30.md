@@ -52,6 +52,17 @@ And his of 12-28 02:04: "they should all have been put onto the starting grid, a
 - **Order:** the lone laps and the first two-car race do not wait for it. As soon as it stands, races 2 and 3 both start from the grid (never one of each). Then four from the grid.
 - **Wrong if** a car moves before the lights, or two touch before the first corner, or the picture shows one cutting across another.
 
+## Added 01:24: for any T-180 track, not for Thunderhead
+**HIS:** "but remember this shouldnt just be for thunderhead. it should auto fit into any t-180 tracks grid with how many drivers they spawn in, could change the difficulty and what they drive, their skins will be randomized from their collection of that car"
+Thunderhead is where it is tried. **Nothing made tonight may hold a place, a number or a name of it.**
+- **Tonight, the grid:** from the track's own places, as many cars as asked for, his car last. Counted on L, by the names in the road files: 12 on centrifuge, coast, hazenloop and the medium aurora; 14 on eagleton and laniakea; 24 Miandros; 26 sakura; 33 the long aurora (35 in the pits); 48 rainbow_rd and thunderhead. More asked for than there are places: said and refused, or as many as fit, never two in one.
+- **Tonight, skins:** each car draws one from what is installed for that car, by a seed that is written down, no two alike while there are enough (the T-180 cars on L have 2 to 5). The runner gives every car the same one today (`harness/tools/queue987.js`:58, :92); it already takes a car, skin and level for each (`place286.js`:235).
+- **Shown on a second track** once two leave Thunderhead's grid clean: a start on one with other places and no jump, and nothing changed for it.
+- **The hub has the page for all of it:** how many (31 at most), each one's car, skin and strength, strongest to weakest, the grid start with him behind (T-180 `app/home/drive/session.js`:83, :175-196; `src-tauri/src/launch.rs`:388-391). It gives the skins in turn, not by chance. It writes for the game's own AI, not for ours. Joining the two is round 4 of `loop/plan_driver_next_rounds_2026-12-29.md`, not tonight; so keep the runner's words the hub's words (car, skin, level for each place).
+- **Not tonight:**
+  - *Difficulty.* `loop/plan_driver_difficulty_2026-12-28.md`: "The car first, then the slider". Today's level only slows the car on the same line. The number goes through, no more.
+  - *What they drive.* Ours is built into one car. NOT known how it does in the others; keep what belongs to the car apart from what belongs to the race, so another can be put in.
+
 ## Added 01:3x: what our older pages hold for this (his, 01:22: "yes look into the research and journals we did more")
 1. **One old rule is OUT.** `research/t180_driver_reacts_to_other_cars_2026-12-03.md`:10, :184-193: "only the car behind moves", with a check that a car ahead moves exactly 0 m. Built so, race 3 cannot differ from race 2 and there is no third line. His word of 12-28 05:53 stands instead: a car keeps its line while it can have it, and either of the two may be the one that cannot. The rest of that page holds: the road before the contact, braking straight, the braking distances.
 2. **How two cars tell each other their way:** `ac.connect`, car script to car script, both sides with the same layout (same page, :167-180; read in the patch's own files, never run). It answers the first line of "Not known" on paper. First come has the side; a tie goes to the lower index.
