@@ -11,7 +11,7 @@
 - Code: `C:/Consonance/t180-ai-driver`, main 3fd4933, level with origin: `driver/README.md`, `driver/field/`, `driver/lines/`, `harness/README.md` (`tools/queue987.js`)
 
 ## Checked, on L tonight
-- Thunderhead is installed, both layouts. Ours drives `no_dogbowls`: the installed car `o_d987_t180_jump` holds `data/t180_line_thunderhead_raceway__no_dogbowls.csv`.
+- Thunderhead is installed, both layouts. Ours drives `no_dogbowls`. **Corrected 01:2x, found by the chair:** the installed car `o_d987_t180_jump` holds only small corrections to its line there (`data/t180_line_…no_dogbowls.csv`); the line itself and the way out of the pits come from the runner, and both were in D's records (`C:/consonance-scratch/l416-base/lines/`).
 - The runner knows L's folders (`harness/tools/roots286.js`:8). 585 GB free. The game is closed.
 - On this track in December, on D: the new car 3 whole laps, 106.5, 99.6, 99.8 s, 3 jumps of 3. Ten at once: 9 of 10 finished, 26 of 26 jumps, and "the ten do not see each other".
 - D's records of those runs are here: `C:/consonance-scratch/d-to-l-1229/driver-runs-1229.tar.zst` (Windows' own `tar.exe` opens it; Git's does not).
