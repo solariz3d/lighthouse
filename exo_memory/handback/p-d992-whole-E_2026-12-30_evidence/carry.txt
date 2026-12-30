@@ -1,0 +1,9 @@
+# E's carry (D992 whole handed on, 2026-12-30)
+- **The first drive of the real Mach 6 as an AI car lies ready, never started:** `bash Z:/consonance/e-d992/first/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d992/first/work/STOP`. Driver branch `e-d992-whole` 52191d1, car `Z:/consonance/e-d992/cars/e_d992_whole`.
+- **After it, one command says it all:** `node driver/real/real_drive.js Z:/consonance/e-d992/first/runs/E-52-first-drive` (go.sh runs it by itself). Then `hands_drive.js` on the run's custom_shaders_patch.log for each swing.
+- **Read in this order:** did gas and gear take; does the steering model say 1; what each wheel STOOD at beside told, and how fast (under 75 degrees a second the hands cannot drive it at 0.7: lower the share first); the height standing beside driving.
+- **`real_lap.js` drives a built car's own files along its line outside the game in 2 s.** Run it after every build, before any order.
+- **script.update of the run's app stands near Lua's 60 outer names.** One more and the app does not load, in the game too. Put new things in a function of their own; end992.test.js goes red at once.
+- **The grid's places are 6 and 12 m beside the line:** MOVE_CAR1 sets the car on the line at row 10, ahead of the parked car.
+- **A second drive needs a new folder:** go.sh refuses to start twice. Copy `first/`, new run name in `lay.cjs`, then `node lay.cjs <car>`.
+- **Never search the scratch drive with wildcards two folders deep:** it takes minutes. Named folders only.
