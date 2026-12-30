@@ -37,3 +37,9 @@ HIS: "damnit, do you think then, it would be more ideal to go with the fake mode
 - **Nothing is lost by the day:** every drive records how the real car answers, and that is what the made-up one would be refined from.
 - **The evening decides:** a whole lap stands, go on with the real one. No whole lap, or thrown where it is asked for less than the car holds: his way, with the day's recordings.
 - It may end as both: the real one for a few rivals, the made-up one for a full grid, if real ones cost too many frames. Not measured.
+
+## 12:15, and only if the real car is done before 23:00
+HIS: "feel free to open assetto when u need, also, by some miracle if you figure it out before 11pm tonight, continue hub map optimization for frames while keeping the vram and size usage low, any questions?"
+- **Read by me as:** done = the real car laps again and again without falling, near his 101.2 s. Three slow clean laps are not it: then the drives go on to step 4.
+- Then, and not before: the hub map's frames, with its card memory and its size no higher than they stand. The librarian opens it, with a map of its own; the chair starts nothing of it by itself.
+- Nothing of the hub is timed while Assetto drives.
