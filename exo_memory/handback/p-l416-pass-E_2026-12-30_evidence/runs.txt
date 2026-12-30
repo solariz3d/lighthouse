@@ -1,0 +1,145 @@
+every race of the pass piece, 30 December 2026, Thunderhead, three laps from the grid; drivers by their shares of the grip (into a bend / out of it); lone laps: Alpha's A-10
+
+E-20-both: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 355 s
+car 1: laps 102.6 100.0 99.9 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.7 100.0 100.0 | touches logged 0 | left the road or stopped: never
+E-20-both passes 0
+E-20-both no touch between two cars
+
+E-21-one: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 351 s
+car 1: laps 102.6 100.1 100.0 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.7 100.1 100.0 | touches logged 0 | left the road or stopped: never
+E-21-one passes 0
+E-21-one no touch between two cars
+
+E-23-both-m3: {"0":0,"1":3,"2":3} end reason=laps; freezes 4; his folders the same; 351 s
+car 1: laps 102.6 100.0 99.9 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.8 100.0 100.0 | touches logged 0 | left the road or stopped: never
+E-23-both-m3 passes 0
+E-23-both-m3 no touch between two cars
+
+E-24-both-m4: {"0":0,"1":3,"2":3} end reason=laps; freezes 2; his folders the same; 347 s
+car 1: laps 102.5 100.0 99.9 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.6 100.1 99.9 | touches logged 0 | left the road or stopped: never
+E-24-both-m4 passes 0
+E-24-both-m4 no touch between two cars
+
+E-26-both-m6: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 347 s
+car 1: laps 102.6 100.0 100.1 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.8 100.0 100.1 | touches logged 0 | left the road or stopped: never
+E-26-both-m6 passes 0
+E-26-both-m6 no touch between two cars
+
+E-27-four-m8: {"0":0,"1":3,"2":3,"3":3,"4":3} end reason=laps; freezes 2; his folders the same; 362 s
+car 1: laps 104.9 102.4 102.4 | touches logged 0 | left the road or stopped: never
+car 2: laps 105.3 102.5 102.3 | touches logged 0 | left the road or stopped: never
+car 3: laps 105.5 102.5 102.2 | touches logged 1 | left the road or stopped: never
+car 4: laps 105.6 102.5 102.3 | touches logged 2 | left the road or stopped: never
+touch: car 3 and 4, 1 at 316 s, row 8857 lap 3
+E-27-four-m8 passes 0
+E-27-four-m8 316.0 s row 8848: car 3 behind 4, side by side (1.0 m along, 3.3 across) | 3: 327 > 357 km/h, 4: 308 > 284 | off the road within 5 s: nobody
+
+E-30-both-m11: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 347 s
+car 1: laps 102.7 100.0 100.4 | touches logged 1 | left the road or stopped: never
+car 2: laps 102.8 100.0 99.6 | touches logged 1 | left the road or stopped: never
+touch: car 1 and 2, 1 at 300 s, row 8175 lap 3
+300 s lap 3 row 8183: car 2 by car 1 on the left, 3.5 m across, under braking | passer off its line -0.1 > 2.0 > 3.1 > 3.3 , other -0.2 > -0.3 > -0.1 > -0.1 | km/h 366 428 415 315 against 381 435 375 261
+E-30-both-m11 passes 1
+E-30-both-m11 300.3 s row 8183: car 1 behind 2, side by side (2.0 m along, 3.5 across) | 1: 261 > 217 km/h, 2: 315 > 263 | off the road within 5 s: nobody
+
+E-31-four-m11: {"0":0,"1":3,"2":3,"3":3,"4":3} end reason=laps; freezes 0; his folders the same; 355 s
+car 1: laps 105.1 102.9 102.3 | touches logged 2 | left the road or stopped: never
+car 2: laps 105.6 102.8 102.2 | touches logged 4 | left the road or stopped: never
+car 3: laps 105.8 103.2 101.8 | touches logged 4 | left the road or stopped: never
+car 4: laps 105.2 101.7 97.4 | touches logged 3 | left the road or stopped: never
+touch: car 1 and 4, 1 at 205 s, row 8193 lap 2
+touch: car 2 and 3, 1 at 15 s, row 47 lap 1
+touch: car 2 and 3, 1 at 218 s, row 9217 lap 2
+15 s lap 1 row 81: car 4 by car 3 on the right, 4.2 m across, on the way out | passer off its line 6.3 > 5.5 > 2.3 > -0.0 , other 11.7 > 10.5 > 7.1 > 4.2 | km/h 12 101 167 251 against 12 101 191 194
+109 s lap 1 row 8669: car 4 by car 2 on the left, 3.8 m across, under braking | passer off its line 0.6 > 3.6 > 3.9 > 4.2 , other 0.7 > -0.0 > 0.3 > 0.4 | km/h 348 365 279 234 against 363 345 262 235
+205 s lap 2 row 8199: car 4 by car 1 on the left, 3.2 m across, under braking | passer off its line -0.0 > 2.3 > 2.9 > 3.1 , other -0.1 > -0.3 > -0.3 > -0.1 | km/h 382 434 396 288 against 405 412 333 211
+E-31-four-m11 passes 3
+E-31-four-m11 205.3 s row 8193: car 1 behind 4, side by side (0.6 m along, 3.1 across) | 1: 251 > 199 km/h, 4: 297 > 266 | off the road within 5 s: nobody
+E-31-four-m11 14.5 s row 37: car 3 behind 2, side by side (4.3 m along, 2.8 across) | 3: 191 > 157 km/h, 2: 159 > 215 | off the road within 5 s: nobody
+E-31-four-m11 217.4 s row 9205: car 2 behind 3, side by side (0.3 m along, 2.8 across) | 2: 410 > 452 km/h, 3: 406 > 453 | off the road within 5 s: nobody
+
+E-33-both-m15: {"0":0,"1":3,"2":3} end reason=laps; freezes 2; his folders the same; 350 s
+car 1: laps 102.8 100.5 100.0 | touches logged 1 | left the road or stopped: never
+car 2: laps 102.7 97.4 97.4 | touches logged 1 | left the road or stopped: never
+touch: car 1 and 2, 1 at 115 s, row 9564 lap 1
+115 s lap 1 row 9606: car 2 by car 1 on the left, 3.6 m across, at speed | passer off its line 9.4 > 10.9 > 8.2 > 5.0 , other -0.1 > 1.0 > 4.6 > 1.4 | km/h 434 484 542 517 against 459 487 536 462
+E-33-both-m15 passes 1
+E-33-both-m15 114.4 s row 9476: car 2 behind 1, side by side (3.7 m along, 3.2 across) | 2: 551 > 539 km/h, 1: 541 > 513 | off the road within 5 s: nobody
+
+E-34-four-m15: {"0":0,"1":3,"2":3,"3":3,"4":3} end reason=laps; freezes 0; his folders the same; 359 s
+car 1: laps 104.9 102.3 102.4 | touches logged 0 | left the road or stopped: never
+car 2: laps 105.6 102.3 102.2 | touches logged 4 | left the road or stopped: never
+car 3: laps 105.0 102.3 102.4 | touches logged 2 | left the road or stopped: never
+car 4: laps 105.2 102.4 100.7 | touches logged 3 | left the road or stopped: never
+touch: car 2 and 3, 1 at 15 s, row 53 lap 1
+touch: car 2 and 4, 1 at 103 s, row 8181 lap 1
+16 s lap 1 row 70: car 3 by car 2 on the left, 3.8 m across, on the way out | passer off its line 11.7 > 11.2 > 8.6 > 4.8 , other 6.4 > 6.0 > 4.7 > 1.0 | km/h 1 66 158 247 against 1 66 140 210
+103 s lap 1 row 8188: car 4 by car 2 on the left, 3.5 m across, under braking | passer off its line -0.1 > 3.4 > 4.3 > 3.4 , other -0.1 > -0.1 > 0.1 > -0.1 | km/h 371 429 408 297 against 372 434 357 250
+267 s lap 3 row 4467: car 4 by car 3 on the right, 4.3 m across, under braking | passer off its line 0.0 > 0.8 > 1.0 > 0.4 , other 4.3 > 6.0 > 5.1 > 4.7 | km/h 468 381 387 427 against 415 322 319 370
+297 s lap 3 row 7250: car 4 by car 1 on the right, 3.5 m across, at speed | passer off its line 2.8 > 0.7 > -3.1 > -3.2 , other 2.6 > 0.5 > 0.0 > 0.2 | km/h 342 387 461 395 against 330 380 432 353
+E-34-four-m15 passes 4
+E-34-four-m15 15.1 s row 39: car 3 behind 2, side by side (4.0 m along, 2.9 across) | 3: 194 > 247 km/h, 2: 157 > 210 | off the road within 5 s: nobody
+E-34-four-m15 103.4 s row 8188: car 2 behind 4, side by side (2.9 m along, 3.5 across) | 2: 270 > 240 km/h, 4: 316 > 260 | off the road within 5 s: nobody
+
+E-37-both-m16: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 352 s
+car 1: laps 102.8 100.0 100.0 | touches logged 0 | left the road or stopped: never
+car 2: laps 103.0 99.9 100.0 | touches logged 0 | left the road or stopped: never
+312 s lap 3 row 9022: car 2 by car 1 on the left, 8.6 m across, on the way out | passer off its line 3.7 > 3.4 > 5.7 > 5.9 , other 0.1 > -0.3 > 0.0 > -2.7 | km/h 300 370 364 364 against 314 355 377 377
+314 s lap 3 row 9249: car 1 by car 2 on the right, 11.0 m across, on the way out | passer off its line 0.3 > -2.7 > -1.5 > 0.1 , other 5.6 > 5.6 > 11.2 > 11.1 | km/h 369 375 423 488 against 357 363 390 457
+E-37-both-m16 passes 2
+E-37-both-m16 no touch between two cars
+
+E-38-one-m16: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 349 s
+car 1: laps 102.6 100.0 99.9 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.6 100.0 100.0 | touches logged 0 | left the road or stopped: never
+111 s lap 1 row 9033: car 2 by car 1 on the left, 4.7 m across, on the way out | passer off its line 3.7 > 3.3 > 3.4 > 2.0 , other 0.2 > -0.6 > -0.3 > -2.8 | km/h 307 366 380 383 against 324 346 385 379
+114 s lap 1 row 9395: car 1 by car 2 on the right, 8.9 m across, on the way out | passer off its line -2.7 > -1.5 > 0.1 > 0.1 , other 1.8 > 4.6 > 8.9 > 9.0 | km/h 375 423 489 551 against 381 400 482 515
+211 s lap 2 row 8990: car 2 by car 1 on the left, 4.9 m across, on the way out | passer off its line 3.9 > 3.6 > 5.1 > 2.3 , other 0.1 > 0.0 > 0.1 > -2.6 | km/h 267 358 342 377 against 281 369 349 370
+214 s lap 2 row 9318: car 1 by car 2 on the right, 10.0 m across, on the way out | passer off its line -1.9 > -2.0 > -0.1 > 0.1 , other 3.5 > 2.7 > 5.7 > 10.2 | km/h 373 390 460 520 against 390 386 435 492
+E-38-one-m16 passes 4
+E-38-one-m16 no touch between two cars
+
+E-42-four-m19: {"0":0,"1":1,"2":1,"3":1,"4":1} end reason=contact; freezes 0; his folders the same; 250 s
+car 1: laps 104.9 | touches logged 8 | left the road or stopped: left the road lap 2 row 8351; put back lap 2 row 9143
+car 2: laps 105.2 | touches logged 9 | left the road or stopped: never
+car 3: laps 105.5 | touches logged 2 | left the road or stopped: left the road lap 2 row 9118; put back lap 2 row 9129
+car 4: laps 105.3 | touches logged 1 | left the road or stopped: left the road lap 2 row 9121; put back lap 2 row 9128
+touch: car 1 and 2, 2 at 206 s, row 8195 lap 2
+touch: car 2 and 3, 1 at 16 s, row 47 lap 1
+16 s lap 1 row 81: car 4 by car 3 on the right, 4.3 m across, on the way out | passer off its line 6.3 > 5.5 > 2.4 > -0.0 , other 11.7 > 10.6 > 7.2 > 4.2 | km/h 16 98 170 253 against 15 97 188 200
+206 s lap 2 row 8210: car 2 by car 1 on the left, 3.2 m across, under braking | passer off its line 0.0 > 3.9 > 3.4 > 3.3 , other -0.1 > -0.2 > -0.1 > 0.1 | km/h 386 439 377 275 against 407 402 323 262
+211 s lap 2 row 9105: car 3 by car 4 on the right, 14.6 m across, at speed | passer off its line -3.1 > -10.7 > -21.0 > -19.6 , other -1.6 > -3.9 > -7.2 > -5.0 | km/h 141 117 125 143 against 108 68 78 97
+E-42-four-m19 passes 3
+E-42-four-m19 206.2 s row 8203: car 1 behind 2, side by side (1.7 m along, 3.2 across) | 1: 267 > 263 km/h, 2: 287 > 257 | off the road within 5 s: 1
+E-42-four-m19 207.4 s row 8292: car 1 behind 2, side by side (4.7 m along, 3.2 across) | 1: 274 > 106 km/h, 2: 271 > 273 | off the road within 5 s: 1
+E-42-four-m19 15.7 s row 42: car 3 behind 2, side by side (5.1 m along, 2.7 across) | 3: 197 > 172 km/h, 2: 170 > 227 | off the road within 5 s: nobody
+
+E-43-both-lastnight: {"0":0,"1":3,"2":3} end reason=laps; freezes 0; his folders the same; 349 s
+car 1: laps 102.5 100.0 100.0 | touches logged 0 | left the road or stopped: never
+car 2: laps 102.6 100.0 99.9 | touches logged 0 | left the road or stopped: never
+E-43-both-lastnight passes 0
+E-43-both-lastnight no touch between two cars
+
+E-45-four-m16: {"0":0,"1":3,"2":3,"3":3,"4":3} end reason=laps; freezes 0; his folders the same; 355 s
+car 1: laps 104.8 102.5 102.4 | touches logged 1 | left the road or stopped: never
+car 2: laps 105.4 102.7 102.1 | touches logged 2 | left the road or stopped: never
+car 3: laps 105.0 102.6 102.3 | touches logged 2 | left the road or stopped: never
+car 4: laps 105.0 101.9 97.4 | touches logged 4 | left the road or stopped: never
+touch: car 1 and 4, 1 at 210 s, row 8606 lap 2
+touch: car 2 and 3, 1 at 15 s, row 57 lap 1
+touch: car 2 and 4, 1 at 108 s, row 8637 lap 1
+touch: car 3 and 4, 1 at 117 s, row 9616 lap 1
+15 s lap 1 row 75: car 3 by car 2 on the left, 4.0 m across, on the way out | passer off its line 11.7 > 11.1 > 8.3 > 4.6 , other 6.4 > 5.8 > 4.6 > 0.6 | km/h 1 74 164 254 against 1 73 143 218
+108 s lap 1 row 8655: car 4 by car 2 on the left, 3.5 m across, under braking | passer off its line -0.2 > 3.6 > 4.1 > 4.2 , other 0.2 > 0.0 > 0.5 > 0.7 | km/h 331 361 288 226 against 348 345 271 214
+117 s lap 2 row 12: car 4 by car 3 on the left, 2.8 m across, under braking | passer off its line 6.5 > 10.6 > 5.2 > 3.1 , other 0.1 > 0.1 > 0.0 > 0.3 | km/h 466 530 563 478 against 468 535 539 436
+210 s lap 2 row 8620: car 4 by car 1 on the left, 3.6 m across, under braking | passer off its line 0.7 > 4.0 > 2.4 > 3.7 , other -0.5 > -0.1 > -0.6 > 0.2 | km/h 309 379 321 258 against 332 353 282 239
+E-45-four-m16 passes 4
+E-45-four-m16 209.9 s row 8620: car 1 behind 4, side by side (2.2 m along, 3.6 across) | 1: 239 > 234 km/h, 4: 258 > 230 | off the road within 5 s: nobody
+E-45-four-m16 14.2 s row 38: car 3 behind 2, side by side (4.4 m along, 3.0 across) | 3: 191 > 244 km/h, 2: 157 > 209 | off the road within 5 s: nobody
+E-45-four-m16 108.4 s row 8655: car 2 behind 4, side by side (2.6 m along, 3.5 across) | 2: 209 > 254 km/h, 4: 223 > 262 | off the road within 5 s: nobody
+E-45-four-m16 116.5 s row 9593: car 4 behind 3, side by side (2.9 m along, 2.8 across) | 4: 516 > 487 km/h, 3: 432 > 417 | off the road within 5 s: nobody

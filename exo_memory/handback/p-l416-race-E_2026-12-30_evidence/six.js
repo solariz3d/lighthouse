@@ -1,0 +1,19 @@
+// The answer from six races, without repeats (the change of 03:46). THE RULE, written at 03:46, before the second start of either race was read:
+// Every lap against every lap. How much a race differs from itself = its own laps against each other; how much chance gives = one start of the
+// same race against the other start. For each driver: HOLDS if race 3 lies from race 2 (same start) at least 2 times as far as the largest of
+// those, and more than 1 m aside on 100 m of a lap, and race 3 from alone the same, and race 3's two starts differ on 100 m or more.
+// FAILS if race 3 is no farther from race 2 than 1.25 times alone from alone, or under those 100 m. Else CANNOT TELL. Numbers as in compare.js.
+// node six.js [names of runs that are there]
+const B='C:/consonance-scratch/c-l405-rec/consonance/benches/world/race-paths/',fs=require('fs'),R=require(B+'read.js'),L='C:/consonance-scratch/l416-base/lines/',T='thunderhead_raceway__no_dogbowls.csv',G='C:/consonance-scratch/l416-game/runs/';
+const l=R.line(L+'t180_profile_'+T,L+'t180_up_'+T,'C:/consonance-scratch/c-l416-out/sections.json');
+const laps=(run,car)=>{if(!fs.existsSync(G+run+'/done.json'))return[];const g=R.record(G+run,car,l);const o=[];for(const[k,x]of g.laps)if(k>=1&&x.whole&&x.clean){if(k===1)for(const b of[...x.bins.keys()])if(b*R.BIN<500)x.bins.delete(b);o.push({k,bins:x.bins});}return o;};
+const apart=(A,B)=>{const m=[],w=[];A.forEach((a,i)=>B.forEach((b,j)=>{if(A===B&&i>=j)return;let s=0,n=0,c=0;for(const[q,o]of a.bins){const p=b.bins.get(q);if(p===undefined)continue;const d=Math.abs(o-p);s+=d;n++;if(d>1)c++;}if(n){m.push(s/n);w.push(c*R.BIN)}}));return m.length?{mean:m.reduce((x,y)=>x+y)/m.length,wide:w.reduce((x,y)=>x+y)/w.length,pairs:m.length,lo:Math.min(...m),hi:Math.max(...m)}:null;};
+const D={a:{alone:['E-06-alone-a',1],r21:['E-08-r2-s1',1],r31:['E-05-r3-s1',1],r22:['E-10-r2-s2',2],r32:['E-09-r3-s2',2]},b:{alone:['E-07-alone-b',1],r21:['E-08-r2-s1',2],r31:['E-05-r3-s1',2],r22:['E-10-r2-s2',1],r32:['E-09-r3-s2',1]}};
+const words=[];for(const[d,s]of Object.entries(D)){const v={};for(const[k,x]of Object.entries(s))v[k]=laps(...x);
+const row=(w,q)=>{console.log(`${d}  ${w.padEnd(46)}${q?`${q.mean.toFixed(2).padStart(6)} m  (${q.lo.toFixed(2)} to ${q.hi.toFixed(2)}, ${q.pairs} pairs)  over 1 m on ${Math.round(q.wide)} m of a lap`:'   -'}`);return q;};
+console.log(`${d}: clean whole laps: ${Object.entries(v).map(([k,x])=>k+' '+x.length).join(', ')}`);
+const al=row('alone, lap against lap',apart(v.alone,v.alone)),self=[['race 2, start 1, its own laps',v.r21,v.r21],['race 2, start 2, its own laps',v.r22,v.r22],['race 3, start 1, its own laps',v.r31,v.r31],['race 3, start 2, its own laps',v.r32,v.r32],['race 2, start 1 against start 2',v.r21,v.r22]].map(([w,x,y])=>row(w,apart(x,y))),st=row('race 3, start 1 against start 2',apart(v.r31,v.r32));
+const own=[row('race 3 against alone, start 1',apart(v.r31,v.alone)),row('race 3 against alone, start 2',apart(v.r32,v.alone))];row('race 2 against alone, start 1',apart(v.r21,v.alone));row('race 2 against alone, start 2',apart(v.r22,v.alone));const df=[row('RACE 3 AGAINST RACE 2, start 1',apart(v.r31,v.r21)),row('RACE 3 AGAINST RACE 2, start 2',apart(v.r32,v.r22))];
+if([al,st,...self,...own,...df].some(x=>!x)){words.push('CANNOT TELL');console.log(d+'  something is missing');continue;}
+const noise=Math.max(st.mean,...self.map(x=>x.mean)),m=Math.min(...df.map(x=>x.mean)),w=Math.min(...df.map(x=>x.wide));const r=m<=1.25*al.mean||w<100?'FAILS':m>=2*noise&&Math.min(...own.map(x=>x.mean))>=2*noise&&w>=100&&st.wide>=100?'HOLDS':'CANNOT TELL';words.push(r);console.log(`${d}  largest difference by itself ${noise.toFixed(2)} m; race 3 from race 2 ${m.toFixed(2)} m at the least: ${r}\n`);}
+console.log('ANSWER:',words.every(w=>w==='HOLDS')?'HOLDS':words.every(w=>w==='FAILS')?'FAILS':'CANNOT TELL');

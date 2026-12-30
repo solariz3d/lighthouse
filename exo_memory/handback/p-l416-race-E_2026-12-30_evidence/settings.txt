@@ -1,0 +1,20 @@
+== both
+# two that meet again and again: one is quicker on the first half of the lap, the other on the second
+* sees=1 block=1 hard=0.5 probe=1
+1 line=11 pace=0.92;50%-100%:1
+2 line=23 pace=1;50%-100%:0.92
+== one
+# two that meet again and again: one is quicker on the first half of the lap, the other on the second
+* sees=1 block=1 hard=0.5 probe=1
+1 sees=1 line=11 pace=0.92;50%-100%:1
+2 sees=0 line=23 pace=1;50%-100%:0.92
+== both2
+# as both.txt, the two in each other's place on the grid
+* sees=1 block=1 hard=0.5 probe=1
+1 line=23 pace=1;50%-100%:0.92
+2 line=11 pace=0.92;50%-100%:1
+== one2
+# as both.txt, the two in each other's place on the grid
+* sees=1 block=1 hard=0.5 probe=1
+1 sees=0 line=23 pace=1;50%-100%:0.92
+2 sees=1 line=11 pace=0.92;50%-100%:1

@@ -1,0 +1,22 @@
+== both
+# race 3: both see. A driver who uses all his grip starts behind one who is weaker on the way into a bend
+* sees=1 block=1 hard=0.5 probe=1
+1 line=23 entry=0.85 exit=1
+2 line=11 entry=1 exit=1
+== one
+# race 2: the same two, only the one behind sees; nothing else differs
+* sees=1 block=1 hard=0.5 probe=1
+1 line=23 entry=0.85 exit=1 sees=0
+2 line=11 entry=1 exit=1
+== both2
+# race 3, second start: the same two, the one behind leaves two seconds later, so they meet elsewhere
+* sees=1 block=1 hard=0.5 probe=1
+1 line=23 entry=0.85 exit=1
+2 line=11 entry=1 exit=1 wait=2
+== four
+# four who differ in how they take a bend, the weakest in front; flat out is the same for all
+* sees=1 block=1 hard=0.5 probe=1
+1 line=23 entry=0.75 exit=1
+2 line=11 entry=1 exit=0.8
+3 line=23 entry=0.85 exit=1
+4 line=11 entry=1 exit=1

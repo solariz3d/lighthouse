@@ -1,0 +1,6 @@
+// node hold.js <cap file>: in the last 120 m before each slowest place, in the other's lane: spacing, its speed, the other's, the cap, and what it would drive alone
+const fs=require('fs'),lone=new Map(fs.readFileSync('lone/l_A-10_1.csv','utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(Number)));
+const L=r=>lone.get(Math.floor((r-1)/10)*10+1)||0,mins=[270,460,2060,2270,2970,3530,6150,6390,6650,7590,8220,8640];
+const q=fs.readFileSync(process.argv[2],'utf8').split('\n').map(l=>{const m=/^(\S+) lap-row (\d+) gap (\S+) off (\S+)\/(\S+) v (\d+)\/(\d+) .*-> (.*?) CAP (\d+)/.exec(l);return m&&{t:+m[1],r:+m[2],g:+m[3],d:Math.abs(m[4]-m[5]),v:+m[6],o:+m[7],w:m[8],c:+m[9]}}).filter(x=>x&&x.t>30);
+const A={};for(const x of q)for(const z of mins){const d=x.r-z;if(d<-160||d>60||x.d>1.8||x.g>35)continue;const k=Math.round(d/20)*20;(A[k]??=[]).push(x);}
+for(const k of Object.keys(A).map(Number).sort((a,b)=>a-b)){const v=A[k],f=h=>v.reduce((s,x)=>s+h(x),0)/v.length,c=v.filter(x=>x.c);console.log(String(k).padStart(5),'spacing',f(x=>x.g).toFixed(1),'| drives',f(x=>x.v).toFixed(0),'other',f(x=>x.o).toFixed(0),'alone',f(x=>L(x.r)).toFixed(0),'| capped in',(c.length/v.length*100).toFixed(0)+' %, cap',(c.reduce((s,x)=>s+x.c,0)/Math.max(1,c.length)).toFixed(0),'n',v.length);}

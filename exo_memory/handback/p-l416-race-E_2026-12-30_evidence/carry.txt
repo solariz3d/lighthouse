@@ -1,0 +1,11 @@
+# E's carry (L416 race handed on, 2026-12-30)
+- **The first race car is whole: T-180 driver `e-l416-race` 586b680.** Two that see each other race from the grid: six passes in three laps, no touch, every landing held. It is the "before" of the new passing (`loop/packet_l416_pass_2026-12-30.md`, my next piece).
+- **Whether a third line came: cannot tell, and why.** A car that sees changes its own way from lap to lap by as much as race 3 differs from race 2. To tell, a race must differ from itself by less, or be run many times. Do not run more of the same.
+- **Choose a second start by whether they will meet.** I swapped the two places on the grid: the one quick on the first half then runs away and is caught only at the line. No pass in three laps. Look with `gap.js` at the first race of a start before the rest is laid.
+- **Two paces by halves make them meet again and again; one flat number gives one pass and then nothing.** But he saw it as rubber band (03:39). It goes out with the new car.
+- **The passes are a step aside:** `_evidence/how.txt`: in five of six one lane over (3.5 to 5.6 m), once 9.7 m.
+- **The first 200 m of lap 1 are the grid.** Leave out 500 m in every run, or another place on the grid reads as another way.
+- **The bench's sheet names the wrong car** where a meeting holds several passes: `_evidence/paths.js` puts it right; told to Charlie.
+- **A check's stand-in for the choice has only `step`:** ask for `rest` before calling it.
+- **The ffmpeg that runs during a race is the queue's camera.** Never end one without reading its command line.
+- **Making the three- and four-car build and the second track's took minutes:** `C:/consonance-scratch/e-l416-race-out` (`four.txt`, `rooms/`, `lay.js`, `after.sh`). Skins: the base there has three; the older cars have one, and two cars alike cannot be told apart in a film.
