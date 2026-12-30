@@ -1,3 +1,13 @@
+# E's carry (D992 whole handed on, 2026-12-30)
+- **The first drive of the real Mach 6 as an AI car lies ready, never started:** `bash Z:/consonance/e-d992/first/go.sh`, only on the chair's GO. Stop file: `Z:/consonance/e-d992/first/work/STOP`. Driver branch `e-d992-whole` 52191d1, car `Z:/consonance/e-d992/cars/e_d992_whole`.
+- **After it, one command says it all:** `node driver/real/real_drive.js Z:/consonance/e-d992/first/runs/E-52-first-drive` (go.sh runs it by itself). Then `hands_drive.js` on the run's custom_shaders_patch.log for each swing.
+- **Read in this order:** did gas and gear take; does the steering model say 1; what each wheel STOOD at beside told, and how fast (under 75 degrees a second the hands cannot drive it at 0.7: lower the share first); the height standing beside driving.
+- **`real_lap.js` drives a built car's own files along its line outside the game in 2 s.** Run it after every build, before any order.
+- **script.update of the run's app stands near Lua's 60 outer names.** One more and the app does not load, in the game too. Put new things in a function of their own; end992.test.js goes red at once.
+- **The grid's places are 6 and 12 m beside the line:** MOVE_CAR1 sets the car on the line at row 10, ahead of the parked car.
+- **A second drive needs a new folder:** go.sh refuses to start twice. Copy `first/`, new run name in `lay.cjs`, then `node lay.cjs <car>`.
+- **Never search the scratch drive with wildcards two folders deep:** it takes minutes. Named folders only.
+
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
 - **Seen in the game (E-46):** stick, gas, brake, first gear. Nose 3.7 rad/s for a full stick at 62 km/h, 5.3 at 122, 0.1 s late; path 0.20 and 0.33 s behind the nose. 200 km/h NOT seen: the steps carried it 2 m aside.
@@ -22,26 +32,3 @@
 - **Lone laps come from one run:** Alpha's A-10 holds four drivers alone; match `line=` to it and no lone run is needed.
 - **The third line:** the test is the same meeting, one sees against both see, with a repeat (`_evidence/meet.js`). The repeat is what is missing.
 - Film clock: the film begins 9 s after the record (`C:/consonance-scratch/e-l416-pass-out/film.sh`).
-
-# E's carry (L416 race handed on, 2026-12-30)
-- **The first race car is whole: T-180 driver `e-l416-race` 586b680.** Two that see each other race from the grid: six passes in three laps, no touch, every landing held. It is the "before" of the new passing (`loop/packet_l416_pass_2026-12-30.md`, my next piece).
-- **Whether a third line came: cannot tell, and why.** A car that sees changes its own way from lap to lap by as much as race 3 differs from race 2. To tell, a race must differ from itself by less, or be run many times. Do not run more of the same.
-- **Choose a second start by whether they will meet.** I swapped the two places on the grid: the one quick on the first half then runs away and is caught only at the line. No pass in three laps. Look with `gap.js` at the first race of a start before the rest is laid.
-- **Two paces by halves make them meet again and again; one flat number gives one pass and then nothing.** But he saw it as rubber band (03:39). It goes out with the new car.
-- **The passes are a step aside:** `_evidence/how.txt`: in five of six one lane over (3.5 to 5.6 m), once 9.7 m.
-- **The first 200 m of lap 1 are the grid.** Leave out 500 m in every run, or another place on the grid reads as another way.
-- **The bench's sheet names the wrong car** where a meeting holds several passes: `_evidence/paths.js` puts it right; told to Charlie.
-- **A check's stand-in for the choice has only `step`:** ask for `rest` before calling it.
-- **The ffmpeg that runs during a race is the queue's camera.** Never end one without reading its command line.
-- **Making the three- and four-car build and the second track's took minutes:** `C:/consonance-scratch/e-l416-race-out` (`four.txt`, `rooms/`, `lay.js`, `after.sh`). Skins: the base there has three; the older cars have one, and two cars alike cannot be told apart in a film.
-
-# E's carry (L416 game handed on, 2026-12-30)
-- **The game's queue on L:** `C:/consonance-scratch/l416-game`: orders in `queue/`, answers in `runs/`, `work/queue.log` says all. It runs from its own copy `runner/` (a git worktree): change the code in `C:/consonance-scratch/e-l416`, commit, then `git -C runner checkout --detach <sha>`. The app and `place286.js` are taken at each run; `queue987.js` only at a start: `touch work/STOP`, wait for "STOP found", `mv work/STOP work/STOP.off`, `work/start.ps1`. Until 6:50.
-- **After a restart of the machine:** `work/CURRENT.txt`, then `place286.js restore <that>`; must print SAME twice. The queue refuses to start until then and gives the command.
-- **Read first in a run:** `node harness/tools/pairs.js <run>/rec --profile <csv>`: the start, every meeting, laps, touches. Then `freezes` in done.json.
-- **Today's driver on L is the desktop's:** 108.1, 100.7, 100.2 s. Rows 5575 to 5700: a knock whose cost differs by chance, 4.8 to 6.0 s for that stretch. Do not read a second of lap time as a result.
-- **Two equal blind cars never meet from the pits** (5 to 8 s apart). From the grid they do: in lap 2 nose to tail at 300 km/h. The "before" film: `film/two_blind_from_the_grid.mp4`.
-- **The grid:** `"start": "grid"`, skins by chance with a seed. The lights are `sim.isSessionStarted`, about 11 s in. His empty car ROLLS on a grid without input; the app holds it now (events `held`, `set_back`).
-- **The patch asks "Did Assetto Corsa just crash?"** when a game starts under half a minute after one of ours, and waits for a click. Its switch is off during a run (`cfg/extension/general.ini`, put back).
-- **Second track laid, not run:** order `E-4-second-track-grid`, on hold; "never before the races". Take `"hold": true` out when they are done. Its line is in `C:/consonance-scratch/e-l416-lines/out`, made by `roadline.js`; the road reader is not in the builder's main any more: `git show d26ef854:tools/read_track.cjs`.
-- **No tests at "check it":** a hook refuses them; `BUG="<what was seen>"` for a fault met.
