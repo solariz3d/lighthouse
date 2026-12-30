@@ -21,7 +21,7 @@
 
 **D992 wheels, D993 gears:** in their hand-backs.
 
-**D991 `slot`** (`p-d991-slot-C`): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run.
+**D991 `slot`:** over 40 degrees, torque on the hub, not run.
 
 **L417 `feet`** (`p-l417-feet-C`): `t180_feet.lua`, bench `feet_bench.js` (needs his recording and the car's data folder).
 
