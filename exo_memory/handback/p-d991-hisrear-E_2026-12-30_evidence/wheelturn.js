@@ -1,5 +1,5 @@
-// wheelturn.cjs: how far each wheel is turned against the car's body in an .acreplay (v16), read only.
-// usage: node wheelturn.cjs <replay> [--track <recorder.tsv>] [--out <csv>] [--over 40] [--min-kmh 30]
+// wheelturn.js: how far each wheel is turned against the car's body in an .acreplay (v16), read only.
+// usage: node wheelturn.js <replay> [--track <recorder.tsv>] [--out <csv>] [--over 40] [--min-kmh 30]
 const fs=require('fs');const A=process.argv.slice(2);const opt=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:A[i+1]};
 const {parseReplay,extractCar}=require(opt('reader','C:/Users/nname/Desktop/blackbox/ui/acreplay.js'));
 const b=fs.readFileSync(A[0]);const r=parseReplay(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));

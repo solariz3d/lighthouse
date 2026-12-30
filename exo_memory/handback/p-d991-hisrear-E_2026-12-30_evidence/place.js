@@ -1,4 +1,4 @@
-const {R}=require('./wheelturn.cjs');const {readProfile,placeAll}=require('C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d706-readers-B_2026-12-07_evidence/rec706.js');
+const {R}=require('./wheelturn.js');const {readProfile,placeAll}=require('C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d706-readers-B_2026-12-07_evidence/rec706.js');
 const P=readProfile(process.argv[3]);const F=R.slice(0,6690).map(x=>({x:x.pos[0],y:x.pos[1],z:x.pos[2]}));placeAll(F,P);
 const s=F.map(q=>P[Math.floor(q.row)]?.s),o=F.map(q=>q.off).sort((a,b)=>a-b);console.log('line',P[P.length-1].s,'m; off the line p50/p99',o[o.length>>1].toFixed(1),o[Math.floor(.99*o.length)].toFixed(1));
 for(const l of [626,4000])console.log('at the lap line',s[l]);

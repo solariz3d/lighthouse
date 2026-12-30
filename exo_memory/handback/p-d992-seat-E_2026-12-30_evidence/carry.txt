@@ -1,6 +1,6 @@
 # E's carry (D992 seat handed on, 2026-12-30)
-- **Our driver can sit in an AI car's place:** `driver/real/seam.lua` + `seat.lua`, T-180 driver `e-d992-seat` 244c8f6. Built with `--seat ai` (the standard now); `--seat player` for the probe in the player's seat. NEVER in the game yet.
-- **An AI car may get nothing for the author's setup items; then his steering model is 0 and NO steering runs.** We lend each from the copy's own setup.ini. The log's first SEAT line says what the game gave.
+- **Our driver can sit in an AI car's place:** `driver/real/seam.lua` + `seat.lua`, T-180 driver `e-d992-seat` ccd1c0c. Built with `--seat ai` (the standard now); `--seat player` for the probe in the player's seat. NEVER in the game yet.
+- **An AI car may get nothing for the author's setup items; then his steering model is 0 and NO steering runs.** We lend each from the copy's own setup.ini, where DEFAULT is a ROW of the item's list (from 0), not the value: 1 Classic is row 0. The standard car steers by MODERN (2), his laps are Classic (1). The log's first SEAT line says what the game gave.
 - **An AI car has 1.2 times a player's grip** (`ac.setExtraAIGrip(1)` takes it off). Any older figure from our cars in an AI place may carry it: not looked into.
 - **The game's AI writes its pedals, wheel and gears before the script runs;** ours after it win (seen for steer and brake in Charlie's C-50; gas, clutch, gear only read).
 - **Look first in the first drive:** `SEAT ... 1.0 s` in the patch's log: took / NOT TAKEN / untried for each.
