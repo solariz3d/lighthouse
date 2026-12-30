@@ -16,6 +16,7 @@ Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **
 `loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
 
 ## Parked, his list for when it is taken up again (first thing first)
+**All he asked of it, row by row, in or not in: `loop/parked_driver_his_list_2026-12-30.md`. Open that first.** (The shut door is in no file yet; m17 below is the late cut only.)
 1. The car's real size, about 2.9 by 5 m, not 2 by 3. Then the scared braking out (`e-l416-pass-next`, dbf1735; not before the size). Then his late cut and the shut door (`e-l416-pass-out/choose_m17.lua`, never driven).
 2. The one behind on the fast line until the pass; the high line free: take it (`loop/plan_driver_difficulty_2026-12-28.md`, the parts of 12-30).
 3. Cars 2 and 3 rub off the grid; the third line's repeat (its answer today: cannot tell); a second track.
