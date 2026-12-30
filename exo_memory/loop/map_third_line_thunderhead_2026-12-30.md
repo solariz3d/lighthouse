@@ -52,6 +52,14 @@ And his of 12-28 02:04: "they should all have been put onto the starting grid, a
 - **Order:** the lone laps and the first two-car race do not wait for it. As soon as it stands, races 2 and 3 both start from the grid (never one of each). Then four from the grid.
 - **Wrong if** a car moves before the lights, or two touch before the first corner, or the picture shows one cutting across another.
 
+## Added 01:3x: what our older pages hold for this (his, 01:22: "yes look into the research and journals we did more")
+1. **One old rule is OUT.** `research/t180_driver_reacts_to_other_cars_2026-12-03.md`:10, :184-193: "only the car behind moves", with a check that a car ahead moves exactly 0 m. Built so, race 3 cannot differ from race 2 and there is no third line. His word of 12-28 05:53 stands instead: a car keeps its line while it can have it, and either of the two may be the one that cannot. The rest of that page holds: the road before the contact, braking straight, the braking distances.
+2. **How two cars tell each other their way:** `ac.connect`, car script to car script, both sides with the same layout (same page, :167-180; read in the patch's own files, never run). It answers the first line of "Not known" on paper. First come has the side; a tie goes to the lower index.
+3. **The pass on a bank is a choice between two good lines, high and low.** His, 12-04 04:25: "into a heavily banked corner, the fastest line would be on the outside riding the banking, when a conventional racer will aim for the apex of the inside" (`briefs/t180_export_ai_line.md`:257; the plan from it :263, :265). So the fan must hold the high way as a real way, not as the long way round.
+4. **Each its own, but still for the test.** His, 12-05 00:35: "Not a carbon coppy each time of the exact same lap" (:274). For the measured races the habit is the same every lap (seam 2 has it so); the wandering comes back after them.
+5. **The start.** Never tried with our driver (`handback/p-d706-field-C_2026-12-07.md`:165). Outside, search extracts only: a small open racing game keeps each car in its grid column for 3 s and lets go by 8 s, and its maker finds that too timid (github.com/OccupiedPorcupine/vibe-gp, issue 110). Ours lets go when the way is free, not by a clock. Players tell of cars that bounce or turn over on a sloped grid: look at the first second.
+6. **A big pack needs nobody to solve it.** Starlings mind six or seven neighbours each, in flocks of thousands (`research/t180_driver_levels_and_packs_2026-12-28.md`, an extract). For after two race clean.
+
 ## Leave alone tonight
 The engine that is too strong, the landing's swing, the hub. (The grid start stood here until 01:21; his word took it in: next section.) On the list: `loop/plan_driver_next_rounds_2026-12-29.md`.
 A jump: nobody begins a pass from the lip until the car has settled (mine; the plans of 12-28 say the same).
