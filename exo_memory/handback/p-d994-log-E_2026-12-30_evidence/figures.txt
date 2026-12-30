@@ -1,0 +1,93 @@
+# the second drive by the new reader, its last lines: real_drive.js <run> --tree <builder>
+the lap: not once round
+thrown off the road by the road itself, 1 times: row 1907, 2.50 s
+nearest to an edge, the wheel nearest to it: row 1737 0.1 m (left, 273 km/h); row 1901 0.4 m (left, 171 km/h); row 280 1.0 m (left, 189 km/h); row 1487 2.7 m (left, 334 km/h); row 1238 2.9 m (left, 253 km/h)
+nearest to the tyres' end, reckoned (some 10 % either way): row 434 96 % at 201 km/h; row 1382 89 % at 326 km/h; row 1579 87 % at 325 km/h; row 1743 86 % at 272 km/h; row 1901 86 % at 171 km/h
+against the table: share 0.7; the most it drove of what the car is thought to hold is 71 %, row 1722, 290 of 410 km/h
+THE FALL: by its line until row 1690, gone at row 1901. Between them it drove 290 km/h at row 1722, asked 287, held by the table 410: LESS THAN THE CAR HOLDS, by the table; in the first second of it the tyres gave 86 % of what they can at the load they had, reckoned
+
+# a recorded two laps of the parked car, with real flights over the same jump (its own driver, so nothing told of jacks)
+how far, by the game's record: row 9606 to 28886, 19.41 km in 208 s, up to 587 km/h at row 19140; at the end 503 km/h; ended by laps; his folders the same
+the line: 51.0 m off at most, row 9606, 2 km/h; the nose went OVER 50 degrees off its way at row 9929, 284 km/h
+gears: 0 changes; 208.4 s in 6
+pedals and gears: NO SEAT LINES: our driver was not in the car, or the game ended within a second of the lights
+the lap: 107.5 s from row 9606 round to row 9606; 104.2 s from the line to the line, rolling
+the JUMP at row 5323 of lap 2: 439 km/h at the lip, 0.2 m left of the line; jacks not told by the driver; 1.51 s in the air, 185.3 m, 10.0 m over the lip at most
+  down at row 5509 of lap 2 with 455 km/h, 3.0 m left of the line; four wheels to stay after 0.05 s; in the 2 s after it 3.6 m off and 15 degrees of slide at most
+the JUMP at row 5323 of lap 3: 439 km/h at the lip, 0.2 m left of the line; jacks not told by the driver; 1.53 s in the air, 187.7 m, 10.0 m over the lip at most
+  down at row 5511 of lap 3 with 455 km/h, 2.8 m left of the line; four wheels to stay after 0.05 s; in the 2 s after it 3.2 m off and 16 degrees of slide at most
+nearest to an edge, the wheel nearest to it: row 7048 of lap 2 0.1 m (left, 406 km/h); row 7048 of lap 3 0.2 m (left, 407 km/h); row 8333 of lap 2 0.2 m (right, 286 km/h); row 8333 of lap 3 0.2 m (right, 287 km/h); row 3957 of lap 2 0.2 m (right, 337 km/h)
+nearest to the tyres' end, reckoned (some 10 % either way): row 3765 129 % at 268 km/h; row 8629 128 % at 247 km/h; row 3504 120 % at 222 km/h; row 8208 118 % at 278 km/h; row 4879 118 % at 325 km/h
+
+# the made-up whole lap: real_lap.js <car> --track <id>, the whole-lap table at 0.7
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 336 km/h, down by row 5506, over to the hands by row 5543
+    AIR|row 5322|let go 0.055 s before the lip, held 0.49 of 0.49 s, 337 km/h, it reaches
+    the log: 815 lines, 1542 rows
+    row 10 to 9939 in 166 s, up to 357 km/h, 5.9 m off at most; gears 1 2 3 4; the wheels to 18, 18, 18, 18 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -2
+
+# the made-up rest of the lap, from a stand at row 5624
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the log: 422 lines, 790 rows
+    row 5624 to 9929 in 78 s, up to 347 km/h, 5.6 m off at most; gears 1 2 3 4; the wheels to 18, 18, 18, 18 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -2
+
+# the fault at the lip, each change of phase (traced copy of t180_air.lua)
+    AIR|GO ground to runup|far -1.000|row 5187.13|at NOT KNOWN
+    AIR|row 5322|let go 0.058 s before the lip, held 0.49 of 0.49 s, 345 km/h, it reaches
+    AIR|GO runup to ground|far 0.678|row 5322.15|at known
+    AIR|GO ground to air|far 0.678|row 5330.46|at known
+    AIR|GO air to landing|far 0.678|row 5502.21|at NOT KNOWN
+    AIR|GO landing to ground|far 0.678|row 5524.61|at NOT KNOWN
+
+# the order of a whole lap, as real_order.js writes it
+{
+ "start": "grid",
+ "cars": [
+  {
+   "folder": "Z:/consonance/e-d994/cars/e_d994_trial",
+   "count": 1
+  }
+ ],
+ "car_sha_list": "Z:/consonance/e-d994/cars/e_d994_trial.sha",
+ "track": "thunderhead_raceway",
+ "layout": "no_dogbowls",
+ "profile_csv": "Z:/consonance/e-d994/cars/e_d994_trial/data/t180_profile_thunderhead_raceway__no_dogbowls.csv",
+ "pit_csv": "C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv",
+ "laps": 3,
+ "limit_s": 241,
+ "stall_s": 25,
+ "film": 10,
+ "film_s": 261,
+ "run_ini": {
+  "MOVE_CAR1": "-109.427 -6.069 -50.527 -1.000 0.000 -0.014",
+  "END_AT": "-399.924 2.469 -9.793 -0.690 0.070 0.720",
+  "END_AFTER_M": "8936",
+  "END_OFF_S": "2.5",
+  "END_ROW": "9939"
+ }
+}

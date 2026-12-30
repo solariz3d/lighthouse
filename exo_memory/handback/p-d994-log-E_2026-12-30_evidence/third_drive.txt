@@ -1,0 +1,16 @@
+how far, by the game's record: row 10 to 5200 of 5200, 5.19 km in 88 s, up to 322 km/h at row 1480; at the end 80 km/h; ended by end_at; his folders the same
+the line: 4.9 m off at most, row 4434, 302 km/h; the nose never over 50 degrees off its way
+gears: 14 changes; 31.3 s in 1, 43.3 s in 2, 13.4 s in 3
+pedals and gears: gas took, brake took, clutch untried, steer took, gear took
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -4; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.6; fastest in the record 208 degrees a second, at 36.6 s
+front right turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.5; fastest in the record 213 degrees a second, at 36.0 s
+rear left   turned: stood up to 15, told up to 14 degrees; 19 in 20 within 0.6; fastest in the record 204 degrees a second, at 36.6 s
+rear right  turned: stood up to 14, told up to 14 degrees; 19 in 20 within 0.6; fastest in the record 203 degrees a second, at 36.1 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h no reading; 50 to 150 422 (401 to 445); 150 to 250 398 (356 to 441); over 250 362 (289 to 418)
+the nose for a full stick, rad/s, the car for ANSWER: 80-140 km/h 3.3 for 3.6 (0.93); 140-200 km/h 3.6 for 3.2 (1.11); 200-260 km/h 4.2 for 3.3 (1.26); 260-330 km/h 3.1 for 4.0 (0.78)
+swings: none
+the lap: not once round
+nearest to an edge, the wheel nearest to it: row 2298 2.5 m (right, 190 km/h); row 3107 3.1 m (left, 240 km/h); row 1983 3.3 m (left, 176 km/h); row 3942 3.4 m (right, 214 km/h); row 1653 3.4 m (right, 269 km/h)
+nearest to the tyres' end, reckoned (some 10 % either way): row 3768 112 % at 197 km/h; row 2276 110 % at 193 km/h; row 3637 108 % at 158 km/h; row 3005 107 % at 211 km/h; row 1807 106 % at 237 km/h
+against the table: share 0.7; the most it drove of what the car is thought to hold is 72 %, row 4960, 107 of 147 km/h
