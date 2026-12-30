@@ -15,6 +15,8 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands at the close is added here before L goes off.**
 `loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
 
+**The hands' next round, after the first lap at 0.7:** one angle held through the arc (HIS, 06:59): `loop/one_angle_held_in_an_arc_2026-12-30.md`.
+
 ## Parked, his list for when it is taken up again (first thing first)
 **All he asked of it, row by row, in or not in: `loop/parked_driver_his_list_2026-12-30.md`. Open that first.** (The shut door is in no file yet; m17 below is the late cut only.)
 1. The car's real size, about 2.9 by 5 m, not 2 by 3. Then the scared braking out (`e-l416-pass-next`, dbf1735; not before the size). Then his late cut and the shut door (`e-l416-pass-out/choose_m17.lua`, never driven).
