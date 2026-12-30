@@ -104,3 +104,17 @@ HIS: "it seems to be already close to that, updated the day plan, once the AI dr
 **Wrong if** a car alone drives another line than it does today; or two beside each other weave or brake for nothing; or a pass comes from extra speed; or he cannot see a third line in the picture from above.
 **For him when he wakes:** a film of the best race, and the paths from above.
 SOURCES: the three pages above · `loop/plan_driver_next_rounds_2026-12-29.md` · `loop/map_third_line_thunderhead_2026-12-30.md` · `third_place/plan_driver_among_others_2026-12-28.md` · `loop/parked_driver_his_list_2026-12-30.md`
+
+## 12:28, the turbine override goes with the step past 0.7
+HIS: "only fire it when the nose is closer to straight as u can ... the point is to stay as straight as u can through the turn to turbine". Whole, with his lap measured: `loop/turbine_override_his_way_2026-12-30.md`. Not into D994 (its run-up already asks for all of it); it opens the speed lap, since at 0.7 the gas alone is enough and the button has little to do.
+
+## 12:33, how many: twelve
+HIS: "ideally we should be able to do 12+ technically as many AI as we want on the track as our PCs can handle, but for the sake of not burning down my house lets start our goal at a solid 12"
+- **REPLACES** "Four from the grid" as the end of the count in "12:25", point 3: it goes 2, 4, 8, 12. The goal is twelve that race; more is only what a computer can carry, never a number written into the driver.
+- **At each step, read before going on:** the frame rate and the game's own physics load (a real car costs far more there than the made-up one; how much is not measured), the card's memory, late physics steps. If a step costs too much, the cause is found before more cars are added.
+- **Each car minds the few near it, four at most** (`plan_driver_line_among_others_2026-12-28.md`, "How", 8), so twelve do not cost twelve times twelve.
+- **Places:** Thunderhead has 48 on its grid. Centrifuge and Hazen Loop have 12, and his own car takes one, so 11 of ours fit there (`p-l416-game-E_2026-12-30.md`, "The grid").
+- If twelve real ones are too heavy: some real, the rest the made-up car (his 12:12 thought). Decided by the figures, and by him.
+
+## 12:36, his rule for every jump
+HIS: "do like -3 stabilizer universally, then all jumps can be landed by modulating the power and timing of the release of the jump jacks, then the pitch is caught on the other side by the turbine override". **The car flies at -3 on every track;** nothing chooses a stabilizer. Whole, with the sum: `loop/change_d994_stabilizer_minus3_C_2026-12-30.md`.
