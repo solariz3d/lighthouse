@@ -6,10 +6,10 @@ HIS, 22:59: "i have to leave at 11:30 so make it 10" (the last look in the game,
 The map now runs on 4.06 to 4.75 GB of the card, was 9.8 to 10.2, and looks as today's but for two things. Whether it goes into his game is his word: see "His answer" below.
 
 ## L must apply
-1. Pull lighthouse and the T-180. The T-180's D990 landing may still be on its way at midnight: the board on D and `handback/*d990*land*` tell; until then its branches are in the bundles.
+1. Pull lighthouse and the T-180: D990 is landed there, main 8f322f8c, read on GitHub 23:22.
 2. **The private page** `d-to-l-private-2026-12-29` (as last night's: `gh release download ... -R solariz3d/t180-ai-driver`, sums checked). Harmonia lays it; if it is not there yet, D is still at it.
 3. **His hub:** `hub-eye.exe`, sum begins 0de875a951c8e414: skins can be deleted, the window may be grabbed, the opening film at 60, Paint's camera stays under the light. With the hub closed, keep L's exe under another name first. His songs are in it: never on anything public.
-4. **The map:** `t180b_new_rock`, 3.1 GB on the disk. L has the smaller card, so L gains the most. Move the present one aside, never write into it; open once and LOOK at a picture from the game before telling him it is right.
+4. **The map:** `map_new_rock.tar.zst.00` to `.02`, joined with `cat`, sums first; 3.1 GB on the disk once packed. **Take it only after Harmonia's board line says the page is whole: the first upload was cut at its end** (check: 12,032 files, `t180b_new_rock.sha256`). In his game the folder is called **`t180b_world_look`**, whatever the archive calls it. Lay `t180b-map.json` from the page into it as **`.t180b-map.json`** (with the dot): the hub knows the map as ours by it. The old one out of the Assetto folder first, with its two cache files: "His answer on the map", below. L has the smaller card, so L gains the most. Open once and LOOK at a picture from the game before telling him it is right.
 5. L keeps no leftovers when 3 and 4 are checked.
 6. Never push from the T-180 one without `push-check.cjs`. Heads with his songs since last night: every commit of `lib-his-1229-NEVER-PUSH` (409242b0, 64cad1d4, f6cc55ba, 14ebc0f1), beside last night's list.
 
