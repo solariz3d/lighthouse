@@ -1,0 +1,21 @@
+// the real queue, order and car on COPIES of what a run touches of his, with a stand-in game that writes, adds and deletes files as the game does
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process');
+const [F,RUN,N,TR]=process.argv.slice(2),W='C:/consonance-scratch/e-d994',R=require(W+'/harness/tools/roots286.js').roots(),T=F+'/restore_try',at=(...a)=>path.join(T,...a);
+if(fs.existsSync(T))throw new Error('there already: '+T);
+const cp=(a,b)=>fs.existsSync(a)&&fs.cpSync(a,b,{recursive:true,preserveTimestamps:true});
+for(const d of ['cfg','setups','launcherdata'])cp(path.join(R.doc,d),at('doc',d));fs.mkdirSync(at('doc/logs'),{recursive:true});fs.writeFileSync(at('doc/logs/log.txt'),'old');
+for(const d of ['cfg','system/cfg','extension/config-ext','extension/internal/python'])cp(path.join(R.ac,d),at('ac',d));
+cp(path.join(R.ac,'content/tracks/'+TR),at('ac/content/tracks/'+TR));
+const m=/\[RACE\][^\[]*?^MODEL=(.*)$/m.exec(fs.readFileSync(path.join(R.doc,'cfg/race.ini'),'utf8'))[1].trim();fs.mkdirSync(at('ac/content/cars',m),{recursive:true});cp(path.join(R.ac,'content/cars',m,'data.acd'),at('ac/content/cars',m,'data.acd'));
+fs.mkdirSync(at('ac/cache/x'),{recursive:true});fs.writeFileSync(at('ac/cache/x/a.bin'),'cache of his');fs.mkdirSync(at('ac/apps/lua/his_app'),{recursive:true});fs.writeFileSync(at('ac/apps/lua/his_app/settings.ini'),'[A]\nB=1\n');
+fs.copyFileSync(process.execPath,at('ac/acs.exe'));fs.writeFileSync(at('hold.js'),"console.log('EXCLUSIVE HOLD: none')");
+fs.writeFileSync(at('game.cjs'),`if(/acs\\.exe$/i.test(process.execPath)){const fs=require('fs'),D=${JSON.stringify(at('doc'))},A=${JSON.stringify(at('ac'))},p=require('path');
+const race=fs.readFileSync(p.join(D,'cfg/race.ini'),'utf8');fs.writeFileSync(p.join(D,'logs/log.txt'),'car placed: '+fs.existsSync(p.join(A,'content/cars/${N}/data/t180_real.txt'))+' app: '+fs.existsSync(p.join(A,'apps/lua/e_l286_harness/run.ini'))+' race: '+/MODEL=${N}/.test(race)+' master: '+/MASTER=0.01/.test(fs.readFileSync(p.join(D,'cfg/audio.ini'),'utf8')));
+fs.writeFileSync(p.join(D,'logs/custom_shaders_patch.log'),'new');fs.writeFileSync(p.join(D,'cfg/race.ini'),race+'\\nX=1');fs.rmSync(p.join(D,'cfg/video.ini'));fs.mkdirSync(p.join(D,'replay/temp'),{recursive:true});fs.writeFileSync(p.join(D,'replay/temp/r'),'r');
+fs.writeFileSync(p.join(A,'cache/x/a.bin'),'run');fs.writeFileSync(p.join(A,'cache/new.bin'),'run');fs.writeFileSync(p.join(A,'apps/lua/his_app/settings.ini'),'run');fs.writeFileSync(p.join(A,'content/cars/${N}/added.vao'),'x');process.exit(0)}`);
+for(const d of ['queue','runs','work','store'])fs.mkdirSync(at(d));fs.cpSync(F+'/queue',at('queue'),{recursive:true});
+const list=()=>{const o={};for(const d of ['doc','ac'])for(const f of fs.readdirSync(at(d),{recursive:true})){const s=fs.statSync(at(d,String(f)));o[d+'/'+f]=s.isFile()?crypto.createHash('sha256').update(fs.readFileSync(at(d,String(f)))).digest('hex')+s.mtimeMs.toFixed(0):'dir'}return o};
+const a=list(),r=spawnSync(process.execPath,[W+'/harness/tools/queue987.js',at('queue'),at('runs'),at('work'),'--store',at('store'),'--until',new Date(Date.now()+16*60e3).toISOString(),'--heavy',at('hold.js'),'--once'],{encoding:'utf8',timeout:240000,windowsHide:true,env:{...process.env,NODE_OPTIONS:'--require '+at('game.cjs').replace(/\\/g,'/'),E286_AC:at('ac'),E286_DOC:at('doc'),E286_TASKLIST_FAKE:'steam.exe'}}),b=list();
+console.log(r.stdout,r.stderr);const D=at('runs/'+RUN);console.log('in the game:',fs.existsSync(D+'/log.txt')?fs.readFileSync(D+'/log.txt','utf8'):'no log: it never opened');
+console.log(fs.readFileSync(D+'/run.out','utf8').split('\n').filter(l=>/SAME|moved out|put back|exited|gate:/.test(l)).map(l=>l.slice(0,300)).join('\n'));
+const k=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(x=>a[x]!==b[x]);console.log(Object.keys(a).length,'files and folders, counted here by sum and time; different after:',k.length,k.slice(0,8).join(', '));
