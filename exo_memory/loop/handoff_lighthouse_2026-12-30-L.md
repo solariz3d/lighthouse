@@ -11,6 +11,7 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 5. Anything that opens the game: tell him first.
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
+Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands at the close is added here before L goes off.**
 `loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
 
 ## Parked, his list for when it is taken up again (first thing first)
@@ -23,7 +24,7 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 - Carfu, a second setting apart from the level: Clean, Aggressive, Dirty (the villain wants to win first, you second): `loop/idea_carfu_driver_2026-12-30.md`. An idea, no GO.
 
 ## L itself
-- The BIOS took (SMCN22WW). BitLocker: his go for the next restart is to look whether it asks for the key; the flag read 5. The forced restarts of 12-07 and 12-18: not known whether they were black screens too.
+- The BIOS took (SMCN22WW). BitLocker: at the next restart look whether it asks for the key, which is his to type and never written down; the flag read 5. The forced restarts of 12-07 and 12-18: not known whether they were black screens too.
 - Installed on L only: the recorder 0.3.0; the relabelled test car. Scratch on L stays until D has checked the page's sums, then it goes.
 
 ## Open with him

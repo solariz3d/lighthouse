@@ -42,3 +42,10 @@ TIER: check it. The first drives show themselves on the screen. Prove it only fo
 - **The best line, by a sum:** tried tonight (`lib-s125/least.js`) and not to be used: it takes the road as flat across and leaves out the load, so it sends every bend to the inside, against his rule and his lap.
 - His lap, the replay and these scripts are on L only until the hand-off carries them.
 SOURCES: exo_memory/handback/p-d697-steer-B_2026-12-05.md · C:/consonance-scratch/l416-game/cars/l_d416_live/data/script.lua · C:/consonance-scratch/l416-game/cars/l_d416_live/data/script_wheelsteerctrlr.lua · C:/consonance-scratch/lib-s125/his_1230
+
+## Added 06:4x, after L416 landed: what can begin on L before 07:25
+- His lap is here, whole, at 50 lines a second: the hands' rule can be built and tried against it without the game. The seam in `script.lua` and the feet and gears likewise.
+- The standing test of an opponent's `STEER_JOINT` can be built; driving it is about a minute of the game.
+- **The game opens on L only if a piece is ready by 07:10, and he is told first.** Else the first drive is D's.
+- Every branch on origin by 07:45. Half done is fine when it is said; the hand-back names the next step.
+- Base: driver main 2a1e4bb, the car that landed (`l416-game/cars/e_d416p_four_m16`). The parked driver is the tag `race-driver-1`: nothing here changes it.
