@@ -1,0 +1,66 @@
+BESIDE: his stick and the one asked in the same place, his path as the line (degrees of 180)
+  all of it           4486 moments | held, middle size  37 deg, asked  36 | apart, middle  18 deg, 9 in 10 under 73 | go together 0.84
+  150-250 km/h         544 moments | held, middle size  53 deg, asked  48 | apart, middle  32 deg, 9 in 10 under 74 | go together 0.83
+  250-320 km/h        1306 moments | held, middle size  46 deg, asked  37 | apart, middle  19 deg, 9 in 10 under 81 | go together 0.82
+  320-400 km/h        1523 moments | held, middle size  27 deg, asked  36 | apart, middle  18 deg, 9 in 10 under 79 | go together 0.83
+  400-600 km/h        1113 moments | held, middle size  22 deg, asked  21 | apart, middle  11 deg, 9 in 10 under 44 | go together 0.87
+  slide 0-4 deg       1244 moments | held, middle size   2 deg, asked   7 | apart, middle   5 deg, 9 in 10 under 26 | go together 0.77
+  slide 4-12 deg       771 moments | held, middle size  19 deg, asked  29 | apart, middle  15 deg, 9 in 10 under 41 | go together 0.86
+  slide 12-20 deg      923 moments | held, middle size  60 deg, asked  46 | apart, middle  26 deg, 9 in 10 under 54 | go together 0.84
+  slide 20-90 deg     1548 moments | held, middle size 101 deg, asked  68 | apart, middle  38 deg, 9 in 10 under 92 | go together 0.87
+KICKS, the car "his": put 3 m off, 10 s; how far off its resting place in the 2nd, 5th and 9th second, m (standing slide 0 | 12 | 25 deg)
+   100 km/h  2.16 0.10 0.00         | 1.27 0.02 0.01         | 0.71 0.02 0.00        
+   150 km/h  2.15 0.10 0.00         | 1.60 0.01 0.01         | 0.61 0.01 0.00        
+   200 km/h  2.14 0.10 0.00         | 1.78 0.01 0.00         | 1.01 0.01 0.01        
+   250 km/h  2.15 0.10 0.00         | 1.99 0.02 0.00         | 1.37 0.00 0.00        
+   300 km/h  2.19 0.11 0.00         | 2.65 0.08 0.04         | 2.12 0.05 0.02        
+   350 km/h  2.21 0.11 0.00         | 3.05 0.08 0.00         | 2.56 0.07 0.00        
+   400 km/h  2.21 0.11 0.00         | 3.27 0.08 0.00         | 2.80 0.09 0.02        
+   450 km/h  2.21 0.11 0.00         | 3.43 0.10 0.00         | 2.94 0.07 0.00        
+   500 km/h  2.21 0.11 0.00         | 3.58 0.10 0.00         | 3.06 0.07 0.00        
+   550 km/h  2.21 0.11 0.00         | 3.71 0.11 0.01         | 3.17 0.07 0.00        
+KICKS, the car "december": put 3 m off, 10 s; how far off its resting place in the 2nd, 5th and 9th second, m (standing slide 0 | 12 | 25 deg)
+   100 km/h  2.46 0.35 0.03         | 2.77 0.67 0.55         | 2.64 0.73 0.61        
+   150 km/h  2.33 0.16 0.01         | 3.00 0.26 0.02         | 3.19 0.35 0.10        
+   200 km/h  2.20 0.11 0.00         | 2.71 0.11 0.00         | 3.24 0.21 0.03        
+   250 km/h  2.12 0.09 0.00         | 2.19 0.08 0.00         | 2.96 0.10 0.01        
+   300 km/h  2.05 0.09 0.00         | 1.68 0.05 0.00         | 2.53 0.07 0.01        
+   350 km/h  2.00 0.09 0.00         | 1.34 0.05 0.00         | 2.33 0.07 0.00        
+   400 km/h  2.00 0.09 0.00         | 1.21 0.04 0.00         | 2.30 0.07 0.03        
+   450 km/h  2.00 0.09 0.00         | 1.10 0.05 0.01         | 2.29 0.09 0.00        
+   500 km/h  2.00 0.09 0.00         | 0.98 0.04 0.00         | 2.25 0.09 0.00        
+   550 km/h  2.00 0.09 0.00         | 0.86 0.03 0.00         | 2.22 0.09 0.00        
+KICKS, the car "keen": put 3 m off, 10 s; how far off its resting place in the 2nd, 5th and 9th second, m (standing slide 0 | 12 | 25 deg)
+   100 km/h  2.09 0.10 0.00         | 0.60 0.02 0.00         | 2.38 0.07 0.00        
+   150 km/h  2.07 0.10 0.00         | 0.43 0.02 0.01         | 2.43 0.03 0.01        
+   200 km/h  2.06 0.10 0.00         | 0.42 0.01 0.00         | 2.73 0.04 0.01        
+   250 km/h  2.04 0.10 0.00         | 0.42 0.03 0.00         | 2.45 0.02 0.00        
+   300 km/h  2.05 0.10 0.00         | 0.49 0.03 0.00         | 1.51 0.02 0.00        
+   350 km/h  2.06 0.10 0.00         | 0.56 0.05 0.00         | 0.94 0.02 0.00        
+   400 km/h  2.06 0.10 0.00         | 0.64 0.06 0.00         | 0.66 0.02 0.00        
+   450 km/h  2.06 0.10 0.00         | 0.71 0.07 0.00         | 1.42 0.01 0.00        
+   500 km/h  2.06 0.10 0.00         | 0.80 0.08 0.00         | 2.16 0.00 0.00        
+   550 km/h  2.06 0.10 0.00         | 0.91 0.09 0.01         | 3.41 0.22 0.01        
+KICKS, the car "dull": put 3 m off, 10 s; how far off its resting place in the 2nd, 5th and 9th second, m (standing slide 0 | 12 | 25 deg)
+   100 km/h  2.40 0.08 0.01         | 2.34 0.12 0.03         | 1.92 0.12 0.08        
+   150 km/h  2.39 0.10 0.00         | 2.71 0.18 0.00         | 2.67 0.14 0.04        
+   200 km/h  2.41 0.15 0.00         | 3.03 0.26 0.01         | 3.15 0.27 0.01        
+   250 km/h  2.44 0.22 0.00         | 3.48 0.35 0.01         | 3.76 0.49 0.01        
+   300 km/h  2.45 0.28 0.02         | 4.64 0.67 0.22         | 4.96 0.79 0.22        
+   350 km/h  2.44 0.32 0.12         | 5.58 1.30 0.47         | 6.72 1.29 0.16        
+   400 km/h  2.44 0.33 0.15         | 6.23 1.47 0.47         | 7.41 1.42 0.21        
+   450 km/h  2.44 0.33 0.15         | 6.73 1.48 0.44         | 8.28 3.96 0.72        
+   500 km/h  2.44 0.33 0.15         | 7.22 1.44 0.40         | 8.08 5.71 0.12        
+   550 km/h  2.44 0.33 0.15         | 7.69 1.36 0.36         | 7.62 5.43 0.05        
+START, the car "his": from standing, 3 m off and 6 deg askew, rough road: whole; most off under 100 km/h 3.2 m, 100-200 2.6, 200-550 3.4
+START, the car "december": from standing, 3 m off and 6 deg askew, rough road: whole; most off under 100 km/h 5.7 m, 100-200 3.6, 200-550 2.4
+START, the car "keen": from standing, 3 m off and 6 deg askew, rough road: whole; most off under 100 km/h 3.1 m, 100-200 1.8, 200-550 2.3
+START, the car "dull": from standing, 3 m off and 6 deg askew, rough road: whole; most off under 100 km/h 3.6 m, 100-200 5.6, 200-550 5.5
+LAP on his path at his speeds, rough road, the car "his": whole; off the line middle 2.83 m, 19 in 20 under 13.0, most 26.4; stick within 5 deg of straight 7 %, past 70 40 %, slide over 20 deg 35 %
+      off, by tenth of the lap: 3.7 10.6 10.0 7.2 7.2 3.4 3.2 4.5 2.7 1.5
+LAP on his path at his speeds, rough road, the car "december": LEAVES at row 551.9, 360.8 km/h, 5.55 s; off the line middle 3.51 m, 19 in 20 under 30.0, most 39.7; stick within 5 deg of straight 15 %, past 70 11 %, slide over 20 deg 46 %
+      off, by tenth of the lap: 11.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+LAP on his path at his speeds, rough road, the car "keen": whole; off the line middle 2.51 m, 19 in 20 under 7.6, most 11.6; stick within 5 deg of straight 10 %, past 70 12 %, slide over 20 deg 13 %
+      off, by tenth of the lap: 2.5 2.9 4.7 4.9 3.1 3.8 3.5 2.8 4.8 2.5
+LAP on his path at his speeds, rough road, the car "dull": LEAVES at row 524.1, 347.6 km/h, 5.29 s; off the line middle 4.94 m, 19 in 20 under 30.3, most 39.3; stick within 5 deg of straight 15 %, past 70 58 %, slide over 20 deg 36 %
+      off, by tenth of the lap: 15.8 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0

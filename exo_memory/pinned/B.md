@@ -11,9 +11,11 @@
 **D990 white (HUB): see `handback/p-d990-white-B_2026-12-29.md`.** T-180 `b-d990-white` in `C:/consonance-scratch/b-d988`; out `Z:/consonance/b-d990`.
 - OPEN: the drag between his two screens (one was off): `seen.sh s_two …`, in its point 4. Then his 360 Hz screen: does the hub reach 360?
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
-- `p-d990-quick-B`: the places are late because shaders are built again (12 MB held). Inside with Graphite off is safe but keeps none on disk: find why, and it is the whole cure. A check-it piece has 2 runs; a `--timing` is free.
+- `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level` on the real drivers' laps, 24 starts, then `--first 100`; always race the old version beside it. Queued: B-9-way-chase.
+**L417 hands (ASSETTO): `handback/p-l417-hands-B_2026-12-30.md`.** t180-ai-driver `b-l417-real` f3d07ad, `driver/real/t180_hands.lua`. Never in the game yet: Echo's stick steps first, then a lap at 0.7. To turn: `SET`; swings: `SWIFT`, `HAND` down; `ANSWER` if the steps differ by more than 1.6 times.
+
+**L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
 
 **L415 walls (ASSETTO): `handback/p-l415-walls-B_2026-12-29.md`.** To turn: `LEAN` in `worldwrite.js`. Next: each loose stone once, with a list.
 
