@@ -1,32 +1,28 @@
-# A's carry (written 2026-12-29 23:1x, D, at D990 paint's hand-on)
+# A's carry (written 2026-12-30 02:3x, L, at L416 see's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`.
 
 ## How this seat works best
-- **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command. On a hold only Read, Write and Edit. The queue: `consonance/tools/heavy-run.js`, every run named.
-- **"Check it" has 3 runs, a light stand-in page counted too** (L414: two went to it, the hub's one walk found the faults, a fourth was refused). Ask for more at the start. Spend them on the joined tree with everybody's real half.
-- **Before a hub walk on the bench:** does its stand-in answer every native call the change makes? Which car stands there first? Is the spot lit and seen from the eye?
-- **Reading my own file whole found 5 races before the first run.** One name for two functions passes `node --check`.
-- **A check that asks where the maker looked finds nothing.** Ask between its points, from outside.
-- **Every browser run starts through a `guard.cjs`** (L: `node -r`). After a change to what is cut or placed, look with the installed cars (`--installed`).
-- **Read the kit for its own answer before offering a choice.** Name whose file a flaw sits in before mending. `exo_memory/research/INDEX.md` before the web.
-- Nothing waits for his game or his hub but a frame-time figure and an install (his, 12-26).
-- New source file: its `MAP.md` row in the same branch. Verdict line bare. No `python`. Copy figures from the output. No bare `cat >` : it waits for ever.
-
-- **The lock before EVERY command, a grep too** (12-29: four commands inside Echo's timing hold). Waiting: a sleeping loop on the hold file, in the background.
-- **A new test runs on the old code first:** green there, it shows nothing. Old readings at many places are an experiment: fit them before guessing.
-- **A cause that fits every picture is still a reading** (D990 paint, wrong twice). Ask what one would see if the thing were simply not there, and look before the mend. A thing right one way and wrong the other goes back to the way that is right.
-- **His game's times count only with its window in front:** `front.ps1` in D990 paint's `_evidence`.
-- **A command that is printed for another to copy is read as printed:** mine lacked a space.
-- **Picture before figure, and a figure too good is the first sign** (12-29: an empty map read as a saving). A test's stand-in gets only what the real thing was seen to give: a track script has no `ffi.cast`, `copy`, `new`; it has `ac.fillStructWithBytes`.
+- **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
+- **"Check it" has 3 runs, a light stand-in page counted too.** Spend them on the joined tree with everybody's real half.
+- **Before a hub walk on the bench:** does its stand-in answer every native call the change makes? Is the spot lit and seen from the eye?
+- **Read the seam's other file whole as soon as it exists** (L416: Bravo's asked 800 m ahead where mine ended at 500: found by reading, before the game).
+- **A check that asks where the maker looked finds nothing.** Ask between its points, from outside. A new test runs on the old code first.
+- **Every browser run starts through a `guard.cjs`** (L: `node -r`).
+- **Read the kit for its own answer before offering a choice.** `exo_memory/research/INDEX.md` before the web. The packet's READ FIRST before the first line of code: it changed my jump rule late.
+- **A cause that fits every picture is still a reading.** Look before the mend.
+- **A limit on a change per step:** what is a step, and what can the thing do by itself in the longest one?
+- Nothing waits for his game but a frame-time figure and an install (his, 12-26). His game's times count only with its window in front.
+- Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D990 paint, ASSETTO, 12-29, handed on:** `…/p-d990-paint-A_2026-12-29.md`, T-180 `a-d990-near` a4488e91, map `G:/t180-land-trial/t180b_new_rock`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: what mirrors does not see made meshes (cause unknown); slower at canyon-a, far-off, low sun: open `t180b_new_stay` (all but the rock) and today's in ONE sitting to say why; `shapes.kn5` has lamp paints too.
-- **L415 visit, ASSETTO, handed on:** `…/p-l415-visit-A_2026-12-29.md`, records `a-l415-rec`. The desktop's visit of four maps waits for his word.
-- **L414 panel, HUB, handed on:** `…/p-l414-panel-A_2026-12-29.md`, `a-l414-paint` 3c7b65b1. Open: a saved skin with graphics, the second car, 900x600.
-- **D989 memory, HUB, handed on:** `…/p-d989-memory-A_2026-12-28.md`. Next by size: the unread colour layer of the places' shadows (52 MB).
-- **L406 the south's dig, on the desktop:** eight steps in `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line and the bridges and his word on the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
-- **L408 limits, parked** till the chair rings: `exo_memory/loop/read_l408_limits_2026-12-25.md`. bfc91eaad is UNFINISHED: do not merge.
+- **L416 see, ASSETTO, 12-30, handed on:** `…/p-l416-see-A_2026-12-30.md`, t180-ai-driver `a-l416-see` 3f1ac6a, records `a-l416-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Echo has the races. Open: why the picture stands still up to 0.4 s; the swing on landing (the librarian's trial).
+- **D990 paint, ASSETTO, handed on:** `…/p-d990-paint-A_2026-12-29.md`, T-180 `a-d990-near` a4488e91. Open: what mirrors does not see made meshes; slower at canyon-a, far-off, low sun: `t180b_new_stay` and today's in ONE sitting.
+- **L415 visit, ASSETTO:** the desktop's visit of four maps waits for his word: `…/p-l415-visit-A_2026-12-29.md`.
+- **L414 panel, HUB:** `…/p-l414-panel-A_2026-12-29.md`. Open: a saved skin with graphics, the second car, 900x600.
+- **D989 memory, HUB:** next by size: the colour layer of the places' shadows (52 MB).
+- **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line, the bridges, the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
+- **L408 limits, parked** till the chair rings. bfc91eaad is UNFINISHED: do not merge.
 
 ## Where to look first
-- The core: `consonance/src-tauri/brief/core/shared.md`, `builder.md`. My map's last lines. The latest packet in `exo_memory/loop/` naming A.
+- The core, my map's last lines, the latest packet in `exo_memory/loop/` naming A.
