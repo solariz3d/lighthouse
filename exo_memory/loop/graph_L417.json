@@ -1,14 +1,8 @@
 {
  "lap": "L417",
  "base": {
-  "C:/consonance-scratch/b-l416": "2a1e4bbb9281eabf64bac29cdda9ac92edbb4553",
-  "C:/consonance-scratch/b-l405-rec": "0aefbf1416e03592bd5c65ddda8d7f8e1367d591",
-  "C:/consonance-scratch/c-l416": "2a1e4bbb9281eabf64bac29cdda9ac92edbb4553",
-  "C:/consonance-scratch/c-l405-rec": "0aefbf1416e03592bd5c65ddda8d7f8e1367d591",
-  "C:/consonance-scratch/a-l416": "2a1e4bbb9281eabf64bac29cdda9ac92edbb4553",
-  "C:/consonance-scratch/a-l405-rec": "0aefbf1416e03592bd5c65ddda8d7f8e1367d591",
-  "C:/consonance-scratch/e-l416": "2a1e4bbb9281eabf64bac29cdda9ac92edbb4553",
-  "C:/consonance-scratch/e-l405-rec": "0aefbf1416e03592bd5c65ddda8d7f8e1367d591"
+  "C:/Consonance/t180-ai-driver": "2a1e4bbb9281eabf64bac29cdda9ac92edbb4553",
+  "C:/Consonance/lighthouse": "0aefbf1416e03592bd5c65ddda8d7f8e1367d591"
  },
  "nodes": [
   {
