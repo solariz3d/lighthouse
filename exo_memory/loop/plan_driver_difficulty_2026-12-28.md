@@ -118,6 +118,7 @@ HIS, 07:04: "the lower difficulty drivers can make more of this mistake, turning
 "The arch": one angle, found at turn-in and held (`loop/one_angle_held_in_an_arc_2026-12-30.md`).
 
 - **One mistake, and the rest follows by itself.** Not a slower number and not a drawn wobble: the driver starts the arc at the wrong moment, and then drives as well as it can from there.
+  **(This table is for a flat or lightly banked bend. On a bank see the part after this one.)**
   | | what comes of it |
   |---|---|
   | too soon | on the inside early, runs out of road at the way out: tightens, lifts or brakes, or goes over the edge |
@@ -134,3 +135,22 @@ HIS, 07:04: "the lower difficulty drivers can make more of this mistake, turning
 - **It needs first** a driver that does hold one arc: a mistake is only seen against a clean one. So: the hands, the smooth line, then this.
 - **Outside, one search, summaries read and not the pages:** coaches name the early turn-in as the common beginner's fault, with running out of road at the way out as its sign ([HP Academy](https://www.hpacademy.com/courses/race-driving-fundamentals/understanding-the-apex-understanding-the-apex/)); a very late one forces hard steering at once and costs speed on the way in ([Blayze](https://blayze.io/blog/do-late-apexes-need-a-late-turn-in)). No study found that measures the turn-in point of novices against experts. All of it is flat roads: on a bank, early or late also means the wrong height.
 - **Wrong if** the mistakes look like a car that shakes; or the same car always goes off at the same bend; or one can tell the level only by the clock.
+
+## Added 12-30 07:0x: on a bank the same mistake costs something else
+HIS, 07:05: "but see that racing research you did could help, but it doesnt transfer 100% to t-180 tracks". The same as 12-04 04:24 ("with the cupping and banking, it breaks conventional racing theory, some lines still tranfer") and 04:25 ("the fastest line would be on the outside riding the banking, when a conventional racer will aim for the apex of the inside"). I had taken the coaches' flat road for the whole; put right here.
+
+| | carries over | does not |
+|---|---|---|
+| the moment | finding the angle at turn-in and holding it; a wrong moment is paid for by a correction | |
+| the place | a real apex where the road is flat or nearly so | on a bank there is no inside point to aim for: there is a height to ride |
+| the way out | | on a flat road wide means off; on a bank wide means higher, where the bank turns the car more, until the top edge |
+
+**So on a bank (mine, worked out from his words and not driven; his to turn round):**
+| | what comes of it |
+|---|---|
+| too soon | it drops off the high line to the low, short one: turns harder, scrubs, and leaves the fast height free above it |
+| too late | it rides up toward the top edge: a little is cheap, for the bank brings it back; too much, and it must lift, and lifting is what lets a car fall there (`loop/his_line_the_road_and_the_foot_2026-12-28.md`, point 4), or it goes over the top |
+- **So the risk may sit on the other side:** on flat road the early one runs off, on a bank the late one does.
+- **Some of the old theory does hold, bend by bend.** One lone car, each line once (B-8, `handback/p-l416-way-B_2026-12-30.md`:7): the last left bend was 14 m quicker by going in low, 7 m by going wide all through. So neither rule is written in: the road's shape decides, worked out per bend.
+- **The same error in time is one number everywhere; what it costs comes from the road.** Nothing here is set by hand per bend.
+- **Wrong if**, in the real car on a heavy bank, turning in 0.3 s early costs less than turning in 0.3 s late. Two laps show it, once the hands hold an arc.
