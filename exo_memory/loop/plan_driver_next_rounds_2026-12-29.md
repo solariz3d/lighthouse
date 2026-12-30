@@ -18,6 +18,11 @@ The same as his of 12-03 13:10 ("once you get the AI good, like even beyond my p
 - **Open there:** the jump's nose is held up by the jet (`t180_jump.lua` takes the car's turbojet settings); the S-125 has none, so its jumps need their own answer.
 - **Wrong if** with the real push and gears its revs still sit under 7,000 most of the lap; or the S-125 cannot reach on a straight what a person's does.
 - Keep: the outer line, which he praised.
+- HIS, 01:39: "when the ai driver floors it in the beginning, its like rocking back and forth instead of holding a straight line or riding the arch of the oversteer". **In the record** (E-1, first 3 s of full gas, 68 to 322 km/h): the slide goes -3, +12, -8, +6.5, -6.5, then +13 degrees as it lifts for the corner; a swing there and back about every 1.1 s, and it does not die out. Script: `C:/consonance-scratch/lib-s125/start.js` (L).
+  - The same swing he saw on 12-03 and 12-05. December's reading (inferred by B): only the rear's drift loop turns the nose back, and too weakly; it was the driver, not the track; a stronger rate part on the pull to the line did not cure it (brief :302). Not traced further tonight.
+  - **What right looks like is his, two ways:** the nose held straight, or ONE slide held and let round smoothly. So the loop needs an angle it means to hold (nought on a straight, a chosen one in a slide) and enough damping to get there once. His own launch in the S-125 shows which he does and at what angle: the recorder keeps the nose and the way it goes.
+  - Before the engine or with it: a car with gears loses push while it rocks. One change, one run.
+  - **Wrong if** after it the slide still changes sides more than once between flooring it and the first corner.
 
 **Needed from him, when he likes:** a few clean laps of Thunderhead (no dogbowls) in the new Mach 6 on Classic. His 88.5 is the old car's.
 No detailed plan before L416 has landed.
