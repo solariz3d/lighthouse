@@ -23,5 +23,10 @@ The map now runs on 4.06 to 4.75 GB of the card, was 9.8 to 10.2, and looks as t
 - OPEN with him: pearl white in the sun, stickers in Paint, his yes for the empty `G:/t180-laying-d989`.
 - OWED on D: the sweep of single effects, the bench keeps the screen awake, the flight along a road.
 
-## His answer on the map
-Not given yet at 23:07.
+## His answer on the map: YES (HIS, 23:08: "i still have solid 20 mins so do it fast")
+In his game on D since 23:18, under its old name `t180b_world_look`; 12,032 files by their sums, and the hub's label `.t180b-map.json` written new. Seen in the game under that name: loaded in 27.2 s, seat, hub and nuclear right, 4.45 to 4.73 GB.
+**HIS, 23:10, for every map that takes the place of another:** "assetto is a bitch from experience sometimes you have to delete the old map before replacing", "but we can keep it somewhere just not in the assetto folder".
+- So on L: the old folder OUT of the Assetto folder, and also the game's two leftovers of it, `cache/csp_configs/t180b_world_look.zip` and `cache/tracks_data/t180b_world_look.zip`, moved beside it.
+- With those two still there the first opening showed no picture within 60 s; with them away, a longer limit and the window held in front it stood in 27. Three things changed at once, so which one it was is not shown.
+- A plain copy unpacks the files (7.8 GB for 3.1): then `node tools/world-make.cjs --pack <folder>`.
+- On D the old one: `G:/t180-maps-kept`.
