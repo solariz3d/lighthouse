@@ -1,9 +1,7 @@
 'use strict';
 /* sheet.js: the one picture. The road from above at its true size with the two paths of a race over the ways each driver goes alone; the places where they met, laid out straight and enlarged
  * across; and how far each was from its own way, all round. draw(o, png) */
-const fs = require('fs');
-const { execFileSync } = require('child_process');
-const path = require('path');
+const paint = require('./draw.js').draw;
 const { BIN } = require('./read.js');
 const { LONG, WIDE, at } = require('./compare.js');
 const INK = '#191919', SOFT = '#666666', LINE = '#e7e7e7', AXIS = '#c2c2c2', ROAD = '#ececea', RIM = '#b9b9b5', PAPER = '#ffffff';
@@ -62,6 +60,6 @@ function draw(o, png) {
   dev.forEach((d, i) => { let l = []; d.forEach((v, b) => { if (v === null) { poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); l = []; } else l.push([X(b * BIN), Y(v)]); }); poly(HUE[cars[i].slot].c, i ? 3 : 7, 0, l); });
   meets.forEach((m, i) => badge(i, X(m.a.row % n), s.y + s.h - 26, 18));
   if (end) { text(end[0], M, H - 96, 34, INK, 'l', 1); text(end[1], M, H - 50, 27, SOFT); }
-  const f = png.replace(/\.png$/, '.ops.txt'); fs.writeFileSync(f, ops.join('\n') + '\n'); execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'draw.ps1'), f, png], { windowsHide: true }); fs.unlinkSync(f); return { W, H };
+  paint(ops, png); return { W, H };
 }
 module.exports = { draw, HUE };

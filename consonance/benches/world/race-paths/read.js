@@ -10,6 +10,7 @@ const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k]
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((x) => x / l); };
 const BIN = 5;        // m of road in one comparison
 const FAR = 16;       // m from the line where the road's edges are not known, or
+const SLOW = 40;      // km/h, once a car has been at speed: it has spun or stopped, and that lap is no line
 const DEEP = 3;       // m over or under it on the ground: the car is no longer on this road
 const must = (f, what) => { if (!f || !fs.existsSync(f)) throw T.refuse(`${what}: there is nothing at ${f || '(not given)'}`); return f; };
 
@@ -38,7 +39,7 @@ function samples(folder) {
 function record(folder, car, L) {
   const S = samples(folder), s = S.by.get(car); if (!s) throw T.refuse(`${folder} has no car ${car} (it has ${[...S.by.keys()].join(', ')})`);
   const { rows, n } = L, d2 = (k, p) => { const q = rows[(k + n) % n].p; return (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2; };
-  const track = [], left = []; let k = null, u = null, lap = 0, was = null, away = false;
+  const track = [], left = []; let k = null, u = null, lap = 0, was = null, away = false, quick = false;
   for (const x of s) {
     if (x.mode === 6) { was = null; k = null; continue; }   // on the way out of the pits
     const jumped = was && Math.hypot(...sub(x.p, was.p)) > Math.max(25, 3 * (Math.max(x.kmh, was.kmh) / 3.6) * (x.t - was.t)); if (jumped) { left.push({ t: x.t, row: k + 1, lap: track[track.length - 1].lap, why: 'put back' }); k = null; }
@@ -49,6 +50,7 @@ function record(folder, car, L) {
     else { let step = row - (((u % n) + n) % n); if (step > n / 2) step -= n; if (step < -n / 2) step += n; u += step; }
     const l = Math.floor(u / n) + (track.length ? track[0].base : lap), edge = r.edge, on = !(bd > 900) && (Math.abs(off) < FAR || (edge && !r.air)) && (r.air || !(x.ground > 0.5) || Math.abs(h) < DEEP) && !(edge && !r.air && x.ground > 0.5 && (off > edge[0] + 1 || off < -edge[1] - 1));
     if (!on && !away && track.length && x.kmh > 20 && !jumped) left.push({ t: x.t, row: b + 1, lap: l, why: 'left the road' }); away = !on;
+    if (jumped) quick = false; if (x.kmh > 150) quick = true; else if (quick && x.kmh < SLOW) { quick = false; if (on) left.push({ t: x.t, row: b + 1, lap: l, why: 'spun or stopped' }); }
     track.push({ t: x.t, base: track.length ? track[0].base : lap, lap: l, row, u, off, h, kmh: x.kmh, on, p: x.p, air: r.air }); was = x; k = b; }
   const laps = new Map(); for (let i = 0; i < track.length; i++) { const a = track[i]; let g = laps.get(a.lap); if (!g) laps.set(a.lap, g = { bins: new Map(), clean: true, from: a.t, to: a.t }); g.to = a.t; if (!a.on) { g.clean = false; continue; }
     const z = track[i + 1]; if (!z || !z.on || z.lap !== a.lap || z.row <= a.row || z.row - a.row > 60) continue;   // every bin between two samples, on the straight between them

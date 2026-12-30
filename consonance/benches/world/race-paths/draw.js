@@ -1,5 +1,10 @@
-# draw.ps1 <ops file> <png>: draws the list sheet.js makes, one shape a line, tab between. No browser and no window.
-param([string]$Ops, [string]$To)
+'use strict';
+/* draw.js: turns sheet.js's list of shapes, one a line with tabs between, into a png. draw(ops, png). Windows' own drawing, through a script written beside the picture and taken away again: no
+ * browser, no window, nothing to install. */
+const fs = require('fs');
+const { execFileSync } = require('child_process');
+
+const SCRIPT = String.raw`param([string]$Ops, [string]$To)
 $ErrorActionPreference = 'Stop'
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Text; using System.Globalization; using System.IO; using System.Collections.Generic;
@@ -25,3 +30,10 @@ public static class Sheet {
 }
 '@
 [Sheet]::Draw($Ops, $To)
+`;
+
+function draw(ops, png) {
+  const base = png.replace(/\.png$/, ''), list = base + '.ops.txt', script = base + '.draw.ps1'; fs.writeFileSync(list, ops.join('\n') + '\n'); fs.writeFileSync(script, SCRIPT);
+  try { execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, list, png], { windowsHide: true }); } finally { for (const f of [list, script]) fs.rmSync(f, { force: true }); }
+}
+module.exports = { draw };

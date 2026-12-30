@@ -22,7 +22,7 @@ async function run({ inputs, out, log }) {
   for (const r of runs) { const got = r.cars.map((c) => R.record(r.folder, c, L)); if (r.alone) { cars[r.alone.charCodeAt(0) - 97].alone.push(got[0]); continue; }
     r.got = got; races.push(r); const slot = r.race === '2' ? 'two' : r.race === '3' ? 'three' : null; if (slot) got.forEach((g, i) => { const m = cars[i][slot]; if (!m.has(r.start)) m.set(r.start, []); m.get(r.start).push(g); }); }
   const nameOf = (r) => `race ${r.race}, start ${r.start}`, km = (row) => (((row % L.n) + L.n) % L.n / 1000).toFixed(1);
-  const lapsOf = (g) => [...g.laps].filter(([l, x]) => l >= 1 && x.whole).map(([l, x]) => `${l}: ${(x.to - x.from).toFixed(1)} s${x.clean ? '' : ' (left the road)'}`).join(', ') || 'no whole lap';
+  const lapsOf = (g) => [...g.laps].filter(([l, x]) => l >= 1 && x.whole).map(([l, x]) => `${l}: ${(x.to - x.from).toFixed(1)} s${x.clean ? '' : ' (broken)'}`).join(', ') || 'no whole lap';
   say(`race-paths: ${path.basename(inputs.line)}, ${L.n} m; a car's place is measured from this line, + to the left`); say();
   for (const c of cars) c.alone.forEach((g, i) => { say(`${c.name} (${c.hue}) alone, run ${i + 1}: ${lapsOf(g)}${g.left.length ? `; ${g.left.map((x) => `${x.why} at ${km(x.row)} km, lap ${x.lap}`).slice(0, 4).join(', ')}` : ''}`); });
   // 1. what happened in each race

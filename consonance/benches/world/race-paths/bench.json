@@ -28,7 +28,7 @@
   "out": "race-paths.png: the road from above with both paths, the meetings enlarged, and a strip of how far each was from its own way. race-paths.txt: laps, meetings, passes, touches, who left the road, a table of how far apart, and one line at the end: holds, fails, or cannot tell, and why.",
   "reset": "Nothing is left: the runs are only read, no game and no browser is opened.",
   "notes": [
-    "A lap in which a car left the road or was put back is no line and is not compared; it is told.",
+    "A lap in which a car left the road, spun to under 40 km/h or was put back is no line and is not compared; it is told.",
     "Holds asks for twice what any repeat differs by and more than 1 m aside on 100 m of a lap, for every driver, and for a second start; the numbers stand in compare.js.",
     "The picture carries the track's name if you give one: into a repository only with a label."
   ]
