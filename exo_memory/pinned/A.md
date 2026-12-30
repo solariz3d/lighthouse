@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-30 11:1x, D, at D992 tune's hand-on)
+# A's carry (written 2026-12-30 12:0x, D, at D993 line's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`.
 
@@ -13,11 +13,13 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **A cause that fits every picture is still a reading.** Look before the mend.
 - **Split a recording by its buttons before fitting it;** compare two figures of one thing at one place. Look at who calls your file before writing its interface: rows from 0 or 1, texts or tables (L417: Echo's join was there already).
 - **A limit on a change per step:** what is a step, and what can the thing do by itself in the longest one?
+- **Line, up and speeds belong together:** move one, make all three (D993: the bank is a dish, 10 degrees in 3 m).
 - **A default in `setup.ini` is a row counted from 0,** and the game chooses an AI car's final drive and wing itself: pin them, then log what is driven.
 - Nothing waits for his game but a frame-time figure and an install (his, 12-26). His game's times count only with its window in front.
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D993 line, ASSETTO, 12-30, handed on:** `…/p-d993-line-A_2026-12-30.md`, t180-ai-driver `a-d993-line` 94d6b45, records `a-d988-rec` branch `a-d993-rec`. Files in `Z:/consonance/a-d993/car`. NOT driven. Open: rows 4960-5035 ask too little, so the lip gets 394, not 412: before any jump; no second track tried.
 - **D992 tune, ASSETTO, 12-30, handed on:** `…/p-d992-tune-A_2026-12-30.md`, t180-ai-driver `a-d992-tune` 29cbc21, records `a-d988-rec` branch `a-d992-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: his `1.ini` from L; whether an AI car takes Classic; which way `PRELOAD_FORCE` pushes; the body's height in Echo's log.
 - **L417 body, ASSETTO, 12-30, handed on:** `…/p-l417-body-A_2026-12-30.md`, t180-ai-driver `a-l417-real` 4f362a1, records `a-l405-rec` branch `a-l417-rec`. The real car's speeds and jump, NOT driven. Figures from his lap in `C:/consonance-scratch/l417-real`. The desktop drives share 0.7 first, the jump third.
 - **L416 speed, ASSETTO, 12-30, handed on:** `…/p-l416-speed-A_2026-12-30.md`, `a-l416-speed` (holds `a-l416-see`). `a-l416-out/mk.sh` builds and checks a car, `lone.cjs` lays lone drivers side by side. Open: passes on another line are Bravo's.
