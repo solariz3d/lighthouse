@@ -1,0 +1,5 @@
+// the bend after the jump: his two clean passes and ours, by row: speed, slide, metres off, press, the push there was, how short his way bends beside the line
+const {A,R}=require('Z:/consonance/b-d996/his.js');const o=JSON.parse(require('fs').readFileSync('th8o.json'));const near=(z,k)=>z.reduce((b,s)=>Math.abs(s.k-k)<Math.abs(b.k-k)?s:b,{k:1e9});
+const pas=[];A.forEach((a,i)=>{const S=a.S;for(let j=1;j<S.length;j++)if(S[j-1].k<5600&&S[j-1].k>5500&&S[j].k>=5600){const z=S.slice(j).filter(s=>s.ok&&s.t<S[j].t+9&&s.k<6000);if(z.some(s=>s.k>5940)&&i===25)pas.push(z)}});
+const f=s=>!s||s.k>9e8?'-':[(s.v*3.6).toFixed(0),(s.slide*57.3).toFixed(0),s.off.toFixed(1),s.press.toFixed(0),(s.push??(s.v*s.path-s.pull)).toFixed(0),((s.path??0)/s.v*1e4).toFixed(0),s.gas===undefined?'':'g'+s.gas.toFixed(1)+' b'+s.brake.toFixed(1)].map(x=>String(x).padStart(5)).join('');
+console.log('row line bend 1e-4, up.y | his: km/h slide off press push bend');for(let k=5640;k<=5960;k+=12)console.log(k,(R.BEND[k]*1e4).toFixed(0),R.U[k][1].toFixed(2),'|',pas.map(z=>f(near(z,k))).join(' | '),'| ours',f(near(o,k)));

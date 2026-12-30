@@ -1,0 +1,7 @@
+// a table for the trial: a share of today's speeds, but nowhere more than a slide of so many degrees pushes, by the hands' own rule.  node cap.js <th8|cf7> <share> <degrees> <out>
+const fs=require('fs');const D='C:/consonance-scratch/b-d994/driver/real/';const {road,dot,sub}=require(D+'hands_laps.js');const [k,p,deg,out]=process.argv.slice(2);const d=`Z:/consonance/e-d996/whole/${k}/cars/e_d996_${k}/data`,g=x=>d+'/'+fs.readdirSync(d).find(n=>n.startsWith('t180_'+x+'_')&&n.endsWith('.csv'));const R=road(g('profile'),g('up'));
+const s=deg/57.3,L=fs.readFileSync(g('speeds'),'utf8').trim().split(/\r?\n/);let cut=0;const where=[];const avg=(f,k)=>{let m=0;for(let j=-6;j<=6;j+=2)m+=f(R.w(k+j));return m/7};
+const bend=k=>R.BEND[k],sag=k=>{const t=R.T[R.w(k+8)],q=R.T[R.w(k-8)];return dot(sub(t,q),R.U[k])/16};
+const O=L.slice(1).map((l,i)=>{const c=l.split(',');const b=+c[1]/3.6,v0=Math.max(p*b,Math.min(+c[2]/3.6,b));let v=v0;const B=avg(bend,i),S=avg(sag,i),e=R.E[i][1]*9.81,u=R.U[i][1]*9.81;const ok=v=>Math.abs(v*v*B+e)<=Math.tanh(s/.3)*(.446*Math.max(1,v*v*S+u)+.353*v)+28.9*Math.sin(s);
+if(c[3]==='0'){while(v>25&&!ok(v))v-=.5}if(v<v0-1){cut++;const w=where[where.length-1];if(w&&i-w[1]<40){w[1]=i;w[2]=Math.min(w[2],v/v0)}else where.push([i,i,v/v0])}return [c[0],(v*3.6).toFixed(1),'0.0',c[3],c[4]].join(',')});
+fs.writeFileSync(out,[L[0],...O].join('\n'));console.log(k,p,'cut on',cut,'rows of',O.length,':',where.map(w=>`${w[0]}-${w[1]} to ${(w[2]).toFixed(2)}`).join('; '))

@@ -1,0 +1,6 @@
+// how the push grows with the press, by slide, on his laps and on our three drives; and what the hands' rule says
+const fs=require('fs');const {M}=require('Z:/consonance/b-d996/his.js');const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[a.length>>1]:NaN},pc=(a,p)=>{a=[...a].sort((x,y)=>x-y);return a[Math.floor(p*a.length)]};
+const P=(s,q,v)=>Math.tanh(s/.3)*(.446*q+.353*v)+28.9*Math.sin(s);
+const H=M.map(s=>({s:Math.abs(s.slide),p:s.press,v:s.v,f:(s.v*s.path-s.pull)*Math.sign(s.slide),g:s.g}));
+const O=['th8','th8o','cf7'].flatMap(c=>JSON.parse(fs.readFileSync(c+'.json')).filter((s,i)=>i%8===0).map(s=>({s:Math.abs(s.slide),p:s.press,v:s.v,f:s.push*Math.sign(s.slide)})));
+for(const [n,Z] of [['his',H],['ours',O]]){console.log(n,'| push over the rule, middle (moments), by slide 5-12, 12-20, 20-30, 30-40, 40-55, 55-75; then push itself');for(const [a,b] of [[8,20],[20,35],[35,60],[60,85],[85,120],[120,170]]){const r=[[5,12],[12,20],[20,30],[30,40],[40,55],[55,75]].map(([c,d])=>Z.filter(x=>x.p>=a&&x.p<b&&x.v>45&&x.v<115&&x.s*57.3>=c&&x.s*57.3<d));console.log(`press ${a}-${b}`.padEnd(14),r.map(z=>z.length<10?'   -    ':(med(z.map(x=>x.f/P(x.s,x.p,x.v))).toFixed(2)+' ('+z.length+')').padEnd(12)).join(''),'|',r.map(z=>z.length<10?'-':med(z.map(x=>x.f)).toFixed(0)).join(' / '))}}
