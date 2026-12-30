@@ -1,0 +1,57 @@
+# Two of ours race on Thunderhead, and we look for the third line (librarian, L, 2026-12-30 01:2x)
+
+**HIS GO, 01:15:** "no do thunderhead straight up, no sacrifice no victory" (to my plan of a computed road first; that step is dropped)
+**HIS, 00:37:** "i want to test the theory, of the third new line, look into the research, then we scale from 2 ai drivers on ward for an organic race"
+**What he will see:** two of our cars racing each other on Thunderhead in Assetto: a film of it, and their paths from above laid over the paths each drives alone. Then three, then four, as far as the night goes.
+
+## READ FIRST
+- His words: `briefs/t180_export_ai_line.md`:132, :133, :219, :258, :274, **:337**
+- `research/t180_third_line_two_drivers_2026-12-30.md` (whole) · `loop/plan_driver_line_among_others_2026-12-28.md` ("How", 1 to 8) · `third_place/plan_driver_among_others_2026-12-28.md` ("What is particular to these cars") · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` (what a car's script can read of the others)
+- `handback/p-d987-tracks-P_2026-12-27.md` · `handback/p-d987-game-E_2026-12-27.md` and its `_evidence/carry.txt` · `handback/p-d987-jump-O_2026-12-27.md`
+- Code: `C:/Consonance/t180-ai-driver`, main 3fd4933, level with origin: `driver/README.md`, `driver/field/`, `driver/lines/`, `harness/README.md` (`tools/queue987.js`)
+
+## Checked, on L tonight
+- Thunderhead is installed, both layouts. Ours drives `no_dogbowls`: the installed car `o_d987_t180_jump` holds `data/t180_line_thunderhead_raceway__no_dogbowls.csv`.
+- The runner knows L's folders (`harness/tools/roots286.js`:8). 585 GB free. The game is closed.
+- On this track in December, on D: the new car 3 whole laps, 106.5, 99.6, 99.8 s, 3 jumps of 3. Ten at once: 9 of 10 finished, 26 of 26 jumps, and "the ten do not see each other".
+- D's records of those runs are here: `C:/consonance-scratch/d-to-l-1229/driver-runs-1229.tar.zst` (Windows' own `tar.exe` opens it; Git's does not).
+- A car's room beside its line today: 2.0 m where the road presses little, 0.5 m on a wall (`driver/field/t180_field.lua`, WIDE_M, TIGHT_M). The first ten with 2.5 m everywhere fell off the walls.
+
+## The races: same track, same car, same two starts
+| | A | B |
+|---|---|---|
+| 1 | alone, twice | alone, twice |
+| 2 | sees and answers | today's driver, which sees nobody |
+| 3 | sees and answers | sees and answers |
+- 1 twice gives how far a line differs with nobody there. Race 2 is dodging. **Race 3 against race 2 is the third line.**
+- They must meet, more than once in a race: the quicker one starts behind.
+- **It holds if** both paths in race 3 differ from the lone laps and from race 2 by clearly more than the lone laps differ from each other, and another start gives another line. **It fails if** race 3 comes out as race 2. A failure is reported as plainly as a success.
+
+## What has to be made
+1. **Seeing.** Each car knows of the other: how far along the road, how far across, how fast closing, where it means to go.
+2. **Choosing.** While its own line is free it drives it, unchanged. When it is not: a fan of ways across the road's width, each scored; the best is taken and kept until another is clearly better. The question is "can I still have my line?", for the car ahead too.
+3. **Blocking.** One move to cover its line, then it holds it; no weaving. My rule, put to him twice; he answered with the go and did not change it. One setting, so he can.
+4. **How hard.** "no sacrifice no victory": they race, a touch is allowed and so is losing the car. Still his of 12-03: "not needlessly ramming, but can if it needs to", and the road before the pass.
+5. **The start.** Every run leaves from the pit boxes and the ten ran into each other there. Two must come out apart and yet meet.
+6. **The picture.** Both paths from above over the lone laps, and the film. No bench of ours draws two drivers' paths: make it one.
+
+## Prior art
+Each answering the other in turn until it rests, a fan of ways scored, the bank known: `research/…third_line…` points 1 to 5. Real racing's rule is one move to defend (from memory, not looked up tonight).
+
+## Not known
+Whether one car's script can read what another's has stored (the patch offers it; ours only wrote, `driver/measure/measure.lua`:50) · what the choosing costs in frames · whether the wide way on a Thunderhead bank holds at speed · any ten-car planner of this kind.
+
+## Leave alone tonight
+The engine that is too strong, the grid start, the landing's swing, the hub. On the list: `loop/plan_driver_next_rounds_2026-12-29.md`.
+A jump: nobody begins a pass from the lip until the car has settled (mine; the plans of 12-28 say the same).
+
+## Rules for the night
+- Assetto opens on his laptop for these runs: he has been told. Not while he plays. The screen must be on and unlocked.
+- **His screen went black tonight and he had to force a restart** (`librarian/2026-12-30.laptop.md`). A forced restart in the middle of a run leaves his game's settings changed: whoever runs the game writes down the run folder first, and `place286.js restore` is the first thing after any restart. Commit and hand on often.
+- Tracks and cars of others: only labels in the driver's repository. The car's files are the author's: never committed.
+- All of it on origin before 08:00. What is not done goes on at D.
+
+**Wrong if** a car alone drives another line than today's, or laps more than 1 % slower; or two side by side weave; or one leaves the road only to avoid the other; or a passed car jerks back to its old line.
+**Then** three, four, as many as race clean: the next only when the one before did.
+
+TIER: check it — seen at once: yes; cheap to undo: yes
