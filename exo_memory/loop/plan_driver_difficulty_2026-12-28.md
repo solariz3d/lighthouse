@@ -86,3 +86,9 @@ HIS, 05:37: "but expanding off of that, novice driver model will be different, m
 - **His line per driver, not per lap:** each novice keeps its habits for the race (always too low here, turns in early there) with a wander on top. Mine: that is what makes them look like people and not noise.
 - Outside, one search tonight, abstracts only: race drivers in a simulator drive a more optimal line than others ([van Leeuwen 2017](https://pubmed.ncbi.nlm.nih.gov/29121090/)). No study found that measures how much the lines of novices spread against experts'.
 - **Wrong if** a field of novices, seen from above, does not cover clearly more of the road than a field of amateurs, and those more than the top; or the novices' lines look like shaking instead of choices.
+
+## Added 12-30 05:5x: the pass at the top
+HIS, 05:50: "for the original driver model, watching it, it needs to not go inside before engaging the overtake, it needs to ride the line of the car infront of it for as long as it can, then cuts on the inside at the very last second, maximizing speed off of the ideal line, trading some for a quicker route infront to shut the door on them" · 05:51: "this is the max difficulty ai drivers racing themselves, and the best human drivers"
+
+- **It is the top level's pass, and how the best people do it.** Ride the high line on the tail, cut inside late, shut the door. It puts right my 05:2x page to Echo, which put a pass over the top of the bank first: the high line is where the speed is kept, the inside is where it is spent, once.
+- **Down the levels it comes earlier and clumsier** (mine): an amateur leaves the line too soon and arrives slower, as tonight's cars do by 1.4 to 1.8 s; a novice hardly plans one. So the timing of the cut is a second thing the one dial can turn.
