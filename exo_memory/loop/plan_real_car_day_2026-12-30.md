@@ -29,3 +29,10 @@ HIS GO: not yet given for this plan. D993 (the third drive) is open already and 
 **Wrong if** the mended car, with gears and lean right, is still thrown at places where it is asked for less than the car holds: then it is the seat itself, not the driving.
 TIER: check it for the drives; prove it for what restores his files.
 SOURCES: board 11:58 to 12:07 (Alpha, Charlie, Echo on D993) · loop/parked_driver_his_list_2026-12-30.md · loop/change_the_ai_slot_first_2026-12-30.md · librarian/2026-12-30.laptop.md:151
+
+## 12:12, his other way, and where the day decides it
+HIS: "damnit, do you think then, it would be more ideal to go with the fake model, but refine it continually to make it emulate real t-180s is a balanced way"
+- My view: a good second way, not yet the first. The real car went 0.73 km, then 1.89, in one morning, and what stopped it had causes we could name. The made-up one still has no engine, revs or gears (`parked_driver_his_list_2026-12-30.md`), and each must be copied by hand and tuned to feel right.
+- **Nothing is lost by the day:** every drive records how the real car answers, and that is what the made-up one would be refined from.
+- **The evening decides:** a whole lap stands, go on with the real one. No whole lap, or thrown where it is asked for less than the car holds: his way, with the day's recordings.
+- It may end as both: the real one for a few rivals, the made-up one for a full grid, if real ones cost too many frames. Not measured.
