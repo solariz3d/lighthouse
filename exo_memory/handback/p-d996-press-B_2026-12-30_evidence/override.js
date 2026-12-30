@@ -1,0 +1,12 @@
+// what the override does to the player's car: by moments, with and without, foot flat, on the road. Along: gain of speed. Yaw and path: what is left over what the hands' own sums say
+const {road,laps}=require('C:/consonance-scratch/b-d994/driver/real/hands_laps.js');const fs=require('fs');
+const L='C:/consonance-scratch/l416-base/lines/';const pf=fs.readdirSync(L).find(f=>/t180_profile_thunderhead.*no_dog/.test(f)),uf=fs.readdirSync(L).find(f=>/t180_up_thunderhead.*no_dog/.test(f));const R=road(L+pf,L+uf);
+const D='C:/consonance-scratch/lib-s125/his_1230/';const A=laps(D,R);const M=[];
+A.forEach((a,fi)=>{const rows=fs.readFileSync(D+a.file,'utf8').split(/\r?\n/);let c;const btn=[],bo=[];for(const l of rows){const p=l.split('\t');if(p[0]==='H'&&p[1]==='cols_S')c=p[2].split(',');if(p[0]!=='S'||!c||p.length<c.length+1)continue;btn.push((+p[1+c.indexOf('btn')]&32)!==0)}
+let since=99,off=99;for(let i=4;i<a.S.length-4;i++){const s=a.S[i],dt=s.t-a.S[i-1].t;if(btn[i]){since=btn[i-1]?since+dt:0;off=0}else{off=btn[i-1]?0:off+dt;since=btn[i-1]?-1:since};if(!s.ok||!a.S[i-3].ok||!a.S[i+3].ok)continue;const p=a.S[i-3],q=a.S[i+3];if(q.t-p.t>0.3)continue;s.acc=(q.v-p.v)/(q.t-p.t);s.on=btn[i];s.since=btn[i]?since:-1;s.offs=off;s.turnd=(q.turn-p.turn)/(q.t-p.t);const T=R.T[s.k];s.up=s.vel[1]/s.v;s.g=s.acc+9.81*s.up;s.hold=fi;M.push(s)}});
+module.exports={M,A,R};
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[a.length>>1]:NaN};
+if(require.main===module){console.log(M.length,'moments, with the button',M.filter(s=>s.on).length);
+console.log('gain along, m/s2 (hill out), foot flat, press 5-120, by km/h and slide: without (n) | with, held over 0.3 s (n)');
+for(const [a,b] of [[200,260],[260,320],[320,380],[380,440],[440,520]])for(const [c,d] of [[0,4],[4,8],[8,12],[12,18],[18,26],[26,40]]){const z=M.filter(s=>s.gas>.95&&s.press>5&&s.v*3.6>=a&&s.v*3.6<b&&Math.abs(s.slide)*57.3>=c&&Math.abs(s.slide)*57.3<d);const o=z.filter(s=>!s.on&&s.offs>.3),w=z.filter(s=>s.on&&s.since>.3);if(o.length>15&&w.length>15)console.log(`${a}-${b} ${c}-${d}: ${med(o.map(s=>s.g)).toFixed(1)} (${o.length}) | ${med(w.map(s=>s.g)).toFixed(1)} (${w.length}) more ${(med(w.map(s=>s.g))-med(o.map(s=>s.g))).toFixed(1)}`)}
+console.log('gain by time since the press, slide under 12, foot flat');for(let t=0;t<.6;t+=.06){const z=M.filter(s=>s.on&&s.since>=t&&s.since<t+.06&&s.gas>.95&&Math.abs(s.slide)<.21&&s.v>70);console.log(t.toFixed(2),med(z.map(s=>s.g)).toFixed(1),z.length)}}

@@ -14,7 +14,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**D995 walls (ASSETTO): `handback/p-d995-walls-B_2026-12-30.md`** (before: `p-d994-hands-B`). t180-ai-driver `b-d995-walls` 5ac82ad. Not driven yet. Centrifuge at 0.6, not 0.5. After a drive: `hands_road.js --run` beside the game, rows 13125-13347 and 29740-29820 first. To turn: `LIGHT_SLIDE` 0.20; `LEAD_S` 0.20 if wide INTO a bend.
+**D996 press (ASSETTO): `handback/p-d996-press-B_2026-12-30.md`** (before: `p-d995-walls-B`). t180-ai-driver `b-d996-press` 4473711. Not driven yet. After a drive: `replay.js` in its evidence on the lips, then the spiral. To turn: `LIP_S`, `HOLD_S`, `TOUCH_S`; `LIGHT_SLIDE` 0.20. Press stays 18.
 
 **L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
 
