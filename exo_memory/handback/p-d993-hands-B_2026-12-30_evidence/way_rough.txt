@@ -1,0 +1,14 @@
+q_L14s14         comes on average to row 3207 | first over at 1834 1890 2027 3172 3798 3798 3935 5200
+q_L20s14         comes on average to row 2962 | first over at 1838 1888 1983 2026 3165 3798 3798 5200
+q_L11s14         comes on average to row 2908 | first over at 1833 1891 2031 2031 3796 3797 3938 3946
+q_L17s12         comes on average to row 2837 | first over at 1892 1983 1983 2018 2027 3798 3798 5200
+q_L14s16         comes on average to row 2649 | first over at 1833 1887 2032 2101 3173 3176 3195 3798
+q_L20            comes on average to row 2569 | first over at 1978 1983 2008 2032 3023 3103 3208 3213
+q_L14            comes on average to row 2563 | first over at 1983 1983 2013 2018 2027 2067 3213 5200
+q_landed         comes on average to row 1728 | first over at 1728 1728 1728 1728 1728 1728 1729 1729
+v_tyre2          comes on average to row 4863 | first over at 3853 5200 5200 5200
+v_rate100        comes on average to row 2698 | first over at 1834 2027 3134 3798
+v_t2landed       comes on average to row 1728 | first over at 1728 1728 1728 1728
+
+q_L14s14       runs 8 | leaves 3 | whole with no wheel over 1 | most off, middle 24.8 | over at 1834 3157 3217 3277 3337 3508 / 3935 3994 4054 / 2027 5170 / - / 3798 / 3798 / 3172 3232 3291 3351 3465 3524 3602 3662 3722 3781 / 1890 1949 2008 3023 3213
+q_landed       runs 8 | leaves 2 | whole with no wheel over 0 | most off, middle 7.2 | over at 1728 1849 1978 3004 3064 3218 3851 3911 3971 4668 / 1728 1983 2997 3208 / 1728 3033 3218 / 1728 1983 3033 3212 4663 / 1729 1983 3000 3214 3805 / 1729 2138 / 1728 1983 3001 3211 / 1728 1894

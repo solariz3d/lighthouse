@@ -1,0 +1,12 @@
+== k/a_all.txt
+rows 1540-1900 smooth: whole; most off 6.7 m, most slide 14 deg; nearest wheel to an edge -1.4 m at row 1742; over an edge at 1728; no wheel pressed 0.3 % of the time
+== k/b_lean.txt
+rows 1540-1900 smooth, without lean: whole; most off 6.5 m, most slide 14 deg; nearest wheel to an edge -1.3 m at row 1742; over an edge at 1728; no wheel pressed 0.6 % of the time
+== k/c_flat.txt
+rows 1540-1900 smooth, without flat: whole; most off 6.7 m, most slide 13 deg; nearest wheel to an edge -1.4 m at row 1742; over an edge at 1728; no wheel pressed 0.0 % of the time
+== k/d_even.txt
+rows 1540-1900 smooth, without even: whole; most off 6.7 m, most slide 14 deg; nearest wheel to an edge -1.4 m at row 1742; over an edge at 1728; no wheel pressed 0.0 % of the time
+== k/e_gear.txt
+rows 1540-1900 smooth: whole; most off 6.7 m, most slide 14 deg; nearest wheel to an edge -1.4 m at row 1742; over an edge at 1728; no wheel pressed 0.3 % of the time
+== k/f_oldtyre.txt
+rows 1540-1900 smooth: whole; most off 2.3 m, most slide 26 deg; nearest wheel to an edge 2.4 m at row 1728; over an edge at none; no wheel pressed 0.0 % of the time
