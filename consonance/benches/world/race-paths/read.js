@@ -31,7 +31,7 @@ function samples(folder) {
   const by = new Map(), hits = new Map(); let cols = null;
   for (const f of names) for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) { const c = l.replace(/\r$/, '').split('\t');
     if (c[0] === 'H' && c[1] === 'cols_S') cols = Object.fromEntries(c[2].split(',').map((k, i) => [k, i + 1]));
-    else if (c[0] === 'S' && cols && c.length === Object.keys(cols).length + 1) { const g = (k) => (cols[k] ? Number(c[cols[k]]) : NaN), s = { t: g('t'), p: [g('x'), g('y'), g('z')], kmh: g('kmh'), mode: g('p209'), ground: g('ground') }, id = g('car'); if (!s.p.every(Number.isFinite)) continue; if (!by.has(id)) by.set(id, []); by.get(id).push(s); }
+    else if (c[0] === 'S' && cols && c.length === Object.keys(cols).length + 1) { const g = (k) => (cols[k] ? Number(c[cols[k]]) : NaN), s = { t: g('t'), p: [g('x'), g('y'), g('z')], kmh: g('kmh'), gas: g('gas'), mode: g('p209'), ground: g('ground') }, id = g('car'); if (!s.p.every(Number.isFinite)) continue; if (!by.has(id)) by.set(id, []); by.get(id).push(s); }
     else if (c[0] === 'E' && c[3] === 'collision') { const id = Number(c[2]); if (!hits.has(id)) hits.set(id, []); hits.get(id).push(Number(c[1])); } }
   if (!cols) throw T.refuse(`${folder}: the record has no header`); const r = { by, hits }; kept.set(dir, r); return r;
 }
@@ -51,7 +51,7 @@ function record(folder, car, L) {
     const l = Math.floor(u / n) + (track.length ? track[0].base : lap), edge = r.edge, on = !(bd > 900) && (Math.abs(off) < FAR || (edge && !r.air)) && (r.air || !(x.ground > 0.5) || Math.abs(h) < DEEP) && !(edge && !r.air && x.ground > 0.5 && (off > edge[0] + 1 || off < -edge[1] - 1));
     if (!on && !away && track.length && x.kmh > 20 && !jumped) left.push({ t: x.t, row: b + 1, lap: l, why: 'left the road' }); away = !on;
     if (jumped) quick = false; if (x.kmh > 150) quick = true; else if (quick && x.kmh < SLOW) { quick = false; if (on) left.push({ t: x.t, row: b + 1, lap: l, why: 'spun or stopped' }); }
-    track.push({ t: x.t, base: track.length ? track[0].base : lap, lap: l, row, u, off, h, kmh: x.kmh, on, p: x.p, air: r.air }); was = x; k = b; }
+    track.push({ t: x.t, base: track.length ? track[0].base : lap, lap: l, row, u, off, h, kmh: x.kmh, gas: x.gas, on, p: x.p, air: r.air }); was = x; k = b; }
   const laps = new Map(); for (let i = 0; i < track.length; i++) { const a = track[i]; let g = laps.get(a.lap); if (!g) laps.set(a.lap, g = { bins: new Map(), clean: true, from: a.t, to: a.t }); g.to = a.t; if (!a.on) { g.clean = false; continue; }
     const z = track[i + 1]; if (!z || !z.on || z.lap !== a.lap || z.row <= a.row || z.row - a.row > 60) continue;   // every bin between two samples, on the straight between them
     for (let m = Math.ceil(a.row / BIN); m * BIN < z.row; m++) { const t = (m * BIN - a.row) / (z.row - a.row); if (!rows[(m * BIN + n) % n].air) g.bins.set(m, a.off + (z.off - a.off) * t); } }

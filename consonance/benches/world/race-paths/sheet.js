@@ -20,7 +20,7 @@ function draw(o, png) {
 
   // 1. from above, true to scale: what lies lower is drawn first
   const box = { x: M, y: 230, w: 1390, h: 1130 }, xs = rows.map((r) => r.p[0]), zs = rows.map((r) => r.p[2]), lo = [Math.min(...xs) - 20, Math.min(...zs) - 20], hi = [Math.max(...xs) + 20, Math.max(...zs) + 20], k = Math.min(box.w / (hi[0] - lo[0]), box.h / (hi[1] - lo[1]));
-  const put = (p) => [box.x + (box.w - k * (hi[0] - lo[0])) / 2 + (p[0] - lo[0]) * k, box.y + box.h - (box.h - k * (hi[1] - lo[1])) / 2 - (p[2] - lo[1]) * k], side = (r, d) => put([0, 1, 2].map((q) => r.p[q] + r.L[q] * d));
+  const put = (p) => [box.x + (box.w - k * (hi[0] - lo[0])) / 2 + (p[0] - lo[0]) * k, box.y + (box.h - k * (hi[1] - lo[1])) / 2 + (p[2] - lo[1]) * k], side = (r, d) => put([0, 1, 2].map((q) => r.p[q] + r.L[q] * d));
   const edge = (r) => r.edge || [6, 6], PIECE = 20, pieces = []; for (let a = 0; a < n; a += PIECE) pieces.push(a); pieces.sort((a, b) => rows[a].p[1] - rows[b].p[1]);
   const span = (a, get) => { const out = []; for (let i = a; i <= a + PIECE; i += BIN) { const r = rows[i % n], d = get(Math.floor((i % n) / BIN)); if (d === undefined) { if (out.length > 1) break; out.length = 0; continue; } out.push(side(r, d)); } return out; };
   for (const a of pieces) { const l = [], r = []; for (let i = a - 1; i <= a + PIECE + 1; i += 2) { const q = rows[(i + n) % n]; if (q.air) continue; const e = edge(q); l.push(side(q, e[0])); r.push(side(q, -e[1])); }

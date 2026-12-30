@@ -7,7 +7,9 @@
     "who passed whom, on which side and where, and did they touch",
     "is a race the same as its repeat, how much does a driver differ from itself",
     "where did a car leave the road in a run of the harness",
-    "a picture of a race for him, understood at a glance"
+    "a picture of a race for him, understood at a glance",
+    "was a pass made by a better line or only by more speed",
+    "is one car quicker on the straight for no reason, a rubber band"
   ],
   "inputs": {
     "line": { "what": "the line the drivers were given: t180_profile_<track>.csv, from which every car's place is measured", "required": true },
@@ -18,14 +20,16 @@
     "lap": { "what": "which lap is drawn; nothing: the one in which they met most", "default": "" },
     "near": { "what": "metres of road within which two cars are said to have met", "default": "40" },
     "track": { "what": "the track's name as the picture's title says it", "default": "", "like": "words" },
+    "passes": { "what": "yes: every pass of every race instead: by a better line, by a step aside, or given by the other; told in rows and drawn, one page a race (passes.png). With lone runs of both it also says whether they are level on the straights", "default": "" },
     "title": { "what": "a title of your own", "default": "", "like": "words" },
     "what": { "what": "what the race was, in a few words, for the line under the title", "default": "", "like": "words" }
   },
   "variations": [
     { "id": "two-of-ten", "what": "one pair out of a run of many cars, over another car's lone laps", "set": { "runs": "alone a=O-8b-jump-bar#1; alone b=O-8b-jump-bar#1; race ten=P-5b-ten-room-by-load#3,7" }, "job": "p-l416-room-C_2026-12-30.md" },
-    { "id": "each-side", "what": "one car alone on each side of the road: does the wide way hold, and where does it leave the road", "set": { "runs": "alone a=E-1#1; race wide=C-1-wide-both#1,2" }, "job": "p-l416-room-C_2026-12-30.md" }
+    { "id": "each-side", "what": "one car alone on each side of the road: does the wide way hold, and where does it leave the road", "set": { "runs": "alone a=E-1#1; race wide=C-1-wide-both#1,2" }, "job": "p-l416-room-C_2026-12-30.md" },
+    { "id": "passes", "what": "how each pass was made, with the two drivers' lone laps as the measure", "set": { "runs": "alone a=E-06-alone-a#1; alone b=E-07-alone-b#1; race 3=E-05-r3-s1#1,2", "passes": "yes" }, "job": "p-l416-passes-C_2026-12-30.md" }
   ],
-  "out": "race-paths.png: the road from above with both paths, the meetings enlarged, and a strip of how far each was from its own way. race-paths.txt: laps, meetings, passes, touches, who left the road, a table of how far apart, and one line at the end: holds, fails, or cannot tell, and why.",
+  "out": "With passes: passes.png and the rows in race-paths.txt. Else race-paths.png: the road from above with both paths, the meetings enlarged, and a strip of how far each was from its own way. race-paths.txt: laps, meetings, passes, touches, who left the road, a table of how far apart, and one line at the end: holds, fails, or cannot tell, and why.",
   "reset": "Nothing is left: the runs are only read, no game and no browser is opened.",
   "notes": [
     "A lap in which a car left the road, spun to under 40 km/h or was put back is no line and is not compared; it is told.",

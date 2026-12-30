@@ -7,6 +7,8 @@ const T = require('../../lib/tree.js');
 const R = require('./read.js');
 const Q = require('./compare.js');
 const { draw, HUE } = require('./sheet.js');
+const PS = require('./passes.js');
+const page = require('./passpage.js');
 const f = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d) : '-');
 
 /** "alone a=folder#1; race 2=folder#1,2; race 3 start 2=folder#1,2": the same name again is a repeat; # which cars of the record, the drivers a, b, c in order */
@@ -23,6 +25,7 @@ async function run({ inputs, out, log }) {
     r.got = got; races.push(r); const slot = r.race === '2' ? 'two' : r.race === '3' ? 'three' : null; if (slot) got.forEach((g, i) => { const m = cars[i][slot]; if (!m.has(r.start)) m.set(r.start, []); m.get(r.start).push(g); }); }
   const nameOf = (r) => `race ${r.race}, start ${r.start}`, km = (row) => (((row % L.n) + L.n) % L.n / 1000).toFixed(1);
   const lapsOf = (g) => [...g.laps].filter(([l, x]) => l >= 1 && x.whole).map(([l, x]) => `${l}: ${(x.to - x.from).toFixed(1)} s${x.clean ? '' : ' (broken)'}`).join(', ') || 'no whole lap';
+  if (inputs.passes) return passesOf({ inputs, L, cars, races, out, say, lines, km });
   say(`race-paths: ${path.basename(inputs.line)}, ${L.n} m; a car's place is measured from this line, + to the left`); say();
   for (const c of cars) c.alone.forEach((g, i) => { say(`${c.name} (${c.hue}) alone, run ${i + 1}: ${lapsOf(g)}${g.left.length ? `; ${g.left.map((x) => `${x.why} at ${km(x.row)} km, lap ${x.lap}`).slice(0, 4).join(', ')}` : ''}`); });
   // 1. what happened in each race
@@ -45,6 +48,23 @@ async function run({ inputs, out, log }) {
     const noise = v.rows.filter((r) => r.what === 'alone and alone again' && r.q).map((r) => r.q.mean), swing = noise.length ? `Two lone runs of the same driver differ by ${Math.max(1, Math.round(100 * Math.max(...noise)))} cm on average${people.length > 1 ? ': only what is clearly more was done by the other car' : ''}.` : 'One lone run each: how much a driver differs from itself is not known here.';
     const third = v.rows.filter((r) => r.what === 'RACE 3 AND RACE 2' && r.q).map((r) => { const l = v.rows.filter((x) => x.car === r.car && x.kind === 'noise' && x.q).map((x) => x.q.mean); return `${cars.find((c) => c.name === r.car).hue} ${f(r.q.mean, 1)} m${l.length ? ` (the same race run again: at most ${f(Math.max(...l), 1)} m)` : ''}`; }), short = third.length ? `Between seeing the other car alone and both seeing each other, the path moved: ${third.join(', ')}.` : 'It takes race 2 and race 3, each run twice, to say whether the two made a new line together.';
     const png = path.join(out, 'race-paths.png'); draw({ L, cars: people, lap, meets, own, title: inputs.title || `Two cars race on ${inputs.track || 'one road'}: where each drove, and where it drives alone`, sub: `${inputs.what || nameOf(pick)}, lap ${lap}. The road from above, true to scale${show.length ? '; numbered: where they met' : ''}${mine.filter((m) => m.a.lap === lap).length > show.length ? ` (the ${show.length} nearest)` : ''}`, swing, end: asked ? [`${word}.`, short] : null }, png); say(`picture: ${png}`); }
+  fs.writeFileSync(path.join(out, 'race-paths.txt'), lines.join('\n') + '\n'); return 0;
+}
+/** the setting "passes": every pass of every race told and drawn, and whether the drivers are level on the straights when alone */
+function passesOf({ inputs, L, cars, races, out, say, lines, km }) {
+  if (!races.length) throw T.refuse('passes: no race among the runs'); const pc = (v) => `${Math.round(100 * v)} %`, sec = (v) => (v < 0 ? '-' : '') + f(Math.abs(v)), all = {}, road = (g) => { g.road = g.road || PS.byRoad(g.track); return g; }; let ends = [];
+  for (const c of cars) c.alone.forEach(road);
+  for (const r of races) { const people = r.got.map((g, i) => { road(g); return { ...g, name: cars[i].name, hue: cars[i].hue, slot: i, lone: cars[i].alone }; }), got = PS.passes(people, L), count = {}; r.passes = got; say(); say(`race ${r.race} (${path.basename(r.folder)}): ${got.length} time${got.length === 1 ? '' : 's'} one came by another`);
+    got.forEach((p, i) => { count[p.kind] = (count[p.kind] || 0) + 1; all[p.kind] = (all[p.kind] || 0) + 1; const P = people[p.who], O = people[p.by]; say(`  ${i + 1}. ${p.kind.toUpperCase()}: ${P.hue} by ${O.hue}, level at ${km(p.row)} km, lap ${p.lap}, ${f(p.t, 1)} s${p.why ? `; ${p.why}` : ''}`); if (!p.part) return; const N = Math.round(L.n / R.BIN);
+      say(`     ${p.out === null ? 'never a car\'s width beside the other before they were level' : `took another line at ${km(p.out * R.BIN)} km, ${f(p.outBehind, 0)} m behind`}; level ${f(p.across, 1)} m to the ${p.side}, at most ${f(p.wide, 1)} m; closing since ${km(p.setup * R.BIN)} km`);
+      say(`     ${f(p.won)} s won: ${sec(p.part.usual)} its usual pace, ${sec(p.part.own)} its own before that line, ${sec(p.part.line)} the other line, ${sec(p.part.other)} the other car lost${p.blind ? `; ${p.blind} m of it with no usual speed known` : ''}`);
+      const z = p.shown = page.windowOf(p, N), v = (c, k) => { const x = c.road.get(k); return x ? f(x.v * 3.6, 0) : '-'; }, b = z.slow; say(`     km/h, ${P.hue}/${O.hue}: ${[['into the bend', b === null ? null : z.top], ['slowest', b], ['100 m out of it', b === null ? null : b + 100 / R.BIN], ['level', p.k], ['at the end', z.to]].filter((x) => x[1] !== null).map(([w, k]) => `${w} ${v(P, k)}/${v(O, k - p.turn)}`).join(', ')}`); });
+    const told = `by line ${count['by line'] || 0}, by a step aside ${count['a step aside'] || 0}, given ${count.given || 0}${count['cannot tell'] ? `, cannot tell ${count['cannot tell']}` : ''}`; say(`  count: ${told}`); r.told = told; r.people = people; }
+  if (cars.length > 1 && cars[0].alone.length && cars[1].alone.length) { const [a, b] = cars.map((c) => ({ ...c, usual: PS.usualOf(c.alone, { road: new Map(), track: [{ t: 0, base: 0, kmh: 0 }] }, [], L), lone: c.alone })), best = [a, b].map((c) => Math.min(...c.alone.flatMap((g) => [...g.laps].filter(([l, x]) => l > 1 && x.whole).map(([, x]) => x.to - x.from)))), st = PS.straights(a, b, L), odd = st.filter((s) => s.more > 0.01 * Math.max(...s.end)), most = odd.slice().sort((x, y) => y.more - x.more)[0];
+    say(); say(`alone, best lap after the first: ${a.hue} ${f(best[0], 1)} s, ${b.hue} ${f(best[1], 1)} s`); for (const s of st) say(`  ${km(s.from)} to ${km(s.to)} km: ${s.out.map((v) => f(v, 0)).join('/')} km/h out of the bend, ${s.end.map((v) => f(v, 0)).join('/')} at the end; ${s.lead < 1 ? 'level' : `${s.first ? b.hue : a.hue} is ${f(s.lead, 0)} ahead, ${f(Math.max(0, s.more), 0)} more than what it brought can give`}${s.push.every(Number.isFinite) ? `; throttle ${s.push.map(pc).join('/')}` : ''}`);
+    ends = [odd.length ? `A speed no person could explain: on ${odd.length} of ${st.length} fast pieces, each alone, one gains more than it brought out of the bend` : `Alone, on all ${st.length} fast pieces, the two are level but for what each brought out of the bend`, most ? `Most at ${km(most.to)} km: ${f(most.end[most.first], 0)} against ${f(most.end[1 - most.first], 0)} km/h, ${f(most.more, 0)} of it from nothing on the road${most.push.every(Number.isFinite) ? ` (throttle ${pc(most.push[most.first])} against ${pc(most.push[1 - most.first])})` : ''}. Alone they lap in ${f(best[0], 1)} and ${f(best[1], 1)} s.` : `Alone they lap in ${f(best[0], 1)} and ${f(best[1], 1)} s.`]; say(`${ends[0]}. ${ends[1]}`); }
+  if (races.length > 1) { say(); say(`all races: ${Object.entries(all).map(([k, v]) => `${k} ${v}`).join(', ')}`); }
+  races.forEach((r) => { const png = path.join(out, races.length > 1 ? `passes-${path.basename(r.folder)}.png` : 'passes.png'); page.draw({ L, people: r.people, passes: r.passes.filter((p) => p.part), title: inputs.title || `How one came by the other${inputs.track ? `, ${inputs.track}` : ''}: ${r.told}`, sub: inputs.what || path.basename(r.folder), end: ends }, png); say(`picture: ${png}`); });
   fs.writeFileSync(path.join(out, 'race-paths.txt'), lines.join('\n') + '\n'); return 0;
 }
 module.exports = { run, runsOf, leftIn: () => [] };
