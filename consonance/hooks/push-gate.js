@@ -89,14 +89,24 @@ const toPath = (p) => nativePath(expandEnv(p).replace(/^~(?=$|[\\/])/, os.homedi
 /** Shell-ish words: a run of quoted and unquoted pieces with no space between them is ONE word, quotes stripped. */
 function words(seg) { return (String(seg).match(/(?:"[^"]*"|'[^']*'|[^\s"'])+/g) || []).map((w) => w.replace(/"([^"]*)"|'([^']*)'/g, (_, a, b) => (a !== undefined ? a : b))); }
 /**
+ * Does this line go on in the next one? Bash: an odd number of backslashes at its very end; PowerShell: of backticks, a CR after them or not. Not when a comment
+ * stands in it, which ends with its line. Each shell by its own sign only: `cd C:\x\` ends a PowerShell line, and a Bash one may end with a closing backtick.
+ */
+function continues(line, tool) {
+  const end = (tool === 'PowerShell' ? /(`+)\r?$/ : /(\\+)$/).exec(line);
+  return !!end && end[1].length % 2 === 1 && !/(?:^|\s)#/.test(line.replace(/"[^"]*"|'[^']*'/g, '_'));
+}
+/**
  * The command with heredoc and here-string BODIES taken out (A's F3: they are text being written, not commands). Bash `<<WORD`, `<<'WORD'`, `<<-WORD` (the body
  * ends at a line that is the word, leading tabs allowed for <<-); PowerShell `@'` / `@"` at a line's end (the body ends at a line starting '@ / "@, whose rest is
  * a command again).
+ * Lines end at LF, CR LF or a lone CR (PowerShell runs what follows one), and a continued line is joined to the next.
  */
-function stripHeredocs(command) {
-  const lines = String(command || '').split('\n'), out = [];
+function stripHeredocs(command, tool) {
+  const lines = String(command || '').split(/\r(?!\n)|\n/), out = [];
   for (let i = 0; i < lines.length;) {
-    const l = lines[i++]; out.push(l);
+    let l = lines[i++]; while (i < lines.length && continues(l, tool)) l = l.replace(/.\r?$/, tool === 'PowerShell' ? ' ' : '') + lines[i++];
+    out.push(l);
     for (const m of l.matchAll(/<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) { while (i < lines.length && (m[1] ? lines[i].replace(/^\t+/, '') : lines[i]).replace(/\r$/, '') !== m[3]) i++; i++; }
     const ps = /@(['"])\s*$/.exec(l);
     if (ps) { while (i < lines.length && !lines[i].startsWith(ps[1] + '@')) i++; if (i < lines.length) out.push(lines[i++].slice(2)); }
@@ -133,9 +143,9 @@ function movedTo(w, dir) {
   return arg === null ? os.homedir() : arg !== '-' ? path.resolve(dir, toPath(arg)) : dir;
 }
 /** The command's segments in order, each with the directory it runs in: a `cd` moves the ones after it. */
-function segments(command, cwd) {
+function segments(command, cwd, tool) {
   const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of splitOutsideQuotes(stripHeredocs(command))) {
+  for (const seg of splitOutsideQuotes(stripHeredocs(command, tool))) {
     const w = words(seg.trim()); if (!w.length) continue;
     const to = movedTo(w, dir); if (to !== null) { dir = to; continue; }
     out.push({ words: w, dir });
@@ -224,8 +234,8 @@ function bracketPushes(text, cwd) {
  * segments alone. With brackets the bracket reading stands when it closed cleanly and lost no push; otherwise both readings count, so a misread bracket
  * can only make the gate see more pushes, never fewer.
  */
-function pushTargets(command, cwd) {
-  const plain = pushesOf(segments(command, cwd)), b = bracketPushes(stripHeredocs(command), cwd);
+function pushTargets(command, cwd, tool) {
+  const plain = pushesOf(segments(command, cwd, tool)), b = bracketPushes(stripHeredocs(command, tool), cwd);
   if (b.clean && !b.brackets) return plain;
   if (b.clean && b.pushes.length >= plain.length) return b.pushes;
   const key = (t) => [t.dir, t.remote, t.src].join('\n'), seen = new Set(plain.map(key));
@@ -316,8 +326,8 @@ function largeFiles(dir, src, notArgs) {
 // Every file is read as text (--text), whatever git takes it for, and never through a converter. One character per byte: 160 MB of pictures took 1.2 s
 // this way and 3.4 s as UTF-8 (D, 2026-12-22), under a watchdog of 8 s. What does not fit in LOG_MAX cannot be scanned, and is refused like any other error.
 const LOG_MAX = 480 * 1024 * 1024;
-function decide(command, cwd) {
-  const targets = pushTargets(command, cwd);
+function decide(command, cwd, tool) {
+  const targets = pushTargets(command, cwd, tool);
   if (!targets.length) return { decision: 'not-a-push' };
   const found = [], scanned = [], large = [];
   for (const t of targets) {
@@ -360,7 +370,7 @@ function main() {
   if (typeof command !== 'string' || !/\bgit\b/.test(command) || !/\bpush\b/.test(command)) return process.exit(0);
   pushSeen = true;
   const dir = dataDir(), seat = (process.env.CONSONANCE_PANE || '').trim() || null;
-  let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf('the gate itself failed: ' + msg)); }
+  let d; try { d = decide(command, payload.cwd || process.cwd(), payload.tool_name); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf('the gate itself failed: ' + msg)); }
   if (d.decision === 'not-a-push') return process.exit(0);
   if (d.decision === 'allow-error') d = { ...d, decision: 'deny-error' };
   record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: d.decision, ...(d.error ? { error: d.error, dir: d.dir } : {}), ...(d.scanned ? { scanned: d.scanned } : {}), ...(d.found ? { found: d.found.slice(0, 50).map((h) => ({ file: h.file, line: h.line, commit: h.commit, kind: h.kind })) } : {}), ...(d.large && d.large.length ? { large: d.large.slice(0, 50).map((b) => ({ file: b.file, bytes: b.bytes, blob: b.blob })) } : {}) });

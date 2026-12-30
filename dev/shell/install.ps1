@@ -1161,12 +1161,13 @@ function Resolve-Runner($kind) {
 #   3. only when the gate did not answer (any exit but 0) is the command read here, without its heredocs, quoted text and comments: a push or a
 #      recursive delete standing as a command is stopped (exit 2), and all else goes. A quote it cannot close is read as code, the stopping side.
 # It is Bash, the shell Claude Code runs a hook in on Windows. The gate's path stays the LAST quoted string: this script and
-# consonance/tools/landed-live.js know a hook by it. Proof: consonance/hooks/gate-front.test.js.
+# consonance/tools/landed-live.js know a hook by it. On its way from Windows to Bash a pair of backslashes becomes ONE, unless a double quote follows
+# it: write one inside brackets, or a pair right before a double quote (D991: a push on a second line went by unseen). Proof: consonance/hooks/gate-front.test.js.
 $gateGuard = (@'
 gate() {
   k=$1; shift; p=$(cat); c=$p; LC_ALL=C; shopt -s nocasematch
   case $c in *'"command":"'*) c=${c#*'"command":"'} ;; esac
-  w='(^|[^[:alnum:]_]|\\[nrt])'; z='([^[:alnum:]_]|$)'
+  w='(^|[^[:alnum:]_]|[\][nrt])'; z='([^[:alnum:]_]|$)'
   if [ $k = push ]; then [[ $c =~ ${w}git$z && $c =~ ${w}push$z ]] || exit 0
   else [[ $c =~ $w(rm|worktree|remove-item|ri|del|erase|rd|rmdir)$z ]] || exit 0; fi
   if [ -x /usr/bin/timeout ]; then set -- /usr/bin/timeout -k 2 20 "$@"; fi
@@ -1179,7 +1180,7 @@ gate() {
       t = $0; key = "\042command\042:\042"; i = index($0, key)
       if (i) { t = ""; i += length(key) }
       if (i) for (; (c = substr($0, i, 1)) != "" && c != "\042"; i++) {
-        if (c == "\\") { c = substr($0, ++i, 1); if (c == "n") c = "\n"; else if (c == "t") c = " "; else if (c == "r") c = ""; else if (c == "u") { c = "?"; i += 4 } }
+        if (c == "\\") { c = substr($0, ++i, 1); if (c == "n") c = "\n"; else if (c == "t") c = " "; else if (c == "r") c = (substr($0, i + 1, 1) == "\\" && substr($0, i + 2, 1) == "n") ? "" : "\n"; else if (c == "u") { c = "?"; i += 4 } }
         t = t c
       }
       esc = index($0, "\042tool_name\042:\042PowerShell\042") ? "`" : "\\"

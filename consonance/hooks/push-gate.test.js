@@ -399,3 +399,10 @@ test('RED: a push handed to another shell, or run by a path to git, is seen, in 
   for (const c of [`bash -c "cd '${at}' && git push"`, `cd '${at}' && sh -lc 'git push'`, `powershell -NoProfile -Command "git -C '${at}' push"`, `cmd /c git -C ${at} push`, `/usr/bin/git -C '${at}' push`, `eval "git -C '${at}' push"`]) assert.equal(runHook(push(root, c), data).deny, true, c);
   for (const c of ['bash -c "echo git push"', "bash -c 'grep -n \"git push\" x.md'", 'bash push.sh']) assert.deepEqual(G.pushTargets(c, root), [], c);
 });
+
+test('pushTargets: a line is joined to the next only where its shell joins it, so no command is hidden behind one that ends in the other shell\'s sign', () => {
+  const n = (command, tool) => G.pushTargets(command, os.tmpdir(), tool).length;
+  for (const c of ['git \\\n push', 'echo a \\\\\ngit push', 'x=`date`\ngit push', '# a note \\\ngit push', "cat <<'EOF'\na \\\nEOF\ngit push", 'echo "a # b" && git \\\n push']) assert.strictEqual(n(c, 'Bash'), 1, 'Bash: ' + JSON.stringify(c));
+  for (const c of ['git `\n push', 'git `\r\n push', 'cd C:\\x\\\ngit push', 'cd C:\\x\\\r\ngit push', 'echo a\rgit push', '# a note `\ngit push']) assert.strictEqual(n(c, 'PowerShell'), 1, 'PowerShell: ' + JSON.stringify(c));
+  assert.strictEqual(n('echo git \\\n push', 'Bash'), 0);
+});

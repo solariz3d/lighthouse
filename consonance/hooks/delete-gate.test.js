@@ -279,3 +279,10 @@ test('with no scratch.js beside it, holds cannot be asked: a delete of something
   const t = tree({ link: false }), ask = (command) => spawnSync(process.execPath, [alone], { input: JSON.stringify(cmd(command, t.root)), encoding: 'utf8', env: { ...process.env, CONSONANCE_DATA: tmp('dgd-'), CONSONANCE_DREAM: '' } }).stdout;
   assert.match(ask('rm -rf worktree'), /"deny".*scratch\.js/); assert.equal(ask('rm -rf not-there'), '');
 });
+
+test('deleteTargets: a line is joined to the next only where its shell joins it, so no command is hidden behind one that ends in the other shell\'s sign', () => {
+  const n = (command, tool) => G.deleteTargets(command, os.tmpdir(), tool).length;
+  for (const c of ['rm \\\n -rf x', 'echo a \\\\\nrm -rf x', 'x=`date`\nrm -rf x', '# a note \\\nrm -rf x', "cat <<'EOF'\na \\\nEOF\nrm -rf x", 'echo "a # b" && rm \\\n -rf x']) assert.strictEqual(n(c, 'Bash'), 1, 'Bash: ' + JSON.stringify(c));
+  for (const c of ['Remove-Item `\n -Recurse x', 'Remove-Item `\r\n -Recurse x', 'cd C:\\x\\\nRemove-Item -Recurse x', 'cd C:\\x\\\r\nRemove-Item -Recurse x', 'echo a\rRemove-Item -Recurse x', '# a note `\nRemove-Item -Recurse x']) assert.strictEqual(n(c, 'PowerShell'), 1, 'PowerShell: ' + JSON.stringify(c));
+  assert.strictEqual(n('echo rm \\\n -rf x', 'Bash'), 0);
+});
