@@ -107,3 +107,11 @@ SOURCES: the three pages above Â· `loop/plan_driver_next_rounds_2026-12-29.md` Â
 
 ## 12:28, the turbine override goes with the step past 0.7
 HIS: "only fire it when the nose is closer to straight as u can ... the point is to stay as straight as u can through the turn to turbine". Whole, with his lap measured: `loop/turbine_override_his_way_2026-12-30.md`. Not into D994 (its run-up already asks for all of it); it opens the speed lap, since at 0.7 the gas alone is enough and the button has little to do.
+
+## 12:33, how many: twelve
+HIS: "ideally we should be able to do 12+ technically as many AI as we want on the track as our PCs can handle, but for the sake of not burning down my house lets start our goal at a solid 12"
+- **REPLACES** "Four from the grid" as the end of the count in "12:25", point 3: it goes 2, 4, 8, 12. The goal is twelve that race; more is only what a computer can carry, never a number written into the driver.
+- **At each step, read before going on:** the frame rate and the game's own physics load (a real car costs far more there than the made-up one; how much is not measured), the card's memory, late physics steps. If a step costs too much, the cause is found before more cars are added.
+- **Each car minds the few near it, four at most** (`plan_driver_line_among_others_2026-12-28.md`, "How", 8), so twelve do not cost twelve times twelve.
+- **Places:** Thunderhead has 48 on its grid. Centrifuge and Hazen Loop have 12, and his own car takes one, so 11 of ours fit there (`p-l416-game-E_2026-12-30.md`, "The grid").
+- If twelve real ones are too heavy: some real, the rest the made-up car (his 12:12 thought). Decided by the figures, and by him.
