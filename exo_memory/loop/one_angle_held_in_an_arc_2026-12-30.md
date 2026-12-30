@@ -22,3 +22,12 @@ Today the slide wanted is worked out anew at every row from the line's bend just
 
 ## Not known
 He says understeer; the recording shows the nose 12 to 18 degrees in. Whether the front tyres are the ones giving way is not in the recorder's columns. Asked of him.
+
+## Added 07:0x: found at turn-in, held, and the line one arc
+HIS, 07:03: "you can make corrections in your angle, but the best drivers find the point as soon as you turn into it and hold it to not scrub speed, the line will be one smooth arch."
+- **So three things, in this order:** the angle found at once · held, with small corrections round it · the line itself one smooth arc.
+- **How soon he has it:** 0.3 s in the middle of his 19 longer slides, from 5 degrees to within 4 of what he then holds (`smooth.py`, last line, in `C:/consonance-scratch/lib-s125`).
+- **PUT RIGHT, mine of 07:00:** I laid the hunting to kinks in the line. Our line is no rougher than the path he drove himself: rows 440 to 1560, its bend tightens and opens again 21 times, his path 27; the same in two other bends (8 against 9, 10 against 13). It was made from laps of his. **The difference is that he does not chase those small changes and our hands do.**
+- **Neither is one arc yet.** So the next line is drawn, not copied: from turn-in to way out one bend that grows, holds and lets go, inside the room of the road. That is `least.js`'s place, with the bank and the load in it, which it leaves out today.
+- **Order (mine):** first the hands hold one angle on today's line (one change, one lap), then the smooth line under the same hands.
+- **Seen right when** the bend of its path in rows 440 to 1560 grows once and falls once. **Wrong if** a smooth line costs time against today's in the same car.
