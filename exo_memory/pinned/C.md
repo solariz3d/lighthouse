@@ -9,9 +9,11 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D994 `jump`** (`handback/p-d994-jump-C_2026-12-30.md`), ASSETTO, driver repository `c-d994-jump` 06cc3fb in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d994-rec`): the jacks lift an AI car (seen); the flight at -3, `t180_air.lua`, never in the game; keeps 2 m/s of climb to spare. `real_lap` does not fly the car: read landings from `air_try` only. Trial, 1 s: `bash Z:/consonance/c-d994/air.sh -3` (`CARTXT=`, `SPD=`, `ROOT=` choose the files). Car's figures and table: `Z:/consonance/c-d994/car`. Read first after the drive: `JMP|...|came` beside `foreseen`, the bounce. NEXT: Echo joins.
+**Newest: D995 `land`** (`handback/p-d995-land-C_2026-12-30.md`), ASSETTO, driver repository `c-d995-land` b9ca44d in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d995-rec`): braking between the hops after a touch, a softer touch, the gear before a lip. None of it driven yet: read the first 1.5 s after the touch, and the slide. Tools in `Z:/consonance/c-d995`: `flight.js`, `hop.js`, `look.js`, `heat.js`. `real_lap` knows no springs and does not fly the car: landings from `air_try` only. NEXT: Echo joins.
 
-**Before it: D993 `gears`** (`handback/p-d993-gears-C_2026-12-30.md`), ASSETTO, driver repository `c-d993-gears` 8e1c339 in `C:/consonance-scratch/c-d993`, records `c-d988-rec` (branch `c-d993-rec`): a change of gear is left alone in neutral; no change down with light wheels or between two banks. All looks at once, 3 s: `Z:/consonance/c-d993/run.sh`. Driven in the third drive: 14 changes, none taken back. NEXT: Echo joins.
+**Before it: D994 `jump`** (`p-d994-jump-C`), 06cc3fb: flown once in the game, 0.55 s at 368 km/h, foreseen 18.9 m, came 18.6. Keep the kick in `t180_car.txt` until more jumps are seen.
+
+**D993 `gears`** (`p-d993-gears-C`), `c-d993-gears` 8e1c339: a change is left alone in neutral.
 
 **Before it: D992 `wheels`** (`p-d992-wheels-C`), driver branch `c-d992-wheels` 24176a5: `wheels_car.js`, `t180_wheels.lua`, four wheels to 40 degrees; fast enough in the second drive.
 
