@@ -41,7 +41,7 @@ HIS: "damnit, do you think then, it would be more ideal to go with the fake mode
 ## 12:15, and only if the real car is done before 23:00
 HIS: "feel free to open assetto when u need, also, by some miracle if you figure it out before 11pm tonight, continue hub map optimization for frames while keeping the vram and size usage low, any questions?"
 - **Read by me as:** done = the real car laps again and again without falling, near his 101.2 s. Three slow clean laps are not it: then the drives go on to step 4.
-- Then, and not before: the hub map's frames, with its card memory and its size no higher than they stand. The librarian opens it, with a map of its own; the chair starts nothing of it by itself.
+- **(Since his 12:25, last part: the drivers among each other come first, the hub map after them.)** Then, and not before: the hub map's frames, with its card memory and its size no higher than they stand. The librarian opens it, with a map of its own; the chair starts nothing of it by itself.
 - Nothing of the hub is timed while Assetto drives.
 
 ## 12:20, the third drive stands, and the order after it
@@ -70,3 +70,37 @@ HIS: "but it cant just be made to drive thunderhead, but any track, its the same
 - **Centrifuge's line is on D:** `C:/consonance-scratch/e-l416-lines/out` (36,327 rows, no jump, 12 pit places). The reader is in `e-l416-lines/tree/tools/read_track.cjs`. The meshes of Centrifuge, Sakura and Hazen Loop are in his game on G:.
 - **So piece 2 is a joining, not a building:** roadline.js, then `real/line_room.js`, then `real/speeds.js rows`, behind one command. `speeds.js` takes the car's figures by speed from one recorded lap of his; its head says it holds on any road.
 - Checked: the files, their heads, and that the columns look like what `race/room.js` readLine reads. **Not run:** the chain itself, on any track. Known from D987: the old car spun in some hard-braked right-hand bends of a long road, and tyres burst when their skin reached 300 C on Centrifuge; whether the real car's do is not known.
+
+## 12:25, after the pace: several of ours, built to his idea
+HIS: "it seems to be already close to that, updated the day plan, once the AI driver new model is good and faster than me, start to add multiple AI drivers that are built to my idea, research our journal about it"
+**REPLACES** step 5 ("not expected today") and the hub map as the next thing at 12:15: the hub map now comes after this.
+
+**The gate, "good and faster than me" (my reading):** Thunderhead under his 101.2 s in the same car, three laps in one go, no fall, jumps landed, no push his car has not got; and Centrifuge lapped with nothing set for it by hand. Where it stands: steady to the jump, but told to drive at 0.7: rows 300 to 5180 in 79.8 s, his 49.8.
+
+**His idea, by what it settles** (whole: `loop/plan_driver_difficulty_2026-12-28.md`, `loop/plan_driver_line_among_others_2026-12-28.md`, `loop/idea_carfu_driver_2026-12-30.md`)
+| | his words | when |
+|---|---|---|
+| its own line while it is free | "it should always take the line it has predetermined if it is un obstructed or not messed with, but if other drivers around them make it not possible they need to adapt in real time" | 12-28 05:53 |
+| the third line | "create for both of themselves a new third line that emerges from the interaction between" | 12-05 04:47 |
+| the top all on one line | "always finding the same line, and the only deviation off of it (the highest banked line), is when overtaking" | 12-30 05:35 |
+| the pass | "ride the line of the car infront of it for as long as it can, then cuts on the inside at the very last second ... to shut the door on them" | 12-30 05:50 |
+| an open outside | "they will take it without hesitation" | 12-30 05:51 |
+| no scared braking, no catch-up speed | "even the novice and amateur ones shouldnt do the scared bug"; "artificial speed up like catch up effect rubber band" was the complaint | 12-30 05:54, 03:39 |
+| touching | "rubbing is racing, not a forza lobby tho" | 12-30 05:55 |
+| the funnel | novices each on "a more random sub optimal line", falling "into the fastest lines" as the level goes up | 12-30 05:37 |
+| one brain | the lower ones "have like a semblance of that" | 12-30 05:52 |
+| the lower ones' mistake | "turning in the arch too soon, or too late" | 12-30 07:04 |
+| any track's grid, any number, skins by chance | "it should auto fit into any t-180 tracks grid with how many drivers they spawn in" | 12-30 01:24 |
+| fastest first, then slower | "we should build the fastest pace, then work to make it slower with my ideas" | 12-30 01:31 |
+
+**The order, one change at a time:**
+1. **Two from the grid,** both at the top level, seeing each other. Grid, skins, seeing and choosing exist in `race-driver-1` (`driver/race/`); they are joined to the real car, not made anew. What a second and a fourth real car cost in frames is read here.
+2. **The pass by his way,** which the parked car never got: ride the line, the late cut (written out in `parked_driver_his_list_2026-12-30.md`, never driven), shut the door, the high side at once when it is free. The braking beside a car goes out first.
+3. **Four from the grid,** then a second track, nothing set by hand.
+4. **The levels:** the one dial, from many lines at the bottom to one at the top; the turn-in too soon or too late. Pace and line together, never a slower number alone; jumps at full at every level.
+5. **Clean, Aggressive, Dirty:** not today. Its page says no GO, and it needs cars that hold beside each other first. Only the Clean brain is built.
+
+**Not known:** whether two real cars as AI cars run side by side at all; their frames; whether the wheels' 40 degrees are enough in a fight.
+**Wrong if** a car alone drives another line than it does today; or two beside each other weave or brake for nothing; or a pass comes from extra speed; or he cannot see a third line in the picture from above.
+**For him when he wakes:** a film of the best race, and the paths from above.
+SOURCES: the three pages above · `loop/plan_driver_next_rounds_2026-12-29.md` · `loop/map_third_line_thunderhead_2026-12-30.md` · `third_place/plan_driver_among_others_2026-12-28.md` · `loop/parked_driver_his_list_2026-12-30.md`
