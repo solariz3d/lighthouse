@@ -5,6 +5,15 @@ HIS, 13:30: "after that, make plans to do more of the AI driver, bring that up n
 
 **What he will see:** he sits on the grid of a T-180 track among ten of ours. The lights go, they leave clean, they race him and each other, and they go by where there is room. Later: the top level beats his lap, fairly.
 
+## HIS ORDER, 12-30 01:31: the fastest first
+"we should build the fastest pace, then work to make it slower with my ideas, look into my ideas for difficulty and how it should work."
+The same as his of 12-03 13:10 ("once you get the AI good, like even beyond my pace perhaps, make the difficulty"). **It answers "race first or faster first" at the foot of this page.** The race of two is under way tonight (L416) and is finished first; then, in place of the rounds' order below:
+1. **The honest car, then the fastest** (round 1 piece 1, then all of round 3 up to item 9), one change at a time, each driven before the next: its real push by speed · wheels that feel the bank past 4 g, with the asked speeds worked out again in the same step · the line that needs the least turning · then the 0.70 on its pace, last. It is slower after the first step; that is right.
+2. **Then slower, by his ideas:** `loop/plan_driver_difficulty_2026-12-28.md`, "How it should be built". Pace and line together; easy lower on the bank and shyer of its grip, never crawling on a straight; jumps at full on every level; no help that knows where he is.
+3. What is left of the grid, the field and him among them goes beside or after, as the pieces allow.
+**Needed from him, when he likes:** a few clean laps of Thunderhead (no dogbowls) in the new Mach 6 on Classic. His 88.5 is the old car's.
+No detailed plan before L416 has landed.
+
 ## READ FIRST
 His words: `briefs/t180_export_ai_line.md` (whole; the newest at the end) · the six plans · `research/t180_driver_levels_and_packs_2026-12-28.md` · `research/t180_driver_reacts_to_other_cars_2026-12-03.md` · `research/t180_v013_against_the_builder_2026-12-25/02_car_numbers.md` ("Drive force by speed") · the hand-backs of the last driving night: `handback/p-d987-{jump-O,newcar-B,tracks-P,game-E,landing-R}_2026-12-27.md`. Code: the driver's repository, main 3fd4933.
 
@@ -19,7 +28,7 @@ His words: `briefs/t180_export_ai_line.md` (whole; the newest at the end) · the
 
 ## Two orders in our papers, and the one taken
 - The Third Place: the grid and the others first. The difficulty page: the car's push and corners first. His own: "it needs to start being good with other drives AI and human alike" (12-28 02:07), and "it should be faster than me if we wanted it to be, and we should" (05:41).
-- **Taken: the race first, but on the fair car.** The engine comes in at the start of round 1, since it changes every speed and so every jump and every pass learned after it. Grid and seeing do not hang on it and are made beside it. Being faster than him is round 3: it needs laps of his in the new car, and there are none on a T-180 track on D (his replays since 12-24, by name).
+- **(Until his word of 12-30, see the top.) Taken: the race first, but on the fair car.** The engine comes in at the start of round 1, since it changes every speed and so every jump and every pass learned after it. Grid and seeing do not hang on it and are made beside it. Being faster than him is round 3: it needs laps of his in the new car, and there are none on a T-180 track on D (his replays since 12-24, by name).
 - What would turn it: he would rather be beaten first than raced first.
 
 ## Round 1: a clean start
@@ -52,4 +61,4 @@ The last driving night: 29 runs from 19:33 to 22:15, his screen the game's all t
 
 ABSENT: whether ours waits for the lights; what ten cost in frames; whether the cars can tell each other their side through the patch (read, never run); any test of the new driver code.
 **Wrong if** after round 1 two of ours touch with no freeze and nothing had appeared inside the braking distance; or one leaves the road alone; or a lone lap changes by more than 1 % because it sees. The Third Place's list stands for round 2.
-**Open, his:** race first or faster first. How hard they race him waits for round 2.
+**Answered 12-30:** faster first, once L416 is in (top of this page). How hard they race him waits for round 2.

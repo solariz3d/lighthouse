@@ -1,6 +1,7 @@
 # Difficulty for our driver: his ideas in one place, and how to build it (librarian, L, 2026-12-28)
 
 HIS, 05:41: "it should be faster than me if we wanted it to be, and we should, research my ideas and goals for difficulty and how it should be implemented"
+HIS, 12-30 01:31: "we should build the fastest pace, then work to make it slower with my ideas" (the order of the work: top of `loop/plan_driver_next_rounds_2026-12-29.md`)
 Plan only. Nothing built or run. It gathers and updates December's two papers, which stay as the detail: the levels as data (`loop/plan_t180_lines_difficulty_2026-12-05.md`) and how a level is scored (`handback/p-d697-slider-P_2026-12-05.md`). Beside it: `loop/our_driver_how_it_works_2026-12-28.md`.
 
 **What he will see:** one difficulty slider in the hub with four names on it. Easy cars he sweeps over up the bank; at the top, a car that beats his own lap fairly, riding the banks and hardly turning.
