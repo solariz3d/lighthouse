@@ -1,20 +1,11 @@
-# E's carry (D996 whole handed on, 2026-12-30)
-- **Four drives lie ready, only on the chair's GO, one at a time:** `bash Z:/consonance/e-d996/whole/drives/<1-thunderhead|2-thunderhead-override|3-centrifuge|4-three-laps>/go.sh`. Look first in each `work/` whether the chair has started one already. Driver `e-d996-whole` 625fa4d.
-- **Before each start:** no game, Content Manager or launcher open, Steam running, no other run, half a minute since the last game. NOT SAME, or the game will not open: no more drives, the board at once.
-- **After 1 and 2:** `real_beside.js <run 1> <run 2>`. The plain car presses the override too (13 times a lap in the trial, the other 18).
-- **Look first:** Thunderhead rows 860 to 1190 (first spiral), the jump (held 0.53 s), row 2227 on; Centrifuge rows 29780 to 29885; the second lap of drive 4.
-- **The hands stand off the line in a long bend, the farther the faster:** that is what stops the override, not where it is asked for. Bravo's, before 0.9.
-- **A pair for comparing is built from ONE commit, both:** a change in the one car's table moved a row in the other's.
-- **All again:** `car.sh`, `lay.cjs`, `last.list`, `hands.list` in Z:/consonance/e-d996/whole; the whole pass is two minutes.
-
-# E's carry (D996 laps handed on, 2026-12-30)
-- **All three drives of D995 went round at the first start** (page p-d995-drives-E): Thunderhead 159.228 s at 0.7, Centrifuge 524.373 at 0.6, Sakura to its end at 0.5. His lap: 101.218 s.
-- **Three laps:** car built with `--set laps=3`, then `real_order.js <car> --laps 3`. go.sh opens the queue for the minutes the order says (16 on Thunderhead, 39 on Centrifuge).
-- **Side by side:** `real_beside.js <run> <run or his .tsv>`; it names the files in which the cars differ. Change one thing between two drives, or it cannot say what did it.
-- **A lap's time is the game's:** the `lap` line in the record. Its line may fall a row before our row 0.
-- **How to lay drives again:** `car.sh`, `lay.cjs`, `restore_try.cjs`, `light.list`, `hands.list` in Z:/consonance/e-d995/whole; the whole pass is 71 s.
-- **A share of speed is no share of grip where the road leans;** row 2293 is made at row 2231, where the car leaves the road.
-- **Next for me:** packet_d996_whole, when Alpha, Bravo and Charlie are in.
+# E's carry (D997 whole handed on, 2026-12-30)
+- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d997/whole/drives/<1-thunderhead|2-centrifuge|3-centrifuge-way|4-three-laps>/go.sh`. Look in each `work/` first whether one was started. 3 only if 2 went round, 4 only if 1 did. Driver `e-d997-whole` 7d4bd6f.
+- **Read then:** 1 beside today's override drive `Z:/consonance/e-d996/whole/drives/2-thunderhead-override/runs/E-64-...` with `real_beside.js`; 3 beside 2 (two lines: rows are laid on the first one's).
+- **Look first:** Thunderhead rows 2228 to 2290 (hump, not mended), 4340 to 4440 (roof, the trial is blind there), 3546 to 3710; Centrifuge 29780 to 29850.
+- **Today's drives (page p-d996-drives-E):** 150.009 plain, 146.578 with the override, Centrifuge 451.740, flying 147.503. Two flying laps 0.013 s apart: one drive tells a tenth.
+- **0.85 on Thunderhead falls** at rows 3650 to 3960 on every trial road. That bend is the gate to any higher share.
+- **When a part learns from something new, look at what each trial feeds it:** mine laid 12 kN on the wheels everywhere, and the car went 31 m off for it.
+- **All again:** `car.sh`, `lay.cjs`, `last.list`, `hands.list` in Z:/consonance/e-d997/whole; the last pass is two minutes.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
