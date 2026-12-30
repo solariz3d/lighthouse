@@ -1,4 +1,4 @@
-// The answer from six races, without repeats (the change of 03:46). THE RULE, written at 03:47, before the second start of either race was read:
+// The answer from six races, without repeats (the change of 03:46). THE RULE, written at 03:46, before the second start of either race was read:
 // Every lap against every lap. How much a race differs from itself = its own laps against each other; how much chance gives = one start of the
 // same race against the other start. For each driver: HOLDS if race 3 lies from race 2 (same start) at least 2 times as far as the largest of
 // those, and more than 1 m aside on 100 m of a lap, and race 3 from alone the same, and race 3's two starts differ on 100 m or more.

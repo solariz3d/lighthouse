@@ -1,0 +1,13 @@
+// how each pass was made: node how.js <run>... : who, where, how far apart across the road when level, how far each was off its line, and 2, 4 s before
+E-05-r3-s1 car 2 by at row 1279 lap 1 right | across 4.8 m, km/h 474 against 468 | off its line: passer -4.2 > -9.9 > -5.2 , other 0.1 > -0.1 > -0.4
+E-05-r3-s1 car 1 by at row 9218 lap 1 left | across 9.7 m, km/h 459 against 436 | off its line: passer 8.8 > 5.9 > 9.8 , other -0.1 > -1.1 > 0.0
+E-05-r3-s1 car 2 by at row 3529 lap 2 left | across 4.7 m, km/h 198 against 200 | off its line: passer -0.1 > 3.3 > 5.1 , other 0.4 > 0.2 > 0.4
+E-05-r3-s1 car 1 by at row 9139 lap 2 left | across 3.5 m, km/h 423 against 399 | off its line: passer 5.4 > 5.6 > 5.9 , other 0.2 > -0.3 > 2.4
+E-05-r3-s1 car 2 by at row 3646 lap 3 left | across 3.7 m, km/h 243 against 215 | off its line: passer 3.2 > 5.2 > 2.4 , other 1.0 > 0.3 > -1.2
+E-05-r3-s1 car 1 by at row 7168 lap 3 right | across 5.6 m, km/h 468 against 429 | off its line: passer -1.9 > -0.9 > -5.6 , other -0.3 > 1.9 > 0.1
+E-08-r2-s1 car 1 by at row 8927 lap 1 left | across 5.2 m, km/h 376 against 359 | off its line: passer 4.4 > 5.5 > 5.1 , other 0.4 > 0.2 > -0.1
+E-08-r2-s1 car 2 by at row 2780 lap 2 left | across 3.2 m, km/h 384 against 325 | off its line: passer -0.3 > -0.2 > 1.0 , other -0.1 > 0.1 > -2.2
+E-08-r2-s1 car 1 by at row 8621 lap 2 left | across 3.5 m, km/h 258 against 239 | off its line: passer 2.9 > 3.8 > 3.6 , other -0.0 > 0.2 > 0.1
+E-08-r2-s1 car 2 by at row 2801 lap 3 left | across 2.9 m, km/h 382 against 319 | off its line: passer -0.8 > -0.1 > 0.6 , other 0.2 > -0.2 > -2.3
+E-08-r2-s1 car 1 by at row 8069 lap 3 left | across 5.3 m, km/h 427 against 396 | off its line: passer 2.9 > 3.3 > 5.1 , other -0.1 > -0.2 > -0.2
+E-10-r2-s2 car 2 by at row 9419 lap 1 left | across 7.4 m, km/h 561 against 516 | off its line: passer 3.5 > 4.2 > 7.4 , other -1.4 > -0.5 > 0.0

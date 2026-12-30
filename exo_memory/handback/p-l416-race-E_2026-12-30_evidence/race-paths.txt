@@ -1,0 +1,60 @@
+race-paths: t180_profile_thunderhead_raceway__no_dogbowls.csv, 9629 m; a car's place is measured from this line, + to the left
+
+a (blue) alone, run 1: 1: 101.2 s, 2: 99.8 s, 3: 99.9 s
+b (orange) alone, run 1: 1: 101.6 s, 2: 99.9 s, 3: 100.0 s
+
+race 2, start 1 (E-08-r2-s1)
+  a (blue): 1: 103.6 s, 2: 100.7 s, 3: 100.4 s
+  b (orange): 1: 103.8 s (broken), 2: 100.8 s, 3: 100.8 s; LEFT: left the road at 1.0 km, lap 1, spun or stopped at 1.0 km, lap 1
+  met at 0.3 km, lap 1: 2.9 m apart at the nearest, 199 m beside each other; TOUCHED 2 times
+  met at 1.1 km, lap 1: 9.9 m apart at the nearest, 0 m beside each other
+  met at 8.7 km, lap 1: 4.3 m apart at the nearest, 269 m beside each other; a came by on the left at 8.9 km
+  met at 2.8 km, lap 2: 2.9 m apart at the nearest, 94 m beside each other; b came by on the left at 2.8 km; TOUCHED 11 times
+  met at 8.6 km, lap 2: 3.3 m apart at the nearest, 116 m beside each other; a came by on the left at 8.6 km; TOUCHED 1 times
+  met at 2.8 km, lap 3: 2.9 m apart at the nearest, 96 m beside each other; b came by on the left at 2.8 km; TOUCHED 10 times
+  met at 7.4 km, lap 3: 4.8 m apart at the nearest, 298 m beside each other; a came by on the left at 8.1 km
+  a touched something (a wall, a kerb or a car) 14 times
+  b touched something (a wall, a kerb or a car) 14 times
+
+race 2, start 2 (E-10-r2-s2)
+  a (blue): 1: 101.2 s, 2: 99.9 s, 3: 99.9 s
+  b (orange): 1: 101.6 s, 2: 104.4 s (broken), 3: 99.8 s; LEFT: spun or stopped at 0.3 km, lap 2
+  met at 9.6 km, lap 0: 8.4 m apart at the nearest, 0 m beside each other
+  met at 0.2 km, lap 2: 3.6 m apart at the nearest, 245 m beside each other; a came by on the left at 9.4 km; TOUCHED 1 times
+  a touched something (a wall, a kerb or a car) 1 times
+  b touched something (a wall, a kerb or a car) 1 times
+
+race 3, start 1 (E-05-r3-s1)
+  a (blue): 1: 102.0 s, 2: 101.7 s, 3: 100.5 s
+  b (orange): 1: 102.0 s, 2: 101.8 s, 3: 101.9 s
+  met at 1.3 km, lap 1: 5.4 m apart at the nearest, 274 m beside each other; b came by on the right at 1.3 km
+  met at 3.5 km, lap 2: 4.9 m apart at the nearest, 334 m beside each other; a came by on the left at 9.2 km; b came by on the left at 3.5 km
+  met at 9.1 km, lap 2: 3.5 m apart at the nearest, 321 m beside each other; a came by on the left at 9.1 km; b came by on the left at 3.6 km
+  met at 7.1 km, lap 3: 5.2 m apart at the nearest, 126 m beside each other; a came by on the right at 7.2 km
+
+race 3, start 2 (E-09-r3-s2)
+  a (blue): 1: 101.4 s, 2: 99.9 s, 3: 100.0 s
+  b (orange): 1: 101.5 s, 2: 99.9 s, 3: 100.1 s
+  met at 0.0 km, lap 1: 6.9 m apart at the nearest, 82 m beside each other
+  met at 9.6 km, lap 1: 16.8 m apart at the nearest, 0 m beside each other
+  met at 9.6 km, lap 2: 20.2 m apart at the nearest, 0 m beside each other
+  met at 9.5 km, lap 3: 17.0 m apart at the nearest, 0 m beside each other
+
+How far apart the paths lie, metres across the road; "over 1 m" is metres of road a lap
+  driver      what is compared                     mean  95 of 100 under  over 1 m
+  a (blue)    alone and alone again                0.01             0.05         0
+  a (blue)    race 2 and its repeat                no two clean laps to compare
+  a (blue)    race 3 and its repeat                no two clean laps to compare
+  a (blue)    race 2 and alone                     0.67             3.90      1800
+  a (blue)    race 3 and alone                     0.68             4.91      1547
+  a (blue)    RACE 3 AND RACE 2                    0.79             4.76      1965
+  a (blue)    race 3, start one and start two      0.80             5.16      1910
+  b (orange)  alone and alone again                0.01             0.04         0
+  b (orange)  race 2 and its repeat                no two clean laps to compare
+  b (orange)  race 3 and its repeat                no two clean laps to compare
+  b (orange)  race 2 and alone                     0.04             0.17        23
+  b (orange)  race 3 and alone                     0.65             3.75      1697
+  b (orange)  RACE 3 AND RACE 2                    0.67             3.65      2153
+  b (orange)  race 3, start one and start two      0.70             3.75      1890
+
+CANNOT TELL YET: a: nothing to read for race 2 and its repeat; race 3 and its repeat. b: nothing to read for race 2 and its repeat; race 3 and its repeat.
