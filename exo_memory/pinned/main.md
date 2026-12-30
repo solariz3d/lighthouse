@@ -30,9 +30,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-29 11:40, D: D990 is open
-- **First: `loop/graph_D990.json`, `loop/seams_d990_map_card_2026-12-29.md`, the landing packet.** The map in Assetto at 4 to 5 GB: 5.0 to 5.35 seen, 4.8 reckoned with C's far versions. C writes the map, A its figures; then E `whole`, B `quick` (72 s back to 36), Harmonia the one join. The librarian lays B's white cure into his hub now, slower places and all.
-- Nothing of it is in his game; off in a new map. L414 (stickers) is landed and in his hub on L; next round: `loop/list_paint_next_round_2026-12-29.md`. T-180 main 12d8c2d9. Open: the hub white between screens (`loop/bug_hub_white_between_monitors_2026-12-28.md`).
+## State, 12-29 23:15: D990 is landing on D, L wakes at midnight
+- **First: `loop/handoff_lighthouse_2026-12-29-D.md`, `loop/update_d990_close_for_L_2026-12-29.md`.** All pieces green; Harmonia joins, pushes, lays `d-to-l-private-2026-12-29`. The map: 4.06 to 4.75 GB (was 9.8 to 10.2), looks as today's but ponds and glass roofs mirror sky.
+- Into his game only on his yes, by LIB. OWED: the drag over two screens. **Next piece, unopened:** the frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`). Paint's next round: `loop/list_paint_next_round_2026-12-29.md`.
 - **L415 taught:** LAP.md first: old row closed, new one open. Orders only through the Write tool (its gate). MAP.md in `allow` = rows committed in the branch, never also "in the hand-back".
 - No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. Frame rates: `loop/goal_frame_rates.md`. The first public package of the map waits for his word.
