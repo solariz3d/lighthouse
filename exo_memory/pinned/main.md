@@ -31,12 +31,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-30 07:15: L417 lands on L, the desktop goes on
-- **ASSETTO, his GO (12-30 05:39): our driver in his REAL Mach 6.** Read `loop/handoff_lighthouse_2026-12-30-L.md`, `loop/seams_l417_real_car_2026-12-30.md`, `handback/p-l417-landing-R_2026-12-30.md`. Four parts (hands B, feet C, speeds and air A, seam E) on the driver's branch `l417-real`; its main stays 2a1e4bb. The whole car has NOT been in the game.
-- **Order on D, one change a run:** Echo's newer probe (jacks on the rolling car, 200 km/h) · straight and stop · a lap at 0.7 · then the hands: one angle held through the arc (`loop/one_angle_held_in_an_arc_2026-12-30.md`, his) · the jump · pace. Weakest: jacks and landing.
-- **For him, through LIB:** may the copy use his tune? It runs the standard setup, his lap was on -4.
+- **ASSETTO, his GO (12-30 05:39): our driver in the REAL Mach 6, AS AN AI CAR, not the player's (his 07:12).** Read `loop/change_the_ai_slot_first_2026-12-30.md` first, then `loop/handoff_lighthouse_2026-12-30-L.md`, `loop/seams_l417_real_car_2026-12-30.md`, `handback/p-l417-landing-R_2026-12-30.md`. Four parts (hands B, feet C, speeds and air A, seam E) on the driver's branch `l417-real`; its main stays 2a1e4bb. The whole car has NOT been in the game.
+- **Order on D, one change a run:** do an AI car's wheels turn (`driver/slot`, Charlie's, standing; `packet_l417_slot`) · the seam for that car · a lap at 0.7 · the hands: one angle held through the arc (`loop/one_angle_held_in_an_arc_2026-12-30.md`, his) · the jump · pace.
+- The player's seat (Echo's second probe) is a bench only. For him: may a copy use his tune?
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
-- **L417 taught:** LAP.md's old row closed and the new one in BEFORE the packets are written, or the gate refuses all. Research named with `exo_memory/research/` in full. Harmonia is pane **Q**. A "never driven" in a map: open the red pages first.
-- T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`); Paint's next list.
+- **L417 taught:** LAP.md's old row closed and the new one in BEFORE the packets are written, or the gate refuses all. Research named with `exo_memory/research/` in full. Harmonia is pane **Q**.
+- T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
 - **L415 taught:** LAP.md first: old row closed, new one open. Orders only through the Write tool (its gate). MAP.md in `allow` = rows committed in the branch, never also "in the hand-back".
 - No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The first public package of the map waits for his word.
@@ -62,6 +62,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
 - backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
 - D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.
-- D733 parked at his order. The librarian's E §3(a), §3(b); D's 53 JS reds of 12-14.
+- The librarian's E §3(a), §3(b); D's 53 JS reds of 12-14.
 - Slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files, all deletes and worktree cleanup.
 - Open by default (his 06:42): held back only a real way into his machines until fixed, passwords, his email, other people's work.

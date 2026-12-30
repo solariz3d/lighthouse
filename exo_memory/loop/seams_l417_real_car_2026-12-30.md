@@ -2,6 +2,8 @@
 
 For all four builders. The map is `loop/map_driver_in_the_real_car_2026-12-30.md`; **where this page and the map differ, this page holds.**
 
+**Changed at 07:12 by his word:** the car is to be driven as an AI car; the player's seat is a test bench at most. `loop/change_the_ai_slot_first_2026-12-30.md` holds over this page. The parts and how they speak stay; only Echo's way into the car changes.
+
 ## Put right: December did drive this rule in the real car, and it swung
 The map first said the turning-rate rule was never driven in the car (put right at 06:41). It was driven twice, and both are red:
 - **Arm 7d, L-S4, 12-05** (`handback/p-d697-steer-B_2026-12-05.md` §19): v5, the inner loop on the measured turning. In the lane its cap of 0.1 under 90 km/h was too little. On the line, at 146 to 190 km/h, it swung from 36.6 m on one side to 55.1 m on the other and left the ground.
