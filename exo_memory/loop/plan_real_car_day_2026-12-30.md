@@ -49,3 +49,16 @@ HIS, he watched it: "it drove rlly nice and consistent to the jump, but was supe
 - Step 1 holds: 5.2 km to row 5200, no wall, no fall, within about 1 m of its line nearly all the way, 3.1 the most of the rows I looked at; 15 gear steps; his files SAME.
 - Slow because it was told to be: at 14 places on the way it had the speed asked for within 2 km/h, 0.7 of the best the new line gives. Rows 300 to 5180: ours 79.8 s, his 49.8.
 - **REPLACES step 3 before step 4:** the jump and one whole lap first; then the speed goes up at once, 0.7 to 0.8, 0.9, and three laps in one go are asked for at the fastest share that holds. No three slow laps for their own sake.
+
+## 12:22, any track, not Thunderhead: mend what causes it
+HIS: "but it cant just be made to drive thunderhead, but any track, its the same shape as that problem, when we attack to fix the thing, instead of the source of what causes it"
+**Where it stands (looked up by me):**
+- The driver's code names no place: no row of Thunderhead in the Lua or the tools of `driver/real`, and D993's mends are rules (a gear change left alone; no braking while the load goes; the lean taken where the car is).
+- **What is Thunderhead's own is what it is fed:** the line came from laps he drove there; Alpha found no second track on D with the files to try anything on. So today it can drive only where he has driven first. **That is the source.**
+
+**So, from now on:**
+1. **A mend names its cause and holds as a rule.** No row, no place, no number that is right for one bend only. A place that throws the car is where a cause shows; the hand-back says where else on the lap the same cause sits.
+2. **One command from a track's own files to a car that can drive it:** the road from its mesh, then line, lean and speeds, none of his laps in it. On Thunderhead first, laid beside the line made from his laps: that says how good it is.
+3. **A second track he has not prepared for us,** as soon as one whole lap of Thunderhead stands, before the speed goes past 0.8. Hazen Loop is in his game (his list of 12-27: Thunderhead, Centrifuge, Hazen Loop, Sakura). At a low share. Nothing changed for it by hand.
+4. After that every mend is tried on both roads outside the game before it is driven.
+**Wrong if** the second track needs a hand-made file or a number of its own: then it is still a Thunderhead driver, and that is what is worked on, before speed.
