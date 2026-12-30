@@ -1,0 +1,17 @@
+117 stretches for finding, 98 kept apart; four starts end at cost 1.06, 1.07, 1.07, 1.08
+TYRE = {"grip":1.2859,"arm":0.8413,"peak":0.2849,"nose":16.3251,"home":31.7196,"damp":4.7302}
+TYRE = {"grip":1.0113,"arm":0.8479,"peak":0.2624,"nose":36.9951,"home":26.7471,"damp":3.8195}
+TYRE = {"grip":0.9839,"arm":0.9398,"peak":0.2636,"nose":35.0543,"home":28.89,"damp":3.9762}
+TYRE = {"grip":0.9033,"arm":0.85,"peak":0.2566,"nose":48.6443,"home":25.179,"damp":2.8967}
+  20-60 m/s found on : out by 0.37 rad/s and 5.1 deg of slide
+  20-60 m/s kept apart: out by 0.37 rad/s and 7.1 deg of slide
+  60-80 m/s found on : out by 0.40 rad/s and 5.8 deg of slide
+  60-80 m/s kept apart: out by 0.59 rad/s and 10.6 deg of slide
+  80-100 m/s found on : out by 0.52 rad/s and 6.8 deg of slide
+  80-100 m/s kept apart: out by 0.43 rad/s and 5.1 deg of slide
+  100-120 m/s found on : out by 0.34 rad/s and 3.8 deg of slide
+  100-120 m/s kept apart: out by 0.39 rad/s and 4.0 deg of slide
+  120-160 m/s found on : out by 0.40 rad/s and 4.9 deg of slide
+  120-160 m/s kept apart: out by 0.40 rad/s and 3.8 deg of slide
+  0-999 m/s found on : out by 0.39 rad/s and 5.4 deg of slide
+  0-999 m/s kept apart: out by 0.45 rad/s and 6.7 deg of slide

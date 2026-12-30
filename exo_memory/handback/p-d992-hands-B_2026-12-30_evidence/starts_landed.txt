@@ -1,0 +1,4 @@
+START, the car "wheels free": from standing, 3 m off and 6 deg askew, rough road: whole; most off under 100 km/h 4.5 m, 100-200 24.0, 200-550 24.1
+START, the car "40 deg at 200/s": from standing, 3 m off and 6 deg askew, rough road: LEAVES at 210.6 km/h; most off under 100 km/h 4.5 m, 100-200 38.1, 200-550 99.0
+START, the car "40 deg at 100/s": from standing, 3 m off and 6 deg askew, rough road: LEAVES at 191.6 km/h; most off under 100 km/h 4.5 m, 100-200 99.0, 200-550 -Infinity
+START, the car "40 deg at 50/s": from standing, 3 m off and 6 deg askew, rough road: LEAVES at 146.5 km/h; most off under 100 km/h 4.8 m, 100-200 99.0, 200-550 -Infinity
