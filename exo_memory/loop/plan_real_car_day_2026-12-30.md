@@ -59,6 +59,6 @@ HIS: "but it cant just be made to drive thunderhead, but any track, its the same
 **So, from now on:**
 1. **A mend names its cause and holds as a rule.** No row, no place, no number that is right for one bend only. A place that throws the car is where a cause shows; the hand-back says where else on the lap the same cause sits.
 2. **One command from a track's own files to a car that can drive it:** the road from its mesh, then line, lean and speeds, none of his laps in it. On Thunderhead first, laid beside the line made from his laps: that says how good it is.
-3. **A second track he has not prepared for us,** as soon as one whole lap of Thunderhead stands, before the speed goes past 0.8. Hazen Loop is in his game (his list of 12-27: Thunderhead, Centrifuge, Hazen Loop, Sakura). At a low share. Nothing changed for it by hand.
+3. **A second track he has not prepared for us,** as soon as one whole lap of Thunderhead stands, before the speed goes past 0.8. Centrifuge first: long and without a jump, so it asks only this one question; then Sakura (a jump), then Hazen Loop (many). All three are in his game and on his list of 12-27. At a low share. Nothing changed for it by hand.
 4. After that every mend is tried on both roads outside the game before it is driven.
 **Wrong if** the second track needs a hand-made file or a number of its own: then it is still a Thunderhead driver, and that is what is worked on, before speed.
