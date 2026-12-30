@@ -1,0 +1,30 @@
+# Handoff, L to D, 2026-12-30 (librarian, 06:4x; L is off by 08:00)
+
+## In one line
+Our race driver landed (L416): up to four cars from the grid, seeing each other, passing on the brakes without the false speed. It is parked as the dedicated opponent, and **the next build is our driver in his real Mach 6, at his go.**
+
+## D must apply, in this order
+1. Both repositories up to date: lighthouse main (at or after 1894d2954), driver main 2a1e4bb.
+2. **The recorder, BEFORE he drives:** `loop/d_must_apply_2026-12-30.md`. He may drive the new Mach 6 there for telemetry.
+3. **The private page** `l-to-d-private-2026-12-30`, four archives and their sums: the commands and what each holds are in `handback/p-l416-landing-R_2026-12-30.md` §1, 2. His 27 files of tonight's lap (101.218 s, Classic, not his best by his word) are in `lib-s125/his_1230`, in the readers' archive.
+4. **The second "Mach 6" in his Content Manager is ours** (HIS, 04:4x: "for some reason it duplicated the whole car"). `content/cars/o_d987_t180_jump/ui/ui_car.json`: on L its name is now "ZZ AI test car (not for driving)". Do the same on D if the car is there; keep the old file. It stays while the Hazen Loop replay needs it; ask him once whether it may go.
+5. Anything that opens the game: tell him first.
+
+## Next, at his GO (05:39: "we need to try make the newer better one")
+`loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
+
+## Parked, his list for when it is taken up again (first thing first)
+1. The car's real size, about 2.9 by 5 m, not 2 by 3. Then the scared braking out (`e-l416-pass-next`, dbf1735; not before the size). Then his late cut and the shut door (`e-l416-pass-out/choose_m17.lua`, never driven).
+2. The one behind on the fast line until the pass; the high line free: take it (`loop/plan_driver_difficulty_2026-12-28.md`, the parts of 12-30).
+3. Cars 2 and 3 rub off the grid; the third line's repeat (its answer today: cannot tell); a second track.
+
+## His design of tonight, to be read before any of it is planned
+- The levels as a funnel, one brain for all, the scared braking a fault at every level: `loop/plan_driver_difficulty_2026-12-28.md`, the parts of 12-30.
+- Carfu, a second setting apart from the level: Clean, Aggressive, Dirty (the villain wants to win first, you second): `loop/idea_carfu_driver_2026-12-30.md`. An idea, no GO.
+
+## L itself
+- The BIOS took (SMCN22WW). BitLocker: his go for the next restart is to look whether it asks for the key; the flag read 5. The forced restarts of 12-07 and 12-18: not known whether they were black screens too.
+- Installed on L only: the recorder 0.3.0; the relabelled test car. Scratch on L stays until D has checked the page's sums, then it goes.
+
+## Open with him
+What makes him say "that's a real T-180"? · may the AI test car leave his list? · a car about to be passed: one move, then hold (my rule, taken) · pearl white in the sun · yesterday's open points stand: `loop/handoff_lighthouse_2026-12-29-D.md`.
