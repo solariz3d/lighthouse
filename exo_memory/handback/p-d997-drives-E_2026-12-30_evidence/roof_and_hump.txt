@@ -1,0 +1,43 @@
+1 one gears 3@4250 4@4268
+2 three gears 3@4250 4@4261
+3 three gears 3@4250 4@4310
+4 three gears 3@4250 4@4316
+4250 350 off 0.3 sl 7 pr 161 pu 35 g 1.0 | 350 off 0.3 sl 7 pr 166 pu 37 g 1.0 | 350 off 0.3 sl 7 pr 164 pu 36 g 1.0 | 351 off 0.3 sl 7 pr 164 pu 37 g 1.0
+4260 351 off 0.1 sl 5 pr 221 pu 34 g 1.0 | 350 off 0.2 sl 5 pr 215 pu 33 g 1.0 | 351 off 0.2 sl 5 pr 216 pu 34 g 1.0 | 350 off 0.2 sl 5 pr 219 pu 33 g 0.9
+4270 346 off -0.1 sl 5 pr 254 pu 36 g 1.0 | 344 off -0.1 sl 5 pr 250 pu 36 g 1.0 | 349 off -0.2 sl 5 pr 258 pu 34 g 1.0 | 348 off -0.1 sl 5 pr 256 pu 32 g 1.0
+4280 342 off -0.3 sl 5 pr 249 pu 37 g 1.0 | 340 off -0.2 sl 5 pr 248 pu 35 g 1.0 | 347 off -0.3 sl 5 pr 261 pu 38 g 1.0 | 348 off -0.3 sl 5 pr 262 pu 37 g 1.0
+4290 340 off -0.5 sl 6 pr 193 pu 42 g 1.0 | 340 off -0.5 sl 6 pr 192 pu 41 g 1.0 | 346 off -0.5 sl 6 pr 199 pu 44 g 1.0 | 347 off -0.6 sl 6 pr 201 pu 45 g 1.0
+4300 342 off -0.9 sl 7 pr 104 pu 38 g 1.0 | 341 off -0.9 sl 7 pr 109 pu 38 g 1.0 | 350 off -1.0 sl 7 pr 113 pu 39 g 1.0 | 350 off -1.0 sl 7 pr 114 pu 37 g 1.0
+4310 345 off -1.4 sl 7 pr 123 pu 41 g 1.0 | 344 off -1.5 sl 7 pr 122 pu 41 g 1.0 | 354 off -1.5 sl 7 pr 129 pu 46 g 1.0 | 355 off -1.8 sl 7 pr 117 pu 36 g 1.0
+4320 349 off -1.7 sl 5 pr 83 pu 26 g 1.0 | 348 off -1.7 sl 6 pr 76 pu 31 g 1.0 | 356 off -1.8 sl 6 pr 86 pu 35 g 1.0 | 356 off -1.9 sl 6 pr 81 pu 36 g 1.0
+4330 355 off -1.9 sl 5 pr 21 pu 27 g 1.0 | 354 off -1.9 sl 5 pr 33 pu 23 g 1.0 | 359 off -2.0 sl 5 pr 21 pu 20 g 0.9 | 360 off -2.1 sl 6 pr 29 pu 25 g 1.0
+4340 361 off -1.9 sl 4 pr 34 pu 16 g 1.0 | 360 off -2.0 sl 4 pr 93 pu 31 g 1.0 | 363 off -2.0 sl 4 pr 106 pu 36 g 1.0 | 363 off -2.2 sl 4 pr 103 pu 30 g 1.0
+4350 353 off -1.5 sl -1 pr 85 pu 29 g 1.0 | 357 off -1.7 sl 1 pr 180 pu 27 g 1.0 | 356 off -1.6 sl 1 pr 159 pu 34 g 1.0 | 356 off -1.8 sl 1 pr 174 pu 23 g 1.0
+4360 355 off -0.9 sl -3 pr 108 pu -12 g 1.0 | 360 off -1.1 sl -2 pr 93 pu -2 g 1.0 | 352 off -0.9 sl -3 pr 111 pu 10 g 1.0 | 352 off -1.2 sl -3 pr 103 pu 24 g 1.0
+4370 360 off -0.2 sl -4 pr 85 pu -7 g 1.0 | 359 off -0.3 sl -5 pr 97 pu 26 g 1.0 | 345 off -0.0 sl -8 pr 78 pu -4 g 1.0 | 353 off -0.3 sl -5 pr 85 pu -22 g 1.0
+4380 362 off 0.6 sl -8 pr 56 pu -22 g 1.0 | 355 off 0.9 sl -7 pr 36 pu 15 g 1.0 | 348 off 1.0 sl -13 pr 26 pu -38 g 1.0 | 360 off 0.4 sl -8 pr 40 pu -33 g 1.0
+4390 368 off 1.4 sl -10 pr 112 pu -51 g 1.0 | 362 off 2.3 sl -11 pr 69 pu -49 g 1.0 | 353 off 1.8 sl -17 pr 113 pu -65 g 1.0 | 367 off 1.0 sl -9 pr 141 pu -51 g 1.0
+4400 374 off 2.0 sl -8 pr 157 pu -59 g 1.0 | 365 off 3.5 sl -12 pr 155 pu -80 g 1.0 | 353 off 2.2 sl -10 pr 156 pu -62 g 1.0 | 374 off 1.5 sl -6 pr 152 pu -40 g 1.0
+4410 382 off 2.4 sl -6 pr 159 pu -38 g 1.0 | 371 off 4.3 sl -9 pr 132 pu -53 g 1.0 | 358 off 2.3 sl -5 pr 151 pu -33 g 1.0 | 382 off 1.8 sl -5 pr 158 pu -37 g 1.0
+4420 390 off 2.6 sl -5 pr 134 pu -37 g 1.0 | 378 off 4.6 sl -8 pr 142 pu -51 g 1.0 | 364 off 2.3 sl -3 pr 124 pu -23 g 1.0 | 390 off 2.1 sl -5 pr 134 pu -33 g 1.0
+4430 396 off 2.7 sl -5 pr 142 pu -37 g 0.9 | 386 off 4.6 sl -7 pr 126 pu -47 g 1.0 | 370 off 2.2 sl -3 pr 136 pu -23 g 1.0 | 396 off 2.3 sl -4 pr 140 pu -30 g 0.8
+4440 398 off 2.7 sl -4 pr 106 pu -22 g 0.4 | 393 off 4.3 sl -4 pr 123 pu -29 g 1.0 | 378 off 2.1 sl -2 pr 92 pu -12 g 1.0 | 398 off 2.4 sl -3 pr 94 pu -21 g 0.4
+4450 400 off 2.6 sl -2 pr 144 pu -16 g 0.6 | 399 off 3.9 sl -2 pr 180 pu -13 g 1.0 | 385 off 1.9 sl -0 pr 141 pu -1 g 1.0 | 400 off 2.3 sl -2 pr 145 pu -12 g 0.7
+4460 403 off 2.3 sl -0 pr 139 pu 3 g 0.9 | 404 off 3.3 sl 1 pr 145 pu 9 g 0.9 | 392 off 1.7 sl 1 pr 117 pu 11 g 1.0 | 404 off 2.2 sl 0 pr 126 pu 3 g 1.0
+4470 405 off 2.1 sl 1 pr 114 pu 9 g 0.9 | 406 off 2.9 sl 2 pr 137 pu 15 g 0.6 | 396 off 1.6 sl 2 pr 102 pu 18 g 1.0 | 405 off 2.0 sl 1 pr 108 pu 8 g 0.8
+1 one gears 2@2200 1@2230
+2 three gears 2@2200 1@2230
+3 three gears 2@2200 1@2230
+4 three gears 2@2200 1@2230
+2200 200 off -0.3 sl -8 pr 26 pu -20 g 0.0 | 200 off -0.3 sl -9 pr 24 pu -20 g 0.0 | 200 off -0.2 sl -8 pr 25 pu -20 g 0.0 | 200 off -0.4 sl -9 pr 25 pu -21 g 0.0
+2210 195 off -0.2 sl -3 pr 19 pu -8 g 0.0 | 195 off -0.2 sl -3 pr 19 pu -9 g 0.0 | 195 off -0.1 sl -3 pr 17 pu -8 g 0.0 | 195 off -0.3 sl -3 pr 19 pu -9 g 0.0
+2220 192 off -0.2 sl 2 pr 18 pu 5 g 0.0 | 192 off -0.2 sl 2 pr 19 pu 6 g 0.0 | 192 off -0.2 sl 2 pr 20 pu 5 g 0.0 | 192 off -0.3 sl 2 pr 16 pu 5 g 0.0
+2230 190 off -0.2 sl 5 pr 8 pu -6 g 0.2 | 190 off -0.3 sl 5 pr 6 pu -5 g 0.2 | 190 off -0.2 sl 5 pr 5 pu -3 g 0.2 | 190 off -0.3 sl 5 pr 8 pu -5 g 0.2
+2240 169 off -0.6 sl 7 pr 71 pu 19 g 0.0 | 169 off -0.6 sl 8 pr 39 pu 12 g 0.0 | 180 off -0.5 sl 5 pr 92 pu 22 g 0.2 | 169 off -0.6 sl 7 pr 79 pu 22 g 0.1
+2250 158 off -0.9 sl 12 pr 48 pu 37 g 0.1 | 158 off -1.0 sl 12 pr 49 pu 38 g 0.1 | 174 off -1.1 sl 10 pr 58 pu 35 g 0.2 | 159 off -1.0 sl 12 pr 46 pu 37 g 0.1
+2260 152 off -1.2 sl 14 pr 19 pu 21 g 0.0 | 153 off -1.3 sl 14 pr 15 pu 18 g 0.0 | 167 off -1.8 sl 25 pr 21 pu 35 g 0.3 | 153 off -1.3 sl 11 pr 25 pu 22 g 0.0
+2270 146 off -1.2 sl 12 pr 20 pu 18 g 0.6 | 145 off -1.4 sl 12 pr 25 pu 21 g 0.6 | 164 off -2.0 sl 25 pr 21 pu 29 g 0.3 | 146 off -1.5 sl 10 pr 13 pu 11 g 0.4
+2280 152 off -1.2 sl 11 pr 27 pu 23 g 0.4 | 152 off -1.4 sl 13 pr 31 pu 27 g 0.5 | 163 off -1.7 sl 14 pr 30 pu 34 g 0.2 | 151 off -1.8 sl 9 pr 27 pu 17 g 0.5
+2290 156 off -0.8 sl 9 pr 13 pu 18 g 0.4 | 156 off -1.1 sl 16 pr 9 pu 16 g 0.5 | 162 off -1.0 sl 8 pr 17 pu 14 g 0.2 | 156 off -1.9 sl 9 pr 23 pu 21 g 0.5
+2300 161 off -0.2 sl 5 pr 15 pu 12 g 0.4 | 161 off -0.4 sl 8 pr 18 pu 21 g 0.4 | 159 off -0.3 sl 5 pr 11 pu 10 g 0.2 | 161 off -1.7 sl 8 pr 13 pu 15 g 0.4
+2310 164 off 0.1 sl 5 pr 28 pu 12 g 0.3 | 164 off 0.2 sl 5 pr 15 pu 11 g 0.3 | 161 off 0.1 sl 4 pr 28 pu 10 g 0.3 | 163 off -1.6 sl 7 pr 40 pu 28 g 0.3
