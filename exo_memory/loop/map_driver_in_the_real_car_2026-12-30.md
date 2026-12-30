@@ -1,5 +1,7 @@
 # Map: our driver in the real Mach 6 (librarian, L, 2026-12-30 05:5x)
 
+**CHANGED 07:15 by his word: the real car as an AI car, the AI slot first. `loop/change_the_ai_slot_first_2026-12-30.md` holds over this page.**
+
 **HIS GO:** 05:39, "but see we are still building on the original model, the fake engine" · "we need to try make the newer better one". Before it, 04:53: "just how we have now, but it drives the real car". 05:03: "why dont we park this driver as the dedicated one if we cannot get the real powertrain model to work as good".
 **When:** a lap of its own, opened after L416 has landed. L416's driver is tagged and kept; nothing here touches it.
 

@@ -12,6 +12,7 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 6. **Python, his word (01:23 and 06:46): a plain `python` must work in every seat.** Look: `python --version` in Git Bash and in PowerShell. If it says "Python was not found", the Store's shortcut is in front: remove `python.exe` and `python3.exe` (0 bytes each) from `%LOCALAPPDATA%\Microsoft\WindowsApps`, install 3.12 with winget (`Python.Python.3.12`) if there is none, and copy its `python.exe` to `python3.exe` beside it. Done on L 06:4x.
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
+**FIRST (his, 07:12): the real car driven as an AI car, not the player's. The desktop begins with whether an AI car's wheels can be turned: `loop/change_the_ai_slot_first_2026-12-30.md`. It holds over the hand-backs' next steps.**
 Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands at the close is added here before L goes off.**
 `loop/map_driver_in_the_real_car_2026-12-30.md`. The finding in it: his stick asks how fast the nose turns; December sent it an aim angle and the car swung off; the right rule was written on 12-05 and never driven in the car.
 
