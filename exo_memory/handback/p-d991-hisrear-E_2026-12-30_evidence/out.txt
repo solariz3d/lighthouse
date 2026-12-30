@@ -1,0 +1,64 @@
+frames 6692, 30 ms each, 200.8 s; laps 626:18.807 4000:101.218; cut or jumped frames 2
+body from wheels against the file body angle, deg p50 p99:     0.1     1.4
+STRAIGHT (stick <2 deg, slide <2): 776 frames; |turn| p50/p95: FL    0.4    1.6 FR    0.4    1.6 RL    0.4    1.9 RR    0.4    1.9
+  the same frames, the spinning rotation, p50/p95: FL    2.7  180.0 FR    3.0  180.0 RL    3.6  180.0 RR  175.7  179.9
+change in one frame p50/p99: still FL    0.4    5.4 FR    0.4    4.7 RL    0.5    6.0 RR    0.5    6.0 
+                          spinning FL    5.8  180.0 FR    5.9  180.0 RL    5.9  180.0 RR    6.2  180.0
+
+ON THE ROAD, all driving: 190.1 s
+   FL most    63.2 at 82.0 s p50     7.8 p99    49.4 >20: 13.4%  >30: 4.5%  >40: 1.7%  >60: 0.1%  >90: 0.0%
+   FR most    63.6 at 82.0 s p50     7.8 p99    49.9 >20: 13.6%  >30: 4.5%  >40: 1.8%  >60: 0.3%  >90: 0.0%
+   RL most    58.2 at 183.1 s p50    10.1 p99    43.3 >20: 24.2%  >30: 8.1%  >40: 1.8%  >60: 0.0%  >90: 0.0%
+   RR most    59.4 at 183.1 s p50    10.3 p99    43.1 >20: 24.7%  >30: 8.3%  >40: 1.6%  >60: 0.0%  >90: 0.0%
+   either rear >20: 25.9%  >30: 9.1%  >40: 2.0%  >60: 0.0%  >90: 0.0%
+   either front >20: 14.0%  >30: 4.8%  >40: 1.8%  >60: 0.3%  >90: 0.0%
+
+IN THE AIR: 8.0 s
+   FL most    24.2 at 196.8 s p50     0.4 p99    21.5 >20: 1.1%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+   FR most    26.6 at 196.7 s p50     0.5 p99    26.0 >20: 3.4%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+   RL most    26.7 at 196.7 s p50     0.5 p99    26.2 >20: 3.4%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+   RR most    26.5 at 196.7 s p50     0.5 p99    26.1 >20: 3.8%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+   either rear >20: 3.8%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+   either front >20: 3.4%  >30: 0.0%  >40: 0.0%  >60: 0.0%  >90: 0.0%
+
+ON THE ROAD, the whole lap of 101.218 s: 99.5 s
+   FL most    63.2 at 82.0 s p50     8.1 p99    44.7 >20: 13.0%  >30: 3.7%  >40: 1.4%  >60: 0.2%  >90: 0.0%
+   FR most    63.6 at 82.0 s p50     8.2 p99    43.6 >20: 13.3%  >30: 3.8%  >40: 1.5%  >60: 0.3%  >90: 0.0%
+   RL most    54.1 at 81.9 s p50    10.3 p99    41.4 >20: 24.6%  >30: 7.8%  >40: 1.4%  >60: 0.0%  >90: 0.0%
+   RR most    56.0 at 81.8 s p50    10.5 p99    40.6 >20: 25.0%  >30: 7.7%  >40: 1.1%  >60: 0.0%  >90: 0.0%
+   either rear >20: 26.3%  >30: 8.8%  >40: 1.7%  >60: 0.0%  >90: 0.0%
+   either front >20: 13.7%  >30: 4.0%  >40: 1.5%  >60: 0.3%  >90: 0.0%
+spin per m/s, front, turned under 5 (n 4714): along the wheel p10/50/90 2.33 2.46 2.51  along the body 2.33 2.46 2.51
+spin per m/s, rear, turned under 5 (n 4349): along the wheel p10/50/90 2.38 2.46 2.51  along the body 2.38 2.46 2.51
+spin per m/s, front, turned 20 to 40 (n 1478): along the wheel p10/50/90 2.48 2.57 2.69  along the body 2.91 3.23 3.94
+spin per m/s, rear, turned 20 to 40 (n 2819): along the wheel p10/50/90 2.46 2.51 2.64  along the body 2.75 2.95 3.67
+spin per m/s, front, turned over 40 (n 220): along the wheel p10/50/90 2.53 2.62 2.76  along the body 4.44 6.91 16.23
+spin per m/s, rear, turned over 40 (n 214): along the wheel p10/50/90 2.50 2.66 2.88  along the body 4.06 5.96 16.23
+
+rear left less rear right, where one is over 10: p50/90/99/most     0.4    2.7   23.8   39.8
+over 40: 127 frames; both over 88; same side 127; front and rear opposite 0
+
+TIMES A REAR WHEEL IS OVER 40 ON THE ROAD (joined when under 0.15 s apart; air inside not counted)
+   69.30 s  0.24 s long  place 0.0000 (0.6 m)  192>196 km/h  peak RL  -41.8 RR  -44.1 FL  -37.8 FR  -39.9  slide at peak  -58.1  most   58.1
+   76.77 s  0.15 s long  place 0.0000 (0.6 m)  290>283 km/h  peak RL  -40.9 RR  -43.3 FL  -33.5 FR  -33.9  slide at peak  -53.1  most   55.4
+   78.84 s  0.12 s long  place 0.0000 (0.7 m)  316>300 km/h  peak RL  -40.7 RR  -43.6 FL  -32.4 FR  -34.6  slide at peak  -54.1  most   54.5
+   81.48 s  0.63 s long  place 0.0000 (0.6 m)  227>204 km/h  peak RL  -53.2 RR  -56.0 FL  -56.2 FR  -58.4  slide at peak  -79.1  most   81.0
+   84.87 s  0.33 s long  place 0.0000 (0.7 m)  272>257 km/h  peak RL   47.8 RR   46.5 FL   41.1 FR   40.3  slide at peak   61.8  most   66.3
+   88.11 s  0.09 s long  place 0.0000 (0.4 m)  300>299 km/h  peak RL   41.9 RR   40.4 FL   28.6 FR   28.0  slide at peak   49.5  most   49.5
+  110.40 s  0.09 s long  place 0.0000 (0.6 m)  268>268 km/h  peak RL   41.8 RR   39.8 FL   23.9 FR   22.6  slide at peak   46.0  most   46.3
+  170.64 s  0.03 s long  place 0.0000 (0.6 m)  190>190 km/h  peak RL  -37.5 RR  -40.1 FL  -32.5 FR  -33.6  slide at peak  -50.9  most   50.9
+  177.90 s  0.60 s long  place 0.0000 (0.7 m)  301>259 km/h  peak RL  -53.4 RR  -55.4 FL  -56.1 FR  -57.7  slide at peak  -78.5  most   78.9
+  182.85 s  0.78 s long  place 0.0000 (0.4 m)  256>227 km/h  peak RL  -58.1 RR  -59.4 FL  -56.6 FR  -57.3  slide at peak  -82.1  most   83.7
+  186.03 s  0.18 s long  place 0.0000 (0.4 m)  274>268 km/h  peak RL   43.3 RR   42.2 FL   41.3 FR   40.6  slide at peak   59.4  most   60.1
+  188.94 s  0.45 s long  place 0.0000 (0.7 m)  357>306 km/h  peak RL   50.0 RR   49.0 FL   41.1 FR   41.3  slide at peak   64.2  most   64.2
+  191.97 s  0.12 s long  place 0.0000 (0.4 m)  373>367 km/h  peak RL  -40.3 RR  -41.4 FL  -26.6 FR  -27.7  slide at peak  -48.9  most   51.1
+
+past 40 by, over those frames p50/p90/most:     5.4   15.3   19.4
+frames with slide over 30: 1041, of them a rear over 40: 127
+frames with slide over 40: 483, of them a rear over 40: 127
+frames with slide over 50: 182, of them a rear over 40: 119
+frames with slide over 60: 88, of them a rear over 40: 77
+rears over 10 apart: 201 frames (3.2%), the less turned one carries less in 198, nothing in 119
+front and rear both turned over 5: 3770; to the same side 3770
+rear turning speed over 0.09 s, deg/s p50/p95/p99:    15.4   87.4  145.2
+middle turn by slide: 0-5: front 0.9 rear 1.1 | 5-15: front 6.5 rear 8.6 | 15-30: front 12.7 rear 16.9 | 30-50: front 22.9 rear 29.5 | 50-90: front 41.3 rear 42.3

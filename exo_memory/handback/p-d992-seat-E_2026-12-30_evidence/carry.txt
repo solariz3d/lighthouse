@@ -1,0 +1,10 @@
+# E's carry (D992 seat handed on, 2026-12-30)
+- **Our driver can sit in an AI car's place:** `driver/real/seam.lua` + `seat.lua`, T-180 driver `e-d992-seat` ccd1c0c. Built with `--seat ai` (the standard now); `--seat player` for the probe in the player's seat. NEVER in the game yet.
+- **An AI car may get nothing for the author's setup items; then his steering model is 0 and NO steering runs.** We lend each from the copy's own setup.ini, where DEFAULT is a ROW of the item's list (from 0), not the value: 1 Classic is row 0. The standard car steers by MODERN (2), his laps are Classic (1). The log's first SEAT line says what the game gave.
+- **An AI car has 1.2 times a player's grip** (`ac.setExtraAIGrip(1)` takes it off). Any older figure from our cars in an AI place may carry it: not looked into.
+- **The game's AI writes its pedals, wheel and gears before the script runs;** ours after it win (seen for steer and brake in Charlie's C-50; gas, clutch, gear only read).
+- **Look first in the first drive:** `SEAT ... 1.0 s` in the patch's log: took / NOT TAKEN / untried for each.
+- **Check without the game, 1 s:** `real_seat.js <installed car> <built car>`: his whole script beside ours. It must be green before any run.
+- **His rear wheels (from his replay):** most 59 degrees, over 40 for 2 % of the time, 87 degrees a second or more for 5 %. `p-d991-hisrear-E`.
+- **Never `find /` here:** it walks every drive. Named folders, side by side.
+- **Next, `packet_d992_whole`:** merge wheels, hands, tune; the first drive laid ready, not started.
