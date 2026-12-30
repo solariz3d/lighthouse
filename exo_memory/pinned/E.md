@@ -1,3 +1,40 @@
+# E's carry (L416 pass handed on, 2026-12-30)
+- **THE CAR IS NOT 2 x 3 M.** The driver takes its size from colliders.ini, which is the underside only. Bodies touched at 2.4 to 3.5 m between the middles, 2.9 when level: reckon about 2.9 x 5. Every "there is room for two" was a metre too kind, in every version. FIRST thing next: the real size (t180_see.lua halfWidth/halfLength, BODY and SPACE_M in t180_choose.lua), then the outside races again, then the game.
+- **Then take the scared braking out, not before.** `e-l416-pass-next` dbf1735 has the mend (a pass is given up only for a touch within one second). With the wrong size it put a car off the road and two more after it (E-42, lap 2, 8.2 to 8.35 km: the road narrows, the passer slides over while still beside the other).
+- **Then his late cut:** ride the line of the one ahead, close, out of the lane at the last second, shut the door after. A trial chooser is made and never driven: `C:/consonance-scratch/e-l416-pass-out/choose_m17.lua` (CUT_S), car `cars/e_d416p_both_m17trial`.
+- **Why nobody passed at first (four faults, in the order found):** it did not know it was quicker (learned its pace while held up); it braked by the other's tail, not by its own limits; it left the fast line with the other 26 m ahead; it gave a pass up for a touch far beyond the corner. Each was found by playing the real race back through the chooser: `_evidence/replay.js`. Do that first, before any change.
+- **The outside races (`duel.js`) do not show what the game does.** They passed in every start while the game showed none. Use them only to count touches and to see that nothing got worse.
+- **What a car gets of the speed it asks for:** 0.91 at 270 km/h, 0.97 at 540, the same for eight drivers (`GETS`). A property of this car; measure again with the real engine.
+- **Beside the line costs 3 to 8 % here,** a stronger driver has 2.5 to 5. So a pass is won on the brakes or not at all. A car fits above the line on 9 % of the banked road, below on 85 %.
+- **Read EVERY car before saying "nobody lifted".** I looked at the front one only and told him wrong; `lib-s125/flinch.js <run>` counts both.
+- **One mend, then the four-car race.** The pair did not show the crash; four cars did, at once.
+- **Lone laps come from one run:** Alpha's A-10 holds four drivers alone; match `line=` to it and no lone run is needed.
+- **The third line:** the test is the same meeting, one sees against both see, with a repeat (`_evidence/meet.js`). The repeat is what is missing.
+- Film clock: the film begins 9 s after the record (`C:/consonance-scratch/e-l416-pass-out/film.sh`).
+
+# E's carry (L416 race handed on, 2026-12-30)
+- **The first race car is whole: T-180 driver `e-l416-race` 586b680.** Two that see each other race from the grid: six passes in three laps, no touch, every landing held. It is the "before" of the new passing (`loop/packet_l416_pass_2026-12-30.md`, my next piece).
+- **Whether a third line came: cannot tell, and why.** A car that sees changes its own way from lap to lap by as much as race 3 differs from race 2. To tell, a race must differ from itself by less, or be run many times. Do not run more of the same.
+- **Choose a second start by whether they will meet.** I swapped the two places on the grid: the one quick on the first half then runs away and is caught only at the line. No pass in three laps. Look with `gap.js` at the first race of a start before the rest is laid.
+- **Two paces by halves make them meet again and again; one flat number gives one pass and then nothing.** But he saw it as rubber band (03:39). It goes out with the new car.
+- **The passes are a step aside:** `_evidence/how.txt`: in five of six one lane over (3.5 to 5.6 m), once 9.7 m.
+- **The first 200 m of lap 1 are the grid.** Leave out 500 m in every run, or another place on the grid reads as another way.
+- **The bench's sheet names the wrong car** where a meeting holds several passes: `_evidence/paths.js` puts it right; told to Charlie.
+- **A check's stand-in for the choice has only `step`:** ask for `rest` before calling it.
+- **The ffmpeg that runs during a race is the queue's camera.** Never end one without reading its command line.
+- **Making the three- and four-car build and the second track's took minutes:** `C:/consonance-scratch/e-l416-race-out` (`four.txt`, `rooms/`, `lay.js`, `after.sh`). Skins: the base there has three; the older cars have one, and two cars alike cannot be told apart in a film.
+
+# E's carry (L416 game handed on, 2026-12-30)
+- **The game's queue on L:** `C:/consonance-scratch/l416-game`: orders in `queue/`, answers in `runs/`, `work/queue.log` says all. It runs from its own copy `runner/` (a git worktree): change the code in `C:/consonance-scratch/e-l416`, commit, then `git -C runner checkout --detach <sha>`. The app and `place286.js` are taken at each run; `queue987.js` only at a start: `touch work/STOP`, wait for "STOP found", `mv work/STOP work/STOP.off`, `work/start.ps1`. Until 6:50.
+- **After a restart of the machine:** `work/CURRENT.txt`, then `place286.js restore <that>`; must print SAME twice. The queue refuses to start until then and gives the command.
+- **Read first in a run:** `node harness/tools/pairs.js <run>/rec --profile <csv>`: the start, every meeting, laps, touches. Then `freezes` in done.json.
+- **Today's driver on L is the desktop's:** 108.1, 100.7, 100.2 s. Rows 5575 to 5700: a knock whose cost differs by chance, 4.8 to 6.0 s for that stretch. Do not read a second of lap time as a result.
+- **Two equal blind cars never meet from the pits** (5 to 8 s apart). From the grid they do: in lap 2 nose to tail at 300 km/h. The "before" film: `film/two_blind_from_the_grid.mp4`.
+- **The grid:** `"start": "grid"`, skins by chance with a seed. The lights are `sim.isSessionStarted`, about 11 s in. His empty car ROLLS on a grid without input; the app holds it now (events `held`, `set_back`).
+- **The patch asks "Did Assetto Corsa just crash?"** when a game starts under half a minute after one of ours, and waits for a click. Its switch is off during a run (`cfg/extension/general.ini`, put back).
+- **Second track laid, not run:** order `E-4-second-track-grid`, on hold; "never before the races". Take `"hold": true` out when they are done. Its line is in `C:/consonance-scratch/e-l416-lines/out`, made by `roadline.js`; the road reader is not in the builder's main any more: `git show d26ef854:tools/read_track.cjs`.
+- **No tests at "check it":** a hook refuses them; `BUG="<what was seen>"` for a fault met.
+
 # E's carry (D990 whole handed on, 2026-12-29)
 - **The whole map in the game, today / our own script / the patch's streaming:** hub 10.24 / 4.47 / 5.29 GB of the card; most at any stop 10.40 / 4.74 / 7.50. Canyon 266 / 259 / 555 frames. Ours is the only one under 5 while driving.
 - **Ours has wrong paint in small things** (hub's light strips brown, floor circles gone, shade roofs at nuclear, holes in a shadow), from its first run, on today's map too. Alpha mends it: `packet_d990_paint`. Nothing goes into his map before that is seen.
@@ -9,50 +46,3 @@
 - **Git Bash turns `/E` into a drive path** (robocopy copied nothing, and a pipe to tail gave exit 0): `cp -r`, and `set -o pipefail`. `python` here is only the shop's stand-in: use node.
 - **Wants a second look:** the fall from far-off into the canyon differs at its last place in all three maps, today's too.
 - **Trial worlds on G:** `t180b_new` (Charlie's map), `t180b_new_swift` (ours), `t180b_new_patch`; `t180b_new_script`, `t180b_e2_all`, `t180b_e3_seat` may go.
-
-# E's carry (L415 stream handed on, 2026-12-29)
-- **The patch streams a file only where it wrote a cache for it:** `cache/kn5_streaming/<track>/kn5_<file>.bin`, at the FIRST opening. Look there before believing any figure. Four worlds said "land streamed"; no land cache existed, it was simply always loaded.
-- **What bars the land:** a settings section that names its meshes (our `MESHES = LAND_?`), most likely. With that gone still no cache in one world; suspects left: the same wish by material, a second streaming section, a minus in the names. First trial: one opening, one stop, a minute (`_evidence/whyland.js` lays such worlds).
-- **It works for the walls:** `roadside_land.kn5` 0.47 to 0.55 GB less, same look near by, no slower.
-- **Streamed whole, far versions go missing past about 1 km.** So only near pieces (Charlie's `world-stream.cjs --reach 800`), and `roads.kn5` left out: with its near pieces streamed the road is missing just after a leap and in the far view.
-- **Likely why (inferred):** the game stretches written distances by the field of view, the streaming does not: between the two nothing is drawn. Buildings first to look at.
-- **The whole game: about 7 GB with both cures as they stand, about 6 with the land coming and going.** Not 5. The whole map with both is laid by one command, never opened.
-- **Leaps:** all stands within 0.2 s; bench stop `jump` (Alpha's).
-- **PSNR does not see thin things missing** (46 dB with the far walls gone). Look at the pair.
-- **Bench fault:** EPERM renaming `state.json` at the end of a visit: the guard puts all back; `--put-back yes` closes it; the visit's memory figures are lost.
-
-# E's carry (L414 near handed on, 2026-12-29)
-- **The map's script keeps only near squares:** T-180 `e-l414-paint` de996f56, `src/export/script/shapes.lua`. The script's part on the card: 4.11 GB before, 1.72 to 2.06 after (1.04 is the game); claimed 12.0, now 3.2 to 4.3. Looks the same, as fast. A written world needs that ONE file (laid ready: `_evidence/shapes.lua`).
-- **What the game gives back (tried):** a mesh a script makes: all of it. **A buffer a script makes: never,** not by cleaning, not by emptying, not when given to a mesh. So: few buffers, used again, `createMesh(..., false, false)`. Emptying a buffer after `createMeshAsync` took it crashed the game.
-- **`loadKN5` keeps the file for good;** dispose gives nothing back.
-- **The patch's own streaming holds** (first opening writes its cache, works from the second): the Well 1.72 > 2.18 > 1.83 > 2.28 GB. That is the way for the files' 5.2 GB. **First: `roadside_land.kn5`, the cut rock walls, 520 MB, the heaviest single thing; his own guess, 05:01.** Not tried: holes after a jump, all files at once, frames.
-- **Owed:** the desktop's visit of three worlds (`_evidence/desktop.js`), never without his word.
-- **Bench `in-assetto`:** the camera now stands still 2.5 s after a stop while memory is read; before, the figure was the next stop's.
-- **To play a track's script without the game:** `test/export_shapes_played.test.js` with `T180_WASMOON=C:/consonance-scratch/lua/node_modules/wasmoon`; skipped without it.
-
-# E's carry (L414 weigh handed on, 2026-12-29)
-- **The map on the card: about 12 GB with the game** (11.8 at least, by parts on L; D 12.7 reckoned). Game alone 1.04. What is only hit: nothing on the card, 4 GB of ordinary memory.
-- **3.0 GB stand in no file:** `shapes.lua` welds 8,755 meshes while loading. Weigh with `kn5-weight --needs 0,300`; it counts them.
-- **A place on the roads needs 1.45 GB at most** of 8.2 drawn, 300 m to spare. Cure: keep only the near part; first the script's squares, then the files' pieces (the patch's streaming, block in `tools/world-ac.cjs`:210). Reckoned after: 4.2 GB.
-- **First trial, not done:** does the game give memory back when a script lets a mesh go? Everything hangs on it.
-- **"Claimed" holds the card's memory a second time.** Read the game's own share, never the whole card.
-- **L cannot open the whole map** (tiny track 6.5 GB of its free memory, then the parts). The places half runs whole, 8 GB free: trials go there. The whole is D's.
-- **Bench:** `in-assetto --least-free 2`; one opening a list, each waiting for room (`_evidence/inside2.sh`). `--documents` with the OneDrive path on L.
-- **Parts are hard links to his map:** never write into their files; take the folders away after.
-- Not run by me: the eight new tests of the two benches.
-
-# E's carry (D989: the pink map, cause and mend, 2026-12-28)
-- **Pictures shared through one kn5 are magenta with the Shaders Patch.** Every file carries its own. T-180 `e-d989-own-pictures` d1de2dff: `world-pictures.cjs --each` mends a written map, `world-make.cjs` writes `--apart`.
-- **A night rule names the day's value too** (`VALUE_n_OFF = ORIGINAL`), or the patch takes nought. The windows', signs' and lamps' rules lack it still; not gone through.
-- **The mended map:** `Z:/consonance/e-d989/t180b_world_own`; 32.4 GB for the game, 24 s to load. Rough frames, one pass: hub 281, hub drive 213.
-- **VISIT STILL OWED**, never without his word: old beside new, looks, effects, Full. Both lists name pink maps; what to change stands in `p-d989-visit-read-E_2026-12-28.md`, "What the owed visit needs now".
-- **Before it:** why the game is not in front and gives 0.00 ms for processor and card; and whether the patch takes settings up live (still never tried).
-- **Bench:** a short list of two parts opens, looks and puts back in 4 minutes. Look at the FIRST picture as it is taken: `apps/lua/t180_visit/out` in the game's folder.
-
-# Before: (D989 minute handed on, 2026-12-28)
-- **Hub branch `e-d989-hub` a1af9bd6:** the opens piece, and pictures the browser decoded sent in bands (`upload.js`). The shared allowance (`room.js`) is OUT; it stands whole in 7a7c474a.
-- **Do not build it again as it was:** first 30 s 85 of 100 kept against 67, but 10 places at 45 s against 18 or more, and for the same work about as many late frames. The first 17 s hold some 5 s of work on the page's thread; only less work, or work off that thread, helps. First look: the single steps of 12 to 28 ms while solartower, nuclear, protos, garden are made; not named yet.
-- **The 50 to 80 ms stop is in the cars' picture sender** (`world.js`:506, "sent"), never the power lines; comes and goes; cause not known. Lead: the page waits for the card's own thread.
-- **The held layers stay:** 2.3 ms held, 2.85 whole, some 0.65 GB.
-- **Bench:** `frame-times --holds yes --holds-screen 2.77 --holds-again 3 --checkouts old,new`, 75 s an opening. "Again" and "empty folder" openings are never compared with each other. Count places beside frames, always.
-- **Runs:** a "check it" piece gets two, one more for a named fault; a timing (`--run --exclusive --timing`) goes by the chair's yes.

@@ -49,7 +49,7 @@ for (const [words, name] of [
 ]) test('find answers "' + words + '"', () => assert.strictEqual(B.rank(B.readCards(), words)[0]?.card.name, name));
 
 test('find says plainly when nothing fits', () => {
-  for (const q of ['write a letter to the keeper', 'draw a chart of lap times', 'install the release']) assert.match(B.find(B.readCards(), q), /^No bench fits/, q);
+  for (const q of ['write a letter to the keeper', 'book a table for dinner', 'install the release']) assert.match(B.find(B.readCards(), q), /^No bench fits/, q);
 });
 test('find still puts the right bench first among a hundred others', () => {
   const verbs = ['copy', 'draw', 'sort', 'pack', 'send', 'count', 'fold', 'trim', 'weigh', 'paint'], things = ['pictures', 'logs', 'letters', 'roads', 'sounds', 'tables', 'tests', 'pages', 'branches', 'rows'];

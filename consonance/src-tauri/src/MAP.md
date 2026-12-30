@@ -428,6 +428,14 @@ the answer to a specific failure, and the comment above the function usually nam
 - `consonance/benches/world/film/acts.js` (D925): `actsOf`, `runActs`: the hub's own camera filmed while something is asked of the world at given seconds.
 - `consonance/benches/world/film/frame.js` (D988): idle shots framed while one hub stays open: each edit of the shot table is a new sheet in seconds.
 - `consonance/benches/world/car-beside-preview/run.js` (D988): the player's own cars as the hub shows them, each beside the preview of the skin it wears; into Paint and out again if asked. `bench.json`: its card, `check.test.js`: which cars it looks at, without a browser.
+- `consonance/benches/world/race-paths/run.js` (L416): two or more of our drivers on one road in the game: the numbers and the last line; with `passes`, every pass. `bench.json`: its card.
+- `consonance/benches/world/race-paths/read.js` (L416): a run's record against the line.
+- `consonance/benches/world/race-paths/compare.js` (L416): how far apart, meetings, the verdict.
+- `consonance/benches/world/race-paths/passes.js` (L416): how one car came by another, by line, by a step aside or given, and whether two lone drivers are level on the straights.
+- `consonance/benches/world/race-paths/passpage.js` (L416): the page of a race's passes, a strip each.
+- `consonance/benches/world/race-paths/sheet.js` (L416): the picture of two paths as a list of shapes.
+- `consonance/benches/world/race-paths/draw.js` (L416): draws such a list, with Windows' own drawing.
+- `consonance/benches/world/race-paths/check.test.js` (L416): its tests, three made-up passes with known causes among them.
 - `consonance/benches/world/there-and-back/run.js` (D914): the hub through a race that a stand-in plays: how long until it is there again, and what it holds on the card meanwhile. `bench.json` its card, `check.test.js` its check.
 - `consonance/benches/world/green-jump/bench.json` (L403): the card: does one plant change in one frame as the camera draws away. `run.js`: the
   flight and its figures, one plant at a time.
