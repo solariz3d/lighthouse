@@ -1,0 +1,72 @@
+## one lap outside the game (real_lap.js)
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+    row 10 to 5200 in 80 s, up to 340 km/h, 3.5 m off at most; gears 1 2 3; the wheels to 8, 8, 8, 8 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -2
+exit 0
+
+## what the reader says of that lap (real_drive.js)
+how far: row 10 to 5199 (5.19 km) in 80 s, up to 340 km/h; 82 km/h at the end; why it ended: no record beside this log
+pedals and gears: gas took, brake took, clutch untried, steer took, gear took; gears driven 1 2 3
+the car: steering model 1 (Classic), final drive nil, stabilizer -2; setup: 22 values the game does not give, the car's own taken
+front left  turned: stood up to 8, told up to 8 degrees; 19 in 20 within 0.2; never far enough behind to say how fast
+front right turned: stood up to 8, told up to 8 degrees; 19 in 20 within 0.2; never far enough behind to say how fast
+rear left   turned: stood up to 8, told up to 8 degrees; 19 in 20 within 0.2; never far enough behind to say how fast
+rear right  turned: stood up to 8, told up to 8 degrees; 19 in 20 within 0.2; never far enough behind to say how fast
+height over the road, mm, the middle and 9 in 10: under 20 km/h no reading; 50 to 150 300 (300 to 300); 150 to 250 300 (300 to 300); over 250 300 (300 to 300)
+the nose for a full stick, rad/s, the car for ANSWER: 140-200 km/h 3.6 for 3.2 (1.10); 200-260 km/h 3.2 for 3.3 (0.97); 260-330 km/h 3.9 for 4.1 (0.95); 330-470 km/h 4.7 for 4.6 (1.02)
+the line: 3.5 m off at most, row 2958, 213 km/h; no swing; no slide over 50 degrees
+
+## the reader on a lap with the rear left wheel held still
+rear left   DID NOT TURN: stood up to 0, told up to 7 degrees; 19 in 20 within 5.0; 0 degrees a second when behind (20 readings): TOO SLOW for the hands
+rear right  turned: stood up to 7, told up to 7 degrees; 19 in 20 within 0.1; never far enough behind to say how fast
+
+## seat: ok 24, red 0, exit 0
+## check: ok 31, red 0, exit 0
+## wheels: ok 11, red 0, exit 0
+## tune: ok 8, red 0, exit 0
+## slot: ok 17, red 0, exit 0
+## rear: ok 13, red 0, exit 0
+
+## the app's and the runner's tests
+t_app: # pass 14 # fail 0 
+t_contact: # pass 16 # fail 0 
+t_end: # pass 6 # fail 0 
+t_frames: # pass 3 # fail 0 
+t_noin: # pass 15 # fail 0 
+t_place: # pass 47 # fail 0 
+t_ready: # pass 5 # fail 0 
+t_rules: # pass 105 # fail 0 
+t_spawn: # pass 10 # fail 0 
+
+## the restore on copies, a stand-in game (restore_try.cjs)
+2026-12-30T17:26:33.762Z queue open until 2026-12-30T17:41:33.703Z
+2026-12-30T17:26:33.813Z E-52-first-drive: begins
+2026-12-30T17:26:43.011Z E-52-first-drive: the priority was not raised: A system error occurred: uv_os_setpriority returned ESRCH (no such process)
+2026-12-30T17:26:43.649Z E-52-first-drive: undefined end undefined; freezes -; his folders the same; 10 s
+2026-12-30T17:26:43.649Z one run was asked for: the queue ends
+ 
+in the game: car placed: true app: true race: true master: true
+gate: {"sessions":["SESSION_0:START"],"playerBox":1,"start":"grid","track":{"root":"Z:\\consonance\\e-d992\\first\\restore_try\\ac\\content\\tracks\\thunderhead_raceway","layout":"no_dogbowls"},"gridPlaces":48,"lines":"scratch"}
+acs.exe exited code 0 at 2026-12-30T17:26:42.991Z after 0.5 s
+apps/lua/e_l286_harness: moved out to removed/app; 3 placed, 0 added by the run, 0 changed, 0 gone
+content/cars/e_d992_whole: moved out to removed/car; 185 placed, 1 added by the run (added.vao), 0 changed, 0 gone
+AC: 1 added by the run moved to after/ac-added (cache/new.bin); 1 of his cache files and 1 of his settings files put back from the snapshot's copy (the run's in after/ac-changed); 0 other of his changed or missing, reported below and not touched
+Documents: 5 changed put back (run's copies in after/changed), 1 missing put back, 0 times reset, 2 added moved to after/added, 2 empty folders the run made removed
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+exit 0
+
+## his real folders, listed before the work and compared after it; nothing was placed in them
+Documents: 2131 files before; equal 2131, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 54289 files before; equal 54289, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+exit 0
