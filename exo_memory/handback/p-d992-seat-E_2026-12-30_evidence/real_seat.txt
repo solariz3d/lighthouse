@@ -1,0 +1,29 @@
+ok  off, an AI car's place: the same as his own script, 111178 calls and values
+ok    and his opponent is at work in it, so the comparison means something
+ok  off, the player's: the same as his own script, 78000 calls and values
+ok  an AI car: our driver loads and drives round the ring
+ok  an AI car: his opponent does nothing in it
+ok  an AI car: the author's steering and turbine run
+ok  an AI car: woken at every step
+ok  an AI car: no push into the player's wheel
+ok  an AI car: the game's automatic gears off, its extra grip off
+ok  an AI car without setup values gets the car's own, and says so
+ok  the first second says that gas, brake, steer and gear took
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 3, the wheels by the author's rods
+    SEAT	car 1	setup: 22 values the game does not give, taken from the car's own file: STEERING_RANGE, ACTIVE_RIGHT_STICK_AXIS, STEER_CONTROLLER_MODEL, CORNER_AFTERBURNER_LEVEL, CORNER_TURBINE_ON_CLUTCH, FFB_SMOOTHING, FFB_GAIN, FFB_FRONT_ANGLE_GAIN, FFB_FRONT_SLIP_GAIN, FFB_REAR_ANGLE_GAIN, FFB_REAR_SLIP_GAIN, FFB_LATERAL_G, FFB_STEER_LIMIT_GAIN, YAW_RATE_POWER, SERVO_POWER, SERVO_DAMPING, SERVO_LIMIT, INVERSION_ASSIST, CORNER_FRONT_GAIN, CORNER_REAR_GAIN, CORNER_CURVE, CORNER_YAW_POWER
+    SEAT | car 1 | the game's AI sits in it, controls free, its automatic gears on, abs 0, tc 0, gear 0, in its pit false
+    SEAT | car 1 | 1.0 s | gas took (told 0.60, the car 0.60, the game's own 0.35) | brake took (told 0.00, the car 0.00, the game's own 0.10) | clutch untried (told 1.00, the car 1.00, the game's own 0.90) | steer took (told -0.01, the car's wheel -2 degrees, the game's own 0.60) | gear took (asked 1, in 1, after 0.15 s; 1 taken, the game wished another 1 times) | 28 km/h, 1395 rpm, controls locked 0 steps, automatic gears put off 0 times
+    SEAT | car 1 | 10.0 s | gas took (told 0.23, the car 0.22, the game's own 0.35) | brake took (told 0.00, the car 0.00, the game's own 0.10) | clutch untried (told 1.00, the car 1.00, the game's own 0.90) | steer took (told -0.03, the car's wheel -6 degrees, the game's own 0.60) | gear took (asked 1, in 1, after 0.15 s; 1 taken, the game wished another 1 times) | 89 km/h, 4498 rpm, controls locked 0 steps, automatic gears put off 0 times
+ok  a wrong setup value is named and not used
+ok  a car deaf to gas is called so
+ok  a car deaf to brake is called so
+ok  a car deaf to steer is called so
+ok  a car deaf to gear is called so
+ok  his pad and his menu do nothing to it
+ok  with his menu open the corner pedal still opens the turbine
+ok  the wheels are told once a step, with the four values
+ok  a rod that uses the steer does not roll the car
+ok  and the log goes by what the car was given
+ok  two of ours: each has its own driver and its own place
+ok  and each names itself in the log
+ok  the player's own car is left to him
