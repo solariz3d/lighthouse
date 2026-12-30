@@ -189,6 +189,10 @@ not start, or takes over 20 s, the guard refuses the push, and only a push, with
 it:** run it again; if it is refused again, the refusal names what does not run. The guard is in place on a machine only after
 `dev\shell\install.ps1 -Only push-gate.js,delete-gate.js,precompact.js` has been run there; a launch does not bring it in.
 
+**A command on any line (D991).** Until 2026-12-30 the guard let a push or a recursive delete go by unseen, with no row, when it stood on a second
+line: on its way from Windows to Bash a pair of backslashes in the guard became one. Now both gates see a command after any line break, and one whose words are
+parted by a continued line (Bash's `\`, PowerShell's backtick). Not seen still: a command after a single `&` (`a & git push`).
+
 **To turn it off:** remove the `push-gate.js` entry from `%USERPROFILE%\.claude\settings.json` (under `hooks` → `PreToolUse`).
 
 ## 6. The delete gate — junctions before a recursive delete

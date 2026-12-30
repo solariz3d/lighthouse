@@ -66,14 +66,24 @@ function words(seg) { return (String(seg).match(/(?:"[^"]*"|'[^']*'|[^\s"'])+/g)
 /** A path as written in the command, made one this process can open: environment variables, ~, and Git Bash's MSYS form (nativePath, expandEnv below). */
 function toPath(p) { return nativePath(expandEnv(p).replace(/^~(?=$|[\\/])/, os.homedir())); }
 /**
+ * Does this line go on in the next one? Bash: an odd number of backslashes at its very end; PowerShell: of backticks, a CR after them or not. Not when a comment
+ * stands in it, which ends with its line. Each shell by its own sign only: `cd C:\x\` ends a PowerShell line, and a Bash one may end with a closing backtick.
+ */
+function continues(line, tool) {
+  const end = (tool === 'PowerShell' ? /(`+)\r?$/ : /(\\+)$/).exec(line);
+  return !!end && end[1].length % 2 === 1 && !/(?:^|\s)#/.test(line.replace(/"[^"]*"|'[^']*'/g, '_'));
+}
+/**
  * The command with heredoc and here-string BODIES taken out (A's F3: `cat > f.sh <<'EOF' … rm -rf … EOF` is a script being written, not a delete). Bash `<<WORD`,
  * `<<'WORD'`, `<<-WORD` (the body ends at a line that is the word, leading tabs allowed for <<-); PowerShell `@'` / `@"` at a line's end (the body ends at a line
  * starting '@ / "@, whose rest is a command again). The same function as push-gate.js.
+ * Lines end at LF, CR LF or a lone CR (PowerShell runs what follows one), and a continued line is joined to the next.
  */
-function stripHeredocs(command) {
-  const lines = String(command || '').split('\n'), out = [];
+function stripHeredocs(command, tool) {
+  const lines = String(command || '').split(/\r(?!\n)|\n/), out = [];
   for (let i = 0; i < lines.length;) {
-    const l = lines[i++]; out.push(l);
+    let l = lines[i++]; while (i < lines.length && continues(l, tool)) l = l.replace(/.\r?$/, tool === 'PowerShell' ? ' ' : '') + lines[i++];
+    out.push(l);
     for (const m of l.matchAll(/<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) { while (i < lines.length && (m[1] ? lines[i].replace(/^\t+/, '') : lines[i]).replace(/\r$/, '') !== m[3]) i++; i++; }
     const ps = /@(['"])\s*$/.exec(l);
     if (ps) { while (i < lines.length && !lines[i].startsWith(ps[1] + '@')) i++; if (i < lines.length) out.push(lines[i++].slice(2)); }
@@ -85,9 +95,9 @@ function stripHeredocs(command) {
  * seat deletes, and `build` is the cd's, not the session's). A `cd` / `pushd` / `Set-Location` / `sl` / `chdir` moves the segments after it. Split on && || ; |
  * and newlines, inside quotes too: unlike push-gate.js, which leaves a quoted one alone. Here that can only show the gate more deletes, never fewer.
  */
-function segments(command, cwd) {
+function segments(command, cwd, tool) {
   const out = []; let dir = path.resolve(cwd || process.cwd());
-  for (const seg of stripHeredocs(command).split(/&&|\|\||[;|\n]/)) {
+  for (const seg of stripHeredocs(command, tool).split(/&&|\|\||[;|\n]/)) {
     const w = words(seg.trim()); if (!w.length) continue;
     const lead = w[0].toLowerCase();
     if (['cd', 'pushd', 'set-location', 'sl', 'chdir'].includes(lead)) {
@@ -102,9 +112,9 @@ function segments(command, cwd) {
 }
 const TWO_WORD = /^--(?:git-dir|work-tree|namespace|super-prefix|config-env|attr-source)$/;   // options of git itself whose value is the next word, as in push-gate.js
 /** The trees a command deletes recursively: [{ how, target, base }]. `base` is the directory a relative target is read from: the segment's cd, then `git -C`. */
-function deleteTargets(command, cwd) {
+function deleteTargets(command, cwd, tool) {
   const out = [];
-  for (const s of segments(command, cwd)) {
+  for (const s of segments(command, cwd, tool)) {
     const w = s.words, lead = w[0].toLowerCase();
     // git [-C dir] worktree remove [-f|--force] <path>
     if (lead === 'git') {
@@ -209,7 +219,7 @@ const expandEnv = (p) => String(p).replace(/\$env:([A-Za-z_][A-Za-z0-9_]*)|\$\{(
 function holdCheckFn() { try { return require('../tools/scratch.js').holdOf; } catch (_) { return null; } }
 /** opts.holdCap, opts.walkMax: the two walks' entry limits (default WALK_MAX); a test passes a small one to reach the limit. */
 function decide(command, cwd, opts = {}) {
-  const targets = deleteTargets(command, cwd);
+  const targets = deleteTargets(command, cwd, opts.tool);
   if (!targets.length) return { decision: 'not-a-delete' };
   const t0 = Date.now(), hits = [], checked = [], holds = [], holdOf = holdCheckFn();
   for (const t of targets) {
@@ -247,7 +257,7 @@ function boxCheck(payload, command, cwd, seat) {
   try { const b = require('./box-shapes.js'), shapes = b.boxShapes(command, cwd); return shapes.length ? { shapes, reason: b.reasonOf(shapes) } : null; } catch (e) { return { error: String(e && e.message || e).slice(0, 120) }; }
 }
 /** After an error: does the command delete a tree at all? Asked with a folder that is always there, since the call's own may be what failed. */
-const mayDelete = (command) => { try { return deleteTargets(command, os.tmpdir()).length > 0; } catch (_) { return true; } };
+const mayDelete = (command, tool) => { try { return deleteTargets(command, os.tmpdir(), tool).length > 0; } catch (_) { return true; } };
 function emitDeny(reason) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } }), () => process.exit(0));
   setTimeout(() => process.exit(0), 1000).unref();
@@ -258,7 +268,7 @@ function main() {
   const command = payload.tool_input && payload.tool_input.command;
   if (typeof command !== 'string' || !/\b(?:rm|worktree|remove-item|ri|del|erase|rd|rmdir)\b/i.test(command)) return process.exit(0);
   const dir = dataDir(), seat = (process.env.CONSONANCE_PANE || '').trim() || null;
-  let d; try { d = decide(command, payload.cwd || process.cwd()); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); if (!mayDelete(command)) return process.exit(0); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf(msg)); }
+  let d; try { d = decide(command, payload.cwd || process.cwd(), { tool: payload.tool_name }); } catch (e) { const msg = String(e && e.message || e).slice(0, 120); if (!mayDelete(command, payload.tool_name)) return process.exit(0); record(dir, { seat, decision: 'deny-error', error: msg }); return emitDeny(errorReasonOf(msg)); }
   const box = d.decision.startsWith('deny') ? null : boxCheck(payload, command, payload.cwd || process.cwd(), seat);
   if (box) record(dir, { seat, session: payload.session_id || null, cwd: payload.cwd || null, decision: box.reason ? 'deny-box' : 'box-error', ...(box.reason ? { shapes: box.shapes.slice(0, 20) } : { error: box.error }) });
   if (box && box.reason) return emitDeny(box.reason);
