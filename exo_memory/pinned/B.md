@@ -1,4 +1,4 @@
-# B's carry (2026-12-29, on D). Kept under 4,000 bytes: the start hook cuts the rest. Everything older: `git show 9b2fcb088:exo_memory/pinned/B.md`
+# B's carry (2026-12-30, on L). Kept under 4,000 bytes: the start hook cuts the rest. Everything older: `git show 9b2fcb088:exo_memory/pinned/B.md`
 
 **How to work here (standing).**
 - Newest carry is on my record branch, not on main: `git log --all -3 -- exo_memory/pinned/B.md`.
@@ -13,16 +13,15 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: the places are late because shaders are built again (12 MB held). Inside with Graphite off is safe but keeps none on disk: find why, and it is the whole cure. A check-it piece has 2 runs; a `--timing` is free.
 
+**L416 choose (ASSETTO): `handback/p-l416-choose-B_2026-12-30.md`.** t180-ai-driver `b-l416-choose`, `driver/race/`. To turn: `SET` at the top of `t180_choose.lua`: `PLACE`, `hard`, `EDGE`. Tune with `duel.js --starts 40` or more, never on two; a repeat half a metre on is the measure. Open: asking for the other's answer does little.
+
 **L415 walls (ASSETTO): `handback/p-l415-walls-B_2026-12-29.md`.** To turn: `LEAN` in `worldwrite.js`. Next: the loose stones once each with a list.
 
 **L414 stored (HUB, ASSETTO): see `handback/p-l414-stored-B_2026-12-29.md`.**
-- To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`.
-- Open: this file in the game; a save through the real program.
+- To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`. Open: this file in the game; a save through the real program.
 
-**D989 write (ASSETTO): see `handback/p-d989-write-B_2026-12-28.md`.** The map in `Z:/consonance/b-d989/map/t180b_world_look`. One part again: `part.sh`; all checks: `checks.sh`, 7 min.
-- To turn: `ROAD` in `worldwrite.js`, `SUNK` in `worldland.js`, `BESIDE` in `worldjoins.js`, `STEP` in `look/worn.js`. The figures ask on the road only: look at pictures of what lies beside it.
-
-**D988:** `p-d988-smallmap-B`, `p-d988-intro-B`.
+**D989 write (ASSETTO): see `handback/p-d989-write-B_2026-12-28.md`.** The map in `Z:/consonance/b-d989/map/t180b_world_look`.
+- To turn: `ROAD` in `worldwrite.js`, `SUNK` in `worldland.js`, `BESIDE` in `worldjoins.js`, `STEP` in `look/worn.js`.
 
 **L412 hit:** `handback/p-l412-hit-B_2026-12-28.md`; to turn: `BOUNDS` in `src/export/worldthin.js`, `standing` in `worldhit.js`.
 
