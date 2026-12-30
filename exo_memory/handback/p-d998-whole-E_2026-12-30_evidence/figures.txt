@@ -1,0 +1,148 @@
+D998 whole, E: figures. Cars built from 79d8782.
+== t80o
+share 1: 111.35 s; jumps: lip row 5322 asked at 346 km/h at the least, 378 at share 1; the jump takes 331, with the jacks held longer 259
+at 0.8: 136.46 s; the road itself looked at, none found under 1 rows; it throws the car and hits it, so that less is asked after it: row 1826, 11 g; row 2227, 19 g
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+ok  the jacks are held for the speed it leaves the lip at row 5322 with
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 335 km/h, down by row 5504, over to the hands by row 5544
+    AIR|row 5322|let go 0.055 s before the lip, held 0.53 of 0.53 s, 336 km/h, it reaches, planned for 339 km/h
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|335 km/h at the lip|hold 0.53|down|1.0 m past the edge after 1.98 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 0.4 m, nose -3.0
+    the log: 832 lines, 1560 rows
+    row 10 to 9939 in 146 s, up to 425 km/h, 2.1 m off at most; gears 1 2 3 4; the wheels to 14, 14, 14, 14 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+ROUND: 9629 rows at 0.80; worst 2.2 m off at row 4451
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== t82o
+share 1: 110.54 s; jumps: lip row 5322 asked at 346 km/h at the least, 379 at share 1; the jump takes 331, with the jacks held longer 259
+at 0.82: 132.64 s; the road itself looked at, none found under 1 rows; it throws the car and hits it, so that less is asked after it: row 1823, 12 g; row 2227, 20 g
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 5322: run-up, air, landing, and the hands and feet have it again
+ok  the jacks are held for the speed it leaves the lip at row 5322 with
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 5322 with 335 km/h, down by row 5506, over to the hands by row 5542
+    AIR|row 5322|let go 0.056 s before the lip, held 0.53 of 0.53 s, 336 km/h, it reaches, planned for 340 km/h
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|335 km/h at the lip|hold 0.53|down|0.9 m past the edge after 1.98 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 0.4 m, nose -2.9
+    the log: 833 lines, 1562 rows
+    row 10 to 9939 in 142 s, up to 433 km/h, 2.3 m off at most; gears 1 2 3 4; the wheels to 17, 17, 17, 17 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+ROUND: 9629 rows at 0.82; worst 2.3 m off at row 4451
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== c80p
+share 1: 277.46 s; jumps: none
+at 0.8: 346.29 s; the road itself looked at; it throws the car and hits it, so that less is asked after it: nowhere
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the log: 828 lines, 1502 rows
+    row 10 to 36637 in 356 s, up to 438 km/h, 2.6 m off at most; gears 1 2 3 4 5; the wheels to 16, 16, 16, 16 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29790
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 277 files before; equal 277, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+1993 files and folders, counted here by sum and time; different after: 0 
+== s60
+share 1: 174.63 s; jumps: lip row 17967 asked at 249 km/h at the least, 480 at share 1; the jump takes 238, with the jacks held longer 194
+at 0.6: 291.04 s; the road itself looked at; it throws the car and hits it, so that less is asked after it: row 2763, 13 g
+ok  the built car loads as an AI car, its own rods in it
+ok  its driver presses to the end row without a fault
+ok  it stays by its line
+ok  wheel 0 is turned by its own rod
+ok  wheel 1 is turned by its own rod
+ok  wheel 2 is turned by its own rod
+ok  wheel 3 is turned by its own rod
+ok  gas, brake and more than two gears are asked for
+ok  the first second says that gas, brake, steer and gear took
+ok  over the lip at row 17967: run-up, air, landing, and the hands and feet have it again
+ok  the jacks are held for the speed it leaves the lip at row 17967 with
+ok  the row goes on, never back, and over the end of the line into its beginning
+ok  the log lasts to the end of the drive
+    the lip at row 17967 with 285 km/h, down by row 18100, over to the hands by row 18138
+    AIR|row 17967|let go 0.056 s before the lip, held 0.44 of 0.43 s, 286 km/h, it reaches, planned for 288 km/h
+    JMP|row 17967|came|gap 131.1 drop -3.6 ramp 8.5 slope -4.6|286 km/h at the lip|hold 0.44|down|0.9 m past the edge after 1.71 s|nose -0.1 against the slope|0.2 m/s into it|override 0.00 s|foreseen from the lip 0.5 m, nose -9.2
+    the log: 805 lines, 1512 rows
+    row 10 to 22057 in 300 s, up to 329 km/h, 4.3 m off at most; gears 1 2 3; the wheels to 12, 12, 12, 12 degrees
+    T-180 real: t180_real drives car 1 in an AI car's place, wheel range 2, steering model 1, the wheels by their own rods
+    T-180 real: 1 s after the lights: steering model 1, final drive nil, stabilizer -3
+ROUND: 21747 rows at 0.60; worst 2.3 m off at row 7301
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 281 files before; equal 281, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+1997 files and folders, counted here by sum and time; different after: 0 
+== nine candidates, the road as it is and rougher (r = seed), k = parts of the lap. The k8 runs of t85o, t87o and t90o before the tool's mend are the files named hands.txt
+tried/c80/hands.txt: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29790 edge 2.1 m at row 14091 
+tried/c80/hands_k8.txt: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29789 edge 2.1 m at row 29808 
+tried/c80p/hands.txt: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29790 edge 2.1 m at row 29808 
+tried/c80p/hands_k8.txt: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29790 edge 2.1 m at row 29808 
+tried/c80p/hands_k8_r3.txt: ROUND: 36327 rows at 0.80; worst 2.3 m off at row 29799 edge 2.3 m at row 29808 
+tried/c80p/hands_k8_r7.txt: ROUND: 36327 rows at 0.80; worst 2.4 m off at row 29795 edge 2.2 m at row 29808 
+tried/c85p/hands.txt: ROUND: 36327 rows at 0.85; worst 2.6 m off at row 29798 edge 1.9 m at row 29809 
+tried/c85p/hands_k8.txt: ROUND: 36327 rows at 0.85; worst 2.6 m off at row 29798 edge 1.9 m at row 29808 
+tried/c85p/hands_k8_r11.txt: ROUND: 36327 rows at 0.85; worst 2.6 m off at row 29798 edge 2.0 m at row 29808 
+tried/c85p/hands_k8_r3.txt: ROUND: 36327 rows at 0.85; worst 2.8 m off at row 29782 edge 1.7 m at row 29813 
+tried/c85p/hands_k8_r7.txt: NOT ROUND: 36327 rows at 0.85; worst 4.6 m off at row 10159 edge 2.0 m at row 29808 LEAVES at row 10210 
+tried/s60/hands.txt: ROUND: 21747 rows at 0.60; worst 2.3 m off at row 7302 edge 1.6 m at row 7282 
+tried/s60/hands_k8.txt: ROUND: 21747 rows at 0.60; worst 2.3 m off at row 7301 edge 1.6 m at row 7282 
+tried/s60/hands_k8_r11.txt: ROUND: 21747 rows at 0.60; worst 2.3 m off at row 7302 edge 1.5 m at row 7282 
+tried/s60/hands_k8_r3.txt: ROUND: 21747 rows at 0.60; worst 2.5 m off at row 7301 edge 1.4 m at row 7282 
+tried/s60/hands_k8_r7.txt: ROUND: 21747 rows at 0.60; worst 2.3 m off at row 7308 edge 1.6 m at row 7282 
+tried/t80o/hands.txt: ROUND: 9629 rows at 0.80; worst 2.2 m off at row 4448 edge 1.8 m at row 1248 
+tried/t80o/hands_k8.txt: ROUND: 9629 rows at 0.80; worst 2.2 m off at row 4451 edge 2.2 m at row 4320 
+tried/t80o/hands_k8_r11.txt: ROUND: 9629 rows at 0.80; worst 1.9 m off at row 4451 edge 2.3 m at row 2300 
+tried/t80o/hands_k8_r3.txt: ROUND: 9629 rows at 0.80; worst 2.2 m off at row 4449 edge 2.0 m at row 4318 
+tried/t80o/hands_k8_r7.txt: ROUND: 9629 rows at 0.80; worst 1.7 m off at row 4461 edge 2.3 m at row 4321 
+tried/t82o/hands_k8.txt: ROUND: 9629 rows at 0.82; worst 2.3 m off at row 4451 edge 1.3 m at row 2307 
+tried/t82o/hands_k8_r11.txt: ROUND: 9629 rows at 0.82; worst 2.2 m off at row 4449 edge 1.8 m at row 2293 
+tried/t82o/hands_k8_r3.txt: NOT ROUND: 9629 rows at 0.82; worst 32.3 m off at row 5217 edge -25.1 m at row 5217 LEAVES at row 5218 
+tried/t82o/hands_k8_r7.txt: NOT ROUND: 9629 rows at 0.82; worst 4.2 m off at row 2320 edge -0.8 m at row 2307 
+tried/t85o/hands.txt: NOT ROUND: 9629 rows at 0.85; worst 17.5 m off at row 3868 edge -11.5 m at row 3847 
+tried/t85o/hands_k6.txt: NOT ROUND: 9629 rows at 0.85; worst 4.6 m off at row 2329 edge -0.9 m at row 2317 
+tried/t85o/hands_k7.txt: NOT ROUND: 9629 rows at 0.85; worst 5.2 m off at row 8374 edge -1.9 m at row 8367 LEAVES at row 8454 
+tried/t85o/hands_k7_r3.txt: NOT ROUND: 9629 rows at 0.85; worst 40.0 m off at row 6545 edge -31.3 m at row 8507 LEAVES at row 8508 LEAVES at row 3245 LEAVES at row 6546 
+tried/t85o/hands_k7_r7.txt: NOT ROUND: 9629 rows at 0.85; worst 39.6 m off at row 8512 edge -36.2 m at row 6393 LEAVES at row 8513 LEAVES at row 3303 LEAVES at row 6394 
+tried/t85o/hands_k8.txt: NOT ROUND: 9629 rows at 0.85; worst 4.6 m off at row 2328 edge -1.0 m at row 2317 
+tried/t85o/hands_k8_r11.txt: NOT ROUND: 9629 rows at 0.85; worst 39.4 m off at row 8852 edge -35.7 m at row 4303 LEAVES at row 3202 LEAVES at row 5907 LEAVES at row 6529 LEAVES at row 8853 LEAVES at row 4305 
+tried/t85o/hands_k8_r3.txt: NOT ROUND: 9629 rows at 0.85; worst 39.9 m off at row 6445 edge -36.4 m at row 6445 LEAVES at row 6446 LEAVES at row 3903 
+tried/t85o/hands_k8_r7.txt: NOT ROUND: 9629 rows at 0.85; worst 35.4 m off at row 3252 edge -25.1 m at row 3252 LEAVES at row 3254 
+tried/t87o/hands.txt: NOT ROUND: 9629 rows at 0.87; worst 39.7 m off at row 3845 edge -35.1 m at row 3845 LEAVES at row 6526 LEAVES at row 3847 
+tried/t87o/hands_k7.txt: NOT ROUND: 9629 rows at 0.87; worst 39.5 m off at row 3846 edge -35.1 m at row 3846 LEAVES at row 8419 LEAVES at row 6526 LEAVES at row 3848 
+tried/t87o/hands_k8.txt: NOT ROUND: 9629 rows at 0.87; worst 39.5 m off at row 3860 edge -32.8 m at row 3860 LEAVES at row 3862 LEAVES at row 6526 
+tried/t90o/hands.txt: NOT ROUND: 9629 rows at 0.90; worst 39.8 m off at row 5796 edge -36.4 m at row 5796 LEAVES at row 3818 LEAVES at row 8461 LEAVES at row 6387 LEAVES at row 5797 LEAVES at row 3338 
+tried/t90o/hands_k7.txt: NOT ROUND: 9629 rows at 0.90; worst 39.9 m off at row 8515 edge -36.6 m at row 7324 LEAVES at row 3196 LEAVES at row 5970 LEAVES at row 7325 LEAVES at row 8516 
