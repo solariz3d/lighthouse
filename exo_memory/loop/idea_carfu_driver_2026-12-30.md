@@ -20,3 +20,8 @@ HIS, 12-03 04:58, the same idea's first word: "carfu is a term in the community,
 - **Off unless chosen.** The ordinary field keeps to: no touching at a lip, nobody put off the road. Among people on a server it is not ours to put in.
 - **It needs first:** cars that hold beside each other without fear; the fair engine or the real car; and a touch that does in the game what it does in the head: how much a tap turns a car at 440 km/h at a lip is not measured. That is the first small test: two of ours, one touch.
 - **Wrong if** it feels like being rammed, or if the same trick comes at the same corner every lap, or if it loses races to land hits.
+
+## The measure, clean to dirty
+HIS, 05:59: "yeah we could put the carfu measure from like, clean, to dirty, but idk what the middle words would be"
+- Put to him (mine): **Clean** (leaves room, no touching) · **Rubbin'** (side by side touches, holds its ground; from his "rubbing is racing") · **Rough** (leans on you, closes the door) · **Dirty** (the tap before a jump, off the turn). His to choose.
+- So the ordinary race is Rubbin'; carfu proper begins at Rough. Even Dirty keeps the page's rule: subtle, and never at its own race's cost.
