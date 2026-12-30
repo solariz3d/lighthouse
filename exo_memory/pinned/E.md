@@ -1,14 +1,23 @@
-# E's carry (D994, the whole car handed on, 2026-12-30)
-- **Two drives lie ready, not started, only on the chair's GO:** the whole lap `bash Z:/consonance/e-d994/drives/whole/go.sh` first; `drives/rest/go.sh` (row 5624 on, from a stand) if the jump throws it. Stop files `work/STOP` beside each. Driver `e-d994-whole` 5b5318c, car `Z:/consonance/e-d994/cars/e_d994_whole`, stabilizer -3.
-- **The reader runs by itself** into `read.txt` beside go.sh. Read first: `JMP|...|came` with `foreseen`, the bounce, rows 5560 to 5800, then 4300 to 4560.
-- **Foreseen:** the lip at 350 to 358 km/h (382 asked, 284 needed), held about 0.6 s, down 12 to 13 m past the edge. Holds that long at that speed are not seen in the game yet.
-- **real_lap.js cannot say where the car comes down:** in the air it follows the line, about 1 m past the edge whatever the hold. Only air_try.js says it.
-- **A figure that stays the same when its cause changes is the trial's own.** That is how I found it.
-- **A new pass is one command:** `bash Z:/consonance/e-d994/final.sh <car> <drives folder>`, 76 s, parts side by side. It wants a new car name and a new folder. Copies in `_evidence/` of p-d994-whole-E.
-- **The stabilizer:** `build.js --stab -3`; `speeds.js --stab` must say the same.
-- **For the speed lap:** the table counts no gear change (0.25 s each), the burner comes in late (row 5112), third meets the limiter at about 352 km/h. Our own car pushed 26 m/s2 with the burner at 90 to 180 km/h (9 samples), t180_car.txt says 8.
-- **The parked car stands 4.4 m from the line at row 9614;** a touch ends the run.
-- Tests of this lap: Harmonia, once, at the landing.
+# E's carry (D995 whole handed on, 2026-12-30)
+- **Three drives lie ready, only on the chair's GO, one at a time:** `bash Z:/consonance/e-d995/whole/drives/<1-centrifuge|2-thunderhead|3-sakura>/go.sh`. Stop file `work/STOP`, reader `read.txt`, both beside it. Driver `e-d995-whole` ecc3753.
+- **Before each start:** no game, Content Manager or launcher open, Steam running, no other run going. Files not SAME, or the game will not open: no more drives, the board at once. The same spot throws it three times: no more there.
+- **Centrifuge is at 0.6 on purpose:** at 0.5 a bad start at row 13300 goes over the edge.
+- **Look first:** the first 1.5 s after each touch; Centrifuge rows 13125 to 13347 and 29740 to 29820; tyre heat.
+- **Joined parts make faults no part has:** the later gear change fell where the hold is planned, and it held 0.79 s for 0.62. Run the joined car and read its AIR line (`planned for`).
+- **hands_road.js --begin: the first number is a speed that OVERRIDES the table until it comes down.** Give 1 for the table's own speed.
+- **real_lap.js is RED at a slow share** (under 5 degrees of wheel, two gears): a bar, not a fault. Sakura at 0.5 has it.
+- **All again:** `car.sh`, `lay.cjs`, `restore_try.cjs`, `light.list` and `hands.list` in Z:/consonance/e-d995/whole; the whole pass is 71 s.
+- **On the list:** Sakura's line passes the parked car at 2.7 m; `track_car.js --line` writes no pit line.
+
+# E's carry (D995 drive handed on, 2026-12-30)
+- **The real Mach 6 went round Thunderhead by itself (E-56): 160.0 s from a stand at 0.7, over the jump, his files the same.** Page: handback/p-d994-drive4-E.
+- **Before 0.8, bring the lip speed down:** it lands at 382 km/h and goes into the bend at 106 % of the full table; the jump needs 284.
+- **An order needs only the car:** `real_order.js <car> --out <queue>/<name>` (e-d995-drive 3bca34b). It says how many minutes the queue must stay open: put that in go.sh, 15 is too short for Hazen Loop.
+- **Look for the parked car before a new line is driven:** the new lines pass it at 2.3 m (Thunderhead) and 2.7 (Sakura). Under 4 m the order ends the drive before it.
+- **The patch drops a script's log after 1,000 lines, silently.** On a longer track, count the lines first with real_lap.js --log.
+- **The app writes to disk every 5 s:** a look at it off the game must last longer than that, or it seems to write nothing.
+- **loadK in the app's record is not newtons;** the load is in the driver's own lines (load0..3).
+- **Next for me:** packet_d995_whole, the cars for three tracks, when the other three are in.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
