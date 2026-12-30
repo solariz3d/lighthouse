@@ -1,7 +1,8 @@
 # Plan: the real Mach 6 driven by us, one long day while he sleeps (librarian, D, 2026-12-30 12:1x)
 
 HIS, 12:10: "going to bed soon, can we plan for a long days work while i sleep? Do you think we can make the real model work as good as the fake one?"
-HIS GO: not yet given for this plan. D993 (the third drive) is open already and goes on.
+HIS GO, 12:13: "lets keep doing the real car, it will be the main and only objective of the day. I believe in you guys, good luck, and have fun."
+The go covers every drive of the day; he was told at 12:11 that Assetto opens and closes while he sleeps. D993 (the third drive) is open already and goes on.
 
 **The inquiry:** our driver takes the real Mach 6, as an AI car, round Thunderhead (no dogbowls) as well as the parked driver takes the made-up one. Parked: 97.4 s alone, four cars in a race. His lap in the real one: 101.2 s.
 
