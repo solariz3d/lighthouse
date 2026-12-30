@@ -9,6 +9,7 @@ Our race driver landed (L416): up to four cars from the grid, seeing each other,
 3. **The private page** `l-to-d-private-2026-12-30`, four archives and their sums: the commands and what each holds are in `handback/p-l416-landing-R_2026-12-30.md` §1, 2. His 27 files of tonight's lap (101.218 s, Classic, not his best by his word) are in `lib-s125/his_1230`, in the readers' archive.
 4. **The second "Mach 6" in his Content Manager is ours** (HIS, 04:4x: "for some reason it duplicated the whole car"). `content/cars/o_d987_t180_jump/ui/ui_car.json`: on L its name is now "ZZ AI test car (not for driving)". Do the same on D if the car is there; keep the old file. It stays while the Hazen Loop replay needs it; ask him once whether it may go.
 5. Anything that opens the game: tell him first.
+6. **Python, his word (01:23 and 06:46): a plain `python` must work in every seat.** Look: `python --version` in Git Bash and in PowerShell. If it says "Python was not found", the Store's shortcut is in front: remove `python.exe` and `python3.exe` (0 bytes each) from `%LOCALAPPDATA%\Microsoft\WindowsApps`, install 3.12 with winget (`Python.Python.3.12`) if there is none, and copy its `python.exe` to `python3.exe` beside it. Done on L 06:4x.
 
 ## Next, at his GO (05:39: "we need to try make the newer better one")
 Rung to the chair at 06:4x; the first pieces may start on L in the last hour. **Where it stands at the close is added here before L goes off.**
