@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D991 `slot`** (`handback/p-d991-slot-C_2026-12-30.md`, parts six, seven), ASSETTO, driver repository `c-d991-slot` 3d960d3 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d991-rec`), all else `Z:/consonance/c-d991`: `driver/slot/`. In an AI car's place all four wheels turn: front by the steer, each rear one by its toe item while `ctrl_4ws.ini` holds 0.1 degree, 40 degrees. Right round: a torque on the hub, never on the swivel body. A run needs Steam open, the launcher shut. NEXT: `run5/go.sh`, on the chair's word.
+**Newest: D992 `wheels`** (`handback/p-d992-wheels-C_2026-12-30.md`), ASSETTO, driver repository `c-d992-wheels` 24176a5 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d992-rec`): `driver/real/wheels_car.js`, `t180_wheels.lua`: four wheels of the real car as an AI car, to 40 degrees. Not in the game yet: read the `WHEELS` lines of the first drive, the front first. NEXT: Echo joins.
+
+**Before it: D991 `slot`** (`handback/p-d991-slot-C_2026-12-30.md`, parts six, seven): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run. Steam open first.
 
 **Before it: L417 `feet`** (`handback/p-l417-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-real` 0d221fb in `C:/consonance-scratch/c-l416`, records `c-l405-rec` (branch `c-l417-rec`): `driver/real/t180_feet.lua`, bench `feet_bench.js` (two seconds, needs his recording and the car's data folder, both in the archives of `l-to-d-private-2026-12-30`). Tried against his lap, never in the game. Settings at the top of the file. NEXT: the first drive, on D, at a share of 0.7.
 
