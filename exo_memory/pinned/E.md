@@ -1,11 +1,10 @@
-# E's carry (D997 whole handed on, 2026-12-30)
-- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d997/whole/drives/<1-thunderhead|2-centrifuge|3-centrifuge-way|4-three-laps>/go.sh`. Look in each `work/` first whether one was started. 3 only if 2 went round, 4 only if 1 did. Driver `e-d997-whole` 7d4bd6f.
-- **Read then:** 1 beside today's override drive `Z:/consonance/e-d996/whole/drives/2-thunderhead-override/runs/E-64-...` with `real_beside.js`; 3 beside 2 (two lines: rows are laid on the first one's).
-- **Look first:** Thunderhead rows 2228 to 2290 (hump, not mended), 4340 to 4440 (roof, the trial is blind there), 3546 to 3710; Centrifuge 29780 to 29850.
-- **Today's drives (page p-d996-drives-E):** 150.009 plain, 146.578 with the override, Centrifuge 451.740, flying 147.503. Two flying laps 0.013 s apart: one drive tells a tenth.
-- **0.85 on Thunderhead falls** at rows 3650 to 3960 on every trial road. That bend is the gate to any higher share.
-- **When a part learns from something new, look at what each trial feeds it:** mine laid 12 kN on the wheels everywhere, and the car went 31 m off for it.
-- **All again:** `car.sh`, `lay.cjs`, `last.list`, `hands.list` in Z:/consonance/e-d997/whole; the last pass is two minutes.
+# E's carry (D998 whole handed on, 2026-12-30)
+- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d998/whole/drives/<1-thunderhead|2-thunderhead-082|3-centrifuge-way|4-sakura>/go.sh`. Look in each `work/` first whether one was started. 2 only if 1 went round. Driver `e-d998-whole` 79d8782.
+- **Read then:** 1 beside `Z:/consonance/e-d997/whole/drives/1-thunderhead/runs/E-67-...`, 3 beside `.../3-centrifuge-way/runs/E-69-...`, with `real_beside.js`; touches with `touch.cjs`, laps at one place with `roof.cjs`, trial beside game with `places.cjs` (all in the p-d997-drives-E evidence).
+- **Look first:** Thunderhead 2227 to 2320 (what stops 0.85), 4330 to 4440 (roof); Centrifuge 1467 and 13502 (blows not explained; do the touches go with 15 g?); Sakura 7282 and the jump at 17967.
+- **D997's drives:** 139.508, 394.656, 346.972, flying 136.754. The game came 3 s over the table on Thunderhead, 12 on the new way.
+- **A trial cut in parts throws a car set down in a bend.** `hands_lap.js` now begins each part where the road is quiet; `--parts 7` or 6 is the quick check of a fall.
+- **All again:** `car.sh`, `one.sh <car> <seed> [parts]`, `lay.cjs`, `last.list` in Z:/consonance/e-d998/whole; the last pass is 100 s.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
