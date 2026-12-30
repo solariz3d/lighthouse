@@ -1,0 +1,44 @@
+{
+ "parts": [
+  {
+   "name": "today",
+   "track": "G:/t180-land-trial/t180b_land_a",
+   "stops": "stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "tour-limit": 460,
+   "title": "today"
+  },
+  {
+   "name": "ours",
+   "track": "G:/t180-land-trial/t180b_new_swift",
+   "stops": "stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "tour-limit": 460,
+   "title": "our own way",
+   "beside": "today",
+   "twice": "yes"
+  },
+  {
+   "name": "patch",
+   "track": "G:/t180-land-trial/t180b_new_patch",
+   "stops": "stops.json",
+   "hour": 12,
+   "date": "2026-12-21",
+   "settle": 4,
+   "watch": 3,
+   "load-limit": 100,
+   "tour-limit": 460,
+   "title": "the way of the patch",
+   "beside": "today",
+   "twice": "yes"
+  }
+ ]
+}

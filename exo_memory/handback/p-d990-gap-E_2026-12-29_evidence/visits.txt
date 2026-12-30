@@ -1,0 +1,200 @@
+t180b_e2_near: 8.21 GB
+opened twice; the first time: the tour was gone through, loading 23.9 s
+loading: 20.6 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     7.33              0.02    9.13    18.99                    8.32
+seat-2                                   7.34              0.02    9.13    18.97                    8.33
+rule-10                                  9.43              0.02   11.09    23.04                   10.40
+rule-20                                  8.73              0.02   10.67    22.03                    9.78
+rule-30                                  7.78              0.02    9.52    19.93                    8.76
+rule-40                                  7.78              0.02    9.55    19.82                    8.82
+rule-60                                  7.78              0.02    9.56    19.83                    8.75
+rule-93                                  7.78              0.02    9.58    19.86                    8.76
+rule-60-m100                             7.78              0.02    9.58    19.86                    8.75
+rule-60-m50                              7.78              0.02    9.59    19.87                    8.76
+rule-60-m33                              7.78              0.02    9.59    19.87                    8.77
+rule-20-m33                              8.02              0.02    9.79    20.30                    8.99
+rule-93-m33                              7.78              0.02    9.71    20.15                    8.83
+hub-own                                  8.05              0.02    9.91    20.52                    9.04
+hub-m100                                 8.05              0.02    9.91    20.51                    9.10
+hub-m50                                  8.05              0.02    9.91    20.51                    9.04
+hub-m33                                  8.05              0.02    9.91    20.51                    9.04
+nuclear-own                              7.56              0.02    9.35    19.55                    8.54
+nuclear-m100                             7.56              0.02    9.37    19.46                    8.55
+nuclear-m50                              7.56              0.02    9.37    19.48                    8.55
+nuclear-m33                              7.56              0.02    9.37    19.48                    8.54
+far-off-own                              6.69              0.02    8.55    17.86                    7.75
+far-off-m100                             6.69              0.02    8.55    17.73                    7.68
+far-off-m50                              6.69              0.02    8.55    17.73                    7.75
+far-off-m33                              6.69              0.02    8.57    17.74                    7.67
+hub-tele-own                             8.24              0.02   10.12    20.84                    9.23
+hub-tele-m33                             8.24              0.02   10.09    20.81                    9.21
+rim-93                                   7.92              0.02   10.04    20.51                    8.97
+rim-40                                   7.92              0.02   10.04    20.51                    8.90
+rim-120                                  7.92              0.02   10.04    20.51                    8.99
+rim-mode1                                7.92              0.02   10.04    20.51                    8.90
+rim-mode2                                7.92              0.02   10.04    20.51                    8.89
+rim-mode5                                7.92              0.02   10.04    20.51                    8.90
+seat-last                                7.92              0.02   10.04    20.51                    8.90
+rule-60-noboost                          7.62              0.02    9.48    19.60                    8.60
+seat                           170        5.9    7.9   12.6   14.0        4.26      5.49                85           1052      98  card        taken
+seat-2                         174        5.7    7.2   12.7   17.1        3.84      5.48                 ?              ?      98  ?           taken
+rule-10                        405        2.5    2.7    3.0    3.5        2.40      2.47                 ?              ?      83  ?           taken
+rule-20                        398        2.5    3.4    3.6    3.9        2.28      2.47                 ?              ?      98  ?           taken
+rule-30                        361        2.8    3.9    4.0    4.5        2.09      2.71                 ?              ?      98  ?           taken
+rule-40                        342        2.9    3.9    4.2    4.6        2.31      2.85                 ?              ?      98  ?           taken
+rule-60                        340        2.9    3.9    4.2    4.4        2.33      2.88                 ?              ?      98  ?           taken
+rule-93                        262        3.8    4.8    6.1    8.1        3.04      3.71               100            572      98  card        taken
+rule-60-m100                   455        2.2    3.1    3.3    3.4        1.87      2.18                 ?              ?      98  ?           taken
+rule-60-m50                    499        2.0    2.9    3.0    3.9        1.80      1.97                 ?              ?      98  ?           taken
+rule-60-m33                    510        2.0    2.7    2.9    3.9        1.79      1.93                 ?              ?      93  ?           taken
+rule-20-m33                    480        2.1    2.9    3.1    3.4        1.91      2.05                 ?              ?      98  ?           taken
+rule-93-m33                    436        2.3    3.2    3.5    4.2        1.97      2.25                 ?              ?      98  ?           taken
+hub-own                        213        4.7    5.7    5.8    5.9        2.67      4.49                 ?              ?      98  ?           taken
+hub-m100                       275        3.6    4.7    6.8    8.4        2.59      3.56                97            503      97  card        taken
+hub-m50                        281        3.6    4.6    7.8    9.2        2.85      3.45                 ?              ?      97  ?           taken
+hub-m33                        283        3.5    4.5    8.2   18.8        2.73      3.44                 ?              ?      98  ?           taken
+nuclear-own                    327        3.1    4.0    4.2    4.2        2.01      3.00               100            421      98  card        taken
+nuclear-m100                   369        2.7    3.8    4.1    8.3        1.99      2.66                 ?              ?      98  ?           taken
+nuclear-m50                    415        2.4    3.3    3.6    3.9        1.94      2.36                 ?              ?      96  ?           taken
+nuclear-m33                    427        2.3    3.3    3.5    6.1        1.83      2.31                 ?              ?      98  ?           taken
+far-off-own                    253        4.0    5.0    5.3    5.4        2.12      3.81                 ?              ?      98  ?           taken
+far-off-m100                   399        2.5    3.5    3.7    4.1        1.51      2.47                 ?              ?      98  ?           taken
+far-off-m50                    460        2.2    3.1    3.4    3.7        1.35      2.14                 ?              ?      98  ?           taken
+far-off-m33                    472        2.1    3.1    3.3    6.1        1.39      2.07                99            264      98  card        taken
+hub-tele-own                   204        4.9    6.0    6.4    7.6        3.27      4.66                 ?              ?      98  ?           taken
+hub-tele-m33                   226        4.4    6.2   10.4   38.8        4.16      4.19                 ?              ?      91  ?           taken
+rim-93                         323        3.1    3.6    3.9    4.2        2.95      3.05                 ?              ?      98  ?           taken
+rim-40                         314        3.2    3.8    4.1    4.8        3.08      3.14                 ?              ?      96  ?           taken
+rim-120                        313        3.2    3.8    5.5    7.3        3.11      3.11               100            286      98  card        taken
+rim-mode1                      318        3.1    3.6    3.9    4.3        3.04      3.08                 ?              ?      98  ?           taken
+rim-mode2                      312        3.2    3.8    4.8    4.9        3.12      3.13                99            331      95  card        taken
+rim-mode5                      310        3.2    3.9    4.2    4.4        3.12      3.16                 ?              ?      93  ?           taken
+seat-last                      295        3.4    4.5    4.9    5.2        3.29      3.31                 ?              ?      88  ?           taken
+rule-60-noboost                409        2.4    3.4    3.7    4.2        2.06      2.42                 ?              ?      98  ?           taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (29 had been changed, 150 new ones were moved into the visit's folder)
+t180b_e2_today: 8.21 GB
+loading: 24.4 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                    10.19              0.02   11.45    24.17                   11.17
+hub-own                                 10.24              0.02   11.49    24.27                   11.21
+hub-m100                                10.24              0.02   11.49    24.28                   11.22
+hub-m50                                 10.24              0.02   11.49    24.26                   11.22
+hub-m33                                 10.24              0.02   11.49    24.26                   11.21
+nuclear-own                             10.08              0.02   11.45    24.06                   11.06
+nuclear-m100                            10.08              0.02   11.45    24.06                   11.06
+nuclear-m50                             10.08              0.02   11.46    24.07                   11.06
+nuclear-m33                             10.08              0.02   11.46    24.07                   11.05
+far-off-own                              9.78              0.02   11.27    23.52                   10.75
+far-off-m100                             9.78              0.02   11.27    23.52                   10.75
+far-off-m50                              9.78              0.02   11.27    23.52                   10.76
+far-off-m33                              9.78              0.02   11.27    23.52                   10.76
+hub-tele-own                            10.22              0.02   11.53    24.26                   11.20
+hub-tele-m33                            10.22              0.02   11.52    24.25                   11.20
+rim-93                                  10.40              0.02   11.74    24.68                   11.38
+seat-last                               10.40              0.02   11.74    24.68                   11.45
+seat                           160        6.2    7.6   10.0   14.9        5.06      6.01                94           1053      97  card        taken
+hub-own                        217        4.6    5.7    6.1   10.6        3.16      4.56                99            263      98  card        taken
+hub-m100                       252        4.0    5.1    8.3   38.7        3.43      3.88                98            810      94  card        taken
+hub-m50                        266        3.8    4.9    8.5   10.8        3.33      3.63                98            960      92  processor   taken
+hub-m33                        279        3.6    4.4    5.4   10.0        3.25      3.50                99           1227      94  card        taken
+nuclear-own                    334        3.0    4.0    4.2    4.3        2.38      2.96                99            482      98  card        taken
+nuclear-m100                   400        2.5    3.4    3.7    4.7        2.11      2.47                99            490      97  card        taken
+nuclear-m50                    428        2.3    3.1    3.4    4.0        2.07      2.31               100            535      96  card        taken
+nuclear-m33                    427        2.3    3.2    3.5    7.1        2.07      2.31                99            642      94  card        taken
+far-off-own                    258        3.9    4.9    5.0    5.2        2.49      3.81                99            182      98  card        taken
+far-off-m100                   386        2.6    3.6    3.8    4.1        2.03      2.57                99            488      98  card        taken
+far-off-m50                    443        2.3    3.1    3.5    6.4        1.98      2.24                98            704      98  card        taken
+far-off-m33                    446        2.2    3.0    3.4    6.5        2.04      2.22                98            854      94  card        taken
+hub-tele-own                   211        4.7    5.7    6.2    7.9        3.52      4.62                98            494      98  card        taken
+hub-tele-m33                   242        4.1    5.0    7.7    9.9        3.77      4.05               100           1327      91  processor   taken
+rim-93                         290        3.5    4.0    4.4    5.0        3.39      3.42                99            170      97  card        taken
+seat-last                      292        3.4    4.0    4.3    4.6        3.35      3.38               100            175      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (28 had been changed, 50 new ones were moved into the visit's folder)
+t180b_e2_all: 8.21 GB
+opened twice; the first time: the tour was gone through, loading 24.4 s
+loading: 17.1 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     5.29              0.02    7.69    15.46                    6.28
+hub-own                                  5.35              0.02    7.71    15.55                    6.34
+hub-m100                                 5.35              0.02    7.71    15.56                    6.34
+hub-m50                                  5.35              0.02    7.72    15.56                    6.34
+hub-m33                                  5.35              0.02    7.72    15.57                    6.34
+nuclear-own                              5.34              0.02    7.73    15.58                    6.33
+nuclear-m100                             5.34              0.02    7.74    15.59                    6.33
+nuclear-m50                              5.34              0.02    7.74    15.59                    6.33
+nuclear-m33                              5.34              0.02    7.74    15.59                    6.33
+far-off-own                              5.02              0.02    7.53    15.13                    6.02
+far-off-m100                             5.02              0.02    7.53    14.99                    6.01
+far-off-m50                              5.02              0.02    7.53    14.99                    6.01
+far-off-m33                              5.02              0.02    7.53    14.99                    6.01
+hub-tele-own                             7.56              0.02    9.73    19.80                    8.55
+hub-tele-m33                             7.56              0.02    9.72    19.79                    8.55
+rim-93                                   6.99              0.02    9.25    18.83                    7.97
+seat-last                                6.99              0.02    9.26    18.84                    8.07
+seat                           180        5.6    6.5    6.7    7.1        2.55      5.40               100            293      98  card        taken
+hub-own                        224        4.5    5.5    5.6    6.4        2.07      4.42                99            216      98  card        taken
+hub-m100                       251        4.0    7.0   11.6   18.4        2.30      3.88                71           1076      85  neither     taken
+hub-m50                        236        4.2    9.5   13.4   17.4        2.79      4.06                89           1419      83  processor   taken
+hub-m33                        249        4.0    9.2   13.0   17.4        2.52      3.85                82           1290      88  neither     taken
+nuclear-own                    350        2.9    3.8    4.1    5.2        1.69      2.84                99            262      98  card        taken
+nuclear-m100                   372        2.7    3.8    6.6   10.8        1.81      2.64                95            699      93  card        taken
+nuclear-m50                    408        2.5    3.4    6.6   11.8        1.71      2.41                93            731      94  card        taken
+nuclear-m33                    400        2.5    3.5    6.6   17.6        1.84      2.45                91            765      96  card        taken
+far-off-own                    261        3.8    4.8    4.9    5.0        1.93      3.76                98            328      98  card        taken
+far-off-m100                   401        2.5    3.4    3.7    5.3        1.43      2.47               100            238      98  card        taken
+far-off-m50                    456        2.2    3.1    3.3    3.5        1.23      2.17                97            298      98  card        taken
+far-off-m33                    477        2.1    3.0    3.2    3.9        1.21      2.07                97            318      98  card        taken
+hub-tele-own                   191        5.2    6.3    6.8    7.4        3.64      5.08               100            275      98  card        taken
+hub-tele-m33                   274        3.6    4.7    4.8    5.0        2.12      3.61                99            226      98  card        taken
+rim-93                         313        3.2    4.0    4.5    5.1        3.06      3.15                98            544      97  card        taken
+seat-last                      313        3.2    3.9    4.6    8.2        3.06      3.15               100            441      97  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (28 had been changed, 131 new ones were moved into the visit's folder)
+t180b_e_tiny: 0.00 GB
+loading: 4.6 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     1.58              0.01    0.79     4.69                    2.65
+hub                                      1.59              0.01    0.75     4.69                    2.59
+seat                           341        2.9    7.6   11.3   82.4        1.23      2.65                77           1174      60  neither     taken
+hub                            735        1.4    2.1    2.4    2.6        0.50      1.35                98            313      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 17 new ones were moved into the visit's folder)
+t180b_e_ground: 0.95 GB
+loading: 16.4 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     1.58              0.02    4.78     8.70                    2.64
+hub                                      1.61              0.02    4.81     8.77                    2.60
+seat                           330        3.0    8.4   12.0   14.3        1.09      2.65                83           1290      60  neither     taken
+hub                            627        1.6    2.6    5.2   13.0        0.63      1.57                92            555      92  processor   taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 16 new ones were moved into the visit's folder)
+t180b_e_pics: 1.29 GB
+loading: 4.8 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.90              0.01    0.80     6.07                    3.91
+hub                                      2.91              0.01    0.82     6.10                    3.91
+seat                           428        2.3    6.1   11.6   14.9        0.95      2.17                83           1257      71  neither     taken
+hub                            757        1.3    2.1    2.4    2.6        0.48      1.31               100            234      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 16 new ones were moved into the visit's folder)
+t180b_e_cast: 0.48 GB
+loading: 5.0 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.17              0.01    1.27     5.90                    3.17
+hub                                      2.17              0.01    1.27     5.94                    3.17
+seat                           367        2.7    8.3   13.2   17.5        1.05      2.40                78           1204      64  neither     taken
+hub                            762        1.3    2.1    2.4    2.5        0.50      1.31               100            322      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 16 new ones were moved into the visit's folder)
+t180b_e_nocast: 0.48 GB
+loading: 5.0 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     2.17              0.02    1.21     5.91                    3.17
+hub                                      2.17              0.01    1.27     5.96                    3.18
+seat                           283        3.5    9.7   13.2   16.9        1.14      3.16                92           1416      53  processor   taken
+hub                            730        1.4    2.2    2.5    2.6        0.49      1.36               100            362      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 16 new ones were moved into the visit's folder)
+t180b_e_models: 7.81 GB
+loading: 22.0 s from the start to the first picture
+as the stop ended, GB     its own on the card  lent to the card  in use  claimed  the card, all programs
+seat                                     9.48              0.02   10.49    22.44                   10.45
+hub                                      9.50              0.02   10.49    22.50                   10.49
+seat                           195        5.1    6.5   12.3   17.8        3.85      4.96                88           1173      98  card        taken
+hub                            254        3.9    5.0    5.3    5.8        2.35      3.89                99            191      98  card        taken
+PUT BACK: 4560 files are as they were, 3506 by their sums (27 had been changed, 16 new ones were moved into the visit's folder)

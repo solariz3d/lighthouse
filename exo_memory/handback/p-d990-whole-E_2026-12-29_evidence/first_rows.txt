@@ -1,0 +1,71 @@
+== ways
+seat-off                                 4.58              0.02    7.74    14.73                    5.83
+canyon-off                               4.02              0.02    7.14    13.57                    5.28
+canyon-near                              3.97              0.03    6.88    13.24                    5.15
+canyon-assign                            3.97              0.03    6.89    13.22                    5.23
+canyon-model                             3.97              0.03    6.90    13.22                    5.15
+canyon-back                              3.97              0.03    6.91    13.23                    5.26
+canyon-shade                             3.97              0.03    6.93    13.23                    5.16
+canyon-cube                              3.97              0.03    6.94    13.22                    5.16
+canyon-paint                             3.97              0.03    6.94    13.22                    5.30
+canyon-none                              3.97              0.03    6.95    13.22                    5.27
+canyon-again                             3.97              0.03    6.94    13.22                    5.25
+far-off-off                              3.89              0.03    6.90    13.10                    5.18
+hub-off                                  4.71              0.03    7.81    14.89                    5.90
+far-off-near                             3.90              0.03    6.99    13.25                    5.09
+hub-near                                 4.71              0.03    7.83    14.94                    6.07
+seat-near                                4.73              0.03    7.85    14.94                    5.92
+far-off-assign                           3.91              0.02    6.99    13.28                    5.19
+hub-assign                               4.71              0.02    7.77    14.90                    6.01
+seat-assign                              4.73              0.02    7.79    14.89                    5.99
+far-off-model                            3.91              0.02    7.08    13.38                    5.21
+hub-model                                4.71              0.02    7.87    14.99                    5.92
+seat-model                               4.73              0.02    7.88    14.99                    5.98
+canyon-leap                              3.99              0.02    7.19    13.53                    5.28
+moving                                   4.01              0.02    7.22    13.67                    5.19
+far-off-night                            3.91              0.02    7.13    13.40                    5.09
+hub-night                                4.69              0.02    7.92    15.01                    5.87
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat-off                       148        6.8   12.1   17.3   41.3        0.00      0.00                87            818      93  card        taken
+canyon-off                     189        5.3    7.0    7.5    8.3        0.00      0.00               100            414      97  card        taken
+canyon-near                    212        4.7    6.7    8.8   20.8        0.00      0.00                95            546      98  card        taken
+canyon-assign                  227        4.4    5.9    6.9    7.6        0.00      0.00                96            382      98  card        taken
+canyon-model                   503        2.0    3.2    5.6   17.8        0.00      0.00                84            802      94  card        taken
+canyon-back                    242        4.1    5.1    5.4    8.7        0.00      0.00                96            550      98  card        taken
+canyon-shade                   296        3.4    4.5    6.3   15.9        0.00      0.00                95            520      97  card        taken
+canyon-cube                    247        4.0    5.2    9.1   19.0        0.00      0.00                96            507      95  card        taken
+canyon-paint                   212        4.7    6.9    9.7   18.0        0.26      0.35                86            617      96  card        taken
+canyon-none                    543        1.8    3.1    4.6   10.7        1.02      1.80                84            904      88  neither     taken
+canyon-again                   244        4.1    5.1    5.8    7.6        2.48      4.03                96            653      98  card        taken
+far-off-off                    313        3.2    4.7    9.1   15.1        1.83      3.17                91            595      96  card        taken
+hub-off                        244        4.1    5.2    6.2   11.0        2.17      4.03                96            618      97  card        taken
+far-off-near                   307        3.3    4.7    7.7   16.2        2.01      3.22                89            667      95  card        taken
+hub-near                       232        4.3    6.6    8.9   23.6        2.93      4.19                79           1009      95  card        taken
+seat-near                      189        5.3    7.8   11.8   17.5        3.50      5.17                82            986      94  card        taken
+far-off-assign                 329        3.0    4.1    4.4    5.4        1.59      3.02                98            444      98  card        taken
+hub-assign                     237        4.2    5.4    7.3    9.3        2.30      4.14                89            682      97  card        taken
+seat-assign                    190        5.3    8.3   12.4   14.4        3.19      5.18                84           1048      98  card        taken
+far-off-model                  639        1.6    2.4    2.7    5.8        0.86      1.55                96            418      98  card        taken
+hub-model                      461        2.2    3.1    3.3    4.5        1.15      2.15                97            388      97  card        taken
+seat-model                     344        2.9    4.4    8.2   13.6        1.86      2.84                86            997      93  card        taken
+canyon-leap                    230        4.3    5.4    5.8    8.0        2.01      4.27                95            239      98  card        taken
+moving                           ?          ?      ?      ?      ?           ?         ?                97            233      96  card        taken
+far-off-night                  434        2.3    3.3    3.5    3.8        1.26      2.29                99            206      98  card        taken
+hub-night                      307        3.3    4.3    4.5    4.7        1.70      3.22                99            191      98  card        taken
+canyon-leap: after a leap of 5.0 km all stood by 1.03 s (0.59 s: not yet); the worst 0.01 s after it, 25 % of the picture not as at the end
+== rain-today
+far-off-rain                             9.75              0.02   11.28    23.51                   10.91
+canyon-rain                              9.79              0.02   11.29    23.56                   10.94
+hub-rain                                10.23              0.02   11.54    24.29                   11.39
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+far-off-rain                   260        3.8    4.8    5.1    5.5        2.68      3.78                97            197      98  card        taken
+canyon-rain                    265        3.8    4.8    5.1   10.1        2.93      3.74                97            261      98  card        taken
+hub-rain                       214        4.7    5.8    6.1    6.3        3.03      4.61                99            325      98  card        taken
+== rain-ours
+far-off-rain                             3.91              0.02    6.95    13.28                    5.08
+canyon-rain                              3.99              0.02    6.99    13.40                    5.17
+hub-rain                                 4.70              0.02    7.84    15.01                    5.88
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+far-off-rain                   305        3.3    4.3    4.5    7.0        1.54      3.23               100            187      98  card        taken
+canyon-rain                    244        4.1    5.1    5.4    6.5        2.11      4.05                94            336      98  card        taken
+hub-rain                       238        4.2    5.2    7.2   16.4        2.06      4.14                94            568      97  card        taken

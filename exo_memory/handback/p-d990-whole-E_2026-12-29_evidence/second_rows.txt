@@ -1,0 +1,122 @@
+== today
+loading: 25.6 s from the start to the first picture
+the most memory: 24.8 GB for the game, 11.6 GB on the card with every other program's; the machine had 23.4 GB left
+  4497     M â Archive with vertex AO patch opened: `content/tracks/t180b_land_a\models.vao-patch`
+PUT BACK: 4560 files are as they were, 3506 by their sums (28 had been changed, 110 new ones were moved into the visit's folder)
+seat                                    10.19              0.02   11.49    24.22                   11.35
+hub                                     10.24              0.02   11.51    24.31                   11.39
+nuclear                                 10.08              0.02   11.47    24.12                   11.24
+canyon-a                                 9.79              0.02   11.30    23.59                   10.95
+far-off                                  9.79              0.02   11.30    23.58                   10.94
+hub-long                                10.22              0.02   11.55    24.29                   11.39
+rim-93                                  10.40              0.02   11.74    24.71                   11.56
+rim-drive                                9.99              0.02   11.39    23.89                   11.21
+rim-look                                 9.97              0.02   11.39    23.97                   11.13
+pass                                    10.40              0.02   11.74    24.79                   11.55
+fall                                     9.83              0.02   11.35    23.77                   10.98
+hub-after                               10.23              0.02   11.61    24.34                   11.38
+canyon-leap                              9.81              0.02   11.35    23.65                   10.97
+hub-night                               10.23              0.02   11.58    24.32                   11.39
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           173        5.8    6.9    7.1    8.0        4.02      5.66                99            525      98  card        taken
+hub                            218        4.6    5.8    6.1    6.3        2.99      4.55                99            281      98  card        taken
+nuclear                        326        3.1    4.0    4.3   10.1        2.41      3.05                99            470      98  card        taken
+canyon-a                       266        3.8    4.9    5.1    6.3        2.97      3.72                99            546      98  card        taken
+far-off                        256        3.9    5.0    5.2    6.1        2.47      3.87               100            272      98  card        taken
+hub-long                       212        4.7    5.8    6.1    6.4        3.23      4.64                95            328      98  card        taken
+rim-93                         294        3.4    4.0    4.6    6.0        3.34      3.38               100            229      97  card        taken
+rim-drive                      319        3.1    4.1    4.7   16.1           ?         ?                99            263      97  card        taken
+rim-look                         ?          ?      ?      ?      ?           ?         ?                99            296      97  card        taken
+pass                           288        3.5    4.7    5.2   11.1           ?         ?                99            279      97  card        taken
+fall                             ?          ?      ?      ?      ?           ?         ?                98            172      97  card        taken
+hub-after                      220        4.5    5.6    5.9    6.1        2.68      4.49                98            169      98  card        taken
+canyon-leap                    268        3.7    4.8    4.9    5.3        2.72      3.70               100            340      98  card        taken
+hub-night                      212        4.7    5.8    6.0    6.3        2.87      4.66                97            162      98  card        taken
+rim-look: 2999 m at 360 km/h, a picture every 500 m beside one taken standing there: nothing stood out at 5 places; the most 0.9 % of the picture, 500 m along; 0.5 % is other in the middle one
+fall: 691 m at 216 km/h, a picture every 75 m beside one taken standing there: at 1 of 9 places clearly more was other, the worst 675 m along, 52 % of the picture; 0.0 % is other in the middle one
+hub-after: after a leap of 4.8 km all stood by 0.50 s (0.26 s: not yet); the worst 0.02 s after it, 0.9 % of the picture not as at the end
+canyon-leap: after a leap of 5.0 km nothing was seen missing, from 0.02 s after it on
+rim-drive: 2999 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+pass: 4389 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+== ours
+opened twice; the first time: the tour was gone through, loading 26.9 s
+loading: 20.4 s from the start to the first picture
+the most memory: 15.1 GB for the game, 6.0 GB on the card with every other program's; the machine had 32.5 GB left
+  4791     M â Archive with vertex AO patch opened: `content/tracks/t180b_new_swift\models.vao-patch`
+PUT BACK: 4560 files are as they were, 3506 by their sums (28 had been changed, 117 new ones were moved into the visit's folder)
+seat                                     4.43              0.02    7.60    14.46                    5.71
+hub                                      4.47              0.02    7.63    14.54                    5.68
+nuclear                                  4.18              0.02    7.30    13.94                    5.40
+canyon-a                                 3.89              0.02    7.04    13.34                    5.10
+far-off                                  3.84              0.02    7.02    13.27                    5.05
+hub-long                                 4.74              0.02    7.97    15.12                    6.02
+rim-93                                   4.60              0.02    7.79    14.91                    5.81
+rim-drive                                4.09              0.02    7.29    13.84                    5.50
+rim-look                                 4.04              0.02    7.11    13.70                    5.44
+pass                                     4.52              0.02    7.71    14.79                    5.73
+fall                                     3.93              0.02    7.15    13.41                    5.14
+hub-after                                4.48              0.02    7.58    14.43                    5.70
+canyon-leap                              3.90              0.02    7.03    13.38                    5.12
+hub-night                                4.48              0.02    7.72    14.64                    5.77
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           216        4.6    5.9   12.0   16.4        2.36      4.54                92            623      95  card        taken
+hub                            254        3.9    6.6   13.5   25.9        1.96      3.89                95            828      90  processor   taken
+nuclear                        364        2.7    3.8    5.9   21.7        1.59      2.69                94            500      98  card        taken
+canyon-a                       259        3.9    4.9    5.1    5.3        1.92      3.80                99            410      98  card        taken
+far-off                        293        3.4    4.4    4.6    6.0        1.55      3.39                98            313      98  card        taken
+hub-long                       274        3.7    4.7    5.3    7.7        2.01      3.61                98            773      98  card        taken
+rim-93                         322        3.1    4.0    4.7   10.4        2.52      3.07                98            700      98  card        taken
+rim-drive                      366        2.7    3.5    4.0   19.3           ?         ?                98            301      98  card        taken
+rim-look                         ?          ?      ?      ?      ?           ?         ?                98            290      96  card        taken
+pass                           335        3.0    4.0    4.5   15.1           ?         ?                97            346      98  card        taken
+fall                             ?          ?      ?      ?      ?           ?         ?                97            160      99  card        taken
+hub-after                      283        3.5    3.8    3.9    4.6        1.45      3.50                99            179      99  card        taken
+canyon-leap                    272        3.7    3.9    4.1    4.8        1.62      3.64                99            248      98  card        taken
+hub-night                      266        3.8    4.0    4.1    5.0        1.55      3.72                98            173      99  card        taken
+rim-look: 2999 m at 360 km/h, a picture every 500 m beside one taken standing there: nothing stood out at 5 places; the most 1.0 % of the picture, 2500 m along; 0.4 % is other in the middle one
+fall: 691 m at 216 km/h, a picture every 75 m beside one taken standing there: at 1 of 9 places clearly more was other, the worst 675 m along, 49 % of the picture; 0.0 % is other in the middle one
+hub-after: after a leap of 4.8 km all stood by 0.77 s (0.44 s: not yet); the worst 0.03 s after it, 6.9 % of the picture not as at the end
+canyon-leap: after a leap of 5.0 km all stood by 0.45 s (0.03 s: not yet); the worst 0.03 s after it, 21 % of the picture not as at the end
+rim-drive: 2999 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+pass: 4389 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+== patch
+opened twice; the first time: the tour was gone through, loading 24.0 s
+loading: 18.9 s from the start to the first picture
+the most memory: 19.8 GB for the game, 8.7 GB on the card with every other program's; the machine had 33.3 GB left
+  4302     M â Archive with vertex AO patch opened: `content/tracks/t180b_new_patch\models.vao-patch`
+PUT BACK: 4560 files are as they were, 3506 by their sums (28 had been changed, 212 new ones were moved into the visit's folder)
+seat                                     5.24              0.02    7.66    15.37                    6.45
+hub                                      5.29              0.02    7.71    15.49                    6.51
+nuclear                                  5.40              0.02    7.79    15.71                    6.74
+canyon-a                                 5.14              0.02    7.69    15.30                    6.35
+far-off                                  5.13              0.02    7.69    15.29                    6.35
+hub-long                                 7.50              0.02    9.75    19.78                    8.71
+rim-93                                   7.04              0.02    9.32    18.95                    8.24
+rim-drive                                6.39              0.02    8.68    17.60                    7.70
+rim-look                                 6.25              0.02    8.76    17.54                    7.46
+pass                                     6.72              0.02    9.25    18.55                    8.03
+fall                                     5.65              0.02    8.20    16.48                    6.86
+hub-after                                6.15              0.02    8.73    17.36                    7.44
+canyon-leap                              5.63              0.02    8.33    16.44                    6.91
+hub-night                                6.15              0.02    8.70    17.38                    7.36
+stop                      frames/s   ms: mean     95     99  worst   processor   card ms   busiest thread %  all threads %  card %  the limit   picture
+seat                           247        4.1    4.5    5.2   18.8        2.19      3.99                96            638      98  card        taken
+hub                            361        2.8    3.0    3.2    3.8        1.56      2.75                99            406      99  card        taken
+nuclear                        426        2.3    2.7    6.6   16.8        1.71      2.31                95            887      92  processor   taken
+canyon-a                       555        1.8    2.0    2.1    3.7        1.23      1.79                99            436      99  card        taken
+far-off                        497        2.0    2.2    2.3    3.8        1.24      1.99                98            396      99  card        taken
+hub-long                       324        3.1    3.4    3.9    5.7        2.23      3.05                99            818      99  card        taken
+rim-93                         425        2.4    2.5    2.8    4.7        2.30      2.33               100            159      96  card        taken
+rim-drive                      534        1.9    2.2    2.9   18.4           ?         ?                99            275      98  card        taken
+rim-look                         ?          ?      ?      ?      ?           ?         ?                99            212      98  card        taken
+pass                           456        2.2    2.9    3.6   15.1           ?         ?                98            404      97  card        taken
+fall                             ?          ?      ?      ?      ?           ?         ?                98            327      97  card        taken
+hub-after                      359        2.8    3.1    3.2    4.0        1.64      2.76               100            159      99  card        taken
+canyon-leap                    529        1.9    2.1    2.8    3.2        1.38      1.88                99            476      99  card        taken
+hub-night                      341        2.9    3.3    4.0    4.8        1.76      2.90               100            167      99  card        taken
+rim-look: 2999 m at 360 km/h, a picture every 500 m beside one taken standing there: nothing stood out at 5 places; the most 0.7 % of the picture, 500 m along; 0.4 % is other in the middle one
+fall: 691 m at 216 km/h, a picture every 75 m beside one taken standing there: at 1 of 9 places clearly more was other, the worst 675 m along, 46 % of the picture; 0.0 % is other in the middle one
+hub-after: after a leap of 4.8 km all stood by 0.33 s (0.18 s: not yet); the worst 0.02 s after it, 7.8 % of the picture not as at the end
+canyon-leap: after a leap of 5.0 km all stood by 0.15 s (0.02 s: not yet); the worst 0.02 s after it, 6.9 % of the picture not as at the end
+rim-drive: 2999 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
+pass: 4389 m at 360 km/h, second by second (metres along; frames a second; the worst frame, ms; busiest thread %, card %; the limit)
