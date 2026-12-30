@@ -1,0 +1,39 @@
+{
+  "use_when": "Two or more of our drivers were on one road in the game: where did each go, where did they meet, and did they change each other's way, in metres?",
+  "words": [
+    "draw the paths of two cars from above over the way each drives alone",
+    "did the two drivers make a third line, or is it only dodging",
+    "how far apart are two runs of the same driver, row by row",
+    "who passed whom, on which side and where, and did they touch",
+    "is a race the same as its repeat, how much does a driver differ from itself",
+    "where did a car leave the road in a run of the harness",
+    "a picture of a race for him, understood at a glance",
+    "was a pass made by a better line or only by more speed",
+    "is one car quicker on the straight for no reason, a rubber band"
+  ],
+  "inputs": {
+    "line": { "what": "the line the drivers were given: t180_profile_<track>.csv, from which every car's place is measured", "required": true },
+    "up": { "what": "the road's up at each row: t180_up_<track>.csv beside it", "required": true },
+    "runs": { "what": "the run folders, with ; between: alone a=<folder>#1; alone b=<folder>#2; race 2=<folder>#1,2; race 3 start 2=<folder>#1,2. The same name again is a repeat; # says which cars of the record, drivers a, b, c in that order. Race 2: one sees the other; race 3: both do. Any other name for a race is only told and drawn", "required": true, "like": "words" },
+    "road": { "what": "the road's edges: the sections the driver's room maker writes beside its table; without it the road is drawn 12 m wide and only 16 m off the line counts as leaving it", "default": "" },
+    "show": { "what": "which race is drawn, as race or race/start: 3 or 3/2; nothing: race 3, else the first", "default": "" },
+    "lap": { "what": "which lap is drawn; nothing: the one in which they met most", "default": "" },
+    "near": { "what": "metres of road within which two cars are said to have met", "default": "40" },
+    "track": { "what": "the track's name as the picture's title says it", "default": "", "like": "words" },
+    "passes": { "what": "yes: every pass of every race instead: by a better line, by a step aside, or given by the other; told in rows and drawn, one page a race (passes.png). With lone runs of both it also says whether they are level on the straights", "default": "" },
+    "title": { "what": "a title of your own", "default": "", "like": "words" },
+    "what": { "what": "what the race was, in a few words, for the line under the title", "default": "", "like": "words" }
+  },
+  "variations": [
+    { "id": "two-of-ten", "what": "one pair out of a run of many cars, over another car's lone laps", "set": { "runs": "alone a=O-8b-jump-bar#1; alone b=O-8b-jump-bar#1; race ten=P-5b-ten-room-by-load#3,7" }, "job": "p-l416-room-C_2026-12-30.md" },
+    { "id": "each-side", "what": "one car alone on each side of the road: does the wide way hold, and where does it leave the road", "set": { "runs": "alone a=E-1#1; race wide=C-1-wide-both#1,2" }, "job": "p-l416-room-C_2026-12-30.md" },
+    { "id": "passes", "what": "how each pass was made, with the two drivers' lone laps as the measure", "set": { "runs": "alone a=E-06-alone-a#1; alone b=E-07-alone-b#1; race 3=E-05-r3-s1#1,2", "passes": "yes" }, "job": "p-l416-passes-C_2026-12-30.md" }
+  ],
+  "out": "With passes: passes.png and the rows in race-paths.txt. Else race-paths.png: the road from above with both paths, the meetings enlarged, and a strip of how far each was from its own way. race-paths.txt: laps, meetings, passes, touches, who left the road, a table of how far apart, and one line at the end: holds, fails, or cannot tell, and why.",
+  "reset": "Nothing is left: the runs are only read, no game and no browser is opened.",
+  "notes": [
+    "A lap in which a car left the road, spun to under 40 km/h or was put back is no line and is not compared; it is told.",
+    "Holds asks for twice what any repeat differs by and more than 1 m aside on 100 m of a lap, for every driver, and for a second start; the numbers stand in compare.js.",
+    "The picture carries the track's name if you give one: into a repository only with a label."
+  ]
+}
