@@ -96,3 +96,17 @@ HIS, 05:50: "for the original driver model, watching it, it needs to not go insi
   - **So the top car asks one thing first: is the high line free?** If yes, it is simply its own line: it stays on it, foot down, and goes over the top, no setting up. Only when someone holds the line does it need the late cut inside. With this the 05:2x page to Echo (over the top first) is right against a weaker driver, and the late cut against an equal.
   - The parked driver has the root of it: `t180_choose.lua`, first lines, "It drives its own line while that is free".
   - **The care it needs (mine):** a person low on the bank may drift back up while it is going over. It goes by where they are heading, not only where they are, and leaves them their car's width; it does not lift for a maybe. **Wrong if** a slower person on the inside holds a top car up for a whole bend, or is hit from above without having moved.
+
+## Added 12-30 05:5x: one brain, seen less clearly further down
+HIS, 05:52: "thats just max difficulty ai brain tho, the novice to ameteur have like a semblance of that"
+
+- **So no second brain for the lower names.** The same wants (keep the high line, take it when it is free, cut late, shut the door), carried out worse. The one dial turns how well each is done (the columns are mine, to be tried):
+  | | novice | amateur | top |
+  |---|---|---|---|
+  | knows the fast line | roughly; own habits, wanders | mostly, misses it in the hard bends | on it |
+  | sees the high line is free | late, or not at all | sees it, waits a moment | at once |
+  | the cut inside | seldom; too early, from too far back | tries it, early by a second or so | the last second |
+  | shuts the door | forgets, or drifts wide | sometimes leaves it half open | shuts it |
+- **Safe at every level:** it holds the road, jumps at full, does not drive into people. Being worse is being late and off the line, never being blind.
+- **Tonight's cars pass about like an amateur:** off the line 1.4 to 1.8 s early. That timing is worth keeping as a setting when the late cut comes in.
+- **Wrong if** a novice looks like the top car slowed down, or like a car with no idea at all.
