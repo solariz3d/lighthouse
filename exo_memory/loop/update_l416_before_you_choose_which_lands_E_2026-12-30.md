@@ -15,3 +15,5 @@ HIS, 05:54: "even the novice and amateur ones shouldnt do the scared bug".
 - If last night's passes clean, it lands.
 - No time for it: land the new one if E-39 holds its landings and nobody goes off, and say plainly what it does not do yet. My view, and the reason: every fault he named tonight was mended in the new one.
 SOURCES: C:/consonance-scratch/l416-game/runs/E-37-both-m16 · C:/consonance-scratch/l416-game/cars/b_d416_free2/data/t180_race.txt · C:/consonance-scratch/l416-game/cars/a_d416_chase1/data/t180_race.txt
+
+**Added 05:57.** HIS, 05:55: "like there can be colisions, rubbing is racing, not a forza lobby tho". So a light touch side by side does not count against a version, and is no reason for a car to lift. What counts: a car run into from behind, used as a brake, or put off the road.
