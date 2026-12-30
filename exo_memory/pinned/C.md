@@ -9,9 +9,11 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D996 `feet`** (`handback/p-d996-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-d996-feet` 5180a3a in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d996-rec`): the hold planned from the car's measured push, the kick table as it is for our car (file `Z:/consonance/c-d996/t180_car_ours.txt`), one gear and 0.3 gas until a landing settles, Bravo's press rule. Not driven: read `JMP|...|came` first, Sakura above all (sum 1.8 m too high). Tools in `Z:/consonance/c-d996`: `data.js` (a real jump out of record and log), `trip.js`, `fit.js`, `air_all.sh`, `lap3.sh`, `hunt.js`. Shell output is trimmed there: read long files with Read. NEXT: Echo joins.
+**Newest: D997 `way`** (`handback/p-d997-way-C_2026-12-30.md`), ASSETTO, driver repository `c-d997-way` 38699dd in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d997-rec`): `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Not driven. Read first: Centrifuge rows 29789 to 29819. Still open: one smooth arc. The lock allows a "check it" piece two runs, a third only with `--bug`. NEXT: Echo joins.
 
-**Before it: D995 `land`** (`handback/p-d995-land-C_2026-12-30.md`), ASSETTO, driver repository `c-d995-land` b9ca44d in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d995-rec`): braking between the hops after a touch, a softer touch, the gear before a lip. None of it driven yet: read the first 1.5 s after the touch, and the slide. Tools in `Z:/consonance/c-d995`: `flight.js`, `hop.js`, `look.js`, `heat.js`. `real_lap` knows no springs and does not fly the car: landings from `air_try` only. NEXT: Echo joins.
+**D996 `feet`** (`p-d996-feet-C`), 5180a3a: hold planned from the measured push; driven, all jumps landed. Jump tools: `Z:/consonance/c-d997` `data.js`, `climb.js`, `start.js`.
+
+**D995 `land`** (`p-d995-land-C`), b9ca44d: braking between the hops; driven, it works. `real_lap` does not fly the car: landings from `air_try` only.
 
 **D994 `jump`** (`p-d994-jump-C`), 06cc3fb: flown once in the game, 0.55 s at 368 km/h, foreseen 18.9 m, came 18.6.
 
