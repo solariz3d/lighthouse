@@ -1,3 +1,15 @@
+# E's carry (D990 whole handed on, 2026-12-29)
+- **The whole map in the game, today / our own script / the patch's streaming:** hub 10.24 / 4.47 / 5.29 GB of the card; most at any stop 10.40 / 4.74 / 7.50. Canyon 266 / 259 / 555 frames. Ours is the only one under 5 while driving.
+- **Ours has wrong paint in small things** (hub's light strips brown, floor circles gone, shade roofs at nuclear, holes in a shadow), from its first run, on today's map too. Alpha mends it: `packet_d990_paint`. Nothing goes into his map before that is seen.
+- **Look for wrong paint, not only for holes.** Crop the full-size pictures, three side by side; a shrunken pair hid it from three of us, twice.
+- **A cure that is twice as quick: look at its picture first.** `model` was 503 frames because the land was not drawn.
+- **A setting tried inside one opening can stay behind** (`back` changed the shared paint): put the one that changes paint LAST, or give it its own opening.
+- **What is in his game is `G:/t180-land-trial/t180b_land_a`** (same bytes): 3,711 MB packed. `b-d989/map` is an OLDER build with shared pictures.
+- **Lay a trial:** `_evidence/lay.sh`, `swift.sh`, `pack.sh` (pack it as his is, or loading times are not comparable); lists `visit.mjs`, `lists.mjs`; two halves in one sitting, 28 minutes for 8 openings.
+- **Git Bash turns `/E` into a drive path** (robocopy copied nothing, and a pipe to tail gave exit 0): `cp -r`, and `set -o pipefail`. `python` here is only the shop's stand-in: use node.
+- **Wants a second look:** the fall from far-off into the canyon differs at its last place in all three maps, today's too.
+- **Trial worlds on G:** `t180b_new` (Charlie's map), `t180b_new_swift` (ours), `t180b_new_patch`; `t180b_new_script`, `t180b_e2_all`, `t180b_e3_seat` may go.
+
 # E's carry (L415 stream handed on, 2026-12-29)
 - **The patch streams a file only where it wrote a cache for it:** `cache/kn5_streaming/<track>/kn5_<file>.bin`, at the FIRST opening. Look there before believing any figure. Four worlds said "land streamed"; no land cache existed, it was simply always loaded.
 - **What bars the land:** a settings section that names its meshes (our `MESHES = LAND_?`), most likely. With that gone still no cache in one world; suspects left: the same wish by material, a second streaming section, a minus in the names. First trial: one opening, one stop, a minute (`_evidence/whyland.js` lays such worlds).
@@ -44,19 +56,3 @@
 - **The held layers stay:** 2.3 ms held, 2.85 whole, some 0.65 GB.
 - **Bench:** `frame-times --holds yes --holds-screen 2.77 --holds-again 3 --checkouts old,new`, 75 s an opening. "Again" and "empty folder" openings are never compared with each other. Count places beside frames, always.
 - **Runs:** a "check it" piece gets two, one more for a named fault; a timing (`--run --exclusive --timing`) goes by the chair's yes.
-
-# E's carry (D989 opens handed on, 2026-12-28)
-- **Hub branch `e-d989-hub` 688c0748**, base fb1b9457. A hub whose browser has no graphics card starts itself again (`store.rs` `open_again`, `app/home/card.js`), twice at most, the second time with the drawing in its own process; then a message and a button.
-- **The cause:** drawing inside the browser (`--in-process-gpu`, for the large shader store); its page drawing fails to resize (`ResizeBuffers failed`), the card is lost for that whole browser. A reload, a second page, a new page process: all refused. 7 of 54 openings; 0 of 12 with its own process.
-- **Do not use `--disable-skia-graphite`:** 18 of 18 came up, but the browser then says webgpu `enabled_readback`, each frame through main memory.
-- **Not run on a build:** 688c0748's one line (the intro off the message), and the dozen: 1 of 12, the bench fell over at its own folder.
-- **Bench:** `built-app --starts 12 --stores large,small --until card|world --lose yes`, `--args` for the browser's switches.
-- **Still open from D988:** the first minute even at 2.77 ms; next idea one allowance a frame for all, by what the drawing left. Openings of the same code differ by 15 frames in 100: never tell frame shares from one pair.
-- **Timings stand in heavy-run's own line**, never in a loop of my own. A check-it piece has two runs: count the build as one before spending them on the cause. `cargo` is not on Git Bash's path: `~/.cargo/bin`.
-
-# E's carry (D988 even handed on, 2026-12-28)
-- **Hub branch `e-d988-hub` 11c05068** (`lib-chrome` stands on it: never rewrite it). Cars' covered pictures stay in the file (500 MB), small skin pictures in the worker, a car keeps its reflection (`shaderKey`).
-- **Not reached: the first minute even at 2.77 ms.** Left: the drawing's lists made anew (`replay.js`, `held.js`), memory cleared, slices of 0.6 to 1.5 ms that stack. Next idea: one allowance a frame for all, by what the drawing left.
-- **Openings differ by themselves:** the old code kept 53 and 68 of 100 frames. One pair proves memory and reflections, never frame shares. The 56 to 66 ms stops of the count came in none of the next openings; cause not known.
-- **A timing stands in heavy-run's own line** (`--run --exclusive --timing`), all its openings in one turn. Never a loop that waits for no slot held: that moment does not come.
-- **Bench:** `frame-times --holds yes --holds-turn 3` for reflections; `--quiet no --rate paced` for a rough look while his hub is open.
