@@ -1,0 +1,9 @@
+const W='C:/consonance-scratch/b-d994/driver/real/',{road,dot,sub,cross,unit}=require(W+'hands_laps.js'),{drive}=require(W+'hands_game.js'),{grip}=require(W+'hands_lua.js'),id='_thunderhead_raceway__no_dogbowls.csv',L='Z:/consonance/e-d993/third/line/';
+const R=road(L+'t180_profile'+id,L+'t180_up'+id),A=drive('Z:/consonance/e-d993/third/runs/E-54-third-drive',R,{from:13}).filter(s=>s.ok),G0=grip('Z:/consonance/e-d993/cars/e_d993_whole/data');
+const at=(p,j)=>{let i=1;while(i<G0.length-1&&G0[i][0]<p)i++;const a=G0[i-1],b=G0[i],f=Math.min(1,(p-a[0])/(b[0]-a[0]));return a[j]+(b[j]-a[j])*f},tyre=(s,p)=>{const x=Math.abs(s)/p,f=x<1?x*(1.5-.5*x*x):.7+.3/(1+2*(x-1));return s<0?-f:f};
+const T={hold:1.265,peak:.1,fin:.1};const push=(s)=>{const p=Math.max(.1,s.press+.0024*s.v*s.v),vx=-s.v*Math.sin(s.slide),vz=s.v*Math.cos(s.slide);let o=0;for(let i=0;i<4;i++){const z=i<2?1.715:-1.715,x=i%2?-.9:.9,is=-s.wheels[i]/57.29578,sl=Math.atan2(vx+s.yaw*z,vz-s.yaw*x)+is;o-=T.hold*p*at(p,1)/4*tyre(sl,T.peak*at(p,2))*Math.cos(-is+s.slide)}return o+T.fin*s.v*s.v*1e-3*Math.sin(s.slide)};
+const [a,b,st]=process.argv.slice(2).map(Number),f=(x,n=6,d=1)=>x.toFixed(d).padStart(n),k8=(V,k,D)=>dot(sub(V[R.w(k+8)],V[R.w(k-8)]),D)/16;
+console.log('rows | vE change m/s2: real, by the sum | -bend  -turn*vU  gravity  press*lean  push real | push model | vU real, from height');
+for(let r=a;r<b;r+=st){const Q=A.filter(s=>s.k>=r&&s.k<r+st),n=Q.length,m=(g)=>Q.reduce((p,s)=>p+g(s),0)/n,z=Q[n-1],o=Q[0],vE=(s)=>dot(s.vel,R.E[s.k]);
+const real=(vE(z)-vE(o))/(z.t-o.t),al=(z.k-o.k)/(z.t-o.t);const t=[m(s=>-s.v*al*k8(R.T,s.k,R.E[s.k])),m(s=>-al*k8(R.U,s.k,R.E[s.k])*dot(s.vel,R.U[s.k])),m(s=>-9.81*R.E[s.k][1]),m(s=>s.press*s.lean),m(s=>s.push*Math.sqrt(1-s.lean**2))];
+console.log(f(r,5,0),'|',f(real),f(t.reduce((p,c)=>p+c)),'|',t.map(x=>f(x)).join(' '),'|',f(m(push)),'|',f(m(s=>dot(s.vel,R.U[s.k]))),f(m(s=>dot(s.vel,R.T[s.k])/s.v),6,3))}
