@@ -1,7 +1,7 @@
 # C's carry, 2026-12-30, on D (rewritten whole: git has the older one)
 
 **How to work here**
-- Heavy runs: only through `node C:/Consonance/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
+- Heavy runs: only through `node <lighthouse>/consonance/tools/heavy-run.js (on D `C:/Users/nname/Desktop/lighthouse`, on L `C:/Consonance/lighthouse`) --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. Say how much memory it takes and measure it: opening the whole world is 5 GB, a big place 8 to 13.
 - Before anything, small ones too: `heavy-run.js --status`. An exclusive hold or `acs.exe` open: run nothing. Write it as `--status >/dev/null && <run>`.
 - The app stops waiting background runs when memory is short: write scripts that take up where they stopped.
 - A wrapper must hand back the exit code. Remove the old output before a run that should write it.
@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D992 `wheels`** (`handback/p-d992-wheels-C_2026-12-30.md`), ASSETTO, driver repository `c-d992-wheels` 24176a5 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d992-rec`): `driver/real/wheels_car.js`, `t180_wheels.lua`: four wheels of the real car as an AI car, to 40 degrees. Not in the game yet: read the `WHEELS` lines of the first drive, the front first. NEXT: Echo joins.
+**Newest: D993 `gears`** (`handback/p-d993-gears-C_2026-12-30.md`), ASSETTO, driver repository `c-d993-gears` 8e1c339 in `C:/consonance-scratch/c-d993`, records `c-d988-rec` (branch `c-d993-rec`): a change of gear is left alone in neutral; no change down with light wheels or between two banks. All looks at once, 3 s: `Z:/consonance/c-d993/run.sh`. Not in the game yet: read the SHIFT lines and rows 1650 to 1800 of the third drive. NEXT: Echo joins.
+
+**Before it: D992 `wheels`** (`handback/p-d992-wheels-C_2026-12-30.md`), ASSETTO, driver repository `c-d992-wheels` 24176a5 in `C:/consonance-scratch/c-d991`, records `c-d988-rec` (branch `c-d992-rec`): `driver/real/wheels_car.js`, `t180_wheels.lua`: four wheels of the real car as an AI car, to 40 degrees. Not in the game yet: read the `WHEELS` lines of the first drive, the front first. NEXT: Echo joins.
 
 **Before it: D991 `slot`** (`handback/p-d991-slot-C_2026-12-30.md`, parts six, seven): the standing tests. Over 40: torque on the hub, `Z:/consonance/c-d991/run5`, not run. Steam open first.
 
