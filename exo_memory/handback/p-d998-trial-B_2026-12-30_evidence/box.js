@@ -1,0 +1,8 @@
+// the car's box against the raw road at the game's poses: does it say when the game says it touches?  node box.js <name>
+process.env.NO_COLOR='1';const fs=require('fs'),p=require('path'),D='C:/consonance-scratch/b-d994/driver/real/',{road,dot,sub,cross}=require(D+'hands_laps.js');const n=process.argv[2],c=require('./cars.js')[n],R=road(c.line,c.up),W=73;
+const b=fs.readFileSync(`raw_${n}.bin`),H=new Float32Array(b.buffer,b.byteOffset,b.length/4);const h=(k,y)=>{const q=Math.max(0,Math.min(71.999,(y+9)/.25)),j=Math.floor(q),o=R.w(k)*W;return H[o+j]+(H[o+j+1]-H[o+j])*(q-j)};const height=(x,y)=>{const a=Math.floor(x),f=x-a;return h(a,y)*(1-f)+h(a+1,y)*f};
+const [cx,cy,cz]=JSON.parse(process.argv[3]),[sx,sy,sz]=JSON.parse(process.argv[4]);
+const hits=JSON.parse(fs.readFileSync(`hits_${n}.json`)).filter(g=>g.flag);const G=JSON.parse(fs.readFileSync(`rec_${n}.json`)).filter(s=>s.k>300&&s.k<R.n-50&&!R.air[s.k]);
+const near=t=>hits.some(g=>t>g.t0-.03&&t<g.t1+.01);const who={};let S=[];
+for(const s of G){const u=s.up,f=s.fwd,sd=cross(u,f);let best=9,w='';for(const a of [-1,-.5,0,.5,1])for(const q of [-1,0,1]){const P=s.pos.map((x,j)=>x+f[j]*(cz+a*sz/2)+sd[j]*(cx+q*sx/2)+u[j]*(cy-sy/2)),d0=sub(P,R.at(s.k)),x=s.k+dot(d0,R.T[s.k]),k=R.w(Math.round(x)),d=sub(P,R.at(k)),y=dot(d,R.E[k]);const gap=dot(d,R.U[k])-height(k+dot(d,R.T[k]),y);if(gap<best){best=gap;w=`${a},${q}`}}S.push([best,near(s.t),w,s.k,s.t])}
+const q=(a,f)=>a.sort((x,y)=>x-y)[Math.floor(a.length*f)].toFixed(3);const T=S.filter(x=>x[1]).map(x=>x[0]),N=S.filter(x=>!x[1]).map(x=>x[0]);console.log(n,'touching: gap',T.length?[q(T,.1),q(T,.5),q(T,.9)]:'none','| not:',q(N,.001),q(N,.01),q(N,.1),q(N,.5));for(const x of S)if(x[1])who[x[2]]=(who[x[2]]||0)+1;console.log(JSON.stringify(who));

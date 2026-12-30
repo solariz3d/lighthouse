@@ -1,0 +1,5 @@
+// the road as it is: every row, a height each quarter metre, nothing evened -> raw_<name>.bin (Float32, n x 73)
+process.env.NO_COLOR='1';const fs=require('fs'),D='C:/consonance-scratch/b-d994/driver/',room=require(D+'race/room.js');const n=process.argv[2],c=require('./cars.js')[n];const L=room.readLine(c.line,c.up),M=room.readMesh(c.tree,c.track,c.layout),W=73,o=new Float32Array(L.length*W);
+function side(w,at){const P=w.pts,z=P[P.length-1];if(at<=z[0]){for(let i=1;i<P.length;i++)if(P[i][0]>=at){const a=P[i-1],b=P[i],d=b[0]-a[0];return d>1e-9?a[1]+(b[1]-a[1])*(at-a[0])/d:a[1]}}let a=P[0];for(const p of P)if(p[0]<=z[0]-1)a=p;return z[1]+(z[0]-a[0]>.2?(z[1]-a[1])/(z[0]-a[0]):0)*(at-z[0])}
+let bad=0,last=null;const row=L.map(r=>{if(!r.U||r.air)return null;const q=room.cut(M,r),a=room.walk(q,1),b=room.walk(q,-1);if(!a||!b)return null;const h=[];for(let j=0;j<W;j++){const y=-9+j*.25;h.push(y>=0?side(a,y):side(b,-y))}return h});
+const f=row.find(Boolean);row.forEach((h,i)=>{if(!h)bad++;h=h||last||f;last=h;o.set(h,i*W)});fs.writeFileSync(`raw_${n}.bin`,Buffer.from(o.buffer));console.log(n,L.length,'without road',bad);

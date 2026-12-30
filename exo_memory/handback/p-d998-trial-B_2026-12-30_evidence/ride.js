@@ -1,0 +1,14 @@
+// node ride.js <name> r0 r1 '<job json>'
+process.env.NO_COLOR='1';const fs=require('fs'),path=require('path'),D='C:/consonance-scratch/b-d994/driver/real/',{lua}=require(D+'hands_lua.js'),{road}=require(D+'hands_laps.js');const [n,a,b,job='{}']=process.argv.slice(2),r0=+a,r1=+b,c=require('./cars.js')[n],R=road(c.line,c.up);
+const G0=JSON.parse(fs.readFileSync(`rec_${n}.json`)),cn={};for(const s of G0)cn[s.lap]=(cn[s.lap]||0)+1;const lp=+Object.keys(cn).find(l=>cn[l]>5000),G=G0.filter(s=>s.lap===lp&&s.k>=r0&&s.k<=r1);
+const {dot,sub}=require(D+'hands_laps.js');for(const s of G)s.x=s.k+dot(sub(s.pos,R.at(s.k)),R.T[s.k]);
+const body=f=>fs.readFileSync(f,'utf8').trim(),tail=f=>body(f).split(/\r?\n/).slice(1).join('\n'),text=(q,t)=>`${q} = [=[\n${t}\n]=]\n`;const RB=fs.readFileSync(`raw_${n}.bin`),H=new Float32Array(RB.buffer,RB.byteOffset,RB.length/4);const g=[];for(let k=r0-20;k<=r1+40;k++){const w=R.w(k);g.push(w+' '+Array.from(H.subarray(w*73,w*73+73),x=>x.toFixed(3)).join(' '))}
+const J=JSON.parse(job),val=x=>`{${Object.entries(x).map(([k,v])=>k+'='+v).join(',')}}`;
+(async()=>{const head=`JOB=${val(J)}\nHands=(function()\n${body(D+'t180_hands.lua')}\nend)()\n${text('GROUND',g.join('\n'))}${text('LINE',tail(c.line))}${text('UP',tail(c.up))}${text('HELD',G.map(s=>[s.t.toFixed(4),s.x.toFixed(3),s.off.toFixed(4),s.v.toFixed(3),(s.head+s.slide).toFixed(4),s.head.toFixed(4),s.push.toFixed(2)].join(' ')).join('\n'))}`;
+const tmp='zz_ride_'+process.pid+'.lua';fs.copyFileSync('ride.lua',D+tmp);let O;try{O=(await lua(['hands_ground.lua',tmp],head))}finally{fs.unlinkSync(D+tmp)}
+// both smoothed over 50 ms each way
+const T=O.map(x=>x[0]);let j=0;const P=[];for(const s of G){while(j<T.length-1&&T[j]<s.t)j++;let q=0,m=0,l=0,e=0;for(let i=Math.max(0,j-16);i<=Math.min(T.length-1,j+16);i++){q+=O[i][2];m++}P.push([s.press,q/m,s.lean,Math.sin(O[j][3]),s.k])}
+const rms=f=>Math.sqrt(P.reduce((a,p)=>a+f(p)**2,0)/P.length),mean=i=>P.reduce((a,p)=>a+p[i],0)/P.length,cor=(i,k)=>{const a=mean(i),b=mean(k);let x=0,y=0,z=0;for(const p of P){x+=(p[i]-a)*(p[k]-b);y+=(p[i]-a)**2;z+=(p[k]-b)**2}return x/Math.sqrt(y*z)};
+const sd=i=>{const a=mean(i);return rms(p=>p[i]-a)};console.log(n,job,`press: middle ${mean(0).toFixed(1)} / ${mean(1).toFixed(1)}, spread ${sd(0).toFixed(1)} / ${sd(1).toFixed(1)}, apart ${rms(p=>p[0]-p[1]).toFixed(1)}, r ${cor(0,1).toFixed(3)} | lean deg spread ${(sd(2)*57.3).toFixed(2)} / ${(sd(3)*57.3).toFixed(2)}, apart ${(rms(p=>p[2]-p[3])*57.3).toFixed(2)}, r ${cor(2,3).toFixed(3)} | light ${(100*O.filter(x=>x[5]===0).length/O.length).toFixed(1)} %`);
+if(process.argv[6]){const [x,y]=process.argv[6].split(',').map(Number);let l=-9;for(const p of P)if(p[4]>=x&&p[4]<=y&&p[4]-l>=4){l=p[4];console.log(p[4],'press',p[0].toFixed(0),p[1].toFixed(0),'lean',(p[2]*57.3).toFixed(1),(p[3]*57.3).toFixed(1))}}
+})().catch(e=>{console.error(e.message);process.exit(1)});

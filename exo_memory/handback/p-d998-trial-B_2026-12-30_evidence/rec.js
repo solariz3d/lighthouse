@@ -1,0 +1,4 @@
+// the record of one drive, thinned to a moment each 12 ms or so, with the logged wheel loads: node rec.js <name> -> rec_<name>.json
+const fs=require('fs'),D='C:/consonance-scratch/b-d994/driver/real/',{road}=require(D+'hands_laps.js'),{drive}=require(D+'hands_game.js');const n=process.argv[2],c=require('./cars.js')[n],R=road(c.line,c.up);
+let last=-1,lap=0,pk=0;const o=[];for(const s of drive(c.run,R,{from:10})){if(!s.ok)continue;if(pk-s.k>R.n/2)lap++;pk=s.k;if(s.t-last<.0115)continue;last=s.t;o.push({t:s.t,lap,k:s.k,v:s.v,off:s.off,head:s.head,slide:s.slide,push:s.push,press:s.press,lean:s.lean,yaw:s.yaw,stick:s.stick,wheels:s.wheels,springs:s.springs,pos:s.pos,vel:s.vel,fwd:s.fwd,up:s.up,gas:s.gas,gear:s.gear})}
+fs.writeFileSync(`Z:/consonance/b-d998/rec_${n}.json`,JSON.stringify(o));console.log(n,o.length,'laps',lap);

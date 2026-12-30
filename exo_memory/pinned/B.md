@@ -14,7 +14,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**D997 arc (ASSETTO): `handback/p-d997-arc-B_2026-12-30.md`** (before: `p-d996-press-B`). t180-ai-driver `b-d997-arc` bca4406. Not driven yet. After a drive: `terms2.js` in its evidence on rows 4320-4470. To turn: `WHOLE_S` 0.2, `LIP_S`, `HOLD_S`, `TOUCH_S`; `LIGHT_SLIDE` 0.20. Press stays 18. No throw: push peaks at 30-40 degrees.
+**D998 trial (ASSETTO): `handback/p-d998-trial-B_2026-12-30.md`** (before: `p-d997-arc-B`). t180-ai-driver `b-d998-trial` 2ee9187. Not driven yet. After a drive: `rec.js`, `lap.js`, `places.js` in its evidence. To turn: `HAND` 6, `LEAD_S` 0.10, `CALM` 1.1, `TYRES_END` 190. Not found: the blow at Centrifuge 1467, 13502. Trial's damper 20, the car's 5.
 
 **L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
 
