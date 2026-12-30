@@ -1,14 +1,14 @@
-# E's carry (D993, the third drive read, 2026-12-30)
-- **The real Mach 6 drove all of what it was asked: row 10 to 5200, 5.19 km in 88 s** (E-54, driver `e-d993-whole` 5bb2ad3, car `Z:/consonance/e-d993/cars/e_d993_whole`). His files the same. He watched it: "it drove rlly nice and consistent to the jump, but was super ultra slow".
-- **Next is the jump and one whole lap, then speed** (plan_real_car_day_2026-12-30.md, 12:20). No mending was ordered with the reading.
-- **The table stops the car before the lip on purpose** (rows 5150 on, `why` = stop) and holds 147 km/h at 4960 to 5035 where he drove 194 to 204. Both must go before a jump. The lip is asked for by itself, never times the share.
-- **Rows 4250 to 4560 are where more speed will bite first:** 164 m/s2 in the hollow at 4280, then 4.9 m left of the line. The trial does not show it, even begun in the game's state.
-- **Roughness 0.4 in the trial is too much** up to row 4230: 0.2 to 0.35. At 0.4 it threw cars the game did not.
-- **Positive "off" is LEFT** in way.js, hands_game.js and hands_road.js.
-- **`_evidence/rough.js` gives Bravo's 3.1 on the second drive** (raw, span 0.035), so its figures compare with his.
-- **Line, up and speeds are one set.** Never move the line without the other two: `Z:/consonance/a-d993/final.sh`.
-- **The run's clock starts at loading, 12 s before the lights.** Exit code 3221225477 is how every run ends that our app closes.
-- **A new drive needs a new folder:** copy third/, new run name in lay.cjs, go.sh, restore_try.cjs, then lay, then restore_try on copies with that exact order.
+# E's carry (D994, the whole car handed on, 2026-12-30)
+- **Two drives lie ready, not started, only on the chair's GO:** the whole lap `bash Z:/consonance/e-d994/drives/whole/go.sh` first; `drives/rest/go.sh` (row 5624 on, from a stand) if the jump throws it. Stop files `work/STOP` beside each. Driver `e-d994-whole` 5b5318c, car `Z:/consonance/e-d994/cars/e_d994_whole`, stabilizer -3.
+- **The reader runs by itself** into `read.txt` beside go.sh. Read first: `JMP|...|came` with `foreseen`, the bounce, rows 5560 to 5800, then 4300 to 4560.
+- **Foreseen:** the lip at 350 to 358 km/h (382 asked, 284 needed), held about 0.6 s, down 12 to 13 m past the edge. Holds that long at that speed are not seen in the game yet.
+- **real_lap.js cannot say where the car comes down:** in the air it follows the line, about 1 m past the edge whatever the hold. Only air_try.js says it.
+- **A figure that stays the same when its cause changes is the trial's own.** That is how I found it.
+- **A new pass is one command:** `bash Z:/consonance/e-d994/final.sh <car> <drives folder>`, 76 s, parts side by side. It wants a new car name and a new folder. Copies in `_evidence/` of p-d994-whole-E.
+- **The stabilizer:** `build.js --stab -3`; `speeds.js --stab` must say the same.
+- **For the speed lap:** the table counts no gear change (0.25 s each), the burner comes in late (row 5112), third meets the limiter at about 352 km/h. Our own car pushed 26 m/s2 with the burner at 90 to 180 km/h (9 samples), t180_car.txt says 8.
+- **The parked car stands 4.4 m from the line at row 9614;** a touch ends the run.
+- Tests of this lap: Harmonia, once, at the landing.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
