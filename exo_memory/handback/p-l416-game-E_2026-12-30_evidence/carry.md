@@ -1,0 +1,10 @@
+# E's carry (L416 game handed on, 2026-12-30)
+- **The game's queue on L:** `C:/consonance-scratch/l416-game`: orders in `queue/`, answers in `runs/`, `work/queue.log` says all. It runs from its own copy `runner/` (a git worktree): change the code in `C:/consonance-scratch/e-l416`, commit, then `git -C runner checkout --detach <sha>`. The app and `place286.js` are taken at each run; `queue987.js` only at a start: `touch work/STOP`, wait for "STOP found", `mv work/STOP work/STOP.off`, `work/start.ps1`. Until 6:50.
+- **After a restart of the machine:** `work/CURRENT.txt`, then `place286.js restore <that>`; must print SAME twice. The queue refuses to start until then and gives the command.
+- **Read first in a run:** `node harness/tools/pairs.js <run>/rec --profile <csv>`: the start, every meeting, laps, touches. Then `freezes` in done.json.
+- **Today's driver on L is the desktop's:** 108.1, 100.7, 100.2 s. Rows 5575 to 5700: a knock whose cost differs by chance, 4.8 to 6.0 s for that stretch. Do not read a second of lap time as a result.
+- **Two equal blind cars never meet from the pits** (5 to 8 s apart). From the grid they do: in lap 2 nose to tail at 300 km/h. The "before" film: `film/two_blind_from_the_grid.mp4`.
+- **The grid:** `"start": "grid"`, skins by chance with a seed. The lights are `sim.isSessionStarted`, about 11 s in. His empty car ROLLS on a grid without input; the app holds it now (events `held`, `set_back`).
+- **The patch asks "Did Assetto Corsa just crash?"** when a game starts under half a minute after one of ours, and waits for a click. Its switch is off during a run (`cfg/extension/general.ini`, put back).
+- **Second track laid, not run:** order `E-4-second-track-grid`, on hold; "never before the races". Take `"hold": true` out when they are done. Its line is in `C:/consonance-scratch/e-l416-lines/out`, made by `roadline.js`; the road reader is not in the builder's main any more: `git show d26ef854:tools/read_track.cjs`.
+- **No tests at "check it":** a hook refuses them; `BUG="<what was seen>"` for a fault met.

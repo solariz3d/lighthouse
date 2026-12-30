@@ -1,0 +1,8 @@
+order | start | cars | laps (s) of each car | end | freezes | his folders the same
+E-1-today-alone | pits | 1 | 1: 108.05 100.72 100.23 | reason=laps | 0 | false
+A-1-see-two | pits | 2 | 1: 107.32; 2: none | reason=cap | 0 | true
+C-1-wide-both | pits | 2 | 1: 110.50 102.50; 2: none | reason=cap | 2 | true
+E-2-today-two | pits | 2 | 1: 110.83 99.95; 2: 115.74 99.81 | reason=laps | 0 | true
+B-1-both-choose | pits | 2 | - | never reached the track | - | true
+E-3-today-two-grid | grid | 2 | 1: 104.26 99.86; 2: 102.98 100.91 | reason=laps | 0 | true
+A-3-grid-both | grid | 2 | 1: none; 2: none | reason=contact | 0 | true
