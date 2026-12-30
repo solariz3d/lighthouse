@@ -1,0 +1,101 @@
+The same trial with December's two rules in the hands' place (hands_try.js --rule path | rate), then laps at 0.7 of the speeds
+== old_path --only kicks --rule path
+KICKS "his"
+   100 km/h  LEAVES at 2.41 s       | LEAVES at 2.43 s       | LEAVES at 2.31 s      
+   150 km/h  LEAVES at 2.54 s       | LEAVES at 2.44 s       | LEAVES at 2.57 s      
+   200 km/h  LEAVES at 3.93 s       | LEAVES at 2.64 s       | LEAVES at 3.04 s      
+   250 km/h  LEAVES at 7.25 s       | LEAVES at 5.63 s       | 19.77 23.79 10.46     
+   300 km/h  1.07 0.26 0.07         | 1.76 0.21 0.09         | 2.93 0.61 0.48        
+   350 km/h  1.16 0.07 0.00         | 2.76 0.06 0.00         | 5.08 1.67 0.97        
+   400 km/h  1.18 0.06 0.00         | 3.07 0.13 0.03         | 5.54 1.58 0.74        
+   450 km/h  1.23 0.09 0.00         | 3.84 0.29 0.02         | 7.28 3.53 1.62        
+   500 km/h  1.27 0.11 0.01         | 4.54 0.45 0.03         | 9.85 5.78 5.02        
+   550 km/h  1.29 0.12 0.01         | 5.09 0.58 0.04         | 13.64 5.30 5.17       
+KICKS "december"
+   100 km/h  LEAVES at 6.89 s       | LEAVES at 9.38 s       | LEAVES at 4.84 s      
+   150 km/h  LEAVES at 5.27 s       | LEAVES at 3.52 s       | LEAVES at 3.78 s      
+   200 km/h  LEAVES at 4.45 s       | LEAVES at 2.99 s       | LEAVES at 3.36 s      
+   250 km/h  LEAVES at 2.38 s       | LEAVES at 2.51 s       | LEAVES at 2.9 s       
+   300 km/h  LEAVES at 2.15 s       | LEAVES at 2.38 s       | LEAVES at 2.76 s      
+   350 km/h  LEAVES at 2.22 s       | LEAVES at 2.37 s       | LEAVES at 2.78 s      
+   400 km/h  LEAVES at 2.35 s       | LEAVES at 2.36 s       | LEAVES at 2.8 s       
+   450 km/h  LEAVES at 3.34 s       | LEAVES at 2.35 s       | LEAVES at 2.83 s      
+   500 km/h  LEAVES at 3.33 s       | LEAVES at 2.35 s       | LEAVES at 2.84 s      
+   550 km/h  LEAVES at 3.32 s       | LEAVES at 2.35 s       | LEAVES at 2.86 s      
+KICKS "keen"
+   100 km/h  LEAVES at 1.85 s       | LEAVES at 1.97 s       | LEAVES at 0.5 s       
+   150 km/h  LEAVES at 1.93 s       | LEAVES at 1.97 s       | LEAVES at 0.5 s       
+   200 km/h  LEAVES at 3.01 s       | LEAVES at 1.97 s       | LEAVES at 2.2 s       
+   250 km/h  LEAVES at 4.18 s       | LEAVES at 4.26 s       | LEAVES at 5.62 s      
+   300 km/h  0.58 2.46 7.07 GROWS   | 9.58 9.37 8.81         | LEAVES at 5.61 s      
+   350 km/h  0.72 0.72 0.79 GROWS   | 3.24 2.65 2.71 GROWS   | LEAVES at 5.38 s      
+   400 km/h  0.76 0.53 0.50         | 2.89 1.96 1.83         | LEAVES at 4.99 s      
+   450 km/h  0.63 0.41 0.30         | 2.90 1.56 1.22         | LEAVES at 4.74 s      
+   500 km/h  0.60 0.24 0.14         | 2.88 1.28 0.84         | LEAVES at 4.51 s      
+   550 km/h  0.60 0.24 0.13         | 2.97 1.19 0.75         | LEAVES at 4.2 s       
+KICKS "dull"
+   100 km/h  LEAVES at 2.3 s        | LEAVES at 4.06 s       | LEAVES at 3.9 s       
+   150 km/h  LEAVES at 4.03 s       | LEAVES at 3.75 s       | LEAVES at 3.99 s      
+   200 km/h  LEAVES at 4.54 s       | LEAVES at 4.24 s       | LEAVES at 4.47 s      
+   250 km/h  LEAVES at 8.92 s       | LEAVES at 8.16 s       | LEAVES at 10.25 s     
+   300 km/h  5.32 6.21 7.50 GROWS   | 3.27 13.44 13.49 GROWS | 7.91 9.49 4.99        
+   350 km/h  3.02 0.55 0.97 GROWS   | 11.74 3.27 2.73        | 11.23 18.58 10.30     
+   400 km/h  3.11 0.40 0.81 GROWS   | 13.96 2.50 1.69        | 20.46 34.62 6.36      
+   450 km/h  3.39 0.95 1.24 GROWS   | 15.70 2.61 5.67 GROWS  | LEAVES at 2.66 s      
+   500 km/h  3.65 1.47 2.28 GROWS   | 14.90 5.27 6.18 GROWS  | LEAVES at 2.3 s       
+   550 km/h  3.80 1.71 2.74 GROWS   | 13.87 7.75 4.98        | LEAVES at 2.11 s      
+== old_path_lap --only laps --rule path --pace 0.7
+LAP "his": LEAVES at row 499.3, 235 km/h, 7.61 s; off the line middle 4.94 m, 19 in 20 under 25.0, most 39.5; past 70 58 %, slide over 20 deg 55 %
+LAP "december": LEAVES at row 292, 218 km/h, 3.7 s; off the line middle 1.06 m, 19 in 20 under 7.8, most 11.2; past 70 21 %, slide over 20 deg 21 %
+LAP "keen": LEAVES at row 358.6, 226.7 km/h, 4.92 s; off the line middle 1.80 m, 19 in 20 under 17.0, most 25.6; past 70 40 %, slide over 20 deg 37 %
+LAP "dull": LEAVES at row 315.4, 219.1 km/h, 4.37 s; off the line middle 3.57 m, 19 in 20 under 36.7, most 40.0; past 70 39 %, slide over 20 deg 21 %
+== old_rate --only kicks --rule rate
+KICKS "his"
+   100 km/h  2.63 0.28 0.01         | 2.78 0.16 0.01         | 4.90 5.32 4.06        
+   150 km/h  2.69 0.21 0.00         | 3.48 0.26 0.02         | 3.17 1.39 4.06 GROWS  
+   200 km/h  2.74 0.19 0.01         | 4.54 0.94 0.33         | 3.77 2.37 2.38 GROWS  
+   250 km/h  2.82 0.18 0.02         | 6.88 1.38 0.23         | 6.80 3.99 4.51 GROWS  
+   300 km/h  2.90 0.14 0.22 GROWS   | 10.29 2.15 2.21 GROWS  | 16.80 1.62 5.01 GROWS 
+   350 km/h  2.89 0.24 0.31 GROWS   | 11.83 3.63 3.45        | 21.77 2.07 13.54 GROWS
+   400 km/h  2.88 0.28 0.33 GROWS   | 12.47 4.95 3.79        | 20.44 6.43 14.88 GROWS
+   450 km/h  2.87 0.34 0.37 GROWS   | 13.27 6.98 4.13        | 18.16 13.67 14.62 GROWS
+   500 km/h  2.86 0.39 0.40 GROWS   | 13.82 9.11 4.18        | 15.13 21.11 12.71     
+   550 km/h  2.85 0.43 0.42         | 14.18 10.84 4.04       | 11.75 27.67 9.87      
+KICKS "december"
+   100 km/h  3.04 0.34 0.06         | 5.51 0.50 1.62 GROWS   | 5.32 0.74 3.73 GROWS  
+   150 km/h  2.88 0.25 0.03         | 4.91 0.66 1.14 GROWS   | 3.64 1.83 2.47 GROWS  
+   200 km/h  2.80 0.19 0.01         | 4.42 0.60 0.82 GROWS   | 2.78 2.34 1.55        
+   250 km/h  2.73 0.15 0.02         | 3.65 0.39 0.43 GROWS   | 2.67 1.49 1.13        
+   300 km/h  2.72 0.14 0.02         | 3.52 0.35 0.38 GROWS   | 2.48 1.58 0.94        
+   350 km/h  2.72 0.13 0.02         | 3.65 0.41 0.45 GROWS   | 2.08 2.21 0.65        
+   400 km/h  2.73 0.13 0.03         | 3.78 0.48 0.50 GROWS   | 1.76 2.76 0.40        
+   450 km/h  2.74 0.12 0.03         | 3.92 0.56 0.55         | 1.51 3.23 0.23        
+   500 km/h  2.75 0.12 0.04         | 4.07 0.64 0.59         | 1.48 3.49 0.25        
+   550 km/h  2.76 0.12 0.04         | 4.22 0.72 0.64         | 1.44 3.73 0.44        
+KICKS "keen"
+   100 km/h  2.55 0.29 0.01         | 1.41 0.48 0.76 GROWS   | 6.23 9.71 8.80        
+   150 km/h  2.60 0.27 0.01         | 2.98 0.14 0.01         | 7.05 10.39 11.64 GROWS
+   200 km/h  2.64 0.23 0.01         | 3.90 0.22 0.01         | 9.70 13.34 9.92       
+   250 km/h  2.68 0.17 0.01         | 4.98 0.56 0.09         | 9.05 14.23 9.51       
+   300 km/h  2.70 0.14 0.02         | 6.32 1.25 0.32         | 10.68 9.94 13.66 GROWS
+   350 km/h  2.72 0.12 0.03         | 7.53 1.56 0.30         | 14.72 7.54 16.19 GROWS
+   400 km/h  2.73 0.11 0.03         | 8.42 1.68 0.24         | 17.87 5.85 17.80 GROWS
+   450 km/h  2.74 0.11 0.04         | 9.69 1.88 0.19         | 19.95 5.15 15.85 GROWS
+   500 km/h  2.75 0.10 0.05         | 10.90 2.15 0.20        | 21.24 4.82 11.74 GROWS
+   550 km/h  2.76 0.10 0.06         | 11.89 2.37 0.26        | 22.02 4.49 7.19 GROWS 
+KICKS "dull"
+   100 km/h  2.81 0.43 0.07         | 3.17 0.89 0.49         | 1.05 0.38 0.35        
+   150 km/h  2.75 0.35 0.19         | 3.44 1.68 1.24         | 2.72 1.44 2.32 GROWS  
+   200 km/h  3.17 0.42 0.08         | 7.51 1.05 2.05 GROWS   | 8.75 1.27 7.23 GROWS  
+   250 km/h  3.34 0.27 0.84 GROWS   | 7.30 6.74 4.39         | 5.39 17.32 2.28       
+   300 km/h  2.20 1.68 0.52         | 3.27 14.69 4.73        | 10.67 18.52 17.67     
+   350 km/h  1.78 2.22 0.24         | 5.51 15.76 12.16       | 15.17 18.88 16.34     
+   400 km/h  1.67 2.37 0.18         | 5.22 14.65 15.09 GROWS | 22.60 28.72 15.41     
+   450 km/h  1.53 2.58 0.13         | 5.85 12.44 18.92 GROWS | 34.15 44.75 8.40      
+   500 km/h  1.45 2.70 0.14         | 9.13 8.93 21.81 GROWS  | LEAVES at 3.15 s      
+   550 km/h  1.41 2.76 0.14         | 11.87 11.68 24.09 GROWS | LEAVES at 2.74 s      
+== old_rate_lap --only laps --rule rate --pace 0.7
+LAP "his": LEAVES at row 1808.4, 243.3 km/h, 23.58 s; off the line middle 6.32 m, 19 in 20 under 28.2, most 40.0; past 70 17 %, slide over 20 deg 16 %
+LAP "december": LEAVES at row 447.5, 221.8 km/h, 6.81 s; off the line middle 6.80 m, 19 in 20 under 30.7, most 40.0; past 70 0 %, slide over 20 deg 40
+LAP "keen": whole; off the line middle 5.36 m, 19 in 20 under 16.4, most 28.7; past 70 1 %, slide over 20 deg 5 %
+LAP "dull": LEAVES at row 440, 220.6 km/h, 6.95 s; off the line middle 9.77 m, 19 in 20 under 37.9, most 39.2; past 70 47 %, slide over 20 deg 42 %

@@ -1,0 +1,51 @@
+Laps at other paces, and four drives the rule was not tuned on (at 1 and 0.7 of their speeds)
+== p7 --only laps --pace 0.7
+LAP "his": whole; off the line middle 1.11 m, 19 in 20 under 3.9, most 10.0; past 70 11 %, slide over 20 deg 10 %
+LAP "december": whole; off the line middle 2.45 m, 19 in 20 under 20.9, most 38.8; past 70 15 %, slide over 20 deg 37 %
+LAP "keen": whole; off the line middle 1.19 m, 19 in 20 under 3.4, most 5.7; past 70 3 %, slide over 20 deg 1 %
+LAP "dull": whole; off the line middle 3.15 m, 19 in 20 under 18.7, most 37.9; past 70 49 %, slide over 20 deg 36 %
+== p8 --only laps --pace 0.8
+LAP "his": whole; off the line middle 1.50 m, 19 in 20 under 4.1, most 8.9; past 70 16 %, slide over 20 deg 15 %
+LAP "december": LEAVES at row 3907.9, 236 km/h, 51.4 s; off the line middle 6.80 m, 19 in 20 under 30.5, most 39.7; past 70 15 %, slide over 20 deg 55
+LAP "keen": whole; off the line middle 1.52 m, 19 in 20 under 4.2, most 5.6; past 70 4 %, slide over 20 deg 5 %
+LAP "dull": LEAVES at row 1868.4, 287.9 km/h, 21.22 s; off the line middle 5.85 m, 19 in 20 under 26.8, most 39.7; past 70 77 %, slide over 20 deg 40 
+== drive 1 pace 1
+   "his": whole; off the line middle 1.95 m, 19 in 20 under 11.4, most 21.4; 
+   "december": LEAVES at row 720, 358.3 km/h, 9.48 s; off the line middle 7.54 m, 19 in 20 under 28.1, most 39.8; 
+   "keen": whole; off the line middle 2.03 m, 19 in 20 under 8.8, most 15.1; 
+   "dull": LEAVES at row 648.6, 345.3 km/h, 8.96 s; off the line middle 10.82 m, 19 in 20 under 32.7, most 39.8; 
+== drive 1 pace 0.7
+   "his": whole; off the line middle 0.99 m, 19 in 20 under 3.3, most 6.4; 
+   "december": whole; off the line middle 2.27 m, 19 in 20 under 12.6, most 21.4; 
+   "keen": whole; off the line middle 1.05 m, 19 in 20 under 3.4, most 6.2; 
+   "dull": LEAVES at row 3076.3, 270.3 km/h, 43.36 s; off the line middle 4.32 m, 19 in 20 under 24.4, most 36.6; 
+== drive 2 pace 1
+   "his": whole; off the line middle 2.33 m, 19 in 20 under 15.3, most 26.3; 
+   "december": LEAVES at row 1782.8, 362.3 km/h, 19.62 s; off the line middle 13.24 m, 19 in 20 under 32.4, most 40.0; 
+   "keen": whole; off the line middle 2.18 m, 19 in 20 under 7.0, most 9.3; 
+   "dull": LEAVES at row 668.3, 353.6 km/h, 9.67 s; off the line middle 28.01 m, 19 in 20 under 35.0, most 39.9; 
+== drive 2 pace 0.7
+   "his": whole; off the line middle 0.89 m, 19 in 20 under 3.0, most 10.5; 
+   "december": whole; off the line middle 2.31 m, 19 in 20 under 15.8, most 25.1; 
+   "keen": whole; off the line middle 1.08 m, 19 in 20 under 3.9, most 8.4; 
+   "dull": LEAVES at row 3499.2, 204.7 km/h, 51.02 s; off the line middle 2.75 m, 19 in 20 under 25.6, most 39.7; 
+== drive 3 pace 1
+   "his": whole; off the line middle 1.80 m, 19 in 20 under 16.3, most 23.7; 
+   "december": LEAVES at row 1763.7, 365.6 km/h, 19.19 s; off the line middle 11.16 m, 19 in 20 under 30.4, most 40.0; 
+   "keen": whole; off the line middle 2.05 m, 19 in 20 under 6.6, most 12.3; 
+   "dull": LEAVES at row 694.1, 354 km/h, 9.24 s; off the line middle 7.23 m, 19 in 20 under 30.4, most 40.0; 
+== drive 3 pace 0.7
+   "his": whole; off the line middle 1.07 m, 19 in 20 under 3.5, most 8.8; 
+   "december": whole; off the line middle 1.79 m, 19 in 20 under 8.4, most 13.0; 
+   "keen": whole; off the line middle 1.10 m, 19 in 20 under 3.7, most 6.3; 
+   "dull": LEAVES at row 663.1, 242.7 km/h, 12.55 s; off the line middle 2.36 m, 19 in 20 under 28.6, most 39.9; 
+== drive 4 pace 1
+   "his": whole; off the line middle 3.08 m, 19 in 20 under 22.1, most 27.7; 
+   "december": LEAVES at row 440.4, 366.8 km/h, 4.69 s; off the line middle 3.45 m, 19 in 20 under 33.6, most 39.9; 
+   "keen": whole; off the line middle 2.53 m, 19 in 20 under 8.4, most 11.2; 
+   "dull": LEAVES at row 393.5, 349.7 km/h, 4.28 s; off the line middle 10.25 m, 19 in 20 under 30.6, most 39.2; 
+== drive 4 pace 0.7
+   "his": whole; off the line middle 1.25 m, 19 in 20 under 5.6, most 15.9; 
+   "december": whole; off the line middle 2.50 m, 19 in 20 under 14.0, most 18.3; 
+   "keen": whole; off the line middle 1.29 m, 19 in 20 under 3.8, most 6.5; 
+   "dull": whole; off the line middle 6.23 m, 19 in 20 under 33.5, most 38.8; 

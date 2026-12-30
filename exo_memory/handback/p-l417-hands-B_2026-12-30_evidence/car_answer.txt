@@ -1,0 +1,8 @@
+33691 moments on the road, 26 recordings
+PUSH = { press = 0.474, speed = 0.418, bend = 0.34, nose = 20.0 }   r2 0.960, out by 10.5 m/s2 (root mean square)
+20-40 m/s, 170 stretches: KEEN 3.8, HOME -1.6, settles in 0.11 s; after up to 0.8 s out by 0.18 rad/s and 3.6 deg of slide
+40-60 m/s, 116 stretches: KEEN 19.6, HOME 11.6, settles in 2.10 s; after up to 0.8 s out by 0.36 rad/s and 5.5 deg of slide   (NOT to be used: no settling found)
+60-80 m/s, 308 stretches: KEEN 2.9, HOME 0.6, settles in 0.07 s; after up to 0.8 s out by 0.46 rad/s and 7.8 deg of slide
+80-100 m/s, 686 stretches: KEEN 4.4, HOME 4.3, settles in 0.14 s; after up to 0.8 s out by 0.54 rad/s and 6.9 deg of slide
+100-120 m/s, 499 stretches: KEEN 4.9, HOME 4.9, settles in 0.09 s; after up to 0.8 s out by 0.40 rad/s and 4.9 deg of slide
+120-150 m/s, 680 stretches: KEEN 4.6, HOME 5.0, settles in 0.07 s; after up to 0.8 s out by 0.24 rad/s and 2.3 deg of slide
