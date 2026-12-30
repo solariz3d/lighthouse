@@ -7,14 +7,14 @@
 
 ## READ FIRST
 - His words: `briefs/t180_export_ai_line.md` (the newest at the end) · `loop/his_line_the_road_and_the_foot_2026-12-28.md` · `loop/plan_driver_next_rounds_2026-12-29.md` (HIS ORDER; last part, the override).
-- `handback/p-d697-steer-B_2026-12-05.md` §13 to §18: our rule in his real car, three runs, and the fourth never run.
+- `handback/p-d697-steer-B_2026-12-05.md` §13 to §19: our rule in his real car; §19 is the fourth run, red.
 - `handback/p-d697-p3-B_2026-12-05.md`:105-151, his controller read line by line · `loop/our_driver_how_it_works_2026-12-28.md` · `handback/p-d706-aisteer-C_2026-12-07.md` §8, §11, the opponent's slot.
 
 ## What is known (checked tonight unless marked)
 1. **In the player's seat the real car steers.** December, arm 7: off by 18 m to on the line in 2.4 s, then overshot, a growing swing, off. In an opponent's slot its wheels stay at 0.000 (CSP 0.2.11; not tried again on 0.3.1).
 2. **Why it swung: the stick is not a wheel angle, it asks how fast the nose shall turn.** `script_wheelsteerctrlr.lua` (v0.13.0): `targetYawRate = steerNormalizedInput * -12`, the same at every speed. December's first rules sent it an aim angle.
 3. **His lap says the same** (`C:/consonance-scratch/lib-s125/stick.js`, `stick2.js`): stick against the nose's turning -0.80, at once; the path follows about 0.15 s later. 100 degrees of stick give 58 to 81 degrees a second from 150 to 530 km/h, nearly one number. He is within 5 degrees of straight 28 % of the lap, past 70 for 31 %, and changes side 44 times.
-4. **The right rule was written on 12-05 and never driven in the car:** v5, an outer rule (path, its bend, how fast the nose should turn) and an inner one on the car's own measured turning (§18; 20 of 20 on made-up cars). v4's caps by speed came from the old car.
+4. **PUT RIGHT 06:4x (the chair caught it): the turning-rate rule WAS driven in the real car, and it swung** (`handback/p-d697-steer-B_2026-12-05.md` §19; again on 12-07, `handback/p-d706-scorecard-P_2026-12-07.md` §21). The aim angle was not the whole cause. `loop/seams_l417_real_car_2026-12-30.md` holds over this page. The rule, v5: an outer rule (path, its bend, how fast the nose should turn) and an inner one on the car's own measured turning (§18; 20 of 20 on made-up cars). v4's caps by speed came from the old car.
 5. **The seam** (`script.lua`:211-240): `if car.isAIControlled` our driver, else `controls.update()`, the jacks, the car's own steer controller. The real car needs ours to write what a player writes: stick, gas, brake, gear, jacks (`state.jumpJackSystem`), override (`controls.turbine.burner`), corner control (clutch); and none of ours that pushes: no scripted wheel force, no written revs, tyres and brakes as the author's.
 6. **How he uses it:** 93 % of the lap over 7,000 rpm, up at about 9,130, 20 upshifts; override 11 holds, only flat out as the nose comes back (`gears.js`, `burner.js`); foot flat 79 %, brake 12 %.
 7. **What carries over from L416:** where to be and when to brake, the road, the jumps' take-off speed, seeing and choosing, the freeze mend. **What does not:** the wheels, the push, the launch's steadying, the landing's.
