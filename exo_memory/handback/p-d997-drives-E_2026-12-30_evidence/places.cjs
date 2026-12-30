@@ -1,0 +1,5 @@
+// the trial's farthest metres off beside the game's, every place of 50 rows: node places.cjs <parts folder> <name=run> ... ; laps of a run side by side, tab separated
+const fs=require('fs'),W='C:/consonance-scratch/e-d994/driver/real/',{record}=require(W+'real_record.js'),{split}=require(W+'real_lapread.js'),[H,...runs]=process.argv.slice(2);const C=[],w=(r,n)=>((r%n)+n)%n;let n=0;const far=(A,f,g)=>{const o={};for(const x of A){const k=Math.floor(w(f(x),n)/50);if(!(k in o)||Math.abs(g(x))>Math.abs(o[k]))o[k]=g(x)}return o};
+for(const x of runs){const [nm,run]=x.split('='),R=record(run);n=R.n;for(const l of split(R))if(l.S.length>2000&&w(l.S[l.S.length-1].row,n)>n-60||l.S.length>9000)C.push([nm+' lap '+l.lap,far(l.S.filter(s=>!R.air[w(s.row,n)]),s=>s.row,s=>s.off)])}
+const t=[];for(let i=0;i<8;i++)for(const x of JSON.parse(fs.readFileSync(`${H}/part${i}.json`)))if(x[2]!==99&&Math.abs(x[2])<60)t.push(x);const T=far(t,x=>x[1],x=>x[2]);
+console.log(['rows from','trial, smooth road',...C.map(c=>c[0])].join('\t'));for(let k=0;k*50<n;k++)console.log([k*50,T[k]===undefined?'':T[k].toFixed(1),...C.map(c=>c[1][k]===undefined?'':c[1][k].toFixed(1))].join('\t'));

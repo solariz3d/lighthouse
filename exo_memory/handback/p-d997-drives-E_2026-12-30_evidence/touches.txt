@@ -1,0 +1,69 @@
+E-67-thunderhead-08-sum events {"tyres":156,"film":16,"neutral_throttle":1,"stall":1,"moved":1,"neutral_throttle_end":1,"move_check":1,"stall_end":1,"takeoff":10,"landing":10,"lap":1} | coll, the commonest: {"0.000":93568}
+E-68-centrifuge-08 events {"tyres":411,"film":42,"neutral_throttle":1,"stall":1,"moved":1,"takeoff":1,"neutral_throttle_end":1,"landing":1,"move_check":1,"stall_end":1,"collision":222,"lap":1} | coll, the commonest: {"0.000":301375,"0.003":33,"0.004":30,"0.005":28,"0.002":24}
+  rows 4427-4427 438->438 km/h, depth 0.001, off 0.7
+  rows 4526-4552 438->438 km/h, depth 0.016, off 1.2
+  rows 12562-12600 428->413 km/h, depth 0.027, off -2.3
+  rows 13621-13650 435->436 km/h, depth 0.028, off -0.3
+E-69-centrifuge-08-way events {"tyres":363,"film":37,"neutral_throttle":1,"stall":1,"moved":1,"takeoff":3,"neutral_throttle_end":1,"landing":3,"move_check":1,"stall_end":1,"collision":991,"lap":1} | coll, the commonest: {"0.000":266218,"0.003":136,"0.002":119,"0.004":113,"0.005":105}
+  rows 1470-1472 398->399 km/h, depth 0.021, off 0.1
+  rows 4423-4423 439->439 km/h, depth 0.003, off 0.6
+  rows 4526-4556 438->438 km/h, depth 0.026, off 1.3
+  rows 7500-7500 406->406 km/h, depth 0.001, off 0.3
+  rows 7795-7797 374->373 km/h, depth 0.01, off -0.1
+  rows 10663-10678 438->438 km/h, depth 0.013, off 0.6
+  rows 10815-10837 438->437 km/h, depth 0.012, off -0.2
+  rows 11155-11162 438->438 km/h, depth 0.01, off 0.5
+  rows 11302-11335 438->437 km/h, depth 0.03, off 0.2
+  rows 11647-11661 425->420 km/h, depth 0.015, off -0.6
+  rows 12238-12247 438->437 km/h, depth 0.021, off 0.1
+  rows 12391-12445 435->438 km/h, depth 0.097, off 0.4
+  rows 12559-12596 438->437 km/h, depth 0.087, off -3.5
+  rows 12816-12855 422->413 km/h, depth 0.042, off 1.4
+  rows 13106-13167 429->436 km/h, depth 0.017, off 0.1
+  rows 13507-13522 434->430 km/h, depth 0.01, off -0.3
+  rows 13614-13667 437->437 km/h, depth 0.037, off -3.8
+  rows 14047-14069 381->372 km/h, depth 0.016, off 0.4
+  rows 29175-29193 380->380 km/h, depth 0.007, off -0.1
+  rows 29356-29370 381->380 km/h, depth 0.01, off 0.2
+  rows 29432-29455 374->363 km/h, depth 0.015, off 1.4
+  rows 29511-29519 316->308 km/h, depth 0.02, off 1.6
+  rows 30510-30514 373->371 km/h, depth 0.009, off -1.1
+  rows 33572-33573 400->400 km/h, depth 0.004, off 0.9
+  rows 33756-33790 420->413 km/h, depth 0.007, off -0.3
+  rows 33956-33979 386->378 km/h, depth 0.005, off -0.5
+  rows 34386-34387 310->310 km/h, depth 0.005, off 0.2
+E-70-thunderhead-three-laps events {"tyres":431,"film":44,"neutral_throttle":1,"stall":1,"moved":1,"neutral_throttle_end":1,"move_check":1,"stall_end":1,"takeoff":26,"landing":26,"lap":3} | coll, the commonest: {"0.000":246650}
+E-67-thunderhead-08-sum
+  row 4436 2.8 m 397 km/h: touch none; press to 269
+  touching by deepest spring m: 0-0.15: 0.0 % of 82413 | 0.15-0.18: 0.0 % of 1013 | 0.18-0.2: 0.0 % of 428 | 0.2-0.22: 0.0 % of 84 | 0.22-0.24: 0.0 % of 50 | 0.24-0.26: 0.0 % of 89 | 0.26-0.28: 0.0 % of 108
+  touching by middle spring m: 0-0.15: 0.0 % of 82853 | 0.15-0.18: 0.0 % of 645 | 0.18-0.2: 0.0 % of 49 | 0.2-0.22: 0.0 % of 79 | 0.22-0.24: 0.0 % of 122
+  press over 200: km/h 300-360 0 % of 224 | 360-400 0 % of 1
+E-68-centrifuge-08
+  row 10730 2.1 m 438 km/h: touch none; press to 219
+  row 11205 2.1 m 438 km/h: touch none; press to 222
+  row 11384 3.1 m 438 km/h: touch none; press to 192
+  row 12582 -2.7 m 421 km/h: touch none; press to 221
+  touching by deepest spring m: 0-0.15: 0.0 % of 282450 | 0.15-0.18: 0.0 % of 3291 | 0.18-0.2: 0.1 % of 1295 | 0.2-0.22: 0.6 % of 1562 | 0.22-0.24: 1.3 % of 933 | 0.24-0.26: 11.8 % of 544 | 0.26-0.28: 39.2 % of 342
+  touching by middle spring m: 0-0.15: 0.0 % of 284442 | 0.15-0.18: 0.0 % of 2089 | 0.18-0.2: 0.4 % of 1452 | 0.2-0.22: 1.7 % of 1340 | 0.22-0.24: 9.6 % of 513 | 0.24-0.26: 21.2 % of 485 | 0.26-0.28: 39.8 % of 103
+  press over 200: km/h 300-360 0 % of 1 | 360-400 0 % of 160 | 400-425 33 % of 193 | 425-460 10 % of 1554
+E-69-centrifuge-08-way
+  row 501 2.4 m 293 km/h: touch none; press to 117
+  row 1520 3.1 m 381 km/h: touch row 1470 off 0.1, 0.27 s before 2 m; press to 114
+  row 10912 2.2 m 438 km/h: touch row 10815 off -0.2, 0.65 s before 2 m; press to 214
+  row 11392 3.3 m 438 km/h: touch row 11302 off 0.2, 0.41 s before 2 m; press to 217
+  row 11706 -3.3 m 409 km/h: touch row 11647 off -0.6, 0.20 s before 2 m; press to 227
+  row 12559 -3.5 m 438 km/h: touch row 12391 off 0.4, 0.94 s before 2 m; press to 284
+  row 12887 -3.1 m 414 km/h: touch row 12816 off 1.4, 0.40 s before 2 m; press to 295
+  row 12985 2.2 m 423 km/h: touch row 12836 off 0.1, 1.20 s before 2 m; press to 295
+  row 13583 -5.9 m 431 km/h: touch row 13507 off -0.3, 0.25 s before 2 m; press to 122
+  row 14098 -3.2 m 372 km/h: touch row 14047 off 0.4, 0.28 s before 2 m; press to 264
+  row 14180 2.0 m 389 km/h: touch row 14058 off -0.7, 1.16 s before 2 m; press to 250
+  row 29226 2.3 m 383 km/h: touch row 29175 off -0.1, 0.37 s before 2 m; press to 185
+  row 29400 2.9 m 381 km/h: touch row 29356 off 0.2, 0.20 s before 2 m; press to 205
+  row 30636 -2.3 m 393 km/h: touch row 30510 off -1.1, 1.06 s before 2 m; press to 159
+  row 33823 2.2 m 411 km/h: touch row 33756 off -0.3, 0.50 s before 2 m; press to 171
+  row 34083 -3.2 m 393 km/h: touch row 33956 off -0.5, 0.98 s before 2 m; press to 158
+  row 34480 -2.5 m 331 km/h: touch row 34386 off 0.2, 0.93 s before 2 m; press to 174
+  touching by deepest spring m: 0-0.15: 0.0 % of 230931 | 0.15-0.18: 0.4 % of 15556 | 0.18-0.2: 4.1 % of 3885 | 0.2-0.22: 6.2 % of 2212 | 0.22-0.24: 9.8 % of 1568 | 0.24-0.26: 12.1 % of 1146 | 0.26-0.28: 41.3 % of 859 | 0.28-0.4: 47.7 % of 44
+  touching by middle spring m: 0-0.15: 0.0 % of 243114 | 0.15-0.18: 2.0 % of 6889 | 0.18-0.2: 8.7 % of 1948 | 0.2-0.22: 8.5 % of 1735 | 0.22-0.24: 13.0 % of 1345 | 0.24-0.26: 28.8 % of 1026 | 0.26-0.28: 46.5 % of 144
+  press over 200: km/h 360-400 20 % of 480 | 400-425 25 % of 421 | 425-460 18 % of 3014
