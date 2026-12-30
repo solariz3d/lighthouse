@@ -1,0 +1,14 @@
+// the tyres from the record: push across by load and slip, and a fit of the trial's own formula. node tyre.js
+process.env.NO_COLOR='1';const fs=require('fs'),D='C:/consonance-scratch/b-d994/driver/real/',{grip}=require(D+'hands_lua.js');const cars=require('./cars.js');const GR=grip(cars.cw.car);
+const loaded=p=>{const A=GR;if(p<=A[0][0])return[A[0][1],A[0][2]];for(let i=1;i<A.length;i++)if(p<=A[i][0]){const a=A[i-1],b=A[i],f=(p-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]}const z=A[A.length-1];return[z[1],z[2]]};
+const S=[];for(const n of ['th','cw','cf']){const hits=JSON.parse(fs.readFileSync(`hits_${n}.json`));const G=JSON.parse(fs.readFileSync(`rec_${n}.json`)).filter(s=>s.k>300&&s.v>30&&s.press>8);for(let i=4;i<G.length-4;i+=2){const s=G[i],a=G[i-4],b=G[i+4];if(b.t-a.t>.12||Math.abs(b.press-a.press)>90)continue;const L=s.press+.17*s.v+.0009*s.v*s.v,dl=s.push*.34/.9/1;const q=[0,1,2,3].map(w=>{const side=w%2?-1:1;return Math.max(0,L-side*dl)});// left (+side) wheels lose load when pushed to +
+ const slip=[0,1,2,3].map(w=>{const z=w<2?1.715:-1.715,x=w%2?-.9:.9;return Math.atan2(-s.v*Math.sin(s.slide)+s.yaw*z,s.v*Math.cos(s.slide)-s.yaw*x)-s.wheels[w]/57.3});
+ S.push({n,s,L,q,slip,acc:(b.yaw-a.yaw)/(b.t-a.t),m:slip.reduce((p,x)=>p+x)/4})}}
+const ty=(s,p)=>{const x=Math.abs(s)/p,f=x<1?x*(1.5-.5*x*x):.7+.3/(1+2*(x-1));return s<0?-f:f};
+const model=(T,x)=>{let push=0,turn=0;for(let w=0;w<4;w++){const [g,sp]=loaded(x.q[w]);const f=-T.hold*x.q[w]*g/4*ty(x.slip[w],T.peak*sp),a=x.s.wheels[w]/57.3;push+=f*Math.cos(a+x.s.slide);turn+=T.arm*f*Math.cos(a)*(w<2?1.715:-1.715)}const v=x.s.v;return[push+T.fin*v*v*1e-3*Math.sin(x.s.slide),turn/1.39-T.home*Math.max(0,x.L-(T.still||0))*Math.sin(x.s.slide)-T.damp*v*.01*x.s.yaw]};
+const rms=(T,j)=>Math.sqrt(S.reduce((p,x)=>p+(model(T,x)[j]-(j?x.acc:x.s.push))**2,0)/S.length);
+let T={hold:1.117,peak:.089,fin:.019,arm:.523,home:.177,damp:1.066};
+const fit=(T,keys,j)=>{let best=rms(T,j),st=.3;while(st>.005){let ok=false;for(const k of keys)for(const f of [1+st,1/(1+st)]){const U={...T,[k]:T[k]*f},r=rms(U,j);if(r<best-1e-5){best=r;T=U;ok=true}}if(!ok)st/=2}return[T,best]};
+const say=T=>JSON.stringify(T,(k,v)=>typeof v==='number'?+v.toFixed(4):v);
+T={...T,fin:1.64};const B=[[60,100],[100,140],[140,180],[180,220],[220,260],[260,300],[300,360]];
+for(const [a,b] of B){const z=S.filter(x=>x.L>=a&&x.L<b&&Math.abs(x.m)>.03);let m=0,g=0,k=0;for(const x of z){m+=Math.abs(model(T,x)[0]);g+=Math.abs(x.s.push);k+=Math.abs(x.m)}const h=z.map(x=>[x,Math.abs(x.m)]);const big=z.filter(x=>Math.abs(x.m)>.06);const q=w=>w.reduce((p,x)=>p+Math.abs(x.s.push),0)/w.reduce((p,x)=>p+Math.abs(model(T,x)[0]),0);console.log('load',a,b,'n',z.length,'game over model',(g/m).toFixed(2),'slip deg',(k/z.length*57.3).toFixed(1),'| with slip over 3.4:',big.length,big.length?q(big).toFixed(2):'-')}
