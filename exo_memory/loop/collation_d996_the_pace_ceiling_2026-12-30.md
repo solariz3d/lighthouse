@@ -15,7 +15,7 @@ INQUIRY: our driver drives the real Mach 6 as an AI car on any track, then quick
 |---|---|---|---|---|
 | lap asked, s | 147.1 | 131.6 | **118.5** | 101.2 |
 - **So even all of this table is some 17 s slower than he is.** Turning the share up cannot reach the gate he set ("good and faster than me").
-- **Why, seen:** in 23 of the table's 26 slowest places its FULL speed is under 0.9 of his slowest there; the middle one is 0.81. 17 of the 26 are bound by a bend's grip ("hold", "bend", "thrown"). Farthest off: row 2277 172 for 294, row 3261 268 for 413 (that one bound by the brake), row 6367 186 for 254, row 424 235 for 312.
+- **Why, seen:** in 23 of the table's 26 slowest places its FULL speed is under 0.9 of his slowest there; the middle one is 0.81. 21 of the 26 are bound by a bend's grip ("hold", "bend", "thrown"). Farthest off: row 2277 172 for 294, row 3261 268 for 413 (that one bound by the brake), row 6367 186 for 254, row 424 235 for 312.
 - **What weakens it:** the grip rule was reckoned for share 0.8, so a table rebuilt for 1.0 is quicker at its rows. The older rules asked 137.7 at 0.8 (Alpha), which is about 110 at 1.0: still 9 s short. The truth lies between, inferred. The override is not in these sums.
 - **Two causes to part, neither proven:**
   1. **The line.** He uses the road: 9.1 m off ours at row 6246, 6.7 at 3611, 5.7 at 2225 (`p-d996-laps-E`, beside_his_lap). A wider way is a faster bend.
