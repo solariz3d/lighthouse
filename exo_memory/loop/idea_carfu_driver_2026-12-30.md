@@ -38,3 +38,7 @@ HIS, 06:01: "it should be more than that, i want dirty to be like, evil villian 
 - **So the rule "a move only where it serves its own line" is Aggressive's, not Dirty's.** The villain will give up a little of its own race to ruin yours, and waits for the right place. It stays subtle and elegant (his 05:57).
 - Mine, for the villain: it remembers. Pass it or tap it and it comes for you; it leaves the others alone. One villain in a field is a story, ten is a derby: in a full field set to Dirty, a few are villains and the rest Aggressive.
 - **Wrong if** a player cannot tell from the seat, without being told, which of the three is behind them.
+- **HIS, 06:02: "i like the idea of the villian still being talented and wanting to win, but it has you as the secondary objective too".** So the order is: win first, you second. This puts right the lines above ("what it wants: you", half its race for yours).
+  - **How it drives (mine):** like a top driver, until two ways are about equally good for it; then it takes the one that is worse for you. In the chooser that is one more weight, small beside the time it wins, not a brain of its own.
+  - So it does not wait about for you when it could be gone, and it does not throw a win away. Passing you it leans on the way by; with you beside it at a lip, it taps.
+  - **Talented:** a villain is never a novice. It drives at the race's level or a step above, never under amateur.
