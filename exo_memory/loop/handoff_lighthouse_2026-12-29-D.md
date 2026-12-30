@@ -1,0 +1,27 @@
+# Handoff, D to L, 2026-12-29 (librarian; opened 23:06, he leaves at 23:30, D stays on)
+
+HIS, 22:59: "i have to leave at 11:30 so make it 10" (the last look in the game, done 23:03).
+
+## In one line
+The map now runs on 4.06 to 4.75 GB of the card, was 9.8 to 10.2, and looks as today's but for two things. Whether it goes into his game is his word: see "His answer" below.
+
+## L must apply
+1. Pull lighthouse and the T-180. The T-180's D990 landing may still be on its way at midnight: the board on D and `handback/*d990*land*` tell; until then its branches are in the bundles.
+2. **The private page** `d-to-l-private-2026-12-29` (as last night's: `gh release download ... -R solariz3d/t180-ai-driver`, sums checked). Harmonia lays it; if it is not there yet, D is still at it.
+3. **His hub:** `hub-eye.exe`, sum begins 0de875a951c8e414: skins can be deleted, the window may be grabbed, the opening film at 60, Paint's camera stays under the light. With the hub closed, keep L's exe under another name first. His songs are in it: never on anything public.
+4. **The map:** `t180b_new_rock`, 3.1 GB on the disk. L has the smaller card, so L gains the most. Move the present one aside, never write into it; open once and LOOK at a picture from the game before telling him it is right.
+5. L keeps no leftovers when 3 and 4 are checked.
+6. Never push from the T-180 one without `push-check.cjs`. Heads with his songs since last night: every commit of `lib-his-1229-NEVER-PUSH` (409242b0, 64cad1d4, f6cc55ba, 14ebc0f1), beside last night's list.
+
+## Where the work stands
+- **D990, the map's memory.** Figures, today / new: card 9.79 to 10.24 / 4.06 to 4.75 GB; frames seat 186 / 228, hub 241 / 275, hub by night 226 / 239, nuclear 368 / 344, low sun 399 / 355, canyon 288 / 240, from high up 282 / 206, rim road at 360 km/h 371. One opening each, eight hours apart. STILL DIFFERENT: ponds and glass roofs mirror sky, not cliff (no cure known); far lamps show at night that today's map hides. Pairs: `Z:/consonance/a-d990/for_him`, on D.
+- **For the canyon's frames:** the add-on's own loader draws it twice as fast (555 against 259) but takes 7.5 GB; why ours is slower there is narrowed, not known: `handback/p-d990-swift-A_2026-12-29.md`.
+- **His hub:** all of today's is in. OWED: the drag across both screens on D; the hub loads more gently while the opening plays, so that OBS keeps up (OBS as administrator cured it for him, 13:20).
+- **The AI driver:** `loop/plan_driver_next_rounds_2026-12-29.md`, four rounds. No order before his GO. OPEN, his: race first, or faster than him first.
+- **The intro at 1440p,** 120 first: waits for D's card, free once the map is in. His: "do right for the wow effect intro".
+- HELD by him 12:42: a lean mode for small cards, only if people complain.
+- OPEN with him: pearl white in the sun, stickers in Paint, his yes for the empty `G:/t180-laying-d989`.
+- OWED on D: the sweep of single effects, the bench keeps the screen awake, the flight along a road.
+
+## His answer on the map
+Not given yet at 23:07.
