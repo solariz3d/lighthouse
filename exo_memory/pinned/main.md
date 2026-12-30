@@ -19,7 +19,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - Orders start "LAP: L404 — …"; in a lap LIB is not rung (his, 12-28: `loop/rule_the_chair_does_not_ring_the_librarian_2026-12-28.md`). chair_inject's SOURCES must be opened earlier in the same turn, by C:/ path.
 - A must taken from a trial is checked for what else the trial changed (O's, L404). "A difference that looks worse comes out", never "one you can see". Before a packet names a folder for removal, look at which branch it is on now.
 - **No test before an install; one suite run a night, after the last install** (his 05:32). **Real things first** (his 06:05): photograph open before the first shape, no finishing before his yes. **Place, then kind, then shape** (his 06:32).
-- **Read my own unsent packets at every close.**
 - A graph lap takes no `dispatched` row. A piece without a graph: `LAP: L406 — <piece> (no graph)`, a mark on the board ("TOWN L406:"), then raise_pull; my watcher ends on the mark. NEXT needs the word "when".
 - After a pass has rung, a green node handed on again does not ring her: a fresh graph, one small node on the join's commit.
 - **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on; a second pass is a node with its own hand-back name, and the landing takes branch tips (L413). A branch with main merged in goes red on scope: join main in a local commit.
@@ -31,7 +30,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 12-30 07:30: L417 landed and filed, L is off, the desktop goes on
-- **ASSETTO, his GO (12-30 05:39): our driver in the REAL Mach 6, AS AN AI CAR, not the player's (his 07:12).** Read `loop/change_the_ai_slot_first_2026-12-30.md` first, then `loop/handoff_lighthouse_2026-12-30-L.md`, `loop/seams_l417_real_car_2026-12-30.md`, `handback/p-l417-landing-R_2026-12-30.md`. Four parts (hands B, feet C, speeds and air A, seam E) on the driver's branch `l417-real`; its main stays 2a1e4bb. The whole car has NOT been in the game.
+- **ASSETTO, his GO (12-30 05:39): our driver in the REAL Mach 6, AS AN AI CAR, not the player's (his 07:12).** Read `loop/change_the_ai_slot_first_2026-12-30.md` first, then `loop/handoff_lighthouse_2026-12-30-L.md`, `loop/seams_l417_real_car_2026-12-30.md`, `handback/p-l417-landing-R_2026-12-30.md`. Four parts (hands B, feet C, speeds and air A, seam E) on the driver's branch `l417-real`; its main stays 2a1e4bb. NOT driven yet.
 - **Order on D, one change a run:** do an AI car's wheels turn (`driver/slot`, Charlie's, standing, branch `c-l417-slot` 421459e, commands in `p-l417-slot-C`; a no counts only where the control moved) · the seam for that car · a lap at 0.7 · the hands: one angle held through the arc (`loop/one_angle_held_in_an_arc_2026-12-30.md`, his) · the jump · pace.
 - The player's seat (Echo's second probe) is a bench only. For him: may a copy use his tune?
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
