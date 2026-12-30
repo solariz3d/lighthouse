@@ -9,7 +9,7 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L417 `feet`** (`handback/p-l417-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-real` b02a2c2 in `C:/consonance-scratch/c-l416`, records `c-l405-rec` (branch `c-l417-rec`): `driver/real/t180_feet.lua`, bench `feet_bench.js` (two seconds, needs his recording and the car's data folder, on L only). Tried against his lap, never in the game. Settings at the top of the file. NEXT: the first drive, on D, at a share of 0.7.
+**Newest: L417 `feet`** (`handback/p-l417-feet-C_2026-12-30.md`), ASSETTO, driver repository `c-l417-real` 0d221fb in `C:/consonance-scratch/c-l416`, records `c-l405-rec` (branch `c-l417-rec`): `driver/real/t180_feet.lua`, bench `feet_bench.js` (two seconds, needs his recording and the car's data folder, both in the archives of `l-to-d-private-2026-12-30`). Tried against his lap, never in the game. Settings at the top of the file. NEXT: the first drive, on D, at a share of 0.7.
 
 **Before it: L416 `passes`** (`handback/p-l416-passes-C_2026-12-30.md`) and **`room`** (`p-l416-room-C`), both landed: bench `world/race-paths` (`--passes yes`: how a pass was made; it has never yet said "by line"), `driver/race/room.js`. **The bench owes two mends, Echo's finds:** `run.js`:45 names the car by `passes[0]`, not by the pass nearest `m.t`; and lap 1's first 500 m from the grid read as another way. A new track's line needs `tools/read_track.cjs` from T-180 8868531e, gone from main.
 

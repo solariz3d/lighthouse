@@ -14,9 +14,12 @@ ok   from a standstill in neutral: first gear, 19 m/s after 1 s, 65 after 3 s, u
 ok   an asked speed that falls from 140 to 45 m/s in one metre: it brakes before it, 1.4 m/s over it at the most; never both pedals
 ok   the nose held 25 degrees out, all the road free: no override
 ok   in flight: no override
+ok   a run-up under the lip's speed: 2.20 s under it, foot not flat 0.00 s, no override 0.00 s, on the brake 0.00 s; 110.0 m/s at the lip of 110 asked
+ok   a run-up with the nose 25 degrees out: no override
+ok   a run-up with the turbine near its limit: no override
 ok   the turbine near its limit from 4 to 8 s: no override then, and again when it is cool (8.0 s in all)
 ok   forty seconds flat on a road without end: 191 m/s, 0.00 s at the limiter
 ok   a car file that is missing is said by name
 ok   no asked speed is said, with the row
-     0.0033 ms a step at 500 km/h
+     0.0005 ms a step at 500 km/h
 ALL OK
