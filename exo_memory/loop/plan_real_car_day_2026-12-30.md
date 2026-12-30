@@ -118,3 +118,6 @@ HIS: "ideally we should be able to do 12+ technically as many AI as we want on t
 
 ## 12:36, his rule for every jump
 HIS: "do like -3 stabilizer universally, then all jumps can be landed by modulating the power and timing of the release of the jump jacks, then the pitch is caught on the other side by the turbine override". **The car flies at -3 on every track;** nothing chooses a stabilizer. Whole, with the sum: `loop/change_d994_stabilizer_minus3_C_2026-12-30.md`.
+
+## 13:1x, one whole lap of Thunderhead stands (step 2)
+160 s from a stand at 0.7, over the jump and past the start line, never nearer than 2.6 m to an edge, his folders SAME (E-56). Next, by this plan's own order: Centrifuge, then 0.8. `loop/map_after_the_whole_lap_2026-12-30.md`.
