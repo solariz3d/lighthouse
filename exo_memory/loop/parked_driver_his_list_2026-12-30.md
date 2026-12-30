@@ -34,7 +34,7 @@ Checked = read in the parked code or in Echo's races. His words whole are in the
 | wider into the banked bends (04:20) | note `librarian/2026-12-30.laptop.md` 04:20 and 04:47: 2225 and 3586 |
 | a real engine, revs, gears; the endless backfire (01:33, 02:07) | not in: still 5,000 N a wheel, one gear, the revs written in (`t180_driver.lua`:163, 434, 2029). It is the real car's lap, L417. If this car stays the opponent, it is owed here |
 | the override on straights (05:00) | `loop/plan_driver_next_rounds_2026-12-29.md`, last part; with the engine |
-| the levels: one brain, the funnel (01:31, 05:35 to 05:55) | `loop/plan_driver_difficulty_2026-12-28.md`. Only a car's share of grip is there (`entry`, `exit`) |
+| the levels: one brain, the funnel, the turn-in too soon or too late (01:31, 05:35 to 05:55, 07:04) | `loop/plan_driver_difficulty_2026-12-28.md`. Only a car's share of grip is there (`entry`, `exit`) |
 | Clean, Aggressive, Dirty (05:57 to 06:03) | `loop/idea_carfu_driver_2026-12-30.md`. An idea, no GO |
 | the S-125 as the measure (01:32) | the next-rounds plan, top |
 

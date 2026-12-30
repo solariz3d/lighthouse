@@ -82,7 +82,7 @@ HIS, 05:37: "but expanding off of that, novice driver model will be different, m
 - **One dial: how far a driver has come toward the fastest line.** At the bottom each has a line of its own, well off it and wandering; every step up pulls them all nearer; at the top they lie on one.
 - **It feeds the third line:** cars on different lines meet more often and at more places, so the bottom has the most ways a race can go, out of simple drivers. The middle is where it gets rich: lines near enough to fight over, and drivers good enough to choose. At the top there is little to see but the pass itself.
 - **December's table has the same shape** (`loop/plan_t180_lines_difficulty_2026-12-05.md` §4: lane width 1.0 to 0.25, line error 1.0 to 0) **but the wrong size: it is counted in his own lap-to-lap spread.** He is a top driver; a novice who wanders only as far as he does looks like him, slower. Counted in the road's width instead: the whole usable road at the bottom, nothing at the top (mine; the shares are to be tried and seen).
-- **What a novice still must not do:** leave the road, or drive a height that does not hold the car at its speed; and jumps stay at full (point 5). So its lines are drawn inside what holds, and its own speed is worked out for the line it is on. Being slow then comes from the line, not from a number.
+- **What a novice still must not do:** (**since his 07:04, last part: it may now and then run off by turning in wrong, seldom, never as its habit**) leave the road, or drive a height that does not hold the car at its speed; and jumps stay at full (point 5). So its lines are drawn inside what holds, and its own speed is worked out for the line it is on. Being slow then comes from the line, not from a number.
 - **His line per driver, not per lap:** each novice keeps its habits for the race (always too low here, turns in early there) with a wander on top. Mine: that is what makes them look like people and not noise.
 - Outside, one search tonight, abstracts only: race drivers in a simulator drive a more optimal line than others ([van Leeuwen 2017](https://pubmed.ncbi.nlm.nih.gov/29121090/)). No study found that measures how much the lines of novices spread against experts'.
 - **Wrong if** a field of novices, seen from above, does not cover clearly more of the road than a field of amateurs, and those more than the top; or the novices' lines look like shaking instead of choices.
@@ -107,8 +107,30 @@ HIS, 05:52: "thats just max difficulty ai brain tho, the novice to ameteur have 
   | sees the high line is free | late, or not at all | sees it, waits a moment | at once |
   | the cut inside | seldom; too early, from too far back | tries it, early by a second or so | the last second |
   | shuts the door | forgets, or drifts wide | sometimes leaves it half open | shuts it |
-- **Safe at every level:** it holds the road, jumps at full, does not drive into people. Being worse is being late and off the line, never being blind.
+- **Safe at every level:** it holds the road (but for a turn-in gone badly wrong, last part of this page), jumps at full, does not drive into people. Being worse is being late and off the line, never being blind.
 - **Tonight's cars pass about like an amateur:** off the line 1.4 to 1.8 s early. That timing is worth keeping as a setting when the late cut comes in.
 - **Wrong if** a novice looks like the top car slowed down, or like a car with no idea at all.
 - HIS, 05:54: "even the novice and amateur ones shouldnt do the scared bug". **It is a fault, not a level: braking hard beside a car there is room for is off at every setting of the dial.** A novice may miss the chance, leave the line early or drift wide; once beside another it holds its side and its own speed. Counted by `C:/consonance-scratch/lib-s125/flinch.js`. **Wrong if** any level, beside another with a car's width between, goes more than 25 km/h under its own lone speed there with no crossing of paths.
 - HIS, 05:55: "like there can be colisions, rubbing is racing, not a forza lobby tho". **A light touch side by side is racing, and no reason to lift.** Not allowed at any level: using another car as a brake, running into its back, pushing it off the road, or hitting it at a lip or in the air. How much rubbing goes with the level is his to judge by eye.
+
+## Added 12-30 07:0x: the mistake itself, turning in too soon or too late
+HIS, 07:04: "the lower difficulty drivers can make more of this mistake, turning in the arch too soon, or too late, causing them to correct their course losing speed, or having to brake or risk over driving off the track"
+"The arch": one angle, found at turn-in and held (`loop/one_angle_held_in_an_arc_2026-12-30.md`).
+
+- **One mistake, and the rest follows by itself.** Not a slower number and not a drawn wobble: the driver starts the arc at the wrong moment, and then drives as well as it can from there.
+  | | what comes of it |
+  |---|---|
+  | too soon | on the inside early, runs out of road at the way out: tightens, lifts or brakes, or goes over the edge |
+  | too late | more angle at once, scrubs, slow through the middle; wide if it was too fast as well |
+- **The dial turns two things** (figures mine, to be tried): how far off the moment, and how often. At 400 km/h a tenth of a second is 11 m.
+  | | novice | amateur | fast | top |
+  |---|---|---|---|---|
+  | off the right moment by up to | 0.4 s | 0.2 s | 0.1 s | next to nothing |
+  | in how many bends | about half | one in four | one in ten | hardly any |
+- **Each driver has its own lean:** one always early, one always late, with some chance on top. That is its habit for the race, and a person behind can learn it and use it. Early comes more often among novices (below).
+- **It also opens the door to pass,** fairly: an early one leaves the outside free at the way out, a late one the inside at the way in.
+- **Running off:** he allows the risk. With his 12-28 ("should never crash like that by itself unless it his the small margin of error RNG"): it sees the edge coming and saves it by lifting or braking nearly always; off the road is the rare end of a big mistake at a low level. Never at a lip or in a jump's run-up: those stay at full and clean at every level.
+- **It puts December's list of mistakes in order** (`plan_t180_lines_difficulty_2026-12-05.md` §4: too fast in, brakes late, too much angle): the turn-in is the first of them, and the other two mostly come out of it.
+- **It needs first** a driver that does hold one arc: a mistake is only seen against a clean one. So: the hands, the smooth line, then this.
+- **Outside, one search, summaries read and not the pages:** coaches name the early turn-in as the common beginner's fault, with running out of road at the way out as its sign ([HP Academy](https://www.hpacademy.com/courses/race-driving-fundamentals/understanding-the-apex-understanding-the-apex/)); a very late one forces hard steering at once and costs speed on the way in ([Blayze](https://blayze.io/blog/do-late-apexes-need-a-late-turn-in)). No study found that measures the turn-in point of novices against experts. All of it is flat roads: on a bank, early or late also means the wrong height.
+- **Wrong if** the mistakes look like a car that shakes; or the same car always goes off at the same bend; or one can tell the level only by the clock.
