@@ -1,6 +1,6 @@
-# A's carry (written 2026-12-30 12:0x, D, at D993 line's hand-on)
+# A's carry (written 2026-12-30 12:4x, D, at D994 runup's hand-on)
 
-Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`.
+Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`, and `git show d30e70210:` the same.
 
 ## How this seat works best
 - **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
@@ -19,12 +19,11 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D993 line, ASSETTO, 12-30, handed on:** `…/p-d993-line-A_2026-12-30.md`, t180-ai-driver `a-d993-line` 94d6b45, records `a-d988-rec` branch `a-d993-rec`. Files in `Z:/consonance/a-d993/car`. NOT driven. Open: rows 4960-5035 ask too little, so the lip gets 394, not 412: before any jump; no second track tried.
-- **D992 tune, ASSETTO, 12-30, handed on:** `…/p-d992-tune-A_2026-12-30.md`, t180-ai-driver `a-d992-tune` 29cbc21, records `a-d988-rec` branch `a-d992-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-d988-rec`. Open: his `1.ini` from L; whether an AI car takes Classic; which way `PRELOAD_FORCE` pushes; the body's height in Echo's log.
-- **L417 body, ASSETTO, 12-30, handed on:** `…/p-l417-body-A_2026-12-30.md`, t180-ai-driver `a-l417-real` 4f362a1, records `a-l405-rec` branch `a-l417-rec`. The real car's speeds and jump, NOT driven. Figures from his lap in `C:/consonance-scratch/l417-real`. The desktop drives share 0.7 first, the jump third.
-- **L416 speed, ASSETTO, 12-30, handed on:** `…/p-l416-speed-A_2026-12-30.md`, `a-l416-speed` (holds `a-l416-see`). `a-l416-out/mk.sh` builds and checks a car, `lone.cjs` lays lone drivers side by side. Open: passes on another line are Bravo's.
-- **L416 see, ASSETTO, 12-30, handed on:** `…/p-l416-see-A_2026-12-30.md`, t180-ai-driver `a-l416-see` abe88bf, records `a-l416-rec`. If the board lacks the hand-on, call it by the path in `C:/consonance-scratch/a-l405-rec`. Echo has the races. Place, speed and direction now come from the physics (`driver/race/car.lua`), not the picture. Open: the pass is not reliable (Bravo); `A-8-all-grid` unread by me.
-- **D990 paint, ASSETTO, handed on:** `…/p-d990-paint-A_2026-12-29.md`, T-180 `a-d990-near` a4488e91. Open: what mirrors does not see made meshes; slower at canyon-a, far-off, low sun: `t180b_new_stay` and today's in ONE sitting.
+- **D994 runup, ASSETTO, 12-30, handed on:** `…/p-d994-runup-A_2026-12-30.md`, t180-ai-driver `a-d994-runup` a155438, records `a-d988-rec` branch `a-d994-rec` (call the hand-on by the path there if the board lacks it). Table: `Z:/consonance/a-d994/car`, made by `make.sh` there. NOT driven. Open: rows 5502-5800 after the landing; 2035-2069 asks 14 % too much at share 1; a better line at row 5030.
+- **NEXT, D994 road:** `exo_memory/loop/packet_d994_road_2026-12-30.md`: a line from the road alone.
+- **Rule from D994:** lay a rule over his whole lap and see where he breaks it; look at the picture even when all checks are green.
+- **D992 tune:** open: his `1.ini` from L; which way `PRELOAD_FORCE` pushes. Stabilizer is -3 everywhere (his, 12-30 12:36).
+- **D990 paint, ASSETTO:** T-180 `a-d990-near` a4488e91. Open: slower at canyon-a, far-off, low sun.
 - **L415 visit, ASSETTO:** the desktop's visit of four maps waits for his word: `…/p-l415-visit-A_2026-12-29.md`.
 - **L414 panel, HUB:** `…/p-l414-panel-A_2026-12-29.md`. Open: a saved skin with graphics, the second car, 900x600.
 - **D989 memory, HUB:** next by size: the colour layer of the places' shadows (52 MB).
