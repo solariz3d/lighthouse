@@ -3,7 +3,7 @@
 HIS, 01:01, after watching drive 0 fall: "sometimes you need to go beyond the angle where you slow down for a split second, to reorient your path, then flicking back under the 10 degrees to gain max speed, say in the turn you fell off now, it could have sent it further to the right split second to catch the banking and angle from mistake"
 
 REPLACES: in your formula and the hands, 35 degrees as the most at ANY moment. It stays the most to HOLD. A flick may go past it, briefly.
-FILES: driver/real/t180_hands.lua, driver/real/hands_*
+FILES: driver/real/t180_hands.lua · driver/real/hands_*
 
 ## What to build
 1. **The flick at the way in:** past the angle that will be held, once, then back (Charlie's rule 2.4 has it from his lap: 15 past, back in 0.2 to 0.3 s).
