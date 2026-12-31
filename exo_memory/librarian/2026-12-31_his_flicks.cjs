@@ -1,0 +1,8 @@
+// his lap: every time the nose passes 41 degrees: how long it stays, how fast it comes and goes, what follows
+const h=JSON.parse(require('fs').readFileSync('C:/consonance-scratch/d-to-l-1230/laptop-lap-1230/laptop-lap-1230/his.json','utf8'));
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)};
+const z=h.filter(m=>m.U).map(m=>{const T=u([m.vx,m.vy,m.vz]),U=u(m.U),S=u(cr(U,T)),n=[m.lx,m.ly,m.lz];return{t:m.t,row:m.row,kmh:m.kmh,gas:m.gas,brake:m.brake,off:m.off,air:m.air||m.lost,s:Math.atan2(dot(n,S),dot(n,T))*57.3}});
+const P=(+process.argv[2])||41;let ev=[],i=0;while(i<z.length){if(Math.abs(z[i].s)>P&&!z[i].air){let j=i;while(j<z.length-1&&(Math.abs(z[j].s)>P||z[j+1].t-z[i].t<0.05))j++;ev.push([i,j]);i=j+1}else i++}
+const m=[];for(const e of ev){const q=m[m.length-1];if(q&&z[e[0]].t-z[q[1]].t<0.3)q[1]=e[1];else m.push([...e])}
+for(const [a,b] of m){const pk=z.slice(a,b+1).reduce((x,y)=>Math.abs(y.s)>Math.abs(x.s)?y:x);let r=b;while(r<z.length-1&&Math.abs(z[r].s)>10&&z[r].t-z[b].t<4)r++;let f=a;while(f>0&&Math.abs(z[f].s)>10&&z[a].t-z[f].t<4)f--;const g=z.slice(a,b+1);
+console.log(`rows ${z[a].row|0}-${z[b].row|0} over ${P} for ${(z[b].t-z[a].t).toFixed(2)} s, peak ${pk.s.toFixed(0)} | from 10 in ${(z[a].t-z[f].t).toFixed(2)} s, back under 10 ${(z[r].t-z[b].t).toFixed(2)} s after | km/h ${z[f].kmh.toFixed(0)} > ${pk.kmh.toFixed(0)} > ${z[r].kmh.toFixed(0)} | gas ${(g.reduce((x,y)=>x+y.gas,0)/g.length).toFixed(2)} | 1 s after: ${(z.find(x=>x.t>z[r].t+1)||z[z.length-1]).kmh.toFixed(0)}`)}
