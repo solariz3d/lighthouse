@@ -48,7 +48,8 @@
     "exo_memory/handback/**/*.tab",
     "driver/README.md",
     "driver/brain/README.md"
-   ]
+   ],
+   "tests": []
   },
   {
    "id": "cause",
@@ -110,7 +111,8 @@
     "driver/real/*.lua",
     "exo_memory/handback/**/*.log",
     "exo_memory/handback/**/*.tab"
-   ]
+   ],
+   "tests": []
   },
   {
    "id": "both",
@@ -234,7 +236,8 @@
     "driver/real/**/*.png",
     "driver/README.md",
     "driver/brain/README.md"
-   ]
+   ],
+   "tests": []
   },
   {
    "id": "show",
@@ -326,7 +329,8 @@
     "driver/real/**/*.png",
     "driver/README.md",
     "driver/brain/README.md"
-   ]
+   ],
+   "tests": []
   },
   {
    "id": "lastdrive",
@@ -418,7 +422,8 @@
     "driver/real/**/*.png",
     "driver/README.md",
     "driver/brain/README.md"
-   ]
+   ],
+   "tests": []
   }
  ],
  "edges": [
