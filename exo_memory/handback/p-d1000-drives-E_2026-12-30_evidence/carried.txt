@@ -1,0 +1,98 @@
+h84 bends 31
+  r2057-2096 219km/h asked 31 | in: 2.6 m/s outward, 0.6 m outside, light before 0.40s, off before 0.6 | farthest outside 3.0 r2095 | room 2.5
+  r2246-2288 171km/h asked 30 | in: 0.3 m/s outward, -0.0 m outside, light before 0.24s, off before 1.4 | farthest outside 2.6 r2284 | room 2.4
+  r4472-4732 414km/h asked 109 | in: 7.3 m/s outward, -1.4 m outside, light before 0.03s, off before 3.0 | farthest outside 2.0 r4629 | room 1.6
+  r2162-2188 219km/h asked 29 | in: -1.7 m/s outward, 1.6 m outside, light before 0.00s, off before 3.2 | farthest outside 1.6 r2162 | room 6.4
+  r4211-4309 355km/h asked 64 | in: -0.0 m/s outward, 0.2 m outside, light before 0.00s, off before 0.3 | farthest outside 1.1 r4308 | room 2.8
+  r2314-2359 187km/h asked 40 | in: -3.5 m/s outward, 1.1 m outside, light before 0.38s, off before 2.6 | farthest outside 1.1 r2314 | room 3.0
+  r8614-8685 200km/h asked 53 | in: 1.6 m/s outward, 0.3 m outside, light before 0.17s, off before 0.3 | farthest outside 0.8 r8654 | room 3.8
+  r266-334 229km/h asked 41 | in: 1.0 m/s outward, 0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.7 r302 | room 4.0
+  r7217-7438 352km/h asked 77 | in: -0.6 m/s outward, 0.0 m outside, light before 0.00s, off before 0.5 | farthest outside 0.7 r7354 | room 3.0
+  r3738-3905 236km/h asked 80 | in: 0.2 m/s outward, -0.1 m outside, light before 0.00s, off before 0.1 | farthest outside 0.7 r3904 | room 3.3
+  r373-540 259km/h asked 52 | in: 1.1 m/s outward, 0.1 m outside, light before 0.00s, off before 0.7 | farthest outside 0.6 r459 | room 3.1
+  r8954-9133 274km/h asked 59 | in: -0.1 m/s outward, 0.1 m outside, light before 0.00s, off before 0.4 | farthest outside 0.6 r9012 | room 3.1
+  how far outside goes with: speed outward at the start 0.38 | asked -0.05 | speed 0.02 | light before 0.69
+  came in under 1 m/s outward: 26 bends, farthest outside median 0.3, over 1.2 m: 2
+  came in 1 to 3 m/s outward: 4 bends, farthest outside median 0.8, over 1.2 m: 1
+  came in over 3 m/s outward: 1 bends, farthest outside median 2.0, over 1.2 m: 1
+k3 bends 29
+  r4472-4732 416km/h asked 111 | in: 6.6 m/s outward, -0.9 m outside, light before 0.01s, off before 2.2 | farthest outside 2.4 r4641 | room 1.2
+  r2245-2359 173km/h asked 41 | in: -1.2 m/s outward, -0.2 m outside, light before 0.25s, off before 0.5 | farthest outside 1.9 r2287 | room 1.8
+  r4211-4309 355km/h asked 64 | in: 0.3 m/s outward, -0.0 m outside, light before 0.00s, off before 0.6 | farthest outside 1.0 r4308 | room 2.9
+  r266-334 229km/h asked 41 | in: 1.0 m/s outward, 0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.8 r305 | room 4.0
+  r8954-9132 274km/h asked 59 | in: -0.1 m/s outward, 0.3 m outside, light before 0.00s, off before 0.5 | farthest outside 0.7 r9012 | room 2.9
+  r7217-7439 352km/h asked 77 | in: -0.6 m/s outward, -0.0 m outside, light before 0.00s, off before 0.4 | farthest outside 0.7 r7354 | room 3.0
+  r3738-3905 236km/h asked 81 | in: 0.2 m/s outward, 0.0 m outside, light before 0.00s, off before 0.1 | farthest outside 0.6 r3904 | room 3.4
+  r373-540 259km/h asked 52 | in: 1.3 m/s outward, 0.1 m outside, light before 0.00s, off before 0.8 | farthest outside 0.6 r459 | room 3.1
+  r3597-3684 193km/h asked 46 | in: 0.1 m/s outward, 0.2 m outside, light before 0.00s, off before 0.3 | farthest outside 0.6 r3622 | room 7.2
+  r1897-1993 298km/h asked 67 | in: -0.3 m/s outward, 0.1 m outside, light before 0.00s, off before 0.5 | farthest outside 0.5 r1944 | room 3.5
+  r4846-4945 268km/h asked 53 | in: -0.6 m/s outward, 0.5 m outside, light before 0.00s, off before 1.8 | farthest outside 0.5 r4846 | room 3.1
+  r8476-8507 247km/h asked 36 | in: 0.5 m/s outward, 0.4 m outside, light before 0.00s, off before 0.9 | farthest outside 0.5 r8485 | room 9.0
+  how far outside goes with: speed outward at the start 0.65 | asked 0.48 | speed 0.37 | light before 0.21
+  came in under 1 m/s outward: 76 bends, farthest outside median 0.3, over 1.2 m: 3
+  came in 1 to 3 m/s outward: 6 bends, farthest outside median 0.2, over 1.2 m: 0
+  came in over 3 m/s outward: 5 bends, farthest outside median 2.4, over 1.2 m: 3
+k84 bends 29
+  r2245-2359 173km/h asked 40 | in: -1.3 m/s outward, -0.3 m outside, light before 0.26s, off before 0.5 | farthest outside 2.3 r2316 | room 1.6
+  r4472-4732 418km/h asked 109 | in: 8.4 m/s outward, -1.0 m outside, light before 0.07s, off before 2.7 | farthest outside 2.3 r4641 | room 1.4
+  r4211-4309 354km/h asked 64 | in: 0.1 m/s outward, 0.0 m outside, light before 0.00s, off before 0.5 | farthest outside 1.1 r4308 | room 2.8
+  r266-334 229km/h asked 41 | in: 0.7 m/s outward, 0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.7 r302 | room 4.0
+  r8954-9132 274km/h asked 60 | in: -0.2 m/s outward, 0.4 m outside, light before 0.00s, off before 0.5 | farthest outside 0.7 r9008 | room 2.9
+  r3738-3905 236km/h asked 80 | in: 0.2 m/s outward, -0.1 m outside, light before 0.00s, off before 0.2 | farthest outside 0.7 r3904 | room 3.4
+  r7217-7438 352km/h asked 77 | in: -0.6 m/s outward, 0.0 m outside, light before 0.00s, off before 0.5 | farthest outside 0.7 r7353 | room 3.0
+  r373-540 259km/h asked 52 | in: 1.0 m/s outward, 0.1 m outside, light before 0.00s, off before 0.7 | farthest outside 0.6 r460 | room 3.1
+  r1897-1993 296km/h asked 66 | in: -0.4 m/s outward, 0.3 m outside, light before 0.00s, off before 0.6 | farthest outside 0.6 r1944 | room 3.4
+  r8476-8507 247km/h asked 36 | in: 0.5 m/s outward, 0.5 m outside, light before 0.00s, off before 1.0 | farthest outside 0.5 r8485 | room 9.0
+  r3597-3684 193km/h asked 46 | in: 0.1 m/s outward, 0.1 m outside, light before 0.00s, off before 0.3 | farthest outside 0.5 r3622 | room 7.3
+  r8614-8685 200km/h asked 53 | in: 0.5 m/s outward, 0.1 m outside, light before 0.17s, off before 0.5 | farthest outside 0.4 r8655 | room 4.1
+  how far outside goes with: speed outward at the start 0.53 | asked 0.40 | speed 0.29 | light before 0.24
+  came in under 1 m/s outward: 25 bends, farthest outside median 0.3, over 1.2 m: 1
+  came in 1 to 3 m/s outward: 3 bends, farthest outside median 0.2, over 1.2 m: 0
+  came in over 3 m/s outward: 1 bends, farthest outside median 2.3, over 1.2 m: 1
+n84 bends 32
+  r2020-2176 250km/h asked 34 | in: 0.2 m/s outward, -0.5 m outside, light before 0.06s, off before 0.7 | farthest outside 2.6 r2150 | room 3.6
+  r4472-4732 417km/h asked 109 | in: 7.9 m/s outward, -0.5 m outside, light before 0.04s, off before 2.4 | farthest outside 2.6 r4625 | room 1.1
+  r2247-2359 171km/h asked 39 | in: -1.5 m/s outward, -1.0 m outside, light before 0.28s, off before 2.5 | farthest outside 2.1 r2304 | room 1.5
+  r262-336 246km/h asked 42 | in: 2.0 m/s outward, 0.5 m outside, light before 0.00s, off before 0.5 | farthest outside 1.5 r331 | room 4.4
+  r4209-4309 363km/h asked 68 | in: -0.0 m/s outward, 0.0 m outside, light before 0.00s, off before 0.6 | farthest outside 1.1 r4308 | room 2.8
+  r8950-9136 292km/h asked 68 | in: 0.4 m/s outward, 0.4 m outside, light before 0.00s, off before 0.5 | farthest outside 0.9 r9016 | room 2.8
+  r3740-3904 231km/h asked 77 | in: 0.6 m/s outward, -0.1 m outside, light before 0.00s, off before 0.2 | farthest outside 0.8 r3904 | room 3.4
+  r7217-7438 352km/h asked 76 | in: -0.7 m/s outward, 0.0 m outside, light before 0.00s, off before 0.5 | farthest outside 0.7 r7351 | room 3.0
+  r2757-2799 351km/h asked 29 | in: 1.8 m/s outward, 0.6 m outside, light before 0.00s, off before 0.6 | farthest outside 0.7 r2766 | room 5.0
+  r1897-1996 296km/h asked 74 | in: -0.4 m/s outward, 0.1 m outside, light before 0.00s, off before 0.4 | farthest outside 0.7 r1995 | room 3.6
+  r8470-8510 272km/h asked 44 | in: -0.4 m/s outward, 0.6 m outside, light before 0.00s, off before 1.1 | farthest outside 0.6 r8470 | room 8.4
+  r1718-1823 303km/h asked 55 | in: -0.3 m/s outward, 0.4 m outside, light before 0.10s, off before 0.9 | farthest outside 0.4 r1718 | room 5.1
+  how far outside goes with: speed outward at the start 0.53 | asked 0.25 | speed 0.26 | light before 0.44
+  came in under 1 m/s outward: 26 bends, farthest outside median 0.3, over 1.2 m: 2
+  came in 1 to 3 m/s outward: 5 bends, farthest outside median 0.4, over 1.2 m: 1
+  came in over 3 m/s outward: 1 bends, farthest outside median 2.6, over 1.2 m: 1
+s60 bends 38
+  r2629-2699 326km/h asked 57 | in: -0.9 m/s outward, -0.3 m outside, light before 0.00s, off before 0.3 | farthest outside 0.9 r2695 | room 5.2
+  r20825-20985 253km/h asked 39 | in: 0.8 m/s outward, 0.3 m outside, light before 0.00s, off before 0.3 | farthest outside 0.5 r20850 | room 3.3
+  r6795-6891 206km/h asked 70 | in: -0.3 m/s outward, -0.7 m outside, light before 0.00s, off before 0.7 | farthest outside 0.3 r6890 | room 3.4
+  r11849-11974 249km/h asked 32 | in: 0.1 m/s outward, 0.1 m outside, light before 0.00s, off before 0.2 | farthest outside 0.3 r11965 | room 3.5
+  r7153-7255 207km/h asked 56 | in: -0.5 m/s outward, -0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.3 r7255 | room 3.8
+  r14265-14440 316km/h asked 66 | in: -0.7 m/s outward, -0.3 m outside, light before 0.00s, off before 0.3 | farthest outside 0.2 r14354 | room 3.4
+  r17497-17548 158km/h asked 45 | in: -0.5 m/s outward, -0.5 m outside, light before 0.00s, off before 0.5 | farthest outside 0.2 r17547 | room 5.7
+  r18495-18585 259km/h asked 61 | in: -0.3 m/s outward, -0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.2 r18574 | room 3.5
+  r20627-20785 257km/h asked 48 | in: -0.1 m/s outward, 0.1 m outside, light before 0.00s, off before 0.1 | farthest outside 0.1 r20784 | room 3.5
+  r14694-14792 272km/h asked 45 | in: -0.6 m/s outward, 0.1 m outside, light before 0.00s, off before 0.6 | farthest outside 0.1 r14694 | room 4.9
+  r11018-11217 328km/h asked 58 | in: -0.2 m/s outward, 0.1 m outside, light before 0.00s, off before 0.2 | farthest outside 0.1 r11018 | room 3.9
+  r19244-19315 262km/h asked 45 | in: -0.1 m/s outward, 0.0 m outside, light before 0.00s, off before 0.3 | farthest outside 0.0 r19244 | room 6.4
+  how far outside goes with: speed outward at the start -0.09 | asked 0.24 | speed -0.11 | light before -0.24
+  came in under 1 m/s outward: 38 bends, farthest outside median -0.1, over 1.2 m: 0
+s62 bends 38
+  r2628-2703 334km/h asked 64 | in: -1.0 m/s outward, -0.3 m outside, light before 0.00s, off before 0.3 | farthest outside 1.5 r2701 | room 5.2
+  r1908-1981 304km/h asked 63 | in: -1.6 m/s outward, -0.4 m outside, light before 0.01s, off before 0.5 | farthest outside 0.7 r1980 | room 9.1
+  r18496-18589 255km/h asked 65 | in: -0.3 m/s outward, -0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.7 r18570 | room 3.0
+  r11013-11230 339km/h asked 69 | in: -0.2 m/s outward, 0.1 m outside, light before 0.00s, off before 0.2 | farthest outside 0.5 r11133 | room 3.4
+  r17497-17551 156km/h asked 47 | in: -0.5 m/s outward, -0.5 m outside, light before 0.00s, off before 0.5 | farthest outside 0.5 r17550 | room 4.8
+  r2824-3041 333km/h asked 72 | in: -1.1 m/s outward, -0.4 m outside, light before 0.00s, off before 1.5 | farthest outside 0.4 r2898 | room 3.4
+  r9441-9500 126km/h asked 27 | in: 0.3 m/s outward, -0.0 m outside, light before 0.00s, off before 0.3 | farthest outside 0.4 r9497 | room 11.6
+  r6796-6895 203km/h asked 72 | in: -0.2 m/s outward, -0.8 m outside, light before 0.00s, off before 0.8 | farthest outside 0.4 r6893 | room 3.2
+  r7154-7255 204km/h asked 56 | in: -0.4 m/s outward, -0.4 m outside, light before 0.00s, off before 0.4 | farthest outside 0.4 r7255 | room 3.7
+  r15825-16038 339km/h asked 73 | in: 0.2 m/s outward, -0.5 m outside, light before 0.00s, off before 0.5 | farthest outside 0.3 r15918 | room 3.5
+  r1492-1717 339km/h asked 68 | in: -0.5 m/s outward, -0.1 m outside, light before 0.00s, off before 0.3 | farthest outside 0.3 r1602 | room 5.0
+  r7425-7500 215km/h asked 63 | in: -0.3 m/s outward, -0.7 m outside, light before 0.00s, off before 0.8 | farthest outside 0.3 r7493 | room 6.1
+  how far outside goes with: speed outward at the start -0.16 | asked 0.45 | speed -0.07 | light before -0.44
+  came in under 1 m/s outward: 38 bends, farthest outside median 0.0, over 1.2 m: 1
