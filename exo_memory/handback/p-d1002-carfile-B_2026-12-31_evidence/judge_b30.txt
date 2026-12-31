@@ -1,0 +1,10 @@
+Centrifuge wild    today                windows  337 | as last.py: 2.01 lean -0.1 9 in 10 5.7 | with its own lag 0.039: 2.00 lean -0.1 9 in 10 5.7
+Centrifuge wild    b30                  windows  337 | as last.py: 1.84 lean -0.3 9 in 10 4.5 | with its own lag 0.030: 1.84 lean -0.3 9 in 10 4.5
+Thunderhead wild   today                windows  408 | as last.py: 2.64 lean -1.9 9 in 10 6.1 | with its own lag 0.030: 2.64 lean -1.9 9 in 10 6.1
+Thunderhead wild   b30                  windows  408 | as last.py: 1.68 lean -1.1 9 in 10 3.0 | with its own lag 0.030: 1.68 lean -1.1 9 in 10 3.0
+Thunderhead np1g   today                windows  367 | as last.py: 2.11 lean -1.4 9 in 10 4.9 | with its own lag 0.030: 2.11 lean -1.4 9 in 10 4.9
+Thunderhead np1g   b30                  windows  367 | as last.py: 1.07 lean -0.5 9 in 10 2.5 | with its own lag 0.030: 1.07 lean -0.5 9 in 10 2.5
+Sakura             today                windows  732 | as last.py: 1.71 lean +0.5 9 in 10 4.1 | with its own lag 0.030: 1.71 lean +0.5 9 in 10 4.1
+Sakura             b30                  windows  732 | as last.py: 1.38 lean +0.1 9 in 10 3.3 | with its own lag 0.030: 1.38 lean +0.1 9 in 10 3.3
+Centrifuge         today                windows  342 | as last.py: 1.54 lean +0.2 9 in 10 4.4 | with its own lag 0.039: 1.55 lean +0.3 9 in 10 4.4
+Centrifuge         b30                  windows  342 | as last.py: 1.33 lean -0.0 9 in 10 3.9 | with its own lag 0.030: 1.33 lean -0.0 9 in 10 3.9

@@ -1,0 +1,5 @@
+// node mix.js : the new file with one part taken from today's, to find which part the coach falls over
+const fs=require('fs'),rd=f=>{const L=fs.readFileSync(f,'utf8').trimEnd().split('\n');return L},key=l=>l.split(/[=,]/)[0],T='Z:/consonance/a-d1002/cars/',O='Z:/consonance/b-d1002/carfile/'
+const P={late:['lag','light'],across:['across'],along:['along'],nose:['out','home','keep'],sure:['sure']},big=fs.readFileSync('Z:/consonance/a-d1002/tables/roads_all_th082.txt','utf8').split(/\r?\n/),fig=big.find(l=>/^figures/.test(l))
+for(const [road,mu] of [['centrifuge',1],['thunderhead_raceway__no_dogbowls',.82]]){const A=rd(T+`friction_${mu}.txt`),B=rd(`files/all_${mu}.txt`),row=big.find(l=>l.startsWith(road+'|')).split('|')
+ for(const p in P)for(const way of ['newbut','oldbut']){const [base,from]=way==='newbut'?[B,A]:[A,B],out=base.map(l=>P[p].includes(key(l))?from.find(x=>key(x)===key(l)):l),f=`${O}mix/${way}_${p}_${mu}.txt`;fs.writeFileSync(f,out.join('\n')+'\n');row[2]=f;fs.writeFileSync(`${O}mix/list_${way}_${p}_${mu}.txt`,fig+'\n'+row.join('|')+'\n')}}
