@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-30 19:4x, D, at D1000 load's hand-on)
+# A's carry (written 2026-12-30 20:4x, D, at D1001 straight's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -17,7 +17,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D1000 load, ASSETTO, 12-30, handed on:** `…/p-d1000-load-A_2026-12-30.md`, t180-ai-driver `a-d1000-load` 75eccf8, records `a-d988-rec` branch `a-d1000-rec`. Scratch `Z:/consonance/a-d1000`: `cars.sh` a car, `try.sh` its trial, `tab.sh` a table, `var.js` one with a constant changed, `why.js` what is lost beside him, `kinds.js` a place. NOT driven: look first at row 2000 to 2110 (brakes later). **Next, ready: the share let go on straights** (`v_straight.csv`, 1.8 s, round on 4 of 4). Then `--hump` with Bravo's final hands. `line_room.js` still has 0.14 v.
+- **D1001 straight, ASSETTO, 12-30, handed on:** `…/p-d1001-straight-A_2026-12-30.md`, t180-ai-driver `a-d1001-straight` 11cc925, records `a-d988-rec` branch `a-d1001-rec`. Scratch `Z:/consonance/a-d1001`: `car.sh` a car, `one.sh` its trial, `check.js` two tables against the road. NOT driven: look first at Sakura 5891 and 12861 (brakes). Next: `--hump` with Bravo's final hands; `line_room.js` still has 0.14 v; Bravo says the line holds the turn-in, not the hands.
+- **D1000 load:** `…/p-d1000-load-A_2026-12-30.md`; `Z:/consonance/a-d1000`: `tab.sh` a table, `var.js` one with a constant changed, `why.js` what is lost beside him.
 - **A trial says less than the game:** run the driven table through it too, as the control. 4 roads or more; 0.84 old fell on 3 of 4.
 - **A car's name may not have `_d1` in it** (his cars' guard): `a_d999k_…`.
 - **D999 share, D998 raw, D997 sum:** `…/p-d999-share-A`, `p-d998-raw-A`, `p-d997-sum-A` (all `_2026-12-30.md`).
