@@ -29,11 +29,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-31 13:4x, D
+## State, 12-31 15:4x, D
 - **lighthouse main is PUSHED FROM NEITHER MACHINE** until the librarian says: private lines wait in it. Bundle: private page `l-to-d-private-2026-12-31c`.
 - **ASSETTO, his 04:34: ONE network with a memory drives the real Mach 6, any track, better by practising.** Plan: `loop/map_l420_one_brain_the_plan_2026-12-31.md`, `exo_memory/research/t180_one_brain_2026-12-31/9.md`. Code: private driver repo, branch `one-brain`; tag real-driver-1; `main` 2a1e4bb and `d992-ai-car` bfb1493 do not move.
-- **D1002 is open on D: HIS GO 12:37, work until 22:30 while he sleeps.** Map: `loop/map_the_driver_until_2230_2026-12-31.md`; graph_D1002.json, 20 nodes. **13:40, NOW:** leveldrive E, quick C (hands on M_wildup-1 or better) -> quickdrive E; ground A (blows, edge, falling road in practice), spin B; quick + ground -> hard C (by 19:30) -> harddrive E. The rest is green. Harmonia lands once, at the end. New nodes only by `extend`, none out of a green one.
-- Every fall in the game was where practice forgives. New car file (B, taken, slides only): `Z:/consonance/b-d1002/carfile/roads_all_b30.txt`. Last drive over, game closed by 22:15. No word that it is near him (101.2) without a clock in the game. At a wake: each owing pane's last row.
+- **D1002 is open on D: HIS GO 12:37, work until 22:30 while he sleeps.** Map: `loop/map_the_driver_until_2230_2026-12-31.md`. Its first graph is with Harmonia (join 5b3a260). **NOW graph_D1003.json, a piece of D1002** (`LAP: D1002 — … (graph D1003)`; baton row D1003): air A (crest, rear axle), cause B (unseen falls), both C (from S_hard-1 in b30 and q_4, by 20:00), show E (S_hard-4 once, then the levels, by 19:45) -> lastdrive E. Then her second landing, + c-d1002-rec 20a0982db (Charlie's carry).
+- **First whole laps by the network in the game: Eagleton, S_hard-1, 108.8 and 109.2 s, where practice gave 0 of 96.** Practice shows none of 8 falls: the game judges. Thunderhead's gate is the spin near row 3,090. Last drive over, game closed by 22:15. Never say near him (101.2) without a clock in the game. At a wake: each owing pane's last row.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Harmonia is pane R on D, Q on L.
 - T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
