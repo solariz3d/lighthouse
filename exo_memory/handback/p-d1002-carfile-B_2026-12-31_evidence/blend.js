@@ -1,0 +1,4 @@
+// node blend.js <out.json> <lag> <light> <weight:file.json> .. : the mean of several learnt files, number by number, each at the friction 0.82; the powers of the friction too
+const fs=require('fs'),C=require('./driver/one/car.js'),[out,lag,light,...a]=process.argv.slice(2),P=a.map(x=>{const i=x.indexOf(':');return [+x.slice(0,i),C.forRoad(x.slice(i+1),.82)]}),W=P.reduce((s,p)=>s+p[0],0),m=g=>P.reduce((s,p)=>s+p[0]*g(p[1]),0)/W,c=JSON.parse(JSON.stringify(P[0][1]))
+for(const k of ['across','along','out','home','sure'])c[k]=c[k].map((_,i)=>+m(f=>f[k][i]).toFixed(4));c.keep=c.out.map((o,i)=>{const h=c.home[i],ke=(o-h)/2;return +Math.max(-1,Math.min(1,ke>1e-6?-(o+h)/2/ke:0)).toFixed(4)})
+c.grip={road:.82,across:m(f=>f.grip.across),turn:m(f=>f.grip.turn)};c.late.lag=+lag;c.late.light=+light;c.made='mean of '+P.length+' files learnt from drives';fs.writeFileSync(out,JSON.stringify(c)+'\n')

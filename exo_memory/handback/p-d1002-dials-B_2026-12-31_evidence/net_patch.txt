@@ -1,0 +1,301 @@
+diff --git a/driver/brain/net/join/src/lib.rs b/driver/brain/net/join/src/lib.rs
+index fd214ec..47e4c35 100644
+--- a/driver/brain/net/join/src/lib.rs
++++ b/driver/brain/net/join/src/lib.rs
+@@ -24,12 +24,14 @@ const SEEN: [(&str, f32, f32); 11] = [
+ const SEEN_SIDED: [&str; 2] = ["stick_works", "turn_way"];
+ 
+ /// The page as the same moment would read with left and right changed over: what counts to the left changes its sign, the two edges change places.
+-/// Only the groups CAR, ROAD and OWN are known here; the others have to be fed 0.
++/// Only these groups are known here; the others have to be fed 0.
++pub const KNOWN: [&str; 6] = ["CAR", "ROAD", "OWN", "LEVEL", "NEAR", "TEMPER"];
+ pub fn turn_round(x: &mut [f32]) {
+-    for i in [1, 2, 3, 4, 9, 12].into_iter().chain((0..16).map(|k| 52 + 6 * k)) {
++    for i in [1, 2, 3, 4, 9, 12].into_iter().chain((0..16).map(|k| 52 + 6 * k)).chain([151, 153, 154]) {
+         x[i] = -x[i];
+     }
+     x.swap(7, 8);
++    x.swap(155, 156);
+ }
+ 
+ /// All that never changes: made once, read by every thread for as long as the program runs.
+diff --git a/driver/brain/net/join/tests/sides.rs b/driver/brain/net/join/tests/sides.rs
+index 727d8c0..e207766 100644
+--- a/driver/brain/net/join/tests/sides.rs
++++ b/driver/brain/net/join/tests/sides.rs
+@@ -1,5 +1,5 @@
+ //! The page turned round changes just what the page's own list says counts to the left.
+-use join::turn_round;
++use join::{turn_round, KNOWN};
+ 
+ #[test]
+ fn just_the_numbers_that_count_to_the_left_change_and_the_edges_change_places() {
+@@ -10,17 +10,17 @@ fn just_the_numbers_that_count_to_the_left_change_and_the_edges_change_places()
+     for l in list.lines().filter(|l| l.starts_with(|c: char| c.is_ascii_digit())) {
+         let c: Vec<&str> = l.split('\t').collect();
+         let (no, name, plus, group) = (c[0].parse::<usize>().unwrap(), c[1], c[3], c[5]);
+-        if !["CAR", "ROAD", "OWN"].contains(&group) {
++        if !KNOWN.contains(&group) {
+             continue;
+         }
+         looked += 1;
+         let want = match name {
+-            "left" => (no + 1) as f32,
+-            "right" => (no - 1) as f32,
++            "left" | "near_room_left" => (no + 1) as f32,
++            "right" | "near_room_right" => (no - 1) as f32,
+             _ if plus == "left" => -(no as f32),
+             _ => no as f32,
+         };
+         assert_eq!(x[no - 1], want, "{name}");
+     }
+-    assert_eq!(looked, 111);
++    assert_eq!(looked, 122);
+ }
+diff --git a/driver/brain/net/lesson/src/bin/lesson.rs b/driver/brain/net/lesson/src/bin/lesson.rs
+index f30a2da..6fd92a9 100644
+--- a/driver/brain/net/lesson/src/bin/lesson.rs
++++ b/driver/brain/net/lesson/src/bin/lesson.rs
+@@ -62,7 +62,7 @@ fn teach() -> Result<End, String> {
+     let kept = said("kept").map(|k| all.track(&k)).transpose()?;
+     let taught: Vec<usize> = (0..all.folders.len()).filter(|t| Some(*t) != kept).collect();
+     let hands = Hands { fed: all.page.iter().map(|i| i.group == "CAR" || i.group == "ROAD").collect(), presses: [true, true, true, false, false] };
+-    let both_ways_known = |l: &Learner| all.page.iter().zip(&l.hands.fed).all(|(i, f)| !f || ["CAR", "ROAD", "OWN"].contains(&i.group.as_str()));
++    let both_ways_known = |l: &Learner| all.page.iter().zip(&l.hands.fed).all(|(i, f)| !f || join::KNOWN.contains(&i.group.as_str()));
+     loop {
+         if !clock.wait() {
+             return Ok(End::Stopped);
+diff --git a/driver/brain/net/lesson/src/bin/practise.rs b/driver/brain/net/lesson/src/bin/practise.rs
+index c37e55d..3e173d6 100644
+--- a/driver/brain/net/lesson/src/bin/practise.rs
++++ b/driver/brain/net/lesson/src/bin/practise.rs
+@@ -1,6 +1,6 @@
+ //! practise <roads.txt> <page.txt> <folder for versions> <run's name> --from <version> [--kept <road>] [--minutes 20] [--threads 8] [--places 12] [--cars 20] [--batch 8] [--passes 4]
+ //!          [--seed 1] [--springs 1|0] [--both_ways 1|0] [--slides 0.3] [--slide_from 8] [--slide_to 24] [--swing 0|1] [--judge 0.15] [--pull 0.3] [--floor 0.1] [--fade 0.6] [--flat 0|1] [--to_flat <floor>] [--rate 0.0003] [--chance 0.5] [--lost <metres>]
+-//!          [--grip <as taught>] [--millions <decisions>] [--stop <file>] [--aside acs.exe]
++//!          [--grip <as taught>] [--feed <groups>] [--millions <decisions>] [--stop <file>] [--aside acs.exe]
+ //! Practice for pay, in the real practice car, from a version that copies well: paid for metres gained along the road's middle, charged for a lost car.
+ //! <roads.txt>: or several, parted by commas, with the same roads in the same order: each place drives on one of them. So a road can be taught at many grips, each with its own
+ //! car file, its own friction and a coach whose table of speeds was made for that grip; with one table for all of them he teaches one braking for all.
+@@ -17,6 +17,7 @@
+ //! this driver over all its roads together, measured in the first round. One price for every road.
+ //! To go on from a version of another run that has practised already: --judge 0 --chance 1 --pull 0.1 --lost <the metres in its version.txt>.
+ //! The same command again goes on from the run's own last version. A stop file ends it with a version (exit 3); while the program named by --aside is open it waits, its memory given back.
++//! --feed LEVEL,NEAR,TEMPER: groups of the page to switch on, a comma between; their weights begin at 0, so the version begins by pressing the same as before.
+ //! --millions: so many decisions instead of --minutes, for two runs that are to be of one length. --grip: `own` or a number, else what the version was taught on.
+ //! Every fifth of the time a version is kept, and one when the time is over or the stop file appears. A practice figure is no result.
+ use lesson::run::*;
+@@ -46,7 +47,7 @@ fn practise() -> Result<End, String> {
+     if a.len() < 4 || a.len() % 2 != 0 {
+         return Err("practise <roads.txt> <page.txt> <folder for versions> <run's name> --from <version> [--option value ...]".into());
+     }
+-    let known = ["from", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "aside"];
++    let known = ["from", "feed", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "aside"];
+     if let Some(o) = a[4..].iter().step_by(2).find(|o| !o.strip_prefix("--").is_some_and(|o| known.contains(&o))) {
+         return Err(format!("{o}: not known"));
+     }
+@@ -111,7 +112,14 @@ fn practise() -> Result<End, String> {
+         let from = last.as_ref().map_or(from.clone(), |(p, _)| p.to_string_lossy().to_string());
+         let worlds = lesson::places_from(&lists, &taught, places, num("cars", 20.0)? as usize, 3_000_000 + seed * 1000, springs, both_ways, slides, begins.clone(), threads)?;
+         let mut l = go_on(Path::new(&from), &all.page, worlds, threads)?;
+-        if both_ways && !all.page.iter().zip(&l.hands.fed).all(|(i, f)| !f || ["CAR", "ROAD", "OWN"].contains(&i.group.as_str())) {
++        for g in said("feed").iter().flat_map(|g| g.split(',')) {
++            let at: Vec<usize> = all.page.iter().enumerate().filter(|(_, i)| i.group == g).map(|(k, _)| k).collect();
++            if at.is_empty() {
++                return Err(format!("--feed {g}: no such group on the page"));
++            }
++            l.feed(&at);
++        }
++        if both_ways && !all.page.iter().zip(&l.hands.fed).all(|(i, f)| !f || join::KNOWN.contains(&i.group.as_str())) {
+             return Err("a group is fed whose sides are not known: --both_ways 0".into());
+         }
+         let mut prices = Prices { unit: 800.0, lost: num("lost", 0.0)?, discount: 0.9988 };
+diff --git a/driver/brain/net/src/keep.rs b/driver/brain/net/src/keep.rs
+index b506646..333c091 100644
+--- a/driver/brain/net/src/keep.rs
++++ b/driver/brain/net/src/keep.rs
+@@ -101,26 +101,41 @@ impl<'a> Reader<'a> {
+     }
+ }
+ 
++/// Room for `more` noughts at a place in a row of weights.
++fn longer(mut v: Vec<f32>, at: usize, more: usize) -> Vec<f32> {
++    v.splice(at..at, std::iter::repeat_n(0.0, more));
++    v
++}
++
+ fn learner_read(text: &str, f: &File, worlds: Vec<Box<dyn World>>, threads: usize) -> Result<Learner, String> {
+     let mut r = Reader { lines: text.lines().enumerate() };
+     if r.line("learner")? != ["1"] {
+         return Err("learner file: a form this reader does not know".into());
+     }
+     let (seed, decisions, rounds, pace) = (r.one("seed")?, r.one("decisions")?, r.one("rounds")?, r.one("pace")?);
+-    let (fed, own) = (r.bits("fed")?, r.bits("presses")?);
+-    if fed.len() != f.sizes.ins {
++    let (mut fed, own) = (r.bits("fed")?, r.bits("presses")?);
++    if fed.len() != f.made_for {
+         return Err("learner file: made for another page".into());
+     }
++    // numbers that came to the page's end since: fed 0, and every weight and moment of theirs is 0
++    let (was, more) = (f.made_for, f.sizes.ins - f.made_for);
++    fed.resize(f.sizes.ins, false);
+     let presses: [bool; 5] = own.try_into().map_err(|_| "learner file: five presses wanted")?;
+     let flat = r.stands("foot flat");
+-    let (judge, tell): (Vec<usize>, Vec<usize>) = (r.whole("judge")?, r.whole("tell")?);
++    let (mut judge, tell): (Vec<usize>, Vec<usize>) = (r.whole("judge")?, r.whole("tell")?);
++    if judge.len() < 2 || judge[0] < was {
++        return Err("learner file: the judge's sizes".into());
++    }
++    // both nets that see the page keep the weights of one number side by side, the page's numbers first
++    let (wide, col) = (f.sizes.enter, judge[1]);
++    judge[0] += more;
+     let mut l = Learner::new(Hands { fed, presses }, worlds, seed, threads);
+     if l.nets.judge.sizes != judge || l.nets.tell.sizes != tell || l.nets.brain.sizes != f.sizes {
+         return Err("learner file: its nets have other sizes than this learner's".into());
+     }
+     l.nets.brain = f.brain();
+     l.nets.flat = flat;
+-    l.nets.judge = Plain { w: r.row("judge", l.nets.judge.w.len())?, sizes: judge };
++    l.nets.judge = Plain { w: longer(r.row("judge", l.nets.judge.w.len() - more * col)?, was * col, more * col), sizes: judge };
+     l.nets.tell = Plain { w: r.row("tell", l.nets.tell.w.len())?, sizes: tell };
+     let s = r.row("spread", 2)?;
+     l.nets.spread = [s[0], s[1]];
+@@ -130,9 +145,14 @@ fn learner_read(text: &str, f: &File, worlds: Vec<Box<dyn World>>, threads: usiz
+             return Err(format!("learner file: moments {n} should stand here"));
+         }
+         l.at[k].n = w[1].parse().map_err(|_| "learner file: a count that is no number")?;
+-        let c = l.at[k].m.len();
+-        l.at[k].m = r.row("m", c)?;
+-        l.at[k].v = r.row("v", c)?;
++        let (at, add) = match *n {
++            "brain" => (was * wide, more * wide),
++            "judge" => (was * col, more * col),
++            _ => (0, 0),
++        };
++        let c = l.at[k].m.len() - add;
++        l.at[k].m = longer(r.row("m", c)?, at, add);
++        l.at[k].v = longer(r.row("v", c)?, at, add);
+     }
+     r.line("end")?;
+     (l.decisions, l.rounds, l.pace) = (decisions, rounds, pace);
+diff --git a/driver/brain/net/src/weights.rs b/driver/brain/net/src/weights.rs
+index f5067e7..8743229 100644
+--- a/driver/brain/net/src/weights.rs
++++ b/driver/brain/net/src/weights.rs
+@@ -79,6 +79,8 @@ pub struct File {
+     /// a file that does not say was taught on 1
+     pub taught_grip: Grip,
+     pub sizes: Sizes,
++    /// how many numbers the page had that it was made for; the later ones have weights of 0 here
++    pub made_for: usize,
+     pub ins: Vec<(String, f64)>,
+     pub groups: Vec<String>,
+     pub presses: Vec<String>,
+@@ -156,7 +158,8 @@ pub fn write(b: &Brain, name: &str, page: &[Item], groups: &[&str], presses: &[&
+ }
+ 
+ impl File {
+-    /// `page`: the reader's own; the file is refused when it was made for another one.
++    /// `page`: the reader's own; the file is refused when it was made for another one. New numbers go to the page's end: a file made before them is read
++    /// with weights of 0 for them, and drives as it did.
+     pub fn read(text: &str, page: &[Item]) -> Result<File, String> {
+         if !text.ends_with('\n') {
+             return Err("weights file: cut short".into());
+@@ -202,11 +205,13 @@ impl File {
+         if z.len() != 4 || z[3] != OUTS.len() {
+             return Err(bad(n, "sizes".into()));
+         }
+-        let sizes = Sizes { ins: z[0], enter: z[1], mem: z[2], outs: z[3] };
+-        if page.len() != sizes.ins {
++        let mut sizes = Sizes { ins: z[0], enter: z[1], mem: z[2], outs: z[3] };
++        if page.len() < sizes.ins {
+             return Err(bad(n, format!("the page has {} numbers, the net {}", page.len(), sizes.ins)));
+         }
+         let mut ins = Vec::new();
++        let (made_for, whole) = (sizes.ins, page);
++        let page = &whole[..made_for];
+         for (k, i) in page.iter().enumerate() {
+             let (n, w) = next("in", Some(4))?;
+             if w[1].parse() != Ok(k + 1) || w[2] != i.name || w[3].parse() != Ok(i.divisor) {
+@@ -261,7 +266,10 @@ impl File {
+         if lines.next().is_some() {
+             return Err(bad(n + 1, "something behind the end".into()));
+         }
+-        Ok(File { name, taught_grip, sizes, ins, groups, presses, tables })
++        sizes.ins = whole.len();
++        ins.extend(whole[made_for..].iter().map(|i| (i.name.clone(), i.divisor)));
++        tables[0] = tables[0].chunks(made_for).flat_map(|r| r.iter().copied().chain(std::iter::repeat_n(0.0, whole.len() - made_for))).collect();
++        Ok(File { name, taught_grip, sizes, made_for, ins, groups, presses, tables })
+     }
+ 
+     pub fn brain(&self) -> Brain {
+diff --git a/driver/brain/net/tests/keep.rs b/driver/brain/net/tests/keep.rs
+index 6b415e2..2a4ca11 100644
+--- a/driver/brain/net/tests/keep.rs
++++ b/driver/brain/net/tests/keep.rs
+@@ -1,4 +1,5 @@
+ //! A kept version comes back whole, is never written over, and a group that is switched on does not change the driver.
++use net::brain::Layers;
+ use net::keep::{go_on, keep};
+ use net::learn::*;
+ use net::toy::Toy;
+@@ -116,3 +117,59 @@ fn the_same_seed_teaches_the_same_whatever_the_threads() {
+     };
+     assert_eq!(one(1), one(3));
+ }
++
++#[test]
++fn a_version_made_for_a_shorter_page_goes_on_as_it_was_on_a_longer_one() {
++    struct Longer(Toy);
++    impl World for Longer {
++        fn cars(&self) -> usize {
++            self.0.cars()
++        }
++        fn seen_size(&self) -> usize {
++            self.0.seen_size()
++        }
++        fn put(&mut self, car: usize) {
++            self.0.put(car)
++        }
++        fn page(&self, car: usize, out: &mut [f32]) {
++            let n = out.len() - 11;
++            self.0.page(car, &mut out[..n]);
++            out[n..].fill(0.7);
++        }
++        fn seen(&self, car: usize, out: &mut [f32]) {
++            self.0.seen(car, out)
++        }
++        fn coach(&mut self, pupil: &[net::world::Press], out: &mut [net::world::Answer]) {
++            self.0.coach(pupil, out)
++        }
++        fn step(&mut self, presses: &[net::world::Press], out: &mut [net::world::Went]) {
++            self.0.step(presses, out)
++        }
++        fn told(&self) -> String {
++            self.0.told()
++        }
++    }
++    let f = Folder::new("longer");
++    let l = taught();
++    let at = keep(&f.0, "one", &l, &page(), &[]).unwrap();
++    let mut long = page();
++    long.extend((148..159).map(|i| Item { name: format!("n{i}"), divisor: 1.0, group: "NEW".into(), on: "later".into() }));
++    let worlds: Vec<Box<dyn World>> = (0..2).map(|k| Box::new(Longer(Toy::new(4, 5 + k, 0..2))) as Box<dyn World>).collect();
++    let mut m = go_on(&at, &long, worlds, 2).unwrap();
++    assert_eq!((m.nets.brain.sizes.ins, m.hands.fed.len(), m.hands.fed[148]), (159, 159, false));
++    assert_eq!((&m.nets.brain.w[..148 * 64], &m.nets.brain.w[159 * 64..]), (&l.nets.brain.w[..148 * 64], &l.nets.brain.w[148 * 64..]));
++    let was = l.nets.judge.sizes[0];
++    // the judge of a moment is as it was, whatever stands in the new numbers' places
++    let (a, b) = (vec![0.3f32; was], { let mut b = vec![0.3f32; was]; b.splice(148..148, [0.7; 11]); b });
++    let (mut p, mut q) = (Layers::default(), Layers::default());
++    l.nets.judge.run(&a, &mut p);
++    m.nets.judge.run(&b, &mut q);
++    assert_eq!(p.v.last(), q.v.last());
++    assert!(m.at.iter().zip(&l.at).all(|(a, b)| a.n == b.n && a.m.iter().map(|x| *x as f64).sum::<f64>() == b.m.iter().map(|x| *x as f64).sum::<f64>()));
++    // it can be switched on, practise and be kept
++    m.feed(&(148..159).collect::<Vec<_>>());
++    m.round(&Lesson { steps: 50, window: 25, unmarked: 5, passes: 1, ..Lesson::practise(prices(), 0.0) }).unwrap();
++    assert!(m.nets.brain.w[148 * 64..159 * 64].iter().any(|w| *w != 0.0));
++    let two = keep(&f.0, "two", &m, &long, &[]).unwrap();
++    assert!(go_on(&two, &page(), places(5), 2).is_err(), "and a longer one is refused on a shorter page");
++}

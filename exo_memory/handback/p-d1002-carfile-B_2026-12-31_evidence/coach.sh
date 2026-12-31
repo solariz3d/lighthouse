@@ -1,0 +1,4 @@
+# coach.sh <file.json> .. : the coach alone in the practice car with each learnt file, on Centrifuge and Thunderhead
+cd /z/consonance/b-d1002/carfile; export SPLIT=0,0,0
+for f in "$@"; do n=$(basename $f .json); node -e "const C=require('./driver/one/car.js'),S=require('./driver/one/shape.js'),fs=require('fs');for(const mu of [.82,1])fs.writeFileSync('files/$n'+'_'+mu+'.txt',S.carText(C.forRoad('$f',mu)))"
+ for r in centrifuge:cen:1 thunderhead_raceway__no_dogbowls:th:0.82; do IFS=: read id k mu <<<"$r"; sed "s#[^|]*/carfile/files/[^|]*#Z:/consonance/b-d1002/carfile/files/${n}_$mu.txt#" trial/${k}_new.txt > trial/${k}_$n.txt; echo "$n $(nice -n 15 /z/consonance/a-d1002/judge/target_split/release/ask.exe Z:/consonance/b-d1002/carfile/trial/${k}_$n.txt alone ${N:-8} --springs 1 --threads 1 2>&1 | grep -E "lost|near" | sed 's/, over the edge.*//' | tr -s ' ' | tr '\n' ' ')"; done; done

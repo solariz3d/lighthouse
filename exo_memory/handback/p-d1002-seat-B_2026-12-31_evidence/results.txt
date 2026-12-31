@@ -1,0 +1,76 @@
+## the seat check, made-up brain, Charlie's net.lua (check4.sh)
+== drive84: exit 0, 18 ok, 0 red
+== throw08: exit 0, 18 ok, 0 red
+== sak09: exit 0, 18 ok, 0 red
+== cen09: exit 0, 18 ok, 0 red
+## T3-end's weights, the net.lua of 5853afa
+== drive84: exit 0, 16 ok, 0 red
+== throw08: exit 0, 16 ok, 0 red
+== sak09: exit 0, 16 ok, 0 red
+== cen09: exit 0, 16 ok, 0 red
+## the head line T3-end writes in the record
+x [Lua: Car physics script: 1] BRAIN|head|brain T3-end|sha made_up|road thunderhead_raceway__no_dogbowls|road_sha r|car_sha c|feels CAR ROAD|presses foot override stick|memory 128|hand 3.1|grip told 1 (its file does not say: 1, as all the older ones were taught)|made in 134 ms
+## a whole run on copies (copies.cjs)
+copies made in 9 s
+2026-12-31T16:14:08.623Z queue open until 2026-12-31T16:27:34.000Z
+2026-12-31T16:14:08.993Z C-1-b_d902_t3: begins
+2026-12-31T16:14:37.934Z C-1-b_d902_t3: the priority was not raised: A system error occurred: uv_os_setpriority returned ESRCH (no such process)
+2026-12-31T16:14:39.985Z C-1-b_d902_t3: undefined end undefined; freezes -; his folders the same; 31 s
+2026-12-31T16:14:39.985Z one run was asked for: the queue ends
+
+in the game: car placed: true app: true race: true moved at the green: false master: true
+gate: {"sessions":["SESSION_0:START"],"playerBox":1,"start":"grid","track":{"root":"Z:\\consonance\\b-d1002\\try\\whole\\ac\\content\\tracks\\thunderhead_raceway","layout":"no_dogbowls"},"gridPlaces":48,"lines":"scratch"}
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 201 files before; equal 201, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+after: 1936 files and folders, counted here by sum and time; different: 0 
+GREEN, 58 s
+exit 0
+## cut off in the middle (copies.cjs ... cut)
+copies made in 9 s
+cut off in the middle: 1936 files and folders, counted here by sum and time; different: 218 doc/cfg\audio.ini, doc/cfg\race.ini, doc/cfg\replay.ini, doc/cfg\video.ini, doc/logs\log.txt, doc/cfg\extension\general.ini
+the next start says: 2026-12-31T16:14:43.560Z STOPPED: the last run was cut off, or his folders were not the same after it. With the game closed: node "C:\consonance-scratch\b-l420\harness\tools\place286.js" restore "Z:/consonance/b-d1002/try/cut/runs/C-1-b_d902_t3/work"   It must print SAME twice; then start the queue again.
+the restore: Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME | AC: 201 files before; equal 201, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+in the game: cut off
+after: 1936 files and folders, counted here by sum and time; different: 0 
+GREEN, 64 s
+exit 0
+## the start's own refusals
+NOT STARTED: Z:/consonance/b-d1002/try/g/work/STOP is there
+NOT STARTED: this drive has been started before: build the car again under another name
+## his real folders against the store's list, after the first tries (place286.js verify)
+Documents: 2131 files before; equal 2131 -> SAME; AC: 54289 files before; equal 54289 -> SAME
+
+## the seat check on the new roads, T3-end (ROADS=Z:/consonance/b-d1002/roads)
+== drive84: exit 0, 16 ok, 0 red
+== throw08: exit 0, 16 ok, 0 red
+== sak09: exit 0, 16 ok, 0 red
+== cen09: exit 0, 16 ok, 0 red
+## the new-roads car, a whole run on copies
+copies made in 6 s
+2026-12-31T16:16:34.826Z queue open until 2026-12-31T16:30:00.000Z
+2026-12-31T16:16:34.898Z C-1-b_d902_t3new: begins
+2026-12-31T16:16:40.406Z C-1-b_d902_t3new: the priority was not raised: A system error occurred: uv_os_setpriority returned ESRCH (no such process)
+2026-12-31T16:16:41.280Z C-1-b_d902_t3new: undefined end undefined; freezes -; his folders the same; 6 s
+2026-12-31T16:16:41.280Z one run was asked for: the queue ends
+
+in the game: car placed: true app: true race: true moved at the green: false master: true
+gate: {"sessions":["SESSION_0:START"],"playerBox":1,"start":"grid","track":{"root":"Z:\\consonance\\b-d1002\\try\\whole_new\\ac\\content\\tracks\\thunderhead_raceway","layout":"no_dogbowls"},"gridPlaces":48,"lines":"scratch"}
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 201 files before; equal 201, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+after: 1936 files and folders, counted here by sum and time; different: 0 
+GREEN, 15 s
+exit 0
+## each flight line beside its road (line_fits.cjs)
+centrifuge: n 36300, the line 36300 rows, 9075 places compared, most apart 0.001 m ok
+coast: n 21617, the line 21617 rows, 5404 places compared, most apart 0.001 m ok
+eagleton__eagleton: n 8627, the line 8627 rows, 2156 places compared, most apart 0.001 m ok
+eagleton__eagleton_short: n 2436, the line 2436 rows, 609 places compared, most apart 0.001 m ok
+ohyeah2389_nordic: NO LINE, no car can be built for it
+ohyeah2389_t180testtrack: n 8037, the line 8037 rows, 2009 places compared, most apart 0.001 m ok
+sakura_speedway: n 21787, the line 21787 rows, 5446 places compared, most apart 0.001 m ok
+serpents_spiral: n 2083, the line 2083 rows, 520 places compared, most apart 0.001 m ok
+t180b_laniakea: n 13205, the line 13205 rows, 3301 places compared, most apart 0.001 m ok
+t180b_test_track_100: NO LINE, no car can be built for it
+thunderhead_raceway__no_dogbowls: n 9393, the line 9393 rows, 2348 places compared, most apart 0.001 m ok
+## the old line beside the new road: must be red
+thunderhead_raceway__no_dogbowls: n 9393, the line 9406 rows, 2348 places compared, most apart NaN m RED

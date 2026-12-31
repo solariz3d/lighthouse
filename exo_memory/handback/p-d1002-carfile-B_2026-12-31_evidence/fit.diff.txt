@@ -1,0 +1,10 @@
+171c171
+<     [g.lag, g.light].forEach((x, j) => { x /= WW; ml[j] = 0.9 * ml[j] + 0.1 * x; vl[j] = 0.99 * vl[j] + 0.01 * x * x; const d = 0.003 * (ml[j] / (1 - 0.9 ** it)) / (Math.sqrt(vl[j] / (1 - 0.99 ** it)) + 1e-9); if (j) L.light = Math.max(0.03, Math.min(0.6, L.light - d)); else L.lag = Math.max(0.03, Math.min(0.5, L.lag - d)); });
+---
+>     if (!L.hold) [g.lag, g.light].forEach((x, j) => { x /= WW; ml[j] = 0.9 * ml[j] + 0.1 * x; vl[j] = 0.99 * vl[j] + 0.01 * x * x; const d = 0.003 * (ml[j] / (1 - 0.9 ** it)) / (Math.sqrt(vl[j] / (1 - 0.99 ** it)) + 1e-9); if (j) L.light = Math.max(0.03, Math.min(0.6, L.light - d)); else L.lag = Math.max(0.03, Math.min(0.5, L.lag - d)); });
+183,184c183,184
+<   setBlur([1, 1, 1.2]); const a = seek(S, { rounds: o.rounds || 150, ours: 4, grip: more, late: { ...GRIP, ...o.late }, say: o.say }); if (own.length < 300 || o.joint) return a;
+<   setBlur([2, 1.5, 2]); const b = seek(own, { rounds: 80, base: a.T, late: a.L, ridge: 0.1, rate: 0.03, part: 2, grip: more }); setBlur([1, 1, 1.2]); return { T: b.T, L: b.L, first: a };
+---
+>   setBlur(o.first || [1, 1, 1.2]); const a = seek(S, { rounds: o.rounds || 150, ours: 4, grip: more, late: { ...GRIP, ...o.late }, say: o.say }); if (own.length < 300 || o.joint) return a;
+>   setBlur(o.second || [2, 1.5, 2]); const b = seek(own, { rounds: 80, base: a.T, late: a.L, ridge: 0.1, rate: 0.03, part: 2, grip: more }); setBlur([1, 1, 1.2]); return { T: b.T, L: b.L, first: a };

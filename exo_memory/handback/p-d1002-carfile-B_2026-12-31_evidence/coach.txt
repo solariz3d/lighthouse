@@ -1,0 +1,123 @@
+# the coach alone, committed practice car (a-d1002/judge/target_split/ask.exe, SPLIT=0,0,0), on springs; by file
+== first full file, 8 starts, and today's
+== today
+centrifuge                         lost 0.0 times a lap, whole 8 of 8, about 299.1 s
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 8 of 8, about 142.4 s
+== new
+centrifuge                         lost 3.8 times a lap, whole 0 of 8
+    near row 400: 7, over the edge, 369 km/h, -13.2 m to the left, nose 2
+    near row 700: 1, over the edge, 342 km/h, 13.4 m to the left, nose -27
+    near row 14900: 7, over the edge, 263 km/h, -12.4 m to the left, nose 23
+    near row 33100: 7, over the edge, 333 km/h, 13.5 m to the left, nose -14
+    near row 34300: 3, over the edge, 359 km/h, 13.2 m to the left, nose -29
+    near row 34400: 5, over the edge, 315 km/h, 13.2 m to the left, nose -4
+thunderhead_raceway__no_dogbowls   lost 1.1 times a lap, whole 0 of 8
+    near row 1800: 1, over the edge, 214 km/h, -10.7 m to the left, nose 21
+    near row 2900: 8, over the edge, 208 km/h, 11.0 m to the left, nose -5
+== one part changed
+newbut late: centrifuge lost 2.6 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.3 s;
+newbut across: centrifuge lost 2.4 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 1.2 times a lap, whole 0 of 8;
+newbut along: centrifuge lost 2.8 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.3 s;
+newbut nose: centrifuge lost 2.1 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.7 s;
+newbut sure: centrifuge lost 4.1 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 1.2 times a lap, whole 0 of 8;
+oldbut late: centrifuge lost 1.1 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.7 s;
+oldbut across: centrifuge lost 1.0 times a lap, whole 2 of 8, about 300.0 s;thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.4 s;
+oldbut along: centrifuge lost 0.0 times a lap, whole 8 of 8, about 298.9 s;thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.5 s;
+oldbut nose: centrifuge lost 1.9 times a lap, whole 0 of 8;thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.4 s;
+oldbut sure: centrifuge lost 0.1 times a lap, whole 7 of 8, about 298.4 s;thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.6 s;
+== lateness held
+== h30 without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.48 1.69; 15 s
+== h38 without none: 12117 stretches, 8929 on 0.82; lag 0.04 0.10 grip powers 0.48 1.70; 14 s
+h30 centrifuge lost 2.2 times a lap, whole 0 of 8  near row 700: 1  near row 9000: 5  near row 9100: 1  near row 9200: 2  near row 15000: 2  near row 33100: 7 
+h30 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.3 s 
+h38 centrifuge lost 2.4 times a lap, whole 0 of 8  near row 700: 3  near row 14900: 8  near row 33100: 8 
+h38 thunderhead_raceway__no_dogbowls lost 1.0 times a lap, whole 1 of 8, about 140.4 s  near row 2900: 8 
+== h20 without none: 12117 stretches, 8929 on 0.82; lag 0.02 0.06 grip powers 0.48 1.68; 15 s
+== o30 without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.43 1.41; 14 s
+h20 centrifuge lost 1.0 times a lap, whole 2 of 8, about 299.7 s  near row 9200: 6  near row 29300: 2 
+h20 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.2 s 
+o30 centrifuge lost 2.4 times a lap, whole 0 of 8  near row 9000: 8  near row 14900: 8  near row 29500: 1  near row 33100: 2 
+o30 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.3 s 
+== today's file corrected
+== c80 without none: 12117 stretches, 8929 on 0.82; lag 0.04 0.10 grip powers 0.37 0.72; 8 s
+== c30 without none: 12117 stretches, 8929 on 0.82; lag 0.04 0.10 grip powers 0.39 1.14; 3 s
+c80 centrifuge lost 1.5 times a lap, whole 0 of 8  near row 9200: 3  near row 33100: 1  near row 34300: 7  near row 34400: 1 
+c80 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.6 s  near row 1700: 1 
+c30 centrifuge lost 0.8 times a lap, whole 4 of 8, about 299.7 s  near row 9200: 3  near row 34600: 2  near row 34800: 1 
+c30 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.6 s  near row 1700: 1 
+== c80s without none: 12117 stretches, 8929 on 0.82; lag 0.04 0.10 grip powers 0.34 0.57; 8 s
+== c80l without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.37 0.71; 8 s
+c80s centrifuge lost 0.8 times a lap, whole 2 of 8, about 300.1 s  near row 34300: 6 
+c80s thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.6 s  near row 1700: 1 
+c80l centrifuge lost 0.4 times a lap, whole 5 of 8, about 298.6 s  near row 34300: 3 
+c80l thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.6 s  near row 1700: 1 
+== c30l without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.39 1.14; 3 s
+c30l centrifuge lost 0.1 times a lap, whole 14 of 16, about 299.2 s  near row 9200: 1  near row 34300: 1 
+c30l thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.8 s 
+c30sl centrifuge lost 0.0 times a lap, whole 16 of 16, about 299.1 s 
+c30sl thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.7 s 
+== c30sl without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.35 1.13; 3 s
+== c80sl without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.34 0.56; 8 s
+c80sl centrifuge lost 0.6 times a lap, whole 6 of 16, about 298.4 s  near row 34300: 10 
+c80sl thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 15 of 16, about 142.5 s  near row 1700: 1 
+c80l centrifuge lost 0.5 times a lap, whole 8 of 16, about 298.6 s  near row 34300: 8 
+c80l thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 15 of 16, about 142.6 s  near row 1700: 1 
+== springs off and on
+today springs 0: centrifuge lost 0.0 times a lap, whole 8 of 8, about 299.0 s 
+today springs 0: thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.6 s 
+today springs 1: centrifuge lost 0.0 times a lap, whole 8 of 8, about 299.1 s 
+today springs 1: thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.4 s 
+h20 springs 0: centrifuge lost 0.6 times a lap, whole 4 of 8, about 299.0 s  near row 9200: 3  near row 29300: 1  near row 33100: 1 
+h20 springs 0: thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.3 s 
+h20 springs 1: centrifuge lost 1.0 times a lap, whole 2 of 8, about 299.7 s  near row 9200: 6  near row 29300: 2 
+h20 springs 1: thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.2 s 
+all springs 0: centrifuge lost 3.4 times a lap, whole 0 of 8  near row 400: 3  near row 700: 1  near row 14900: 8  near row 33100: 8  near row 34300: 7 
+all springs 0: thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.3 s  near row 2900: 1 
+all springs 1: centrifuge lost 3.8 times a lap, whole 0 of 8  near row 400: 7  near row 700: 1  near row 14900: 7  near row 33100: 7  near row 34300: 3  near row 34400: 5 
+all springs 1: thunderhead_raceway__no_dogbowls lost 1.1 times a lap, whole 0 of 8  near row 1800: 1  near row 2900: 8 
+h30 springs 0: centrifuge lost 3.1 times a lap, whole 0 of 8  near row 6600: 1  near row 6700: 3  near row 9000: 7  near row 9200: 1  near row 15000: 5  near row 29300: 1  near row 33100: 7 
+h30 springs 0: thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 7 of 8, about 142.3 s  near row 2900: 1 
+h30 springs 1: centrifuge lost 2.2 times a lap, whole 0 of 8  near row 700: 1  near row 9000: 5  near row 9100: 1  near row 9200: 2  near row 15000: 2  near row 33100: 7 
+h30 springs 1: thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 8 of 8, about 142.3 s 
+== smoother
+== m20 without none: 12117 stretches, 8929 on 0.82; lag 0.02 0.06 grip powers 0.49 1.81; 10 s
+m20 centrifuge lost 1.2 times a lap, whole 0 of 16  near row 9200: 7  near row 14900: 2  near row 15000: 11 
+m20 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 15 of 16, about 142.2 s  near row 4900: 1 
+== m30 without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.49 1.81; 10 s
+m30 centrifuge lost 1.9 times a lap, whole 1 of 16, about 298.6 s  near row 9200: 14  near row 14900: 8  near row 15000: 6  near row 29300: 2 
+m30 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 15 of 16, about 142.3 s  near row 4900: 1 
+== w20 without none: 12117 stretches, 8929 on 0.82; lag 0.02 0.06 grip powers 0.50 2.03; 10 s
+w20 centrifuge lost 0.2 times a lap, whole 13 of 16, about 298.8 s  near row 9200: 3 
+w20 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.5 s 
+== w30 without none: 12117 stretches, 8929 on 0.82; lag 0.03 0.08 grip powers 0.50 2.03; 10 s
+w30 centrifuge lost 1.0 times a lap, whole 0 of 16  near row 9200: 16 
+w30 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 15 of 16, about 142.3 s  near row 4900: 1 
+== means
+b50 centrifuge lost 1.0 times a lap, whole 0 of 16  near row 9200: 16 
+b50 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.3 s 
+b30 centrifuge lost 0.0 times a lap, whole 16 of 16, about 298.7 s 
+b30 thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.2 s 
+e5 centrifuge lost 1.6 times a lap, whole 1 of 16, about 300.0 s  near row 9000: 9  near row 9200: 5  near row 14900: 2  near row 15000: 3  near row 29300: 5  near row 33100: 2 
+e5 thunderhead_raceway__no_dogbowls lost 0.1 times a lap, whole 14 of 16, about 142.2 s  near row 2900: 1  near row 4900: 1 
+be centrifuge lost 1.0 times a lap, whole 0 of 16  near row 9200: 16 
+be thunderhead_raceway__no_dogbowls lost 0.0 times a lap, whole 16 of 16, about 142.3 s 
+== b30, 48 starts on Centrifuge (today's file: 47 of 48, one at row 34300)
+centrifuge                         lost 0.1 times a lap, whole 44 of 48, about 299.0 s
+    near row 9200: 4, over the edge, 403 km/h, 13.0 m to the left, nose -26
+== eight other roads, today's then b30
+eagleton__eagleton                 lost 0.0 times a lap, whole 8 of 8, about 122.0 s
+eagleton__eagleton_short           lost 0.0 times a lap, whole 8 of 8, about 37.5 s
+serpents_spiral                    lost 0.0 times a lap, whole 8 of 8, about 29.0 s
+t180b_laniakea                     lost 0.0 times a lap, whole 8 of 8, about 148.3 s
+ohyeah2389_t180testtrack           lost 0.0 times a lap, whole 8 of 8, about 141.8 s
+coast                              lost 0.0 times a lap, whole 8 of 8, about 293.3 s
+ohyeah2389_nordic                  lost 0.0 times a lap, whole 8 of 8, about 165.2 s
+t180b_test_track_100               lost 0.0 times a lap, whole 8 of 8, about 46.6 s
+eagleton__eagleton                 lost 0.0 times a lap, whole 8 of 8, about 122.0 s
+eagleton__eagleton_short           lost 0.0 times a lap, whole 8 of 8, about 37.5 s
+serpents_spiral                    lost 0.0 times a lap, whole 8 of 8, about 29.1 s
+t180b_laniakea                     lost 0.0 times a lap, whole 8 of 8, about 148.8 s
+ohyeah2389_t180testtrack           lost 0.0 times a lap, whole 8 of 8, about 141.8 s
+coast                              lost 0.0 times a lap, whole 8 of 8, about 293.4 s
+ohyeah2389_nordic                  lost 0.0 times a lap, whole 8 of 8, about 164.9 s
+t180b_test_track_100               lost 0.0 times a lap, whole 8 of 8, about 46.5 s
