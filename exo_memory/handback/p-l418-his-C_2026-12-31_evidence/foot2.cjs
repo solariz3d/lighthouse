@@ -1,0 +1,12 @@
+const { D, lim, w } = require('./foot.cjs'), { med } = require('./his_lib.cjs');
+const isLap = (d, s) => d.f === '044329' && s.t > 18.8 && s.t < 120.1;
+// stretches of driving over 150 km/h, on known road
+const runs = []; for (const d of D.out) for (const lap of [true, false]) { let r = []; for (const s of d.S) { const ok = s.ok && s.kmh > 150 && isLap(d, s) === lap && s.k >= 0; if (ok && (!r.length || s.t - r[r.length - 1].t < 0.1)) r.push(s); else { if (r.length > 40) runs.push({ f: d.f, lap, S: r }); r = ok ? [s] : []; } } if (r.length > 40) runs.push({ f: d.f, lap, S: r }); }
+function events(S) { const E = []; let i = 0; while (i < S.length) { if (S[i].gas < .9) { let j = i; while (j + 1 < S.length && (S[j + 1].gas < .9 || S.slice(j + 1, j + 6).some((s) => s.gas < .9))) j++; E.push({ a: i, b: j, t: S[i].t, dur: S[j].t - S[i].t, brk: S.slice(i, j + 1).some((s) => s.brake > .3) }); i = j + 1; } else i++; } return E; }
+function ask(S, V, react, near) { for (const s of S) { let m = 0, at = 0; for (let d = near; d <= 320; d += 2) { const u = V[w(s.k + d)], q = (s.V * s.V - u * u) / 2 / Math.max(d - react * s.V, 6); if (q > m) { m = q; at = d; } } s.ask = m; s.askAt = at; } }
+module.exports = { runs, events, ask, lim, w, D };
+if (require.main !== module) return;
+const SM = process.env.SM || 8; for (const c of (process.env.C || '0.9,1,1.1,1.2').split(',').map(Number)) { const V = lim(c); for (const near of [10, 30]) { for (const r of runs) ask(r.S, V, 0.0, near);
+  for (const A of [15, 20, 25, 30, 35]) { let o = `SM ${SM} c ${c} near ${near} over ${A}:`; for (const lap of [true, false]) { let hit = 0, N = 0, hb = 0, Nb = 0, fp = 0, P = 0, ok = 0, M = 0; for (const r of runs.filter((r) => r.lap === lap)) { const S = r.S, E = events(S).filter((e) => e.dur > 0.05); for (const e of E) { const z = S.some((s) => s.t > e.t - .3 && s.t < e.t + .3 && s.ask > A); N++; hit += z; if (e.brk) { Nb++; hb += z; } }
+      let i = 0; while (i < S.length) { if (S[i].ask > A) { let j = i; while (j + 1 < S.length && S.slice(j + 1, j + 8).some((s) => s.ask > A)) j++; P++; const near2 = E.some((e) => S[e.b].t > S[i].t - .4 && e.t < S[j].t + .4); if (!near2) fp++; i = j + 1; } else i++; } for (const s of S) { M++; ok += (s.ask > A) === (s.gas < .9); } }
+    o += ` | ${lap ? 'LAP' : 'OTHERS'} brakes ${hb}/${Nb} all lifts ${hit}/${N}, calls ${P} false ${fp}, moments right ${(ok / M).toFixed(2)}`; } console.log(o); } } }
