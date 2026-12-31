@@ -1,0 +1,86 @@
+# the car t84q: new hands, new table (D1001), from e-d1001-whole 0d90442
+t84q seed 31: ROUND: 9629 rows at 0.84; worst 2.2 m off at row 4350 | 0 leaves edge 1.7 m at row 4327
+t84q seed 0: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 4343 | 0 leaves edge 1.6 m at row 4320
+t84q seed 33: NOT ROUND: 9629 rows at 0.84; worst 4.0 m off at row 6240 | 0 leaves edge -0.8 m at row 6227
+t84q seed 7: NOT ROUND: 9629 rows at 0.84; worst 14.6 m off at row 2451 | 0 leaves edge -12.4 m at row 2447
+t84q seed 32: ROUND: 9629 rows at 0.84; worst 5.1 m off at row 2082 | 0 leaves edge 0.1 m at row 2083
+t84q seed 34: ROUND: 9629 rows at 0.84; worst 3.1 m off at row 5094 | 0 leaves edge 0.9 m at row 2307
+t84q seed 35: ROUND: 9629 rows at 0.84; worst 3.7 m off at row 2208 | 0 leaves edge 0.8 m at row 2228
+t84q seed 36: ROUND: 9629 rows at 0.84; worst 2.4 m off at row 4342 | 0 leaves edge 1.4 m at row 4320
+t84q seed 38: ROUND: 9629 rows at 0.84; worst 2.3 m off at row 4349 | 0 leaves edge 1.6 m at row 4327
+t84q seed 37: ROUND: 9629 rows at 0.84; worst 2.5 m off at row 4349 | 0 leaves edge 1.5 m at row 4327
+t84q seed 3: NOT ROUND: 9629 rows at 0.84; worst 3.4 m off at row 6233 | 0 leaves edge -0.3 m at row 6227
+t84q seed 11: ROUND: 9629 rows at 0.84; worst 5.3 m off at row 8738 | 0 leaves edge 2.0 m at row 2960
+t84q seed 41: NOT ROUND: 9629 rows at 0.84; worst 5.0 m off at row 2335 | 0 leaves edge -0.1 m at row 2322
+t84q seed 42: NOT ROUND: 9629 rows at 0.84; worst 3.2 m off at row 6226 | 0 leaves edge -0.2 m at row 6225
+t84q seed 44: ROUND: 9629 rows at 0.84; worst 3.8 m off at row 2387 | 0 leaves edge 0.7 m at row 2424
+t84q seed 43: ROUND: 9629 rows at 0.84; worst 2.0 m off at row 5761 | 0 leaves edge 1.8 m at row 4320
+t84q seed 46: ROUND: 9629 rows at 0.84; worst 7.4 m off at row 8741 | 0 leaves edge 1.6 m at row 4320
+t84q seed 45: ROUND: 9629 rows at 0.84; worst 2.3 m off at row 4342 | 0 leaves edge 1.3 m at row 2307
+t84q seed 48: ROUND: 9629 rows at 0.84; worst 1.9 m off at row 5769 | 0 leaves edge 2.1 m at row 4320
+t84q seed 47: ROUND: 9629 rows at 0.84; worst 2.6 m off at row 4349 | 0 leaves edge 1.2 m at row 4322
+
+# the car t84s: today's hands, new table, from 21a7e83; seeds 3 7 11 31 to 35 37 38 were run by Alpha (Z:/consonance/a-d1001), round on 31 37 38 of those
+t84s seed 41: ROUND: 9629 rows at 0.84; worst 4.3 m off at row 2335 | 0 leaves edge 0.6 m at row 2322
+t84s seed 43: NOT ROUND: 9629 rows at 0.84; worst 39.7 m off at row 3245 | 1 leaves edge -28.6 m at row 3245
+t84s seed 0: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5765 | 0 leaves edge 1.9 m at row 4322
+t84s seed 36: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5761 | 0 leaves edge 1.7 m at row 4322
+t84s seed 42: NOT ROUND: 9629 rows at 0.84; worst 4.2 m off at row 6234 | 0 leaves edge -1.0 m at row 6227
+t84s seed 44: NOT ROUND: 9629 rows at 0.84; worst 10.8 m off at row 3410 | 1 leaves edge -5.8 m at row 3327
+t84s seed 45: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5765 | 0 leaves edge 1.3 m at row 2307
+t84s seed 46: ROUND: 9629 rows at 0.84; worst 6.8 m off at row 8739 | 0 leaves edge 2.1 m at row 3827
+t84s seed 47: NOT ROUND: 9629 rows at 0.84; worst 7.8 m off at row 3948 | 0 leaves edge -1.1 m at row 3837
+t84s seed 48: ROUND: 9629 rows at 0.84; worst 1.9 m off at row 5769 | 0 leaves edge 2.4 m at row 4318
+t84s seed 33 (29 s): NOT ROUND: 9629 rows at 0.84; worst 7.6 m off at row 6262 | 0 leaves edge -4.1 m at row 6262;edge 2.3 m at row 4320;edg
+t84s seed 31 (34 s): ROUND: 9629 rows at 0.84; worst 2.2 m off at row 5765 | 0 leaves edge 2.0 m at row 2307;edge 2.0 m at row 4322;edge 2.2
+t84s seed 34 (37 s): NOT ROUND: 9629 rows at 0.84; worst 26.4 m off at row 2496 | 0 leaves edge -21.2 m at row 2496;edge -1.9 m at row 5108;
+t84s seed 32 (39 s): NOT ROUND: 9629 rows at 0.84; worst 10.0 m off at row 2372 | 0 leaves edge -4.4 m at row 2383;edge 2.2 m at row 4318;ed
+t84s seed 35 (53 s): NOT ROUND: 9629 rows at 0.84; worst 6.7 m off at row 2214 | 0 leaves edge -3.2 m at row 2228;edge 1.1 m at row 5108;edg
+t84s seed 36 (47 s): ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5761 | 0 leaves edge 1.7 m at row 4322;edge 2.3 m at row 2976;edge 2.5
+t84s seed 37 (59 s): ROUND: 9629 rows at 0.84; worst 3.3 m off at row 3930 | 0 leaves edge 0.5 m at row 3817;edge 2.0 m at row 3218;edge 2.5
+t84s seed 38 (64 s): ROUND: 9629 rows at 0.84; worst 3.6 m off at row 3934 | 0 leaves edge 2.1 m at row 4327;edge 2.2 m at row 9243;edge 2.4
+
+# t84n, the car of 129.527 s, D1000's runs; seeds 41 to 48 are Bravo's (result.txt there, 'today'): round on 4
+t84n ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5765
+t84n_r3 NOT ROUND: 9629 rows at 0.84; worst 4.7 m off at row 6261
+t84n_r7 NOT ROUND: 9629 rows at 0.84; worst 5.7 m off at row 2178
+t84n_r11 NOT ROUND: 9629 rows at 0.84; worst 39.6 m off at row 3385
+t84n_r31 ROUND: 9629 rows at 0.84; worst 2.2 m off at row 5765
+t84n_r32 NOT ROUND: 9629 rows at 0.84; worst 39.5 m off at row 2373
+t84n_r33 NOT ROUND: 9629 rows at 0.84; worst 7.6 m off at row 6264
+t84n_r34 NOT ROUND: 9629 rows at 0.84; worst 39.5 m off at row 2495
+t84n_r35 NOT ROUND: 9629 rows at 0.84; worst 6.4 m off at row 2212
+t84n_r36 ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5761
+t84n_r37 ROUND: 9629 rows at 0.84; worst 3.3 m off at row 3930
+t84n_r38 ROUND: 9629 rows at 0.84; worst 3.6 m off at row 3934
+
+# metres off the line, right is minus
+t84s/hands_k8          2050-2160: -0.6 to -0.0 | 2240-2360: -0.1 to 1.0 | 4330-4450: -1.8 to 1.3 | 4460-4530: -0.1 to 1.4 | 4530-4700: -0.4 to 0.9 | 6100-6300: -0.7 to 0.4
+t84q/hands_k8          2050-2160: -0.6 to -0.1 | 2240-2360: -0.3 to 1.0 | 4330-4450: -2.1 to 1.0 | 4460-4530: -0.7 to 1.2 | 4530-4700: -0.9 to 0.7 | 6100-6300: -0.3 to 0.5
+t84s/hands_k8_r36      2050-2160: -0.8 to -0.1 | 2240-2360: -0.2 to 0.7 | 4330-4450: -1.9 to 1.3 | 4460-4530: -0.3 to 1.4 | 4530-4700: -0.3 to 1.2 | 6100-6300: -0.6 to 0.3
+t84q/hands_k8_r36      2050-2160: -0.6 to 0.1 | 2240-2360: -0.3 to 0.7 | 4330-4450: -2.4 to 1.0 | 4460-4530: -0.8 to 1.1 | 4530-4700: -0.9 to 1.1 | 6100-6300: -0.2 to 0.3
+
+# the table of both beside t84n's
+1846 1903 more by 4.6 at 1893 | less by -1.0
+1903 2387 more by 0.9 at 1903 | less by -0.0
+4300 4343 more by 2.3 at 4339 | less by -0.0
+4343 4700 more by 1.0 at 4483 | less by -0.0
+5700 5850 more by 3.3 at 5849 | less by -0.0
+8350 8800 more by 39.0 at 8779 | less by -0.0
+5200 5325 more by 0.0 at 5324 | less by -0.0
+over 15 km/h more: [(2429, 2460, 25), (3082, 3163, 36), (4091, 4190, 37), (5872, 5885, 20), (6006, 6055, 29), (6497, 6559, 37), (6729, 6856, 46), (7058, 7199, 48), (7827, 8069, 53), (8711, 8800, 39), (8916, 8943, 21), (9162, 9581, 70)]
+most asked 515 9516 before 460
+
+# copies
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+
+# Alpha's runs of t84s on 0 3 7 11
+t84s seed 0: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5765
+t84s seed 3: NOT ROUND: 9629 rows at 0.84; worst 4.3 m off at row 6257
+t84s seed 7: NOT ROUND: 9629 rows at 0.84; worst 8.0 m off at row 2308
+t84s seed 11: NOT ROUND: 9629 rows at 0.84; worst 40.0 m off at row 3408
