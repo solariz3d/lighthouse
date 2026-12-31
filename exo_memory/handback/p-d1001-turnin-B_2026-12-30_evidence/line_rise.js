@@ -1,0 +1,5 @@
+// how fast the line itself bends in: per turn-in the way across (m/s2) over time, at the speed driven; and what a quicker bend-in with the same middle would move the line by.  node line_rise.js a2
+const fs=require('fs'),C=require('./cars.js'),D='C:/consonance-scratch/b-d994/driver/real/',{road}=require(D+'hands_laps.js');const n=process.argv[2],c=C[n],R=road(c.line,c.up),T=JSON.parse(fs.readFileSync(`turnins_${n}.json`));
+const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1],rs=[],mv=[],mv2=[];const pf=x=>process.stdout.write(x+'\n');
+for(const t of T){const v=t.v/3.6;let sg=0;for(let j=0;j<60;j++)sg+=R.BEND[R.w(t.k+j)];sg=Math.sign(sg);const a=[];for(let k=t.k-Math.round(v*.5);k<t.k+v*1.2;k++)a.push(sg*v*v*R.BEND[R.w(k)]);const pk=Math.max(...a),b=a.findIndex(x=>x>=.9*pk);let l=b;while(l>0&&a[l]>.1*pk)l--;const rise=(b-l)/v/.8;rs.push(rise);const d=pk*(rise**2-(rise*.7)**2)/24;mv.push(d);mv2.push(pk*rise**2*(1-.49)/24);pf(`row ${t.k} ${t.v.toFixed(0)} km/h: the line bends to ${pk.toFixed(0)} m/s2 in ${rise.toFixed(2)} s; 0.7 of that time moves the line ${d.toFixed(2)} m`)}
+pf(`middle: ${med(rs).toFixed(2)} s, ${med(mv).toFixed(2)} m`);

@@ -1,0 +1,7 @@
+// where the car lies through a turn-in: m to the inside (+) or outside (-) of the line, by seconds from the moment the line's own slide is half there; and the speed scrubbed.  node sides.js a1 a2
+const fs=require('fs'),C=require('./cars.js'),D='C:/consonance-scratch/b-d994/driver/real/',{road}=require(D+'hands_laps.js');
+for(const n of process.argv.slice(2)){const c=C[n],R=road(c.line,c.up);let G=JSON.parse(fs.readFileSync(`rec_${n}.json`));const cn={};G.forEach(s=>cn[s.lap]=(cn[s.lap]||0)+1);const L=+Object.keys(cn).sort((a,b)=>cn[b]-cn[a])[0];G=G.filter(s=>s.lap===L);
+const T=JSON.parse(fs.readFileSync(`turnins_${n}.json`)),O=[-.3,-.1,.1,.3,.5,.7,.9,1.2],M=O.map(()=>[]);const at=t=>{let lo=0,hi=G.length-1;while(hi-lo>1){const m=(lo+hi)>>1;G[m].t<=t?lo=m:hi=m}return G[lo]};
+for(const t of T){const i=G.findIndex(s=>s.k>=t.k),s0=G[i];let sg=0;for(let j=0;j<60;j++)sg+=R.BEND[R.w(t.k+j)];sg=Math.sign(sg);const r=O.map(d=>at(s0.t+d+.3).off*sg);r.forEach((x,j)=>M[j].push(x));process.stdout.write(`${n} row ${String(t.k).padStart(4)} ${t.v.toFixed(0)} km/h `+r.map(x=>x.toFixed(1).padStart(5)).join('')+'\n')}
+const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];process.stdout.write(n+' middle            '+M.map(a=>med(a).toFixed(2).padStart(6)).join('')+'   size '+M.map(a=>med(a.map(Math.abs)).toFixed(2)).join(' ')+'\n');
+const o=G.map(s=>Math.abs(s.off)).sort((a,b)=>a-b);process.stdout.write(`${n} lap: middle ${o[o.length>>1].toFixed(2)} 9 in 10 ${o[Math.floor(o.length*.9)].toFixed(2)}\n`)}

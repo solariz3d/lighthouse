@@ -1,0 +1,5 @@
+#!/bin/bash
+# one version of the hands on one of Echo's roads, his cut in 8:  bash arm.sh <arm> <seed, 0 smooth> <set json with ' for "> [car t84n] [pace 0.84]
+[ -f /c/Consonance/data/heavy-run.hold ] && exit 9
+cd /z/consonance/b-d1001; C=${4:-t84n}; P=${5:-0.84}; O=out/$1_${C}_${P}_$2; mkdir -p out; [ "$2" != 0 ] && R="--rough 0.25 --seed $2"
+GROUND_FILE=Z:/consonance/b-d1001/ground_$C.txt NODE_OPTIONS=--max-old-space-size=2000 node Z:/consonance/b-d1001/lap_shared.js --car Z:/consonance/e-d1000/whole/$C/cars/e_d999w_$C/data --tree Z:/consonance/p-d987/builder --track G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway --layout no_dogbowls --pace $P --out $O --parts 8 --hands Z:/consonance/b-d1001/${HANDS_FILE:-h_new2.lua} --set "$HANDS_SET" $R > $O.txt 2>&1; rm -f $O/above.svg; echo "$1 $2: $(tail -1 $O.txt | cut -c1-120)"
