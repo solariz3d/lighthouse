@@ -1,0 +1,7 @@
+// look.js <drive> <from row> <to row> [every] : a drive in the game, each wheel: load, spring, slip; the pushes; the presses
+const fs=require('fs');const [n,a,b,ev=3]=process.argv.slice(2);const L=fs.readFileSync('Z:/consonance/e-d1002/drives/e_d902_'+n+'.tsv','utf8').split('\n');const h=L[0].split('\t');const ix=k=>h.indexOf(k);const R=L.slice(1).map(l=>l.split('\t').map(Number)).filter(r=>r.length>50);const D=180/Math.PI;
+const g=(r,k)=>r[ix(k)];let i0=R.findIndex(r=>g(r,'row')>=+a&&g(r,'t')>3),i1=R.findIndex((r,i)=>i>i0&&g(r,'row')>=+b);if(i1<0)i1=R.length;
+console.log(n,'t row d kmh | nose yaw(deg/s) | loads kN 0-3 | springs mm | slips deg | stick rods deg | foot burner ovr brake(p) down gear rpm | pside palong weight| h pitch roll');
+const f=(x,m=1,d=0)=>((x*m)>=0?' ':'')+(x*m).toFixed(d);
+for(let i=i0;i<Math.min(i1,R.length);i+=+ev){const r=R[i];const q=(k,m,d)=>[0,1,2,3].map(j=>f(g(r,k+j),m,d)).join(' ');
+console.log(g(r,'t').toFixed(2),g(r,'row'),f(g(r,'d'),1,1),(g(r,'v')*3.6).toFixed(0),'|',f(r[ix('nose')],D),f(g(r,'yaw'),D),'|',q('load',.001,1),'|',q('spring',1000,0),'|',q('slip',D,0),'|',f(g(r,'stick'),1,2),f(g(r,'rod_front'),D,1),f(g(r,'rod_rear'),D,1),'|',f(g(r,'foot'),1,1),f(g(r,'burner'),1,1),f(g(r,'override'),1,1),f(g(r,'p_brake'),1,1),f(g(r,'down'),1,1),g(r,'gear'),g(r,'rpm').toFixed(0),'|',f(g(r,'push_side'),1,1),f(g(r,'push_along'),1,1),f(g(r,'weight'),1,1),'|',f(g(r,'h'),1,2),f(g(r,'pitch'),1,2),f(g(r,'roll'),1,2))}

@@ -1,0 +1,51 @@
+# laps.js: 24 cars of a version from a stand, one lap; Alpha's d7dab83 with the twist, mended crest. t_8: the first form of it, a wrong sum in it, not in use; q_4: today's second car; b30: today's first. The game: S_hard-1 Eagleton round twice (108.8, 109.2 s), Centrifuge 9,850, Sakura from 708, Thunderhead 3,092; W_hard-1 Centrifuge 32,300, Eagleton 250, Thunderhead 2,280
+# t_9, HANDED OUT: the twist with the wheel loads shared out rightly, twist2_patch.txt
+S_hard-1    centrifu t_9  round 3/24 304.0 s | lost at 1 at 2237, 20 at 9894-10091
+S_hard-1    eagleton t_9  round 18/24 106.3 s | lost at 4 at 534-591, 2 at 5954-5964
+S_hard-1    sakura_s t_9  round 0/24 - s | lost at 19 at 808-836, 2 at 4096-4101, 3 at 5075-5080
+S_hard-1    thunderh t_9  round 0/24 - s | lost at 24 at 3155-3256
+W_hard-1    centrifu t_9  round 0/24 - s | lost at 2 at 1575-1661, 22 at 20782-20877
+W_hard-1    eagleton t_9  round 0/24 - s | lost at 22 at 375-908, 2 at 1051-1061
+W_hard-1    sakura_s t_9  round 0/24 - s | lost at 4 at 823-833, 20 at 5078-5165
+W_hard-1    thunderh t_9  round 0/24 - s | lost at 24 at 3158-3251
+S_hard-1    centrifu b30  round 23/24 304.3 s | lost at 1 at 2228
+S_hard-1    centrifu q_4  round 21/24 303.8 s | lost at 2 at 1586-1620, 1 at 2235
+S_hard-1    centrifu t_8  round 3/24 303.9 s | lost at 1 at 2237, 20 at 9975-10100
+S_hard-1    eagleton b30  round 22/24 106.2 s | lost at 2 at 5956-5959
+S_hard-1    eagleton q_4  round 7/24 105.9 s | lost at 2 at 1057-1070, 15 at 2002-2067
+S_hard-1    eagleton t_8  round 17/24 106.3 s | lost at 4 at 516-584, 2 at 2031-2067, 1 at 5961
+S_hard-1    sakura_s b30  round 18/24 203.7 s | lost at 6 at 5089-5094
+S_hard-1    sakura_s q_4  round 0/24 - s | lost at 3 at 4099-4107, 10 at 5077-5106, 11 at 6385-6391
+S_hard-1    sakura_s t_8  round 0/24 - s | lost at 14 at 810-838, 1 at 4095, 9 at 5074-5087
+S_hard-1    thunderh b30  round 24/24 121.6 s | lost at 
+S_hard-1    thunderh q_4  round 0/24 - s | lost at 24 at 3158-3187
+S_hard-1    thunderh t_8  round 0/24 - s | lost at 24 at 3155-3256
+W_hard-1    centrifu b30  round 24/24 303.5 s | lost at 
+W_hard-1    centrifu q_4  round 22/24 304.4 s | lost at 1 at 1578, 1 at 32410
+W_hard-1    centrifu t_8  round 0/24 - s | lost at 3 at 1573-1667, 21 at 20785-20876
+W_hard-1    eagleton b30  round 24/24 111.3 s | lost at 
+W_hard-1    eagleton q_4  round 22/24 111.6 s | lost at 2 at 1040-1055
+W_hard-1    eagleton t_8  round 1/24 112.1 s | lost at 2 at 373, 6 at 499-580, 12 at 715-877, 3 at 1003-1024
+W_hard-1    sakura_s b30  round 6/24 203.8 s | lost at 4 at 752-768, 11 at 5091-5114, 3 at 6888-6895
+W_hard-1    sakura_s q_4  round 0/24 - s | lost at 1 at 754, 13 at 5090-5101, 10 at 6393-6399
+W_hard-1    sakura_s t_8  round 0/24 - s | lost at 5 at 761-845, 19 at 5077-5163
+W_hard-1    thunderh b30  round 21/24 123.2 s | lost at 3 at 2235-2242
+W_hard-1    thunderh q_4  round 0/24 - s | lost at 24 at 3171-3253
+W_hard-1    thunderh t_8  round 0/24 - s | lost at 24 at 3158-3253
+# the same program and ground: a1, the same drives learnt without the twist; wB, with the twist and learnt from the fallen drives too
+S_hard-1    centrifu a1   round 0/24 - s | lost at 2 at 2232-2240, 22 at 14806-14876
+S_hard-1    centrifu wB   round 0/24 - s | lost at 1 at 1588, 1 at 2235, 18 at 9885-10090, 4 at 22476-22498
+S_hard-1    eagleton a1   round 23/24 106.2 s | lost at 1 at 6018
+S_hard-1    eagleton wB   round 17/24 106.2 s | lost at 3 at 502-565, 3 at 2028-2059, 1 at 6048
+S_hard-1    sakura_s a1   round 0/24 - s | lost at 18 at 810-848, 1 at 4095, 5 at 5074-5080
+S_hard-1    sakura_s wB   round 0/24 - s | lost at 21 at 760-856, 1 at 4100, 2 at 5058-5068
+S_hard-1    thunderh a1   round 0/24 - s | lost at 24 at 3147-3156
+S_hard-1    thunderh wB   round 0/24 - s | lost at 24 at 3151-3162
+W_hard-1    centrifu a1   round 16/24 304.7 s | lost at 3 at 1545-1603, 3 at 14854-14865, 2 at 32408-32419
+W_hard-1    centrifu wB   round 0/24 - s | lost at 2 at 1581-1696, 22 at 20778-20797
+W_hard-1    eagleton a1   round 1/24 111.5 s | lost at 8 at 373-524, 14 at 714-1025, 1 at 7455
+W_hard-1    eagleton wB   round 1/24 110.7 s | lost at 8 at 371-553, 11 at 680-756, 2 at 883-931, 1 at 2305, 1 at 7834
+W_hard-1    sakura_s a1   round 0/24 - s | lost at 1 at 757, 16 at 5080-5092, 7 at 6388-6391
+W_hard-1    sakura_s wB   round 0/24 - s | lost at 20 at 757-834, 4 at 5077-5173
+W_hard-1    thunderh a1   round 0/24 - s | lost at 24 at 3149-3171
+W_hard-1    thunderh wB   round 0/24 - s | lost at 24 at 3155-3247
