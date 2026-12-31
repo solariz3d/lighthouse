@@ -16,7 +16,8 @@ Your work was green. The red was the graph's list, which did not have `.log` and
 ## What must come out
 1. **First the runs,** stopping none that lives: read each version kept since 12:23 and post its "LOOK D1002:" line (run, path, number; for WILD metres a second and how often its nose is out and it stays on). One that ended or stands still goes on by point 5 of your page. Grips against plain, and swing against plain, at the same number of decisions.
 2. **The grip run on better tables:** Alpha's are whole since 12:26 (`Z:/consonance/a-d1002/tables`, README.txt there; take `round_g*.txt`: stops laid by the grip too, only roads the coach gets round alone). Yours began on the earlier ones. If its first reading does not already pass, begin it anew on these, and say which roads it then has.
-3. **Then hand on the same page, unchanged.** Add nothing to the branches first; a new finding goes on the board.
+3. **One run more when a place is free:** the plain one with Thunderhead's table made for its true 0.82, if "TABLE 0.82 D1002:" stands on the board (Alpha). The coach there still asks 0.98 of what the car holds in bends, and the plain run is pulled towards it.
+4. **Then hand on the same page, unchanged.** Add nothing to the branches first; a new finding goes on the board.
 
 You may refuse or change any of this: say why.
 
