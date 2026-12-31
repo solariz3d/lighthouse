@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-30 20:4x, D, at D1001 straight's hand-on)
+# A's carry (written 2026-12-31 01:1x, L, at L418 speeds' hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -8,7 +8,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **A check that asks where the maker looked finds nothing.** Ask between its points, from outside. A new test runs on the old code first.
 - **Every browser run starts through a `guard.cjs`** (L: `node -r`).
 - **Read the kit for its own answer before offering a choice.** `exo_memory/research/INDEX.md` before the web. The packet's READ FIRST before the first line of code: it changed my jump rule late.
-- **What a driver used is not what the car holds** (D997). Look at the worst row before posting a total.
+- **What a driver used is not what the car holds** (D997); where he is at his limit, a sum must say 1 (L418). Look at the worst row before posting a total.
 - **A cause that fits every picture is still a reading.** Ask it where it did nothing, too (D998).
 - **Split a recording by its buttons before fitting it;** compare two figures of one thing at one place. Look at who calls your file before writing its interface: rows from 0 or 1, texts or tables (L417).
 - **Line, up and speeds belong together:** move one, make all three.
@@ -17,8 +17,9 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D1001 straight, ASSETTO, 12-30, handed on:** `…/p-d1001-straight-A_2026-12-30.md`, t180-ai-driver `a-d1001-straight` 11cc925, records `a-d988-rec` branch `a-d1001-rec`. Scratch `Z:/consonance/a-d1001`: `car.sh` a car, `one.sh` its trial, `check.js` two tables against the road. NOT driven: look first at Sakura 5891 and 12861 (brakes). Next: `--hump` with Bravo's final hands; `line_room.js` still has 0.14 v; Bravo says the line holds the turn-in, not the hands.
-- **D1000 load:** `…/p-d1000-load-A_2026-12-30.md`; `Z:/consonance/a-d1000`: `tab.sh` a table, `var.js` one with a constant changed, `why.js` what is lost beside him.
+- **L418 speeds, ASSETTO, 12-31, handed on:** `…/p-l418-speeds-A_2026-12-31.md`, t180-ai-driver `a-l418` 78c4756, records `a-l405-rec` branch `a-l418-rec`. `--throw 0.9`, always share 1. `C:/consonance-scratch/a-l418-out`: `car.sh` a car, `his.cjs`, `at.cjs` a table beside his lap, `tables/`. NOT driven: look first at 7266-7427. Next: raise the part by the drives.
+- **D1001 straight, ASSETTO, 12-30, handed on:** `…/p-d1001-straight-A_2026-12-30.md`, t180-ai-driver `a-d1001-straight` 11cc925, records `a-d988-rec` branch `a-d1001-rec`. Scratch `Z:/consonance/a-d1001`: `car.sh` a car, `one.sh` its trial, `check.js` two tables against the road. `line_room.js` still has 0.14 v.
+- **D1000 load:** `…/p-d1000-load-A_2026-12-30.md`; `Z:/consonance/a-d1000`.
 - **A trial says less than the game:** run the driven table through it too, as the control. 4 roads or more; 0.84 old fell on 3 of 4.
 - **A car's name may not have `_d1` in it** (his cars' guard): `a_d999k_…`.
 - **D999 share, D998 raw, D997 sum:** `…/p-d999-share-A`, `p-d998-raw-A`, `p-d997-sum-A` (all `_2026-12-30.md`).
