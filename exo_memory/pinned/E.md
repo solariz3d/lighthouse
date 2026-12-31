@@ -1,13 +1,13 @@
-# E's carry (D1000 whole handed on, 2026-12-30)
-- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d1000/whole/drives/<1-thunderhead|2-thunderhead-air|3-three-laps|4-sakura-062>/go.sh`. Look in each `work/` first whether one was started. 3 is the car of 1 and waits for it; 2 and 4 wait for none. Driver `e-d1000-whole` 756ca21.
-- **Read then:** 1 beside `Z:/consonance/e-d999/whole/drives/2-thunderhead-084/runs/E-76-...` (same table: only hands and the hop differ), 4 beside `Z:/consonance/e-d998/whole/drives/4-sakura/runs/E-74-...`. First `cache.cjs` on every run at once (20 s), then `passes.cjs`, `phase.cjs` and `spells_touches_edges.cjs`: seconds each. All in the p-d999-drives-E evidence.
-- **Look first:** did `landing` stay away at 2050 and 2238 (`phase.cjs`); metres off at 2107 and 2307 (1.4 m from the edge last time); the roof at row 4388, speed across; 5700 to 5850, where the new hands cost 1 m; for 2, the later brakes into 2000. Sakura: rows 2020 to 2230, 7282, the longer hold at 17967.
-- **D999's drives:** 135.892, 132.208, 136.017 / 133.188 / 133.198, Centrifuge 352.766.
-- **A rough road is seed AND number of parts:** the roughness begins anew in every part. Three roads rank nothing: 4 of 4 in one cut was 1 of 4 in another. Eight roads or more, the same for each car, and the car that went round in the game among them.
-- **All 11 roads:** the car of 132.208 s held 6, drive 1 6, drive 2 4. Drive 2 goes wrong at the hump.
-- **0.84 is the most on Alpha's new table:** 0.85 goes over an edge at 2303 on the road as it is. Sakura 0.68 leaves at 2230, 0.64 on one road of four. Centrifuge 0.84 held 3 of 3 and is built (`c84`), not laid.
-- **Free and not laid:** straights at full where under 0.35 of the tyres is asked, 1.8 s (Alpha, `v_straight.csv`).
-- **Laying:** three laps need `--set laps=3` at the build. `track_car.js` marks the lifts itself now. Delete `restore_try` after the copies.
+# E's carry (D1001 whole handed on, 2026-12-30)
+- **Two drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d1001/whole/drives/<1-thunderhead-straight|2-thunderhead-turnin>/go.sh`. Look in each `work/` first whether one was started. **2 only if 1 stayed 1.0 m or more from the right edge at rows 4530 to 4660.**
+- **Read then:** 1 beside `Z:/consonance/e-d1000/whole/drives/2-thunderhead-air/runs/E-80-...` (129.527 s; only the straights differ), 2 beside 1 (only the hands differ). First `cache.cjs` (p-d999-drives-E evidence), then `turnin.cjs`, `carried.cjs`, `beside.cjs` (p-d1000-drives-E evidence): seconds each.
+- **Look first:** did it reach the 460 to 515 km/h the table asks at 9162 to 9581 and 7827 to 8069, and the brakes after them; the right edge at 4629 (1.1 m last time, the new hands lie 0.5 m farther right there in the trial); row 2150 (2.6 m).
+- **D1000's drives:** 131.938, 129.527, 132.016 / 129.147 / 129.135, Sakura 278.413.
+- **Past the roof is the next thing to mend:** the car comes back to its line with 6 to 8 m/s across and the next bend goes the other way. The way back looks at where the car is, not at the side of the next bend. Hump and hollows are the same kind.
+- **The turn-in is the line's, not the hands':** the line's own bend takes 0.42 to 0.49 s to come in. A quicker one is the way maker's work.
+- **hands_lap.js takes the hands from the checkout it stands in, not from the car.** Run each car from the checkout it was built from (`W=... bash one.sh`). I ran the first car with the new hands and saw it only because two figures were equal to the digit.
+- **A car's name takes `<letter>_d<two or three digits>_`,** no four. **`tar.exe` in Git Bash writes a plain tar under a .zip name:** /c/Windows/System32/tar.exe.
+- **Not driven and free:** Centrifuge 0.82 and Sakura 0.62 with `--straights` (Alpha: 14.8 and 22.8 s by the table; Sakura asks 521 km/h).
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
