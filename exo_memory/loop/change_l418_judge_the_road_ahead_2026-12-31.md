@@ -25,3 +25,10 @@ My guess at the cause: the box takes no first gear at such revs. To look up in t
 Keep the two states of the foot; this is about when, not how much.
 **Wrong if** the long holds go too (his first spiral, 7 s), or the start of the brake moves so early that the bend is slower than drive 1's without being safer.
 TIER: check it — seen at once: yes; cheap to undo: yes
+
+## Added 01:37, drive 6, Sakura: the same start put it UNDER the track (HIS: "its like it drives in N and takes 10 years to shift into first off the line"; "bro its under the track WTF")
+- First gear never went in: neutral for all of the 34 s I read. 35 km/h at 5 s.
+- **And it did not join its line:** from 9.5 m beside it, across it at row 16, and on to 8.7 m on the other side at row 28 with the stick at only -0.2 to -0.33 of its way; over the edge there, 4.8 m down, and then it drove on under the road.
+- So a second fault of the start, the hands': **at a crawl the way back to the line must be steered in time, with as much stick as it takes**, and it should swing onto the line, not cross it. Thunderhead's start did join (off 9.9 to 2.0 by row 17, then on).
+- And the harness: a car that is 3 m or more under its line, or off the road for some seconds, is a fall: end the run there, instead of filming a car under the road.
+**Seen right when** from any place on the grid it is on its line, in gear, without crossing it by more than a metre, on Thunderhead, Sakura and Centrifuge. Looked at together with the gear, before the next drive opens: this one is seconds long.
