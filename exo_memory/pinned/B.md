@@ -14,7 +14,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**L418 hold (ASSETTO): `handback/p-l418-hold-B_2026-12-31.md`.** `b-l418` afb3148, `hands_hold.js`. Thrown holds 1.5 to 2.3 times. The angle to take is a formula there. Next, mine: the hands that throw, hold and let go by it; 35 at most, 0.9 of the top.
+**L418 (ASSETTO): `handback/p-l418-hands-B_2026-12-31.md`, before it `p-l418-hold-B`.** `b-l418` ce37b59: `THROW` 1 throws. What to turn if it falls is there. A fall: begin the trial as the car stood before it (`_evidence/fall.sh`). First suspects: rows 2300, 3650.
 
 **D1001 turn-in (ASSETTO): `handback/p-d1001-turnin-B_2026-12-30.md`.** t180-ai-driver `b-d1001-turnin` 80b41fd, not driven yet. The line sets the turn-in, not the hands. To turn: `LEAD_S`, `LEAD_LIFT_S`, `NEAR_S`. Trials: `Z:/consonance/b-d1001/queue.js`, 4 s a lap; the gate allows two sweeps.
 
