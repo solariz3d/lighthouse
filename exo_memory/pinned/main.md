@@ -29,12 +29,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-30 18:50, D: D998 filed, D999 being landed
-- **ASSETTO, his GO (12-30 12:13): the real Mach 6 as OUR AI car, on any track, then quicker than he drives it; the only objective.** Read `loop/plan_real_car_day_2026-12-30.md`, then the newest `loop/collation_d99*`. Driver branch `d992-ai-car`; its main stays 2a1e4bb until he has seen a lap.
-- **Driven, his folders SAME each time (from a stand):** Thunderhead 0.82 135.9 s (three laps at 0.8: 136.8 flying; his 101.2) · Centrifuge 0.8 347.0, 358.8 without straying · Sakura 0.6 301.2 on a way from its road alone.
+## State, 12-30 21:35, D: D1001 landed and driven, day packed for L
+- **ASSETTO, his GO (12-30 12:13): the real Mach 6 as OUR AI car, on any track, then quicker than he drives it.** Read `loop/collation_d1001_the_line_bends_in_2026-12-30.md`, then `p-d1001-drives-E`. Driver branch `d992-ai-car` 0d90442; its main stays 2a1e4bb until he has seen a lap.
+- **Driven from a stand, his folders SAME each time:** Thunderhead 0.84 128.2 s (his 101.2 flying) · Centrifuge 0.82 326.1 · Sakura 0.62 258.5. Hands of 21a7e83: the shorter lead (0d90442) gave nothing in the game.
+- **Next lap, first:** a line that bends in quicker with the same middle (way maker); second, the way back past the roof (1 m from the edge). One set of rough roads for all. Then the recorder's false contact in a paused first frame.
 - **Gate for several drivers:** Thunderhead under 101.2, three laps in one go. Then the hub map (LIB opens it).
-- **What holds the share (D999):** the hump at row 2227; the nose must stand BEFORE it (he goes in with 20 to 35 degrees, we with 3). The air's load is counted small (3.3 s).
-- **How a lap runs:** A speeds, B hands and trial, C flight, feet and ways, E reads the drives by inject (no graph), then is the one join; Harmonia lands; I start the laid drives with `Z:/consonance/e-d999/drv999.sh <drive> <drive needed first or ->`, 35 s between two, exit 9 stops all.
+- **How a lap runs:** A speeds, B hands, C flight and ways, E reads the drives by inject and is the one join; Harmonia lands; I start the laid drives with `Z:/consonance/e-d1001/drv1001.sh <drive> <drive needed first or ->`, 35 s between two, exit 9 stops all.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Research named with `exo_memory/research/` in full. Harmonia is pane R on D, Q on L.
 - T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
