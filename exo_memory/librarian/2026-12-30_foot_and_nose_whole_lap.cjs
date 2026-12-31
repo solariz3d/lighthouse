@@ -1,10 +1,11 @@
 // his lap and ours at the same places, the whole lap: foot, nose, speed, sideways pull
-const fs=require('fs'),ld='Z:/consonance/e-d1001/whole/t84s/line/',rd=f=>fs.readFileSync(f,'utf8').trim().split(/\r?\n/);
+// node <this file> [folder]: folder holds line/, his.json and ours.json (the pack of 12-30); without it, D's own places
+const fs=require('fs'),P=process.argv[2],ld=P?P+'/line/':'Z:/consonance/e-d1001/whole/t84s/line/',rd=f=>fs.readFileSync(f,'utf8').trim().split(/\r?\n/);
 const nm=w=>ld+fs.readdirSync(ld).find(f=>f.startsWith('t180_'+w+'_'));const L=rd(nm('profile')).slice(1).map(l=>l.split(',').map(Number)),U=new Map(rd(nm('up')).slice(1).map(l=>{const q=l.split(',').map(Number);return[q[0],q.slice(1)]}));
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],n=L.length;
-const H=JSON.parse(fs.readFileSync('Z:/consonance/a-d997/his.json')),his=[];let k0=0,first=1,lost=0;
+const H=JSON.parse(fs.readFileSync(P?P+'/his.json':'Z:/consonance/a-d997/his.json')),his=[];let k0=0,first=1,lost=0;
 for(const h of H){let m=1e9,k=0;const a=first?0:k0-15,b=first?n-1:k0+40;for(let i=a;i<=b;i++){const q=((i%n)+n)%n,d=Math.hypot(h.x-L[q][1],h.y-L[q][2],h.z-L[q][3]);if(d<m){m=d;k=i}}first=0;k0=k;if(m>15){lost++;continue}const q=((k%n)+n)%n;let u=null;for(let j=0;j<3&&!u;j++)u=U.get(q-j)||U.get(q+j);if(!u){u=[0,1,0];his.noUp=(his.noUp||0)+1}const v=[h.vx,h.vy,h.vz],l=[h.lx,h.ly,h.lz];his.push({k:q,t:h.t,v:h.kmh,s:Math.atan2(dot(cross(v,l),u),dot(v,l))*57.2958,g:h.gas,b:h.brake,air:h.air})}
-const O=JSON.parse(fs.readFileSync('Z:/consonance/e-d1001/read/d83.json')).A.filter(s=>s[2]===1);
+const O=JSON.parse(fs.readFileSync(P?P+'/ours.json':'Z:/consonance/e-d1001/read/d83.json')).A.filter(s=>s[2]===1);
 console.log('his moments',H.length,'lost',lost,"no up",his.noUp,"last row",his[his.length-1].k);
 const S=20,avg=(z,f)=>z.reduce((a,x)=>a+f(x),0)/z.length,B=[];const hb={},ob={};for(const h of his)(hb[Math.floor(h.k/S)]??=[]).push(h);for(const o of O)(ob[Math.floor(o[1]/S)]??=[]).push(o);
 for(let i=0;i<n/S;i++){const h=hb[i],o=ob[i];if(!h||!o)continue;B.push({r:i*S,hv:avg(h,x=>x.v),ov:avg(o,x=>x[3]),hs:Math.abs(avg(h,x=>x.s)),os:Math.abs(avg(o,x=>x[6])),hg:avg(h,x=>x.g),og:avg(o,x=>x[12]),hb:avg(h,x=>x.b),ob:avg(o,x=>x[13]),press:Math.abs(avg(o,x=>x[9]))})}
