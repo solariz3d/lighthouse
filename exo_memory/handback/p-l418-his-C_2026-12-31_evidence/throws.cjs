@@ -1,0 +1,25 @@
+const { drives, med } = require('./his_lib.cjs'); const D = drives('C:/consonance-scratch/lib-s125/his_1230', 'C:/consonance-scratch/l416-base/lines', 'C:/consonance-scratch/c-l416-out/sections.json');
+const f0 = (x, n = 0) => Number.isFinite(x) ? x.toFixed(n) : '-', show = process.argv[2] !== 'q';
+// one throw: the slide past 20 degrees on the ground, from its last moment under 6 (or its change of side) to its next
+function throws(S) { const T = []; let i = 0; while (i < S.length) { if (Math.abs(S[i].slide) > 20 && S[i].load > 0.5) { const g = Math.sign(S[i].slide); let a = i, b = i; const u = (k) => S[k].slide * g;
+  while (a > 0 && u(a - 1) > 5 && S[a].t - S[a - 1].t < 0.1) a--; while (b < S.length - 1 && u(b + 1) > 5 && S[b + 1].t - S[b].t < 0.1) b++;
+  T.push({ a, b, g, z: S.slice(a, b + 1) }); i = b + 1; } else i++; } return T; }
+module.exports = { D, throws };
+if (require.main !== module) return;
+const all = [];
+for (const d of D.out) { const lap = d.f === '044329', S0 = d.S.filter((s) => s.ok); const S = S0;
+  for (const x of throws(S)) { const { a, b, g, z } = x, t0 = S[a].t, inLap = lap && t0 > 18.8 && t0 < 120.1; if (S[b].t - t0 < 0.25) continue; const at = (t) => S.reduce((m, s) => Math.abs(s.t - t) < Math.abs(m.t - t) ? s : m, S[a]);
+    const u = z.map((s) => s.slide * g), pk = Math.max(...u.slice(0, z.findIndex((s) => s.t > t0 + 1.0) > 0 ? z.findIndex((s) => s.t > t0 + 1.0) : u.length)), ip = u.indexOf(pk), tp = z[ip].t;
+    // the bend: the turn asked by the path, same hand as the slide
+    let need = z.map((s) => s.side * g); const nm = med(need.filter((_, i) => i >= z.length * .25 && i <= z.length * .75));
+    let bi = S.findIndex((s) => s.t >= t0 - 1); let bs = null; for (let k = bi; k <= b; k++) if (S[k].side * g > 0.5 * nm) { bs = S[k].t; break; }
+    const last = [...z].reverse().find((s) => s.side * g > 0.5 * nm); let be = b; while (be < S.length - 1 && S[be + 1].side * g > 0.5 * nm && S[be + 1].t - S[b].t < 1) be++; const bend1 = S[be].side * g > 0.5 * nm ? S[be].t : last ? last.t : NaN;
+    const w0 = t0 + (tp - t0), hold = z.filter((s) => s.t > tp + 0.25 && s.t < S[b].t - 0.25), hs = hold.map((s) => s.slide * g);
+    const pre = S.filter((s) => s.t > t0 - 0.35 && s.t < tp + 0.02); const off = pre.filter((s) => s.gas < 0.9), br = pre.filter((s) => s.brake > 0.1); const back = off.length ? S.find((s) => s.t > off[0].t && s.gas > 0.9) : null;
+    const st = pre.map((s) => s.steer * g); const sm = st.reduce((m, q) => Math.abs(q) > Math.abs(m) ? q : m, 0);
+    let let0 = null; for (let k = b; k > a; k--) if (S[k].slide * g > 0.8 * (hs.length ? med(hs) : pk)) { let0 = S[k]; break; }
+    all.push({ f: d.f, inLap, k: S[a].k, t0, dur: S[b].t - t0, v: S[a].kmh, rise: tp - t0, pk, rate: Math.max(...z.slice(0, ip + 1).map((s, i) => i > 2 ? (u[i] - u[i - 3]) / (z[i].t - z[i - 3].t) : 0)), hold: med(hs), lo: med(hs, .1), hi: med(hs, .9), n: hs.length, bs: bs === null ? NaN : bs - t0, need: nm, load: med(z.slice(Math.floor(z.length * .25), Math.ceil(z.length * .75)).map((s) => s.load)), bank: med(z.map((s) => s.bank)), lift: off.length ? off[0].t - t0 : NaN, liftFor: off.length && back ? back.t - off[0].t : NaN, brk: br.length ? 1 : 0, uback: back ? back.slide * g : NaN, steer: sm, letgo: let0 ? let0.t - bend1 : NaN, gone: S[b].t - bend1, air: z.some((s) => s.air), hv: med(hold.map((s) => s.kmh)), gasHold: hold.length ? hold.filter((s) => s.gas > .9).length / hold.length : NaN }); } }
+require('fs').writeFileSync('throws.json', JSON.stringify(all));
+if (show) { console.log('row   t0 dur km/h | need(half) begins, s after | peak deg after s, rate | held 10/50/90 | need g load bank | first lift, for s, brake, slide at gas back | stick | let go / gone after need ends | flat in hold');
+for (const x of all.filter((x) => x.inLap)) console.log(String(x.k).padStart(5), f0(x.t0, 1).padStart(5), f0(x.dur, 2), f0(x.v), '|', f0(x.bs, 2).padStart(5), '|', f0(x.pk), f0(x.rise, 2), f0(x.rate), '|', f0(x.lo), f0(x.hold), f0(x.hi), '|', f0(x.need, 1), f0(x.load, 1), f0(x.bank), '|', f0(x.lift, 2), f0(x.liftFor, 2), x.brk ? 'B' : '', f0(x.uback), '|', f0(x.steer, 2), '|', f0(x.letgo, 2), f0(x.gone, 2), '|', f0(x.gasHold, 2), x.air ? 'air' : ''); }
+for (const [n, z] of [['the lap', all.filter((x) => x.inLap)], ['the other drives', all.filter((x) => !x.inLap)]]) { const q = (k, d = 2) => `${f0(med(z.map((x) => x[k]), .25), d)}/${f0(med(z.map((x) => x[k])), d)}/${f0(med(z.map((x) => x[k]), .75), d)}`; console.log(`${n}: ${z.length} throws, quarters | bend's need at half ${q('bs')} s after the nose leaves 5 | to the peak ${q('rise')} s, rate ${q('rate', 0)} deg/s, peak ${q('pk', 0)}, held ${q('hold', 0)} | peak over held ${f0(med(z.filter(x=>x.n>8).map((x) => x.pk - x.hold)), 0)} | with a lift ${(z.filter((x) => Number.isFinite(x.lift)).length / z.length).toFixed(2)}, brake ${(z.filter((x) => x.brk).length / z.length).toFixed(2)}, lift begins ${q('lift')}, lasts ${q('liftFor')}, slide when the gas is back ${q('uback', 0)} | let go after need ends ${q('letgo')} gone ${q('gone')}`); }

@@ -1,0 +1,4 @@
+# way.sh <th|sakura> <out folder>: way.js stretch by stretch with the thrown car's speeds
+P=C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2; Q=C:/consonance-scratch/d-to-l-1230/laptop-car-2026-12-30; T="C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/tracks"
+case $1 in th) A=("$T/thunderhead_raceway" no_dogbowls); F=$P/from/thunderhead; L=$F/t180_profile_thunderhead_raceway__no_dogbowls.csv; U=$F/t180_up_thunderhead_raceway__no_dogbowls.csv;; sakura) A=("$T/sakura_speedway" ""); L=$Q/from/sakura/way.csv; U=$Q/from/sakura/way.up.csv;; esac
+s=$(date +%s); node C:/consonance-scratch/c-l418/driver/lines/way.js $P/from/builder "${A[@]}" $L $U $2 --can $P/from/t180_car.txt --car C:/consonance-scratch/a-l418-out/data --throw 0.9 --keep 4.5 --rounds 3; r=$?; echo "$1 $(( $(date +%s)-s )) s"; exit $r

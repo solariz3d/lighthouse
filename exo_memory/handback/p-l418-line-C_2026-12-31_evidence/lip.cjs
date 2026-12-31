@@ -1,0 +1,5 @@
+// the way to a lip and the flight, out of the game's own log: node lip.cjs <run folder> <from row> <to row> [step]
+const fs = require('fs'), [run, a, b, st = 10] = process.argv.slice(2), t = fs.readFileSync(run + '/custom_shaders_patch.log', 'latin1'); let last = -1e9;
+for (const s of t.split('REAL\t').slice(1)) { const p = s.split(/\r?\n| \| /)[0].split('\t'), n = (i) => +p[i], r = n(1); if (!(r >= +a && r <= +b) || r - last < +st) continue; last = r; const L = [28, 29, 30, 31].map(n);
+  console.log(n(0).toFixed(2), 'row', r.toFixed(0), p[3], 'off', p[2], 'kmh', p[4], 'asked', p[5], 'slide', (n(8) * 57.3).toFixed(0), 'gas', p[10], 'br', p[11], 'gear', p[14], 'rpm', p[15], 'burn', p[17], 'told', p.slice(20, 24).join(''), 'jacks', p.slice(24, 28).join(''), 'g', (L.reduce((x, y) => x + Math.max(0, y), 0) / 850 / 9.81).toFixed(1), 'high', p[32]); }
+for (const l of t.split(/\r?\n/)) if (/T-180.*(jump|lip|flight|land|press|hold)/i.test(l) && !/REAL\t/.test(l)) console.log(l.slice(0, 330));

@@ -1,0 +1,3 @@
+// node trace.cjs <log> <from row> <to row> [every]
+const [f, a, b, e = 2] = process.argv.slice(2); let k = 0, on = false; for (const m of require('fs').readFileSync(f, 'utf8').matchAll(/REAL\t([^|\n]+)/g)) { const p = m[1].trim().split('\t'); if (p.length < 20) continue; const r = +p[1]; if (r < a) continue; if (r > b) break; if (k++ % e) continue;
+  const load = p.slice(29, 33).reduce((x, y) => x + +y, 0) / 850 / 9.81; console.log((+p[0]).toFixed(2), 'row', r.toFixed(0), 'off', (+p[2]).toFixed(1), 'kmh', (+p[4]).toFixed(0), 'asked', (+p[5]).toFixed(0), 'nose', (p[8] * 57.3).toFixed(0), 'stick', (+p[9]).toFixed(2), 'gas', (+p[10]).toFixed(1), 'brake', (+p[11]).toFixed(1), 'gear', p[14] + (p[13] !== p[14] ? '>' + p[13] : ''), 'load', load.toFixed(1)); }

@@ -1,0 +1,12 @@
+C, L418, after the hand-on: is it the line? The player's own way put in as the line (Alpha's question in a-l418-out/links.read, 2).
+Sums only, nothing driven, no code changed. Run: LINE=<folder of profile and up> node his_way.cjs [metres evened, 8]
+
+Same road, same hold, his speed for both; only the way differs. Alpha's line, 15 of the bends the long slowings end in:
+- used at his speed, middle: our line 1.09, his own way 1.13. Over 1.05 in 11 and in 10 of 15. So in most bends he does NOT go an easier way.
+- the least limit on his way is 1.02 of ours in the middle (quarters 0.94 to 1.05): some 2 %, not the tenth and more that is missing.
+- the push worked out from his way beside the push his car felt: 0.99 (0.97 to 1.01), so the way is laid right.
+So at those loads the HOLD is set too small, by about a tenth at the peaks. The line is the answer in three bends: rows 420 (1.12 ours, 0.99 his),
+2914 (1.06, 0.94) and 8626 (1.12, 0.94).
+Evened over 5 or 12 m, and on the older line in l416-base: his way still needs as much as ours or more in the middle.
+Weak: the hold here is my own curve (limit.cjs), not Alpha's; both give the same bends. The road's lean is taken from our line's row, he stands up to 5 m off it.
+One lap. It says nothing of how one bend sets up the next: only what each bend asks by itself.

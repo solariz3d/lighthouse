@@ -1,0 +1,39 @@
+km/h at 1000 rpm, his setup: 1: 23.1 (files), 2: 33.1, 3: 39.4, 4: 49.1, 5: 61.9, 6: 74.9 (files)
+AT HIS SPEEDS, one lap, wheels on the road: the same gear 79 % of the time, within one gear 100 %; foot flat or not as he 75 %; braking or not as he 87 %; both pedals at once 0.0 %
+  revs over 7,000: ours 86 %, his 93 %; changes up 23 a lap, back down within 0.8 s of one: 0 in three laps
+  override: ours 28 %, his 25 %, both at once 18 %; past 20 degrees of slide: ours 1.19 s, his 1.65 s
+  the turbine after three laps, hottest: ours frame 343 core 607 K, his frame 424 core 811 K (the car takes the burner from 1000, the turbine from 1800)
+the sum of engine, turbine and brakes misses his lap by -2.1 m/s2 on the straights, foot flat (hill and wind are in it), middle of 1845 m
+THE THROWN CAR. theirs: foot flat 0.79, while the nose is over 15 degrees 0.83; on the brake 0.13; the foot leaves the floor 35 times
+at their speeds, as ever: flat or not as theirs 0.79, braking or not 0.86; foot flat 0.82, while the nose is over 15 degrees 0.76; on the brake 0.16; the foot leaves the floor 49 times; over 1.05 of the speed asked 0.032 of the time, 1.27 of it at the most
+at their speeds, thrown: flat or not as theirs 0.82, braking or not 0.86; foot flat 0.76, while the nose is over 15 degrees 0.73; on the brake 0.20; the foot leaves the floor 28 times; over 1.05 of the speed asked 0.032 of the time, 1.27 of it at the most
+on its own feet, as ever: 101.0 s (theirs 101.3); foot flat 0.71, while the nose is over 15 degrees 0.67; on the brake 0.24; the foot leaves the floor 95 times; over 1.05 of the speed asked 0.000 of the time, 1.04 of it at the most
+on its own feet, thrown: 102.6 s (theirs 101.3); foot flat 0.76, while the nose is over 15 degrees 0.80; on the brake 0.15; the foot leaves the floor 48 times; over 1.05 of the speed asked 0.004 of the time, 1.08 of it at the most
+ON ITS OWN FEET, three laps: laps 103.1 103.1 103.1 s (his 101.3); override 40 % of the time in 41 holds a lap, 5.80 s past 20 degrees; revs over 7,000 81 %; back down within 0.8 s 0; at the limiter 0.13 s; over the asked speed by more than 1.5 m/s 0.0 %
+  hottest: frame 455 core 906 K; at the end frame 299 core 457 K
+the same without the override: laps 110.1 110.1 110.1 s (his 101.3); override 0 % of the time in 0 holds a lap, 0.00 s past 20 degrees; revs over 7,000 86 %; back down within 0.8 s 0; at the limiter 0.62 s; over the asked speed by more than 1.5 m/s 0.0 %
+  hottest: frame 310 core 371 K; at the end frame 299 core 299 K
+the same with it, on a day of 38 degrees: laps 103.1 103.1 103.1 s (his 101.3); override 40 % of the time in 41 holds a lap, 5.80 s past 20 degrees; revs over 7,000 81 %; back down within 0.8 s 0; at the limiter 0.13 s; over the asked speed by more than 1.5 m/s 0.0 %
+  hottest: frame 467 core 918 K; at the end frame 311 core 469 K
+ok   from a standstill in neutral: first gear, 19 m/s after 1 s, 65 after 3 s, up through the gears, holds 100.0 of the 100 asked, 100.6 at the most
+ok   an asked speed that falls from 140 to 45 m/s in one metre: it brakes before it, 1.4 m/s over it at the most; never both pedals
+ok   the nose held 25 degrees out, all the road free: no override
+ok   the nose comes back from 35 degrees and goes out again at 60 a second: one hold, from 25 degrees to 15
+ok   the nose comes back from 35 degrees and goes out again at 10 a second: one hold, from 25 degrees to 20
+ok   in flight: no override
+ok   a run-up under the lip's speed: 2.20 s under it, foot not flat 0.00 s, no override 0.00 s, on the brake 0.00 s; 110.0 m/s at the lip of 110 asked
+ok   a run-up with the nose 25 degrees out: no override
+ok   a run-up with the turbine near its limit: no override
+ok   the turbine near its limit from 4 to 8 s: no override then, and again when it is cool (8.0 s in all)
+ok   forty seconds flat on a road without end: 191 m/s, 0.00 s at the limiter
+ok   thrown car: a speed that falls from 140 to 45 m/s in one metre: one late stop, 2.2 m/s over it at the most; never both pedals
+ok   the switch on and hands that say nothing of a throw: the same drive as without it
+ok   thrown through a bend that asks 80 m/s: 84.0 at the most, never on the brake, foot flat 0.27 of the time
+ok   the nose swung straight over to the other side: the foot is off 0.30 s, then flat
+ok   no change of gear while it swings on light wheels (0 steps), pressed hard it changes (34 steps)
+ok   thrown too fast: the brake comes before the nose is out, at 0 degrees
+ok   a car file that is missing is said by name
+ok   no asked speed is said, with the row
+     0.0008 ms a step at 500 km/h
+ALL OK
+exit 0
