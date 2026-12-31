@@ -1,0 +1,7 @@
+// does the replay's reading agree with the recorder's, same lap, same moment? Matched by place; then his moves side by side
+const fs=require('fs');const rd=f=>{const l=fs.readFileSync('data/'+f,'utf8').trim().split('\n').map(x=>x.split('\t'));const h=l.shift();return l.map(q=>Object.fromEntries(h.map((k,i)=>[k,q[i]===''?NaN:+q[i]])))};
+const a=rd('new_replay_thunderhead_101.218.tsv'),b=rd('new_2026-12-30_044329_thunderhead.tsv');const g=new Map();b.forEach((q,i)=>{const k=Math.round(q.x/4)+','+Math.round(q.z/4);(g.get(k)||g.set(k,[]).get(k)).push(i)});
+const P=[];for(const q of a){if(!(q.kmh>80))continue;let d=1.5,w=null;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const n of g.get((Math.round(q.x/4)+i)+','+(Math.round(q.z/4)+j))||[]){const r=b[n],e=Math.hypot(r.x-q.x,r.y-q.y,r.z-q.z)+Math.abs(r.kmh-q.kmh)*.05;if(e<d){d=e;w=r}}if(w)P.push([q,w])}
+const med=x=>{x=x.filter(isFinite).sort((p,q)=>p-q);return[x[x.length>>1],x[Math.floor(x.length*.9)]]};console.log('matched moments',P.length);
+for(const k of ['kmh','slide','turn_g','press_g','lean','gas','brake','steer','rpm','gear','row','off'])console.log(k.padEnd(8),'apart: middle',med(P.map(([q,w])=>Math.abs(q[k]-w[k])))[0]?.toFixed(3),' 9 of 10 under',med(P.map(([q,w])=>Math.abs(q[k]-w[k])))[1]?.toFixed(3));
+let s=0,n=0;for(const[q,w]of P)if(Math.abs(w.slide)>15){n++;if(Math.sign(w.slide)===Math.sign(q.slide))s++}console.log('slides over 15 degrees to the same side',s,'of',n);
