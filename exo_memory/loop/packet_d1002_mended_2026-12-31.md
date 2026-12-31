@@ -19,6 +19,8 @@ READ FIRST:
 1. **First the new bar, minutes:** N_plain-1 and P5-3 put down at row 3000 of Thunderhead in the mended car, your `bend.exe`, 64 starts. They should now be lost there often, as in the game. If they are not, stop: `raise_pull`, for then the car is not mended for them.
 2. **Then the runs go on in the mended car,** each from its own last version, one difference each as before; the clearly worst are cut and give their threads away. A version's own number is made anew in the mended car; the old ones count no more.
 3. **One version for the game:** on Thunderhead in the exam no worse than 4.0 lost per 100 km, asked twice with other starts, and through rows 3000 to 3200 nearly always. If two pass, the quicker one.
+   **N_th082 is one of these runs** (Thunderhead's table for its true 0.82, `Z:/consonance/a-d1002/tables/roads_all_th082.txt`): it did not start before, and begins here, from the best plain version, in flat's place.
+   **Start all the runs of this piece in one heavy-run call,** as you did at 12:21: a "check it" piece has two calls that end well (`consonance/GATES.md`:413), and a third only with a fault seen. The short bar of point 1 is the other.
 4. WILD is judged by its pace and its slides as before, and does not go by this bar; clearly quicker: board and `raise_pull`.
 **If nothing passes** after two readings: `raise_pull` with what you saw.
 **Wrong if** starts are heaped at row 3000, or a price or a share is set for one place or road by name.
