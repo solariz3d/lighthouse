@@ -1,4 +1,4 @@
-# C's carry, 2026-12-31, on L
+# C's carry, 2026-12-31, on D
 
 **How to work here**
 - Heavy runs: only through `node <lighthouse>/consonance/tools/heavy-run.js (on D `C:/Users/nname/Desktop/lighthouse`, on L `C:/Consonance/lighthouse`) --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. Say how much memory it takes: the whole world 5 GB, a big place 8 to 13.
@@ -9,25 +9,21 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L420 `practice`** (`p-l420-practice-C_2026-12-31`), ASSETTO, `c-l420` 1294233, records `c-l420-rec`: `driver/brain/net/lesson/` (`lesson`, `practise`, `table`). Five roads for two: Sakura, kept out, 4.2 times the coach's losses to 1.3; Thunderhead worse, mended by 4 min of practice for pay. Best in the practice car `P5-3` (in the game, one drive, it spun after 41 s, no better than `L0-end`, `T3-end`), NOT the later `P5-end`: faster, falls more. It does not catch slides. All in `C:/consonance-scratch/c-l420-out/practice1/` (`HOW.txt`). **Go on, on D:** feed the true friction (Thunderhead 0.82), teach on all Alpha's roads, then practise an hour with a little pull kept; commands on the page. Car, page and coach on ONE road file. 0.2 GB a place. Before it `lesson`: `L1-end`.
+**NOW: D1003 `both` handed on** (`p-d1003-both-C_2026-12-31`): `U_far-1` for the game (round Thunderhead 127.1 s and Centrifuge 312.7 s there), `P_cheaper-3` quicker beside it; Echo drives next (`lastdrive`). All in `Z:/consonance/c-d1003`: `versions/`, lists `air/b30.txt,air/t9.txt`, build `exe4`, runs `runs3.js` (stop file `STOP_P`), judge `air/judge9.js <version>`, `air/final.js` (96 other cars), the nose at a row `exe4/arrive.exe`, practice beside a game drive `exe4/sides.exe`.
+
+**What works:** two cars at once, cars drawn wide (`--spread 1`), back before a fall and slower (`--again .5 --slower .5 --stand .03`), a nose past 30 degrees is lost (`--far 30`). **Pace then:** a fall at a quarter (`--lost 558`), each step falls more. Not: more practice at the old price (slower), the mean of versions, q_4 alone. Next: the way out of a slide made right in the car (Thunderhead 3140), then the 30 degrees can go.
+
+Driver repository `c-d1003` 0762bc7 in `C:/consonance-scratch/c-l420`, records `c-d1003-rec`. `begins.txt` and the lap's rows never in a repository.
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 
 **L418 `line`** (`p-l418-line-C_2026-12-31`), `c-l418` 9095b05: `driver/lines/lap.js`, by the whole lap: Thunderhead 108.9, Sakura 186.0 s by the table, NOT driven. Lines in `C:/consonance-scratch/l-to-d-private-2026-12-31/l418-lines-C`.
 
-**L418 `feet`, `his`**: on `line`'s page and theirs; `trial_sh.txt`, `lip.cjs`, `limit.cjs`.
-
-**D1001 `pack`** (`p-d1001-pack-C`): `Z:/consonance/c-d1001/pack`, `make.js`.
-
-**D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
+**D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`: `way.js --hollows`. Open: why it is lost at row 6610; the false climb off a lip.
 
 **D999 `touch`** (`p-d999-touch-C`), 77c855e, driven: `way.js --clear`. Tool: `loop.js`, a flight closed in 2 s.
 
 **D997 `way`** (`p-d997-way-C`), 38699dd, driven: `driver/lines/way.js` makes a quicker way from the road alone. Open: one smooth arc.
-
-**D996 `feet`** (`p-d996-feet-C`), 5180a3a. Jump tools: `Z:/consonance/c-d997` `data.js`, `climb.js`, `start.js`.
-
-**D998 `hump`, D995 `land`, D994 `jump`**, D993 gears, D992 wheels, D991 `slot` (not run): in their hand-backs.
 
 **D990 `far`** (`p-d990-far-C`), T-180 `c-d990-steps` 1a294ec5 in `C:/consonance-scratch/c-d988`. Whole map `Z:/consonance/c-d990/map`, not laid in, not seen in the game. One part again: `again.cjs`, then `goon.sh` there.
 
