@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D999 `touch`** (`handback/p-d999-touch-C_2026-12-30.md`), ASSETTO, driver repository `c-d999-touch` 77c855e in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d999-rec`): one early held press of the override, 6 m/s into the road for 8.6; `way.js --clear` (Centrifuge 348.35 s, `Z:/consonance/c-d999/cw`). Not driven. Open: why Sakura leaves with its nose turning down. Tool: `loop.js` (evidence folder), a flight closed in 2 s. NEXT: Echo joins.
+**Newest: D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way is lost on 5 rough roads of 9: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
+
+**D999 `touch`** (`p-d999-touch-C`), 77c855e, driven, five flights good: one early held press; `way.js --clear`, Centrifuge 352.8 s. Tool: `loop.js`, a flight closed in 2 s.
 
 **D998 `hump`** (`p-d998-hump-C`), c567930: hops of 0.32 s after a hump; no brake on light wheels.
 

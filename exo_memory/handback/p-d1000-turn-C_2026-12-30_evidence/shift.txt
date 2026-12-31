@@ -1,0 +1,9 @@
+ -6 m asked, 0.7 got | light s/spells at 150 170 190 210: 2.02/9  1.29/11  1.01/8  1.03/7 | hollows of 14 16 18 m: 4 7 10 mm | turn asked at 172, mean 21 m/s2
+ -4 m asked, -2.9 got | light s/spells at 150 170 190 210: 0.15/5  0.13/7  0.17/4  0.41/7 | hollows of 14 16 18 m: 2 3 4 mm | turn asked at 172, mean 18 m/s2
+ -2 m asked, -2.0 got | light s/spells at 150 170 190 210: 0.22/3  0.21/2  0.23/5  0.25/8 | hollows of 14 16 18 m: 1 1 4 mm | turn asked at 172, mean 20 m/s2
+ -1 m asked, -1.0 got | light s/spells at 150 170 190 210: 0.73/8  0.48/8  0.40/6  0.33/6 | hollows of 14 16 18 m: 3 2 4 mm | turn asked at 172, mean 21 m/s2
+  0 m asked, 0.0 got | light s/spells at 150 170 190 210: 1.00/7  1.01/10  0.70/10  0.46/8 | hollows of 14 16 18 m: 4 3 3 mm | turn asked at 172, mean 22 m/s2
+  1 m asked, 1.0 got | light s/spells at 150 170 190 210: 0.97/12  0.85/8  0.73/9  0.65/8 | hollows of 14 16 18 m: 14 14 14 mm | turn asked at 172, mean 23 m/s2
+  2 m asked, 2.0 got | light s/spells at 150 170 190 210: 1.58/12  1.35/9  1.03/6  0.85/8 | hollows of 14 16 18 m: 15 12 9 mm | turn asked at 172, mean 24 m/s2
+  4 m asked, 2.1 got | light s/spells at 150 170 190 210: 1.77/8  1.53/8  1.11/7  0.95/12 | hollows of 14 16 18 m: 16 13 10 mm | turn asked at 172, mean 26 m/s2
+  6 m asked, 5.1 got | light s/spells at 150 170 190 210: 2.31/7  2.11/7  1.78/5  1.82/4 | hollows of 14 16 18 m: 15 16 18 mm | turn asked at 172, mean 27 m/s2

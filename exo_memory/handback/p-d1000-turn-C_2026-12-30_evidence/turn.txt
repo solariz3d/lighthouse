@@ -1,0 +1,64 @@
+his all                n 242  asked 60  km/h 326  lead50 s -0.13/-0.01/0.13  3deg->90% 0.38  90% after bend 0.26  own path 64  held 28  peak 38  deg/s 98  gasoff 0.25  brake 0.00
+our all                n 153  asked 36  km/h 239  lead50 s -0.12/-0.02/0.02  3deg->90% 0.54  90% after bend 0.28  own path 39  held 14  peak 16  deg/s 35  gasoff 1.20  brake 0.72
+his 120-220            n  15  asked 44  km/h 202  lead50 s -0.06/0.02/0.21  3deg->90% 0.57  90% after bend 0.20  own path 53  held 43  peak 45  deg/s 92  gasoff 1.19  brake 0.82
+our 120-220            n  51  asked 27  km/h 181  lead50 s -0.12/-0.06/-0.01  3deg->90% 0.62  90% after bend 0.23  own path 31  held 14  peak 17  deg/s 44  gasoff 1.84  brake 0.89
+his 220-300            n  57  asked 33  km/h 260  lead50 s -0.46/-0.11/0.03  3deg->90% 0.38  90% after bend 0.31  own path 43  held 21  peak 31  deg/s 100  gasoff 0.53  brake 0.17
+our 220-300            n  85  asked 36  km/h 259  lead50 s -0.06/0.00/0.04  3deg->90% 0.52  90% after bend 0.25  own path 39  held 13  peak 15  deg/s 33  gasoff 1.10  brake 0.72
+his 300-380            n 118  asked 69  km/h 334  lead50 s -0.04/0.02/0.16  3deg->90% 0.34  90% after bend 0.23  own path 73  held 28  peak 41  deg/s 111  gasoff 0.04  brake 0.00
+our 300-380            n  12  asked 39  km/h 349  lead50 s -0.16/-0.15/0.13  3deg->90% 0.55  90% after bend 0.43  own path 42  held 12  peak 14  deg/s 23  gasoff 0.53  brake 0.39
+his 380-520            n  52  asked 53  km/h 409  lead50 s -0.15/-0.04/0.10  3deg->90% 0.38  90% after bend 0.28  own path 63  held 19  peak 25  deg/s 66  gasoff 0.09  brake 0.00
+our 380-520            n   5  asked 54  km/h 424  lead50 s -0.14/-0.11/-0.11  3deg->90% 0.28  90% after bend 0.34  own path 75  held 17  peak 19  deg/s 68  gasoff 0.27  brake 0.00
+his asked 15-30        n  28  asked 27  km/h 260  lead50 s -0.48/-0.34/-0.10  3deg->90% 0.32  90% after bend 0.46  own path 32  held 14  peak 24  deg/s 86  gasoff 0.67  brake 0.38
+our asked 15-30        n  44  asked 24  km/h 200  lead50 s -0.08/-0.05/-0.01  3deg->90% 0.58  90% after bend 0.16  own path 24  held 11  peak 14  deg/s 32  gasoff 1.82  brake 0.67
+his asked 30-50        n  68  asked 37  km/h 335  lead50 s -0.19/-0.09/0.06  3deg->90% 0.57  90% after bend 0.31  own path 40  held 23  peak 30  deg/s 62  gasoff 0.88  brake 0.42
+our asked 30-50        n  95  asked 37  km/h 265  lead50 s -0.15/-0.02/0.02  3deg->90% 0.55  90% after bend 0.33  own path 41  held 14  peak 16  deg/s 34  gasoff 1.20  brake 0.86
+his asked 50-80        n 111  asked 68  km/h 330  lead50 s -0.06/0.02/0.15  3deg->90% 0.35  90% after bend 0.23  own path 78  held 32  peak 43  deg/s 117  gasoff 0.10  brake 0.00
+our asked 50-80        n  14  asked 53  km/h 273  lead50 s -0.11/0.02/0.04  3deg->90% 0.39  90% after bend 0.30  own path 68  held 17  peak 19  deg/s 59  gasoff 0.19  brake 0.00
+his asked 80-200       n  35  asked 83  km/h 347  lead50 s 0.00/0.05/0.19  3deg->90% 0.33  90% after bend 0.19  own path 78  held 28  peak 39  deg/s 111  gasoff 0.00  brake 0.00
+our asked 80-200       n   0  asked -  km/h -  lead50 s -/-/-  3deg->90% -  90% after bend -  own path -  held -  peak -  deg/s -  gasoff -  brake -
+
+bend by bend, where both have passes
+363 his                n  17  asked 66  km/h 323  lead50 s -0.02/0.01/0.06  3deg->90% 0.38  90% after bend 0.24  own path 62  held 48  peak 50  deg/s 135  gasoff 0.19  brake 0.00
+363 our                n   5  asked 33  km/h 256  lead50 s -0.07/-0.07/-0.06  3deg->90% 0.54  90% after bend 0.42  own path 36  held 16  peak 18  deg/s 37  gasoff 0.97  brake 0.69
+1707 his               n  11  asked 77  km/h 395  lead50 s 0.06/0.10/0.14  3deg->90% 0.28  90% after bend 0.10  own path 78  held 36  peak 47  deg/s 127  gasoff 0.82  brake 0.48
+1707 our               n   5  asked 35  km/h 276  lead50 s 0.00/0.00/0.00  3deg->90% 0.34  90% after bend 0.18  own path 36  held 12  peak 13  deg/s 34  gasoff 1.79  brake 1.25
+2012 his               n   9  asked 28  km/h 278  lead50 s -0.34/-0.32/-0.25  3deg->90% 0.32  90% after bend 0.41  own path 31  held 17  peak 28  deg/s 126  gasoff 1.20  brake 0.79
+2012 our               n   5  asked 20  km/h 225  lead50 s 0.00/0.01/0.01  3deg->90% 0.26  90% after bend 0.02  own path 9  held 10  peak 12  deg/s 58  gasoff 1.84  brake 0.99
+2229 his               n   9  asked 84  km/h 301  lead50 s 0.19/0.19/0.21  3deg->90% 0.17  90% after bend 0.00  own path 64  held 23  peak 33  deg/s 111  gasoff 0.00  brake 0.00
+2229 our               n   5  asked 26  km/h 173  lead50 s -0.03/-0.02/-0.01  3deg->90% 0.64  90% after bend 0.35  own path 20  held 14  peak 18  deg/s 64  gasoff 1.90  brake 0.56
+2456 his               n   9  asked 60  km/h 373  lead50 s 0.00/0.04/0.97  3deg->90% 0.27  90% after bend 0.23  own path 63  held 29  peak 36  deg/s 103  gasoff 0.00  brake 0.00
+2456 our               n   5  asked 36  km/h 279  lead50 s 0.00/0.00/0.02  3deg->90% 0.43  90% after bend 0.21  own path 34  held 12  peak 15  deg/s 28  gasoff 0.27  brake 0.09
+2853 his               n   9  asked 76  km/h 390  lead50 s -0.15/-0.10/-0.02  3deg->90% 0.57  90% after bend 0.45  own path 79  held 31  peak 37  deg/s 97  gasoff 0.65  brake 0.65
+2853 our               n   5  asked 41  km/h 274  lead50 s -0.05/-0.03/-0.02  3deg->90% 0.46  90% after bend 0.33  own path 42  held 13  peak 17  deg/s 45  gasoff 1.43  brake 1.11
+3475 his               n   8  asked 44  km/h 202  lead50 s -0.06/0.08/0.23  3deg->90% 0.71  90% after bend 0.17  own path 53  held 47  peak 48  deg/s 91  gasoff 1.43  brake 0.88
+3475 our               n   4  asked 26  km/h 176  lead50 s -0.10/-0.07/-0.06  3deg->90% 0.62  90% after bend 0.29  own path 29  held 13  peak 14  deg/s 28  gasoff 1.84  brake 1.53
+3589 his               n   8  asked 63  km/h 239  lead50 s -0.11/-0.08/-0.05  3deg->90% 0.39  90% after bend 0.31  own path 85  held 41  peak 44  deg/s 133  gasoff 0.11  brake 0.00
+3589 our               n   4  asked 37  km/h 192  lead50 s -0.15/-0.15/-0.14  3deg->90% 0.42  90% after bend 0.30  own path 45  held 19  peak 21  deg/s 56  gasoff 1.15  brake 0.07
+3724 his               n   7  asked 82  km/h 292  lead50 s 0.00/0.05/0.05  3deg->90% 0.48  90% after bend 0.29  own path 112  held 35  peak 40  deg/s 101  gasoff 0.00  brake 0.00
+3724 our               n   5  asked 53  km/h 228  lead50 s 0.01/0.02/0.02  3deg->90% 0.39  90% after bend 0.21  own path 68  held 17  peak 19  deg/s 59  gasoff 0.10  brake 0.00
+4184 his               n   7  asked 55  km/h 454  lead50 s -0.06/-0.01/0.10  3deg->90% 0.57  90% after bend 0.30  own path 55  held 18  peak 20  deg/s 43  gasoff 0.00  brake 0.00
+4184 our               n   5  asked 39  km/h 350  lead50 s 0.10/0.13/0.13  3deg->90% 0.29  90% after bend 0.10  own path 35  held 8  peak 9  deg/s 17  gasoff 0.00  brake 0.00
+4464 his               n   7  asked 52  km/h 424  lead50 s -0.19/-0.15/-0.13  3deg->90% 0.28  90% after bend 0.35  own path 73  held 33  peak 36  deg/s 129  gasoff 0.00  brake 0.00
+4464 our               n   5  asked 54  km/h 424  lead50 s -0.14/-0.11/-0.11  3deg->90% 0.28  90% after bend 0.34  own path 75  held 17  peak 19  deg/s 68  gasoff 0.27  brake 0.00
+4997 his               n   7  asked 46  km/h 203  lead50 s -0.05/-0.04/0.00  3deg->90% 0.50  90% after bend 0.31  own path 64  held 51  peak 52  deg/s 101  gasoff 1.20  brake 0.82
+4997 our               n   5  asked 26  km/h 159  lead50 s -0.07/-0.05/-0.02  3deg->90% 0.53  90% after bend 0.22  own path 29  held 14  peak 14  deg/s 28  gasoff 1.89  brake 0.88
+5716 his               n   4  asked 90  km/h 366  lead50 s 0.00/0.01/0.56  3deg->90% 0.87  90% after bend 0.31  own path 103  held 63  peak 65  deg/s 207  gasoff 1.23  brake 1.02
+5716 our               n   5  asked 44  km/h 220  lead50 s -0.04/-0.04/-0.03  3deg->90% 0.60  90% after bend 0.38  own path 47  held 16  peak 18  deg/s 35  gasoff 1.90  brake 1.77
+5896 his               n   2  asked 92  km/h 326  lead50 s 0.09/0.20/0.20  3deg->90% 0.37  90% after bend 0.17  own path 99  held 41  peak 55  deg/s 152  gasoff 0.37  brake 0.00
+5896 our               n   5  asked 47  km/h 245  lead50 s 0.04/0.05/0.05  3deg->90% 0.34  90% after bend 0.14  own path 50  held 15  peak 17  deg/s 50  gasoff 1.09  brake 0.71
+6109 his               n   2  asked 53  km/h 287  lead50 s -0.32/-0.23/-0.23  3deg->90% 0.40  90% after bend 0.46  own path 62  held 79  peak 83  deg/s 204  gasoff 1.06  brake 0.87
+6109 our               n   4  asked 33  km/h 182  lead50 s -0.12/-0.10/-0.09  3deg->90% 0.88  90% after bend 0.44  own path 37  held 17  peak 17  deg/s 46  gasoff 1.90  brake 1.24
+6327 his               n   2  asked 60  km/h 284  lead50 s -0.06/0.04/0.04  3deg->90% 1.52  90% after bend 0.40  own path 99  held 62  peak 66  deg/s 154  gasoff 0.59  brake 0.15
+6327 our               n   5  asked 36  km/h 178  lead50 s -0.02/0.00/0.01  3deg->90% 0.53  90% after bend 0.13  own path 41  held 14  peak 16  deg/s 41  gasoff 1.89  brake 1.20
+6598 his               n   2  asked 102  km/h 365  lead50 s 0.04/0.06/0.06  3deg->90% 0.53  90% after bend 0.31  own path 116  held 60  peak 64  deg/s 142  gasoff 0.67  brake 0.36
+6598 our               n   5  asked 39  km/h 215  lead50 s 0.00/0.03/0.03  3deg->90% 0.67  90% after bend 0.40  own path 43  held 15  peak 16  deg/s 26  gasoff 1.74  brake 1.44
+6867 his               n   2  asked 89  km/h 392  lead50 s -0.13/-0.08/-0.08  3deg->90% 1.48  90% after bend 0.44  own path 91  held 46  peak 51  deg/s 153  gasoff 0.31  brake 0.00
+6867 our               n   5  asked 39  km/h 281  lead50 s -0.01/-0.01/-0.01  3deg->90% 0.55  90% after bend 0.42  own path 39  held 14  peak 17  deg/s 33  gasoff 1.08  brake 0.85
+7192 his               n   2  asked 57  km/h 448  lead50 s -0.13/-0.04/-0.04  3deg->90% 0.57  90% after bend 0.46  own path 82  held 23  peak 28  deg/s 51  gasoff 0.34  brake 0.34
+7192 our               n   5  asked 31  km/h 346  lead50 s -0.17/-0.16/-0.15  3deg->90% 0.62  90% after bend 0.44  own path 43  held 13  peak 14  deg/s 25  gasoff 0.92  brake 0.84
+8545 his               n  25  asked 28  km/h 259  lead50 s -1.23/-0.49/-0.10  3deg->90% 0.29  90% after bend 0.44  own path 36  held 12  peak 22  deg/s 74  gasoff 0.57  brake 0.23
+8545 our               n   5  asked 24  km/h 257  lead50 s -1.05/-1.05/-1.05  3deg->90% -  90% after bend -1.07  own path 22  held 8  peak 11  deg/s 30  gasoff 1.17  brake 0.90
+8812 his               n  24  asked 69  km/h 316  lead50 s 0.16/0.21/0.24  3deg->90% 0.23  90% after bend 0.00  own path 91  held 24  peak 42  deg/s 116  gasoff 0.00  brake 0.00
+8812 our               n   5  asked 41  km/h 270  lead50 s 0.07/0.07/0.08  3deg->90% 0.78  90% after bend 0.10  own path 46  held 10  peak 13  deg/s 28  gasoff 1.20  brake 0.91
+8942 his               n  23  asked 81  km/h 348  lead50 s -0.04/-0.02/0.01  3deg->90% 0.21  90% after bend 0.23  own path 78  held 28  peak 42  deg/s 109  gasoff 0.00  brake 0.00
+8942 our               n   5  asked 51  km/h 273  lead50 s 0.03/0.04/0.04  3deg->90% 0.49  90% after bend 0.38  own path 52  held 13  peak 14  deg/s 33  gasoff 0.19  brake 0.00
