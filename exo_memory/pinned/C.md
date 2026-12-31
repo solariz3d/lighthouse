@@ -19,7 +19,7 @@
 
 **D998 `hump`** (`p-d998-hump-C`), c567930.
 
-**D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Still open: one smooth arc.
+**D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8); Thunderhead keeps its line; the feet press the override when behind. Still open: one smooth arc.
 
 **D996 `feet`** (`p-d996-feet-C`), 5180a3a: hold planned from the measured push; driven, all jumps landed. Jump tools: `Z:/consonance/c-d997` `data.js`, `climb.js`, `start.js`.
 
