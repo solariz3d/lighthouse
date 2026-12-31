@@ -1,0 +1,32 @@
+A seed 11 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 4.5 m off at row 8736 | lost: | edges under 1 m: -0.2 m at row 2307;
+A seed 2 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.5 m off at row 6656 | lost: 6657 | edges under 1 m: -33.8 m at row 6656;0.4 m at row 2312;
+A seed 3 exit 0 | ROUND: 9629 rows at 0.84; worst 7.2 m off at row 8746 | lost: | edges under 1 m: 0.1 m at row 8693;
+A seed 4 exit 0 | ROUND: 9629 rows at 0.84; worst 2.6 m off at row 4448 | lost: | edges under 1 m: 
+A seed 5 exit 0 | ROUND: 9629 rows at 0.84; worst 3.4 m off at row 2158 | lost: | edges under 1 m: 
+B seed 11 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 24.3 m off at row 3256 | lost: 3257 6083 | edges under 1 m: -14.5 m at row 3256;0.7 m at row 6002;-0.6 m at row 2303;
+B seed 2 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.7 m off at row 3236 | lost: 5947 3237 2382 | edges under 1 m: -36.3 m at row 5946;-27.2 m at row 3236;-32.5 m at row 2381;
+B seed 3 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.9 m off at row 6610 | lost: 6611 | edges under 1 m: -36.8 m at row 6607;-5.1 m at row 3813;
+B seed 4 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.4 m off at row 5947 | lost: 5948 3471 | edges under 1 m: -36.8 m at row 5947;-17.4 m at row 3412;
+B seed 5 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.9 m off at row 6614 | lost: 6615 | edges under 1 m: -35.3 m at row 6614;
+now84 seed 1 exit 0 | ROUND: 9629 rows at 0.84; worst 4.8 m off at row 3946 | lost: | edges under 1 m: 
+now84 seed 2 exit 0 | ROUND: 9629 rows at 0.84; worst 3.2 m off at row 4456 | lost: | edges under 1 m: 0.5 m at row 2312;
+now84 seed 4 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 3.2 m off at row 2304 | lost: | edges under 1 m: -0.1 m at row 2303;0.2 m at row 5108;
+now84 seed 5 exit 0 | ROUND: 9629 rows at 0.84; worst 3.4 m off at row 2158 | lost: | edges under 1 m: 
+now84 seed 8 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 3.3 m off at row 2316 | lost: | edges under 1 m: -0.0 m at row 2312;
+now84 seed 9 exit 0 | ROUND: 9629 rows at 0.84; worst 8.9 m off at row 8748 | lost: | edges under 1 m: 0.3 m at row 8693;
+way82 seed 1 exit 0 | ROUND: 9629 rows at 0.82; worst 2.9 m off at row 4456 | lost: | edges under 1 m: 
+way82 seed 2 exit 1 | NOT ROUND: 9629 rows at 0.82; worst 39.5 m off at row 2205 | lost: 2207 | edges under 1 m: -32.4 m at row 2205;
+way82 seed 4 exit 1 | NOT ROUND: 9629 rows at 0.82; worst 7.0 m off at row 2300 | lost: | edges under 1 m: -4.0 m at row 2303;-0.1 m at row 5108;
+way82 seed 5 exit 1 | NOT ROUND: 9629 rows at 0.82; worst 20.5 m off at row 2432 | lost: | edges under 1 m: -17.7 m at row 2434;
+way82 seed 8 exit 1 | NOT ROUND: 9629 rows at 0.82; worst 39.3 m off at row 2161 | lost: 2163 | edges under 1 m: -31.1 m at row 2161;-1.8 m at row 5108;
+way82 seed 9 exit 0 | ROUND: 9629 rows at 0.82; worst 2.5 m off at row 4451 | lost: | edges under 1 m: 
+way84 seed 1 exit 0 | ROUND: 9629 rows at 0.84; worst 3.1 m off at row 4459 | lost: | edges under 1 m: 
+way84 seed 2 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.7 m off at row 3236 | lost: 5947 3237 2382 | edges under 1 m: -36.3 m at row 5946;-27.2 m at row 3236;-32.5 m at row 2381;
+way84 seed 4 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.4 m off at row 5947 | lost: 5948 3471 | edges under 1 m: -36.8 m at row 5947;-17.4 m at row 3412;
+way84 seed 5 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 39.9 m off at row 6614 | lost: 6615 | edges under 1 m: -35.3 m at row 6614;
+way84 seed 8 exit 1 | NOT ROUND: 9629 rows at 0.84; worst 4.3 m off at row 5095 | lost: | edges under 1 m: -0.1 m at row 5108;
+way84 seed 9 exit 0 | ROUND: 9629 rows at 0.84; worst 3.0 m off at row 3081 | lost: | edges under 1 m: 
+way84, first four roads (r11 r3 r7 smooth): NOT ROUND: 9629 rows at 0.84; worst 24.3 m off at row 3256
+way84, first four roads (r11 r3 r7 smooth): NOT ROUND: 9629 rows at 0.84; worst 39.9 m off at row 6610
+way84, first four roads (r11 r3 r7 smooth): ROUND: 9629 rows at 0.84; worst 2.9 m off at row 4452
+way84, first four roads (r11 r3 r7 smooth): ROUND: 9629 rows at 0.84; worst 2.6 m off at row 4457
