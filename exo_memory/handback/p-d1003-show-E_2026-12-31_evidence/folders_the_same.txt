@@ -1,0 +1,11 @@
+A-1-top: reason=in_the_air, no lap, his folders the same: true
+A-2-fast: reason=in_the_air, no lap, his folders the same: true
+A-3-amateur: reason=end_at, lap=1;ms=146010, his folders the same: true
+B-1-top: reason=in_the_air, no lap, his folders the same: true
+B-2-fast: reason=end_at, lap=1;ms=136818, his folders the same: true
+B-3-easy: reason=end_at, lap=1;ms=157470, his folders the same: true
+C-1-top: reason=in_the_air, no lap, his folders the same: true
+C-2-easy: reason=end_at, lap=1;ms=155574, his folders the same: true
+D-1-top: reason=end_at, lap=1;ms=132129, his folders the same: true
+S_hard-4 and T_spin-1, e_d902_hard4: "his_folders_same": true
+S_hard-4 and T_spin-1, e_d903_tspin: "his_folders_same": true

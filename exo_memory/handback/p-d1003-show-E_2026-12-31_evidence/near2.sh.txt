@@ -1,0 +1,8 @@
+#!/bin/bash
+# near.sh <name>=<built car's data folder> ... : each car alone in practice as it now is (Alpha's ground, b30), 12 starts, and where it came near a fall. Four side by side, one thread each. Some 6 s a car
+E=Z:/consonance/e-d1003
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }
+tasklist | grep -qi '^acs.exe' && { echo "the game is open"; exit 1; }
+for x in "$@"; do n=${x%%=*}; d=${x#*=}; printf 'figures|Z:/consonance/a-d1002/figures_tyres.txt\nthunderhead_raceway__no_dogbowls|Z:/consonance/a-d1002/ground/road|%s|%s|0.82\n' "${CARF:-Z:/consonance/b-d1002/carfile/files/b30_0.82.txt}" "$d" > $E/ask/$n.ask
+ nice -n 19 timeout 100 ${ASK:-$E/target/release/ask.exe} $E/ask/$n.ask alone ${STARTS:-12} --near ${NEAR:-27,1.5} --threads 1 > $E/ask/$n.txt 2>&1 & while [ $(jobs -rp | wc -l) -ge ${J:-1} ]; do sleep 0.2; done; done; wait
+for x in "$@"; do n=${x%%=*}; echo "== $n"; grep -vE "^alone|of work" $E/ask/$n.txt; done

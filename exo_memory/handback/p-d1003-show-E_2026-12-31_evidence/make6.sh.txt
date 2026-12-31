@@ -1,0 +1,6 @@
+#!/bin/bash
+# make4.sh <folder> "<name> <dial> <seed> [more --set]" ... : the levels by the tree's own level.js, one after another, each judged in practice as built
+S=C:/consonance-scratch; F=$S/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2/from; id=thunderhead_raceway__no_dogbowls; D=$S/e-l418-out/drive2/car/cars/e_d418_throw08/data; W=Z:/consonance/e-d1003/$1; shift; mkdir -p $W
+for x in "$@"; do set -- $x; n=$1; O=$W/$n; dial=$2; seed=$3; shift 3
+ [ -d $O/cars ] || nice -n 19 timeout 120 node --max-old-space-size=2800 $S/e-l420/driver/real/levels/level.js G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway no_dogbowls $O --tree $F/builder --can $F/t180_car.txt --car $F/ohyeah2389_t180_mach6 --name e_d903_$n --setup $F/his_lap_1230.ini --stab -3 --line $D/t180_profile_$id.csv --up $D/t180_up_$id.csv --table $D/t180_speeds_$id.csv --throw 0.8 --dares ${DARES:-0.97} --set THROW=1 "$@" --below $dial --seed $seed > $O.txt 2>&1 || { echo "BAD $n"; tail -3 $O.txt; continue; }
+ echo "#### $n $dial seed $seed $*"; bash Z:/consonance/e-d1003/near2.sh $n=$O/cars/e_d903_$n/data | grep -v "^==" | sed 's/thunderhead_raceway__no_dogbowls  *//'; done

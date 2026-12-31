@@ -1,0 +1,5 @@
+// gnear.js <car of the levels> <run folder> [nose 27] : a drive in the game told as near.sh tells practice: by 100 rows OF PRACTICE'S ROAD (9393 for the line's 9629), the farthest nose, and the farthest off the car's own line
+const D='C:/consonance-scratch/e-l420/driver/real/',{ofRun}=require(D+'lap_numbers.js'),{road}=require(D+'hands_laps.js');
+const [car,run,lim]=process.argv.slice(2),L=car.includes('/')?car+'/':`Z:/consonance/a-d1002/levels/echo/${car}/line/`,id='thunderhead_raceway__no_dogbowls',R=road(L+`t180_profile_${id}.csv`,L+`t180_up_${id}.csv`);
+const S=ofRun(run,R,0),base=S[0].row>R.n/2?1:0,B={};for(const s of S){if(s.light)continue;const r=(s.row-base*R.n)*9393/R.n;if(r<300)continue;const k=Math.floor(r/100)*100,b=B[k]||(B[k]={n:0,o:0});if(Math.abs(s.slide)>b.n){b.n=Math.abs(s.slide);b.v=s.v*3.6}if(Math.abs(s.off)>Math.abs(b.o))b.o=s.off}
+console.log(run.split('/').slice(-2).join('/')+': '+Object.entries(B).filter(([,b])=>b.n>=(+lim||27)||Math.abs(b.o)>2.2).map(([k,b])=>`${k}: nose ${b.n.toFixed(0)}, off ${b.o.toFixed(1)}`).join(' | '));

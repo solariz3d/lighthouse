@@ -1,0 +1,4 @@
+// node falls.js <run> <from row> <to row> <every m>: speed, place beside the TOP's line and the car's own, nose, foot, row by row
+const D='C:/consonance-scratch/e-l420/driver/real/',{ofRun}=require(D+'lap_numbers.js'),{road}=require(D+'hands_laps.js'),fs=require('fs');
+const [run,car,a,b,e]=process.argv.slice(2),L=`${car}/line/`,id='thunderhead_raceway__no_dogbowls',R=road(L+`t180_profile_${id}.csv`,L+`t180_up_${id}.csv`),want=fs.readFileSync(L+`t180_speeds_${id}.csv`,'utf8').split('\n').slice(0,3);
+let S=ofRun(run,R,0),base=S[0].row>R.n/2?1:0,n=+a;console.log('row t km/h off nose gas brake light');for(const s of S){const r=s.row-base*R.n;if(r>=n&&r<=+b){console.log(r.toFixed(0),s.t.toFixed(2),(s.v*3.6).toFixed(0),s.off.toFixed(2),s.slide.toFixed(0),s.gas.toFixed(2),s.brake.toFixed(2),s.light?'light':'');n=r+ +e}}
