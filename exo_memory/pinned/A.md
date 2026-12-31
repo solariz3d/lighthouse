@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-30 17:1x, D, at D998 raw's hand-on)
+# A's carry (written 2026-12-30 18:3x, D, at D999 share's hand-on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -19,8 +19,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D999 share, ASSETTO, 12-30, handed on:** `…/p-d999-share-A_2026-12-30.md`, t180-ai-driver `a-d999-share` 3fc08c0, records `a-d988-rec` branch `a-d999-rec`. Scratch `Z:/consonance/a-d999`: `cars.sh` a car, `try.sh` its trial, `var.js` a table with a constant changed in memory, `hr.sh` one stretch (start at row 20), `cmp.js` two tables. NOT driven. **Next, ready: the air's load 0.17 v + 0.0009 v2 with HOLDS 0.82** (share 1: 101.6 s). Open: which `--hump` Bravo's final hands hold; try 7 roads, not 3; a trial's part must not begin in a bend.
 - **D998 raw, ASSETTO, 12-30, handed on:** `…/p-d998-raw-A_2026-12-30.md`, t180-ai-driver `a-d998-raw` 95e986c, records `a-d988-rec` branch `a-d998-rec`. Scratch `Z:/consonance/a-d998`: `tab.sh` a table, `cars.sh` a car and its trials, `lib.js` a drive's log on the ride, `holds.js`. NOT driven. Look first after a drive: rows 2227 to 2310 (steady 166 km/h?), then 2007. Open: 0.85 and 0.9 in Bravo's mended trial; whether `--press` is needed.
-- **D997 sum, ASSETTO, 12-30, handed on:** `…/p-d997-sum-A_2026-12-30.md`, t180-ai-driver `a-d997-sum` 772df57, records `a-d988-rec` branch `a-d997-rec`. Scratch `Z:/consonance/a-d997`: `tab.sh` a table, `hisway.js` his lap as a line, `tyre.js` a drive against the tyre's curve. NOT driven. Look first after a drive: share of the curve used (`tyre.js`), then rows 3546 to 3710. Open: 0.9 (the hands), the thrown rule (he is not thrown).
 - **What we smooth away is still in the road:** `ride.js` reads the raw height. The record's `lk` columns are touch flags; loads in newtons are in the car's own log (`custom_shaders_patch.log`).
 - **`--can` must be named `t180_car.txt`.**
 - **Rules from D994:** lay a rule over his whole lap and see where he breaks it; try a second track early: it shows what one track hides. A road is a slab, top and underside.
