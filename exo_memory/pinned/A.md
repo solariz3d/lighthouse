@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-31 13:0x, D, D1002 nose handed on)
+# A's carry (written 2026-12-31 13:3x, D, D1002 levels handed on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -9,15 +9,16 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **Read the kit for its own answer before offering a choice.** `exo_memory/research/INDEX.md` before the web.
 - **What a driver used is not what the car holds** (D997); where he is at his limit, a sum must say 1 (L418). Look at the worst row before posting a total.
 - **A cause that fits every picture is still a reading.** Ask it where it did nothing, too (D998).
-- **Split a recording by its buttons before fitting it;** compare two figures of one thing at one place. Look at who calls your file before writing its interface: rows from 0 or 1, texts or tables (L417).
+- **Split a recording by its buttons before fitting it;** compare two figures of one thing at one place.
 - **Line, up and speeds belong together:** move one, make all three.
 - **`setup.ini` defaults are rows counted from 0,** and the game picks an AI car's final drive and wing: pin them, log what is driven.
 - Nothing waits for his game but a frame-time figure and an install (his, 12-26). His game's times count only with its window in front.
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D1002 nose, NOT MENDED, handed on:** `…/p-d1002-nose-A_2026-12-31.md`; `Z:/consonance/a-d1002/nose`; `a-d1002` 9b4de4e (the game's rule for changing up). Next, if ordered: the car file learnt anew with the Thunderhead drives and his lap; judge on Sakura and Centrifuge (`last.py`), then the coach on Centrifuge.
-- **D1002 tables by grip, 12-31:** `Z:/consonance/a-d1002/tables` (README.txt there; `round_g*.txt` the good lists). Stops go by grip too. Open: Centrifuge falls at row 30200 under 0.85, 800-900 at 0.9 and 0.95; not the speed alone. `Place::swing` in: `a-d1002` d8402db. Thunderhead at 0.82 (`roads_all_th082.txt`): coach 12 whole of 12 for 6, but 142 s for 126.
+- **D1002 levels, handed on:** `…/p-d1002-levels-A_2026-12-31.md`; `a-d1002` b5c108e `driver/real/levels/level.js`, `--dares`; `Z:/consonance/a-d1002/levels` (`cars.sh`, `trial.sh`, `draw.js`; `echo/` the four). Falls at rows 4400-4950; easy 46 % over the top. Two judges: `ask.exe` (12 starts = one lap) and `lap_trial.js`.
+- **D1002 nose, NOT MENDED:** `…/p-d1002-nose-A_2026-12-31.md`. If ordered: the car file learnt anew with the Thunderhead drives and his lap; judge on Sakura and Centrifuge (`last.py`).
+- **D1002 tables by grip:** `Z:/consonance/a-d1002/tables/README.txt`. Open: Centrifuge falls at row 30200 under 0.85.
 - **D1002 mend, ASSETTO, 12-31, handed on:** `…/p-d1002-mend-A_2026-12-31.md`, t180-ai-driver `a-d1002` 8bb4ef6, records `a-d988-rec` branch `a-d1002-rec`. The practice car's push on the brake mended; its nose still comes home too easily there. `Z:/consonance/a-d1002/judge`: `s.sh` Echo's table over my car, `show.py` tables side by side; lists `roads_tyres.txt`. **Judge every change of that car twice:** the record and the coach on Centrifuge, Sakura, Thunderhead (`ask.exe`). The slow nose failed the second twice.
 - **L420, 12-31:** `…/p-l420-roads-A_2026-12-31.md`, `…/p-l420-wheels-A_2026-12-31.md`.
 - A car's name may not have `_d1` in it: `a_d999k_…`.

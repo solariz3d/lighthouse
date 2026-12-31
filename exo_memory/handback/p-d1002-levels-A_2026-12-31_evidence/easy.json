@@ -1,0 +1,177 @@
+{
+ "below": 0.75,
+ "seed": 8,
+ "dares": 0.865,
+ "habit": 0.967,
+ "turns_in": "too soon",
+ "bends": [
+  {
+   "from": 191,
+   "to": 346,
+   "way": "left",
+   "place_m": 0.75,
+   "off_s": 0.274,
+   "off_m": 2.44
+  },
+  {
+   "from": 356,
+   "to": 1677,
+   "way": "right",
+   "place_m": -5.07,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 1703,
+   "to": 2003,
+   "way": "left",
+   "place_m": 2.53,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 2009,
+   "to": 2218,
+   "way": "right",
+   "place_m": -5.78,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 2224,
+   "to": 2799,
+   "way": "left",
+   "place_m": 1.57,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 2835,
+   "to": 3091,
+   "way": "right",
+   "place_m": -4.93,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 3172,
+   "to": 3345,
+   "way": "right",
+   "place_m": -1.11,
+   "off_s": 0.188,
+   "off_m": 1.86
+  },
+  {
+   "from": 3445,
+   "to": 3578,
+   "way": "left",
+   "place_m": 3.9,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 3583,
+   "to": 3706,
+   "way": "right",
+   "place_m": -3.67,
+   "off_s": 0.251,
+   "off_m": 2.23
+  },
+  {
+   "from": 3715,
+   "to": 4281,
+   "way": "left",
+   "place_m": 5.27,
+   "off_s": -0.242,
+   "off_m": 4.61
+  },
+  {
+   "from": 4460,
+   "to": 4742,
+   "way": "left",
+   "place_m": 9.48,
+   "off_s": 0.216,
+   "off_m": 3.66
+  },
+  {
+   "from": 4766,
+   "to": 5105,
+   "way": "right",
+   "place_m": -7.27,
+   "off_s": 0.229,
+   "off_m": 2.29
+  },
+  {
+   "from": 5703,
+   "to": 6018,
+   "way": "right",
+   "place_m": -7.35,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 6088,
+   "to": 6266,
+   "way": "right",
+   "place_m": -5.4,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 6297,
+   "to": 6452,
+   "way": "left",
+   "place_m": 6.92,
+   "off_s": -0.258,
+   "off_m": 2.16
+  },
+  {
+   "from": 6583,
+   "to": 6748,
+   "way": "left",
+   "place_m": 4.89,
+   "off_s": 0.192,
+   "off_m": 1.48
+  },
+  {
+   "from": 6852,
+   "to": 7050,
+   "way": "right",
+   "place_m": -7.13,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 7183,
+   "to": 7653,
+   "way": "right",
+   "place_m": -5.83,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 7667,
+   "to": 7802,
+   "way": "left",
+   "place_m": 0.97,
+   "off_s": 0.275,
+   "off_m": 1.5
+  },
+  {
+   "from": 8135,
+   "to": 8376,
+   "way": "left",
+   "place_m": 4.92,
+   "off_s": 0,
+   "off_m": 0
+  },
+  {
+   "from": 8427,
+   "to": 9176,
+   "way": "left",
+   "place_m": 4.6,
+   "off_s": 0,
+   "off_m": 0
+  }
+ ]
+}
