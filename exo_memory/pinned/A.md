@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-31 01:2x, L, L418 after drive 3)
+# A's carry (written 2026-12-31 01:2x, L, L418 at its landing)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -17,10 +17,10 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **L418 speeds, ASSETTO, 12-31, handed on:** `…/p-l418-speeds-A_2026-12-31.md`, t180-ai-driver `a-l418` c1e279a, records `a-l405-rec` branch `a-l418-rec`. `--throw 0.9`, always share 1. `C:/consonance-scratch/a-l418-out`: `car.sh` a car, `vary/one.sh` a rule changed, `stops.cjs`, `links.read`, `tables/`. Next: part by 0.03; FALLS (jump) if 367 lands on Sakura; hump rule at 2275.
+- **L418 speeds, ASSETTO, 12-31, handed on:** `…/p-l418-speeds-A_2026-12-31.md`, t180-ai-driver `a-l418` c1e279a, records `a-l405-rec` branch `a-l418-rec`. `--throw 0.9`, always share 1. `C:/consonance-scratch/a-l418-out`: `car.sh` a car, `vary/one.sh` a rule changed, `stops.cjs`, `tables/`. Its stops lie in the throw (drive 5): half mended on `a-l418-before`, not landed. Plan first: `loop/plan_l418_swarm_2026-12-31.md`.
 - **D1001 straight, ASSETTO, 12-30, handed on:** `…/p-d1001-straight-A_2026-12-30.md`, t180-ai-driver `a-d1001-straight` 11cc925, records `a-d988-rec` branch `a-d1001-rec`. Scratch `Z:/consonance/a-d1001`: `car.sh` a car, `one.sh` its trial, `check.js` two tables against the road.
 - **D1000 load:** `…/p-d1000-load-A_2026-12-30.md`; `Z:/consonance/a-d1000`.
-- **A trial says less than the game:** run the driven table through it too, as the control. 4 roads or more; 0.84 old fell on 3 of 4.
+- **A trial says less than the game:** run the driven table through it too, as the control. 4 roads or more.
 - **A car's name may not have `_d1` in it** (his cars' guard): `a_d999k_…`.
 - **D999 share, D998 raw, D997 sum:** `…/p-d999-share-A`, `p-d998-raw-A`, `p-d997-sum-A` (all `_2026-12-30.md`).
 - **What we smooth away is still in the road:** `ride.js` reads the raw height. The record's `lk` columns are touch flags; loads in newtons are in the car's own log (`custom_shaders_patch.log`).
