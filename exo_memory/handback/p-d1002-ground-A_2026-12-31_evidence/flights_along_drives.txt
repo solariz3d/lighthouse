@@ -1,0 +1,12 @@
+c_np1.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 0.1 past the edge: 1.5
+c_old.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 1.1 past the edge: 1.2
+c_wild.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 0.2 past the edge: 0.9
+s_np1.json flights over 5 cm: [33m1[39m 4006:1.57 | s under 1.25 m of room: 0.1 past the edge: 0.8
+s_old.json flights over 5 cm: [33m1[39m 8457:0.09 | s under 1.25 m of room: 0.0 past the edge: 0.0
+t_2b.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 2.7 past the edge: 0.0
+t_2c.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 2.9 past the edge: 0.0
+t_84.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 2.6 past the edge: 0.6
+t_fast.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 2.3 past the edge: 0.5
+t_hfoot.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 1.6 past the edge: 1.7
+t_top.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 2.9 past the edge: 1.2
+t_wild.json flights over 5 cm: [33m0[39m  | s under 1.25 m of room: 0.9 past the edge: 1.2

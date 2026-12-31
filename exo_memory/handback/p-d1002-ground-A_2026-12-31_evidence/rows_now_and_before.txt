@@ -1,0 +1,48 @@
+centrifuge row 1441, 441 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 1471 +13.8 -3 430 | 1471 +13.3 -2 434  10.4 0.00 | 0
+  0.50 | 1500 +12.5 -4 407 | 1501 +11.0 -4 424  10.7 0.00 | 0
+  0.76 | 1529 +10.5 -6 415 | 1530 +8.2 -9 418  12.6 0.00 | 0
+  1.01 | 1556 +6.8 -5 371 | 1558 +5.7 -9 398  10.6 0.00 | 0
+  1.26 | 1578 +2.0 -7 313 | 1585 +3.7 -13 381  8.2 0.00 | 1
+  1.51 | 1601 -1.4 -15 335 | 1612 +5.6 -19 396  7.1 0.00 | 1
+  1.76 | 1624 -4.5 +13 346 | 1639 +11.3 -12 405  7.0 0.00 | 1
+  lost 1 of 16: 1.16 s over the edge
+centrifuge row 1442, 457 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 1473 +16.8 -4 435 | 1475 +17.4 -6 452  11.3 0.00 | 0
+  0.50 | 1504 +14.4 -7 441 | 1506 +15.4 -8 440  10.4 0.00 | 0
+  0.76 | 1533 +10.1 -5 398 | 1536 +12.8 -12 427  11.6 0.00 | 0
+  1.01 | 1560 +4.0 -13 396 | 1565 +9.7 -14 410  10.9 0.00 | 0
+  1.26 | 1585 +1.1 -14 350 | 1592 +8.3 -9 408  8.4 0.00 | 0
+  1.51 | 1610 -0.2 -10 366 | 1621 +9.8 -12 428  7.6 0.00 | 0
+  1.76 | 1636 -1.0 +2 383 | 1651 +14.6 -12 447  8.8 0.00 | 3
+  lost 6 of 16: 1.68 s over the edge, 1.72 s over the edge, 1.76 s over the edge, 1.88 s over the edge, 1.88 s over the edge, 1.98 s over the edge
+sakura_speedway row 3951, 445 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 3982 +17.8 +8 441 | 3982 +16.1 +18 439  0.0 0.27 | 0
+  0.50 | 4013 +21.7 -8 439 | 4013 +19.1 +14 433  0.0 0.17 | 0
+  0.76 | 4043 +20.7 -4 426 | 4043 +14.7 +0 427  3.1 0.00 | 0
+  1.01 | 4071 +15.7 +46 421 | 4071 +6.4 -8 424  8.5 0.00 | 0
+  1.26 | 4097 +8.0 -76 419 | 4099 -0.0 -27 415  10.5 0.00 | 16
+  lost 16 of 16: 1.26 s over the edge, 1.26 s over the edge, 1.26 s over the edge, 1.26 s over the edge, 1.26 s over the edge, 1.26 s over the edge, 1.26 s over the edge,
+sakura_speedway row 3925, 451 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 3957 +12.7 +18 443 | 3958 +9.8 +13 441  3.4 0.00 | 0
+  0.50 | 3988 +19.0 +5 441 | 3988 +11.9 +3 439  4.0 0.00 | 0
+  0.76 | 4019 +21.8 -11 438 | 4018 +10.7 -0 432  19.0 0.00 | 0
+  1.01 | 4049 +20.0 -15 424 | 4047 +4.8 -0 427  14.4 0.00 | 0
+  1.26 | 4076 +14.4 +41 420 | 4065 +0.0 -4 424  20.5 0.00 | 16
+  lost 16 of 16: 1.18 s over the edge, 1.18 s over the edge, 1.18 s over the edge, 1.18 s over the edge, 1.18 s over the edge, 1.18 s over the edge, 1.18 s over the edge,
+sakura_speedway row 3951, 445 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 3982 +17.8 +8 441 | 3982 +15.3 +12 440  3.5 0.00 | 0
+  0.50 | 4013 +21.7 -8 439 | 4013 +16.1 +6 436  3.9 0.00 | 0
+  0.76 | 4043 +20.7 -4 426 | 4042 +10.3 -0 432  7.7 0.00 | 0
+  1.01 | 4071 +15.7 +46 421 | 4071 +1.7 -8 427  12.7 0.00 | 0
+  1.26 | 4097 +8.0 -76 419 | 4077 -0.1 -13 425  20.3 0.00 | 16
+  lost 16 of 16: 1.07 s over the edge, 1.07 s over the edge, 1.07 s over the edge, 1.07 s over the edge, 1.07 s over the edge, 1.07 s over the edge, 1.07 s over the edge,
+centrifuge row 1441, 441 km/h; game: row, left m, nose, km/h | practice, middle of 16: the same, weight g, high m | lost of 16
+  0.25 | 1471 +13.8 -3 430 | 1472 +14.3 -1 455  13.4 0.00 | 0
+  0.50 | 1500 +12.5 -4 407 | 1504 +14.7 -3 459  12.7 0.00 | 0
+  0.76 | 1529 +10.5 -6 415 | 1537 +15.0 -9 475  13.1 0.00 | 0
+  1.01 | 1556 +6.8 -5 371 | 1571 +15.9 -9 493  11.5 0.00 | 0
+  1.26 | 1578 +2.0 -7 313 | 1606 +18.4 -11 509  10.7 0.00 | 0
+  1.51 | 1601 -1.4 -15 335 | 1642 +22.7 -17 525  11.5 0.00 | 0
+  1.76 | 1624 -4.5 +13 346 | 1662 +25.9 -13 532  6.9 0.00 | 16
+  lost 16 of 16: 1.66 s over the edge, 1.66 s over the edge, 1.66 s over the edge, 1.66 s over the edge, 1.66 s over the edge, 1.66 s over the edge, 1.66 s over the edge,
