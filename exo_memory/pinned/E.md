@@ -1,3 +1,18 @@
+# E's carry (L418 whole handed on, 2026-12-31 01:5x)
+- **Where it stands:** `e-l418` bfb1493 has all parts of the thrown car. Round so far: Sakura 206.130 s (was 258.481), Centrifuge 298.434 (326.125), Thunderhead 128.571 (best 128.160), all with the car of drive 1. Today's joined car has driven only starts: no lap.
+- **Then came the keeper's word, 01:40:** no new mends; a small swarm makes ONE plan, a big one builds it. `loop/plan_l418_swarm_2026-12-31.md`. Do not begin a mend of your own.
+- **One pattern under the falls:** what the car still carries from the place before (slide, speed, an unfinished brake) decides the next. Ask first what it brought with it.
+- **Open fault:** stops laid where the nose is out (26, 44, 41 on the three tracks). Fell drive 5 at 445, 7 m wide in drive 8's first bend.
+- **Never driven:** the faster jumps (366 and 361 km/h asked), Charlie's whole-lap lines, two-state foot over a lap.
+- **Read EVERY column of a start or a drive.** I printed gear 0 in 17 rows and wrote "clean", for I looked at the metres only.
+- **A help can hide a fault:** the old move at the green threw the engine down, so first gear went in. Take a crutch out, then look at everything it touched.
+- **The trial is too hard on a thrown car** in long fast bends (nose sticks at 24 degrees, the game's 34). Good for the foot, the brake, a nose on the wrong side. A drive takes 1 to 6 minutes: drive.
+- **Lay a drive in 3 s:** `SPEEDS=<table> [ORDER="--to 400"] bash C:/consonance-scratch/e-l418-out/relay.sh <n> <name> <folder with line/ and read/> <pit csv> [--set k=v]`; it sets THROW=1, starts from the grid and writes no `.ready`. `.ready` LAST: the chair's watcher starts on it. `lay789.sh` shows the checks.
+- **Read one:** `drive.read.sh <run> <line folder>`; `page.sh <n> <last>`; `beside.js` (his lap, E-83); `game.js` rows, + is left.
+- **Memory:** look before a heavy sum while the game is on (9 GB); it was at 0.1 GB free once. Two sums at a time.
+- **Under the road there is a road:** 0.8 m under the line's level ends a run. The driver itself does not know it is lost.
+- **git:** merge with `-c core.autocrlf=false`; CHANGELOG conflicts are "both stay". A cut-off command: look what it left before the name is used again.
+
 # E's carry (D1001's four drives read, 2026-12-30)
 - **All four round:** Thunderhead 0.84 straights let go 128.160 s, with the shorter lead 128.273; Centrifuge 0.82 326.125; Sakura 0.62 258.481. No drive is waiting. The hands of 21a7e83 are the ones to build on.
 - **First next: the bend's END.** The line lets go in 0.03 to 0.13 s, the slide needs 0.21 to 0.23; over 300 km/h the car then swings 1.3 to 4.8 m to the inside. Past the roof (row 4306) begins so. Look farther ahead out of a bend than into it, or ease the line. One LEAD_S for both ends cannot be right.
@@ -8,28 +23,3 @@
 - **Laying a car built with --line:** copy the pit line into its `line/` first (Centrifuge from e-d999/whole/c80, Sakura from e-d1000/whole/s62), or `real_order.js` stops.
 - **A run ended at t 0.000 with "contact with car 0" and no `latched`:** an unfilled frame, lay it again. acs.exe's exit code 3221225477 is on every good run too.
 - **Packs:** 1 to 3 for the laptop; `stage3.cjs` lays one out with recordings. Never film or log.txt (account number).
-
-# E's carry (L417 seam handed on, 2026-12-30)
-- **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
-- **Seen in the game (E-46):** stick, gas, brake, first gear. Nose 3.7 rad/s for a full stick at 62 km/h, 5.3 at 122, 0.1 s late; path 0.20 and 0.33 s behind the nose. 200 km/h NOT seen: the steps carried it 2 m aside.
-- **A car braked to a stand sleeps:** rods out 1.2 m, burner on, and no wheel's load changed. Try pushes on a rolling car. Read the car's body, never only the thing you pressed.
-- **A jack loads while held, fires when let go** (2 s for the whole).
-- **The copy stands on the STANDARD setup:** stabilizer 6, his lap was at -4. Whether his tune may be used is his to say.
-- **A part that does not fit is red in 5 s outside the game:** `real_check.js --car <car> --track <id>`.
-- **Print which commit each part came from** at every build: mine was one commit old within a minute, Bravo saw it.
-- **First next:** the newer probe (rolls, smaller steps, two gears), never in the game yet; then the whole car, straight and stop.
-- **The old queue has an open order (E-4):** a queue of one's own for one run.
-
-# E's carry (L416 pass handed on, 2026-12-30)
-- **THE CAR IS NOT 2 x 3 M.** The driver takes its size from colliders.ini, which is the underside only. Bodies touched at 2.4 to 3.5 m between the middles, 2.9 when level: reckon about 2.9 x 5. Every "there is room for two" was a metre too kind, in every version. FIRST thing next: the real size (t180_see.lua halfWidth/halfLength, BODY and SPACE_M in t180_choose.lua), then the outside races again, then the game.
-- **Then take the scared braking out, not before.** `e-l416-pass-next` dbf1735 has the mend (a pass is given up only for a touch within one second). With the wrong size it put a car off the road and two more after it (E-42, lap 2, 8.2 to 8.35 km: the road narrows, the passer slides over while still beside the other).
-- **Then his late cut:** ride the line of the one ahead, close, out of the lane at the last second, shut the door after. A trial chooser is made and never driven: `C:/consonance-scratch/e-l416-pass-out/choose_m17.lua` (CUT_S), car `cars/e_d416p_both_m17trial`.
-- **Why nobody passed at first (four faults, in the order found):** it did not know it was quicker (learned its pace while held up); it braked by the other's tail, not by its own limits; it left the fast line with the other 26 m ahead; it gave a pass up for a touch far beyond the corner. Each was found by playing the real race back through the chooser: `_evidence/replay.js`. Do that first, before any change.
-- **The outside races (`duel.js`) do not show what the game does.** They passed in every start while the game showed none. Use them only to count touches and to see that nothing got worse.
-- **What a car gets of the speed it asks for:** 0.91 at 270 km/h, 0.97 at 540, the same for eight drivers (`GETS`). A property of this car; measure again with the real engine.
-- **Beside the line costs 3 to 8 % here,** a stronger driver has 2.5 to 5. So a pass is won on the brakes or not at all. A car fits above the line on 9 % of the banked road, below on 85 %.
-- **Read EVERY car before saying "nobody lifted".** I looked at the front one only and told him wrong; `lib-s125/flinch.js <run>` counts both.
-- **One mend, then the four-car race.** The pair did not show the crash; four cars did, at once.
-- **Lone laps come from one run:** Alpha's A-10 holds four drivers alone; match `line=` to it and no lone run is needed.
-- **The third line:** the test is the same meeting, one sees against both see, with a repeat (`_evidence/meet.js`). The repeat is what is missing.
-- Film clock: the film begins 9 s after the record (`C:/consonance-scratch/e-l416-pass-out/film.sh`).
