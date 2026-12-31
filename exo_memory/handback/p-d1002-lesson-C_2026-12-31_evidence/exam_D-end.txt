@@ -1,0 +1,26 @@
+D-end: 2200 starts of 20 s, in the practice car. No word on the game.
+road                               driver    tries   lost per 100 km   where both came through
+thunderhead_raceway__no_dogbowls   coach       200     17        5.7   281 km/h, 120.3 s for a lap's length (135 tries)
+                                   D-end       200     51       18.2   279 km/h, 121.0 s for a lap's length
+centrifuge                         coach       200     26        6.1   425 km/h, 307.4 s for a lap's length (152 tries)
+                                   D-end       200     38        9.9   418 km/h, 313.0 s for a lap's length
+eagleton__eagleton                 coach       200     10        3.6   255 km/h, 121.8 s for a lap's length (189 tries)
+                                   D-end       200      2        0.7   253 km/h, 122.6 s for a lap's length
+eagleton__eagleton_short           coach       200      2        0.8   230 km/h, 38.1 s for a lap's length (197 tries)
+                                   D-end       200      1        0.4   226 km/h, 38.8 s for a lap's length
+serpents_spiral                    coach       200     10        3.6   261 km/h, 28.7 s for a lap's length (190 tries)
+                                   D-end       200      2        0.7   259 km/h, 28.9 s for a lap's length
+t180b_laniakea                     coach       200     20        5.8   329 km/h, 144.6 s for a lap's length (161 tries)
+                                   D-end       200     38       13.0   323 km/h, 147.0 s for a lap's length
+ohyeah2389_t180testtrack           coach       200      4        1.8   207 km/h, 139.8 s for a lap's length (194 tries)
+                                   D-end       200      4        1.8   207 km/h, 139.7 s for a lap's length
+coast                              coach       200      7        2.4   270 km/h, 288.0 s for a lap's length (192 tries)
+                                   D-end       200      1        0.3   266 km/h, 292.3 s for a lap's length
+ohyeah2389_nordic                  coach       200     18        4.1   419 km/h, 171.8 s for a lap's length (159 tries)
+                                   D-end       200     34        8.2   417 km/h, 172.8 s for a lap's length
+t180b_test_track_100               coach       200      2        0.7   279 km/h, 48.9 s for a lap's length (178 tries)
+                                   D-end       200     22        7.9   279 km/h, 48.9 s for a lap's length
+sakura_speedway (kept out)         coach       200     45       12.4   379 km/h, 206.9 s for a lap's length (135 tries)
+                                   D-end       200     23        6.2   355 km/h, 220.7 s for a lap's length
+roads it was taught on             coach      2000    116        3.7   290 km/h (1747 tries)
+                                   D-end      2000    193        6.5   287 km/h

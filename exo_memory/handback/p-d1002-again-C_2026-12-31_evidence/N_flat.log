@@ -1,0 +1,22 @@
+from C:/consonance-scratch/c-l420-out/practice1/versions/P5-3, grip own, flat out is the rest state
+a lost car costs 4467 m
+places: 12 x 20 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seed 3001000, Widths { hold: 0.04, hold_wander: 0.03, along_wander: 0.8, stick: 0.07, late: 0.004, beat: 0.06, damp: 0.15, shove: 0.12 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second
+0.01	100.54	5.5	75.6	0.038	0.00	0.00	0.0000	0.657	0.070	0.150	70025
+1.03	104.14	8.3	83.5	0.149	0.00	0.00	0.0000	0.657	0.070	0.150	59248
+2.09	107.86	9.8	84.8	0.088	0.30	0.00	0.0082	0.242	0.070	0.150	58879
+3.14	108.58	15.1	82.9	0.092	0.30	0.00	0.0120	0.313	0.069	0.150	42951
+4.19	109.30	13.2	84.4	0.138	0.30	0.01	0.0108	0.959	0.070	0.150	35092
+5.20	110.02	10.7	78.2	0.049	0.30	0.01	0.0080	0.701	0.069	0.151	30596
+6.24	110.74	6.9	80.5	0.082	0.30	0.02	0.0116	0.666	0.069	0.150	27389
+7.33	111.46	8.5	81.7	0.164	0.30	0.02	0.0072	0.563	0.069	0.151	24978
+KEPT	N_flat-1
+8.42	112.18	8.6	80.9	0.054	0.30	0.03	0.0104	0.948	0.068	0.151	23157
+9.51	112.84	8.7	79.8	0.145	0.30	0.03	0.0155	0.231	0.067	0.152	21667
+9.91	113.08	8.6	80.6	0.099	0.30	0.03	0.0077	0.799	0.067	0.152	21188
+KEPT	N_flat-at247784
+STOPPED before its end; the same command goes on from here
+from Z:/consonance/c-d1002/versions2\N_flat-at247784, grip own, flat out is the rest state
+a lost car costs 4467 m
+places: 12 x 20 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seed 3001000, Widths { hold: 0.04, hold_wander: 0.03, along_wander: 0.8, stick: 0.07, late: 0.004, beat: 0.06, damp: 0.15, shove: 0.12 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second

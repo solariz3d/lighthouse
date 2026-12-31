@@ -1,0 +1,6 @@
+// node hard.js <version>..: whole laps from the game's grid, 48 cars drawn from the whole range practice may be off by. Three at a time. Falls are gathered: place x how many
+const {spawn}=require('child_process'),fs=require('fs'),os=require('os'),D='Z:/consonance/c-d1002/',P='C:/consonance-scratch/c-l420/driver/brain/page/page.txt',vs=process.argv.slice(2),out={}
+os.setPriority(10)
+const one=v=>new Promise(k=>{let s='',e='';const c=spawn(D+'exe12/laps48b.exe',[D+'g3/laproads.txt',P,v==='coach'?v:D+'versions2/'+v],{windowsHide:true,env:{...process.env,GRID:'1',WIDE:'1',N:'96',SEED:'91000',T:'1'}});c.stdout.on('data',d=>s+=d);c.stderr.on('data',d=>e+=d);c.on('close',x=>{out[v]=x?'FAILED '+e.slice(0,300):s.trim().split(/\r?\n/).slice(1).map(l=>{const f=l.split('\t'),g=[];for(const r of (f[9]||'').split(' ').filter(Boolean).map(Number)){const q=g[g.length-1];if(q&&r-q[1]<80){q[1]=r;q[2]++}else g.push([r,r,1])}
+ return '  '+f[1].slice(0,11).padEnd(12)+f[2].padStart(6)+'  '+f[3]+' s  falls '+g.sort((a,b)=>b[2]-a[2]).slice(0,6).map(q=>q[0]+(q[1]>q[0]?'-'+q[1]:'')+' x'+q[2]).join(', ')}).join('\n');k()})})
+;(async()=>{const q=[...vs];await Promise.all([0,1,2].map(async()=>{while(q.length)await one(q.shift())}));for(const v of vs)console.log('== '+v+'\n'+out[v])})()
