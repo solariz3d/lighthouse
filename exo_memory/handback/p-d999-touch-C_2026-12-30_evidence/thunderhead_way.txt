@@ -1,0 +1,6 @@
+the line as it is: 137.30 s at 0.8; with the room asked for: 136.45 s
+round 1: 0.1 137.08, 0.3 137.86, 0.6 140.54, 1 146.46; the quickest of each stretch 135.75 s; taken
+round 2: 0.1 136.62, 0.3 137.97, 0.6 141.12, 1 146.33; the quickest of each stretch 136.01 s; none quicker than before
+the way: 135.75 s, at 0.8; the line it began from 137.30 s
+8970 of 9629 rows moved, 0.02 m at most; nearest to an edge, away from the jumps: 4.48 m at row 2310 before, 4.50 m at row 2235 after
+keeping clear costs 0.45 s on it, 0.65 s on the line it began from; load bounds 0 rows, room bounds 3424 rows under 486 km/h

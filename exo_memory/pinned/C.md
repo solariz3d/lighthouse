@@ -9,7 +9,9 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D998 `hump`** (`handback/p-d998-hump-C_2026-12-30.md`), ASSETTO, driver repository `c-d998-hump` c567930 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d998-rec`): after a hump the car hops on its springs, 0.32 s a hop, until the bend presses harder; 210 to 250 km/h hops half as long as 166. Feet: no brake or gear change on light wheels. Not driven. Tools in `Z:/consonance/c-d998`: `cache.js`, `ring.js`, `feet_try.js` (raw road, real feet, 5 s). NEXT: Echo joins.
+**Newest: D999 `touch`** (`handback/p-d999-touch-C_2026-12-30.md`), ASSETTO, driver repository `c-d999-touch` 77c855e in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d999-rec`): one early held press of the override, 6 m/s into the road for 8.6; `way.js --clear` (Centrifuge 348.35 s, `Z:/consonance/c-d999/cw`). Not driven. Open: why Sakura leaves with its nose turning down. Tool: `loop.js` (evidence folder), a flight closed in 2 s. NEXT: Echo joins.
+
+**D998 `hump`** (`p-d998-hump-C`), c567930: hops of 0.32 s after a hump; no brake on light wheels.
 
 **D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Its wide places are where the body touches the road (Echo). Still open: one smooth arc. The lock allows a "check it" piece two runs, a third only with `--bug`. NEXT: Echo joins.
 
@@ -22,10 +24,6 @@
 **D992 wheels, D993 gears:** in their hand-backs.
 
 **D991 `slot`:** over 40 degrees, torque on the hub, not run.
-
-**L417 `feet`** (`p-l417-feet-C`): `t180_feet.lua`, bench `feet_bench.js` (needs his recording and the car's data folder).
-
-**L416 `passes`, `room`** (`p-l416-passes-C`, `p-l416-room-C`), landed. **Bench `world/race-paths` owes two mends:** `run.js`:45 names the car by `passes[0]`, not by the pass nearest `m.t`; lap 1's first 500 m from the grid read as another way.
 
 **D990 `far`** (`p-d990-far-C`), T-180 `c-d990-steps` 1a294ec5 in `C:/consonance-scratch/c-d988`. Whole map `Z:/consonance/c-d990/map`, not laid in, not seen in the game. One part again: `again.cjs`, then `goon.sh` there.
 

@@ -1,0 +1,14 @@
+// the ramp's own slope row by row before the lip (raw mesh), and the car's nose and turn as it leaves
+const fs=require('fs');const D='C:/consonance-scratch/c-d994/driver/';const {road}=require(D+'real/speeds.js'),{height}=require(D+'real/ride.js'),room=require(D+'race/room.js');
+const A='G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/',B='Z:/consonance/p-d987/builder',W='Z:/consonance/e-d998/whole/';
+const J={th:{c:'t80o',I:'thunderhead_raceway__no_dogbowls',T:'thunderhead_raceway',Y:'no_dogbowls',lip:5322,runs:['1-thunderhead','2-thunderhead-082']},sk:{c:'s60',I:'sakura_speedway',T:'sakura_speedway',Y:'',lip:null,runs:['4-sakura']}};
+const n=process.argv[2],j=J[n],C=W+j.c+'/cars/e_d998_'+j.c+'/data/';const R=road(C+'t180_profile_'+j.I+'.csv',C+'t180_up_'+j.I+'.csv'),M=room.readMesh(B,A+j.T,j.Y);
+const L=j.lip||R.findIndex((r,k)=>r.air&&!R[k-1].air)-1;console.log(n,'lip',L);
+const g=[];for(let k=L-60;k<=L;k+=1){const r=R[k],h=height(M,r.pos,r.U);const p=r.pos.map((x,i)=>x+r.U[i]*(h||0));g.push(p)}
+const sl=(a,b)=>Math.atan2(b[1]-a[1],Math.hypot(b[0]-a[0],b[2]-a[2]))*57.2958;
+console.log('slope of the ramp over 4 m, at m before the lip:',[56,48,40,32,28,24,20,16,12,8,4].map(d=>d+':'+sl(g[60-d],g[60-d+4]).toFixed(1)).join(' '));
+for(const run0 of j.runs){const dir=W+'drives/'+run0+'/runs/';const run=dir+fs.readdirSync(dir)[0];let c;const S=[];
+ for(const f of fs.readdirSync(run+'/rec').filter(x=>/^rec_\d+\.tsv$/.test(x)).sort())for(const l of fs.readFileSync(run+'/rec/'+f,'latin1').split(/\r?\n/)){const p=l.split('\t');if(p[0]==='H'&&p[1]==='cols_S')c=p[2].split(',');if((p[0]!=='A'&&p[0]!=='S')||!c||p[2]!=='1'||p.length<=c.length)continue;const q=k=>+p[1+c.indexOf(k)];const o={t:q('t'),x:q('x'),y:q('y'),z:q('z'),pitch:q('pitch'),on:[0,1,2,3].filter(i=>q('lk'+i)>0).length};if(Math.hypot(o.x-R[L].pos[0],o.z-R[L].pos[2])<120)S.push(o)}
+ const a=R[L].pos,T=R[L].T,Z=o=>((o.x-a[0])*T[0]+(o.z-a[2])*T[2])/Math.hypot(T[0],T[2]);const i=S.findIndex((o,k)=>k&&Z(S[k-1])<0&&Z(o)>=0);const t0=S[i].t;
+ const at=t=>{const w=S.filter(o=>Math.abs(o.t-t0-t)<.012);let m=w.length,st=0,sy=0,sh=0,stt=0,sty=0,sth=0;for(const o of w){const u=o.t-t0-t;st+=u;stt+=u*u;sy+=o.pitch;sty+=u*o.pitch;sh+=o.y;sth+=u*o.y}const d=m*stt-st*st;return{p:sy/m,q:(m*sty-st*sy)/d,vy:(m*sth-st*sh)/d,on:w.reduce((s,o)=>s+o.on,0)/m}};
+ const w=S.filter(o=>Math.abs(o.t-t0-.2)<.06);const lin=k=>{let m=w.length,a=0,b=0,c=0,d=0;for(const o of w){const u=o.t-t0-.2,y=k(o);a+=u;b+=u*u;c+=y;d+=u*y}const r=(m*d-a*c)/(m*b-a*a);return[(c-r*a)/m,r]};const LL=R[L].pos,ld=R.findIndex((r,k)=>k>L&&!r.air),e=R[ld].pos;let dd=[e[0]-LL[0],e[2]-LL[2]];const hh=Math.hypot(...dd);const zz=lin(o=>((o.x-LL[0])*dd[0]+(o.z-LL[2])*dd[1])/hh),yy=lin(o=>o.y-LL[1]),pp=lin(o=>o.pitch);console.log('STATE '+run0+' z='+zz[0].toFixed(2)+',vz='+zz[1].toFixed(2)+',y='+yy[0].toFixed(2)+',vy='+yy[1].toFixed(2)+',pitch='+pp[0].toFixed(2)+',q='+pp[1].toFixed(1))}
