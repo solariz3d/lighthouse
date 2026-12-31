@@ -1,0 +1,13 @@
+#!/bin/bash
+# one.sh <order name>: one drive of a level through the launcher; ends by itself; exit 0 only when his folders came back the same
+L=Z:/consonance/e-d1002/levels; N=$1; W=Z:/consonance/b-d1002/work
+no() { echo "NOT STARTED $N: $1"; exit 1; }
+[ $(date +%H%M) -le 2150 ] || no "too late in the evening"
+[ -e /c/Consonance/data/heavy-run.hold ] && no "a hold stands"
+[ -e $L/STOP ] && no "my STOP file is there"
+[ -e $L/runs/$N ] && no "driven before"
+bash Z:/consonance/e-d1002/may_start.sh || no "something is in the way"
+echo "$N starts $(date +%T)"
+node C:/consonance-scratch/a-l420/harness/tools/queue987.js $L/q/$N $L/runs $W --store Z:/consonance/b-d1002/store --until "$(date -u -d '+900 seconds' +%Y-%m-%dT%H:%M:%SZ)" --heavy C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --once > $L/read/$N.out 2>&1
+echo "$N ended $(date +%T)"; grep -E "end reason|REFUSED|DIFFER|NOT " $L/read/$N.out | cut -c1-300
+grep -q "his folders the same" $L/read/$N.out || { echo "STOP: no word that his folders are the same"; exit 1; }

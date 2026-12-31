@@ -1,0 +1,9 @@
+#!/bin/bash
+# practice.sh: each fall of the evening's drives (and the crest the game held) put down in practice as it now is: the version itself at the wheel, its memory filled by the drive, 16 cars; and whole answers in practice_*.txt
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }
+tasklist | grep -qi '^acs.exe' && { echo "the game is open"; exit 1; }
+cd Z:/consonance/c-d1002; E=Z:/consonance/e-d1002; P=C:/consonance-scratch/c-l420/driver/brain/page/page.txt
+one(){ local n=$1 v=$2 r=$3 d=$4; shift 4; exe11/sides.exe g3/roads.txt $P versions2/$v $r $E/drives/$d.tsv "$@" > $E/practice_$n.txt 2>&1; }
+one thunder_1 S_hard-1 0 e_d902_hard 2940 3000 3040 3070 & one thunder_2 S_hard-2 0 e_d902_hard2 2940 3000 3040 3070 & one centri S_hard-1 1 e_d902_hardcen 9560 9620 9700 9780 9830 & one sakura S_hard-1 10 e_d902_hardsak 400 480 540 580 & wait
+one crest S_hard-1 2 e_d902_hardeag 760 800 820 850 890 & one w_centri W_hard-1 1 e_d902_widecen 32100 32228 32290 & one w_eagle W_hard-1 2 e_d902_wideeag 100 180 220 250 & one w_thunder W_hard-1 0 e_d902_wide 2111 2150 2200 & wait
+for f in thunder_1 thunder_2 centri sakura crest w_centri w_eagle w_thunder; do echo "== $f"; grep -E "from row|LOST|panicked|not driven|rror" $E/practice_$f.txt | cut -c1-110; done

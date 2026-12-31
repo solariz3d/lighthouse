@@ -1,0 +1,8 @@
+# E's carry (L D1002, the drives handed on, 2026-12-31 12:02)
+- Where it stands: three drives, all lost in Thunderhead's first bend; the chair took the fourth away. Page: p-d1002-drive-E. Driver e-d1002 6a6eef0, records e-d1002-rec. Next: Charlie finds why the lesson brakes late; then one drive, once a version is no worse than P5-3 (4.0 per 100 km) on Thunderhead in practice.
+- Drive a car: bash Z:/consonance/b-d1002/brain_car.sh <weights> e_d902_<name> with ROADS=Z:/consonance/b-d1002/roads NET=C:/consonance-scratch/c-l420/driver/brain/net/net.lua; then bash Z:/consonance/e-d1002/drive.sh <name> (drives once, 1 to 5 min, reads all). Built and not driven: e_d902_flat2, flat3, plain2, plain3, dend2; b_d902_t3new.
+- Before any drive: read the exam's Thunderhead row. It had said 18, 31 and 15 against 4.0, and we drove all the same.
+- Readers: caught.sh, slides.sh; Z:/consonance/e-d1002/brake (practice car given a drive's presses); his/go.sh (coach and a version asked along any drive; GRIP=0.82 tells it another grip); his/swing.js (how slides begin).
+- Slides begin swinging: 40 degrees a second at 16 degrees out, at 0.98 of the coach's table speed. Practice starts them standing still at 0.5 to 0.9.
+- His slides are thrown on purpose, nose into the bend; no counter-steer to learn there (p-d1002-hiscatch-E).
+- Not run: tests/caught.rs, tests/record.rs, compiled only.

@@ -1,0 +1,5 @@
+// times.js <every rows> <tsv..>: s since the start and km/h as each drive passes these rows; the middle speed and the share with the nose over 12 degrees up to row 3085
+const fs=require('fs'),e=+process.argv[2];
+for(const f of process.argv.slice(3)){const L=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L[0],i=k=>h.indexOf(k);let go=false,n=e,o=[],u=[],top=0;
+for(const l of L.slice(1)){const x=l.map(Number),r=x[i('row')],v=x[i('v')]*3.6;if(r<200)go=true;if(!go)continue;top=Math.max(top,v);if(r<3085)u.push([v,Math.abs(x[i('nose')]*57.3)]);if(r>=n&&r<n+100){o.push(n+' '+x[i('t')].toFixed(2)+' s '+v.toFixed(0));n+=e}}
+console.log('== '+f.split('/').pop()+'\ntop '+top.toFixed(0)+' km/h, mean to row 3085 '+(u.reduce((a,x)=>a+x[0],0)/u.length).toFixed(0)+', nose over 12 for '+(u.filter(x=>x[1]>12).length/u.length*100).toFixed(0)+' %\n'+o.join('\n'))}

@@ -1,0 +1,60 @@
+=== thunder_1
+S_hard-1 over 3145 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.082 (signed +0.023)
+  where it steers right: -0.335, the mirrored one -0.356 (1455 moments); left: 0.223, 0.186 (790)
+row 2940 255 km/h | game: widest nose 179 | practice lost 60/64, widest nose: middle 90, 1 in 10 over 90
+row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 88, 1 in 10 over 90
+=== thunder_2
+S_hard-2 over 3110 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.083 (signed +0.001)
+  where it steers right: -0.337, the mirrored one -0.316 (1530 moments); left: 0.251, 0.205 (702)
+row 2940 252 km/h | game: widest nose 179 | practice lost 55/64, widest nose: middle 90, 1 in 10 over 90
+row 3000 302 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+row 3040 332 km/h | game: widest nose 179 | practice lost 63/64, widest nose: middle 89, 1 in 10 over 90
+row 3070 353 km/h | game: widest nose 179 | practice lost 37/64, widest nose: middle 51, 1 in 10 over 72
+=== centri
+S_hard-1 over 7092 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.092 (signed -0.012)
+  where it steers right: -0.346, the mirrored one -0.298 (2571 moments); left: 0.243, 0.203 (1291)
+row 9560 259 km/h | game: widest nose 29 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 25
+row 9620 221 km/h | game: widest nose 29 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+row 9700 210 km/h | game: widest nose 132 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 28
+row 9830 294 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+=== sakura
+S_hard-1 over 681 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.100 (signed -0.059)
+  where it steers right: -0.342, the mirrored one -0.407 (111 moments); left: 0.570, 0.702 (118)
+row 400 433 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 32
+row 480 406 km/h | game: widest nose 83 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 35
+row 540 358 km/h | game: widest nose 151 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 39
+row 580 323 km/h | game: widest nose 155 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+=== crest
+S_hard-1 over 8869 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.116 (signed -0.076)
+  where it steers right: -0.286, the mirrored one -0.244 (1754 moments); left: 0.198, 0.317 (1639)
+row 760 343 km/h | game: widest nose 3 | practice lost 0/64, widest nose: middle 8, 1 in 10 over 8
+row 800 364 km/h | game: widest nose 3 | practice lost 0/64, widest nose: middle 7, 1 in 10 over 8
+row 820 372 km/h | game: widest nose 3 | practice lost 0/64, widest nose: middle 8, 1 in 10 over 8
+row 850 383 km/h | game: widest nose 3 | practice lost 0/64, widest nose: middle 7, 1 in 10 over 7
+=== w_centri
+W_hard-1 over 22449 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.087 (signed -0.026)
+  where it steers right: -0.321, the mirrored one -0.291 (6808 moments); left: 0.287, 0.321 (4173)
+row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+row 32290 530 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+=== w_eagle
+W_hard-1 over 344 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.084 (signed -0.049)
+  where it steers right: -0.371, the mirrored one -0.294 (105 moments); left: 0.603, 0.562 (134)
+row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 23
+row 180 291 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 38, 1 in 10 over 39
+row 220 282 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+=== w_thunder
+W_hard-1 over 2236 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.122 (signed -0.088)
+  where it steers right: -0.359, the mirrored one -0.244 (1118 moments); left: 0.177, 0.243 (513)
+row 2111 222 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 21
+row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+=== eag2
+S_hard-2 over 1713 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.127 (signed -0.093)
+  where it steers right: -0.381, the mirrored one -0.268 (538 moments); left: 0.309, 0.332 (332)
+row 1650 363 km/h | game: widest nose 112 | practice lost 0/64, widest nose: middle 40, 1 in 10 over 41
+row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 30
+row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 44, 1 in 10 over 44

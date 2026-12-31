@@ -1,0 +1,4 @@
+top       where the top is over 400: flat 79 %, 440 km/h; elsewhere flat 41 %, 254 km/h
+fast     row 9574 133.2 s from the first movement; where the top is over 400: flat 79 %, 430 km/h; elsewhere flat 38 %, 243 km/h
+amateur   where the top is over 400: flat 80 %, 419 km/h; elsewhere flat 45 %, 246 km/h
+easy     row 9574 175.8 s from the first movement; where the top is over 400: flat 28 %, 245 km/h; elsewhere flat 14 %, 182 km/h

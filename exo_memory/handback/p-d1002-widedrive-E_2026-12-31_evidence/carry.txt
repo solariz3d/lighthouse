@@ -1,0 +1,11 @@
+# E's carry (D1002, widedrive handed on, 2026-12-31 14:09)
+- Where it stands: no network has come round in the game. Farthest: W_hard-1, Centrifuge, row 32,300 of 36,300, takes off there at 520 km/h. Thunderhead: W_hard-1 and M_wildup-1 off the right at 2280 to 2300, out of the hop at 2180; others at 3089 to 3110. Eagleton: W_hard-1 lost in the first bend, row 250. Sakura: the crest at 3967 to 4000.
+- Open: W_hard-1 holds Eagleton 24 of 24 in practice and is lost in the game with presses that lose the practice car too. Start at d = 0 against the grid's 6.5 m, or the real car's first seconds: not looked at.
+- Next: harddrive (loop/packet_d1002_harddrive_2026-12-31.md), after Charlie's hard; it comes through the graph.
+- Build and drive a version: Z:/consonance/e-d1002/buildw.sh <what:version:track:pit> .. (all side by side, 12 s), drivew.sh (the row; change the names). Pit csv with Z/ for Z:/. Eagleton's: e-d1002/eagle/line. A new track: eagle.sh, 20 s.
+- Read a fall, from C:/consonance-scratch/e-l420-out: Z:/consonance/e-d1002/target/release/foretold.exe <roads> <no.> <tsv> 0.3 <from s> <to s>; beside.exe <roads> <no.> <tsv> <from> <to>. Roads: Z:/consonance/e-d1002/roads5.txt (0 Thunderhead, 1 Centrifuge, 2 Eagleton, 3 Sakura; practice's own road files). brakes.js: is a weak brake its habit or its fall.
+- Before "all falls share X": ask how often X was there and nothing happened. Half a brake was, 12 of 22 times.
+- The page's edges: "to left" is metres to the left edge.
+- Between two drives acs.exe is gone for seconds, and waiting programs start then.
+- Never name the graph's file in a shell command: a hook refuses the whole command. Never search all of C:/consonance-scratch or Z:/consonance with wildcards.
+- Levels (real-driver-1, not the network): fast 133.6 s round, easy whole but its order ends 55 m short, top falls at 7347, amateur at 3320.

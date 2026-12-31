@@ -1,0 +1,24 @@
+// swing.js <folder of .tab>..: how the slides of the network's drives BEGIN: how fast the nose goes out as it passes 16 degrees, and at what share of the coach's table speed; and which were lost.
+// Practice starts have the nose standing still (0 deg/s) at 0.5 to 0.9 of the road's speed.
+const fs = require('fs'), deg = 57.2958, DT = 0.012;
+const q = (v, p) => { v = v.filter(Number.isFinite).sort((a, b) => a - b); return v.length ? v[Math.min(v.length - 1, Math.floor(p * v.length))] : NaN; }, f = (x, n = 0) => Number.isFinite(x) ? x.toFixed(n) : '-';
+const S = [];
+for (const D of process.argv.slice(2)) for (const n of fs.readdirSync(D)) {
+  const T = fs.readFileSync(D + '/' + n, 'utf8').trim().split('\n').map((l) => l.split('\t')), h = T.shift(), c = Object.fromEntries(h.map((k, i) => [k, i]));
+  const R = T.map((l) => ({ row: +l[c.row], v: +l[c.v], n: +l[c.nose] * deg, foot: l[c.gas] - l[c.brake], stick: +l[c.stick], air: +l[c.air], w: +l[c.weight], asked: +l[c.asked], need: +l[c.need] }));
+  for (let i = 0; i < R.length; i++) R[i].rate = (R[Math.min(R.length - 1, i + 3)].n - R[Math.max(0, i - 3)].n) / (DT * 6);
+  let i = 410; // 5 s
+  while (i < R.length) {
+    if (Math.abs(R[i].n) < 16 || R[i].v < 30) { i++; continue; }
+    const a = i; let home = 0, pk = 0; while (i < R.length && home < 21) { const m = Math.abs(R[i].n); pk = Math.max(pk, m); if (m >= 90) break; home = m < 8 ? home + 1 : 0; i++; }
+    const lost = home < 21, z = R[a], d = Math.sign(z.n), s = R.slice(a, i); S.push({ n, z, pk, lost, swing: z.rate * d, most: Math.max(...s.slice(0, 40).map((y) => y.rate * Math.sign(y.n))), pace: z.v / z.asked, struck: s.some((y) => y.air || y.w < 0.2) });
+    if (pk >= 90) break; // turned round: the drive is over
+  }
+}
+const row = (t, V) => console.log(`${t} | ${V.length} | ${f(q(V.map((s) => s.swing), 0.5))} [${f(q(V.map((s) => s.swing), 0.1))} ${f(q(V.map((s) => s.swing), 0.9))}] | ${f(q(V.map((s) => s.pace), 0.5), 2)} [${f(q(V.map((s) => s.pace), 0.1), 2)} ${f(q(V.map((s) => s.pace), 0.9), 2)}] | ${V.filter((s) => s.lost).length} | ${V.filter((s) => s.lost && s.struck).length}`);
+console.log('slides | how many | swing out at 16 degrees, deg/s: mid [1 in 10, 9 in 10] | speed against the table | lost | of them with a flight in it');
+row('all', S); row('peak under 24', S.filter((s) => s.pk < 24)); row('peak 24-35', S.filter((s) => s.pk >= 24 && s.pk < 35)); row('peak over 35', S.filter((s) => s.pk >= 35)); row('came home', S.filter((s) => !s.lost)); row('lost', S.filter((s) => s.lost));
+console.log('by swing:'); for (const [a, b] of [[-1e9, 20], [20, 50], [50, 90], [90, 1e9]]) row(`${a < -1e8 ? 'under' : a + ' to'} ${b > 1e8 ? 'more' : b} deg/s`, S.filter((s) => s.swing >= a && s.swing < b));
+console.log('by pace:'); for (const [a, b] of [[0, 0.9], [0.9, 1.0], [1.0, 1.1], [1.1, 9]]) row(`${a} to ${b}`, S.filter((s) => s.pace >= a && s.pace < b));
+console.log('by foot as it began:'); row('brake', S.filter((s) => s.z.foot < -0.1)); row('between', S.filter((s) => Math.abs(s.z.foot) <= 0.1)); row('gas', S.filter((s) => s.z.foot > 0.1));
+console.log('\nlost ones: drive row km/h swing pace foot stick(+ to the catch) peak'); for (const s of S.filter((x) => x.lost)) console.log(s.n.replace('.tab', ''), f(s.z.row), f(s.z.v * 3.6), f(s.swing), f(s.pace, 2), f(s.z.foot, 2), f(-Math.sign(s.z.n) * s.z.stick, 2), f(s.pk), s.struck ? 'flight' : '');

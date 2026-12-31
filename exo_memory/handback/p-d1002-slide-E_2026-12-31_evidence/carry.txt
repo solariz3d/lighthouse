@@ -1,0 +1,7 @@
+# E's carry (D1002 slide handed on, 2026-12-31 10:11)
+- **Where it stands:** driver `e-d1002` e376ecf: `slides` (practice beside the game by nose angle, nine drives, 6 s) and a `foretold` that starts turning. Records `e-d1002-rec`. Next for me: `beside` by nose angle while the lesson runs, then the drives (packet_d1002_drive).
+- **Answer:** believe the practice car off the brake to 24 degrees, on the brake to 8 (8 to 24 for a quarter second); beyond, its nose comes home too easily and it pushes across too much. Over 35: nothing, too few slides.
+- **Run it:** `bash Z:/consonance/e-d1002/slides.sh [--all]`; new drives go into `nine.txt` beside it. Build: `CARGO_TARGET_DIR=Z:/consonance/e-d1002/target`, cargo in `~/.cargo/bin`.
+- **Half of the first miss was the reader's:** stick in the middle, no turning, weak engine at the start. Before a model is blamed, look at how it is put down.
+- **A change that mends the angle can worsen the metres** (lag 0.1): judge both columns.
+- **Still true from L420:** one drive says little, the same files gave the jump and a fall at 2812; weights to T3, R5, P5 are fed grip 1.

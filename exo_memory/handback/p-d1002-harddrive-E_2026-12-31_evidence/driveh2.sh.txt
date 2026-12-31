@@ -1,0 +1,10 @@
+#!/bin/bash
+# driveh2.sh: S_hard-2 on Thunderhead, once more if it comes round
+E=Z:/consonance/e-d1002; C=Z:/consonance/b-d1002/car
+one() { local r=$1 n=e_d902_$2 ; [ $(date +%H%M) -le 2145 ] || { echo "too late: $n"; exit 1; }
+ [ -e $E/STOPQ ] && { echo "STOPQ is there"; exit 1; }; bash $E/may_start.sh || exit 1
+ echo "=== $n starts $(date +%T)"; ROAD=$r bash $E/drive_t4.sh $n > $E/run_$2.txt 2>&1; echo "=== $n ended $(date +%T)"
+ J=$C/$n/runs/C-1-$n/done.json; grep -q '"his_folders_same": *true' $J || { echo "STOP: his folders not said to be the same"; exit 1; }
+ grep -h "end reason" $E/drives/$n.out | tail -1 | cut -c1-240; grep -q 'reason=end_at' $J; }
+one 0 hard2 && one 0 hard2b
+echo "ROW DONE $(date +%T)"

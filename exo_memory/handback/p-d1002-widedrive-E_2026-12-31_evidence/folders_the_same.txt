@@ -1,0 +1,13 @@
+ok  nothing stands in the way; 24.7 GB free. Still to look at by eye: a no of his on the board, and Charlie's runs down to 3 GB
+=== e_d902_widecen starts 13:59:44
+=== e_d902_widecen ended 14:05:23
+2026-12-31T20:05:16.343Z C-1-e_d902_widecen: {"0":0,"1":0} end reason=in_the_air; freezes 23; his folders the same; 330 s
+ok  nothing stands in the way; 46.2 GB free. Still to look at by eye: a no of his on the board, and Charlie's runs down to 3 GB
+=== e_d902_wideeag starts 14:05:24
+=== e_d902_wideeag ended 14:06:25
+2026-12-31T20:06:23.832Z C-1-e_d902_wideeag: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 58 s
+ok  nothing stands in the way; 36.2 GB free. Still to look at by eye: a no of his on the board, and Charlie's runs down to 3 GB
+=== e_d902_wide starts 14:06:26
+=== e_d902_wide ended 14:07:50
+2026-12-31T20:07:48.380Z C-1-e_d902_wide: {"0":0,"1":0} end reason=in_the_air; freezes 2; his folders the same; 80 s
+ROW DONE 14:07:50

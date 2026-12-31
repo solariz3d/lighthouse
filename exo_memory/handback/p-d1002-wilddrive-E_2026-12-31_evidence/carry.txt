@@ -1,0 +1,9 @@
+# E's carry (D1002, WILD driven, drive3 next, 2026-12-31 13:17)
+- Where it stands: N_wild-3 is quicker (Thunderhead row 3000 in 38.7 s for 40.5) and lost where N_plain-1 was: spin at 3089, Centrifuge off the left at 1605. Page p-d1002-wilddrive-E.
+- Next: drive3, packet_d1002_drive3. Version H_foot-at277499 (Charlie's p-d1002-mended-C). Its cars are BUILT, right weights: e_d902_hfoot, hfoot2, hfoot3. Post GAME OPEN, may_start.sh, ROAD=0 drive_t.sh e_d902_hfoot in the background, GAME CLOSED. One drive; two more only past row 5563 or a whole lap. Page p-d1002-drive3-E. Ask Alpha and Bravo for no builds or disk searches meanwhile.
+- Practice lets it off: no flight, no blows, nose comes home too easily at row 3089: no number of practice speaks about that place.
+- Build: weights of the old page only with TREE=C:/consonance-scratch/e-d1002-gears (61eb889) and NET= Charlie's net.lua; Bravo's own tree has one more input now. PIT= for Sakura and Centrifuge: Z:/consonance/e-d1001/pack/p3/laptop-car-3/built/s62s and c82s, folder line. Name: e_d902_<what>; a refused build leaves its folder, take a new name.
+- Drive: ROAD=0|1|2 drive_t.sh <car> (Thunderhead, Sakura, Centrifuge); drive.sh reads with Bravo's tree, which has moved on: do not use it for the old page.
+- Read, in Z:/consonance/e-d1002: times.js (time and speed by row), at_row.js, way.js (how the road presses on the car's own way), two_ways.js (beside the older driver's raw recordings); target/release/beside.exe and foretold.exe with roads.txt 0|1|2 from C:/consonance-scratch/e-l420-out.
+- The page's units: press, weight, light 10 g; need, push 15 g; left 12 m; way 0.3 rad; all times 4049/3.
+- Never search all of C:/consonance-scratch with wildcards: over two minutes. Name the folder.

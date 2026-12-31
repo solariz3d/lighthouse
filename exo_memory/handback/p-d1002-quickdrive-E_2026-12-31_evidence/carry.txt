@@ -1,0 +1,9 @@
+# E's carry (D1002, quickdrive and leveldrive handed on, 2026-12-31 13:55)
+- Where it stands: no network has come round in the game. Farthest: M_wildup-1, Centrifuge, row 26,190 of 36,300, late brake at 25,983. Thunderhead: M_wildup-1 off the right at 2300; N_plain-1, N_wild-3 spin at 3089; H_foot left edge 3110. Sakura: the crest at 3967 to 4000 throws every one that gets there; practice has no flight.
+- Levels (real-driver-1, not the network): fast 133.6 s round, easy whole but its order ends 55 m short, top falls at 7347 (it always was within 0.3 m of it), amateur falls at 3320.
+- Next: harddrive is in loop/ (packet_d1002_harddrive_2026-12-31.md); it comes through the graph.
+- Build and drive a version on several tracks: Z:/consonance/e-d1002/buildq.sh (cars, weights compared) and driveq.sh (the row, repeats only a whole lap, ends at the first thing not right). Change the names in both. Old page: TREE=C:/consonance-scratch/e-d1002-gears.
+- Levels: Z:/consonance/e-d1002/levels: one.sh <order>, all.sh, drawgame.js then `py -3.14 drawgame.py game` (one picture from the game's records), falls.js (row by row).
+- Read a fall: target/release/foretold.exe and beside.exe from C:/consonance-scratch/e-l420-out with roads.txt 0|1|2 and from-to seconds; at_row.js, times.js, endings.js, old_time.js in Z:/consonance/e-d1002. "to left" is metres to the left edge.
+- Two cars on two lines cannot start: place286.js and the start gate; order A-6-two lies ready for when they can.
+- Never search all of C:/consonance-scratch with wildcards: over two minutes. Name the folder.

@@ -1,0 +1,11 @@
+#!/bin/bash
+# drive.sh <car name>: one drive, his folders compared, then read. drive.sh <car name> read: only the reading
+N=$1; C=Z:/consonance/b-d1002; D=$C/car/$N; T=C:/consonance-scratch/b-l420/driver/brain/seat; O=Z:/consonance/e-d1002/drives; R=$D/runs/C-1-$N
+if [ "$2" != read ]; then bash $D/go.sh > $O/$N.out 2>&1; echo "drive ended $(date +%T), exit $?"; fi
+grep -iE "SAME|DIFFER|NOT STARTED|REFUSED|Steam|end reason" $O/$N.out | cut -c1-260 | tail -8
+[ -d "$R" ] || { echo "NO RUN FOLDER"; tail -5 $O/$N.out | cut -c1-300; exit 1; }
+node $T/seat_look.js $R 4 > $O/$N.look 2>&1 & node $T/seat_read.js $R $O/$N.tsv > $O/$N.tsvlog 2>&1 & wait
+tr -d '\n ' < $R/done.json | grep -oE '"freezes":\[.{0,120}|"laps":[0-9]+|"lap_info":\[.{0,120}' | head -4
+grep -viE steam $O/$N.look | cut -c1-200
+( cd C:/consonance-scratch/e-l420-out; Z:/consonance/e-d1002/target/release/beside.exe --slides roads.txt 0 $O/$N.tsv; node struck.js $N=$O/$N.tsv ) 2>&1 | cut -c1-220
+tasklist | grep -iE '^(acs|AssettoCorsa|content|acmanager)' || echo "game closed"

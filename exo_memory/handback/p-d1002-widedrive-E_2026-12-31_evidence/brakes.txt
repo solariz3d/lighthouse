@@ -1,0 +1,5 @@
+whole_thu.beside: 217 rows, 3 stretches of whole brake by the coach; before the last: net's foot middle -0.20, km/h over the table at the end middle 28, most 28; as weak a foot as the last or weaker and came through: 0 of 2; as much over or more: 1
+   last: from row 2184, 0.5 s, foot 0.45, over 17
+whole_cen.beside: 2465 rows, 23 stretches of whole brake by the coach; before the last: net's foot middle -0.44, km/h over the table at the end middle 7, most 25; as weak a foot as the last or weaker and came through: 12 of 22; as much over or more: 5
+   last: from row 32225, 0.4 s, foot -0.54, over 18
+Z:/consonance/e-d1002/whole_eag.beside no stretch [33m4[39m

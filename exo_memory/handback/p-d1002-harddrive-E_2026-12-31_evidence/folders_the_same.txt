@@ -1,0 +1,9 @@
+2026-12-31T21:05:58.454Z C-1-e_d902_hard: {"0":0,"1":0} end reason=in_the_air; freezes 1; his folders the same; 86 s
+2026-12-31T21:08:17.167Z C-1-e_d902_hardcen: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 135 s
+2026-12-31T21:09:22.465Z C-1-e_d902_hardsak: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 60 s
+2026-12-31T21:12:00.674Z C-1-e_d902_hardeag: {"0":0,"1":1} end reason=end_at; freezes 0; his folders the same; 155 s
+lap=1;ms=108763
+2026-12-31T21:16:25.704Z C-1-e_d902_hardeagb: {"0":0,"1":1} end reason=end_at; freezes 0; his folders the same; 155 s
+lap=1;ms=109190
+2026-12-31T21:13:31.225Z C-1-e_d902_hard2: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 84 s
+2026-12-31T21:17:38.139Z C-1-e_d902_hard2eag: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 69 s

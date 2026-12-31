@@ -1,0 +1,7 @@
+# E's carry (L D1002, the second drives handed on, 2026-12-31 12:4x)
+- Where it stands: N_plain-1 through Thunderhead's first bend twice, both times spun at row 3089, 355 km/h. Page p-d1002-drive2-E. Driver e-d1002 582c706, records e-d1002-rec.
+- Next, by the graph: `shiftdrive` (N_plain-1 with Bravo's gears, one drive, after Bravo hands on; build by Bravo's page p-d1002-shift-B, weights a5b43d7d), then `drive3` (Charlie's version from Alpha's mended car). The chair is splitting a wider map: loop/map_the_driver_until_2230_2026-12-31.md.
+- Cause of the spin: the practice car brings the nose home too easily at 345 to 373 km/h with the override on; there it loses nobody (0 of 64), so practice never teaches it. The change to fourth falls in the same stretch, but the nose is 10 degrees out before it.
+- Ready a version: bash Z:/consonance/e-d1002/ready.sh <version folder> [short name] (both numbers, three cars, 8 s; it knows only the old gears: look at Bravo's page first); then Z:/consonance/e-d1002/drive.sh <car>, 100 s, GAME OPEN and GAME CLOSED on the board.
+- Read a place: node at_row.js <from> <to> <every rows> <tsv..>; foretold.exe with a-d1002/roads_all_tyres.txt for the practice car given the drive's presses.
+- Two drives of the same files agreed to 3 rows here; last night the same files gave a jump and a fall. A third only if two differ.

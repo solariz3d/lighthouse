@@ -1,0 +1,12 @@
+#!/bin/bash
+# buildq.sh: the cars of quickdrive, four at a time; starts nothing. Every car's weights compared with the version's byte for byte
+B=Z:/consonance/b-d1002; V=Z:/consonance/c-d1002/versions2; P=Z:/consonance/e-d1001/pack/p3/laptop-car-3/built; E=Z:/consonance/e-d1002
+export TREE=C:/consonance-scratch/e-d1002-gears NET=C:/consonance-scratch/c-l420/driver/brain/net/net.lua ROADS=$B/roads
+tasklist | grep -qi '^acs.exe' && { echo "the game is open: no build"; exit 1; }
+one() { bash $B/brain_car.sh $V/$1/weights.txt e_d902_$2 $3 > $E/build_e_d902_$2.txt 2>&1; }
+W=M_wildup-1; H=H_foot-at277499; SP=$P/s62s/line/t180_pit_sakura_speedway.csv; CP=$P/c82s/line/t180_pit_centrifuge.csv
+one $W wup & one $W wupb & PIT=$SP one $W wupsak sakura_speedway & PIT=$CP one $W wupcen centrifuge & wait
+PIT=$SP one $W wupsakb sakura_speedway & PIT=$CP one $W wupcenb centrifuge & PIT=$SP one $H hfsak sakura_speedway & PIT=$SP one $H hfsakb sakura_speedway & wait
+S='' ; bad=0
+for x in wup:$W wupb:$W wupsak:$W wupsakb:$W wupcen:$W wupcenb:$W hfsak:$H hfsakb:$H; do n=${x%%:*}; w=${x#*:}
+ grep -q "^ready:" $E/build_e_d902_$n.txt && [ -n "$(find $B/car/e_d902_$n/car/cars -type f -size +500k -exec cmp -s {} $V/$w/weights.txt \; -print | head -1)" ] && echo "ok $n $w" || { echo "BAD $n"; tail -3 $E/build_e_d902_$n.txt; bad=1; }; done; exit $bad

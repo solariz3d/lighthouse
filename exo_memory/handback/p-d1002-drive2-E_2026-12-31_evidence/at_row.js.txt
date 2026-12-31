@@ -1,0 +1,5 @@
+// node at_row.js <from> <to> <every rows> <tsv..>: each drive through these rows side by side: km/h, d, nose, stick given, foot given, override, load least spring most
+const fs=require('fs');const [a,b,e,...F]=process.argv.slice(2);const D=180/Math.PI,P=4049/3;
+for(const f of F){const L=fs.readFileSync(f,'utf8').trim().split('\n'),h=L[0].split('\t'),ix=n=>h.indexOf(n);const s=L.slice(1).map(l=>l.split('\t').map(Number));
+let out=[],next=+a;for(const x of s){const r=x[ix('row')];if(r>=next&&r<=+b){out.push([r.toFixed(0),(x[ix('v')]*3.6).toFixed(0),(x[ix('left')]/P*12).toFixed(1),(x[ix('nose')]*D).toFixed(0),x[ix('p_stick')].toFixed(2),(x[ix('p_gas')]-x[ix('p_brake')]).toFixed(2),x[ix('p_burner')]>0?'B':'-',(x[ix('need_here')]/P*15).toFixed(1),(x[ix('weight')]/P*10).toFixed(1),Math.max(...[0,1,2,3].map(k=>x[ix('spring'+k)])).toFixed(3),x[ix('gear')],x[ix('phase')]].join('\t'));next=Math.max(next,r)+ +e}}
+console.log('== '+f.split('/').pop()+'\nrow\tkm/h\tleft\tnose\tstick\tfoot\tburn\tneed*\tweight*\tspring\tgear\tphase\n'+(out.join('\n')||'did not get there'))}

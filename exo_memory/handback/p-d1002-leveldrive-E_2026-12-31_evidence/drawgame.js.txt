@@ -1,0 +1,16 @@
+// node drawgame.js <name=run folder> ...: the game's own records put into Alpha's ways.json shape, every car measured from the top's line -> game/ways.json
+const fs=require('fs'),D='C:/consonance-scratch/e-l420/driver/real/',{ofRun,seconds}=require(D+'lap_numbers.js'),{road}=require(D+'hands_laps.js');
+const E='Z:/consonance/a-d1002/levels/echo',L=E+'/top/line/',id='thunderhead_raceway__no_dogbowls',R=road(L+`t180_profile_${id}.csv`,L+`t180_up_${id}.csv`),J=JSON.parse(fs.readFileSync(E+'/ways.json')),N=J.top.length;
+if(R.n!==N)throw new Error(`rows ${R.n} and ${N}`);
+const O=__dirname+'/game';fs.mkdirSync(O,{recursive:true});const cars=[];
+for(const a of process.argv.slice(2)){const [label,run]=a.split('='),S=ofRun(run,R,0),d=new Array(N).fill(null),v=new Array(N).fill(null),t=new Array(N).fill(null);
+ // the first lap only: from the grid, behind the line, to the line again
+ const base=S[0].row>N/2?1:0;let far=0,prev=null;
+ for(const s of S){const r=s.row-base*N;if(r<0)continue;if(r>=N)break;const k=Math.floor(r);if(prev!==null&&k<prev-30)continue;for(let j=prev===null?k:prev+1;j<=k;j++){d[j]=s.off;v[j]=s.v*3.6<600?s.v*3.6:null;t[j]=s.t}prev=Math.max(prev??0,k);far=prev}
+ const move=S.find(s=>s.v>1),end=S.find(s=>s.row>=(base+1)*N);
+ cars.push({n:label,label,lap:end?end.t-move.t:null,far,d,v,t});
+ console.log(label,'begins row',S[0].row.toFixed(0),'of',N,'; stands until',move.t.toFixed(2),'; round',end?(end.t-move.t).toFixed(2)+' s from the first movement':'NO, far as row '+far,'; ends row',(S[S.length-1].row-base*N).toFixed(0));
+ const A=J.cars.find(c=>c.label===label);if(A){const g=[];for(let k=200;k<far;k++)if(!J.air[k]&&d[k]!==null&&A.d[k]!==null)g.push(d[k]-A.d[k]);const q=g.map(Math.abs).sort((a,b)=>a-b);console.log('  beside its own trial: middle',q[q.length>>1].toFixed(2),'m, 9 in 10 under',q[Math.floor(q.length*.9)].toFixed(2),'; most speed',Math.max(...v.filter(x=>x)).toFixed(0),'km/h; at the lip',v[5320]&&v[5320].toFixed(0))}
+}
+fs.writeFileSync(O+'/ways.json',JSON.stringify({...J,cars}));
+const g=k=>!J.air[k];for(let a=0;a<cars.length;a++)for(let b=a+1;b<cars.length;b++){const x=[];for(let k=200;k<N;k++)if(g(k)&&cars[a].d[k]!==null&&cars[b].d[k]!==null)x.push(Math.abs(cars[a].d[k]-cars[b].d[k]));x.sort((p,q)=>p-q);const of=m=>(100*x.filter(y=>y>m).length/x.length).toFixed(0);console.log(`${cars[a].label} / ${cars[b].label}: apart ${x[x.length>>1].toFixed(1)} m in the middle, 9 in 10 under ${x[Math.floor(x.length*.9)].toFixed(1)}; over 1 m ${of(1)} %, over 2 m ${of(2)} % of the way`)}

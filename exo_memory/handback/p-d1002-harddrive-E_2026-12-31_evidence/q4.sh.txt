@@ -1,0 +1,10 @@
+#!/bin/bash
+# q4.sh: the same places in Bravo's car with the breaking rear axle (q_4), 64 cars each; his program, the drive's own memory
+[ -f /c/Consonance/data/heavy-run.hold ] && exit 1; tasklist | grep -qi '^acs.exe' && { echo "the game is open"; exit 1; }
+cd Z:/consonance/b-d1002/spin; P=C:/consonance-scratch/c-l420/driver/brain/page/page.txt; E=Z:/consonance/e-d1002; R=Z:/consonance/c-d1002/g3/spin_roads.txt
+ix(){ echo $(( $(grep -vE "^(figures|#)" $R | grep -n "^$1|" | head -1 | cut -d: -f1) - 1 )); }
+one(){ local n=$1 v=$2 t=$(ix $3) d=$4; shift 4; target/release/examples/lost.exe $R $P Z:/consonance/c-d1002/versions2/$v $t $E/drives/$d.tsv 3 "$@" > $E/q4_$n.txt 2>&1; }
+T=thunderhead_raceway__no_dogbowls
+one thunder_1 S_hard-1 $T e_d902_hard 2940 3000 3040 3070 & one thunder_2 S_hard-2 $T e_d902_hard2 2940 3000 3040 3070 & one centri S_hard-1 centrifuge e_d902_hardcen 9560 9620 9700 9780 9830 & one sakura S_hard-1 sakura_speedway e_d902_hardsak 400 480 540 580 & wait
+one crest S_hard-1 eagleton__eagleton e_d902_hardeag 760 800 820 850 & one w_centri W_hard-1 centrifuge e_d902_widecen 32100 32228 32290 & one w_eagle W_hard-1 eagleton__eagleton e_d902_wideeag 100 180 220 & one w_thunder W_hard-1 $T e_d902_wide 2111 2150 2200 & one eag2 S_hard-2 eagleton__eagleton e_d902_hard2eag 1650 1750 1830 & wait
+for f in thunder_1 thunder_2 centri sakura crest w_centri w_eagle w_thunder eag2; do echo "== $f"; grep -E "^row|rror|panic" $E/q4_$f.txt | cut -c1-170; done

@@ -1,0 +1,10 @@
+#!/bin/bash
+# may_start.sh: does anything stand in the way of a start right now. Only looks.
+r=0; no() { echo "NO  $1"; r=1; }
+P=$(tasklist); echo "$P" | grep -iE '^(acs|AssettoCorsa|Content Manager|acmanager)' && no "the game or its manager is open"
+echo "$P" | grep -qi '^steam.exe' || no "Steam is not running"
+[ -e /c/Consonance/data/heavy-run.hold ] && no "a hold stands"
+[ -e Z:/consonance/b-d1002/work/STOP ] && no "the STOP file lies there"
+F=$(node -p "(require('os').freemem()/2**30).toFixed(1)"); node -e "process.exit($F>=8?0:1)" || no "only $F GB free"
+[ $r = 0 ] && echo "ok  nothing stands in the way; $F GB free. Still to look at by eye: a no of his on the board, and Charlie's runs down to 3 GB"
+exit $r

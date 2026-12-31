@@ -1,0 +1,19 @@
+t	row	km/h	left_m	nose | after 0.25, 0.5, 1 s, practice minus game: m to the left, degrees of nose, km/h | from here in practice: the net's presses, the coach, coach's stick with the net's foot, net's stick with the coach's foot: s until lost (6: never)
+25.5	2053	211	8.1	-20 |  +0.1 +1 -1  +0.4 +0 -7  +0.8 +1 -8 | 2.1 6.0 6.0 2.2
+25.8	2071	220	6.9	-22 |  +0.2 -2 -1  +0.4 -3 -2  -0.5 +4 -0 | 1.9 6.0 6.0 1.9
+26.1	2089	224	6.6	-17 |  +0.2 -1 +0  +0.3 +3 +1  -0.1 +6 +3 | 1.4 6.0 6.0 6.0
+26.4	2107	224	7.1	-19 |  -0.1 +4 +2  -0.6 +7 +2  +1.5 +4 +5 | 1.1 6.0 6.0 6.0
+26.7	2126	221	7.3	-18 |  -0.5 +2 +0  -0.5 +2 +1  - | 6.0 6.0 6.0 6.0
+27.0	2143	213	6.0	-7 |  -0.4 +1 +0  +0.6 +0 +1  +3.4 -2 +11 | 6.0 6.0 6.0 6.0
+27.3	2161	202	3.9	3 |  +1.1 -0 -1  +0.8 +3 +9  +2.9 -2 +15 | 6.0 6.0 6.0 6.0
+27.6	2178	193	3.2	7 |  -1.0 +1 +8  +1.3 -3 +11  +1.5 +1 +16 | 6.0 6.0 6.0 6.0
+28.3	2210	169	10.8	12 |  +0.4 +2 +2  +0.9 +1 +3  +2.3 +1 +6 | 6.0 6.0 6.0 6.0
+28.6	2224	172	15.5	8 |  +0.2 +1 +1  +0.4 +1 +3  +3.6 -8 +11 | 6.0 6.0 6.0 6.0
+28.9	2237	177	18.1	8 |  +0.3 +2 +1  +1.3 -3 +6  +7.1 -4 +10 | 6.0 6.0 6.0 6.0
+29.2	2252	185	19.1	8 |  +0.7 -4 +5  +2.9 -10 +12  +8.5 +1 +16 | 6.0 6.0 6.0 6.0
+29.5	2267	191	19.3	16 |  +1.5 -5 +5  +3.7 -2 +9  - | 6.0 6.0 6.0 6.0
+2 places passed over: a flight, a struck floor or a freeze just before, or the practice car cannot be driven there
+zero, the game's metres to the left edge less the practice car's when put down: least -0.65, middle 0.46, most 1.32
+after 0.25 s, 13 places: middle and 9 in 10 apart: 0.39 1.04 m, 1.5 3.7 deg, 1.4 5.1 km/h; mean with its sign +0.20 m +0.2 deg +1.7 km/h
+after 0.5 s, 13 places: middle and 9 in 10 apart: 0.60 1.35 m, 2.7 3.2 deg, 3.0 9.1 km/h; mean with its sign +0.91 m -0.1 deg +3.9 km/h
+after 1 s, 11 places: middle and 9 in 10 apart: 2.33 7.08 m, 2.3 6.0 deg, 10.2 15.5 km/h; mean with its sign +2.82 m +0.0 deg +7.6 km/h

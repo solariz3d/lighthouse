@@ -1,0 +1,8 @@
+# E's carry (D1002, the drive with the new gears handed on, 2026-12-31 12:45)
+- Where it stands: N_plain-1 with Bravo's gears (b_d902_np1g) spun at Thunderhead's row 3089 again, third drive in the same place; the gears are right and are not the cause. Page p-d1002-shiftdrive-E. Driver e-d1002 582c706 (nothing changed there), records e-d1002-rec.
+- Next, by the graph: drive3, Charlie's version from Alpha's mended practice car. Look in loop/ for newer packets of D1002 (dials, quick, quickdrive, tracks came at 12:41) and at loop/map_the_driver_until_2230_2026-12-31.md: last drive over by 22:15.
+- Cause of the spin: the practice car brings the nose home too easily at 345 to 373 km/h with the override on; there it loses nobody (0 of 64).
+- Drive: post GAME OPEN; Z:/consonance/e-d1002/may_start.sh, then drive.sh <car> in the background, 110 s; then GAME CLOSED. Sound is the launcher's 1 %, not a mute. ready.sh builds with the OLD gears: use Bravo's brain_car.sh (his page p-d1002-shift-B).
+- Read: node Z:/consonance/b-d1002/shifts.js <tsv> (changes); node Z:/consonance/e-d1002/at_row.js <from> <to> <every> <tsv..>.
+- The runner's clock is some 12.5 s ahead of the drive's: place a freeze by x and z, not by time.
+- acs.exe exits with 3221225477 in every one of today's drives that was looked at (6 of 6): not a sign of this one.

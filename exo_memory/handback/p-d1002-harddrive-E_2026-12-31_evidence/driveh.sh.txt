@@ -1,0 +1,13 @@
+#!/bin/bash
+# driveh.sh: S_hard-1: Thunderhead, Centrifuge, Sakura, then Eagleton for its crest; the same files once more where a car came round. Ends at the first thing that is not right
+E=Z:/consonance/e-d1002; C=Z:/consonance/b-d1002/car
+one() { local r=$1 n=e_d902_$2 ; [ $(date +%H%M) -le 2145 ] || { echo "too late: $n"; exit 1; }
+ [ -e $E/STOPQ ] && { echo "STOPQ is there"; exit 1; }; bash $E/may_start.sh || exit 1
+ echo "=== $n starts $(date +%T)"; ROAD=$r bash $E/drive_t4.sh $n > $E/run_$2.txt 2>&1; echo "=== $n ended $(date +%T)"
+ J=$C/$n/runs/C-1-$n/done.json; grep -q '"his_folders_same": *true' $J || { echo "STOP: his folders not said to be the same"; exit 1; }
+ grep -h "end reason" $E/drives/$n.out | tail -1 | cut -c1-240; grep -q 'reason=end_at' $J; }
+one 0 hard && one 0 hardb
+one 2 hardcen && one 2 hardcenb
+one 1 hardsak && one 1 hardsakb
+one 3 hardeag
+echo "ROW DONE $(date +%T)"

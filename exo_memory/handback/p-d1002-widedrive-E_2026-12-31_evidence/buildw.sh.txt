@@ -1,0 +1,11 @@
+#!/bin/bash
+# buildw.sh <what:weights version:track:pit csv or -> ...: cars of one row, all side by side; starts nothing. Every car's weights compared with the version's byte for byte
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }
+B=Z:/consonance/b-d1002; V=Z:/consonance/c-d1002/versions2; E=Z:/consonance/e-d1002
+export TREE=C:/consonance-scratch/e-d1002-gears NET=C:/consonance-scratch/c-l420/driver/brain/net/net.lua ROADS=$B/roads
+tasklist | grep -qi '^acs.exe' && { echo "the game is open: no build"; exit 1; }
+one() { IFS=: read -r n w t p <<<"$1"; [ "$p" = - ] || export PIT="${p/\//:/}"; bash $B/brain_car.sh $V/$w/weights.txt e_d902_$n $t > $E/build_e_d902_$n.txt 2>&1; }
+for x in "$@"; do one "$x" & done; wait
+bad=0
+for x in "$@"; do IFS=: read -r n w t p <<<"$x"
+ grep -q "^ready:" $E/build_e_d902_$n.txt && [ -n "$(find $B/car/e_d902_$n/car/cars -type f -size +500k -exec cmp -s {} $V/$w/weights.txt \; -print | head -1)" ] && echo "ok $n $w $(node -p "const o=JSON.parse(require('fs').readFileSync('$B/car/e_d902_$n/queue/C-1-e_d902_$n/order.json','utf8'));o.track+' '+(o.layout||'')+' limit_s '+o.limit_s+' end row '+o.run_ini.END_ROW")" || { echo "BAD $n"; tail -4 $E/build_e_d902_$n.txt; bad=1; }; done; exit $bad

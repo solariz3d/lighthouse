@@ -1,0 +1,7 @@
+# folders and ends, each drive
+2026-12-31T19:33:27.120Z A-1-top: {"0":0,"1":0} end reason=in_the_air; freezes 6; his folders the same; 171 s
+2026-12-31T19:35:00.130Z A-3-amateur: {"0":0,"1":0} end reason=in_the_air; freezes 5; his folders the same; 91 s
+2026-12-31T19:38:04.728Z A-2-fast: {"0":0,"1":1} end reason=end_at; freezes 4; his folders the same; 183 s
+2026-12-31T19:41:48.225Z A-4-easy: {"0":0,"1":0} end reason=end_at; freezes 0; his folders the same; 222 s
+2026-12-31T19:51:52.733Z A-6-two: REFUSED REFUSED run (the spawn gate): no fast_lane.ai (the AI line) (G:\SteamLibrary\steamapps\common\assettocorsa\content\tracks\thunderhead_raceway\no_dogbowls\ai\fast_lane.ai) end undefined; freezes -; his folders the same; 8 s
+2026-12-31T19:51:14.397Z A-5-two: REFUSED REFUSED place: the car already has data/t180_profile_thunderhead_raceway__no_dogbowls.csv, and it differs from the scratch profile end undefined; freezes -; his folders the same; 23 s

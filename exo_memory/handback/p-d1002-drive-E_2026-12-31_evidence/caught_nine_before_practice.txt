@@ -1,0 +1,77 @@
+A slide: the nose from 16 degrees out until it is under 8 for a quarter second. Steer: middle over its time past 16 degrees, + against the slide; the coach is itself lost in many slides, so it is a yardstick, not the right answer.
+
+drive	s	row	km/h	peak, degrees	lasts s	foot as it began	steer: net	coach	short by	end	in it
+b_d420_l1end	7.1	274	222	29	1.4	-0.46	-0.15	+0.07	+0.22	Caught	-
+b_d420_l1end	33.4	2431	313	31	1.3	+0.75	-0.10	+0.03	+0.13	Caught	-
+b_d420_l1end	35.1	2575	352	40	1.5	+1.00	-0.03	+0.24	+0.26	Lost	Struck
+b_d420_l0end	6.5	231	253	56	1.9	-0.53	+0.27	+0.90	+0.62	Caught	-
+b_d420_l0end	24.3	1886	322	27	0.9	-0.12	-0.33	-0.32	+0.00	Caught	-
+b_d420_l0end	35.8	2642	382	24	1.2	+1.00	+0.14	+0.27	+0.13	Caught	-
+b_d420_l0end	41.7	3129	359	27	1.1	-1.00	+0.25	+0.48	+0.23	Caught	-
+b_d420_l0end	54.3	3897	322	28	0.9	+1.00	-0.06	+0.27	+0.33	Caught	-
+b_d420_l0end	58.7	4387	426	36	1.8	-1.00	-0.47	-0.48	-0.01	Lost	Struck
+e_d420_t3g1	26.4	2035	198	25	2.3	+0.78	+0.06	+0.30	+0.24	Caught	-
+e_d420_t3g1	33.6	2461	310	30	1.0	-0.01	-0.11	-0.01	+0.10	Caught	-
+e_d420_t3g1	36.1	2697	402	31	4.0	-0.06	-0.17	-0.07	+0.09	NotTold	Struck
+e_d420_t3g1	41.4	3120	367	32	1.2	-1.00	+0.46	+0.69	+0.24	Caught	-
+e_d420_t3g1	56.5	4121	448	24	0.7	+0.16	-0.24	-0.09	+0.15	NotTold	Struck
+e_d420_t3g1	58.3	4312	344	91	0.2	+1.00	+0.15	+0.92	+0.77	Lost	Struck
+e_d420_l0grid	22.6	1885	321	28	0.9	-0.16	-0.34	-0.32	+0.02	Caught	-
+e_d420_l0grid	34.2	2640	381	28	1.5	+1.00	+0.21	+0.41	+0.21	Caught	-
+e_d420_l0grid	52.7	3896	321	29	0.9	+1.00	-0.06	+0.29	+0.34	Caught	-
+e_d420_l0grid	55.0	4132	424	24	0.8	+0.08	-0.31	-0.01	+0.30	NotTold	Struck
+e_d420_l0grid	57.1	4385	428	36	3.4	-1.00	-0.35	-0.36	-0.01	Caught	-
+e_d420_l0grid	60.8	4744	259	91	0.9	-1.00	+0.32	+0.72	+0.40	Lost	-
+e_d420_t3grid	5.4	260	228	25	1.5	-0.02	-0.05	+0.11	+0.15	Caught	-
+e_d420_t3grid	24.8	2033	197	24	2.4	+0.76	-0.00	+0.23	+0.23	Caught	-
+e_d420_t3grid	32.1	2460	309	28	1.1	+0.02	-0.15	-0.09	+0.07	Caught	-
+e_d420_t3grid	34.6	2697	403	29	4.0	-0.11	-0.14	-0.05	+0.09	NotTold	Struck
+e_d420_t3grid	39.9	3120	368	30	1.1	-1.00	+0.42	+0.61	+0.19	Caught	-
+e_d420_t3grid	54.9	4122	448	24	0.7	+0.16	-0.23	-0.08	+0.16	NotTold	Struck
+e_d420_t3grid	57.2	4384	424	29	3.0	-0.55	-0.28	-0.22	+0.06	Caught	-
+e_d420_t3grid	61.0	4748	249	27	1.1	-1.00	+0.28	+0.51	+0.23	Caught	-
+e_d420_t3grid2	5.4	260	227	25	1.5	+0.00	-0.04	+0.11	+0.15	Caught	-
+e_d420_t3grid2	32.1	2461	310	29	1.0	+0.00	-0.13	-0.04	+0.08	Caught	-
+e_d420_t3grid2	34.6	2698	402	39	1.4	-0.20	+0.38	+0.56	+0.17	Lost	-
+e_d420_l0grid2	22.6	1886	321	28	0.9	-0.13	-0.33	-0.32	+0.01	Caught	-
+e_d420_l0grid2	34.2	2639	381	28	1.2	+1.00	+0.20	+0.39	+0.20	Caught	-
+e_d420_l0grid2	52.7	3896	321	29	0.9	+1.00	-0.06	+0.29	+0.34	Caught	-
+e_d420_l0grid2	54.9	4132	424	24	0.8	+0.07	-0.31	-0.01	+0.30	NotTold	Struck
+e_d420_l0grid2	57.1	4387	426	37	2.6	-1.00	-0.41	-0.38	+0.03	Lost	Flight
+e_d420_t3grid3	5.4	260	227	25	1.5	+0.00	-0.05	+0.11	+0.15	Caught	-
+e_d420_t3grid3	32.1	2461	309	29	1.0	+0.01	-0.14	-0.06	+0.08	Caught	-
+e_d420_t3grid3	34.6	2698	402	32	4.0	-0.14	-0.15	-0.06	+0.09	Caught	-
+e_d420_t3grid3	39.9	3119	368	30	1.1	-1.00	+0.40	+0.56	+0.17	Caught	-
+e_d420_t3grid3	54.9	4122	447	24	0.7	+0.16	-0.23	-0.08	+0.16	NotTold	Struck
+e_d420_t3grid3	56.6	4314	384	29	0.5	+1.00	+0.15	+0.47	+0.32	Lost	Struck
+e_d420_p53grid	40.7	3085	353	90	0.6	+1.00	+0.34	+0.64	+0.30	Lost	-
+(caught ones that stayed under 24 degrees are only counted)
+
+drive	peak, degrees	caught	lost	of them with a blow, flight or freeze	not told	short by, caught	short by, lost
+b_d420_l1end	16 to 24	4	0	0	1	-0.01	-
+b_d420_l1end	24 to 35	2	0	0	0	+0.17	-
+b_d420_l1end	over 35	0	1	1	0	-	+0.26
+b_d420_l0end	16 to 24	8	0	0	1	+0.05	-
+b_d420_l0end	24 to 35	4	0	0	0	+0.17	-
+b_d420_l0end	over 35	1	1	1	0	+0.62	-0.01
+e_d420_t3g1	16 to 24	7	0	0	0	+0.01	-
+e_d420_t3g1	24 to 35	3	0	0	2	+0.20	-
+e_d420_t3g1	over 35	0	1	1	0	-	+0.77
+e_d420_l0grid	16 to 24	9	0	0	1	+0.05	-
+e_d420_l0grid	24 to 35	3	0	0	1	+0.19	-
+e_d420_l0grid	over 35	1	1	0	0	-0.01	+0.40
+e_d420_t3grid	16 to 24	7	0	0	0	+0.03	-
+e_d420_t3grid	24 to 35	6	0	0	2	+0.16	-
+e_d420_t3grid2	16 to 24	5	0	0	0	+0.03	-
+e_d420_t3grid2	24 to 35	2	0	0	0	+0.12	-
+e_d420_t3grid2	over 35	0	1	0	0	-	+0.17
+e_d420_l0grid2	16 to 24	9	0	0	1	+0.05	-
+e_d420_l0grid2	24 to 35	3	0	0	1	+0.19	-
+e_d420_l0grid2	over 35	0	1	1	0	-	+0.03
+e_d420_t3grid3	16 to 24	7	0	0	0	+0.02	-
+e_d420_t3grid3	24 to 35	4	1	1	1	+0.12	+0.32
+e_d420_p53grid	16 to 24	6	0	0	1	+0.08	-
+e_d420_p53grid	over 35	0	1	0	0	-	+0.30
+all	16 to 24	62	0	0	5	+0.04	-
+all	24 to 35	27	1	1	7	+0.16	+0.32
+all	over 35	2	7	4	0	+0.31	+0.28

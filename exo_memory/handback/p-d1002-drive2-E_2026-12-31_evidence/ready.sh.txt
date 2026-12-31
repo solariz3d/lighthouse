@@ -1,0 +1,20 @@
+#!/bin/bash
+# ready.sh <version folder> [short name]: may this version go into the game, and its three cars built. About 10 s. Opens nothing, starts nothing.
+# It looks at both of the lesson's Thunderhead numbers itself (read.js's table), builds only at 4.0 or under on both, then says what still stands in the way of a start.
+V=${1%/}; E=Z:/consonance/e-d1002; B=Z:/consonance/b-d1002; BAR=4.0
+[ -f "$V/weights.txt" ] || { echo "NOT READY: no weights in '$V'"; exit 1; }
+v=$(basename "$V"); T=Z:/consonance/c-d1002/again/read/$v.tsv; S=${2:-$(echo "$v" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9')}
+[ -f "$T" ] || { echo "NOT READY: $v has not been read: no $T"; exit 1; }
+[ "$T" -nt "$V/weights.txt" ] || { echo "NOT READY: the table $T is older than the weights"; exit 1; }
+node -e '
+const L=require("fs").readFileSync(process.argv[1],"utf8").trim().split("\n").slice(1).map(l=>l.split("\t")),v=process.argv[2],bar=+process.argv[3]
+const x=L.filter(l=>l[1]===v||l[1]==="pupil"||l[1]===v+"/weights.txt");const who=[...new Set(L.map(l=>l[1]))].filter(w=>w!=="coach");if(who.length!==1){console.log("NOT READY: whose rows are these:",who.join(", "));process.exit(1)}
+let ok=true;for(const own of [true,false]){const r=L.filter(l=>l[1]===who[0]&&(+l[2]%250<50)===own),lost=r.filter(l=>l[5]!=="-").length,n=lost/(r.reduce((a,l)=>a+ +l[4],0)/1e5);const good=r.length===(own?200:800)&&+n.toFixed(1)<=bar;ok=ok&&good
+console.log((good?"ok ":"NO ")+(own?"the 200 starts":"the 800 others"),lost,"of",r.length,"lost,",n.toFixed(1),"per 100 km, bar",bar)}
+process.exit(ok?0:1)' "$T" "$v" $BAR || { echo "NOT READY: $v does not pass the bar"; exit 1; }
+export ROADS=$B/roads NET=C:/consonance-scratch/c-l420/driver/brain/net/net.lua
+for k in "" 2 3; do bash $B/brain_car.sh "$V/weights.txt" e_d902_$S$k > $E/build_e_d902_$S$k.txt 2>&1 & done; wait
+bad=0; for k in "" 2 3; do N=e_d902_$S$k; tail -1 $E/build_$N.txt; grep -q "^ready:" $E/build_$N.txt || { bad=1; tail -4 $E/build_$N.txt; continue; }
+ w=$(find $B/car/$N/car/cars -type f -size +500k -exec cmp -s {} "$V/weights.txt" \; -print | head -1); [ -n "$w" ] && echo "  these very weights are in it" || { echo "  its weights are NOT these byte for byte: look"; bad=1; }; done
+[ $bad = 0 ] || { echo "NOT READY: a car was not built"; exit 1; }
+bash $E/may_start.sh && echo "NEXT, after GAME OPEN on the board: bash $E/drive.sh e_d902_$S"

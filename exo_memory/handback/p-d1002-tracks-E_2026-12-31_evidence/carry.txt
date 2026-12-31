@@ -1,0 +1,9 @@
+# E's carry (D1002, Sakura and Centrifuge handed on, 2026-12-31 12:56)
+- Where it stands: N_plain-1 with Bravo's gears got round on neither: Sakura thrown off at row 3967 (442 km/h, 7 degrees across a twisting road), Centrifuge off the left at row 1590 (too little stick). Page p-d1002-tracks-E. Thunderhead: three drives, all spun at row 3089. Driver e-d1002 582c706, records e-d1002-rec.
+- Next, by the graph: drive3, Charlie's version from Alpha's mended practice car. Look in loop/ for newer packets of D1002; map_the_driver_until_2230_2026-12-31.md: last drive over by 22:15.
+- Practice lets it off: no flight (a crest costs nothing), no blows from the floor, the nose comes home too easily at 345 to 373 km/h with the override on.
+- Build: weights of the old page only with TREE=C:/consonance-scratch/e-d1002-gears (61eb889) and NET= Charlie's net.lua; Bravo's own tree has one more input now. PIT= for Sakura and Centrifuge: Z:/consonance/e-d1001/pack/p3/laptop-car-3/built/s62s and c82s, folder line. Name: e_d902_<what>; a refused build leaves its folder, take a new name.
+- Drive: post GAME OPEN; Z:/consonance/e-d1002/may_start.sh; drive.sh <car> (Thunderhead) or ROAD=1|2 drive_t.sh <car> (Sakura, Centrifuge) in the background; then GAME CLOSED.
+- Read, in Z:/consonance/e-d1002: at_row.js, way.js (how the road presses on the car's own way), two_ways.js (beside the older driver's raw recordings); target/release/beside.exe and foretold.exe with roads.txt 0|1|2 from C:/consonance-scratch/e-l420-out.
+- The page's units: press, weight, light 10 g; need, push 15 g; left 12 m; way 0.3 rad; all times 4049/3.
+- Never search all of C:/consonance-scratch with wildcards: over two minutes. Name the folder.

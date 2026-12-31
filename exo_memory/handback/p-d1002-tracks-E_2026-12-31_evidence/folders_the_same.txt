@@ -1,0 +1,2 @@
+2026-12-31T18:52:31.519Z C-1-e_d902_np1sakura: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 92 s
+2026-12-31T18:53:53.064Z C-1-e_d902_np1centri: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 68 s

@@ -1,0 +1,5 @@
+figures|C:/consonance-scratch/e-l420-out/figures.txt
+thunderhead_raceway__no_dogbowls|Z:/consonance/a-d1002/road|Z:/consonance/a-d1002/cars/friction_0.82.txt|C:/consonance-scratch/e-l418-out/drive2/car/cars/e_d418_throw08/data
+centrifuge|Z:/consonance/a-d1002/road|Z:/consonance/a-d1002/cars/friction_1.txt|C:/consonance-scratch/e-l420-out/c80/cars/e_d420_centrifuge_08/data
+eagleton__eagleton|Z:/consonance/a-d1002/road|Z:/consonance/a-d1002/cars/friction_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/eagleton__eagleton/data
+sakura_speedway|Z:/consonance/a-d1002/road|Z:/consonance/a-d1002/cars/friction_1_sakura.txt|C:/consonance-scratch/e-l420-out/s80/cars/e_d420_sakura_08/data

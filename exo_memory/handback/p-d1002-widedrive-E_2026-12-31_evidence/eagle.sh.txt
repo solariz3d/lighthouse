@@ -1,0 +1,9 @@
+#!/bin/bash
+# eagle.sh: Eagleton's pit line from its own files (track only read), then its two cars. Starts nothing
+E=Z:/consonance/e-d1002
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }
+node C:/consonance-scratch/e-d1002-gears/driver/real/track_car.js G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/eagleton eagleton $E/eagle --tree C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2/from/builder > $E/eagle/say.txt 2>&1 || { tail -8 $E/eagle/say.txt; exit 1; }
+tail -c 1200 $E/eagle/say.txt; ls $E/eagle/line
+CP=Z/consonance/e-d1002/eagle/line/t180_pit_eagleton__eagleton.csv
+bash $E/buildw.sh wideeag:W_hard-1:eagleton__eagleton:$CP wideeagb:W_hard-1:eagleton__eagleton:$CP
+cat $E/build_e_d902_wideeag.txt | cut -c1-300 | tail -14
