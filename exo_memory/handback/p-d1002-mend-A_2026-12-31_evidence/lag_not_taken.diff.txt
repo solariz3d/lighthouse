@@ -1,0 +1,131 @@
+diff --git a/driver/brain/place/figures.cjs b/driver/brain/place/figures.cjs
+index 059487e..e40fe0e 100644
+--- a/driver/brain/place/figures.cjs
++++ b/driver/brain/place/figures.cjs
+@@ -13,7 +13,9 @@ function text(dir) {
+   // the turbine at a flat foot: its shaft runs as fast as its own thrust and friction let it; by the author's figures (ohyeah2389)
+   const L = fs.readFileSync(path.join(dir, 'car_config.lua'), 'utf8'), J = fs.readFileSync(path.join(dir, 'script_turbojet.lua'), 'utf8'), cfg = (k) => n((new RegExp(`\\b${k}\\s*=\\s*([\\d.]+)`).exec(L) || [])[1], k), at = /thrustApplicationPoint = .*vec3\(([^)]*)\)/.exec(J), over = /throttleAfterburner \* (\d+)/.exec(J); if (!at || !over || /\bthrustApplicationPoint\s*=/.test(L)) throw new Error('where the turbine pushes is not where it was looked for'); let turns = 0; for (let w = 10; w < 2000; w++) if (cfg('thrustMultiplier') * 0.4 * w * (1 - w / 2000) ** 1.2 > cfg('frictionCoef') * w) turns = w;
+   const body = [`hub=${hub('HUB_MASS') + hub('BODY_0_MASS')}`, `pitch=${m12 * (I[1] ** 2 + I[2] ** 2)}`, `roll=${m12 * (I[0] ** 2 + I[1] ** 2)}`, `yaw=${m12 * (I[0] ** 2 + I[2] ** 2)}`, `base=${n(S.BASIC.WHEELBASE, 'WHEELBASE')}`, `track=${hub('TRACK')}`, `over=${-hub('BASEY')}`, `spring=${coil('RATE')}`, `bar=${both(S.ARB.FRONT, S.ARB.REAR, 'ARB')}`, `stop=${coil('BUMPSTOP_GAP')},${slope(B['FRONT_C0_' + B.FRONT_C0.DEFAULT].LUT)}`, `end=${+(free - coil('MIN_LENGTH')).toFixed(6)},${coil('END_RATE')}`,
+-    `jet_push=${+(cfg('thrustMultiplier') * turns).toFixed(1)}`, `burner_push=${over[1]}`, `jet_high=${at[1].split(',')[1].trim()}`, `tyre=${both(T.FRONT.RATE, T.REAR.RATE, 'RATE')}`, `tyre_damp=${both(T.FRONT.DAMP, T.REAR.DAMP, 'DAMP')}`, `bump=${lut('BUMP')}`, `rebound=${lut('REBOUND')}`, `knee=${knee}`, `fast=${both(lut('FAST_BUMP'), lut('FAST_REBOUND'), 'the fast damper')}`, `lift=${lift[1].split('|').map((x) => x.trim().replace('=', ',')).join(',')}`];
++    `jet_push=${+(cfg('thrustMultiplier') * turns).toFixed(1)}`, `burner_push=${over[1]}`, `jet_high=${at[1].split(',')[1].trim()}`, `tyre=${both(T.FRONT.RATE, T.REAR.RATE, 'RATE')}`, `tyre_damp=${both(T.FRONT.DAMP, T.REAR.DAMP, 'DAMP')}`, `bump=${lut('BUMP')}`, `rebound=${lut('REBOUND')}`, `knee=${knee}`, `fast=${both(lut('FAST_BUMP'), lut('FAST_REBOUND'), 'the fast damper')}`, `lift=${lift[1].split('|').map((x) => x.trim().replace('=', ',')).join(',')}`,
++    // the tyre: degrees of slip where it pushes most, how that grows with load, and its grip by load, every 2,000 N
++    `peak=${both(T.FRONT.FRICTION_LIMIT_ANGLE, T.REAR.FRICTION_LIMIT_ANGLE, 'FRICTION_LIMIT_ANGLE')}`, `flex=${both(T.FRONT.FLEX_GAIN, T.REAR.FLEX_GAIN, 'FLEX_GAIN')},${both(T.FRONT.FZ0, T.REAR.FZ0, 'FZ0')}`, `grips=${fs.readFileSync(path.join(dir, T.FRONT.DY_CURVE), 'utf8').split(/\r?\n/).map((l) => l.split('|').map(Number)).filter((x) => x.length === 2 && x[0] % 2000 === 0).map((x) => x.join(',')).join(',')}`];
+   // the script moves throttle and burner a share of (1 - lag) x 60 a second towards what is asked: said here as that share a second
+   return ['figures 1', `mass=${mass}`, `limiter=${c.limiter}`, `radius=${c.radius}`, `grows=${c.grows}`, `change=${c.change}`, `gears=${c.gears.join(',')}`, `final=${c.final}`, `jet=${+((1 - lag('throttleLag')) * 60).toFixed(6)}`, `idle=${lag('minThrottle')}`, `from=${lag('helperStartAngle')}`, `whole=${lag('helperEndAngle')}`, `burner=${+((1 - lag('throttleLagAfterburner')) * 60).toFixed(6)}`, ...body].join('\n') + '\n';
+ }
+diff --git a/driver/brain/place/src/figures.rs b/driver/brain/place/src/figures.rs
+index c5845ae..caf4851 100644
+--- a/driver/brain/place/src/figures.rs
++++ b/driver/brain/place/src/figures.rs
+@@ -1,12 +1,14 @@
+ //! The few figures of engine, box and turbine the practice car goes by, out of a small text made from the car's own files (figures.cjs).
+ use crate::body::BodyFigures;
++use crate::tyres::Tyres;
+ use crate::road::{num, numbers, parse};
+ pub struct Figures { pub mass: f32, pub limiter: f32, pub radius: f32, pub grows: f32, pub change: f32, pub ratios: Vec<f32>, pub jet: f32, pub burner: f32, idle: f32, from: f32, whole: f32, /// body and wheels, where the text has them
+-    pub body: Option<BodyFigures> }
++    pub body: Option<BodyFigures>, /// what the tyres turn the car with, where the text has it
++    pub tyres: Option<Tyres> }
+ impl Figures {
+     pub fn read(text: &str) -> Result<Figures, String> {
+         let (o, _) = parse(text, "figures 1")?; let f = |k: &str| num(&o, k).map(|x| x as f32); let last = f("final")?; let ratios: Vec<f32> = numbers(o.get("gears").ok_or("no gears")?)?.iter().map(|g| g * last).collect(); if ratios.is_empty() { return Err("no gears".into()); }
+-        Ok(Figures { mass: f("mass")?, limiter: f("limiter")?, radius: f("radius")?, grows: f("grows")?, change: f("change")?, ratios, jet: f("jet")?, burner: f("burner")?, idle: f("idle")?, from: f("from")?.to_radians(), whole: f("whole")?.to_radians(), body: BodyFigures::read(text)? })
++        Ok(Figures { mass: f("mass")?, limiter: f("limiter")?, radius: f("radius")?, grows: f("grows")?, change: f("change")?, ratios, jet: f("jet")?, burner: f("burner")?, idle: f("idle")?, from: f("from")?.to_radians(), whole: f("whole")?.to_radians(), body: BodyFigures::read(text)?, tyres: Tyres::read(text)? })
+     }
+     /// how far the turbine is asked to open without the override: some of the foot, and with the nose far out all of it.
+     /// How it opens and how fast is ohyeah2389's (the T-180's author): his script does it so, and his figures are read from the car's own files
+diff --git a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+index 6069eb6..ce65e26 100644
+--- a/driver/brain/place/src/lib.rs
++++ b/driver/brain/place/src/lib.rs
+@@ -9,12 +9,14 @@ pub mod draw;
+ pub mod figures;
+ pub mod road;
+ pub mod truth;
++pub mod tyres;
+ pub use body::{grip, Body, BodyFigures};
+ pub use car::{CarFile, G};
+ pub use draw::{Chance, Secret, Widths};
+ pub use figures::Figures;
+ pub use road::{At, Road, Row};
+ pub use truth::{press, Ended, Truth};
++pub use tyres::Tyres;
+ 
+ /// One small step, as the game's own.
+ pub const DT: f32 = 0.003;
+@@ -112,11 +114,15 @@ impl Car {
+             let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; let (z, u) = self.spring.unwrap_or((asked / (w0 * w0), 0.0)); on = (w0 * w0 * z + 2.0 * self.secret.damp * w0 * u).max(0.0); let u = u + (asked - on) * DT; self.spring = Some(((z + u * DT).max(HANG), u));
+         }
+         self.weight = (on + file.air(v)).max(0.0); let s = if self.nose < 0.0 { -1.0 } else { 1.0 };
+-        let gas = if pulls { gas } else { 0.0 }; let rest_foot = (1.0 - brake) * (1.0 - self.burner); let h = file.hold(self.nose, on, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]);
++        let gas = if pulls { gas } else { 0.0 }; let rest_foot = (1.0 - brake) * (1.0 - self.burner); let mut h = file.hold(self.nose, on, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]);
++        let braked = brake > 0.01 && self.weight > file.under;      // where the file is not sure of the brake, the tyres say what it leaves
++        if let (Some(t), true) = (&f.tyres, braked) { let (b, o) = (file.hold(self.nose, on, v, &[1.0, 0.0, 0.0, 0.0]), file.hold(self.nose, on, v, &[0.0, 1.0, 0.0, 0.0]));
++            h.across += brake * (1.0 - b.sure.clamp(0.0, 1.0)) * tyres::TRY[1] * (t.beside_brake(self.weight, o.across, b.along.min(0.0), tr.friction) - b.across); }
+         let wheels = match (body, &self.body) { (Some(b), Some(y)) => { let (sn, cn) = self.nose.sin_cos(); let rest = b.at_rest(y.weight(), cn * self.onward + sn * self.across, cn * self.across - sn * self.onward, b.thrust(self.turbine, self.burner, self.nose), y.high(b, v)); body::grip(b, file, &y.load, &rest, self.nose, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]) } _ => body::Grip { across: 1.0, ..Default::default() } };
+         let out = self.works * s;      // + swings the nose out
+         let want = (if out >= h.keep { h.out * (out - h.keep) / (1.0 - h.keep).max(1e-6) } else { h.home * (h.keep - out) / (1.0 + h.keep).max(1e-6) }).clamp(h.home.min(h.out), h.home.max(h.out)).clamp(-file.swing, file.swing) * s * self.secret.stick;
+-        self.rate += (want - self.rate) * (DT / if self.weight < file.under { file.light } else { file.lag }).min(1.0) + wheels.turns * DT; self.shove -= self.shove / 0.1 * DT;
++        let mut lag = if self.weight < file.under { file.light } else { file.lag }; if let (Some(t), true) = (&f.tyres, braked) { lag += (t.lag(v, self.weight, h.across, h.along * brake, tr.friction) - lag).max(0.0) * brake * tyres::TRY[0]; }
++        let base = if self.weight < file.under { file.light } else { file.lag }; let w0 = tyres::TRY[2]; let want = if w0 > 0.0 && lag > base { want * (1.0 - (-w0 / base).exp()) / (1.0 - (-w0 / lag).exp()) } else { want }; self.rate += (want - self.rate) * (DT / lag).min(1.0) + wheels.turns * DT; self.shove -= self.shove / 0.1 * DT;
+         self.across = s * h.across * wheels.across * self.secret.hold * (1.0 + self.hold_now); self.onward = h.along + wheels.along + if self.weight > 1.0 { self.along_now } else { 0.0 }; self.turn = (self.across + g.side) / v;
+         let nose = self.rate + if self.weight > 0.0 { self.shove } else { 0.0 }; self.nose += nose * DT; self.yaw = nose + self.turn; self.way += (self.turn - g.bend * v * self.way.cos()) * DT;
+         self.d += v * self.way.sin() / g.wide * DT; self.row = self.row.plus(v * self.way.cos() / g.go * DT); self.v = (v + (self.onward + g.along) * DT).max(1.0);
+diff --git a/driver/brain/place/tests/place.rs b/driver/brain/place/tests/place.rs
+index 80707ed..798c4ba 100644
+--- a/driver/brain/place/tests/place.rs
++++ b/driver/brain/place/tests/place.rs
+@@ -80,3 +80,19 @@ fn settled(along: f32, left: f32, thrust: f32) -> [f32; 4] { let f = body_figure
+     let w = world(); let mut p = Place::new(&w, 1, 1, Widths::NONE); p.put(0, &start(60.0)); p.step(&[FLAT]); let t = p.truth()[0]; assert_eq!((t.dive, t.load_lf), (0.0, t.weight_now / 4.0)); p.body = true; p.put(0, &start(60.0)); for _ in 0..30 { p.step(&[[0.3, -1.0, -1.0, -1.0, 9.0]]); } let t = p.truth()[0]; assert!((t.load_lf + t.load_rf + t.load_lr + t.load_rr - t.weight_now).abs() < 1e-4); assert!(t.load_lf + t.load_rf > t.load_lr + t.load_rr && t.dive < 0.0, "{t:?}");
+     let plain: String = text(format!("{DIR}/figures.txt")).lines().take_while(|l| !l.starts_with("hub")).map(|l| format!("{l}\n")).collect(); assert!(BodyFigures::read(&plain).unwrap().is_none()); assert!(Figures::read(&plain).unwrap().body.is_none()); assert!(BodyFigures::read(&format!("{plain}hub=25\n")).is_err());
+ }
++const TYRES: &str = "peak=9\nflex=0.1,3000\ngrips=0,5,2000,1.9,4000,1.8,6000,1.7,8000,1.6,10000,1.5,12000,1.4\n";
++fn with_tyres(tyres: &str) -> Result<Option<Tyres>, String> { Tyres::read(&format!("{}\n{tyres}", text(format!("{DIR}/figures.txt")).trim_end())) }
++fn tyres() -> Tyres { with_tyres(TYRES).unwrap().unwrap() }
++#[test] fn a_brake_leaves_less_push_across_the_lighter_the_wheels() {
++    let t = tyres(); let left = |weight: f32| t.beside_brake(weight, 30.0, -25.0, 1.0) / 30.0; assert!(left(25.0) < left(50.0) && left(50.0) < left(100.0) && left(100.0) < 1.0); assert_eq!(t.beside_brake(50.0, 30.0, 0.0, 1.0), 30.0); let none = t.beside_brake(0.0, 30.0, -25.0, 1.0); assert!(none.is_finite() && none < 3.0);
++}
++#[test] fn the_nose_takes_up_its_turning_later_the_more_the_tyres_have_to_do() {
++    let t = tyres(); let l = |across: f32, along: f32| t.lag(80.0, 60.0, across, along, 1.0); assert!(l(10.0, 0.0) < l(60.0, 0.0) && l(40.0, 0.0) < l(40.0, -60.0)); for x in [l(0.0, 0.0), l(1e4, -1e4), t.lag(80.0, 0.0, 0.0, 0.0, 1.0)] { assert!(x > 0.0 && x <= 0.3, "{x}"); }
++}
++#[test] fn the_tyres_speak_only_on_the_brake() {
++    let run = |with: bool, foot: f32| { let mut w = world(); w.figures.tyres = with.then(tyres); let mut p = Place::new(&w, 1, 1, Widths::NONE); let mut s = start(60.0); s.nose = 0.3; p.put(0, &s); for _ in 0..20 { p.step(&[[-0.5, foot, -1.0, -1.0, 9.0]]); } let t = p.truth()[0]; (t.nose, t.d, t.speed) };
++    assert_eq!(run(true, 0.0), run(false, 0.0)); assert_eq!(run(true, 1.0), run(false, 1.0)); assert_ne!(run(true, -1.0), run(false, -1.0));
++}
++#[test] fn figures_without_tyres_are_taken_and_tyres_cut_short_refused() {
++    assert!(with_tyres("").unwrap().is_none()); assert!(with_tyres("grips=0,5,2000,1.9\n").is_err()); assert!(with_tyres("peak=9\nflex=0.1,3000\ngrips=0,5,2000,1.9,6000,1.7\n").is_err()); assert!(with_tyres(&TYRES.replace("peak=9", "peak=0")).is_err());
++}
+//! What the tyres can still do when they are nearly used up. The car file knows the car as it was driven, so it knows least of a slide on the brake: there these two sums from
+//! the car's own files speak (figures.cjs). m, s, rad, N; weights and pushes in m/s2 of the whole car.
+use crate::road::{num, numbers, parse};
+
+/// How much of the push across a brake leaves, by the share x of the tyres it takes: (1 - x2) to this. 0.5 would be a circle; a wheel that locks loses more.
+/// Learnt from five drives, right on nine others, and the car files say the same where they are sure.
+const LEAVES: f32 = 0.73;
+/// s: no slide taken up more slowly was seen in a drive
+const SLOWEST: f32 = 0.3;
+
+/// What the car's files say of its tyres and of the body they turn.
+#[derive(Clone, Debug)] pub struct Tyres { mass: f32, yaw: f32, arm: f32, peak: f32, flex: (f32, f32), grips: Vec<f32> }
+impl Tyres {
+    /// None where the text has no tyres: the car then goes by its car file alone
+    pub fn read(text: &str) -> Result<Option<Tyres>, String> {
+        let (o, _) = parse(text, "figures 1")?; if !o.contains_key("grips") { return Ok(None); } let f = |k: &str| num(&o, k).map(|x| x as f32); let list = |k: &str| numbers(o.get(k).ok_or(format!("the file has no {k}"))?);
+        let (flex, g) = (list("flex")?, list("grips")?); if flex.len() != 2 || g.len() < 4 || g.len() % 2 != 0 || g.chunks(2).enumerate().any(|(i, c)| c[0] != i as f32 * STEP || !(c[1] > 0.0)) { return Err("the tyre's figures are cut short".into()); }
+        let t = Tyres { mass: f("mass")?, yaw: f("yaw")?, arm: f("base")? / 2.0, peak: f("peak")?.to_radians(), flex: (flex[0], flex[1]), grips: g.chunks(2).map(|c| c[1]).collect() }; if [t.mass, t.yaw, t.arm, t.peak, t.flex.1].iter().any(|x| !(*x > 0.0)) { return Err("a tyre with a figure of nothing".into()); } Ok(Some(t))
+    }
+    /// all four can push together, whichever way
+    #[inline] pub fn most(&self, weight: f32, friction: f32) -> f32 { let q = (weight * self.mass / 4.0 / STEP).clamp(0.0, self.grips.len() as f32 - 1.001); let i = q as usize; (self.grips[i] + (self.grips[i + 1] - self.grips[i]) * (q - i as f32)) * weight * friction }
+    /// what a brake of `along` leaves of the push `across` the same tyres hold without it
+    #[inline] pub fn beside_brake(&self, weight: f32, across: f32, along: f32, friction: f32) -> f32 { let x = (along / self.most(weight, friction).max(0.01)).abs().min(0.99); across * (1.0 - x * x).powf(LEAVES) }
+    /// s in which the nose takes up another turning. The tyres turn the body by the push that a little more slip still adds; near their most that is little, and the body swings on.
+    /// The rise is a brush's, as the game's tyre was found to be: 1 - (1 - slip)3, slip 1 where all of it slides
+    #[inline] pub fn lag(&self, v: f32, weight: f32, across: f32, along: f32, friction: f32) -> f32 {
+        let load = weight * self.mass / 4.0; let most = self.most(weight, friction); let whole = across.hypot(along); let used = (whole / most.max(0.01)).min(0.999); let left = (1.0 - used).cbrt(); let slip = (1.0 - left).max(1e-4);
+        let c = if whole > 0.01 { (across / whole).powi(2) } else { 1.0 }; let rise = 3.0 * left * left * c + used / slip * (1.0 - c); let peak = self.peak * (1.0 + self.flex.0 * (load / self.flex.1 - 1.0)).max(0.1);
+        (self.yaw * v / (self.arm * self.arm * most * rise / peak * self.mass).max(1.0)).min(SLOWEST)
+    }
+}
+/// N between two figures of the tyre's grip
+const STEP: f32 = 2000.0;
+pub static TRY: std::sync::LazyLock<[f32; 3]> = std::sync::LazyLock::new(|| ["T_LAG", "T_PUSH", "T_WIN"].map(|k| std::env::var(k).ok().and_then(|x| x.parse().ok()).unwrap_or(if k == "T_WIN" { 0.0 } else { 1.0 })));

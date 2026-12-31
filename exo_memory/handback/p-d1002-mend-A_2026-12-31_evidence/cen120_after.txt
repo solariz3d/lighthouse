@@ -1,0 +1,5 @@
+alone the car on springs, its copies all the measured one
+centrifuge                         lost 0.0 times a lap, whole 116 of 120, about 298.8 s
+    near row 20800: 1, over the edge, 268 km/h, -13.3 m to the left, nose 15
+    near row 34300: 3, over the edge, 363 km/h, 13.2 m to the left, nose -4
+40 s of work
