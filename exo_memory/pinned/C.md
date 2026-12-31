@@ -1,4 +1,4 @@
-# C's carry, 2026-12-31, on L
+# C's carry, 2026-12-31, on D
 
 **How to work here**
 - Heavy runs: only through `node <lighthouse>/consonance/tools/heavy-run.js (on D `C:/Users/nname/Desktop/lighthouse`, on L `C:/Consonance/lighthouse`) --run --priority belownormal --cmd "<what>" -- <program>`, one of mine in line at a time, never nohup. Say how much memory it takes: the whole world 5 GB, a big place 8 to 13.
@@ -9,7 +9,9 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L420 `practice`** (`p-l420-practice-C_2026-12-31`), ASSETTO, `c-l420` 1294233, records `c-l420-rec`: `driver/brain/net/lesson/` (`lesson`, `practise`, `table`). Five roads for two: Sakura, kept out, 4.2 times the coach's losses to 1.3; Thunderhead worse, mended by 4 min of practice for pay. Best in the practice car `P5-3` (in the game, one drive, it spun after 41 s, no better than `L0-end`, `T3-end`), NOT the later `P5-end`: faster, falls more. It does not catch slides. All in `C:/consonance-scratch/c-l420-out/practice1/` (`HOW.txt`). **Go on, on D:** feed the true friction (Thunderhead 0.82), teach on all Alpha's roads, then practise an hour with a little pull kept; commands on the page. Car, page and coach on ONE road file. 0.2 GB a place. Before it `lesson`: `L1-end`.
+**Newest: D1002 `ready`** (`p-d1002-ready-C_2026-12-31`), ASSETTO, `c-d1002` 60de55a in `C:/consonance-scratch/c-l420`: `driver/brain/net/school.js` = the lesson, then practice plain and `--flat 1` side by side; the command is item 1 there. It waits for Alpha's mend of the practice car: build anew into `Z:/consonance/c-d1002/exe`, start it, then `catch.exe`. The heavy-run cap is 8 threads. NEXT: the lesson, mine.
+
+**L420 `practice`** (`p-l420-practice-C_2026-12-31`), ASSETTO, `c-l420` 1294233, records `c-l420-rec`: `driver/brain/net/lesson/` (`lesson`, `practise`, `table`). Five roads for two: Sakura, kept out, 4.2 times the coach's losses to 1.3; Thunderhead worse, mended by 4 min of practice for pay. Best in the practice car `P5-3` (in the game, one drive, it spun after 41 s, no better than `L0-end`, `T3-end`), NOT the later `P5-end`: faster, falls more. It does not catch slides. All in `C:/consonance-scratch/c-l420-out/practice1/` (`HOW.txt`). **Go on, on D:** feed the true friction (Thunderhead 0.82), teach on all Alpha's roads, then practise an hour with a little pull kept; commands on the page. Car, page and coach on ONE road file. 0.2 GB a place. Before it `lesson`: `L1-end`.
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 
