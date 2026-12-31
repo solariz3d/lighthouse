@@ -1,0 +1,8 @@
+// is there a wave of so many metres in the road, and at which rows are its hollows: node wave.cjs <car folder> <a> <b> <metres 14> [off,off,..]; the height at each off the line with the line's own curve added, less its mean over one and over a half wave more; and the road's curve in steps
+const fs=require('fs'),W='C:/consonance-scratch/e-d994/driver/real/',{road,dot,sub}=require(W+'hands_laps.js'),[d,a,b,L0,O]=process.argv.slice(2),L=+(L0||14),f=k=>d+'/line/'+fs.readdirSync(d+'/line').find(x=>x.startsWith('t180_'+k+'_'));
+const X=road(f('profile'),f('up')),H=fs.readFileSync(d+'/hands_k8/ground.txt','utf8').trim().split('\n').map(l=>l.trim().split(/\s+/).slice(1).map(Number)),n=H.length,w=r=>((r%n)+n)%n;
+for(const o of (O||'-3,-2,-1,0,1,2').split(',').map(Number)){const h=r=>H[w(r)][Math.round((o+9)/.25)],P=r=>X.at(w(r)).map((x,i)=>x+X.U[w(r)][i]*h(r)+X.E[w(r)][i]*o);
+// curve (1/m) over +-half a car length 1.5 m, then what is left of it once a whole wave's middle is taken out
+const cv=r=>{const u=X.U[w(r)],p=P(r),q=[P(r-3),P(r+3)],l=[Math.hypot(...sub(p,q[0])),Math.hypot(...sub(q[1],p))];return(dot(sub(q[1],p),u)/l[1]+dot(sub(q[0],p),u)/l[0])/((l[0]+l[1])/2)};
+const c=new Map();for(let r=+a-L;r<=+b+L;r++)c.set(r,cv(r));const mean=(r,m)=>{let s=0,k=0;for(let j=-m;j<=m;j++)if(c.has(r+j)){s+=c.get(r+j);k++}return s/k};const g=r=>mean(r,2)-mean(r,L/2|0),pk=[];for(let r=+a;r<=+b;r++)if(g(r)>.0005&&g(r)>=g(r-1)&&g(r)>g(r+1)&&[...Array(9)].every((_,j)=>g(r+j-4)<=g(r)))pk.push(`${r}(${(1000*g(r)).toFixed(1)})`);
+console.log(`off ${o}: hollows, 1/km over the middle: ${pk.join(' ')}`)}

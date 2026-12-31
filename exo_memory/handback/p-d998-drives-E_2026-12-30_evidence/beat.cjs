@@ -1,0 +1,7 @@
+// is a beat in the wheels' load the road's or the car's? node beat.cjs <a> <b> <name=run> ... : for each pass the rows of each peak of the press (m/s2), metres and seconds between them; a road's beat keeps its metres at any speed, a car's its seconds
+const W='C:/consonance-scratch/e-d994/driver/real/',fs=require('fs'),{drive}=require(W+'hands_game.js'),{road}=require(W+'hands_laps.js'),{record}=require(W+'real_record.js'),[a,b,...runs]=process.argv.slice(2);
+for(const x of runs){const [n,run]=x.split('='),R=record(run),X=road(R.files.profile,R.files.up);let c=null;const ld=new Map();
+for(const f of fs.readdirSync(run+'/rec').filter(f=>/^rec_/.test(f)).sort())for(const l of fs.readFileSync(run+'/rec/'+f,'utf8').split('\n')){const p=l.split('\t');if(p[0]==='H'&&p[1]==='cols_S')c=p[2].split(',');if(p[0]==='A'&&p[2]==='1'&&c)ld.set(+p[1],[0,1,2,3].reduce((q,i)=>q+ +p[1+c.indexOf('lk'+i)],0))}
+const L=[];let l=null;for(const s of drive(run,X,{from:R.T0+3})){if(!s.ok||s.k<+a||s.k>+b)continue;if(!l||s.t-l[l.length-1].t>5){l=[];L.push(l)}s.ld=s.press;s.r=s.k+((s.pos[0]-X.at(s.k)[0])*X.T[s.k][0]+(s.pos[1]-X.at(s.k)[1])*X.T[s.k][1]+(s.pos[2]-X.at(s.k)[2])*X.T[s.k][2]);l.push(s)}
+L.forEach((l,j)=>{const P=[];for(let i=0;i<l.length;i++){const s=l[i];if(s.ld<20)continue;if(l.every(q=>Math.abs(q.t-s.t)>.09||q.ld<=s.ld)&&!(P.length&&s.t-P[P.length-1].t<.09))P.push(s)}
+console.log(`${n} lap ${j+1}: `+P.map((s,i)=>`${s.r.toFixed(1)}(${s.ld.toFixed(0)} ${s.kmh.toFixed(0)}${i?`, +${(s.r-P[i-1].r).toFixed(1)}m ${(s.t-P[i-1].t).toFixed(2)}s`:''})`).join(' '))})}

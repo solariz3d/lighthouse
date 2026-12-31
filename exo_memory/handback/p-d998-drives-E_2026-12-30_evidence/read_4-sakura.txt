@@ -1,0 +1,28 @@
+how far, by the game's record: row 28 to 22075 of 22075, 22.56 km in 305 s, up to 329 km/h at row 13083; at the end 328 km/h; ended by end_at; his folders the same
+the line: 1.4 m off at most, row 59, 122 km/h; the nose never over 50 degrees off its way
+gears: 32 changes; 24.0 s in 1, 148.1 s in 2, 132.5 s in 3
+pedals and gears: gas took, brake took, clutch untried, steer took, gear took
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -3; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 9, told up to 9 degrees; 19 in 20 within 0.3; fastest in the record 63 degrees a second, at 134.6 s
+front right turned: stood up to 9, told up to 9 degrees; 19 in 20 within 0.3; fastest in the record 82 degrees a second, at 134.5 s
+rear left   turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.3; fastest in the record 78 degrees a second, at 134.6 s
+rear right  turned: stood up to 12, told up to 12 degrees; 19 in 20 within 0.3; fastest in the record 65 degrees a second, at 250.6 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h no reading; 50 to 150 413 (377 to 450); 150 to 250 388 (335 to 435); over 250 372 (308 to 411)
+the nose for a full stick, rad/s, the car for ANSWER: 200-260 km/h 4.6 for 3.4 (1.38)
+swings: none
+LAP 1: 301.213 s by the game, from a stand; up to 329 km/h; 1.4 m off at most, row 59; tyres 117 % at most, row 6866; skin 61, core 38 C at most; jump at row 17965: 287 km/h, 1.84 s in the air, 11.9 m past the edge, settled after 1.54 s, then 1.0 m off at most
+LAP 2: after the last whole lap, 3.5 s and 315 rows: NOT A WHOLE LAP; up to 328 km/h; 0.1 m off at most, row 284; tyres 11 % at most, row 265; skin 27, core 35 C at most
+the JUMP at row 17965: 287 km/h at the lip, 0.4 m left of the line; jacks held 0.46 s, let go 0.056 s before it, "it reaches, planned for 288 km/h"; 1.84 s in the air, 145.9 m, 10.3 m over the lip at most
+  down at row 18111 with 292 km/h, 0.2 m left of the line; four wheels to stay after 1.54 s; in the 2 s after it 1.0 m off and 3 degrees of slide at most
+  the driver's own word: JMP|row 17967|came|gap 132.2 drop -3.7 ramp 8.5 slope -4.6|287 km/h at the lip|hold 0.46|down|11.9 m past the edge after 1.81 s|nose -4.9 against the slope|9.9 m/s into it|override 0.23 s|foreseen from the lip 16.8 m, nose -6.7
+thrown off the road by the road itself, 2 times: row 9542, 0.17 s; row 18125, 0.39 s
+nearest to an edge, the wheel nearest to it: row 14612 3.0 m (left, 258 km/h); row 17592 3.1 m (left, 176 km/h); row 9568 3.1 m (right, 136 km/h); row 14882 3.2 m (left, 282 km/h); row 7282 3.2 m (right, 188 km/h)
+nearest to the tyres' end, reckoned (some 10 % either way): row 6866 117 % at 184 km/h; row 6444 114 % at 245 km/h; row 7217 114 % at 180 km/h; row 6564 112 % at 206 km/h; row 14445 111 % at 248 km/h
+ON A WALL (over 45 degrees): 94 s, 7.2 km. Nearest an edge:
+  row 14612 48 degrees, 258 km/h: 3.0 m to the left edge, load 19 kN, tyres 6 %, height 408 mm
+  row 17592 47 degrees, 176 km/h: 3.1 m to the left edge, load 15 kN, tyres 7 %, height 419 mm
+  row 20858 62 degrees, 255 km/h: 3.3 m to the left edge, load 87 kN, tyres 51 %, height 301 mm
+  the least load: row 4000 46 degrees, 184 km/h: 8.9 m to the right edge, load 11 kN, tyres 11 %, height 410 mm
+  the tyres at their most: row 6444 45 degrees, 245 km/h: 5.8 m to the right edge, load 64 kN, tyres 114 %, height 332 mm
+tyre heat, degrees C: skin at most 61 (rear left, row 11391, 164 s), they burst at 300; core at most 38; at the end skin 24 22 23 22, core 32 28 31 26; none burst
+against the table: share 0.6; the most it drove of what the car is thought to hold is 61 %, row 9577, 145 of 237 km/h
