@@ -12,6 +12,10 @@ HIS, 10:37: "also, we have more data and telemetry from all my laptimes here on 
 
 **How counted:** a slide begins at 16 degrees between nose and path over 108 km/h; caught = back under 8 degrees for 0.3 s. Scripts and rows: `Z:/consonance/lib-1231-his-slides/` (`rep2.cjs` replays, `slides.cjs` recorder). Replays read with blackbox's `ui/acreplay.js`; gas is byte +264, brake +265 of the frame (`handback/p-d692-p1-B_2026-12-03.md`, 3).
 
+**Known before (`research/t180_one_brain_2026-12-31/4.md`, 1 and 2):** L had a table of him, 1,002 s in today's car and 2,643 s in older ones. New here is the count of catches, and the rest of the replays: 347 minutes.
+- **The coach drove 2 seconds in all with the nose 30 to 45 degrees out. He: 104 s in today's car, 314 s in older ones.** The brain learnt from the coach.
+- **The recorded stick is 0.08 s late.** Taught as it stands it teaches late hands: shift it first.
+
 **Hold loosely**
 - Most of these are thrown on purpose. "Caught" says he came back, not that he was in trouble.
 - My losses past 80 degrees are NOT counted right (one loss is counted again each frame), and in some replays the reader has the nose backwards. Over 45 degrees: not to be used before that is mended.
