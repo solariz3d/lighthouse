@@ -6,7 +6,7 @@ const air = (v) => 0.17 * v + 0.0009 * v * v, MU = [[2, 1.2], [4, 1.05], [6, 1.0
 function bend(SM) { const W = Math.round(2.5 * SM), g = []; for (let k = -W; k <= W; k++) g.push(Math.exp(-k * k / 2 / SM / SM)); const Q = R.P.map((_, i) => { const o = [0, 0, 0]; let t = 0; for (let k = -W; k <= W; k++) { const q = R.P[w(i + k)], c = g[k + W]; t += c; for (let j = 0; j < 3; j++) o[j] += c * q[j]; } return o.map((x) => x / t); });
   return Q.map((q, i) => { const a = Q[w(i - 5)], b = Q[w(i + 5)], T = unit([0, 1, 2].map((j) => b[j] - a[j])), t1 = unit([0, 1, 2].map((j) => q[j] - a[j])), t2 = unit([0, 1, 2].map((j) => b[j] - q[j])), K = [0, 1, 2].map((j) => (t2[j] - t1[j]) / 5), U = R.U[i], L = unit(cr(U, T)); return { l: dot(K, L), n: dot(K, U), gl: L[1] * G, gn: U[1] * G, s: T[1] }; }); }
 const B = bend(+(process.env.SM || 8));
-const lim = (c) => B.map((b) => { for (let v = 20; v < 160; v += 1) { const p = v * v * b.n + b.gn + air(v); if (p < 1) { continue; } const s = Math.abs(v * v * b.l + b.gl); if (s > c * mu(p / G) * p) return v; } return 160; });
+const lim = (c) => B.map((b) => { for (let v = 160; v > 20; v -= 1) { const p = v * v * b.n + b.gn + air(v); if (p < 1 || Math.abs(v * v * b.l + b.gl) <= c * mu(p / G) * p) return v; } return 20; });
 module.exports = { D, R, B, lim, mu, air, w };
 if (require.main !== module) return;
 // how hard he slows: on the brake; foot off only; by slide

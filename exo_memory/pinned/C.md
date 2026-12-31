@@ -9,9 +9,11 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L418 `his`** (`p-l418-his-C_2026-12-31`): his foot and his throw as two rules. Angle held = 35 x (push the line needs at this speed / weight pressing, air counted). Foot: under 0.95 of the bend's limit flat, over 1.05 full brake, gas back with the nose at 31 to 33. `limit.cjs` there gives the limit for any line. Next on me: L418 `feet`.
+**Newest: L418 `feet`** (`p-l418-feet-C_2026-12-31`), a651a21 in `C:/consonance-scratch/c-l418`: `--set THROW=1`; flat until one late brake, the brake before the throw. Not driven yet. Try it: `bench.sh`, and car copies under `cars/` with `real_lap.js --to 2600`, in `c-l418-out`. Echo joins; mend what the drives show.
 
-**D1001 `pack`** (`p-d1001-pack-C`): five cars, inputs and recordings for the laptop, `Z:/consonance/c-d1001/pack`; `make.js` in it builds, orders, reads. Not tried on L.
+**L418 `his`** (`p-l418-his-C_2026-12-31`): his foot and throw as two rules. `limit.cjs` there: the limit for any line.
+
+**D1001 `pack`** (`p-d1001-pack-C`): `Z:/consonance/c-d1001/pack`, `make.js`.
 
 **D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
 
