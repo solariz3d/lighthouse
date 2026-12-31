@@ -14,7 +14,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**D998 trial (ASSETTO): `handback/p-d998-trial-B_2026-12-30.md`**. t180-ai-driver `b-d998-trial` 2ee9187. Not driven yet. After a drive: `rec.js`, `lap.js`, `places.js` in its evidence. To turn: `HAND` 6, `LEAD_S` 0.10, `CALM` 1.1, `TYRES_END` 190. Not found: the blow at Centrifuge 1467, 13502. Trial's damper 20, the car's 5.
+**D999 hump (ASSETTO): `handback/p-d999-hump-B_2026-12-30.md`**. t180-ai-driver `b-d999-hump` 367eaa3. Not driven yet. Evidence: `rec.js`, `ride2.js` (body alone first), `lap.js`, `many.js`. To turn: `FULL` 60, `HAND` 6, `LEAD_S` 0.10. Trial blind at the roof's crest 4340; not found: the blow at Centrifuge 1467.
 
 **L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
 
@@ -30,7 +30,6 @@
 
 **Built, he has not judged them; what to turn if he speaks is in each hand-back:**
 - `p-d987-newcar-B`: our driver on the v0.13.0 car. Next: a hold worked out for each jump, not one of 1.1 s.
-- `p-d985-purpose-B`, `-opponents-B`, `-skin-B`, `-sideways-B`.
 - `p-l406-meet1-B`: first junction 6, its dirt.
 - `p-l406-own-environments-B`, `p-l406-pieces-B`: `environment_add`, `environment_write` have never run in the real app: that first.
 - `p-l406-crossings-B`: waits for his yes on places 3, 6, 9, 10.
