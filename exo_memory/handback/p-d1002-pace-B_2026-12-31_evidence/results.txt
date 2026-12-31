@@ -1,0 +1,233 @@
+== practise_256
+0.08	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	4345
+0.16	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	4267
+0.24	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	4218
+0.32	100.56	19.9	83.9	0.105	0.30	0.00	0.0064	1.280	0.070	0.151	4120
+0.40	100.58	20.1	82.8	0.180	0.30	0.00	0.0122	1.408	0.070	0.151	4132
+WATCH	roll: judge forward	0.19	0.8%
+WATCH	roll: brain forward	0.53	2.2%
+WATCH	roll: hands, chance	0.02	0.1%
+WATCH	roll: coach (Lua)	12.21	51.3%
+WATCH	roll: car step	0.15	0.6%
+WATCH	roll: page	0.49	2.0%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.83	3.5%
+WATCH	learn: judge back	2.15	9.0%
+WATCH	learn: brain forward	2.32	9.8%
+WATCH	learn: marks loop	0.04	0.2%
+WATCH	learn: foretell	1.19	5.0%
+WATCH	learn: brain back	3.42	14.4%
+WATCH	sum of slopes, Adam	0.02	0.1%
+WATCH	ALL roll	13.63	57.2%
+WATCH	ALL windows	10.17	42.7%
+WATCH	ALL round	23.82	100.0%
+WATCH	rest of roll	0.04
+WATCH	rest of windows	0.22
+== practise_512
+0.07	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	4501
+0.15	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	4489
+0.22	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	4451
+0.30	100.56	19.9	83.9	0.105	0.30	0.00	0.0064	1.280	0.070	0.151	4378
+0.38	100.58	20.1	82.8	0.180	0.30	0.00	0.0122	1.408	0.070	0.151	4334
+WATCH	roll: judge forward	0.17	0.7%
+WATCH	roll: brain forward	0.52	2.3%
+WATCH	roll: hands, chance	0.02	0.1%
+WATCH	roll: coach (Lua)	12.17	53.6%
+WATCH	roll: car step	0.15	0.6%
+WATCH	roll: page	0.47	2.1%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.72	3.1%
+WATCH	learn: judge back	1.83	8.0%
+WATCH	learn: brain forward	2.30	10.1%
+WATCH	learn: marks loop	0.03	0.1%
+WATCH	learn: foretell	1.12	4.9%
+WATCH	learn: brain back	2.96	13.0%
+WATCH	sum of slopes, Adam	0.02	0.1%
+WATCH	ALL roll	13.54	59.6%
+WATCH	ALL windows	9.17	40.4%
+WATCH	ALL round	22.73	100.0%
+WATCH	rest of roll	0.05
+WATCH	rest of windows	0.21
+== lesson_256
+0.05	100.49	23.7	0.0953	0.3802	0.1160	0.30	5815
+0.09	100.51	19.3	0.1015	0.4570	0.1218	0.02	5981
+0.14	100.52	12.6	0.0935	0.6078	0.1190	0.00	5860
+0.18	100.54	12.1	0.0897	0.5157	0.1141	0.00	5842
+0.23	100.56	0.0	0.0947	0.5760	0.1103	0.00	5806
+0.28	100.57	6.2	0.1082	0.6202	0.1143	0.00	5665
+0.34	100.59	6.3	0.0923	0.5779	0.1120	0.00	5524
+WATCH	roll: judge forward	0.00	0.0%
+WATCH	roll: brain forward	0.62	3.1%
+WATCH	roll: hands, chance	0.02	0.1%
+WATCH	roll: coach (Lua)	12.76	64.1%
+WATCH	roll: car step	0.15	0.8%
+WATCH	roll: page	0.50	2.5%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.00	0.0%
+WATCH	learn: judge back	0.00	0.0%
+WATCH	learn: brain forward	1.99	10.0%
+WATCH	learn: marks loop	0.01	0.0%
+WATCH	learn: foretell	0.98	4.9%
+WATCH	learn: brain back	2.74	13.8%
+WATCH	sum of slopes, Adam	0.01	0.0%
+WATCH	ALL roll	14.10	70.8%
+WATCH	ALL windows	5.80	29.1%
+WATCH	ALL round	19.91	100.0%
+WATCH	rest of roll	0.05
+WATCH	rest of windows	0.09
+== jit_base
+0.08	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	4278
+0.15	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	4304
+0.23	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	4301
+WATCH	roll: judge forward	0.11	0.8%
+WATCH	roll: brain forward	0.33	2.4%
+WATCH	roll: hands, chance	0.01	0.1%
+WATCH	roll: coach (Lua)	7.03	51.1%
+WATCH	roll: car step	0.09	0.6%
+WATCH	roll: page	0.28	2.0%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.49	3.6%
+WATCH	learn: judge back	1.25	9.1%
+WATCH	learn: brain forward	1.41	10.2%
+WATCH	learn: marks loop	0.02	0.2%
+WATCH	learn: foretell	0.68	4.9%
+WATCH	learn: brain back	1.95	14.2%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	7.87	57.2%
+WATCH	ALL windows	5.89	42.8%
+WATCH	ALL round	13.78	100.0%
+WATCH	rest of roll	0.02
+WATCH	rest of windows	0.10
+JIT LuaJIT 2.1.1736781742 base asks 15000 start 31914 stop 22290 abort 9624 flush 48
+== jit_big
+0.05	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	6284
+0.10	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	6652
+0.15	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	6732
+0.20	100.56	19.9	83.9	0.105	0.30	0.00	0.0064	1.280	0.070	0.151	6786
+WATCH	roll: judge forward	0.13	1.1%
+WATCH	roll: brain forward	0.40	3.5%
+WATCH	roll: hands, chance	0.01	0.1%
+WATCH	roll: coach (Lua)	2.88	25.0%
+WATCH	roll: car step	0.11	0.9%
+WATCH	roll: page	0.35	3.0%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.58	5.0%
+WATCH	learn: judge back	1.62	14.1%
+WATCH	learn: brain forward	1.74	15.1%
+WATCH	learn: marks loop	0.03	0.2%
+WATCH	learn: foretell	0.90	7.8%
+WATCH	learn: brain back	2.61	22.6%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	3.91	33.9%
+WATCH	ALL windows	7.60	66.0%
+WATCH	ALL round	11.52	100.0%
+WATCH	rest of roll	0.03
+WATCH	rest of windows	0.12
+JIT LuaJIT 2.1.1736781742 big asks 20000 start 4731 stop 3335 abort 1396 flush 0
+== jit_off
+0.06	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	5443
+0.12	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	5671
+0.17	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	5827
+WATCH	roll: judge forward	0.10	1.0%
+WATCH	roll: brain forward	0.30	3.0%
+WATCH	roll: hands, chance	0.01	0.1%
+WATCH	roll: coach (Lua)	3.64	35.9%
+WATCH	roll: car step	0.08	0.8%
+WATCH	roll: page	0.26	2.6%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.44	4.3%
+WATCH	learn: judge back	1.23	12.2%
+WATCH	learn: brain forward	1.31	13.0%
+WATCH	learn: marks loop	0.02	0.2%
+WATCH	learn: foretell	0.68	6.7%
+WATCH	learn: brain back	1.93	19.0%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	4.41	43.6%
+WATCH	ALL windows	5.70	56.3%
+WATCH	ALL round	10.13	100.0%
+WATCH	rest of roll	0.02
+WATCH	rest of windows	0.09
+JIT LuaJIT 2.1.1736781742 off asks 15000 start 0 stop 0 abort 0 flush 0
+== w_base
+0.07	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	4533
+0.15	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	4465
+0.23	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	4425
+WATCH	roll: judge forward	0.11	0.8%
+WATCH	roll: brain forward	0.33	2.4%
+WATCH	roll: hands, chance	0.01	0.1%
+WATCH	roll: coach (Lua)	6.98	52.1%
+WATCH	roll: car step	0.08	0.6%
+WATCH	roll: page	0.26	2.0%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.46	3.4%
+WATCH	learn: judge back	1.16	8.7%
+WATCH	learn: brain forward	1.37	10.2%
+WATCH	learn: marks loop	0.02	0.1%
+WATCH	learn: foretell	0.64	4.7%
+WATCH	learn: brain back	1.85	13.8%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	7.80	58.2%
+WATCH	ALL windows	5.59	41.7%
+WATCH	ALL round	13.40	100.0%
+WATCH	rest of roll	0.02
+WATCH	rest of windows	0.09
+JIT LuaJIT 2.1.1736781742 base asks 15000 start 32624 stop 22798 abort 9826 flush 49
+== w_big
+0.05	100.50	11.5	72.3	0.018	0.30	0.00	0.0059	0.795	0.070	0.150	6433
+0.10	100.52	19.7	84.7	0.362	0.30	0.00	0.0076	0.962	0.070	0.150	6697
+0.14	100.54	15.4	81.1	0.165	0.30	0.00	0.0079	1.058	0.070	0.151	6937
+WATCH	roll: judge forward	0.10	1.2%
+WATCH	roll: brain forward	0.32	3.7%
+WATCH	roll: hands, chance	0.01	0.1%
+WATCH	roll: coach (Lua)	2.18	25.6%
+WATCH	roll: car step	0.08	0.9%
+WATCH	roll: page	0.25	2.9%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.47	5.5%
+WATCH	learn: judge back	1.14	13.4%
+WATCH	learn: brain forward	1.37	16.1%
+WATCH	learn: marks loop	0.02	0.2%
+WATCH	learn: foretell	0.63	7.5%
+WATCH	learn: brain back	1.82	21.4%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	2.95	34.7%
+WATCH	ALL windows	5.54	65.2%
+WATCH	ALL round	8.50	100.0%
+WATCH	rest of roll	0.02
+WATCH	rest of windows	0.09
+JIT LuaJIT 2.1.1736781742 big asks 15000 start 4205 stop 2886 abort 1319 flush 0
+== lesson_big
+0.03	100.49	23.7	0.0953	0.3802	0.1160	0.30	8675
+0.06	100.51	19.3	0.1015	0.4570	0.1218	0.00	9256
+0.09	100.52	12.6	0.0934	0.6080	0.1189	0.00	9153
+0.11	100.54	12.1	0.0890	0.5141	0.1143	0.00	9307
+0.14	100.56	0.0	0.0943	0.5861	0.1103	0.00	9631
+0.16	100.57	6.2	0.1077	0.6231	0.1142	0.00	9752
+0.19	100.59	6.3	0.0930	0.5771	0.1100	0.00	9797
+0.21	100.60	12.3	0.0922	0.5191	0.1150	0.00	9942
+WATCH	roll: judge forward	0.00	0.0%
+WATCH	roll: brain forward	0.66	5.3%
+WATCH	roll: hands, chance	0.02	0.2%
+WATCH	roll: coach (Lua)	4.20	33.6%
+WATCH	roll: car step	0.17	1.4%
+WATCH	roll: page	0.57	4.5%
+WATCH	roll: put anew	0.00	0.0%
+WATCH	learn: judge fwd+copy	0.00	0.0%
+WATCH	learn: judge back	0.00	0.0%
+WATCH	learn: brain forward	2.20	17.6%
+WATCH	learn: marks loop	0.01	0.1%
+WATCH	learn: foretell	1.18	9.5%
+WATCH	learn: brain back	3.32	26.6%
+WATCH	sum of slopes, Adam	0.01	0.1%
+WATCH	ALL roll	5.67	45.4%
+WATCH	ALL windows	6.80	54.5%
+WATCH	ALL round	12.49	100.0%
+WATCH	rest of roll	0.05
+WATCH	rest of windows	0.10
+JIT LuaJIT 2.1.1736781742 big asks 30000 start 5359 stop 3683 abort 1676 flush 0
+== weights after 60,000 decisions, usual room against more room
+2c2
+< name wbase-end
+---
+> name wbig-end
+learner.txt SAME

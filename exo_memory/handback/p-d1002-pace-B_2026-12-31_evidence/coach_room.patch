@@ -1,0 +1,7 @@
+--- a/driver/brain/coach/src/coach.lua
++++ b/driver/brain/coach/src/coach.lua
+@@ -8,2 +8,4 @@
+ local ffi = require('ffi')
++-- every road loads its own copy of the driver's files, and the compiled code of ten of them does not fit the usual room: it was thrown away and made anew without end
++require('jit.opt').start('maxmcode=65536', 'sizemcode=1024', 'maxtrace=60000', 'maxside=1000', 'maxsnap=2000')
+ ffi.cdef(TRUTH_IN_C .. ' typedef struct { float press[5]; float along; } Said;')
