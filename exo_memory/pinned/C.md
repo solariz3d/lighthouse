@@ -9,19 +9,15 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D1002 `lesson`** (`p-d1002-lesson-C_2026-12-31`), ASSETTO, `c-d1002` bc48056 in `C:/consonance-scratch/c-l420`, records `c-d1002-rec`; `driver/brain/net/school.js` runs it all. For the game: `Z:/consonance/c-d1002/versions/` `D_flat-at519466`, `D_plain-at522666`; safest in practice `D-end`. Practice from slides taught no catch: into the bend up to 24 degrees 99 of 100 already. Thunderhead weak (18.2, coach 5.7). **Next:** more starts on Thunderhead; slide starts with the nose still turning out, at full pace. Go on: delete `STOP` there, command in `rest2.js`. Judge: `exe3/exam.exe`, `exe4/catch.exe`, `sum.js`. NEXT: Echo drives.
+**Newest: D1002 `again`** (`p-d1002-again-C_2026-12-31`), ASSETTO, `c-d1002` 5948a81 in `C:/consonance-scratch/c-l420`, records `c-d1002-rec`. `Z:/consonance/c-d1002/versions2/N_plain-1` passed: Thunderhead 1.0 lost per 100 km, twice (P5-3 4.0). How: from P5-3, practice for pay, the coach's pull kept at 0.3, no slides; copying on from a practised version gives its skill away. **Five runs may go on** (plain, flat, swing, wild, grips): scripts in `again/` there (`four.js`, `read.js`, `lists2.js`), stop file `STOP3`, build `exe7`; look at `versions2/*.log` first. WILD is judged by pace and slides that come home (`exe6/wild.exe`), and he wants to see it. A good version: a board line "LOOK D1002:". NEXT: Echo drives N_plain-1.
 
-**L420 `practice`** (`p-l420-practice-C_2026-12-31`), ASSETTO, `c-l420` 1294233, records `c-l420-rec`: `driver/brain/net/lesson/` (`lesson`, `practise`, `table`). Five roads for two: Sakura, kept out, 4.2 times the coach's losses to 1.3; Thunderhead worse, mended by 4 min of practice for pay. Best in the practice car `P5-3` (in the game, one drive, it spun after 41 s, no better than `L0-end`, `T3-end`), NOT the later `P5-end`: faster, falls more. It does not catch slides. All in `C:/consonance-scratch/c-l420-out/practice1/` (`HOW.txt`). **Go on, on D:** feed the true friction (Thunderhead 0.82), teach on all Alpha's roads, then practise an hour with a little pull kept; commands on the page. Car, page and coach on ONE road file. 0.2 GB a place. Before it `lesson`: `L1-end`.
+**D1002 `lesson`**, **L420 `practice`**, **`lesson`**: in their hand-backs. `P5-3`: `C:/consonance-scratch/c-l420-out/practice1/versions`. Morning's versions `Z:/consonance/c-d1002/versions` (Thunderhead 14 to 31: not for the game).
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 
 **L418 `line`** (`p-l418-line-C_2026-12-31`), `c-l418` 9095b05: `driver/lines/lap.js`, by the whole lap: Thunderhead 108.9, Sakura 186.0 s by the table, NOT driven. Lines in `C:/consonance-scratch/l-to-d-private-2026-12-31/l418-lines-C`.
 
-**L418 `feet`, `his`**: on `line`'s page and theirs; `trial_sh.txt`, `lip.cjs`, `limit.cjs`.
-
-**D1001 `pack`** (`p-d1001-pack-C`): `Z:/consonance/c-d1001/pack`, `make.js`.
-
-**D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
+**D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`: `way.js --hollows`. Open: why it is lost at row 6610; the false climb off a lip.
 
 **D999 `touch`** (`p-d999-touch-C`), 77c855e, driven: `way.js --clear`. Tool: `loop.js`, a flight closed in 2 s.
 

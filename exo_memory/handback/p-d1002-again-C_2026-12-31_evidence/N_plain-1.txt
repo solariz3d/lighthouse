@@ -1,0 +1,4 @@
+N_plain-1: 1000 starts of 20 s, in the practice car. No word on the game.
+road                               driver    tries   lost per 100 km   where both came through
+thunderhead_raceway__no_dogbowls   coach      1000     86        5.9   275 km/h, 122.9 s for a lap's length (905 tries)
+                                   N_plain-1   1000     15        1.0   273 km/h, 124.0 s for a lap's length
