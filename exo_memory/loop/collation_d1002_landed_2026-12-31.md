@@ -4,6 +4,7 @@
 
 ## What he can see when he wakes, so far
 - **The network's first whole laps in the game: Eagleton, twice of two, 108.763 and 109.190 s, from a stand.** The game's own record of both runs says one lap (`Z:/consonance/b-d1002/car/e_d902_hardeag`, `..hardeagb`, `done.json`). Film beside it. No lap yet on Thunderhead (spin near row 3,092 again), Centrifuge or Sakura.
+- **The game counts 29 and 34 collisions on these laps.** In the first lap (rows read by me) all of them lie between 26.63 and 27.21 s, straight after the one jump (off at 25.8, 0.82 s in the air), at most 0.30 deep: the floor striking at the landing (inferred), not a wall. The second I did not read row by row. Echo's page does not mention them.
 - **It is not near him.** 73.240 stands in his `personalbest.ini` for Eagleton, most likely the older car.
 - Levels, on the older hand-written driver, not the network: fast round in 133.6 s, easy 55 m short at 175.8 s, top and amateur fell.
 - The way from his lap: the practice car can do his 101.2 s but for the big slides. Starts out of it alone did not bring the pace; a cheap fall and a small pull did (117.9 s over the 18 stretches, his 98.2).
