@@ -24,7 +24,7 @@
 **D1000 slide (ASSETTO): `handback/p-d1000-slide-B_2026-12-30.md`**. t180-ai-driver `b-d1000-slide` 377115f. Not driven yet. `hands_lifts.js` marks each table, or the rule sleeps. To turn: `TAKE_S` 0.2, `DOWN_S` 0.15; `MOST_S` in the marker.
 
 **L414 stored (HUB, ASSETTO): see `handback/p-l414-stored-B_2026-12-29.md`.**
-- To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`. Open: this file in the game; a save through the real program.
+- To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`.
 
 **D989 write (ASSETTO): `handback/p-d989-write-B_2026-12-28.md`.**
 
