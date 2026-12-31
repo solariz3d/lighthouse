@@ -1,0 +1,11 @@
+NOT ROUND: lost at row 2288 (put back 120 m on) over an edge at row 2228 (the trial's road goes on there): 125.25 s, a flying lap of 9629 rows at 0.84
+  the whole lap: 123.17 s for 9506 rows; foot flat 0.33; nose over 20 0.02; flat while the nose is over 15 0.24 (of 10.2 s); on the brake 2880 m
+  off the line 14.7 m at row 2287; most nose 47 degrees at row 2286; up to 507 km/h at row 9500; no wheel pressed 2.2 s; nearest edge -11.0 m at row 2287; over an edge at 2228
+  from row 300: 119.46 s for 9178 rows; foot flat 0.33; nose over 20 0.02; flat while the nose is over 15 0.24 (of 10.2 s); on the brake 2615 m
+  off the line 14.7 m at row 2287; most nose 47 degrees at row 2286; up to 507 km/h at row 9500; no wheel pressed 2.2 s; nearest edge -11.0 m at row 2287; over an edge at 2228
+  m/s2 along the way, the middle of the lap: engine 4.28, turbine 2.25, brakes -4.60, scrub -1.58, rolling -0.94, wings -0.06, hill -0.13
+  where the parts meet (row, km/h between them, m, degrees): 3748: 0.0 0.0 0.1; 5966: 0.2 -0.0 0.1; 8448: -0.6 0.0 0.1; 2016: 0.4 0.2 0.2
+  the game, from row 300: 121.35 s for 9299 rows; foot flat 0.28; nose over 20 0.01; flat while the nose is over 15 0.18 (of 17.8 s); on the brake 2598 m
+  off the line 3.4 m at row 4423; most nose 24 degrees at row 416; up to 506 km/h at row 9503; no wheel pressed 6.0 s; nearest edge 0.7 m at row 4637; over an edge at none
+  s by stretches, the trial for the game: 300: 11.5 for 11.5; 1300: - for 12.9; 2300: - for 12.6; 3300: 14.4 for 14.4; 4300: 12.8 for 12.9; 5300: 14.1 for 14.0; 6300: 14.0 for 14.0; 7300: 14.0 for 14.1; 8300: 12.7 for 12.7; 9300: 2.2 for 2.3
+  19 s of work
