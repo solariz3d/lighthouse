@@ -1,0 +1,6 @@
+// most metres off in named stretches, the middle road and the worst, and what each road ended as.  node places.js "<arms>" <seeds> <car> <pace>
+const fs=require('fs');const[A,S,c,p]=process.argv.slice(2),W=[[300,700],[1640,2040],[2041,2200],[2201,2450],[3000,3300],[3700,4000],[4330,4450],[4451,4760],[5700,5850],[6100,6700],[8350,8450]];const o=[];
+o.push(''.padEnd(11)+W.map(w=>w.join('-').padStart(11)).join(''));
+for(const a of A.split(',')){const M=W.map(()=>[]),E=[];for(const s of S.split(',')){const f=`out/${a}_${c}_${p}_${s}`;if(!fs.existsSync(f+'.txt'))continue;const t=fs.readFileSync(f+'.txt','utf8');if(!/ROUND: 9629/.test(t))continue;const L=(t.match(/LEAVES at row (\d+)/g)||[]).map(x=>x.slice(14)),e=[...t.matchAll(/edge (-?[\d.]+) m at row (\d+)/g)].map(m=>[+m[1],m[2]]).sort((x,y)=>x[0]-y[0])[0];E.push(s+(L.length?' LOST '+L.join('/'):' '+e[0].toFixed(1)+'@'+e[1]));const m=W.map(()=>0);for(let i=0;i<8;i++)for(const x of JSON.parse(fs.readFileSync(`${f}/part${i}.json`)))W.forEach((w,j)=>{if(x[1]>=w[0]&&x[1]<=w[1])m[j]=Math.max(m[j],Math.min(40,Math.abs(x[2])))});m.forEach((x,j)=>M[j].push(x))}
+ o.push(a.padEnd(11)+M.map(z=>{z.sort((x,y)=>x-y);return((z[Math.floor((z.length-1)/2)]??NaN).toFixed(1)+' '+(z.at(-1)??NaN).toFixed(1)).padStart(11)}).join('')+'\n     nearest wheel to an edge: '+E.join(', '))}
+process.stdout.write(o.join('\n')+'\n');
