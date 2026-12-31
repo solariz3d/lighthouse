@@ -3674,6 +3674,9 @@ fn deliver_pull(app: &AppHandle, pull: &mcp::PullRequest) -> String {
 /// `call_chair` (a committee `call_chair` row would reopen the ring a pane is refused on). A pull with no mount carries an empty seat
 /// (`mcp.rs` `raise_pull`), so it matches nothing here.
 ///
+/// Harmonia's raised hand at the chair is the same channel with its own row: a landing held on a question must not wait for a click.
+/// At any other seat, or a builder, it still waits.
+///
 /// A THIRD, WITH NO ROW: a committee pane's raised hand at another builder (`pull_reaches_a_builder`). Its destination is any live
 /// builder pane, which is a role and not one address, so the table cannot carry it. It is bounded (`pane_pull_within_bound`), because
 /// two panes could otherwise raise hands at each other without end. A human-driven pane, the librarian, Harmonia and the Third Place
@@ -3685,6 +3688,7 @@ fn pull_delivers_without_a_click(seat: &str, resolved_target: &str, target_role:
     let row = match seat {
         "librarian" => address_row("librarian", "call_chair"),
         "committee" => address_row("committee", "raise_pull"),
+        "harmonia" => address_row("harmonia", "raise_pull"),
         _ => None,
     };
     match row {
@@ -3733,7 +3737,7 @@ fn deliver_unclicked_pull(app: &AppHandle, pull: &mcp::PullRequest, resolved: &s
     }
     if !pull_reaches_a_builder(resolved, target_role) {
         let outcome = deliver_pull(app, pull);
-        return format!("pane channel ({}) — {outcome} (no gate card: a committee pane's raised hand to the chair delivers unclicked; the inbox still decides WHEN)", pull.from);
+        return format!("pane channel ({}) — {outcome} (no gate card: a pane's or Harmonia's raised hand to the chair delivers unclicked; the inbox still decides WHEN)", pull.from);
     }
     if pane_pull_within_bound(&mut harvest_guard::recover(PANE_PULLS.lock()), ts) {
         let outcome = deliver_pull(app, pull);
@@ -3825,6 +3829,8 @@ pub const ADDRESS_TABLE: &[AddressRow] = &[
     // Its raised hand at another builder delivers without the click too, and has no row: its target is any live builder, not one address
     // (`pull_reaches_a_builder`).
     AddressRow { from_seat: "committee", verb: "raise_pull", to: MAIN_SID },
+    // Harmonia's raised hand at the chair, no click either: on 2026-12-31 a held push waited 25 minutes on the card.
+    AddressRow { from_seat: "harmonia", verb: "raise_pull", to: MAIN_SID },
     // L397 (B), approved by him 2026-12-21 05:3x ("yes new tool to send directly to a pane"): the librarian's update to a builder, a POINTER to a file
     // and never a work order. Its `to` is GRAPH_PANE, not a session: the one executor that reads this row (`librarian_send_to_pane_exec`) resolves
     // the pane from the live registered graph at send time, and refuses a pane that holds no live packet (`pane_verb_row_tests`).
@@ -6148,7 +6154,9 @@ mod address_table_tests {
         // AMENDED L397 (pane B), by name, with his 2026-12-21 05:3x word ("yes new tool to send directly to a pane"): the fifth row is the
         // librarian's send_to_pane to the pane the live graph names (GRAPH_PANE), and it lands with its own tests (`pane_verb_row_tests`).
         assert_eq!(address_row("librarian", "send_to_pane"), Some(GRAPH_PANE));
-        assert_eq!(ADDRESS_TABLE.len(), 5, "a sixth row lands with its own tests");
+        // AMENDED 2026-12-31, by name, his word that it should not wait for his click: the sixth row is Harmonia's raise_pull to MAIN.
+        assert_eq!(address_row("harmonia", "raise_pull"), Some(MAIN_SID));
+        assert_eq!(ADDRESS_TABLE.len(), 6, "a seventh row lands with its own tests");
         // ui/chain-indicator.js reads `call_chair -> Main` (no actor) as the librarian's ring (D476). AMENDED L307 (O), by name: there
         // are now two call_chair holders, so the check moves from "one holder" to "one UNLETTERED audit row": the pane's row names its
         // letter (`call_chair <letter> -> Main`), which the chip's `^call_chair -> Main \[` does not match (`workchain_row_tests`).
@@ -6220,7 +6228,7 @@ mod harmonia_row_tests {
     fn harmonia_rings_the_librarian_and_has_no_other_row() {
         assert_eq!(address_row("harmonia", "call_librarian"), Some(LIBRARIAN_SID));
         assert_eq!(address_row("harmonia", "call_chair"), None, "the landing goes to the librarian, not the chair");
-        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.from_seat == "harmonia").count(), 1, "one verb, one row");
+        assert_eq!(ADDRESS_TABLE.iter().filter(|r| r.from_seat == "harmonia").count(), 2, "the landing ring, and the raised hand at the chair");
         assert!(ADDRESS_TABLE.iter().all(|r| r.to != "harmonia"), "no row INTO Harmonia: the chair reaches them by dispatch");
     }
 
@@ -6442,7 +6450,7 @@ mod old_loop_out_tests {
         let rows: Vec<(&str, &str, &str)> = ADDRESS_TABLE.iter().map(|r| (r.from_seat, r.verb, r.to)).collect();
         // AMENDED, by rule: plus a committee pane's raised hand to MAIN.
         // AMENDED L397 (pane B), by name, his 05:3x word: plus the librarian's send_to_pane (`pane_verb_row_tests`).
-        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID), ("committee", "raise_pull", MAIN_SID), ("librarian", "send_to_pane", GRAPH_PANE)]);
+        assert_eq!(rows, vec![("librarian", "call_chair", MAIN_SID), ("third_place", "call_librarian", LIBRARIAN_SID), ("harmonia", "call_librarian", LIBRARIAN_SID), ("committee", "raise_pull", MAIN_SID), ("harmonia", "raise_pull", MAIN_SID), ("librarian", "send_to_pane", GRAPH_PANE)]);
     }
 
     /// The app's end ring reaches Harmonia with no committee row: its destination is the lander's seat, named here, and nothing else.
@@ -6927,8 +6935,8 @@ mod librarian_channel_tests {
     #[test]
     fn no_other_seat_has_this_channel() {
         // AMENDED, by rule: a committee pane's raised hand to MAIN is now a channel of its own (its own row of the table, and the
-        // tests below), so "committee" leaves this list; every seat that is neither the librarian nor a committee pane stays in it.
-        for seat in ["main", "human", "third_place", "harmonia", "", "LIBRARIAN", "librarian ", "Committee", "committee "] {
+        // tests below), so "committee" leaves this list, and so does "harmonia"; every other seat stays in it.
+        for seat in ["main", "human", "third_place", "Harmonia", "harmonia ", "", "LIBRARIAN", "librarian ", "Committee", "committee "] {
             assert!(!pull_delivers_without_a_click(seat, MAIN_SID, "main"),
                 "{seat:?} must not deliver into the orchestrator unclicked");
         }
@@ -6939,6 +6947,15 @@ mod librarian_channel_tests {
     fn a_committee_pane_s_raise_to_main_delivers_without_a_click() {
         assert!(pull_delivers_without_a_click("committee", MAIN_SID, "main"),
             "a committee pane's raised hand to the chair must not wait for a click");
+    }
+
+    /// Harmonia's raised hand at the chair goes straight through as well, and at nobody else.
+    #[test]
+    fn harmonia_s_raise_reaches_the_chair_without_a_click_and_nobody_else() {
+        assert!(pull_delivers_without_a_click("harmonia", MAIN_SID, "main"));
+        for (target, role) in [(A_PANE, "committee"), (LIBRARIAN_SID, "librarian"), (THIRD_PLACE_SID, "third_place"), (HARMONIA_SID, "harmonia"), ("", "human")] {
+            assert!(!pull_delivers_without_a_click("harmonia", target, role), "{target:?} must wait for the click");
+        }
     }
 
     /// AMENDED, by rule: a builder pane left this list (`builder_to_builder_pull_tests`). A committee pane's raised hand at the
