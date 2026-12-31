@@ -1,0 +1,2 @@
+# bash mark.sh <out.csv> <speeds.csv> <share> <car data for line and springs>
+I=thunderhead_raceway__no_dogbowls; node C:/consonance-scratch/b-d994/driver/real/hands_lifts.js $2 $4/t180_profile_$I.csv $4/t180_up_$I.csv $4 $3 Z:/consonance/p-d987/builder G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway no_dogbowls --out $1

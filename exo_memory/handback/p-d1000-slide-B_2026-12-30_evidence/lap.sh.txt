@@ -1,0 +1,5 @@
+# bash lap.sh <car folder> <pace> <seed, 0 smooth> <on|off> : a whole Thunderhead lap, its bad places in one line
+[ -f /c/Consonance/data/heavy-run.hold ] && exit 9
+[ $4 = off ] && S='{"TAKE_S":-1}' || S='{"TAKE_S":0.2}'; O=lap_$(basename $1)_$3_$4
+NODE_OPTIONS=--max-old-space-size=1500 node C:/consonance-scratch/b-d994/driver/real/hands_lap.js --car $1 --tree Z:/consonance/p-d987/builder --track G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/${T:-thunderhead_raceway} --layout "${Y-no_dogbowls}" --pace $2 --set "$S" $([ $3 != 0 ] && echo "--rough 0.25 --seed $3") --out $O --parts ${PARTS:-8} > $O.txt 2>&1
+echo "$1 $2 road $3 $4 | $(grep -oE 'LEAVES at row [0-9]+|over an edge at [0-9][0-9 ]*|^more than.*' $O.txt | tr '\n' ';') $(tail -1 $O.txt)"

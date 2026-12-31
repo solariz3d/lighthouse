@@ -14,7 +14,7 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
-**D999 hump (ASSETTO): `handback/p-d999-hump-B_2026-12-30.md`**. t180-ai-driver `b-d999-hump` 367eaa3. Not driven yet. Evidence: `rec.js`, `ride2.js` (body alone first), `lap.js`, `many.js`. To turn: `FULL` 60, `HAND` 6, `LEAD_S` 0.10. Trial blind at the roof's crest 4340; not found: the blow at Centrifuge 1467.
+**D1000 slide (ASSETTO): `handback/p-d1000-slide-B_2026-12-30.md`**. t180-ai-driver `b-d1000-slide` 377115f. Not driven yet. `hands_lifts.js` marks each table, or the rule sleeps. To turn: `TAKE_S` 0.2, `DOWN_S` 0.15; `MOST_S` in the marker. Next: 0.85; 1 m lost at rows 5750, 8400. Trial blind at the roof 4340. Before it: `p-d999-hump-B`, `FULL` 60.
 
 **L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
 
