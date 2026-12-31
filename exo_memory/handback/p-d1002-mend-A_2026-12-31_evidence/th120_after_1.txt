@@ -1,0 +1,9 @@
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 76 of 120, about 124.6 s
+    near row 1300: 4, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1600: 1, over the edge, 320 km/h, -9.6 m to the left, nose 17
+    near row 1700: 6, over the edge, 300 km/h, -9.4 m to the left, nose 6
+    near row 4700: 38, over the edge, 385 km/h, -11.2 m to the left, nose 35
+    near row 4800: 2, over the edge, 312 km/h, 10.8 m to the left, nose -7
+    near row 9000: 1, over the edge, 345 km/h, -11.2 m to the left, nose 20
+26 s of work

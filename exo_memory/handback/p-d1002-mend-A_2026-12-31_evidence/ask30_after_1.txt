@@ -1,0 +1,29 @@
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 20 of 30, about 124.8 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 300 km/h, -9.4 m to the left, nose 6
+    near row 4700: 9, over the edge, 385 km/h, -11.2 m to the left, nose 35
+    near row 4800: 1, over the edge, 312 km/h, 10.8 m to the left, nose -7
+centrifuge                         lost 0.0 times a lap, whole 29 of 30, about 298.5 s
+    near row 34300: 1, over the edge, 363 km/h, 13.2 m to the left, nose -4
+eagleton__eagleton                 lost 0.0 times a lap, whole 30 of 30, about 121.8 s
+eagleton__eagleton_short           lost 0.0 times a lap, whole 30 of 30, about 37.6 s
+serpents_spiral                    lost 0.0 times a lap, whole 30 of 30, about 29.1 s
+t180b_laniakea                     lost 0.0 times a lap, whole 30 of 30, about 148.4 s
+ohyeah2389_t180testtrack           lost 0.0 times a lap, whole 30 of 30, about 141.6 s
+coast                              lost 0.0 times a lap, whole 30 of 30, about 291.4 s
+ohyeah2389_nordic                  lost 0.0 times a lap, whole 30 of 30, about 164.6 s
+t180b_test_track_100               lost 0.0 times a lap, whole 30 of 30, about 46.4 s
+sakura_speedway                    lost 1.0 times a lap, whole 12 of 30, about 212.3 s
+    near row 1800: 1, over the edge, 382 km/h, -14.8 m to the left, nose 25
+    near row 2100: 3, over the edge, 384 km/h, -15.2 m to the left, nose 17
+    near row 2200: 2, over the edge, 385 km/h, 15.0 m to the left, nose 26
+    near row 2900: 1, over the edge, 395 km/h, -14.5 m to the left, nose 26
+    near row 6600: 3, over the edge, 236 km/h, -14.9 m to the left, nose 19
+    near row 7700: 2, over the edge, 361 km/h, -14.5 m to the left, nose 5
+    near row 7800: 4, over the edge, 366 km/h, 14.4 m to the left, nose 40
+    near row 8400: 7, over the edge, 342 km/h, -14.3 m to the left, nose 39
+    near row 18700: 4, over the edge, 346 km/h, 14.5 m to the left, nose -42
+    near row 18800: 3, over the edge, 342 km/h, 14.6 m to the left, nose -19
+    near row 18900: 1, over the edge, 305 km/h, 14.8 m to the left, nose 12
+52 s of work

@@ -1,0 +1,8 @@
+light fitting drives   n  536 of 0.296 | nose +2.02 left 0.175 | path falls -0.06 left 0.291 | path +0.97 left 0.211 | all +4.13 -0.10 -1.34 left 0.147
+light left out         n  481 of 0.239 | nose +1.09 left 0.177 | path falls -0.04 left 0.233 | path +0.67 left 0.172 | all -0.01 -0.06 +0.71 left 0.154
+heavier fitting drives n 1474 of 0.266 | nose +1.30 left 0.180 | path falls -0.07 left 0.254 | path +0.47 left 0.185 | all +0.94 -0.07 +0.12 left 0.172
+heavier left out       n 1636 of 0.286 | nose +1.22 left 0.185 | path falls -0.05 left 0.280 | path +0.45 left 0.181 | all -0.67 -0.05 +0.68 left 0.176
+Sakura light           n 1015 of 0.085 | nose +0.43 left 0.084 | path falls -0.03 left 0.084 | path -0.03 left 0.085 | all +1.72 -0.04 -0.56 left 0.073
+Sakura heavier         n 3132 of 0.132 | nose +0.60 left 0.123 | path falls -0.05 left 0.129 | path +0.20 left 0.126 | all +1.94 -0.06 -0.50 left 0.116
+Centrifuge light       n  923 of 0.128 | nose +1.45 left 0.115 | path falls -0.03 left 0.127 | path +0.24 left 0.126 | all +3.52 -0.05 -1.02 left 0.099
+Centrifuge heavier     n 6307 of 0.120 | nose +0.59 left 0.111 | path falls -0.01 left 0.119 | path +0.15 left 0.116 | all +2.96 -0.02 -0.98 left 0.094

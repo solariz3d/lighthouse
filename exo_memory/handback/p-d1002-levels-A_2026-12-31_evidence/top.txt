@@ -1,0 +1,195 @@
+# top.txt: tables tried for the top, the practice car's 12 starts
+== sakura_0.8_1 share 1: 202.31 s
+sakura_speedway                    lost 8.3 times a lap, whole 0 of 12
+    near row 1600: 1, over the edge, 402 km/h, -14.5 m to the left, nose 27
+    near row 1800: 1, over the edge, 369 km/h, -15.0 m to the left, nose -3
+    near row 1900: 1, over the edge, 361 km/h, 18.8 m to the left, nose -11
+    near row 2000: 13, over the edge, 356 km/h, 18.4 m to the left, nose -23
+    near row 2900: 7, over the edge, 396 km/h, -14.5 m to the left, nose 16
+    near row 3600: 10, over the edge, 405 km/h, 14.4 m to the left, nose -19
+    near row 3700: 6, over the edge, 347 km/h, -14.6 m to the left, nose -33
+    near row 3800: 2, over the edge, 405 km/h, -14.5 m to the left, nose 22
+    near row 4800: 5, over the edge, 282 km/h, 14.5 m to the left, nose -23
+    near row 4900: 1, over the edge, 244 km/h, 14.8 m to the left, nose -3
+    near row 5100: 1, over the edge, 246 km/h, -14.4 m to the left, nose 17
+    near row 5200: 1, over the edge, 297 km/h, -14.4 m to the left, nose -0
+    near row 7600: 1, over the edge, 342 km/h, 14.4 m to the left, nose -17
+    near row 7700: 2, over the edge, 319 km/h, -14.5 m to the left, nose -41
+    near row 8100: 10, over the edge, 414 km/h, -14.5 m to the left, nose 25
+    near row 8400: 2, over the edge, 350 km/h, -14.6 m to the left, nose -4
+    near row 9100: 1, over the edge, 367 km/h, 14.4 m to the left, nose -31
+    near row 14700: 1, over the edge, 382 km/h, 14.6 m to the left, nose -22
+    near row 14800: 5, over the edge, 386 km/h, 14.5 m to the left, nose -13
+    near row 14900: 2, over the edge, 398 km/h, 14.4 m to the left, nose 54
+    near row 15000: 3, over the edge, 396 km/h, 14.4 m to the left, nose 62
+    near row 18700: 3, over the edge, 331 km/h, 14.6 m to the left, nose 13
+    near row 18800: 9, over the edge, 335 km/h, 14.6 m to the left, nose -27
+    near row 19500: 5, over the edge, 370 km/h, -14.5 m to the left, nose 4
+    near row 19600: 7, over the edge, 384 km/h, -14.5 m to the left, nose 2
+== sakura_0.95_0.9 share 1: 189.19 s
+sakura_speedway                    lost 10.1 times a lap, whole 0 of 12
+    near row 800: 1, over the edge, 334 km/h, -14.6 m to the left, nose 6
+    near row 1800: 2, over the edge, 391 km/h, -15.1 m to the left, nose 28
+    near row 1900: 14, over the edge, 374 km/h, 18.8 m to the left, nose -14
+    near row 2000: 1, over the edge, 377 km/h, 18.1 m to the left, nose -23
+    near row 3700: 16, over the edge, 391 km/h, -14.5 m to the left, nose -26
+    near row 3800: 1, over the edge, 409 km/h, -14.6 m to the left, nose -8
+    near row 4800: 16, over the edge, 342 km/h, 14.5 m to the left, nose -15
+    near row 6800: 5, over the edge, 296 km/h, -14.3 m to the left, nose 1
+    near row 6900: 7, over the edge, 248 km/h, 14.5 m to the left, nose -27
+    near row 7400: 3, over the edge, 307 km/h, 14.7 m to the left, nose -13
+    near row 7500: 9, over the edge, 305 km/h, 14.5 m to the left, nose -18
+    near row 8300: 8, over the edge, 370 km/h, -14.6 m to the left, nose 10
+    near row 11600: 1, over the edge, 386 km/h, -14.7 m to the left, nose -3
+    near row 14900: 7, over the edge, 367 km/h, -14.5 m to the left, nose -44
+    near row 15000: 3, over the edge, 417 km/h, 14.5 m to the left, nose 60
+    near row 15100: 2, over the edge, 416 km/h, 14.4 m to the left, nose 39
+    near row 17900: 1, over the edge, 250 km/h, -14.4 m to the left, nose -4
+    near row 18600: 2, over the edge, 367 km/h, 14.4 m to the left, nose -26
+    near row 18700: 10, over the edge, 364 km/h, 14.5 m to the left, nose -29
+    near row 19400: 1, over the edge, 382 km/h, -14.7 m to the left, nose -21
+    near row 19600: 11, over the edge, 424 km/h, -14.5 m to the left, nose -0
+== sakura_0.95_1 share 1: 188.64 s
+sakura_speedway                    lost 10.9 times a lap, whole 0 of 12
+    near row 800: 1, over the edge, 329 km/h, -14.7 m to the left, nose -2
+    near row 1800: 2, over the edge, 389 km/h, -15.1 m to the left, nose 27
+    near row 1900: 13, over the edge, 372 km/h, 18.7 m to the left, nose -10
+    near row 2000: 2, over the edge, 377 km/h, 18.0 m to the left, nose -23
+    near row 2800: 15, over the edge, 381 km/h, -14.7 m to the left, nose -33
+    near row 3700: 8, over the edge, 424 km/h, -14.5 m to the left, nose 10
+    near row 3800: 9, over the edge, 418 km/h, -14.5 m to the left, nose -3
+    near row 4800: 13, over the edge, 345 km/h, 14.5 m to the left, nose -15
+    near row 5000: 2, over the edge, 264 km/h, 14.6 m to the left, nose -22
+    near row 6800: 4, over the edge, 309 km/h, -14.3 m to the left, nose 20
+    near row 6900: 8, over the edge, 263 km/h, 14.5 m to the left, nose -24
+    near row 7500: 12, over the edge, 304 km/h, 14.4 m to the left, nose -17
+    near row 8300: 4, over the edge, 373 km/h, -14.6 m to the left, nose 13
+    near row 11600: 1, over the edge, 387 km/h, -14.6 m to the left, nose 12
+    near row 14900: 12, over the edge, 366 km/h, -14.4 m to the left, nose -47
+    near row 17900: 1, over the edge, 250 km/h, -14.4 m to the left, nose 2
+    near row 18700: 12, over the edge, 364 km/h, 14.5 m to the left, nose -27
+    near row 19600: 12, over the edge, 391 km/h, -14.5 m to the left, nose -46
+== sakura_0.9_1 share 1: 191.13 s
+sakura_speedway                    lost 10.8 times a lap, whole 0 of 12
+    near row 800: 9, over the edge, 321 km/h, -14.6 m to the left, nose 22
+    near row 900: 3, over the edge, 344 km/h, -14.5 m to the left, nose 16
+    near row 1800: 13, over the edge, 391 km/h, -15.2 m to the left, nose 27
+    near row 1900: 3, over the edge, 374 km/h, 18.7 m to the left, nose -16
+    near row 2100: 1, over the edge, 324 km/h, -15.8 m to the left, nose -34
+    near row 2800: 15, over the edge, 379 km/h, -14.7 m to the left, nose -35
+    near row 3700: 15, over the edge, 409 km/h, -14.5 m to the left, nose -5
+    near row 3800: 1, over the edge, 412 km/h, -14.5 m to the left, nose -4
+    near row 3900: 1, over the edge, 349 km/h, 14.3 m to the left, nose -21
+    near row 4800: 7, over the edge, 358 km/h, 14.5 m to the left, nose -18
+    near row 5000: 3, over the edge, 252 km/h, 14.6 m to the left, nose -36
+    near row 6800: 5, over the edge, 254 km/h, 15.0 m to the left, nose 6
+    near row 7000: 6, over the edge, 277 km/h, -14.5 m to the left, nose 18
+    near row 7400: 6, over the edge, 299 km/h, -13.8 m to the left, nose 1
+    near row 8300: 5, over the edge, 386 km/h, -14.5 m to the left, nose 13
+    near row 8400: 1, over the edge, 338 km/h, 14.5 m to the left, nose -21
+    near row 11600: 1, over the edge, 358 km/h, -14.7 m to the left, nose 28
+    near row 14700: 1, over the edge, 378 km/h, 14.5 m to the left, nose 43
+    near row 14800: 1, over the edge, 414 km/h, 14.5 m to the left, nose -13
+    near row 14900: 7, over the edge, 372 km/h, -14.5 m to the left, nose -45
+    near row 15000: 2, over the edge, 411 km/h, 14.4 m to the left, nose 67
+    near row 18600: 12, over the edge, 366 km/h, 14.4 m to the left, nose -26
+    near row 19600: 12, over the edge, 431 km/h, -14.5 m to the left, nose 14
+== sakura_1_0.9 share 1: 187.52 s
+sakura_speedway                    lost 10.4 times a lap, whole 0 of 12
+    near row 800: 3, over the edge, 331 km/h, -14.6 m to the left, nose -5
+    near row 1800: 2, over the edge, 390 km/h, -15.1 m to the left, nose 28
+    near row 1900: 14, over the edge, 373 km/h, 18.7 m to the left, nose -12
+    near row 2000: 1, over the edge, 377 km/h, 18.1 m to the left, nose -23
+    near row 2800: 1, over the edge, 388 km/h, -14.5 m to the left, nose 28
+    near row 3700: 13, over the edge, 390 km/h, -14.5 m to the left, nose -26
+    near row 3800: 5, over the edge, 411 km/h, -14.6 m to the left, nose -9
+    near row 4800: 12, over the edge, 341 km/h, 14.5 m to the left, nose -5
+    near row 5000: 2, over the edge, 278 km/h, 14.1 m to the left, nose -11
+    near row 5300: 1, over the edge, 323 km/h, -14.5 m to the left, nose -72
+    near row 6800: 12, over the edge, 275 km/h, 15.1 m to the left, nose -23
+    near row 7600: 2, over the edge, 346 km/h, 14.4 m to the left, nose 42
+    near row 7700: 8, over the edge, 340 km/h, 14.4 m to the left, nose 43
+    near row 8300: 7, over the edge, 371 km/h, -14.6 m to the left, nose 20
+    near row 8400: 1, over the edge, 356 km/h, -14.6 m to the left, nose 33
+    near row 14900: 10, over the edge, 365 km/h, -14.5 m to the left, nose -53
+    near row 15000: 2, over the edge, 364 km/h, -14.4 m to the left, nose -55
+    near row 17800: 5, over the edge, 308 km/h, -14.4 m to the left, nose 22
+    near row 18700: 12, over the edge, 366 km/h, 14.5 m to the left, nose -32
+    near row 19400: 3, over the edge, 382 km/h, -14.6 m to the left, nose -21
+    near row 19600: 9, over the edge, 424 km/h, -14.5 m to the left, nose 1
+== th_0.84_0.7 share 1: 120.59 s
+thunderhead_raceway__no_dogbowls   lost 3.4 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1600: 1, over the edge, 314 km/h, -9.6 m to the left, nose 2
+    near row 1700: 1, over the edge, 312 km/h, -9.5 m to the left, nose 3
+    near row 4200: 13, over the edge, 388 km/h, -12.2 m to the left, nose 15
+    near row 4600: 2, over the edge, 392 km/h, -11.9 m to the left, nose 29
+    near row 4700: 6, over the edge, 376 km/h, -11.4 m to the left, nose 29
+    near row 4800: 4, over the edge, 330 km/h, 10.8 m to the left, nose -16
+    near row 4900: 1, over the edge, 194 km/h, 10.8 m to the left, nose -28
+    near row 9000: 12, over the edge, 355 km/h, -11.2 m to the left, nose 8
+== th_0.84_0.82 share 1: 119.39 s
+thunderhead_raceway__no_dogbowls   lost 2.9 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 307 km/h, -9.4 m to the left, nose -3
+    near row 1900: 1, over the edge, 262 km/h, -10.8 m to the left, nose 19
+    near row 4200: 13, over the edge, 389 km/h, -12.2 m to the left, nose 20
+    near row 4700: 4, over the edge, 382 km/h, -11.3 m to the left, nose 29
+    near row 4800: 2, over the edge, 336 km/h, 10.8 m to the left, nose -4
+    near row 9000: 12, over the edge, 367 km/h, -11.2 m to the left, nose 21
+== th_0.84_1 share 1: 118.17 s
+thunderhead_raceway__no_dogbowls   lost 2.6 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 304 km/h, -9.4 m to the left, nose -7
+    near row 4200: 13, over the edge, 389 km/h, -12.1 m to the left, nose 15
+    near row 4800: 3, over the edge, 342 km/h, 10.9 m to the left, nose -10
+    near row 9000: 12, over the edge, 366 km/h, -11.2 m to the left, nose 21
+== th_0.88_0.82 share 1: 115.21 s
+thunderhead_raceway__no_dogbowls   lost 4.3 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 455 km/h, 10.7 m to the left, nose -24
+    near row 1700: 2, over the edge, 332 km/h, -9.3 m to the left, nose 10
+    near row 1800: 1, over the edge, 318 km/h, -10.5 m to the left, nose 23
+    near row 2700: 3, over the edge, 386 km/h, -9.4 m to the left, nose 23
+    near row 2900: 10, over the edge, 285 km/h, 10.9 m to the left, nose -28
+    near row 3300: 1, over the edge, 343 km/h, 8.3 m to the left, nose -2
+    near row 3900: 1, over the edge, 294 km/h, -10.2 m to the left, nose 27
+    near row 4000: 5, over the edge, 347 km/h, -8.4 m to the left, nose 24
+    near row 4100: 6, over the edge, 346 km/h, -8.4 m to the left, nose 30
+    near row 4200: 1, over the edge, 380 km/h, -12.2 m to the left, nose 5
+    near row 4700: 1, over the edge, 384 km/h, -11.3 m to the left, nose 40
+    near row 4800: 3, over the edge, 314 km/h, 10.6 m to the left, nose -43
+    near row 4900: 5, over the edge, 218 km/h, 10.8 m to the left, nose -21
+    near row 9000: 12, over the edge, 372 km/h, -11.2 m to the left, nose 12
+== th_0.8_0.82 share 1: 123.80 s
+thunderhead_raceway__no_dogbowls   lost 1.5 times a lap, whole 1 of 12, about 124.6 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 308 km/h, -9.4 m to the left, nose 12
+    near row 4700: 7, over the edge, 379 km/h, -11.4 m to the left, nose 28
+    near row 4800: 5, over the edge, 291 km/h, 10.7 m to the left, nose -45
+    near row 9000: 4, over the edge, 350 km/h, -11.2 m to the left, nose 24
+== th_0.8_1 share 1: 122.56 s
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 8 of 12, about 124.8 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 299 km/h, -9.4 m to the left, nose 6
+    near row 4700: 3, over the edge, 378 km/h, -11.2 m to the left, nose 29
+== th_0.92_0.82 share 1: 111.45 s
+thunderhead_raceway__no_dogbowls   lost 5.3 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 458 km/h, 10.7 m to the left, nose -24
+    near row 1700: 11, over the edge, 337 km/h, -10.9 m to the left, nose 28
+    near row 1800: 1, over the edge, 331 km/h, -10.9 m to the left, nose 27
+    near row 2000: 7, over the edge, 260 km/h, 11.7 m to the left, nose -16
+    near row 2200: 2, over the edge, 202 km/h, 10.1 m to the left, nose -9
+    near row 2700: 4, over the edge, 404 km/h, -9.1 m to the left, nose 23
+    near row 2900: 10, over the edge, 295 km/h, 11.0 m to the left, nose -33
+    near row 3700: 1, over the edge, 205 km/h, 9.1 m to the left, nose -24
+    near row 4000: 14, over the edge, 350 km/h, -8.4 m to the left, nose 9
+    near row 4800: 1, over the edge, 312 km/h, 10.6 m to the left, nose -37
+    near row 9000: 12, over the edge, 366 km/h, -11.3 m to the left, nose 4
+asked, km/h, rows 7120 to 7360 by 20
+th_0.84_0.7    388 400 412 423 419 407 395 384 376 369 366 369 370
+th_0.84_0.82   388 400 412 423 423 409 395 384 376 369 366 369 371
+th_0.84_1      388 400 412 423 427 410 395 384 376 369 366 369 371
+th_0.88_0.82   396 407 418 429 437 424 410 399 388 380 376 378 380
+th_0.8_0.82    382 393 405 416 403 388 374 362 354 358 356 355 361
+th_0.8_1       382 393 405 416 407 389 374 362 354 358 356 355 361
+th_0.92_0.82   405 416 427 437 444 431 417 405 395 385 381 383 384

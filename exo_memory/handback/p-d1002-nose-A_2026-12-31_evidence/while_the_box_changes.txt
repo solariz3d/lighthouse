@@ -1,0 +1,4 @@
+Thunderhead, chosen on    667 moments, mean miss of the nose in degrees: before 1.69 at 0.25 s, 3.10 at 0.5 s | after 1.35 at 0.25 s, 2.72 at 0.5 s
+Thunderhead, left out     622 moments, mean miss of the nose in degrees: before 2.32 at 0.25 s, 3.64 at 0.5 s | after 1.63 at 0.25 s, 3.00 at 0.5 s
+Sakura, unseen            150 moments, mean miss of the nose in degrees: before 0.83 at 0.25 s, 1.14 at 0.5 s | after 1.09 at 0.25 s, 1.39 at 0.5 s
+Centrifuge, unseen         38 moments, mean miss of the nose in degrees: before 0.64 at 0.25 s, 0.85 at 0.5 s | after 0.89 at 0.25 s, 1.11 at 0.5 s

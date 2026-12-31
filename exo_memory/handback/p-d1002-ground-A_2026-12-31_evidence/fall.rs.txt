@@ -1,0 +1,10 @@
+//! fall <roads.txt> <track no.> <decisions.tsv> <row> [s, 2.5]: the practice car put down in a drive at a row, sixteen of it, with the drive's own presses; beside the game, every 0.25 s
+use coach::{record::{self}, roads::Order}; use place::Ended;
+fn main() { let a: Vec<String> = std::env::args().collect(); let o = Order::read(&a[1]).unwrap(); let track: usize = a[2].parse().unwrap(); let s = record::read(&a[3]).unwrap(); let row: f64 = a[4].parse().unwrap(); let secs: f32 = a.get(5).map_or(2.5, |x| x.parse().unwrap()); const N: usize = 16;
+    let from = s.iter().position(|z| z.row >= row && z.phase == 1.0).unwrap(); let Some((i, mut p, _)) = (from..from + 40).find_map(|i| record::put_down(&o.world, track, &s, i, N).map(|(p, l)| (i, p, l))) else { println!("cannot be driven there"); return };
+    println!("{} row {:.0}, {:.0} km/h; game: row, left m, nose, km/h | practice, middle of {N}: the same, weight g, high m | lost of {N}", o.world.road(track).id, s[i].row, s[i].v * 3.6); let zero = s[i].left - p.truth()[0].left; let mut lost = vec![]; let mut why = vec![];
+    for n in 0..(secs / 0.012) as usize { let q = s[(i + n).min(s.len() - 1)]; let live: Vec<bool> = p.ended().iter().map(|e| *e == Ended::No).collect(); p.step(&vec![q.given(); N]);
+        for k in 0..N { if live[k] && p.ended()[k] != Ended::No { lost.push((n + 1) as f32 * 0.012); why.push(p.ended()[k].words()); } }
+        if (n + 1) % 21 == 0 { let g = s[(i + n + 1).min(s.len() - 1)]; let m = |f: &dyn Fn(&place::Truth) -> f32| { let mut v: Vec<f32> = p.truth().iter().map(f).collect(); v.sort_by(f32::total_cmp); (v[7] + v[8]) / 2.0 };
+            println!("  {:.2} | {:.0} {:+.1} {:+.0} {:.0} | {:.0} {:+.1} {:+.0} {:.0}  {:.1} {:.2} | {}", (n + 1) as f32 * 0.012, g.row, g.left, g.nose.to_degrees(), g.v * 3.6, m(&|t| t.row), m(&|t| t.left) + zero, m(&|t| t.nose.to_degrees()), m(&|t| t.speed * 3.6), m(&|t| t.weight), m(&|t| t.high), lost.len()); } }
+    println!("  lost {} of {N}: {}", lost.len(), lost.iter().zip(&why).map(|(t, w)| format!("{t:.2} s {w}")).collect::<Vec<_>>().join(", ")); }

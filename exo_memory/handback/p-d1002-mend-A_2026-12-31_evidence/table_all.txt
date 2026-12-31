@@ -1,0 +1,164 @@
+9 drives, 4068 moments; left out: flight 21, struck floor 228, freeze 6, no start found or the drive's end 48
+turning speed still missing at the start, rad/s: middle 0.037, 9 in 10 under 0.093
+
+Each cell: middle / 9 in 10 under / middle with its sign. + is: farther to the side the nose is out to, nose farther out, quicker, in practice than in the game.
+
+NOSE 0 to 8 degrees
+which | after | moments in slides of drives | m | degrees of nose | km/h
+all | 0.25 s | 1237 in 118 of 9 | 0.07 / 0.17 / +0.00 | 1.0 / 2.9 / -0.3 | 1.7 / 4.7 / -0.7
+  brake | 0.25 s | 305 in 66 of 9 | 0.06 / 0.19 / -0.02 | 0.9 / 2.8 / -0.3 | 1.0 / 4.0 / -0.3
+  no brake | 0.25 s | 932 in 96 of 9 | 0.07 / 0.17 / +0.01 | 1.0 / 2.9 / -0.2 | 2.0 / 4.8 / -0.9
+  the game beside itself (slides: pairs of drives) | 0.25 s | 1419 in 36 of 36 | 0.05 / 0.19 / +0.01 | 0.3 / 1.6 / -0.0 | 0.4 / 2.3 / -0.0
+  practice had lost the car by then: 0
+  brake, without the last 2 s | 0.25 s | 300 in 64 of 9 | 0.06 / 0.19 / -0.02 | 0.9 / 2.7 / -0.3 | 1.0 / 4.0 / -0.3
+  no brake, without the last 2 s | 0.25 s | 922 in 94 of 9 | 0.07 / 0.17 / +0.01 | 1.0 / 2.9 / -0.2 | 1.9 / 4.8 / -0.9
+  brake, any one drive left out | 0.25 s | m -0.03 to -0.01 | nose -0.3 to -0.3 | km/h -0.4 to -0.3
+  no brake, any one drive left out | 0.25 s | m +0.01 to +0.01 | nose -0.3 to -0.2 | km/h -1.0 to -0.9
+all | 0.5 s | 1197 in 109 of 9 | 0.27 / 0.69 / -0.04 | 1.4 / 4.9 / -0.5 | 3.1 / 9.3 / -0.4
+  brake | 0.5 s | 261 in 50 of 9 | 0.18 / 0.47 / -0.07 | 1.2 / 4.4 / -0.6 | 1.9 / 5.6 / -0.1
+  no brake | 0.5 s | 936 in 99 of 9 | 0.30 / 0.72 / -0.02 | 1.5 / 4.9 / -0.4 | 3.5 / 10.1 / -0.6
+  the game beside itself (slides: pairs of drives) | 0.5 s | 1342 in 36 of 36 | 0.08 / 0.31 / +0.01 | 0.4 / 2.1 / -0.0 | 0.6 / 2.7 / +0.0
+  practice had lost the car by then: 0
+  brake, without the last 2 s | 0.5 s | 259 in 49 of 9 | 0.18 / 0.46 / -0.07 | 1.2 / 4.3 / -0.6 | 1.8 / 5.5 / -0.1
+  no brake, without the last 2 s | 0.5 s | 927 in 98 of 9 | 0.30 / 0.70 / -0.02 | 1.5 / 4.8 / -0.4 | 3.5 / 10.1 / -0.7
+  brake, any one drive left out | 0.5 s | m -0.08 to -0.05 | nose -0.6 to -0.6 | km/h -0.4 to -0.0
+  no brake, any one drive left out | 0.5 s | m -0.05 to -0.00 | nose -0.4 to -0.3 | km/h -0.7 to -0.5
+all | 1 s | 1153 in 102 of 9 | 1.10 / 3.05 / -0.12 | 2.2 / 10.3 / -0.7 | 4.0 / 14.0 / +1.0
+  brake | 1 s | 223 in 41 of 9 | 0.60 / 1.93 / -0.36 | 2.1 / 11.2 / -1.2 | 3.6 / 7.3 / +1.9
+  no brake | 1 s | 930 in 100 of 9 | 1.25 / 3.21 / -0.02 | 2.2 / 9.4 / -0.5 | 4.1 / 14.8 / +0.9
+  the game beside itself (slides: pairs of drives) | 1 s | 1283 in 36 of 36 | 0.13 / 0.45 / +0.02 | 0.4 / 2.0 / -0.0 | 0.9 / 4.9 / -0.1
+  practice had lost the car by then: 2
+  brake, without the last 2 s | 1 s | 221 in 40 of 9 | 0.60 / 1.88 / -0.35 | 2.1 / 11.1 / -1.1 | 3.6 / 7.2 / +1.9
+  no brake, without the last 2 s | 1 s | 922 in 99 of 9 | 1.24 / 3.09 / +0.00 | 2.2 / 8.6 / -0.5 | 4.1 / 14.8 / +0.9
+  brake, any one drive left out | 1 s | m -0.40 to -0.27 | nose -1.2 to -0.8 | km/h +0.9 to +2.2
+  no brake, any one drive left out | 1 s | m -0.07 to +0.06 | nose -0.6 to -0.5 | km/h +0.8 to +1.0
+  at once, brake, 301: practice less game (the game's own): across -0.1 (+8.0) m/s2, onward -0.5 (-20.8) m/s2, nose turns out after 0.1 s -0.01 (+0.00) rad/s, apart 0.11
+  at once, no brake, 936: practice less game (the game's own): across +0.2 (+14.8) m/s2, onward -1.1 (+12.2) m/s2, nose turns out after 0.1 s -0.04 (+0.05) rad/s, apart 0.12
+
+NOSE 8 to 16 degrees
+which | after | moments in slides of drives | m | degrees of nose | km/h
+all | 0.25 s | 1373 in 97 of 9 | 0.08 / 0.21 / -0.01 | 1.5 / 4.0 / -1.0 | 1.3 / 3.7 / +0.1
+  brake | 0.25 s | 160 in 62 of 9 | 0.09 / 0.28 / -0.01 | 2.2 / 5.0 / -1.7 | 1.2 / 3.5 / -0.2
+  no brake | 0.25 s | 1213 in 96 of 9 | 0.07 / 0.20 / -0.00 | 1.4 / 3.8 / -0.8 | 1.3 / 3.7 / +0.2
+  the game beside itself (slides: pairs of drives) | 0.25 s | 1787 in 36 of 36 | 0.05 / 0.26 / +0.00 | 0.4 / 1.5 / +0.0 | 0.3 / 1.4 / -0.0
+  practice had lost the car by then: 2
+  brake, without the last 2 s | 0.25 s | 158 in 60 of 9 | 0.09 / 0.27 / -0.01 | 2.2 / 4.8 / -1.7 | 1.1 / 3.5 / -0.2
+  no brake, without the last 2 s | 0.25 s | 1200 in 92 of 9 | 0.07 / 0.20 / -0.00 | 1.4 / 3.8 / -0.8 | 1.3 / 3.7 / +0.2
+  brake, any one drive left out | 0.25 s | m -0.02 to -0.01 | nose -1.9 to -1.6 | km/h -0.2 to -0.1
+  no brake, any one drive left out | 0.25 s | m -0.01 to -0.00 | nose -0.9 to -0.8 | km/h +0.1 to +0.2
+all | 0.5 s | 1353 in 97 of 9 | 0.30 / 0.77 / -0.06 | 1.9 / 5.2 / -1.2 | 2.9 / 8.3 / -0.2
+  brake | 0.5 s | 144 in 45 of 9 | 0.37 / 1.07 / -0.13 | 3.1 / 15.4 / -2.5 | 1.8 / 6.2 / -0.5
+  no brake | 0.5 s | 1209 in 95 of 9 | 0.28 / 0.74 / -0.06 | 1.9 / 4.7 / -1.1 | 3.0 / 8.6 / -0.2
+  the game beside itself (slides: pairs of drives) | 0.5 s | 1747 in 36 of 36 | 0.11 / 0.54 / +0.01 | 0.5 / 2.1 / +0.0 | 0.5 / 2.2 / -0.0
+  practice had lost the car by then: 4
+  brake, without the last 2 s | 0.5 s | 143 in 44 of 9 | 0.37 / 1.06 / -0.12 | 3.1 / 15.4 / -2.0 | 1.8 / 6.1 / -0.5
+  no brake, without the last 2 s | 0.5 s | 1197 in 92 of 9 | 0.28 / 0.73 / -0.05 | 1.9 / 4.7 / -1.1 | 3.0 / 8.4 / -0.2
+  brake, any one drive left out | 0.5 s | m -0.20 to -0.08 | nose -2.9 to -1.8 | km/h -0.7 to -0.4
+  no brake, any one drive left out | 0.5 s | m -0.06 to -0.05 | nose -1.2 to -1.0 | km/h -0.3 to -0.1
+all | 1 s | 1329 in 91 of 9 | 1.31 / 3.40 / -0.37 | 2.1 / 7.0 / -1.3 | 4.8 / 11.7 / -0.3
+  brake | 1 s | 134 in 36 of 9 | 1.83 / 5.19 / -1.31 | 5.0 / 17.3 / -1.9 | 5.3 / 10.8 / -0.4
+  no brake | 1 s | 1195 in 88 of 9 | 1.25 / 3.27 / -0.36 | 1.8 / 6.1 / -1.3 | 4.7 / 11.7 / -0.2
+  the game beside itself (slides: pairs of drives) | 1 s | 1712 in 36 of 36 | 0.15 / 0.96 / +0.02 | 0.4 / 1.8 / +0.0 | 0.7 / 2.9 / -0.0
+  practice had lost the car by then: 6
+  brake, without the last 2 s | 1 s | 133 in 35 of 9 | 1.83 / 4.91 / -1.19 | 5.0 / 17.0 / -1.8 | 5.3 / 10.5 / -0.4
+  no brake, without the last 2 s | 1 s | 1185 in 85 of 9 | 1.25 / 3.17 / -0.36 | 1.8 / 5.8 / -1.3 | 4.7 / 11.4 / -0.2
+  brake, any one drive left out | 1 s | m -1.48 to -0.73 | nose -2.5 to -1.4 | km/h -0.6 to -0.3
+  no brake, any one drive left out | 1 s | m -0.39 to -0.32 | nose -1.3 to -1.3 | km/h -0.3 to -0.1
+  at once, brake, 163: practice less game (the game's own): across -0.0 (+35.5) m/s2, onward +0.1 (-17.6) m/s2, nose turns out after 0.1 s -0.13 (+0.25) rad/s, apart 0.23
+  at once, no brake, 1211: practice less game (the game's own): across -1.0 (+39.7) m/s2, onward +0.3 (+7.9) m/s2, nose turns out after 0.1 s -0.09 (+0.01) rad/s, apart 0.16
+
+NOSE 16 to 24 degrees
+which | after | moments in slides of drives | m | degrees of nose | km/h
+all | 0.25 s | 1004 in 122 of 9 | 0.08 / 0.21 / +0.02 | 1.3 / 5.0 / -0.6 | 1.7 / 4.1 / -0.3
+  brake | 0.25 s | 134 in 47 of 9 | 0.10 / 0.27 / +0.06 | 2.7 / 8.5 / +0.2 | 1.8 / 4.3 / -0.1
+  no brake | 0.25 s | 870 in 112 of 9 | 0.07 / 0.20 / +0.01 | 1.2 / 4.2 / -0.6 | 1.7 / 4.1 / -0.4
+  the game beside itself (slides: pairs of drives) | 0.25 s | 1411 in 36 of 36 | 0.06 / 0.33 / +0.00 | 0.4 / 1.9 / +0.0 | 0.4 / 3.7 / -0.0
+  practice had lost the car by then: 0
+  brake, without the last 2 s | 0.25 s | 131 in 46 of 9 | 0.09 / 0.26 / +0.07 | 2.7 / 8.2 / +0.2 | 1.8 / 4.3 / -0.1
+  no brake, without the last 2 s | 0.25 s | 854 in 109 of 9 | 0.07 / 0.19 / +0.01 | 1.2 / 4.2 / -0.6 | 1.7 / 4.1 / -0.4
+  brake, any one drive left out | 0.25 s | m +0.06 to +0.07 | nose +0.0 to +0.3 | km/h -0.2 to +0.1
+  no brake, any one drive left out | 0.25 s | m +0.00 to +0.01 | nose -0.6 to -0.5 | km/h -0.5 to -0.3
+all | 0.5 s | 988 in 116 of 9 | 0.26 / 0.73 / +0.02 | 1.8 / 7.3 / -0.1 | 3.9 / 12.5 / -1.7
+  brake | 0.5 s | 134 in 44 of 9 | 0.47 / 1.05 / +0.34 | 4.4 / 20.3 / +0.5 | 3.7 / 6.6 / -1.1
+  no brake | 0.5 s | 854 in 106 of 9 | 0.22 / 0.68 / -0.01 | 1.6 / 6.7 / -0.2 | 3.9 / 12.8 / -1.8
+  the game beside itself (slides: pairs of drives) | 0.5 s | 1387 in 36 of 36 | 0.11 / 0.58 / +0.01 | 0.4 / 2.2 / +0.0 | 0.6 / 5.7 / -0.1
+  practice had lost the car by then: 1
+  brake, without the last 2 s | 0.5 s | 132 in 43 of 9 | 0.47 / 1.04 / +0.35 | 4.4 / 19.2 / +0.5 | 3.7 / 6.4 / -1.2
+  no brake, without the last 2 s | 0.5 s | 841 in 103 of 9 | 0.22 / 0.67 / -0.01 | 1.5 / 6.5 / -0.2 | 3.9 / 12.8 / -1.7
+  brake, any one drive left out | 0.5 s | m +0.33 to +0.36 | nose +0.2 to +0.7 | km/h -1.3 to -1.0
+  no brake, any one drive left out | 0.5 s | m -0.01 to -0.00 | nose -0.2 to -0.1 | km/h -2.0 to -1.7
+all | 1 s | 932 in 107 of 9 | 1.20 / 4.14 / +0.05 | 1.9 / 6.8 / -0.8 | 6.2 / 14.2 / -1.6
+  brake | 1 s | 105 in 26 of 9 | 3.22 / 6.23 / +2.27 | 2.4 / 7.3 / +0.7 | 7.8 / 10.6 / -7.2
+  no brake | 1 s | 827 in 99 of 9 | 0.99 / 3.13 / -0.01 | 1.9 / 6.7 / -0.9 | 6.0 / 14.4 / -1.0
+  the game beside itself (slides: pairs of drives) | 1 s | 1306 in 36 of 36 | 0.15 / 0.75 / +0.02 | 0.4 / 2.0 / +0.0 | 1.0 / 6.6 / -0.1
+  practice had lost the car by then: 8
+  brake, without the last 2 s | 1 s | 103 in 25 of 9 | 3.19 / 6.11 / +2.29 | 2.3 / 7.1 / +0.7 | 7.8 / 10.6 / -7.3
+  no brake, without the last 2 s | 1 s | 819 in 97 of 9 | 0.98 / 3.00 / -0.01 | 1.9 / 6.5 / -0.9 | 6.0 / 14.4 / -1.0
+  brake, any one drive left out | 1 s | m +2.07 to +2.62 | nose +0.7 to +0.9 | km/h -7.9 to -6.8
+  no brake, any one drive left out | 1 s | m -0.06 to +0.02 | nose -1.0 to -0.8 | km/h -1.6 to -0.5
+  at once, brake, 149: practice less game (the game's own): across +0.2 (+50.5) m/s2, onward +0.9 (-26.3) m/s2, nose turns out after 0.1 s +0.02 (-0.06) rad/s, apart 0.21
+  at once, no brake, 855: practice less game (the game's own): across -3.7 (+76.4) m/s2, onward +0.9 (+3.1) m/s2, nose turns out after 0.1 s -0.06 (-0.06) rad/s, apart 0.14
+
+NOSE 24 to 35 degrees
+which | after | moments in slides of drives | m | degrees of nose | km/h
+all | 0.25 s | 120 in 40 of 9 | 0.08 / 0.38 / +0.01 | 3.9 / 12.2 / -0.3 | 2.7 / 4.5 / -1.0
+  brake | 0.25 s | 33 in 12 of 7 | 0.09 / 0.44 / +0.03 | 7.3 / 12.4 / -7.3 | 2.8 / 3.7 / +2.5
+  no brake | 0.25 s | 87 in 34 of 9 | 0.08 / 0.29 / +0.01 | 3.6 / 11.5 / +1.5 | 2.7 / 4.5 / -2.2
+  the game beside itself (slides: pairs of drives) | 0.25 s | 101 in 13 of 13 | 0.07 / 0.20 / -0.02 | 0.9 / 3.5 / +0.1 | 0.6 / 2.6 / +0.2
+  practice had lost the car by then: 0
+  brake, without the last 2 s | 0.25 s | 28 in 11 of 6 | 0.08 / 0.39 / +0.01 | 5.7 / 12.4 / -7.3 | 2.8 / 3.7 / +2.7
+  no brake, without the last 2 s | 0.25 s | 76 in 31 of 8 | 0.08 / 0.26 / -0.00 | 3.5 / 8.5 / +1.5 | 2.6 / 4.2 / -2.5
+  brake, any one drive left out | 0.25 s | m +0.01 to +0.04 | nose -7.8 to -5.3 | km/h +2.4 to +2.7
+  no brake, any one drive left out | 0.25 s | m -0.00 to +0.02 | nose +1.4 to +1.6 | km/h -2.2 to -2.1
+all | 0.5 s | 118 in 40 of 9 | 0.37 / 1.64 / +0.30 | 4.1 / 17.9 / +1.6 | 5.8 / 10.5 / -3.8
+  brake | 0.5 s | 38 in 15 of 8 | 0.35 / 1.65 / +0.09 | 5.3 / 28.2 / -4.8 | 4.6 / 8.1 / +3.1
+  no brake | 0.5 s | 80 in 32 of 8 | 0.39 / 1.59 / +0.30 | 3.3 / 14.5 / +1.8 | 6.1 / 10.7 / -5.6
+  the game beside itself (slides: pairs of drives) | 0.5 s | 96 in 13 of 13 | 0.12 / 0.39 / -0.01 | 1.4 / 6.5 / +0.2 | 1.1 / 3.5 / +0.1
+  practice had lost the car by then: 2
+  brake, without the last 2 s | 0.5 s | 34 in 13 of 6 | 0.35 / 1.65 / +0.07 | 5.2 / 22.1 / -3.9 | 4.4 / 8.1 / +2.7
+  no brake, without the last 2 s | 0.5 s | 70 in 30 of 8 | 0.37 / 1.18 / +0.28 | 3.1 / 13.2 / +1.8 | 6.1 / 10.1 / -5.7
+  brake, any one drive left out | 0.5 s | m +0.07 to +0.30 | nose -6.4 to -3.9 | km/h +2.8 to +4.2
+  no brake, any one drive left out | 0.5 s | m +0.29 to +0.37 | nose +1.8 to +2.1 | km/h -5.7 to -5.0
+all | 1 s | 83 in 34 of 9 | 2.61 / 5.02 / +1.50 | 2.5 / 10.3 / -0.8 | 7.1 / 13.2 / -6.1
+  brake | 1 s | 14 in 7 of 6 | 3.13 / 4.88 / -3.31 | 2.7 / 30.3 / -0.1 | 5.1 / 9.5 / +5.1
+  no brake | 1 s | 69 in 29 of 9 | 2.42 / 5.07 / +2.12 | 2.5 / 8.2 / -1.3 | 8.0 / 13.4 / -7.1
+  the game beside itself (slides: pairs of drives) | 1 s | 65 in 13 of 13 | 0.15 / 0.38 / -0.01 | 0.6 / 1.9 / -0.0 | 1.3 / 3.4 / +1.0
+  practice had lost the car by then: 15
+  brake, without the last 2 s | 1 s | 12 in 6 of 5 | 3.13 / 4.88 / -3.31 | 2.7 / 30.3 / -2.0 | 6.2 / 9.5 / +6.2
+  no brake, without the last 2 s | 1 s | 64 in 26 of 8 | 2.42 / 4.46 / +2.12 | 2.5 / 7.4 / -1.5 | 7.7 / 12.9 / -7.8
+  brake, any one drive left out | 1 s | m -3.41 to -2.85 | nose -2.0 to +0.3 | km/h +3.7 to +6.2
+  no brake, any one drive left out | 1 s | m +1.56 to +2.16 | nose -1.5 to +0.6 | km/h -8.0 to -6.6
+  at once, brake, 37: practice less game (the game's own): across +2.8 (+40.6) m/s2, onward +0.2 (-32.1) m/s2, nose turns out after 0.1 s -0.56 (-0.14) rad/s, apart 0.56
+  at once, no brake, 83: practice less game (the game's own): across +0.2 (+67.6) m/s2, onward -0.1 (-6.4) m/s2, nose turns out after 0.1 s +0.10 (-0.32) rad/s, apart 0.41
+
+NOSE 35 to 180 degrees
+which | after | moments in slides of drives | m | degrees of nose | km/h
+all | 0.25 s | 28 in 7 of 5 | 0.27 / 0.67 / +0.05 | 20.9 / 53.4 / -21.1 | 4.6 / 9.0 / +0.5
+  brake | 0.25 s | 7 in 2 of 2 | 0.10 / 0.39 / +0.05 | 50.1 / 64.0 / -50.1 | 3.9 / 5.9 / +2.1
+  no brake | 0.25 s | 21 in 6 of 4 | 0.37 / 0.67 / +0.05 | 14.5 / 29.5 / -9.0 | 5.1 / 11.2 / +0.5
+  the game beside itself (slides: pairs of drives) | 0.25 s | 5 in 3 of 3 | 0.15 / 0.17 / -0.15 | 1.0 / 2.2 / -0.4 | 0.7 / 0.9 / +0.3
+  practice had lost the car by then: 1
+  brake, without the last 2 s | 0.25 s | 4 in 1 of 1 | 0.05 / 0.10 / -0.01 | 41.2 / 48.8 / -48.8 | 2.4 / 3.9 / +2.4
+  no brake, without the last 2 s | 0.25 s | 13 in 4 of 3 | 0.37 / 0.60 / +0.16 | 10.5 / 27.9 / -10.5 | 5.1 / 6.7 / -1.1
+  brake, any one drive left out | 0.25 s | m -0.01 to +0.39 | nose -64.0 to -48.8 | km/h -4.5 to +2.4
+  no brake, any one drive left out | 0.25 s | m -0.02 to +0.16 | nose -10.5 to -3.0 | km/h -1.1 to +8.7
+all | 0.5 s | 26 in 7 of 5 | 0.78 / 1.43 / +0.60 | 28.3 / 111.4 / -28.3 | 9.8 / 21.3 / -0.2
+  brake | 0.5 s | 6 in 2 of 2 | 0.60 / 2.45 / +0.60 | 108.1 / 137.3 / -121.0 | 8.5 / 13.6 / +8.5
+  no brake | 0.5 s | 20 in 6 of 4 | 0.78 / 1.19 / +0.22 | 24.1 / 53.8 / -12.5 | 11.1 / 21.5 / -5.6
+  the game beside itself (slides: pairs of drives) | 0.5 s | 5 in 3 of 3 | 0.14 / 0.15 / -0.14 | 0.3 / 1.2 / +0.1 | 0.4 / 1.4 / -0.4
+  practice had lost the car by then: 2
+  brake, without the last 2 s | 0.5 s | 3 in 1 of 1 | 0.58 / 0.58 / +0.58 | 96.7 / 96.7 / -96.7 | 13.6 / 13.6 / +13.6
+  no brake, without the last 2 s | 0.5 s | 14 in 4 of 3 | 0.80 / 1.13 / +0.74 | 13.8 / 53.8 / -24.1 | 11.1 / 18.1 / -8.4
+  brake, any one drive left out | 0.5 s | m +0.58 to +2.45 | nose -137.3 to -96.7 | km/h +4.2 to +13.6
+  no brake, any one drive left out | 0.5 s | m +0.16 to +0.74 | nose -28.3 to -7.3 | km/h -6.6 to +14.2
+all | 1 s | 23 in 7 of 5 | 2.75 / 5.18 / +0.76 | 31.0 / 155.3 / +0.5 | 16.5 / 60.8 / +3.3
+  brake | 1 s | 1 in 1 of 1 | 3.84 / 3.84 / -3.84 | 173.2 / 173.2 / -173.2 | 42.6 / 42.6 / +42.6
+  no brake | 1 s | 22 in 7 of 5 | 2.73 / 5.18 / +0.76 | 18.7 / 153.1 / +0.5 | 16.0 / 60.8 / -3.9
+  the game beside itself (slides: pairs of drives) | 1 s | 5 in 3 of 3 | 0.26 / 0.38 / +0.26 | 0.7 / 0.8 / +0.7 | 1.3 / 1.3 / +0.8
+  practice had lost the car by then: 3
+  brake, without the last 2 s | 1 s | 1 in 1 of 1 | 3.84 / 3.84 / -3.84 | 173.2 / 173.2 / -173.2 | 42.6 / 42.6 / +42.6
+  no brake, without the last 2 s | 1 s | 15 in 4 of 3 | 2.09 / 2.96 / -0.90 | 12.3 / 155.3 / -5.1 | 14.1 / 64.9 / -5.3
+  brake, any one drive left out | 1 s | m -3.84 to -3.84 | nose -173.2 to -173.2 | km/h +42.6 to +42.6
+  no brake, any one drive left out | 1 s | m +0.29 to +3.75 | nose -0.6 to +70.5 | km/h -5.3 to +51.6
+  at once, brake, 9: practice less game (the game's own): across -2.9 (+26.6) m/s2, onward +2.0 (-32.2) m/s2, nose turns out after 0.1 s -3.57 (+2.20) rad/s, apart 3.57
+  at once, no brake, 20: practice less game (the game's own): across -6.1 (+52.1) m/s2, onward -0.1 (-3.5) m/s2, nose turns out after 0.1 s -1.01 (-0.42) rad/s, apart 1.03

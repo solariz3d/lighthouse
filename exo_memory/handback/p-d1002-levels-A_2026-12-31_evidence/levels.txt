@@ -1,0 +1,82 @@
+# eight: practice car, 12 starts; then the older trial
+== amateur below the top 0.4, seed 2: dares 0.928 of the grip; 21 bends, its place -2.9 to 2.75 m to the left of the fastest line; turned in off the moment in 4, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 1.0 times a lap, whole 0 of 12
+    near row 4500: 12, over the edge, 364 km/h, -12.1 m to the left, nose 24
+NOT ROUND: over an edge at row 4763 4823 4883 4943 (the trial's road goes on there): 140.00 s, a flying lap of 9629 rows at 1
+== amateur_b below the top 0.4, seed 5: dares 0.928 of the grip; 21 bends, its place -2 to 2.97 m to the left of the fastest line; turned in off the moment in 7, mostly too late
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 135.7 s
+NOT ROUND: lost at row 4838 (put back 120 m on) over an edge at row 4758 4818 (the trial's road goes on there): 135.86 s, a flying lap of 9629 rows at 1
+== amateur_c below the top 0.4, seed 8: dares 0.928 of the grip; 21 bends, its place -3.92 to 5.05 m to the left of the fastest line; turned in off the moment in 4, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 10 of 12, about 144.5 s
+    near row 1600: 1, over the edge, 305 km/h, 10.2 m to the left, nose -28
+    near row 1700: 1, over the edge, 258 km/h, 9.5 m to the left, nose -26
+    near row 4400: 1, over the edge, 390 km/h, 12.1 m to the left, nose -34
+ROUND: 146.34 s, a flying lap of 9629 rows at 1
+== easy below the top 0.75, seed 3: dares 0.865 of the grip; 21 bends, its place -7.13 to 9.36 m to the left of the fastest line; turned in off the moment in 8, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 170.5 s
+ROUND: 176.50 s, a flying lap of 9629 rows at 1
+== easy_b below the top 0.75, seed 6: dares 0.865 of the grip; 21 bends, its place -4.86 to 5.57 m to the left of the fastest line; turned in off the moment in 5, mostly too late
+thunderhead_raceway__no_dogbowls   lost 0.3 times a lap, whole 8 of 12, about 152.1 s
+    near row 4400: 4, over the edge, 335 km/h, 12.1 m to the left, nose -22
+ROUND: 154.75 s, a flying lap of 9629 rows at 1
+== easy_c below the top 0.75, seed 9: dares 0.865 of the grip; 21 bends, its place -3.99 to 6.92 m to the left of the fastest line; turned in off the moment in 7, mostly too late
+thunderhead_raceway__no_dogbowls   lost 0.9 times a lap, whole 2 of 12, about 154.2 s
+    near row 1600: 1, over the edge, 225 km/h, 10.8 m to the left, nose -32
+    near row 4400: 10, over the edge, 361 km/h, 12.1 m to the left, nose -20
+ROUND: 156.16 s, a flying lap of 9629 rows at 1
+== fast below the top 0.15, seed 7: dares 0.973 of the grip; 21 bends, its place -1.05 to 0.91 m to the left of the fastest line; turned in off the moment in 1, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 9 of 12, about 129.9 s
+    near row 4800: 3, over the edge, 288 km/h, 10.7 m to the left, nose -33
+ROUND: 130.83 s, a flying lap of 9629 rows at 1
+== fast_b below the top 0.15, seed 2: dares 0.973 of the grip; 21 bends, its place -1.09 to 1.03 m to the left of the fastest line; turned in off the moment in 3, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 1.1 times a lap, whole 1 of 12, about 132.3 s
+    near row 1300: 1, over the edge, 428 km/h, 10.6 m to the left, nose -28
+    near row 4800: 12, over the edge, 281 km/h, 10.6 m to the left, nose -41
+ROUND: 130.65 s, a flying lap of 9629 rows at 1
+== fast_c below the top 0.15, seed 3: dares 0.973 of the grip; 21 bends, its place -1.43 to 1.87 m to the left of the fastest line; turned in off the moment in 4, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.5 times a lap, whole 6 of 12, about 131.7 s
+    near row 4800: 6, over the edge, 285 km/h, 10.7 m to the left, nose -41
+NOT ROUND: lost at row 4814 (put back 120 m on) over an edge at row 4624 4684 4769 (the trial's road goes on there): 132.54 s, a flying lap of 9629 rows at 1
+== top below the top 0, seed 1: dares 1 of the grip
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 8 of 12, about 124.8 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 299 km/h, -9.4 m to the left, nose 6
+    near row 4700: 3, over the edge, 378 km/h, -11.2 m to the left, nose 29
+ROUND: 124.05 s, a flying lap of 9629 rows at 1
+# same: practice car, 12 starts; then the older trial
+== amateur below the top 0.4, seed 8: dares 0.928 of the grip; 21 bends, its place -3.92 to 5.05 m to the left of the fastest line; turned in off the moment in 4, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 10 of 12, about 144.5 s
+    near row 1600: 1, over the edge, 305 km/h, 10.2 m to the left, nose -28
+    near row 1700: 1, over the edge, 258 km/h, 9.5 m to the left, nose -26
+    near row 4400: 1, over the edge, 390 km/h, 12.1 m to the left, nose -34
+ROUND: 146.34 s, a flying lap of 9629 rows at 1
+== easy below the top 0.75, seed 8: dares 0.865 of the grip; 21 bends, its place -7.35 to 9.48 m to the left of the fastest line; turned in off the moment in 9, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 173.3 s
+ROUND: 180.84 s, a flying lap of 9629 rows at 1
+== easy_x below the top 1, seed 8: dares 0.82 of the grip; 21 bends, its place -9.81 to 11.76 m to the left of the fastest line; turned in off the moment in 11, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 192.7 s
+ROUND: 203.20 s, a flying lap of 9629 rows at 1
+== fast below the top 0.15, seed 8: dares 0.973 of the grip; 21 bends, its place -1.47 to 1.9 m to the left of the fastest line; turned in off the moment in 1, mostly too soon
+thunderhead_raceway__no_dogbowls   lost 0.6 times a lap, whole 5 of 12, about 130.2 s
+    near row 4500: 1, over the edge, 363 km/h, -12.2 m to the left, nose 38
+    near row 4600: 1, over the edge, 357 km/h, -12.2 m to the left, nose 40
+    near row 4800: 5, over the edge, 271 km/h, 10.6 m to the left, nose -39
+NOT ROUND: over an edge at row 4769 4829 4889 (the trial's road goes on there): 132.19 s, a flying lap of 9629 rows at 1
+== top below the top 0, seed 1: dares 1 of the grip
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 8 of 12, about 124.8 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 299 km/h, -9.4 m to the left, nose 6
+    near row 4700: 3, over the edge, 378 km/h, -11.2 m to the left, nose 29
+ROUND: 124.05 s, a flying lap of 9629 rows at 1
+# the four, how far apart
+top / fast: apart 0.5 m in the middle, 9 in 10 under 1.2, most 4.2; over 1 m 19 %, over 2 m 1 % of the way
+top / amateur: apart 2.5 m in the middle, 9 in 10 under 4.1, most 8.5; over 1 m 75 %, over 2 m 62 % of the way
+top / easy: apart 4.9 m in the middle, 9 in 10 under 7.3, most 12.3; over 1 m 87 %, over 2 m 75 % of the way
+fast / amateur: apart 1.8 m in the middle, 9 in 10 under 3.3, most 6.8; over 1 m 74 %, over 2 m 42 % of the way
+fast / easy: apart 4.2 m in the middle, 9 in 10 under 6.5, most 11.9; over 1 m 85 %, over 2 m 73 % of the way
+amateur / easy: apart 2.1 m in the middle, 9 in 10 under 3.4, most 6.1; over 1 m 73 %, over 2 m 54 % of the way
+the 4 together cover 4.4 m of 20.6 m of road, mean
+top: 124.1 s, fastest 543 km/h, at the lip 348, sideways turns back 54 times
+fast: 130.8 s, fastest 522 km/h, at the lip 348, sideways turns back 52 times
+amateur: 146.3 s, fastest 510 km/h, at the lip 348, sideways turns back 37 times
+easy: 180.8 s, fastest 481 km/h, at the lip 342, sideways turns back 39 times

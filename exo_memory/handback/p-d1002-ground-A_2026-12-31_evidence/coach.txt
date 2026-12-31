@@ -1,0 +1,64 @@
+== big_sak_old.txt
+alone the car on springs, its copies all the measured one
+sakura_speedway                    lost 0.8 times a lap, whole 29 of 60, about 212.3 s
+    near row 1800: 1, over the edge, 382 km/h, -14.8 m to the left, nose 25
+    near row 2100: 4, over the edge, 384 km/h, -15.2 m to the left, nose 17
+    near row 2200: 2, over the edge, 385 km/h, 15.0 m to the left, nose 26
+    near row 2300: 2, over the edge, 386 km/h, -14.6 m to the left, nose -38
+    near row 2900: 2, over the edge, 395 km/h, -14.5 m to the left, nose 26
+    near row 6600: 4, over the edge, 236 km/h, -14.9 m to the left, nose 19
+    near row 7700: 2, over the edge, 361 km/h, -14.5 m to the left, nose 5
+    near row 7800: 4, over the edge, 366 km/h, 14.4 m to the left, nose 40
+    near row 8400: 7, over the edge, 342 km/h, -14.3 m to the left, nose 39
+    near row 17400: 1, over the edge, 272 km/h, 14.4 m to the left, nose -9
+    near row 18700: 9, over the edge, 346 km/h, 14.5 m to the left, nose -42
+    near row 18800: 5, over the edge, 342 km/h, 14.6 m to the left, nose -19
+    near row 18900: 3, over the edge, 305 km/h, 14.8 m to the left, nose 12
+37 s of work
+== big_sakura_3.txt
+alone the car on springs, its copies all the measured one
+sakura_speedway                    lost 1.8 times a lap, whole 0 of 60
+    near row 1800: 1, over the edge, 382 km/h, -14.8 m to the left, nose 25
+    near row 2100: 2, over the edge, 384 km/h, -15.2 m to the left, nose 17
+    near row 2200: 12, over the edge, 398 km/h, -14.8 m to the left, nose -29
+    near row 2300: 6, over the edge, 415 km/h, 14.6 m to the left, nose 46
+    near row 2400: 1, over the edge, 416 km/h, 14.4 m to the left, nose 24
+    near row 2900: 4, over the edge, 395 km/h, -14.5 m to the left, nose 26
+    near row 5100: 1, over the edge, 211 km/h, -14.5 m to the left, nose 16
+    near row 6600: 2, over the edge, 236 km/h, -14.9 m to the left, nose 19
+    near row 7800: 4, over the edge, 364 km/h, 14.5 m to the left, nose 39
+    near row 8400: 5, over the edge, 340 km/h, -14.3 m to the left, nose 42
+    near row 8500: 58, over the edge, 348 km/h, 14.5 m to the left, nose -16
+    near row 17400: 1, over the edge, 272 km/h, 14.4 m to the left, nose -9
+    near row 18700: 4, over the edge, 351 km/h, 14.5 m to the left, nose -13
+    near row 18800: 1, over the edge, 331 km/h, 14.6 m to the left, nose -32
+    near row 18900: 3, over the edge, 320 km/h, 14.6 m to the left, nose -1
+20 s of work
+== big_centri_3.txt
+alone the car on springs, its copies all the measured one
+centrifuge                         lost 0.0 times a lap, whole 60 of 60, about 298.7 s
+27 s of work
+== big_thunde_3.txt
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 59 of 60, about 143.0 s
+    near row 1700: 1, over the edge, 253 km/h, 8.9 m to the left, nose -8
+13 s of work
+== p_centri_new.txt
+alone the car without springs, its copies all the measured one
+centrifuge                         lost 0.0 times a lap, whole 60 of 60, about 298.7 s
+25 s of work
+== p_centri_old.txt
+alone the car without springs, its copies all the measured one
+centrifuge                         lost 0.0 times a lap, whole 58 of 60, about 298.6 s
+    near row 34300: 2, over the edge, 384 km/h, 13.1 m to the left, nose -15
+44 s of work
+== p_thunde_new.txt
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 59 of 60, about 142.9 s
+    near row 1700: 1, over the edge, 255 km/h, 8.9 m to the left, nose -5
+13 s of work
+== p_thunde_old.txt
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 59 of 60, about 142.9 s
+    near row 1700: 1, over the edge, 255 km/h, 8.9 m to the left, nose -5
+21 s of work
