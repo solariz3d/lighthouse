@@ -1,0 +1,6 @@
+#!/bin/bash
+# one car by the one command, from the joined branch:  bash car.sh <short> <th|cw|sk> <share> [more for track_car.js]
+cd /z/consonance/e-d1000/whole; A=G:/SteamLibrary/steamapps/common/assettocorsa/content; W=C:/consonance-scratch/e-d994; N=$1 k=$2 P=$3; shift 3
+case $k in th) T=thunderhead_raceway Y=no_dogbowls L=Z:/consonance/e-d999/whole/t84/line; PR=$L/t180_profile_thunderhead_raceway__no_dogbowls.csv U=$L/t180_up_thunderhead_raceway__no_dogbowls.csv;; cw) T=centrifuge Y= PR=Z:/consonance/c-d999/cw/way.csv U=Z:/consonance/c-d999/cw/way.up.csv; set -- --bound Z:/consonance/c-d999/cw/way.most.csv "$@";; sk) T=sakura_speedway Y= PR=Z:/consonance/a-d998/skway/way.csv U=Z:/consonance/a-d998/skway/way.up.csv;; esac
+node --max-old-space-size=3500 $W/driver/real/track_car.js $A/tracks/$T "$Y" Z:/consonance/e-d1000/whole/$N --tree Z:/consonance/p-d987/builder --can Z:/consonance/a-d997/can/t180_car.txt --car $A/cars/ohyeah2389_t180_mach6 --name e_d999w_$N --setup Z:/consonance/a-d992/his_lap_1230.ini --share $P --stab -3 --override --line $PR --up $U "$@" > $N.build.txt 2>&1
+echo "$N exit $? from $(git -C $W log -1 --format=%h) dirty: $(git -C $W status --porcelain | wc -l)" >> $N.build.txt; tail -1 $N.build.txt

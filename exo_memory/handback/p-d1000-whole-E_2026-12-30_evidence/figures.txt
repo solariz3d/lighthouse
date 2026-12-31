@@ -1,0 +1,92 @@
+Whole-lap trials outside the game, roughness 0.25. Seed 0 is the road as it is. 8 parts, but where it says 4.
+c82 seed 0: ROUND: 36327 rows at 0.82; worst 2.4 m off at row 29791 | 0 leaves edge 2.2 m at row 29808
+c82 seed 3: ROUND: 36327 rows at 0.82; worst 2.4 m off at row 29790 | 0 leaves edge 2.3 m at row 29808
+c82 seed 7: ROUND: 36327 rows at 0.82; worst 2.4 m off at row 29787 | 0 leaves edge 2.4 m at row 29803
+c84 seed 0: ROUND: 36327 rows at 0.84; worst 3.1 m off at row 29789 | 0 leaves edge 1.6 m at row 29808
+c84 seed 3: ROUND: 36327 rows at 0.84; worst 2.9 m off at row 29781 | 0 leaves edge 1.8 m at row 29813
+c84 seed 7: ROUND: 36327 rows at 0.84; worst 3.6 m off at row 29785 | 0 leaves edge 1.2 m at row 29803
+s60 seed 0: ROUND: 21747 rows at 0.60; worst 2.5 m off at row 7305 | 0 leaves edge 1.5 m at row 7282
+s60 seed 11: ROUND: 21747 rows at 0.60; worst 2.5 m off at row 7301 | 0 leaves edge 1.4 m at row 7282
+s60 seed 3: ROUND: 21747 rows at 0.60; worst 2.7 m off at row 7298 | 0 leaves edge 1.1 m at row 7287
+s60 seed 7: ROUND: 21747 rows at 0.60; worst 2.5 m off at row 7308 | 0 leaves edge 1.5 m at row 7282
+s62 seed 0: ROUND: 21747 rows at 0.62; worst 2.5 m off at row 7306 | 0 leaves edge 1.5 m at row 7282
+s62 seed 11: ROUND: 21747 rows at 0.62; worst 2.5 m off at row 7302 | 0 leaves edge 1.4 m at row 7282
+s62 seed 3: ROUND: 21747 rows at 0.62; worst 2.8 m off at row 7302 | 0 leaves edge 1.1 m at row 7292
+s62 seed 7: ROUND: 21747 rows at 0.62; worst 2.5 m off at row 7308 | 0 leaves edge 1.5 m at row 7282
+s64 seed 0: ROUND: 21747 rows at 0.64; worst 2.5 m off at row 7306 | 0 leaves edge 1.5 m at row 7287
+s64 seed 11: ROUND: 21747 rows at 0.64; worst 2.5 m off at row 7305 | 0 leaves edge 1.4 m at row 7282
+s64 seed 3: ROUND: 21747 rows at 0.64; worst 2.8 m off at row 7307 | 0 leaves edge 1.2 m at row 7292
+s64 seed 7: NOT ROUND: 21747 rows at 0.64; worst 14.4 m off at row 2194 | 1 leaves edge 0.1 m at row 2194
+s68 seed 0: NOT ROUND: 21747 rows at 0.68; worst 39.9 m off at row 2230 | 1 leaves edge -25.7 m at row 2230
+s68 seed 7: ROUND: 21747 rows at 0.68; worst 2.7 m off at row 2031 | 0 leaves edge 1.4 m at row 7282
+s72 seed 0: NOT ROUND: 21747 rows at 0.72; worst 4.1 m off at row 2046 | 1 leaves edge 1.5 m at row 7287
+t83n seed 31: NOT ROUND: 9629 rows at 0.83; worst 16.9 m off at row 2252 | 1 leaves edge -13.5 m at row 2229
+t83n seed 32: ROUND: 9629 rows at 0.83; worst 2.0 m off at row 5769 | 0 leaves edge 2.2 m at row 4322
+t83n seed 33: NOT ROUND: 9629 rows at 0.83; worst 8.0 m off at row 2331 | 0 leaves edge -3.9 m at row 2317
+t83n seed 34: ROUND: 9629 rows at 0.83; worst 2.1 m off at row 5762 | 0 leaves edge 2.4 m at row 3107
+t83n seed 35: NOT ROUND: 9629 rows at 0.83; worst 10.9 m off at row 2335 | 0 leaves edge -6.8 m at row 2312
+t83n seed 36: ROUND: 9629 rows at 0.83; worst 2.0 m off at row 5762 | 0 leaves edge 2.0 m at row 4321
+t83n seed 37: ROUND: 9629 rows at 0.83; worst 2.2 m off at row 5776 | 0 leaves edge 1.8 m at row 4322
+t83n seed 38: NOT ROUND: 9629 rows at 0.83; worst 4.3 m off at row 2210 | 0 leaves edge -0.5 m at row 2307
+t84n seed 0: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5765 | 0 leaves edge 2.0 m at row 4321
+t84n seed 11: NOT ROUND: 9629 rows at 0.84; worst 39.6 m off at row 3385 | 1 leaves edge -33.0 m at row 3385
+t84n seed 31: ROUND: 9629 rows at 0.84; worst 2.2 m off at row 5765 | 0 leaves edge 2.0 m at row 2307
+t84n seed 32: NOT ROUND: 9629 rows at 0.84; worst 39.5 m off at row 2373 | 1 leaves edge -35.1 m at row 2373
+t84n seed 33: NOT ROUND: 9629 rows at 0.84; worst 7.6 m off at row 6264 | 0 leaves edge -4.0 m at row 6262
+t84n seed 34: NOT ROUND: 9629 rows at 0.84; worst 39.5 m off at row 2495 | 1 leaves edge -33.2 m at row 2495
+t84n seed 35: NOT ROUND: 9629 rows at 0.84; worst 6.4 m off at row 2212 | 0 leaves edge -2.3 m at row 2228
+t84n seed 36: ROUND: 9629 rows at 0.84; worst 2.1 m off at row 5761 | 0 leaves edge 1.7 m at row 4320
+t84n seed 37: ROUND: 9629 rows at 0.84; worst 3.3 m off at row 3930 | 0 leaves edge 0.5 m at row 3817
+t84n seed 38: ROUND: 9629 rows at 0.84; worst 3.6 m off at row 3934 | 0 leaves edge 2.1 m at row 4326
+t84n seed 3: NOT ROUND: 9629 rows at 0.84; worst 4.7 m off at row 6261 | 0 leaves edge -1.0 m at row 6261
+t84n seed 7: NOT ROUND: 9629 rows at 0.84; worst 5.7 m off at row 2178 | 0 leaves edge -2.6 m at row 2307
+t84o seed 0: ROUND: 9629 rows at 0.84; worst 2.2 m off at row 5769 | 0 leaves edge 2.1 m at row 4322
+t84o seed 11: ROUND: 9629 rows at 0.84; worst 6.1 m off at row 8743 | 0 leaves edge 1.0 m at row 8693
+t84o seed 31: NOT ROUND: 9629 rows at 0.84; worst 5.5 m off at row 3708 | 0 leaves edge -1.9 m at row 3808
+t84o seed 32: ROUND: 9629 rows at 0.84; worst 4.1 m off at row 3930 | 0 leaves edge 1.5 m at row 2307
+t84o seed 33: NOT ROUND: 9629 rows at 0.84; worst 9.9 m off at row 3861 | 0 leaves edge -5.5 m at row 3832
+t84o seed 34: ROUND: 9629 rows at 0.84; worst 2.9 m off at row 8718 | 0 leaves edge 2.3 m at row 907
+t84o seed 35: ROUND: 9629 rows at 0.84; worst 2.3 m off at row 2328 | 0 leaves edge 1.2 m at row 2307
+t84o seed 36: NOT ROUND: 9629 rows at 0.84; worst 8.0 m off at row 3124 | 1 leaves edge 0.3 m at row 3035
+t84o seed 37: NOT ROUND: 9629 rows at 0.84; worst 39.9 m off at row 6594 | 1 leaves edge -37.8 m at row 6594
+t84o seed 38: ROUND: 9629 rows at 0.84; worst 5.2 m off at row 3954 | 0 leaves edge 1.7 m at row 2307
+t84o seed 3: NOT ROUND: 9629 rows at 0.84; worst 16.6 m off at row 8901 | 0 leaves edge -14.5 m at row 8903
+t84o seed 7: ROUND: 9629 rows at 0.84; worst 5.6 m off at row 3951 | 0 leaves edge 1.9 m at row 4321
+t85n seed 0: NOT ROUND: 9629 rows at 0.85; worst 5.3 m off at row 2334 | 0 leaves edge -0.7 m at row 2322
+t85n seed 11: NOT ROUND: 9629 rows at 0.85; worst 22.9 m off at row 3399 | 1 leaves edge -16.3 m at row 3397
+t85n seed 3: NOT ROUND: 9629 rows at 0.85; worst 30.6 m off at row 3421 | 2 leaves edge -20.3 m at row 3421
+t85n seed 7: NOT ROUND: 9629 rows at 0.85; worst 39.6 m off at row 2442 | 1 leaves edge -36.5 m at row 2442
+
+4 parts, the same car and seeds: another road, for the roughness begins anew in every part
+t84o seed 3 parts 4: NOT ROUND: 9629 rows at 0.84; worst 20.5 m off at row 3209 | over an edge at 3200,
+t84o seed 7 parts 4: NOT ROUND: 9629 rows at 0.84; worst 9.1 m off at row 3958 | over an edge at 3813,
+t84n seed 3 parts 4: ROUND: 9629 rows at 0.84; worst 2.3 m off at row 5761 | 
+t84n seed 7 parts 4: ROUND: 9629 rows at 0.84; worst 2.0 m off at row 5765 | 
+
+The car that went round in the game at 132.208 s, on the same roads
+D999's 0.84 car, old hands, seed 34: ROUND: 9629 rows at 0.84; worst 3.0 m off at row 8720 | 
+D999's 0.84 car, old hands, seed 36: NOT ROUND: 9629 rows at 0.84; worst 8.0 m off at row 3124 | LEAVES at row 3208,
+D999's 0.84 car, old hands, seed 33: NOT ROUND: 9629 rows at 0.84; worst 10.5 m off at row 3861 | over an edge at 3783 3842,
+D999's 0.84 car, old hands, seed 35: ROUND: 9629 rows at 0.84; worst 3.6 m off at row 2162 | 
+D999's 0.84 car, old hands, seed 32: ROUND: 9629 rows at 0.84; worst 4.5 m off at row 3934 | 
+D999's 0.84 car, old hands, seed 31: NOT ROUND: 9629 rows at 0.84; worst 5.6 m off at row 3708 | over an edge at 3785,
+D999's 0.84 car, old hands, seed 37: NOT ROUND: 9629 rows at 0.84; worst 8.3 m off at row 3856 | over an edge at 3780 3840,
+D999's 0.84 car, old hands, seed 38: NOT ROUND: 9629 rows at 0.84; worst 38.7 m off at row 2229 | LEAVES at row 2331,over an edge at 2126 2186 2246 2306,
+
+Where they went wrong
+t84o 31: over an edge at 3784,
+t84o 33: over an edge at 3785 3845,
+t84o 36: LEAVES at row 3207,
+t84o 37: LEAVES at row 6595,over an edge at 6497 6557,over an edge at 3781 3840,
+t84n 32: LEAVES at row 2374,over an edge at 2057 2327,
+t84n 33: over an edge at 6208 6268,
+t84n 34: LEAVES at row 2496,over an edge at 2415 2475,
+t84n 35: over an edge at 2208,
+t83n 31: LEAVES at row 2311,over an edge at 2130 2189 2249 2308,
+t83n 33: over an edge at 2292,
+t83n 35: over an edge at 2223 2282 2342 2402,
+t83n 38: over an edge at 2302,
+D999 car, t84 seed 0 parts 8: ROUND: 9629 rows at 0.84; worst 4.2 m off at row 2163 | 0 leaves edge 0.6 m at row 2298
+D999 car, t84 seed 3 parts 8: ROUND: 9629 rows at 0.84; worst 7.2 m off at row 8746 | 0 leaves edge 0.1 m at row 8693
+D999 car, t84 seed 7 parts 8: ROUND: 9629 rows at 0.84; worst 5.6 m off at row 3952 | 0 leaves edge 0.6 m at row 2307
+D999 car, t84 seed 11 parts 8: ROUND: 9629 rows at 0.84; worst 4.5 m off at row 8736 | 0 leaves edge 0.3 m at row 2307
