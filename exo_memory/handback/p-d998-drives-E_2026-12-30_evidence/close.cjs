@@ -1,0 +1,9 @@
+// one place over several laps, close: node close.cjs <a> <b> <step> <name=run[@lap]> ... ; per step: km/h, metres off, speed across the line m/s, slide deg, turning of the nose rad/s,
+// press, side push the line asks at this speed / the push it had (m/s2), stick -1..1, gas, brake, gear, wheels with load (least in the step)
+const W='C:/consonance-scratch/e-d994/driver/real/',fs=require('fs'),{drive}=require(W+'hands_game.js'),{road,dot}=require(W+'hands_laps.js'),{record}=require(W+'real_record.js'),[a,b,st,...runs]=process.argv.slice(2);
+for(const x of runs){const [n,q]=x.split('='),[run,lap]=q.split('@'),R=record(run),X=road(R.files.profile,R.files.up);let c=null;const ld=new Map();
+for(const f of fs.readdirSync(run+'/rec').filter(f=>/^rec_/.test(f)).sort())for(const l of fs.readFileSync(run+'/rec/'+f,'utf8').split('\n')){const p=l.split('\t');if(p[0]==='H'&&p[1]==='cols_S')c=p[2].split(',');if(p[0]==='A'&&p[2]==='1'&&c)ld.set(+p[1],[0,1,2,3].filter(i=>+p[1+c.indexOf('lk'+i)]>0).length)}
+const L=[];let l=null;for(const s of drive(run,X,{from:R.T0+3})){if(!s.ok||s.k<+a||s.k>+b)continue;if(!l||s.t-l[l.length-1].t>5){l=[];L.push(l)}l.push(s)}
+L.forEach((l,i)=>{if(lap&&+lap!==i+1)return;console.log(`${n} lap ${i+1}: row km/h | off across | slide turn | press | asked/had | stick gas brake gear wheels`);
+for(let r=+a;r<+b;r+=+st){const z=l.filter(s=>s.k>=r&&s.k<r+ +st);if(!z.length)continue;const m=f=>z.reduce((q,s)=>q+f(s),0)/z.length,F=(f,d=1,w=6)=>m(f).toFixed(d).padStart(w);
+const need=s=>s.v*s.v*X.BEND[s.k]+9.81*X.E[s.k][1];console.log(`${r} ${F(s=>s.kmh,0,4)} |${F(s=>s.off)}${F(s=>s.v*Math.sin(s.head))} |${F(s=>s.slide*57.3)}${F(s=>s.yaw,2)} |${F(s=>s.press,0,4)} |${F(need,0,4)}/${F(s=>s.push,0,3)} |${F(s=>s.stick,2)}${F(s=>s.gas,2)}${F(s=>s.brake,2)} ${z[0].gear} ${Math.min(...z.map(s=>ld.get(s.t)??9))}`)}})}

@@ -1,0 +1,56 @@
+E-69-centrifuge-08-way events {"tyres":363,"film":37,"neutral_throttle":1,"stall":1,"moved":1,"takeoff":3,"neutral_throttle_end":1,"landing":3,"move_check":1,"stall_end":1,"collision":991,"lap":1} | coll, the commonest: {"0.000":266218,"0.003":136,"0.002":119,"0.004":113,"0.005":105}
+  rows 1470-1472 398->399 km/h, depth 0.021, off 0.1
+  rows 4423-4423 439->439 km/h, depth 0.003, off 0.6
+  rows 4526-4556 438->438 km/h, depth 0.026, off 1.3
+  rows 7500-7500 406->406 km/h, depth 0.001, off 0.3
+  rows 7795-7797 374->373 km/h, depth 0.01, off -0.1
+  rows 10663-10678 438->438 km/h, depth 0.013, off 0.6
+  rows 10815-10837 438->437 km/h, depth 0.012, off -0.2
+  rows 11155-11162 438->438 km/h, depth 0.01, off 0.5
+  rows 11302-11335 438->437 km/h, depth 0.03, off 0.2
+  rows 11647-11661 425->420 km/h, depth 0.015, off -0.6
+  rows 12238-12247 438->437 km/h, depth 0.021, off 0.1
+  rows 12391-12445 435->438 km/h, depth 0.097, off 0.4
+  rows 12559-12596 438->437 km/h, depth 0.087, off -3.5
+  rows 12816-12855 422->413 km/h, depth 0.042, off 1.4
+  rows 13106-13167 429->436 km/h, depth 0.017, off 0.1
+  rows 13507-13522 434->430 km/h, depth 0.01, off -0.3
+  rows 13614-13667 437->437 km/h, depth 0.037, off -3.8
+  rows 14047-14069 381->372 km/h, depth 0.016, off 0.4
+  rows 29175-29193 380->380 km/h, depth 0.007, off -0.1
+  rows 29356-29370 381->380 km/h, depth 0.01, off 0.2
+  rows 29432-29455 374->363 km/h, depth 0.015, off 1.4
+  rows 29511-29519 316->308 km/h, depth 0.02, off 1.6
+  rows 30510-30514 373->371 km/h, depth 0.009, off -1.1
+  rows 33572-33573 400->400 km/h, depth 0.004, off 0.9
+  rows 33756-33790 420->413 km/h, depth 0.007, off -0.3
+  rows 33956-33979 386->378 km/h, depth 0.005, off -0.5
+  rows 34386-34387 310->310 km/h, depth 0.005, off 0.2
+E-71-thunderhead-08-raw events {"tyres":158,"film":16,"neutral_throttle":1,"stall":1,"moved":1,"neutral_throttle_end":1,"move_check":1,"stall_end":1,"takeoff":8,"landing":8,"lap":1} | coll, the commonest: {"0.000":94476}
+E-72-thunderhead-082 events {"tyres":152,"film":16,"neutral_throttle":1,"stall":1,"moved":1,"neutral_throttle_end":1,"stall_end":1,"move_check":1,"takeoff":12,"landing":12,"lap":1} | coll, the commonest: {"0.000":91237}
+E-73-centrifuge-08-press events {"tyres":374,"film":38,"neutral_throttle":1,"stall":1,"moved":1,"takeoff":1,"neutral_throttle_end":1,"landing":1,"move_check":1,"stall_end":1,"collision":31,"lap":1} | coll, the commonest: {"0.000":275085,"0.001":9,"0.005":4,"0.002":4,"0.003":3}
+  rows 1470-1478 396->390 km/h, depth 0.02, off 0.2
+  rows 8977-8979 415->414 km/h, depth 0.005, off -0.2
+  rows 12495-12495 326->327 km/h, depth 0.006, off -0.4
+  rows 30513-30513 358->358 km/h, depth 0.005, off -0.7
+  rows 32513-32514 342->342 km/h, depth 0.005, off -0.1
+  rows 33572-33573 392->392 km/h, depth 0.004, off 0.7
+E-74-sakura-06-way events {"tyres":318,"film":32,"neutral_throttle":1,"stall":1,"moved":1,"neutral_throttle_end":1,"stall_end":1,"move_check":1,"takeoff":10,"landing":10,"lap":1} | coll, the commonest: {"0.000":201521}
+E-71-thunderhead-08-raw
+  row 4423 4.6 m 369 km/h: touch none; press to 320
+  touching by deepest spring m: 0-0.15: 0.0 % of 82453 | 0.15-0.18: 0.0 % of 1151 | 0.18-0.2: 0.0 % of 272 | 0.2-0.22: 0.0 % of 87 | 0.22-0.24: 0.0 % of 64 | 0.24-0.26: 0.0 % of 79 | 0.26-0.28: 0.0 % of 101
+  touching by middle spring m: 0-0.15: 0.0 % of 82953 | 0.15-0.18: 0.0 % of 612 | 0.18-0.2: 0.0 % of 100 | 0.2-0.22: 0.0 % of 78 | 0.22-0.24: 0.0 % of 114
+  press over 200: km/h 300-360 0 % of 231 | 360-400 0 % of 13
+E-72-thunderhead-082
+  row 4419 4.0 m 370 km/h: touch none; press to 330
+  touching by deepest spring m: 0-0.15: 0.0 % of 79806 | 0.15-0.18: 0.0 % of 972 | 0.18-0.2: 0.0 % of 373 | 0.2-0.22: 0.0 % of 142 | 0.22-0.24: 0.0 % of 57 | 0.24-0.26: 0.0 % of 93 | 0.26-0.28: 0.0 % of 78
+  touching by middle spring m: 0-0.15: 0.0 % of 80042 | 0.15-0.18: 0.0 % of 821 | 0.18-0.2: 0.0 % of 74 | 0.2-0.22: 0.0 % of 86 | 0.22-0.24: 0.0 % of 108
+  press over 200: km/h 300-360 0 % of 230 | 360-400 0 % of 16
+E-73-centrifuge-08-press
+  touching by deepest spring m: 0-0.15: 0.0 % of 248756 | 0.15-0.18: 0.2 % of 14701 | 0.18-0.2: 1.7 % of 350 | 0.2-0.22: 0.0 % of 101
+  touching by middle spring m: 0-0.15: 0.0 % of 261769 | 0.15-0.18: 0.8 % of 2006 | 0.18-0.2: 1.1 % of 176
+  press over 200: km/h 
+E-74-sakura-06-way
+  touching by deepest spring m: 0-0.15: 0.0 % of 191292 | 0.15-0.18: 0.0 % of 285 | 0.18-0.2: 0.0 % of 36
+  touching by middle spring m: 0-0.15: 0.0 % of 191395 | 0.15-0.18: 0.0 % of 101
+  press over 200: km/h 0-300 0 % of 18
