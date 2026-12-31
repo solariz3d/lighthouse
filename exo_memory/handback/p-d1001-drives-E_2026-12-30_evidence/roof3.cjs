@@ -1,0 +1,4 @@
+// past the roof, laps beside each other by 15 rows: node roof3.cjs <from> <to> <step> <name>...
+const fs=require('fs'),[,,a,b,st,...N]=process.argv;const D=N.map(n=>{const j=JSON.parse(fs.readFileSync(n+'.json'));return{n,A:j.A.filter(s=>s[2]===1),e:new Map(j.E.map(x=>[x[0].toFixed(3),x[1]]))}});
+const m=(z,f)=>z.length?z.reduce((q,x)=>q+f(x),0)/z.length:NaN;console.log('each: km/h, m off, m/s across, slide, push asked, had, stick, m to the edge   '+N.join(' | '));
+for(let r=+a;r<=+b;r+=+st)console.log(r,D.map(d=>{const z=d.A.filter(s=>s[1]>=r&&s[1]<r+5),e=z.map(s=>d.e.get(s[0].toFixed(3))).filter(x=>x!==undefined);return [m(z,s=>s[3]).toFixed(0),m(z,s=>s[4]).toFixed(2),m(z,s=>s[5]).toFixed(1),m(z,s=>s[6]).toFixed(0),m(z,s=>s[9]).toFixed(0),m(z,s=>s[10]).toFixed(0),m(z,s=>s[11]).toFixed(2),e.length?Math.min(...e).toFixed(1):'-'].join(' ')}).join(' | '));

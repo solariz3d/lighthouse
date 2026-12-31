@@ -1,0 +1,110 @@
+== th .84, hardest ten
+28 need 24.5 of 34.6 held | 427>412 slope 0% row 1.00 m | had NaN at 168 pedal 0.00 most 0.00 press 1.2
+1670 need 24.2 of 34.6 held | 333>314 slope -5% row 1.01 m | had 16.7 at 326 pedal 0.46 most 0.59 press 3.4
+3409 need 24.1 of 34.6 held | 265>239 slope 9% row 1.00 m | had 22.4 at 258 pedal 0.69 most 0.70 press 2.1
+4738 need 24.1 of 34.6 held | 376>358 slope 6% row 1.00 m | had 22.1 at 369 pedal 0.59 most 0.60 press 4.3
+5612 need 24.5 of 34.6 held | 353>335 slope -2% row 1.00 m | had 12.2 at 351 pedal 0.32 most 0.42 press 1.7
+6554 need 24.2 of 34.6 held | 285>261 slope 2% row 1.00 m | had 18.6 at 273 pedal 0.55 most 0.56 press 2.4
+6837 need 24.1 of 34.6 held | 334>314 slope 11% row 1.00 m | had 17.6 at 321 pedal 0.50 most 0.60 press 1.9
+7170 need 24.1 of 34.6 held | 397>381 slope 5% row 1.00 m | had 4.6 at 375 pedal 0.21 most 0.47 press 2.2
+8043 need 24.5 of 34.6 held | 386>369 slope -1% row 1.00 m | had 20.3 at 376 pedal 0.60 most 0.63 press 1.0
+9541 need 24.6 of 34.6 held | 500>487 slope -0% row 1.00 m | had 20.7 at 491 pedal 0.58 most 0.59 press 1.0
+zone 8040-8160
+8040 need 24.4 of 34.6 held | 388>372 slope -1% row 1.00 m | had 19.4 at 377 pedal 0.58 most 0.63 press 1.0
+8060 need 24.0 of 34.6 held | 372>355 slope -1% row 1.00 m | had 20.8 at 364 pedal 0.61 most 0.63 press 1.0
+8080 need 22.9 of 31.0 held | 355>338 slope -1% row 1.00 m | had 22.3 at 349 pedal 0.68 most 0.71 press 1.0
+8100 need 24.4 of 34.6 held | 338>318 slope -1% row 1.00 m | had 24.9 at 332 pedal 0.68 most 0.71 press 3.4
+8120 need 24.1 of 34.6 held | 318>297 slope 6% row 1.00 m | had 23.1 at 311 pedal 0.64 most 0.66 press 4.2
+8140 need 23.8 of 34.6 held | 297>274 slope 14% row 1.00 m | had 22.7 at 291 pedal 0.63 most 0.64 press 4.9
+8160 need 21.3 of 34.6 held | 274>250 slope 26% row 1.00 m | had 20.3 at 268 pedal 0.58 most 0.63 press 3.8
+zone 9500-9600
+9500 need -4.7 of 34.6 held | 511>513 slope -0% row 1.00 m | had 4.5 at 505 pedal 0.19 most 0.43 press 1.0
+9520 need 24.5 of 34.6 held | 513>501 slope 0% row 1.00 m | had 21.7 at 503 pedal 0.57 most 0.58 press 1.0
+9540 need 24.4 of 34.6 held | 501>488 slope -0% row 1.00 m | had 20.5 at 491 pedal 0.58 most 0.59 press 1.0
+9560 need 24.3 of 34.6 held | 488>475 slope -0% row 1.00 m | had 19.6 at 480 pedal 0.56 most 0.61 press 1.0
+9580 need 24.4 of 34.6 held | 475>461 slope -0% row 1.00 m | had 18.6 at 470 pedal 0.52 most 0.61 press 0.9
+9600 need 14.2 of 34.6 held | 461>453 slope -0% row 1.00 m | had 20.4 at 459 pedal 0.58 most 0.62 press 1.0
+had from 150 km/h: most 14.9 at 7630, for a whole pedal reckoned half 42, 139 rows
+had from 200 km/h: most 21.4 at 6078, for a whole pedal reckoned half 41, 602 rows
+had from 250 km/h: most 25.7 at 5679, for a whole pedal reckoned half 38, 830 rows
+had from 300 km/h: most 26.0 at 5655, for a whole pedal reckoned half 36, 544 rows
+had from 350 km/h: most 24.9 at 4747, for a whole pedal reckoned half 39, 310 rows
+had from 400 km/h: most 327.1 at 9626, for a whole pedal reckoned half 72, 36 rows
+had from 450 km/h: most 21.0 at 9550, for a whole pedal reckoned half 35, 89 rows
+had from 500 km/h: most 22.3 at 9521, for a whole pedal reckoned half 38, 23 rows
+over the ask by more than 4 km/h: 1610-1613 +5, 2565-2575 +5, 3037-3055 +6, 5443-5501 +8, 5574-5583 +7, 5626-5781 +14, 5837-5853 +6, 5950-5967 +4, 6012-6028 +4, 6689-6697 +5, 6950-6959 +5, 8223-8223 +4, 8606-8609 +4, 8675-8681 +4
+== sk .62, hardest ten
+518 need 13.2 of 34.6 held | 281>269 slope -2% row 1.01 m | had 13.5 at 278 pedal 0.37 most 0.39 press 1.2
+3748 need 13.2 of 34.6 held | 337>327 slope -4% row 1.00 m | had 11.7 at 333 pedal 0.31 most 0.32 press 2.0
+6248 need 13.3 of 34.6 held | 337>327 slope -0% row 1.00 m | had 11.8 at 333 pedal 0.32 most 0.34 press 1.5
+7066 need 12.9 of 34.6 held | 263>249 slope 6% row 1.00 m | had 10.5 at 257 pedal 0.29 most 0.34 press 1.7
+8928 need 12.8 of 34.6 held | 339>329 slope -1% row 1.01 m | had 11.0 at 334 pedal 0.29 most 0.30 press 1.7
+9140 need 12.8 of 34.6 held | 292>281 slope -4% row 1.01 m | had 12.2 at 289 pedal 0.35 most 0.37 press 1.4
+9292 need 13.9 of 20.2 held | 193>176 slope -11% row 0.98 m | had 13.4 at 190 pedal 0.40 most 0.41 press 1.5
+11519 need 13.0 of 34.6 held | 315>304 slope 3% row 1.00 m | had 10.6 at 309 pedal 0.29 most 0.32 press 0.7
+17376 need 14.8 of 34.6 held | 246>233 slope -26% row 0.97 m | had 15.0 at 244 pedal 0.40 most 0.41 press 2.6
+19803 need 13.1 of 34.6 held | 338>328 slope -11% row 1.01 m | had 11.3 at 334 pedal 0.30 most 0.31 press 1.4
+zone 5880-6000
+5880 need 9.7 of 34.6 held | 339>339 slope -99% row 1.00 m | had -12.5 at 319 pedal 0.01 most 0.04 press 8.8
+5900 need 9.6 of 34.6 held | 339>339 slope -99% row 1.00 m | had 9.8 at 336 pedal 0.15 most 0.21 press 9.4
+5920 need 9.0 of 34.6 held | 339>339 slope -95% row 1.00 m | had 6.9 at 336 pedal 0.05 most 0.06 press 9.9
+5940 need 7.9 of 34.6 held | 339>339 slope -86% row 1.00 m | had 7.1 at 338 pedal 0.05 most 0.06 press 11.0
+5960 need 6.4 of 34.6 held | 339>339 slope -73% row 1.00 m | had 5.3 at 338 pedal 0.01 most 0.04 press 10.8
+5980 need 4.7 of 34.6 held | 339>339 slope -56% row 1.00 m | had 4.6 at 339 pedal 0.00 most 0.00 press 9.8
+6000 need 3.2 of 34.6 held | 339>339 slope -40% row 1.00 m | had 3.7 at 339 pedal 0.00 most 0.00 press 7.9
+zone 12850-12950
+12850 need 8.9 of 34.6 held | 339>339 slope -92% row 1.00 m | had 8.9 at 339 pedal 0.17 most 0.18 press 4.1
+12870 need 8.5 of 34.6 held | 339>339 slope -89% row 1.00 m | had 8.6 at 339 pedal 0.16 most 0.17 press 4.4
+12890 need 8.1 of 34.6 held | 339>339 slope -85% row 1.00 m | had 8.2 at 339 pedal 0.14 most 0.15 press 5.0
+12910 need 7.4 of 34.6 held | 339>339 slope -79% row 1.00 m | had 7.4 at 339 pedal 0.12 most 0.13 press 5.5
+12930 need 6.7 of 34.6 held | 339>339 slope -72% row 1.00 m | had 6.7 at 339 pedal 0.09 most 0.11 press 5.9
+12950 need 5.8 of 34.6 held | 339>339 slope -64% row 1.00 m | had 5.8 at 339 pedal 0.07 most 0.08 press 6.1
+had from 100 km/h: most 7.0 at 9398, for a whole pedal reckoned half 45, 22 rows
+had from 150 km/h: most 14.0 at 9299, for a whole pedal reckoned half 41, 120 rows
+had from 200 km/h: most 15.0 at 17375, for a whole pedal reckoned half 37, 625 rows
+had from 250 km/h: most 14.7 at 17362, for a whole pedal reckoned half 39, 878 rows
+had from 300 km/h: most 13.3 at 3811, for a whole pedal reckoned half 46, 1412 rows
+over the ask by more than 4 km/h: 17994-18099 +7
+== sk .62, hardest ten
+3711 need 13.8 of 34.6 held | 355>345 slope -8% row 1.00 m
+5888 need 21.8 of 34.6 held | 382>373 slope -99% row 1.00 m
+6064 need 13.9 of 34.6 held | 420>411 slope -11% row 1.00 m
+9292 need 13.9 of 20.2 held | 193>176 slope -11% row 0.98 m
+10322 need 15.8 of 34.6 held | 406>398 slope -37% row 0.99 m
+12693 need 18.9 of 34.6 held | 376>368 slope -64% row 1.00 m
+12861 need 20.7 of 34.6 held | 483>476 slope -90% row 1.00 m
+13050 need 15.0 of 34.6 held | 504>497 slope -28% row 1.00 m
+13202 need 14.3 of 34.6 held | 454>447 slope -23% row 1.01 m
+17376 need 14.8 of 34.6 held | 246>233 slope -26% row 0.97 m
+zone 5880-6060
+5880 need 21.6 of 34.6 held | 385>377 slope -99% row 1.00 m
+5900 need 21.6 of 34.6 held | 377>368 slope -99% row 1.00 m
+5920 need 14.6 of 34.6 held | 368>364 slope -95% row 1.00 m
+5940 need 17.7 of 34.6 held | 364>357 slope -86% row 1.00 m
+5960 need -13.1 of 34.6 held | 357>371 slope -73% row 1.00 m
+5980 need -17.5 of 34.6 held | 371>386 slope -56% row 1.00 m
+6000 need -17.9 of 34.6 held | 386>400 slope -40% row 1.00 m
+6020 need -18.2 of 34.6 held | 400>413 slope -26% row 1.00 m
+6040 need -11.5 of 34.6 held | 413>421 slope -16% row 1.00 m
+6060 need 13.7 of 34.6 held | 421>413 slope -11% row 1.00 m
+zone 12850-13010
+12850 need 0.9 of 34.6 held | 476>480 slope -92% row 1.00 m
+12870 need 20.5 of 34.6 held | 480>473 slope -89% row 1.00 m
+12890 need 20.0 of 34.6 held | 473>467 slope -85% row 1.00 m
+12910 need 19.4 of 34.6 held | 467>460 slope -79% row 1.00 m
+12930 need 18.7 of 34.6 held | 460>453 slope -72% row 1.00 m
+12950 need -9.3 of 34.6 held | 453>462 slope -64% row 1.00 m
+12970 need -16.8 of 34.6 held | 462>474 slope -55% row 1.00 m
+12990 need -16.8 of 34.6 held | 474>485 slope -47% row 1.00 m
+13010 need -16.9 of 34.6 held | 485>496 slope -39% row 1.00 m
+== cw .82, hardest ten
+1665 need 26.0 of 34.6 held | 513>504 slope -84% row 1.00 m
+4510 need 24.7 of 34.6 held | 371>357 slope -44% row 1.00 m
+10444 need 24.6 of 34.6 held | 521>510 slope -43% row 0.99 m
+12541 need 26.1 of 34.6 held | 373>360 slope -85% row 0.99 m
+13431 need 23.8 of 34.6 held | 467>455 slope -13% row 1.00 m
+13582 need 24.8 of 34.6 held | 370>356 slope -50% row 1.00 m
+20620 need 24.1 of 34.6 held | 381>366 slope -21% row 0.99 m
+29858 need 25.8 of 34.6 held | 367>354 slope -88% row 1.00 m
+30334 need 23.9 of 34.6 held | 473>461 slope -31% row 1.00 m
+30995 need 24.4 of 34.6 held | 481>469 slope -29% row 0.99 m

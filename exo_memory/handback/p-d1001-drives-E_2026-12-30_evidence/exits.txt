@@ -1,0 +1,82 @@
+d78: 30 ends; ask halves after 0.19 s, the slide after 0.23; push left over -0.2 m/s in 0.6 s; to the inside at most 2.4 m/s, 0.7 m; over 2 m: 2
+   metres inside go with: slide at the end 0.50, speed 0.24, how fast the ask falls -0.07, left over -0.12, gas -0.13
+   r34004 361>378 km/h slide 13 ask halves 0.11 slide 0.21 left 0.3 across 7.8 inside 2.4 m gas 0.64
+   r30559 369>391 km/h slide 14 ask halves 0.13 slide 0.20 left 0.8 across 7.3 inside 2.1 m gas 0.51
+   r34411 300>320 km/h slide 14 ask halves 0.08 slide 0.25 left 3.6 across 7.6 inside 1.8 m gas 0.59
+   r5492 438>439 km/h slide 8 ask halves 0.59 slide 0.50 left 2.4 across 2.3 inside 1.4 m gas 0.89 next bend the other way after 1.0 s
+   r558 286>305 km/h slide 11 ask halves 0.16 slide 0.16 left -1.4 across 2.4 inside 1.4 m gas 0.69 next bend the other way after 0.9 s
+   r32564 351>367 km/h slide 14 ask halves 0.24 slide 0.15 left -4.6 across 5.8 inside 1.3 m gas 0.57 next bend the other way after 1.6 s
+   r20546 395>356 km/h slide 11 ask halves 0.26 slide 0.16 left -4.2 across 4.3 inside 1.2 m gas 0.14
+   r26295 251>273 km/h slide 8 ask halves 0.17 slide 0.17 left -3.8 across 3.8 inside 1.1 m gas 0.59
+d85: 33 ends; ask halves after 0.24 s, the slide after 0.24; push left over -0.4 m/s in 0.6 s; to the inside at most 3.1 m/s, 0.9 m; over 2 m: 6
+   metres inside go with: slide at the end 0.62, speed 0.16, how fast the ask falls -0.25, left over 0.24, gas 0.15
+   r34412 312>358 km/h slide 16 ask halves 0.07 slide 0.34 left 11.3 across 13.3 inside 4.8 m gas 1.00
+   r34005 378>417 km/h slide 14 ask halves 0.13 slide 0.24 left 1.4 across 12.0 inside 4.5 m gas 0.97
+   r30561 383>441 km/h slide 15 ask halves 0.12 slide 0.24 left 2.4 across 11.1 inside 4.4 m gas 1.00 next bend the other way after 1.3 s
+   r32570 372>410 km/h slide 16 ask halves 0.24 slide 0.18 left -5.7 across 10.8 inside 3.1 m gas 0.95 next bend the other way after 1.3 s
+   r2193 319>367 km/h slide 15 ask halves 0.11 slide 0.23 left 1.4 across 7.9 inside 2.5 m gas 1.00
+   r562 307>322 km/h slide 12 ask halves 0.12 slide 0.13 left -2.8 across 4.8 inside 2.2 m gas 0.76 next bend the other way after 0.7 s
+   r26298 268>321 km/h slide 9 ask halves 0.16 slide 0.15 left -5.0 across 4.9 inside 1.8 m gas 1.00
+   r20551 422>363 km/h slide 14 ask halves 0.27 slide 0.15 left -4.5 across 7.2 inside 1.7 m gas 0.02
+d82: 22 ends; ask halves after 0.33 s, the slide after 0.40; push left over -0.1 m/s in 0.6 s; to the inside at most 0.8 m/s, 0.2 m; over 2 m: 0
+   metres inside go with: slide at the end -0.04, speed 0.46, how fast the ask falls 0.28, left over 0.13, gas -0.17
+   r8503 314>329 km/h slide 9 ask halves 0.39 slide 0.46 left 1.5 across 0.5 inside 1.1 m gas 0.56
+   r19486 306>314 km/h slide 9 ask halves 0.38 slide 0.41 left 0.3 across 0.6 inside 0.7 m gas 0.44
+   r19937 297>262 km/h slide 12 ask halves 0.31 slide 0.21 left -0.1 across 1.7 inside 0.6 m gas 0.00
+   r9069 304>292 km/h slide 12 ask halves 0.37 slide 0.28 left -0.3 across 1.5 inside 0.5 m gas 0.33
+   r16059 324>335 km/h slide 6 ask halves 0.36 slide 0.47 left 1.5 across 2.0 inside 0.4 m gas 0.41
+   r666 216>239 km/h slide 11 ask halves 0.30 slide 0.52 left 1.0 across 0.5 inside 0.3 m gas 0.80 next bend the other way after 1.4 s
+   r3298 323>331 km/h slide 8 ask halves 0.61 slide 0.57 left -1.0 across 0.7 inside 0.3 m gas 0.38
+   r14772 298>307 km/h slide 10 ask halves 0.49 slide 0.55 left -1.0 across 0.1 inside 0.3 m gas 0.41
+d87: 19 ends; ask halves after 0.32 s, the slide after 0.35; push left over 0.2 m/s in 0.6 s; to the inside at most 1.0 m/s, 0.2 m; over 2 m: 0
+   metres inside go with: slide at the end 0.22, speed 0.44, how fast the ask falls 0.05, left over 0.57, gas 0.07
+   r8503 314>349 km/h slide 8 ask halves 0.39 slide 0.47 left 1.5 across 0.4 inside 1.1 m gas 0.75
+   r1970 305>353 km/h slide 16 ask halves 0.13 slide 0.35 left 6.8 across 3.5 inside 1.0 m gas 1.00
+   r19937 297>262 km/h slide 12 ask halves 0.32 slide 0.21 left 0.2 across 1.8 inside 0.6 m gas 0.00
+   r9069 304>292 km/h slide 12 ask halves 0.36 slide 0.28 left -0.3 across 1.5 inside 0.4 m gas 0.33
+   r13308 420>460 km/h slide 6 ask halves 0.61 slide 0.73 left 3.7 across 2.0 inside 0.4 m gas 0.99
+   r16063 330>377 km/h slide 6 ask halves 0.35 slide 0.46 left 1.9 across 2.2 inside 0.4 m gas 1.00
+   r666 216>244 km/h slide 11 ask halves 0.30 slide 0.52 left 1.0 across 0.4 inside 0.4 m gas 0.82 next bend the other way after 1.4 s
+   r3298 323>351 km/h slide 8 ask halves 0.65 slide 0.58 left -1.0 across 0.7 inside 0.3 m gas 0.57
+d80: 20 ends; ask halves after 0.30 s, the slide after 0.33; push left over 0.8 m/s in 0.6 s; to the inside at most 1.6 m/s, 0.6 m; over 2 m: 1
+   metres inside go with: slide at the end -0.52, speed 0.63, how fast the ask falls -0.48, left over 0.59, gas -0.04
+   r4306 363>367 km/h slide 8 ask halves 0.03 slide 0.23 left 9.3 across 9.1 inside 2.4 m gas 0.97 next bend the other way after 0.6 s
+   r1991 276>234 km/h slide 8 ask halves 0.07 slide 0.15 left 2.9 across 4.3 inside 1.6 m gas 0.00 next bend the other way after 0.3 s
+   r4682 385>346 km/h slide 15 ask halves 0.47 slide 0.33 left -0.7 across 7.2 inside 1.4 m gas 0.33 next bend the other way after 0.8 s
+   r5798 198>227 km/h slide 14 ask halves 0.22 slide 0.23 left 0.8 across 0.4 inside 1.1 m gas 0.80
+   r8664 201>235 km/h slide 12 ask halves 0.33 slide 0.31 left 0.2 across 2.6 inside 0.9 m gas 0.69
+   r1631 343>307 km/h slide 11 ask halves 0.34 slide 0.31 left -0.0 across 0.7 inside 0.9 m gas 0.12 next bend the other way after 0.9 s
+   r9091 321>347 km/h slide 13 ask halves 0.49 slide 0.26 left -1.4 across 2.6 inside 0.8 m gas 0.76
+   r3899 250>281 km/h slide 16 ask halves 0.27 slide 0.30 left 2.5 across 3.2 inside 0.7 m gas 0.83
+d83: 20 ends; ask halves after 0.31 s, the slide after 0.33; push left over 0.7 m/s in 0.6 s; to the inside at most 1.4 m/s, 0.6 m; over 2 m: 1
+   metres inside go with: slide at the end -0.47, speed 0.60, how fast the ask falls -0.45, left over 0.70, gas 0.01
+   r4306 362>365 km/h slide 8 ask halves 0.03 slide 0.23 left 9.0 across 12.7 inside 3.4 m gas 0.99 next bend the other way after 0.6 s
+   r1991 276>234 km/h slide 8 ask halves 0.07 slide 0.15 left 2.5 across 4.4 inside 1.6 m gas 0.00 next bend the other way after 0.3 s
+   r4682 385>344 km/h slide 15 ask halves 0.47 slide 0.34 left -0.2 across 7.2 inside 1.4 m gas 0.34 next bend the other way after 0.8 s
+   r5798 198>233 km/h slide 14 ask halves 0.22 slide 0.23 left 0.8 across 0.5 inside 1.1 m gas 0.81
+   r8664 201>251 km/h slide 13 ask halves 0.36 slide 0.32 left 0.5 across 2.6 inside 0.9 m gas 0.85
+   r1631 343>307 km/h slide 11 ask halves 0.33 slide 0.31 left -0.0 across 0.7 inside 0.9 m gas 0.13 next bend the other way after 0.9 s
+   r9091 321>355 km/h slide 14 ask halves 0.49 slide 0.25 left -1.7 across 3.0 inside 0.8 m gas 0.79
+   r3899 250>285 km/h slide 16 ask halves 0.27 slide 0.30 left 2.4 across 3.2 inside 0.8 m gas 0.89
+d84: 20 ends; ask halves after 0.31 s, the slide after 0.34; push left over 0.8 m/s in 0.6 s; to the inside at most 1.8 m/s, 0.7 m; over 2 m: 3
+   metres inside go with: slide at the end -0.25, speed 0.56, how fast the ask falls -0.30, left over 0.69, gas -0.09
+   r4306 363>360 km/h slide 8 ask halves 0.03 slide 0.22 left 8.5 across 10.4 inside 3.1 m gas 0.95 next bend the other way after 0.6 s
+   r1991 278>234 km/h slide 8 ask halves 0.06 slide 0.15 left 2.9 across 4.6 inside 2.2 m gas 0.00 next bend the other way after 0.3 s
+   r4682 385>346 km/h slide 15 ask halves 0.47 slide 0.33 left 0.4 across 7.9 inside 2.1 m gas 0.33 next bend the other way after 0.8 s
+   r8664 201>251 km/h slide 13 ask halves 0.36 slide 0.36 left 1.7 across 3.1 inside 1.5 m gas 0.85
+   r1631 342>307 km/h slide 11 ask halves 0.33 slide 0.30 left 0.8 across 1.5 inside 1.0 m gas 0.11 next bend the other way after 0.9 s
+   r5798 198>233 km/h slide 14 ask halves 0.21 slide 0.23 left 0.7 across 0.4 inside 1.0 m gas 0.80
+   r9091 321>355 km/h slide 14 ask halves 0.49 slide 0.22 left -2.1 across 3.4 inside 0.9 m gas 0.79
+   r6682 206>252 km/h slide 19 ask halves 0.27 slide 0.32 left 2.8 across 1.8 inside 0.8 m gas 0.89
+d78 to d85, over 15 km/h quicker 0.8 s on: 24 ends, inside 0.7 > 0.9 m
+d78 to d85, the same speed: 0 ends, inside NaN > NaN m
+d82 to d87, over 15 km/h quicker 0.8 s on: 9 ends, inside 0.2 > 0.2 m
+d82 to d87, the same speed: 7 ends, inside 0.2 > 0.2 m
+d80 to d83, over 15 km/h quicker 0.8 s on: 4 ends, inside 0.7 > 0.7 m
+d80 to d83, the same speed: 11 ends, inside 0.6 > 0.6 m
+ask halves in 0 to 0.15 s, 0 to 300 km/h: 10 ends, slide halves after 0.21, across 1.6 m/s, inside 0.3 m, over 2 m 1
+ask halves in 0 to 0.15 s, 300 to 700 km/h: 24 ends, slide halves after 0.23, across 6.3 m/s, inside 1.3 m, over 2 m 10
+ask halves in 0.15 to 0.3 s, 0 to 300 km/h: 36 ends, slide halves after 0.28, across 1.5 m/s, inside 0.4 m, over 2 m 0
+ask halves in 0.15 to 0.3 s, 300 to 700 km/h: 19 ends, slide halves after 0.26, across 3.9 m/s, inside 0.7 m, over 2 m 1
+ask halves in 0.3 to 2 s, 0 to 300 km/h: 45 ends, slide halves after 0.42, across 1.0 m/s, inside 0.3 m, over 2 m 0
+ask halves in 0.3 to 2 s, 300 to 700 km/h: 29 ends, slide halves after 0.33, across 1.8 m/s, inside 0.8 m, over 2 m 1

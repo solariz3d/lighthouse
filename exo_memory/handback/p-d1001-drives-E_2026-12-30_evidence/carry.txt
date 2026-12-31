@@ -1,0 +1,10 @@
+# E's carry (D1001's four drives read, 2026-12-30)
+- **All four round:** Thunderhead 0.84 straights let go 128.160 s, with the shorter lead 128.273; Centrifuge 0.82 326.125; Sakura 0.62 258.481. No drive is waiting. The hands of 21a7e83 are the ones to build on.
+- **First next: the bend's END.** The line lets go in 0.03 to 0.13 s, the slide needs 0.21 to 0.23; over 300 km/h the car then swings 1.3 to 4.8 m to the inside. Past the roof (row 4306) begins so. Look farther ahead out of a bend than into it, or ease the line. One LEAD_S for both ends cannot be right.
+- **Tool for it:** `exits.cjs` (p-d1001-drives-E evidence), on caches made by `cache.cjs` (p-d999-drives-E evidence); caches of seven laps in `Z:/consonance/e-d1001/read/d*.json`.
+- **To his 101.2 s:** 24.2 s; 16.7 the share, 6.4 the table at 1, 1.0 ours under its ask (`his.cjs`).
+- **The car brakes as asked:** 20 m/s2 on 0.6 of the pedal from 500 km/h on a flat road.
+- **Sakura's jump:** the same to 0.04 s past the lip, then the nose parts by 7 degrees. It is known at the lip; nothing uses it.
+- **Laying a car built with --line:** copy the pit line into its `line/` first (Centrifuge from e-d999/whole/c80, Sakura from e-d1000/whole/s62), or `real_order.js` stops.
+- **A run ended at t 0.000 with "contact with car 0" and no `latched`:** an unfilled frame, lay it again. acs.exe's exit code 3221225477 is on every good run too.
+- **Packs:** 1 to 3 for the laptop; `stage3.cjs` lays one out with recordings. Never film or log.txt (account number).

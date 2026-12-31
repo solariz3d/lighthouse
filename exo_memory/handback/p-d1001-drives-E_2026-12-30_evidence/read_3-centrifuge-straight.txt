@@ -1,0 +1,24 @@
+how far, by the game's record: row 10 to 36637 of 36637, 37.45 km in 328 s, up to 521 km/h at row 19259; at the end 433 km/h; ended by end_at; his folders the same
+the line: 4.8 m off at most, row 34487, 359 km/h; the nose never over 50 degrees off its way
+gears: 73 changes; 3.2 s in 1, 12.4 s in 2, 39.7 s in 3, 134.8 s in 4, 138.2 s in 5
+pedals and gears: gas took, brake took, clutch untried, steer took, gear took
+the car: steering model 1 (Classic), final drive 2.3329999446869, stabilizer -3; setup: the game gives every value; said otherwise: STEERING_RANGE 3, ours 2; STEER_CONTROLLER_MODEL 0, ours 1
+front left  turned: stood up to 15, told up to 15 degrees; 19 in 20 within 0.3; fastest in the record 120 degrees a second, at 203.9 s
+front right turned: stood up to 15, told up to 14 degrees; 19 in 20 within 0.3; fastest in the record 208 degrees a second, at 266.9 s
+rear left   turned: stood up to 20, told up to 20 degrees; 19 in 20 within 0.3; fastest in the record 210 degrees a second, at 267.0 s
+rear right  turned: stood up to 21, told up to 21 degrees; 19 in 20 within 0.3; fastest in the record 208 degrees a second, at 18.9 s
+height over the road, mm, the middle and 9 in 10: under 20 km/h no reading; 50 to 150 414 (406 to 424); 150 to 250 398 (316 to 435); over 250 328 (211 to 399)
+the nose for a full stick, rad/s, the car for ANSWER: 260-330 km/h 3.7 for 4.2 (0.87); 330-470 km/h 2.1 for 4.9 (0.44)
+swings: none
+LAP 1: 326.125 s by the game, from a stand; up to 521 km/h; 4.8 m off at most, row 34487; tyres 130 % at most, row 26265; skin 119, core 69 C at most
+LAP 2: after the last whole lap, 2.2 s and 302 rows: NOT A WHOLE LAP; up to 520 km/h; 0.6 m off at most, row 310; tyres 55 % at most, row 310; skin 32, core 38 C at most
+nearest to an edge, the wheel nearest to it: row 612 2.7 m (left, 335 km/h); row 11703 3.0 m (right, 380 km/h); row 14087 3.1 m (right, 320 km/h); row 30808 3.2 m (right, 510 km/h); row 33602 3.2 m (left, 418 km/h)
+nearest to the tyres' end, reckoned (some 10 % either way): row 26265 130 % at 259 km/h; row 32561 127 % at 367 km/h; row 545 125 % at 297 km/h; row 9155 124 % at 379 km/h; row 22519 123 % at 284 km/h
+ON A WALL (over 45 degrees): 201 s, 23.1 km. Nearest an edge:
+  row 11703 60 degrees, 380 km/h: 3.0 m to the right edge, load 121 kN, tyres 77 %, height 221 mm
+  row 14087 58 degrees, 320 km/h: 3.1 m to the right edge, load 79 kN, tyres 102 %, height 343 mm
+  row 33602 55 degrees, 418 km/h: 3.2 m to the left edge, load 128 kN, tyres 76 %, height 233 mm
+  the least load: row 29584 76 degrees, 278 km/h: 4.0 m to the right edge, load 2 kN, tyres 56 %, height 522 mm
+  the tyres at their most: row 26265 60 degrees, 259 km/h: 4.1 m to the left edge, load 125 kN, tyres 130 %, height 243 mm
+tyre heat, degrees C: skin at most 119 (front left, row 7679, 69 s), they burst at 300; core at most 69; at the end skin 27 32 23 30, core 35 36 31 34; none burst
+against the table: share 0.82; the most it drove of what the car is thought to hold is 101 %, row 15582, 511 of 508 km/h
