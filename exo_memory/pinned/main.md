@@ -32,7 +32,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-30 21:35, D: D1001 landed and driven, day packed for L
 - **ASSETTO, his GO (12-30 12:13): the real Mach 6 as OUR AI car, on any track, then quicker than he drives it.** Read `loop/collation_d1001_the_line_bends_in_2026-12-30.md`, then `p-d1001-drives-E`. Driver branch `d992-ai-car` 0d90442; its main stays 2a1e4bb until he has seen a lap.
 - **Driven from a stand, his folders SAME each time:** Thunderhead 0.84 128.2 s (his 101.2 flying) · Centrifuge 0.82 326.1 · Sakura 0.62 258.5. Hands of 21a7e83: the shorter lead (0d90442) gave nothing in the game.
-- **Next lap, first:** a line that bends in quicker with the same middle (way maker); second, the way back past the roof (1 m from the edge). One set of rough roads for all. Then the recorder's false contact in a paused first frame.
+- **Next lap, first (Echo):** the bend's END: the line lets go quicker than the slide can, the car swings inside, so past the roof. Second a line that bends in quicker. One set of rough roads. Alpha has share 1 at 100.2 s, Echo at 107.4: settle it. The false contact.
 - **Gate for several drivers:** Thunderhead under 101.2, three laps in one go. Then the hub map (LIB opens it).
 - **How a lap runs:** A speeds, B hands, C flight and ways, E reads the drives by inject and is the one join; Harmonia lands; I start the laid drives with `Z:/consonance/e-d1001/drv1001.sh <drive> <drive needed first or ->`, 35 s between two, exit 9 stops all.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
