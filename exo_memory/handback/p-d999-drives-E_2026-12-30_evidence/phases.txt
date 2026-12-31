@@ -1,0 +1,29 @@
+E-70-thunderhead-three-laps
+  t 28.2 rows 2047-2115 1.22 s 209>202 km/h off 1.7 air>landing
+  t 77.0 rows 5330-5681 3.77 s 343>269 km/h off 1.2 air>landing
+  t 165.0 rows 2048-2065 0.31 s 205>201 km/h off 1.2 air>landing
+  t 168.4 rows 2238-2317 1.73 s 190>163 km/h off 2.0 air>landing
+  t 213.8 rows 5333-5683 3.77 s 343>268 km/h off 1.5 air>landing
+  t 301.8 rows 2050-2079 0.51 s 209>202 km/h off 1.5 air>landing
+  t 350.6 rows 5330-5657 3.47 s 343>292 km/h off 1.2 air>landing
+E-71-thunderhead-08-raw
+  t 76.9 rows 5330-5682 3.77 s 344>265 km/h off 1.4 air>landing
+E-72-thunderhead-082
+  t 74.9 rows 5334-5678 3.67 s 344>270 km/h off 1.4 air>landing
+E-74-sakura-06-way
+  t 139.1 rows 9545-9568 0.61 s 127>136 km/h off 0.5 air>landing
+  t 247.8 rows 17972-18253 3.47 s 287>302 km/h off 1.0 air>landing
+E-75-thunderhead-082-hands
+  t 74.9 rows 5334-5618 2.96 s 344>309 km/h off 1.6 air>landing
+E-76-thunderhead-084
+  t 27.0 rows 2052-2144 1.63 s 217>209 km/h off 3.2 air>landing
+  t 30.4 rows 2238-2299 1.33 s 179>169 km/h off 2.5 air>landing
+  t 73.1 rows 5334-5620 2.96 s 344>335 km/h off 1.8 air>landing
+E-77-thunderhead-three-laps
+  t 27.7 rows 2051-2130 1.43 s 212>204 km/h off 2.5 air>landing
+  t 75.0 rows 5328-5647 3.37 s 344>287 km/h off 1.6 air>landing
+  t 160.9 rows 2053-2132 1.43 s 213>203 km/h off 2.6 air>landing
+  t 208.3 rows 5334-5600 2.75 s 343>328 km/h off 1.7 air>landing
+  t 294.1 rows 2051-2130 1.43 s 212>203 km/h off 2.5 air>landing
+  t 341.5 rows 5335-5620 2.96 s 343>308 km/h off 1.9 air>landing
+E-78-centrifuge-08-clear

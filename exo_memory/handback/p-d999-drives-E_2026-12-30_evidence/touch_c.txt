@@ -1,0 +1,19 @@
+E-78-centrifuge-08-clear events {"tyres":368,"film":37,"neutral_throttle":1,"stall":1,"moved":1,"takeoff":1,"neutral_throttle_end":1,"landing":1,"move_check":1,"stall_end":1,"collision":178,"lap":1} | coll, the commonest: {"0.000":277856,"0.003":30,"0.002":29,"0.004":24,"0.001":24}
+  rows 1469-1476 395->392 km/h, depth 0.029, off 0.2
+  rows 2155-2157 309->308 km/h, depth 0.004, off 0.5
+  rows 7496-7498 407->407 km/h, depth 0.002, off 0.2
+  rows 8978-8980 413->412 km/h, depth 0.007, off -0.2
+  rows 11325-11327 384->385 km/h, depth 0.006, off 1.1
+  rows 11650-11674 376->371 km/h, depth 0.007, off -0.3
+  rows 12238-12243 378->378 km/h, depth 0.008, off 0.1
+  rows 12408-12412 355->355 km/h, depth 0.009, off 0.2
+  rows 13136-13138 319->318 km/h, depth 0.011, off 0.1
+  rows 13625-13625 341->341 km/h, depth 0.001, off -0.5
+  rows 29175-29180 376->374 km/h, depth 0.013, off 0.2
+  rows 29344-29347 345->344 km/h, depth 0.007, off -0.4
+  rows 29510-29515 301->300 km/h, depth 0.014, off 0.6
+  rows 30510-30513 368->367 km/h, depth 0.006, off -0.7
+  rows 32507-32511 357->354 km/h, depth 0.012, off -0.1
+  rows 33572-33573 400->400 km/h, depth 0.004, off 0.8
+  rows 33773-33782 402->400 km/h, depth 0.007, off 0.4
+  rows 33954-33977 367->361 km/h, depth 0.006, off -0.4

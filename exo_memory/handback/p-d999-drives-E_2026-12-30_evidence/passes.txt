@@ -1,0 +1,47 @@
+HUMP: at the lift (first moment under 2 wheels after 2222) | when press is over 8 again | when 3 wheels are back, first | mean 2246-2303 asked had | farthest across after | edge 2280-2325
+h82#1  r2231 173km/h off  0.1 ac -0.1 sl  3.3 yaw 0.37 | r2236 174km/h off  0.1 ac -1.6 sl  5.5 yaw 0.64 0.10s | r2239 sl  8.8 |  25.2 25.1 | ac least  -4.2 at r2266 | off least  -1.9 | edge  1.80
+h84#1  r2231 178km/h off  0.5 ac -0.3 sl  3.7 yaw 0.43 | r2237 179km/h off  0.4 ac -3.0 sl  6.7 yaw 0.56 0.11s | r2240 sl  9.9 |  24.2 27.3 | ac least  -6.2 at r2266 | off least  -2.6 | edge  1.42
+h3#1   r2230 173km/h off  0.3 ac -0.4 sl  2.8 yaw 0.36 | r2236 174km/h off  0.1 ac -2.0 sl  5.9 yaw 0.45 0.13s | r2239 sl  8.6 |  25.1 25.5 | ac least  -4.1 at r2239 | off least  -2.0 | edge  1.67
+h3#2   r2230 173km/h off  0.3 ac -0.4 sl  2.9 yaw 0.40 | r2236 174km/h off  0.2 ac -1.9 sl  6.3 yaw 0.52 0.13s | r2239 sl  9.2 |  25.0 25.3 | ac least  -4.1 at r2239 | off least  -1.9 | edge  1.79
+h3#3   r2230 173km/h off  0.3 ac -0.4 sl  2.9 yaw 0.39 | r2236 174km/h off  0.2 ac -1.7 sl  6.0 yaw 0.65 0.13s | r2239 sl  9.6 |  25.1 24.9 | ac least  -4.0 at r2282 | off least  -1.6 | edge  1.95
+o82#1  r2230 173km/h off  0.0 ac -0.3 sl  2.8 yaw 0.38 | r2236 174km/h off -0.1 ac -1.8 sl  5.7 yaw 0.45 0.12s | r2239 sl  7.9 |  25.1 26.0 | ac least  -3.9 at r2239 | off least  -1.7 | edge  1.92
+o80#1  r2230 169km/h off  0.0 ac -0.2 sl  2.7 yaw 0.36 | r2235 169km/h off -0.1 ac -0.8 sl  5.2 yaw 0.64 0.12s | r2239 sl  8.5 |  23.4 24.3 | ac least  -3.1 at r2266 | off least  -1.4 | edge  2.28
+p3#1   r2229 191km/h off -0.2 ac  0.1 sl  3.3 yaw 0.35 | r2236 190km/h off -0.3 ac -1.3 sl  6.0 yaw 0.22 0.13s | r2240 sl  7.1 |  18.9 23.7 | ac least  -3.6 at r2239 | off least  -1.5 | edge  2.68
+p3#2   r2229 191km/h off -0.2 ac -0.0 sl  3.3 yaw 0.38 | r2236 190km/h off -0.2 ac -1.3 sl  6.2 yaw 0.39 0.14s | r2239 sl  8.0 |  23.3 27.0 | ac least  -4.5 at r2266 | off least  -2.1 | edge  2.73
+p3#3   r2230 191km/h off -0.3 ac  0.2 sl  3.4 yaw 0.34 | r2236 190km/h off -0.3 ac -1.3 sl  5.8 yaw 0.24 0.12s | r2239 sl  6.9 |  18.9 20.1 | ac least  -3.3 at r2239 | off least  -1.9 | edge  1.72
+
+BEFORE 2107: per row window slide / push asked/had / stick / total load press
+h82#1  r2035: -10 -19/-23 st 0.08  17press | r2042: -10 -18/ -1 st 0.06 -10press | r2049:  -9 -20/-17 st 0.04  15press | r2056: -10 -25/-26 st 0.20  30press | r2063: -16 -29/-22 st 0.17   8press | r2070: -19 -29/-47 st-0.07  40press | farthest   1.4 | edge  4.18 | gas at .3:     4% | km/h at 2130   221
+h84#1  r2035: -11 -20/-30 st 0.08  27press | r2042: -10 -19/ -2 st 0.06 -10press | r2049: -10 -21/-10 st 0.03   4press | r2056:  -7 -27/-26 st 0.01  48press | r2063:  -7 -31/-20 st 0.18  10press | r2070: -11 -30/-36 st 0.31  42press | farthest   3.2 | edge  2.43 | gas at .3:    89% | km/h at 2130   206
+h3#1   r2035: -11 -19/-25 st 0.10  21press | r2042: -11 -18/ -1 st 0.06  -9press | r2049: -10 -20/-10 st 0.02   5press | r2056:  -8 -25/-29 st 0.03  45press | r2063:  -9 -29/-16 st 0.20   2press | r2070: -14 -29/-42 st 0.27  44press | farthest   2.6 | edge  2.99 | gas at .3:    78% | km/h at 2130   204
+h3#2   r2035: -11 -18/-21 st 0.09  16press | r2042: -10 -18/ -1 st 0.06 -10press | r2049: -10 -20/-15 st 0.01  12press | r2056:  -7 -25/-21 st 0.03  35press | r2063:  -8 -29/-15 st 0.21   5press | r2070: -13 -28/-42 st 0.30  44press | farthest   2.5 | edge  3.00 | gas at .3:    76% | km/h at 2130   203
+h3#3   r2035: -10 -19/-21 st 0.09  16press | r2042: -10 -18/ -1 st 0.06 -10press | r2049: -10 -20/-16 st 0.01  13press | r2056:  -7 -25/-21 st 0.03  34press | r2063:  -8 -29/-16 st 0.21   6press | r2070: -14 -28/-42 st 0.30  43press | farthest   2.5 | edge  3.11 | gas at .3:    72% | km/h at 2130   203
+o82#1  r2035: -10 -19/-24 st 0.09  19press | r2042: -10 -18/ -1 st 0.07 -10press | r2049:  -9 -20/-19 st 0.04  16press | r2056: -11 -25/-28 st 0.21  31press | r2063: -18 -29/-24 st 0.23   7press | r2070: -23 -29/-56 st 0.15  48press | farthest   1.0 | edge  4.68 | gas at .3:     1% | km/h at 2130   221
+o80#1  r2035:  -9 -17/-15 st 0.06   8press | r2042:  -9 -17/ -5 st 0.09  -7press | r2049:  -8 -19/-22 st 0.15  27press | r2056: -13 -24/-22 st 0.21  11press | r2063: -18 -27/-34 st 0.08  22press | r2070: -18 -26/-36 st-0.12  24press | farthest   0.7 | edge  5.11 | gas at .3:     3% | km/h at 2130   214
+p3#1   r2035: -12 -18/-30 st 0.13  26press | r2042: -13 -17/ -1 st 0.07 -10press | r2049: -15 -19/ -8 st 0.01   4press | r2056: -13 -24/-45 st 0.03  41press | r2063: -13 -27/-21 st 0.18   7press | r2070: -17 -28/-40 st 0.30  37press | farthest   1.7 | edge  3.91 | gas at .3:    61% | km/h at 2130   211
+p3#2   r2035: -11 -17/-26 st 0.08  20press | r2042: -11 -16/ -2 st 0.07 -10press | r2049: -12 -18/-12 st 0.02   9press | r2056:  -9 -23/-29 st 0.03  36press | r2063: -10 -26/-20 st 0.19   6press | r2070: -17 -26/-42 st 0.30  38press | farthest   1.6 | edge  3.97 | gas at .3:     7% | km/h at 2130   214
+p3#3   r2035: -12 -18/-28 st 0.13  23press | r2042: -13 -17/ -3 st 0.08 -10press | r2049: -15 -19/-12 st 0.02   7press | r2056: -13 -24/-42 st 0.03  39press | r2063: -12 -27/-23 st 0.17   6press | r2070: -16 -28/-41 st 0.27  38press | farthest   1.7 | edge  3.88 | gas at .3:    22% | km/h at 2130   210
+
+ROOF: slide at 2 wheels light and at weight back | push 4344-4370 | 4370-4388 | off | across at 4388 | km/h 4340>4400
+h82#1  lift r4337 sl  4.4 back r4345 sl  3.3 st 0.01 |  17.1 | -32.4 | off   2.3 | ac   5.1 | peak press 4340-4366   318 |   358>  355 | least load 4370-4388    58
+h84#1  lift r4338 sl  5.3 back r4342 sl  4.8 st 0.00 |  19.9 | -16.6 | off   3.0 | ac   8.3 | peak press 4340-4366   333 |   375>  359 | least load 4370-4388    39
+h3#1   lift r4337 sl  4.5 back r4345 sl  3.4 st 0.02 |   9.6 |  -8.5 | off   3.2 | ac   8.4 | peak press 4340-4366   323 |   355>  357 | least load 4370-4388    39
+h3#2   lift r4338 sl  4.5 back r4345 sl  3.0 st 0.02 |  11.9 | -20.3 | off   2.7 | ac   7.0 | peak press 4340-4366   326 |   357>  358 | least load 4370-4388    42
+h3#3   lift r4336 sl  5.2 back r4345 sl  3.6 st 0.03 |  16.5 | -11.5 | off   3.7 | ac   8.9 | peak press 4340-4366   318 |   356>  353 | least load 4370-4388    24
+o82#1  lift r4337 sl  4.7 back r4345 sl  3.6 st 0.02 |  11.8 |  11.2 | off   4.0 | ac  12.3 | peak press 4340-4366   330 |   361>  357 | least load 4370-4388    29
+o80#1  lift r4337 sl  4.6 back r4345 sl  2.6 st 0.02 |  10.4 |  14.9 | off   4.6 | ac  12.4 | peak press 4340-4366   320 |   363>  346 | least load 4370-4388    41
+p3#1   lift r4340 sl  4.4 back r4343 sl  4.3 st-0.02 |  16.3 |  29.3 | off   4.7 | ac  14.9 | peak press 4340-4366   309 |   358>  352 | least load 4370-4388    17
+p3#2   lift r4339 sl  5.3 back r4341 sl  4.8 st-0.01 |  24.1 | -17.1 | off   2.3 | ac   8.2 | peak press 4340-4366   324 |   362>  342 | least load 4370-4388    15
+p3#3   lift r4339 sl  5.3 back r4345 sl  3.7 st 0.01 |  24.7 | -26.3 | off   2.4 | ac   6.4 | peak press 4340-4366   330 |   362>  350 | least load 4370-4388    28
+
+JUMP: after the touch, every 0.1 s: total press and wheels on (yaw, slide, off at 0 and 1 s)
+h82#1  r5516 0/1 143/4 0/0 0/0 57/4 52/4 0/2 71/4 24/4 0/4 49/4 3/4 3/4 39/4 0/4 | first touch loads [[0,1,0,0],[0,1,0,0],[0,1,0,0]] | sl   4.7 >   0.3 | lift k 5516,5531,5567,5599,5624
+h84#1  r5514 0/1 153/4 0/0 0/0 49/3 57/4 0/2 68/4 31/4 0/4 45/4 6/4 7/4 36/4 2/4 | first touch loads [[0,1,0,0],[0,1,0,0],[0,1,0,0]] | sl   4.7 >   0.1 | lift k 5514,5530,5566,5599
+h3#1   r5516 0/1 162/4 0/0 0/0 27/3 78/4 0/2 75/4 49/4 0/2 31/4 26/4 0/2 36/4 12/4 | first touch loads [[0,1,0,0],[0,1,0,0],[0,1,0,0]] | sl   4.1 >   0.6 | lift k 5517,5532,5570,5599,5628
+h3#2   r5515 0/1 144/4 0/0 0/0 57/4 51/4 0/2 69/4 28/4 0/4 47/4 6/4 0/4 42/4 1/4 | first touch loads [[0,1,0,0],[0,1,0,0],[0,1,0,0]] | sl   4.6 >   0.2 | lift k 5515,5531,5567,5625
+h3#3   r5514 0/1 143/4 0/0 0/0 40/4 67/4 0/2 49/4 47/4 0/3 37/4 17/4 0/3 36/4 9/4 | first touch loads [[0,1,0,0],[0,1,0,0],[0,1,0,0]] | sl   5.0 >  -0.1 | lift k 5514,5529,5567,5600,5625
+o82#1  r5521 26/1 93/4 0/0 0/0 0/2 113/4 0/1 16/2 76/4 0/0 2/4 63/4 0/2 23/4 35/4 | first touch loads [[0,0,0,1],[0,0,0,1],[0,1,0,1]] | sl   4.8 >   0.4 | lift k 5521,5535,5576,5602,5633
+o80#1  r5521 26/1 96/4 0/0 0/0 0/0 131/4 0/1 3/2 92/4 0/2 0/2 76/4 0/3 3/4 50/4 | first touch loads [[0,0,0,1],[0,1,0,1],[0,1,0,1]] | sl   4.8 >   0.6 | lift k 5521,5535,5577,5604,5635
+p3#1   r5523 21/1 90/4 0/0 0/0 0/0 135/4 0/2 0/2 90/4 0/2 0/3 71/4 0/4 5/4 48/4 | first touch loads [[0,0,0,1],[0,0,0,1],[0,1,0,1]] | sl   4.6 >   0.7 | lift k 5524,5537,5580,5605,5638
+p3#2   r5523 18/1 101/4 0/0 0/0 0/0 137/4 0/1 0/2 90/4 0/2 4/4 69/4 0/3 9/4 44/4 | first touch loads [[0,0,0,1],[0,0,0,1],[0,1,0,1]] | sl   4.6 >   0.9 | lift k 5523,5537,5579,5605,5636
+p3#3   r5524 27/1 95/4 0/0 0/0 0/0 120/4 0/0 0/2 83/4 0/0 0/2 66/4 0/3 6/4 46/4 | first touch loads [[0,0,0,1],[0,1,0,1],[0,1,0,1]] | sl   4.7 >   0.2 | lift k 5524,5537,5580,5607,5636

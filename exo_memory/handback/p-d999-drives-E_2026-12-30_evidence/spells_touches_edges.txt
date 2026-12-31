@@ -1,0 +1,43 @@
+h82#1  under 2 wheels 2030-2075: r2041 0.16 | stick at 2052,2056,2060: 0.02 0.10 0.23
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.04 0.16-0.39 0.53-0.64 0.86-0.89 1.15-1.19
+h84#1  under 2 wheels 2030-2075: r2041 0.18 | stick at 2052,2056,2060: 0.03 0.01 0.01
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.04 0.16-0.40 0.53-0.65
+h3#1   under 2 wheels 2030-2075: r2040 0.20 | stick at 2052,2056,2060: 0.02 0.01 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.04 0.16-0.40 0.55-0.69 0.87-0.94 1.18-1.22
+h3#2   under 2 wheels 2030-2075: r2039 0.20 | stick at 2052,2056,2060: 0.01 0.00 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.04 0.16-0.40 0.53-0.64 1.16-1.19
+h3#3   under 2 wheels 2030-2075: r2039 0.19 | stick at 2052,2056,2060: 0.01 0.00 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.04 0.16-0.40 0.54-0.67 0.89-0.91 1.17-1.20
+o82#1  under 2 wheels 2030-2075: r2041 0.16 | stick at 2052,2056,2060: 0.03 0.10 0.24
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.01 0.14-0.42 0.56-0.70 0.84-1.00 1.18-1.25 1.48-1.53
+o80#1  under 2 wheels 2030-2075: r2039 0.02, r2041 0.04, r2044 0.04 | stick at 2052,2056,2060: 0.13 0.24 0.20
+      jump, spells under 4 wheels after the touch (s after): 0.14-0.42 0.58-0.72 0.86-1.03 1.20-1.29 1.53-1.56
+p3#1   under 2 wheels 2030-2075: r2040 0.20 | stick at 2052,2056,2060: 0.01 0.00 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.01 0.14-0.43 0.58-0.73 0.85-1.01 1.22-1.28 1.51-1.56
+p3#2   under 2 wheels 2030-2075: r2040 0.16 | stick at 2052,2056,2060: 0.01 0.01 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.00-0.02 0.14-0.44 0.58-0.72 0.85-1.01 1.20-1.25 1.49-1.56
+p3#3   under 2 wheels 2030-2075: r2040 0.17 | stick at 2052,2056,2060: 0.02 0.01 0.03
+      jump, spells under 4 wheels after the touch (s after): 0.14-0.42 0.57-0.71 0.86-1.02 1.20-1.29
+
+CENTRIFUGE touches: rows | km/h | most press within 15 rows before | farthest off in the 100 rows after
+1469 1476 392.1 141 1.14
+2155 2157 307.2 159 1.1
+7496 7498 406.7 145 0.54
+8978 8980 412.1 135 -1.28
+11325 11327 384.9 169 1.54
+11650 11674 370.5 172 -1.5
+12238 12243 378.1 205 -0.18
+12408 12412 355.1 192 -1.17
+13136 13138 318.2 205 -0.35
+13625 13625 340.6 203 -0.97
+29175 29180 374.2 172 1.67
+29344 29347 343.6 173 1.22
+29510 29515 299.6 179 -0.8
+30510 30513 366.4 163 -2.05
+32507 32511 353.8 163 -1.34
+33572 33573 400.1 155 1.31
+33773 33782 400.1 155 1.27
+33954 33977 361.2 154 -2.43
+places of 50 rows that did not touch: most press 205 200 199 191 190 186 185 184 | over 130: 41 over 145: 24
+h84 edges under 2.8 m: r2298 1.4 (off -2.22), r2300 1.5 (off -2.1), r4637 1.6 (off -1.98), r4653 1.7 (off -1.91), r4582 2.0 (off -1.69), r4322 2.1 (off -1.55), r4546 2.2 (off -1.34), r2107 2.4 (off 3.23), r2099 2.5 (off 3.09), r5699 2.6 (off 0.86), r5700 2.7 (off 0.86), r1658 2.8 (off -0.8)
+h82 edges under 2.8 m: r2307 1.8 (off -1.78), r4629 1.9 (off -1.75), r2299 1.9 (off -1.72), r4650 2.1 (off -1.56), r4322 2.1 (off -1.5), r4569 2.3 (off -1.35), r4543 2.3 (off -1.26)

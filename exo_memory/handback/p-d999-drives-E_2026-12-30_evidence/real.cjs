@@ -1,0 +1,3 @@
+// the driver's own lines (REAL) by row: asked speed, the gas it ordered, the revs: node real.cjs <run> <a> <b>
+const [run,a,b]=process.argv.slice(2),L=require('fs').readFileSync(run+'/custom_shaders_patch.log','latin1').split('\n').filter(l=>l.includes('REAL'));let C=null,n=0,last=-9;
+for(const l of L){const p=l.slice(l.indexOf('REAL')).trim().split(/\t|\\t/);if(p[2]==='row'){C=p;continue}const g=k=>p[C?C.indexOf(k):-1];const r=+g('row');if(!C){console.log(l.slice(0,300));break}if(r>=+a&&r<=+b&&r-last>=6&&n++<16){last=r;console.log(['row','off_m','kmh','asked_kmh','slide','gas','brake','gear','rpm','ground','phase','burner'].map(k=>k+' '+g(k)).join(' | '))}}
