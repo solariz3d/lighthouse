@@ -9,13 +9,15 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way is lost on 5 rough roads of 9: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
+**Newest: D1001 `pack`** (`p-d1001-pack-C`): five cars, inputs and recordings for the laptop, `Z:/consonance/c-d1001/pack`; `make.js` in it builds, orders, reads. Not tried on L.
+
+**D1000 `turn`** (`handback/p-d1000-turn-C_2026-12-30.md`), ASSETTO, driver repository `c-d1000-turn` 8ab16a8 in `C:/consonance-scratch/c-d994`, records `c-d988-rec` (branch `c-d1000-rec`): the player's slide is there before a lift (22 to 28 degrees); a short hop is no landing any more (`THROWN`); `way.js --hollows`. Thunderhead's own way is lost on 5 rough roads of 9: not laid. Try a way on nine roads, not three (`one.sh`, evidence folder). Open: why it is lost at row 6610; the false climb off a lip. NEXT: Echo joins.
 
 **D999 `touch`** (`p-d999-touch-C`), 77c855e, driven, five flights good: one early held press; `way.js --clear`, Centrifuge 352.8 s. Tool: `loop.js`, a flight closed in 2 s.
 
 **D998 `hump`** (`p-d998-hump-C`), c567930: hops of 0.32 s after a hump; no brake on light wheels.
 
-**D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Its wide places are where the body touches the road (Echo). Still open: one smooth arc. The lock allows a "check it" piece two runs, a third only with `--bug`. NEXT: Echo joins.
+**D997 `way`** (`p-d997-way-C`), 38699dd, driven: Centrifuge 346.97 s for 394.66: `driver/lines/way.js` makes a quicker way from the road alone (Centrifuge 343.2 s for 391.2 at 0.8, `Z:/consonance/c-d997/k55_cf`); Thunderhead keeps its line; the feet press the override when behind. Its wide places are where the body touches the road (Echo). Still open: one smooth arc.
 
 **D996 `feet`** (`p-d996-feet-C`), 5180a3a: hold planned from the measured push; driven, all jumps landed. Jump tools: `Z:/consonance/c-d997` `data.js`, `climb.js`, `start.js`.
 
@@ -23,9 +25,7 @@
 
 **D994 `jump`** (`p-d994-jump-C`), 06cc3fb: flown once in the game, 0.55 s at 368 km/h, foreseen 18.9 m, came 18.6.
 
-**D992 wheels, D993 gears:** in their hand-backs.
-
-**D991 `slot`:** over 40 degrees, torque on the hub, not run.
+**D991 `slot` (not run), D992 wheels, D993 gears:** in their hand-backs.
 
 **D990 `far`** (`p-d990-far-C`), T-180 `c-d990-steps` 1a294ec5 in `C:/consonance-scratch/c-d988`. Whole map `Z:/consonance/c-d990/map`, not laid in, not seen in the game. One part again: `again.cjs`, then `goon.sh` there.
 
