@@ -1,0 +1,10 @@
+// where the time to his lap goes, by what limits the row: node his.cjs <cache> <data> <share> <his csv>
+const fs=require('fs'),[,,c,d,sh,h]=process.argv,s=+sh,T=fs.readFileSync(d+'/'+fs.readdirSync(d).find(x=>/^t180_speeds_.*csv/.test(x)),'utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',')),n=T.length;
+const his=fs.readFileSync(h,'utf8').trim().split(/\r?\n/).slice(1).map(l=>+l.split(',')[1]);const A=JSON.parse(fs.readFileSync(c)).A,by=[];for(const x of A){if(x[2]===1&&x[1]<305||x[2]===2&&x[1]>=305)continue;(by[x[1]]??=[]).push(x[3])}
+let last=300;const had=T.map((_,i)=>{if(by[i])last=by[i].reduce((a,b)=>a+b)/by[i].length;return last});const ask=T.map(q=>Math.max(s*q[1],Math.min(+q[2],+q[1]))),one=T.map(q=>+q[1]);
+const S=v=>v.reduce((a,x)=>a+3.6/x,0);console.log('a metre a row, s: ours put together flying',S(had).toFixed(1),'| asked at',s,S(ask).toFixed(1),'| at share 1',S(one).toFixed(1),'| his',S(his).toFixed(1),'| rows without ours',n-by.filter(x=>x).length);
+const G={};T.forEach((q,i)=>{const g=(G[q[4]]??=[0,0,0,0,0]);g[0]++;g[1]+=3.6/had[i]-3.6/his[i];g[2]+=3.6/had[i]-3.6/ask[i];g[3]+=3.6/ask[i]-3.6/one[i];g[4]+=3.6/one[i]-3.6/his[i]});
+console.log('limit: rows | lost to him | of it: ours under its ask | the share | the table at 1 against him');for(const k in G)console.log(k,G[k][0],'|',G[k].slice(1).map(x=>x.toFixed(1)).join(' | '));
+const B=[];for(let i=0;i<n;i+=250){let a=0;for(let k=i;k<Math.min(n,i+250);k++)a+=3.6/had[k]-3.6/his[k];B.push([i,a])}console.log('most by 250 rows:',B.sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>`${x[0]} ${x[1].toFixed(1)}`).join(', '));
+// bends only: the slowest place of each
+let bs=[];for(let i=0;i<n;i++){let ok=1;for(let k=-60;k<=60&&ok;k++)if(his[(i+k+n)%n]<his[i]||his[(i+k+n)%n]===his[i]&&k<0)ok=0;if(ok)bs.push([i,his[i],Math.min(...[...Array(121)].map((_,k)=>had[(i+k-60+n)%n])),Math.min(...[...Array(121)].map((_,k)=>one[(i+k-60+n)%n]))])}const m=a=>a.sort((x,y)=>x-y)[a.length>>1];console.log('his slowest places',bs.length,'| ours there, of his, median',m(bs.map(b=>b[2]/b[1])).toFixed(2),'| the table at 1, of his',m(bs.map(b=>b[3]/b[1])).toFixed(2));
