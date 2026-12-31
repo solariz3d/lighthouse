@@ -11,7 +11,7 @@
 
 **Newest: L418 `line`** (`p-l418-line-C_2026-12-31`), `c-l418` 9095b05: `driver/lines/lap.js`, by the whole lap: Thunderhead 108.9, Sakura 186.0 s by the table, NOT driven. Lines in `C:/consonance-scratch/l-to-d-private-2026-12-31/l418-lines-C`.
 
-**L418 `feet`** (its page, "Added 01:42"): flat or whole brake, looks ahead, start in gear. `trial.sh`, `lip.cjs` in `line`'s evidence.
+**L418 `feet`** (its page, "Added 01:42"): flat or whole brake, looks ahead, start in gear. `trial_sh.txt`, `lip.cjs` in `line`'s evidence.
 
 **L418 `his`**: his foot and throw as rules; `limit.cjs`.
 
