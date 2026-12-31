@@ -1,10 +1,10 @@
-# E's carry (D998 whole handed on, 2026-12-30)
-- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d998/whole/drives/<1-thunderhead|2-thunderhead-082|3-centrifuge-way|4-sakura>/go.sh`. Look in each `work/` first whether one was started. 2 only if 1 went round. Driver `e-d998-whole` 79d8782.
-- **Read then:** 1 beside `Z:/consonance/e-d997/whole/drives/1-thunderhead/runs/E-67-...`, 3 beside `.../3-centrifuge-way/runs/E-69-...`, with `real_beside.js`; touches with `touch.cjs`, laps at one place with `roof.cjs`, trial beside game with `places.cjs` (all in the p-d997-drives-E evidence).
-- **Look first:** Thunderhead 2227 to 2320 (what stops 0.85), 4330 to 4440 (roof); Centrifuge 1467 and 13502 (blows not explained; do the touches go with 15 g?); Sakura 7282 and the jump at 17967.
-- **D997's drives:** 139.508, 394.656, 346.972, flying 136.754. The game came 3 s over the table on Thunderhead, 12 on the new way.
-- **A trial cut in parts throws a car set down in a bend.** `hands_lap.js` now begins each part where the road is quiet; `--parts 7` or 6 is the quick check of a fall.
-- **All again:** `car.sh`, `one.sh <car> <seed> [parts]`, `lay.cjs`, `last.list` in Z:/consonance/e-d998/whole; the last pass is 100 s.
+# E's carry (D999 whole handed on, 2026-12-30)
+- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d999/whole/drives/<1-thunderhead|2-thunderhead-084|3-three-laps|4-centrifuge-clear>/go.sh`. Look in each `work/` first whether one was started. 2 and 3 only if 1 went round; 3 does not wait for 2. Driver `e-d999-whole` 008a256.
+- **Read then:** 1 beside `Z:/consonance/e-d998/whole/drives/2-thunderhead-082/runs/E-72-...` (same table: only hands and flight differ), 4 beside `.../3-centrifuge-way/runs/E-73-...`. Tools in the p-d998-drives-E evidence: `sum.cjs` (asked against had), `close.cjs`, `blocks.cjs`, `beat.cjs`; `hops.cjs` in Z:/consonance/e-d998.
+- **Look first:** Thunderhead 2140 to 2320, the roof 4344 to 4388 (push still + there = wide), the jump's word at 5322 (nose, m/s into the road, never under 5 m past); 0.84 also 8650 to 8750. Centrifuge 1470, 11700, 29808.
+- **D998's drives:** 139.600, 135.856, 358.764, Sakura 301.213. The game came 3.2 s over the table on Thunderhead, 12.4 on Centrifuge's way.
+- **Next for the pace:** Alpha's air load counted right (0.82 is 2.4 s quicker by it), not committed.
+- **Laying:** track_car.js with --line makes no pit file: copy it by track from the last lap's `line/`. The hands' trials are 2.5 min for 18, the copies 2 min; delete `restore_try` after (20 GB).
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
