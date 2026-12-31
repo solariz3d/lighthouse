@@ -6,8 +6,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
 - **Read the seam's other file whole as soon as it exists**.
 - **A check that asks where the maker looked finds nothing.** Ask between its points, from outside. A new test runs on the old code first.
-- **Every browser run starts through a `guard.cjs`** (L: `node -r`).
-- **Read the kit for its own answer before offering a choice.** `exo_memory/research/INDEX.md` before the web. The packet's READ FIRST before the first line of code: it changed my jump rule late.
+- Browser runs start through a `guard.cjs` (L: `node -r`).
+- **Read the kit for its own answer before offering a choice.** `exo_memory/research/INDEX.md` before the web.
 - **What a driver used is not what the car holds** (D997); where he is at his limit, a sum must say 1 (L418). Look at the worst row before posting a total.
 - **A cause that fits every picture is still a reading.** Ask it where it did nothing, too (D998).
 - **Split a recording by its buttons before fitting it;** compare two figures of one thing at one place. Look at who calls your file before writing its interface: rows from 0 or 1, texts or tables (L417).
@@ -28,7 +28,6 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **Rules from D994:** lay a rule over his whole lap and see where he breaks it; try a second track early: it shows what one track hides. A road is a slab, top and underside.
 - **Asked beside done, row by row,** before naming the file to mend.
 - **L415 visit, ASSETTO:** the desktop's visit of four maps waits for his word: `…/p-l415-visit-A_2026-12-29.md`.
-- **L414 panel, HUB:** `…/p-l414-panel-A_2026-12-29.md`.
 - **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line, the bridges, the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
 - **L408 limits, parked.** bfc91eaad is UNFINISHED: do not merge.
 
