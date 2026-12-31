@@ -17,6 +17,7 @@ READ FIRST:
 - research: `exo_memory/research/t180_one_brain_2026-12-31/6.md`, line 3: paid for metres and a price for losing the car, nothing else
 
 ## What must come out
+**Added 12:5x: Alpha's page says MENDED or NOT MENDED in its first line under the verdict.** MENDED: all as below. **NOT MENDED:** the car has the game's gears and little else new, and still forgives at row 3000. Then leave point 1 out, let the runs go on with those gears, the one out of his lap first, and read 3 without rows 3000 to 3200: the practice car cannot tell you about them, so say so beside the version, and give the game the quickest one that holds together, not the safest. The game is then the judge of that place. GREEN is not held up by the car.
 1. **First the new bar, minutes:** N_plain-1 and P5-3 put down at row 3000 of Thunderhead in the mended car, your `bend.exe`, 64 starts. They should now be lost there often, as in the game. If they are not, stop: `raise_pull`, for then the car is not mended for them.
 2. **Then the runs go on in the mended car,** each from its own last version, one difference each as before; the clearly worst are cut and give their threads away. A version's own number is made anew in the mended car; the old ones count no more.
 3. **One version for the game:** on Thunderhead in the exam no worse than 4.0 lost per 100 km, asked twice with other starts, and through rows 3000 to 3200 nearly always. If two pass, the quicker one.
