@@ -9,9 +9,11 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L418 `feet`** (`p-l418-feet-C_2026-12-31`), a651a21 in `C:/consonance-scratch/c-l418`: `--set THROW=1`; flat until one late brake, the brake before the throw. Not driven yet. Try it: `bench.sh`, and a copy of built `t84q`, parts swapped, by `real_lap.js --to 2600`; `c-l418-out`. Echo joins; mend what the drives show.
+**Newest: L418 `line`** (`p-l418-line-C_2026-12-31`), `c-l418` 9095b05: `driver/lines/lap.js`, by the whole lap: Thunderhead 108.9, Sakura 186.0 s by the table, NOT driven. Lines in `C:/consonance-scratch/l-to-d-private-2026-12-31/l418-lines-C`.
 
-**L418 `his`** (`p-l418-his-C_2026-12-31`): his foot and throw as two rules. `limit.cjs` there: the limit for any line.
+**L418 `feet`** (its page, "Added 01:42"): flat or whole brake, looks ahead, start in gear. `trial.sh`, `lip.cjs` in `line`'s evidence.
+
+**L418 `his`**: his foot and throw as rules; `limit.cjs`.
 
 **D1001 `pack`** (`p-d1001-pack-C`): `Z:/consonance/c-d1001/pack`, `make.js`.
 

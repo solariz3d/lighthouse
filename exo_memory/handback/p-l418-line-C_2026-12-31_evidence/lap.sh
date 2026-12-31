@@ -1,0 +1,4 @@
+# lap.sh <th|sakura> <out folder> [more flags]: lap.js, the line for the whole lap
+P=C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2; Q=C:/consonance-scratch/d-to-l-1230/laptop-car-2026-12-30; T="C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/tracks"
+case $1 in th) A=("$T/thunderhead_raceway" no_dogbowls); F=$P/from/thunderhead; L=$F/t180_profile_thunderhead_raceway__no_dogbowls.csv; U=$F/t180_up_thunderhead_raceway__no_dogbowls.csv;; sakura) A=("$T/sakura_speedway" ""); L=$Q/from/sakura/way.csv; U=$Q/from/sakura/way.up.csv;; esac
+L=${LINE:-$L}; U=${UP:-$U}; o=$2; t=$1; shift 2; s=$(date +%s); node --max-old-space-size=2500 C:/consonance-scratch/c-l418/driver/lines/lap.js $PRICE $P/from/builder "${A[@]}" $L $U $o --can $P/from/t180_car.txt --car C:/consonance-scratch/a-l418-out/data --throw 0.9 --keep 4.5 "$@"; r=$?; echo "$t $(( $(date +%s)-s )) s"; exit $r

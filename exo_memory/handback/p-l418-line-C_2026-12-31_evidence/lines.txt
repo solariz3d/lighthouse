@@ -1,0 +1,43 @@
+FIRST RUN, all three by the same table, the thrown car's speeds BEFORE a-l418 05b6ece (stops) and c1e279a (jumps)
+== way_th
+the line as it is: 112.75 s at 1; with the room asked for: 112.74 s
+round 1: 0.1 113.37, 0.3 115.04, 0.6 117.19, 1 122.14; the quickest of each stretch 112.59 s; taken
+the way: 112.59 s, at 1; the line it began from 112.75 s
+8912 of 9629 rows moved, 0.02 m at most; nearest to an edge, away from the jumps: 4.48 m at row 2310 before, 4.50 m at row 2235 after
+th 81 s
+== way_sakura
+the line as it is: 196.23 s at 1; with the room asked for: 196.23 s
+round 1: 0.1 197.47, 0.3 199.54, 0.6 205.07, 1 207.18; the quickest of each stretch 195.73 s; taken
+round 2: 0.1 197.38, 0.3 199.44, 0.6 202.92, 1 207.18; the quickest of each stretch 195.64 s; taken
+the way: 195.64 s, at 1; the line it began from 196.23 s
+9682 of 21747 rows moved, 0.02 m at most; nearest to an edge, away from the jumps: 4.49 m at row 8071 before, 4.50 m at row 8176 after
+sakura 168 s
+== l_th
+the line it begins from, laid on the road with the room asked for: 112.58 s, of them 0.00 for the nose's changes of side (0 rows)
+round 1: the quick sum 110.30 to 105.65 s in 7 sweeps, moved 0.2 m in the middle and 6.0 at the most; by the table 109.69 s, of them 0.00 for the nose's changes of side (0 rows)
+the line for the whole lap: 109.69 s, of them 0.00 for the nose's changes of side (0 rows); the one it began from 112.58 s
+8722 of 9629 rows moved, 0.01 m at most; nearest to an edge, away from the jumps: 4.49 m at row 6454 before, 4.50 m at row 4839 after
+th 42 s
+== l_sakura
+the line it begins from, laid on the road with the room asked for: 197.34 s, of them 1.19 for the nose's changes of side (5 rows)
+round 1: the quick sum 194.71 to 182.64 s in 4 sweeps, moved 1.5 m in the middle and 18.1 at the most; by the table 189.61 s, of them 0.00 for the nose's changes of side (0 rows)
+the line for the whole lap: 189.61 s, of them 0.00 for the nose's changes of side (0 rows); the one it began from 197.34 s
+4065 of 21747 rows moved, 0.00 m at most; nearest to an edge, away from the jumps: 4.50 m at row 16046 before, 4.50 m at row 16046 after
+sakura 77 s
+
+SECOND RUN, with 05b6ece and c1e279a: today's line laid, and the whole lap
+== l2_th
+the line it begins from, laid on the road with the room asked for: 110.77 s, of them 0.00 for the nose's changes of side (0 rows)
+round 1: the quick sum 109.19 to 104.42 s in 9 sweeps, moved 0.2 m in the middle and 5.6 at the most; by the table 108.92 s, of them 0.00 for the nose's changes of side (0 rows)
+round 2: the quick sum 105.00 to 104.10 s in 5 sweeps, moved 0.0 m in the middle and 2.0 at the most; by the table 109.61 s, of them 0.00 for the nose's changes of side (0 rows)
+not quicker by the table: the one before it is kept
+the line for the whole lap: 108.92 s, of them 0.00 for the nose's changes of side (0 rows); the one it began from 110.77 s
+8692 of 9629 rows moved, 0.01 m at most; nearest to an edge, away from the jumps: 4.49 m at row 4560 before, 4.50 m at row 6454 after
+th 75 s
+== l2_sakura
+the line it begins from, laid on the road with the room asked for: 193.96 s, of them 1.18 for the nose's changes of side (5 rows)
+round 1: the quick sum 191.81 to 178.84 s in 7 sweeps, moved 1.8 m in the middle and 18.1 at the most; by the table 186.43 s, of them 0.19 for the nose's changes of side (4 rows)
+round 2: the quick sum 179.96 to 178.22 s in 5 sweeps, moved 0.2 m in the middle and 3.9 at the most; by the table 185.98 s, of them 0.00 for the nose's changes of side (0 rows)
+the line for the whole lap: 185.98 s, of them 0.00 for the nose's changes of side (0 rows); the one it began from 193.96 s
+3293 of 21747 rows moved, 0.00 m at most; nearest to an edge, away from the jumps: 4.50 m at row 16046 before, 4.50 m at row 14876 after
+sakura 189 s
