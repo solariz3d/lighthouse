@@ -1,0 +1,61 @@
+D999 whole, E: figures. Cars built from 008a256.
+== the hands' trial, every car, road as it is (seed 0) and rougher
+c80 seed 0 parts 8: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29789 | 0 leaves edge 2.2 m at row 29808
+c80 seed 3 parts 8: ROUND: 36327 rows at 0.80; worst 2.7 m off at row 29776 | 0 leaves edge 2.3 m at row 29813
+c80 seed 7 parts 8: ROUND: 36327 rows at 0.80; worst 2.5 m off at row 29785 | 0 leaves edge 2.2 m at row 29808
+t82 seed 0 parts 8: ROUND: 9629 rows at 0.82; worst 2.3 m off at row 4451 | 0 leaves edge 1.1 m at row 2307
+t82 seed 11 parts 8: ROUND: 9629 rows at 0.82; worst 2.2 m off at row 4449 | 0 leaves edge 2.2 m at row 2300
+t82 seed 3 parts 8: ROUND: 9629 rows at 0.82; worst 6.8 m off at row 8739 | 0 leaves edge 1.6 m at row 4320
+t82 seed 7 parts 8: ROUND: 9629 rows at 0.82; worst 2.2 m off at row 2315 | 0 leaves edge 1.0 m at row 2307
+t83 seed 0 parts 8: ROUND: 9629 rows at 0.83; worst 3.1 m off at row 2328 | 0 leaves edge 0.5 m at row 2312
+t83 seed 11 parts 8: ROUND: 9629 rows at 0.83; worst 2.5 m off at row 4449 | 0 leaves edge 1.6 m at row 2299
+t83 seed 3 parts 8: ROUND: 9629 rows at 0.83; worst 8.1 m off at row 8746 | 0 leaves edge 0.4 m at row 8693
+t83 seed 7 parts 8: ROUND: 9629 rows at 0.83; worst 2.7 m off at row 2316 | 0 leaves edge 0.6 m at row 2307
+t84 seed 0 parts 8: ROUND: 9629 rows at 0.84; worst 4.2 m off at row 2163 | 0 leaves edge 0.6 m at row 2298
+t84 seed 11 parts 8: ROUND: 9629 rows at 0.84; worst 4.5 m off at row 8736 | 0 leaves edge 0.3 m at row 2307
+t84 seed 3 parts 8: ROUND: 9629 rows at 0.84; worst 7.2 m off at row 8746 | 0 leaves edge 0.1 m at row 8693
+t84 seed 7 parts 8: ROUND: 9629 rows at 0.84; worst 5.6 m off at row 3952 | 0 leaves edge 0.6 m at row 2307
+t85 seed 0 parts 8: NOT ROUND: 9629 rows at 0.85; worst 5.3 m off at row 2163 | 0 leaves edge -1.4 m at row 2312
+t85 seed 3 parts 8: NOT ROUND: 9629 rows at 0.85; worst 29.2 m off at row 3234 | 1 leaves edge -16.7 m at row 3234
+t85 seed 7 parts 8: NOT ROUND: 9629 rows at 0.85; worst 39.9 m off at row 3326 | 1 leaves edge -36.1 m at row 3326
+== t82
+share 1: 110.54 s; jumps: lip row 5322 asked at 346 km/h at the least, 379 at share 1; the jump takes 331, with the jacks held longer 259
+at 0.82: 132.64 s; the road itself looked at, none found under 1 rows; it throws the car and hits it, so that less is asked after it: row 1823, 12 g; row 2227, 20 g
+40
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|336 km/h at the lip|hold 0.56|down|1.0 m past the edge after 1.98 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 0.6 m, nose -2.9
+    row 10 to 9939 in 142 s, up to 433 km/h, 2.3 m off at most; gears 1 2 3 4; the wheels to 17, 17, 17, 17 degrees
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== t84
+share 1: 109.57 s; jumps: lip row 5322 asked at 346 km/h at the least, 381 at share 1; the jump takes 331, with the jacks held longer 259
+at 0.84: 128.73 s; the road itself looked at, none found under 1 rows; it throws the car and hits it, so that less is asked after it: row 1823, 12 g; row 2227, 22 g
+40
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|339 km/h at the lip|hold 0.56|down|1.1 m past the edge after 1.96 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 0.4 m, nose -2.6
+    row 10 to 9939 in 138 s, up to 438 km/h, 3.5 m off at most; gears 1 2 3 4 5; the wheels to 18, 18, 18, 18 degrees
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== t82x3
+share 1: 110.54 s; jumps: lip row 5322 asked at 346 km/h at the least, 379 at share 1; the jump takes 331, with the jacks held longer 259
+at 0.82: 132.64 s; the road itself looked at, none found under 1 rows; it throws the car and hits it, so that less is asked after it: row 1823, 12 g; row 2227, 20 g
+40
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|336 km/h at the lip|hold 0.56|down|1.0 m past the edge after 1.98 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 0.6 m, nose -2.9
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|336 km/h at the lip|hold 0.56|down|1.0 m past the edge after 1.97 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 1.2 m, nose -2.9
+    JMP|row 5322|came|gap 177.4 drop 0.8 ramp 7.8 slope -10.6|337 km/h at the lip|hold 0.56|down|1.0 m past the edge after 1.97 s|nose 0.1 against the slope|-0.2 m/s into it|override 0.00 s|foreseen from the lip 1.3 m, nose -2.9
+    row 10 to 29197 in 409 s, up to 433 km/h, 2.3 m off at most; gears 1 2 3 4; the wheels to 17, 17, 17, 17 degrees
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 327 files before; equal 327, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2062 files and folders, counted here by sum and time; different after: 0 
+== c80
+share 1: 272.52 s; jumps: none
+at 0.8: 340.42 s; the road itself looked at; it throws the car and hits it, so that less is asked after it: nowhere
+40
+    row 10 to 36637 in 350 s, up to 438 km/h, 2.7 m off at most; gears 1 2 3 4 5; the wheels to 16, 16, 16, 16 degrees
+in the game: car placed: true app: true race: true master: true
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 277 files before; equal 277, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+1993 files and folders, counted here by sum and time; different after: 0 
