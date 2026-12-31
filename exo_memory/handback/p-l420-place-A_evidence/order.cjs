@@ -1,0 +1,5 @@
+const S='C:/consonance-scratch/',L=S+'lib-swarm3-1231/9/',J=S+'lib-swarm2-1231/JOIN/',D=S+'e-l418-out/',T='thunderhead_raceway__no_dogbowls',K='sakura_speedway',fs=require('fs');
+const C=fs.readdirSync(J+'after4').find(x=>/centri/.test(x)),car={2:D+'drive2/car/cars/e_d418_throw08/data',3:D+'drive3/car/cars/e_d418_sak09/data',4:D+'drive4/car/cars/e_d418_cen09/data'};
+const old=(n,id,most,name)=>({name,line:'round',most,id,files:J+'after4/'+id,plantCar:L+`rot/${n}.txt`,car:car[n]}),fell=(j,n,id,name)=>({name,line:'lost',id,files:fs.readFileSync(L+`p${j}/F`,'utf8').trim(),plantCar:L+`rot/${n}.txt`,car:car[n],parts:L+'p'+j});
+const X=S+'a-l420-out/target/release/';
+fs.writeFileSync(S+'a-l420-out/order.json',JSON.stringify({one:S+'l-one/driver/one',dll:X+'place.dll',exe:X+'practice.exe',drives:[old(2,T,1,'rd1_thunderhead'),old(3,K,5,'rd1_sakura'),old(4,C,0,'rd1_centrifuge'),fell(7,2,T,'fallen_thunderhead'),fell(4,3,K,'fallen_sakura')],follow:[[2,T,2],[3,K,2],[4,C,2]].map(([n,id,most])=>({name:'drive'+n,id,files:J+'after4/'+id,plantCar:L+`rot/${n}.txt`,car:car[n],drive:S+`a-l420-out/drive${n}.tsv`,most}))},null,1));

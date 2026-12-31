@@ -1,0 +1,3 @@
+// gaps.js <line folder> <run>: the longest steps between two moments of the record while driving, and the row each fell at
+const L='C:/consonance-scratch/e-l420/driver/real/',{ofRun}=require(L+'lap_numbers.js'),{road}=require(L+'hands_laps.js'),fs=require('fs');const [F,...rs]=process.argv.slice(2),f=(k)=>F+'/'+fs.readdirSync(F).find((x)=>x.startsWith(`t180_${k}_`)),R=road(f('profile'),f('up'));
+for(const r of rs){const S=ofRun(r,R,13),G=[];for(let i=1;i<S.length;i++)G.push([S[i].t-S[i-1].t,S[i-1].row%R.n,S[i-1].t]);G.sort((a,b)=>b[0]-a[0]);console.log(r.split('/').slice(-3,-2)[0]+': '+G.slice(0,5).map(g=>`${(g[0]*1000).toFixed(0)} ms at row ${g[1]} (${g[2].toFixed(1)} s)`).join(', '))}

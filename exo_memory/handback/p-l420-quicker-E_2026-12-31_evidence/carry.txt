@@ -1,0 +1,13 @@
+# E's carry (L420 quicker handed on, 2026-12-31 05:5x)
+- **Where it stands:** real-driver-1 (6f03941) on Thunderhead, same files three times: 128.571, 128.498, 128.426 s. Tables 0.82, 0.84, 0.84 again: all fell at row 7347. The quicker table alone does not do it. Next order: the coach and the exam (`loop/packet_l420_coach_2026-12-31.md`), comes by itself.
+- **The wall:** it is not the bend's speed (350 km/h in every drive). The quicker car takes the whole brake with the nose already going out at row 7216; the nose swings to 41 degrees for 33, comes back late, runs 1.9 m wide where 0.1 m is left. Stops laid where the nose is out: the open fault of L418.
+- **The practice car is lost elsewhere:** at row 4652, where six game drives went by. Judge any practice car by WHERE it falls, not by how often.
+- **Lay and drive:** `C:/consonance-scratch/e-l420-out`: `lay.sh <n> <name> <table>`, `again.sh <new> <old drive> <tree>` (the very same files), `go1.sh <n>` in the background, `after.sh <n> <run beside>` (reads all in 10 s). A Thunderhead drive holds the machine 2.5 to 3 minutes. `drive88` lies laid, not driven.
+- **`lap_numbers.js` reads 0 rows** of a record that begins before row 0; use `foot.js`.
+- **Coach (from L419):** real-driver-1's own Lua outside the game, `ask4.cjs`/`ask4.lua` in p-l419-wantteach-E evidence. Before each step set `hands.stick` to the stick the pupil really pressed; lead-in 2 s; judge the hands with STICK_RATE = 1e6; one job file for each run side by side. Not tried: 5 m aside, 20 degrees round, the jump (it counts its own jack time: give it the pupil's). Two paces in drives 2 to 4 (0.8 and 0.9): teach from one.
+- **Records:** `lk` is a touch flag; newtons in custom_shaders_patch.log (REAL rows). Stick 0.08 s late in the record.
+- **Read EVERY column of a print.** Read a run's freezes, and their rows, before blaming the car.
+- **What the car brings from the place before decides the next.** Ask that before the bend itself.
+- **Under the road there is a road:** 0.8 m under the line's level ends a run.
+- **git:** `-c core.autocrlf=false`. Never film or log.txt in a pack (account number).
+- **Sakura 206.130, Centrifuge 298.434 s** (table 0.9): one drive each, not repeated.

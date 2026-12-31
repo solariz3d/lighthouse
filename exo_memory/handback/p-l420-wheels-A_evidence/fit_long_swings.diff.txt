@@ -1,0 +1,18 @@
+62c62
+<   const [name, layout] = track.split('__'), dir = path.join(o.tracks, name); if (!o.builder && !meshes[track]) throw new Error('a drive not in the cache needs --builder <the tree with tools/kn5.cjs> to read the road'); if (!meshes[track]) { const { readMesh } = require('../race/room.js'); meshes[track] = readMesh(o.builder, dir, layout && fs.existsSync(path.join(dir, `models_${layout}.ini`)) ? layout : ''); } return meshes[track];
+---
+>   const [name, layout] = track.split('__'), dir = path.join(o.tracks, name); if (!o.builder && !meshes[track]) throw new Error('a drive not in the cache needs --builder <the tree with tools/kn5.cjs> to read the road'); if (!meshes[track]) { const { readMesh } = require('C:/consonance-scratch/l-one/driver/race/room.js'); meshes[track] = readMesh(o.builder, dir, layout && fs.existsSync(path.join(dir, `models_${layout}.ini`)) ? layout : ''); } return meshes[track];
+134a135,137
+> const LONG = !!process.env.LONG, BR = [[0.21, 0.03], [0.28, 0.1], [0.44, 0.2], [0.65, 0.28]], NO = [[0.65, 0.03], [0.79, 0.14], [0.96, 0.28]];
+> const on = (t, x) => { if (x <= t[0][0]) return t[0][1]; for (let i = 1; i < t.length; i++) if (x < t[i][0]) return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (x - t[i - 1][0]) / (t[i][0] - t[i - 1][0]); return t[t.length - 1][1]; };
+> const swings = (n, b) => (LONG ? on(BR, n) * b + on(NO, n) * (1 - b) : 0);
+145,146c148,149
+<     const lag = P < L.under ? L.light : L.lag, K = Math.min(1, DT / lag), want = sg * st + ke * u, turn = (sg * ac + m[7]) / v;
+<     c.sg = sg; c.u = u; c.K = K; c.want = want; c.r = r; c.v = v; c.p = p; c.dac = dac; c.dal = dal; c.dst = dst; c.dke = dke; c.vac = vac; c.val = val; c.vst = vst; c.vke = vke; c.ac = ac; c.we = want; c.sd = m[7]; c.lt = P < L.under;
+---
+>     const own = P < L.under ? 0 : swings(Math.abs(n), c.f[0]), lag = P < L.under ? L.light : Math.max(L.lag, own), K = Math.min(1, DT / lag), want = sg * st + ke * u, turn = (sg * ac + m[7]) / v;
+>     c.sg = sg; c.u = u; c.K = K; c.want = want; c.r = r; c.v = v; c.p = p; c.dac = dac; c.dal = dal; c.dst = dst; c.dke = dke; c.vac = vac; c.val = val; c.vst = vst; c.vke = vke; c.ac = ac; c.we = want; c.sd = m[7]; c.lt = P < L.under; c.ow = own > L.lag;
+154c157
+<     const gw = gr * c.K, gt = gp * DT / c.v, ga = gv * DT; if (c.lt) grad.light += gr * (c.want - c.r) * -c.K * c.K / DT; else grad.lag += gr * (c.want - c.r) * -c.K * c.K / DT;
+---
+>     const gw = gr * c.K, gt = gp * DT / c.v, ga = gv * DT; if (c.lt) grad.light += gr * (c.want - c.r) * -c.K * c.K / DT; else if (!c.ow) grad.lag += gr * (c.want - c.r) * -c.K * c.K / DT;

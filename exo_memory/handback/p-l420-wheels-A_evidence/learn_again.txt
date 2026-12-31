@@ -1,0 +1,6 @@
+centrifuge as it was drives 34 stretches 7865 judged on 1887 of ours; miss 1.4287 lag 0.0386 0.1031 7 s
+sakura_speedway as it was drives 33 stretches 8451 judged on 1301 of ours; miss 1.3404 lag 0.0302 0.0534 7 s
+thunderhead_raceway as it was drives 5 stretches 3188 judged on 1024 of ours; miss 1.5688 lag 0.03 0.077 5 s
+centrifuge LONG drives 34 stretches 7865 judged on 1887 of ours; miss 1.3784 lag 0.03 0.0934 7 s
+sakura_speedway LONG drives 33 stretches 8451 judged on 1301 of ours; miss 1.3056 lag 0.03 0.0539 7 s
+thunderhead_raceway LONG drives 5 stretches 3188 judged on 1024 of ours; miss 1.5630 lag 0.03 0.0808 5 s

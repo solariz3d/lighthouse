@@ -1,0 +1,7 @@
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	13	0.34	3.6	74.4	0.0437	0.2638
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	212	14.80	67.9	112.3	0.1482	0.8403
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	17	1.12	3.1	114.2	0.0466	0.2099

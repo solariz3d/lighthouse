@@ -1,0 +1,4 @@
+const fs=require('fs');const D=fs.readFileSync(process.argv[2],'utf8').split(/\r?\n/).filter(l=>/^-?[\d.]+[\s,]/.test(l)).map(l=>l.trim().split(/[\s,]+/).map(Number)).filter(a=>a.length===15);
+const R=JSON.parse(fs.readFileSync('edges.json','utf8'));const P=fs.readFileSync(process.argv[3],'utf8').split(/\r?\n/).filter(x=>/^\d/.test(x)).map(x=>x.split(',').map(Number).slice(1,4));
+const both={none:[],one:[],two:[]};R.forEach((e,r)=>{if(r%4)return;let b=null,bd=16;for(const d of D){const q=Math.hypot(d[0]-P[r][0],d[1]-P[r][1],d[2]-P[r][2]);if(q<bd){bd=q;b=d}}if(!b)return;const k=(e.L.kerb?1:0)+(e.R.kerb?1:0);both[['none','one','two'][k]].push([e.L.out+e.R.out,b[13]-b[12]])});
+const md=a=>a.sort((x,y)=>x-y)[a.length>>1];for(const k in both)console.log(k.padEnd(5),'curbs beside:',both[k].length,'places; width of what can be driven, middle',md(both[k].map(x=>x[0])).toFixed(1),'m; the driver map, middle',md(both[k].map(x=>x[1])).toFixed(1),'m');

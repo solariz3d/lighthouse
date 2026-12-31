@@ -1,0 +1,4 @@
+road	bends n	sideways g / load g: middle, 9 in 10	need g / press g	press g middle	speed m/s middle	slides (nose) deg middle, 9 in 10	of the lap in bends over 3 g
+thunderhead_raceway__no_dogbowls	18627	0.62 0.83	0.92 1.75	5.1	73	13 20	0.42
+sakura_speedway	16514	0.62 0.84	0.88 1.44	7.0	102	14 22	0.40
+centrifuge	19696	0.48 0.73	0.63 1.07	11.1	121	13 19	0.47

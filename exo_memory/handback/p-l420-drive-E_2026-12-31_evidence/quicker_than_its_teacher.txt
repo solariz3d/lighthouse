@@ -1,0 +1,10 @@
+teacher: ../e-l418-out/drive2
+from row 400 of the brain's road, s: 1200 2000 2800 3600 4000 4800 5180
+e_d420_t3grid    8.4 16.7 28.2 40.9 46.4 54.5 61.2  | old driver 8.8 17.1 28.7 41.2 46.8 55.1 62.0
+e_d420_l0grid    8.4 16.6 28.2 40.6 46.2 54.4 NaN  | old driver 8.8 17.1 28.7 41.2 46.8 55.1 NaN
+b_d420_l0end     8.5 16.6 28.2 40.5 46.2 53.4 NaN  | old driver 8.8 17.1 28.7 41.2 46.8 55.1 NaN
+teacher: drive2c
+from row 400 of the brain's road, s: 1200 2000 2800 3600 4000 4800 5180
+e_d420_t3grid    8.4 16.7 28.2 40.9 46.4 54.5 61.2  | old driver 8.8 17.1 28.7 41.2 46.9 55.1 62.0
+e_d420_l0grid    8.4 16.6 28.2 40.6 46.2 54.4 NaN  | old driver 8.8 17.1 28.7 41.2 46.9 55.1 NaN
+b_d420_l0end     8.5 16.6 28.2 40.5 46.2 53.4 NaN  | old driver 8.8 17.1 28.7 41.2 46.9 55.1 NaN

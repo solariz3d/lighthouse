@@ -1,0 +1,64 @@
+== n1
+weight: body                          n   7512  game   73.95 here   74.53  miss   7.90 (spread  36.02)  go together  0.98  size 0.98
+weight: one spring                    n   7512  game   73.95 here   74.65  miss  10.60 (spread  36.02)  go together  0.96  size 0.97
+weight: no spring                     n   7512  game   73.95 here   74.57  miss  10.31 (spread  36.02)  go together  0.96  size 0.94
+front less rear: body                 n   7512  game    0.74 here    1.52  miss   4.58 (spread   5.97)  go together  0.66  size 0.59
+front less rear: at rest              n   7512  game    0.74 here    1.52  miss   5.21 (spread   5.97)  go together  0.52  size 0.41
+left less right: body                 n   7512  game   10.13 here    7.81  miss   8.50 (spread  18.23)  go together  0.89  size 0.85
+left less right: at rest              n   7512  game   10.13 here    7.42  miss   7.11 (spread  18.23)  go together  0.95  size 0.76
+across: file                          n   6185  game   53.56 here   56.21  miss  10.93 (spread  23.19)  go together  0.89  size 0.89
+across: file and wheels               n   6185  game   53.56 here   54.99  miss  10.46 (spread  23.19)  go together  0.90  size 0.87
+onward: file                          n   6185  game   -0.47 here    0.76  miss   5.36 (spread  18.00)  go together  0.96  size 0.97
+onward: file and wheels               n   6185  game   -0.47 here    0.83  miss   5.34 (spread  18.00)  go together  0.96  size 0.96
+nose turns in 0.1 s: file             n    680  game   -0.00 here    0.07  miss   0.40 (spread   0.41)  go together  0.67  size 1.27
+nose turns in 0.1 s: file and wheels  n    680  game   -0.00 here    0.05  miss   0.39 (spread   0.41)  go together  0.68  size 1.27
+nose turns in 0.1 s: as now           n    680  game   -0.00 here    0.00  miss   0.36 (spread   0.41)  go together  0.62  size 0.99
+wheels turn the nose by 2.38 rad/s2 in the mean, 16.1 at most
+== n7
+weight: body                          n   7503  game   77.00 here   77.84  miss   6.34 (spread  39.45)  go together  0.99  size 1.00
+weight: one spring                    n   7503  game   77.00 here   77.96  miss   9.00 (spread  39.45)  go together  0.97  size 0.98
+weight: no spring                     n   7503  game   77.00 here   78.03  miss   9.54 (spread  39.45)  go together  0.97  size 0.96
+front less rear: body                 n   7503  game    0.89 here    1.38  miss   4.69 (spread   5.93)  go together  0.62  size 0.57
+front less rear: at rest              n   7503  game    0.89 here    1.35  miss   5.37 (spread   5.93)  go together  0.43  size 0.40
+left less right: body                 n   7503  game    9.68 here    7.57  miss   7.91 (spread  18.20)  go together  0.91  size 0.85
+left less right: at rest              n   7503  game    9.68 here    7.24  miss   6.87 (spread  18.20)  go together  0.95  size 0.77
+across: file                          n   6169  game   55.48 here   58.02  miss   9.80 (spread  22.36)  go together  0.91  size 0.94
+across: file and wheels               n   6169  game   55.48 here   56.97  miss   9.21 (spread  22.36)  go together  0.91  size 0.93
+onward: file                          n   6169  game    0.08 here    1.72  miss   4.93 (spread  16.36)  go together  0.96  size 1.02
+onward: file and wheels               n   6169  game    0.08 here    1.63  miss   4.87 (spread  16.36)  go together  0.96  size 1.01
+nose turns in 0.1 s: file             n    673  game   -0.00 here    0.07  miss   0.32 (spread   0.33)  go together  0.67  size 1.28
+nose turns in 0.1 s: file and wheels  n    673  game   -0.00 here    0.06  miss   0.31 (spread   0.33)  go together  0.69  size 1.27
+nose turns in 0.1 s: as now           n    673  game   -0.00 here    0.00  miss   0.34 (spread   0.33)  go together  0.48  size 0.99
+wheels turn the nose by 2.20 rad/s2 in the mean, 18.7 at most
+== nf
+weight: body                          n  17866  game   58.75 here   59.67  miss  10.95 (spread  35.00)  go together  0.95  size 1.03
+weight: one spring                    n  17866  game   58.75 here   59.69  miss  16.09 (spread  35.00)  go together  0.90  size 1.06
+weight: no spring                     n  17866  game   58.75 here   59.80  miss  14.21 (spread  35.00)  go together  0.92  size 1.00
+front less rear: body                 n  17866  game    1.13 here    1.67  miss   5.33 (spread   6.89)  go together  0.64  size 0.72
+front less rear: at rest              n  17866  game    1.13 here    1.59  miss   6.14 (spread   6.89)  go together  0.47  size 0.39
+left less right: body                 n  17866  game    2.51 here    1.93  miss   8.11 (spread  17.55)  go together  0.89  size 0.88
+left less right: at rest              n  17866  game    2.51 here    1.86  miss   6.29 (spread  17.55)  go together  0.95  size 0.77
+across: file                          n  14156  game   42.91 here   44.03  miss   8.89 (spread  22.99)  go together  0.93  size 0.98
+across: file and wheels               n  14156  game   42.91 here   43.02  miss   8.49 (spread  22.99)  go together  0.93  size 0.97
+onward: file                          n  14156  game    1.33 here    2.45  miss   5.96 (spread  16.87)  go together  0.94  size 1.01
+onward: file and wheels               n  14156  game    1.33 here    2.54  miss   5.84 (spread  16.87)  go together  0.94  size 0.99
+nose turns in 0.1 s: file             n   1621  game   -0.00 here    0.02  miss   0.34 (spread   0.42)  go together  0.75  size 1.19
+nose turns in 0.1 s: file and wheels  n   1621  game   -0.00 here    0.01  miss   0.33 (spread   0.42)  go together  0.76  size 1.18
+nose turns in 0.1 s: as now           n   1621  game   -0.00 here    0.00  miss   0.47 (spread   0.42)  go together  0.36  size 1.00
+wheels turn the nose by 2.59 rad/s2 in the mean, 29.3 at most
+== n4
+weight: body                          n  10588  game   64.00 here   67.00  miss  19.74 (spread  37.18)  go together  0.89  size 1.17
+weight: one spring                    n  10588  game   64.00 here   67.50  miss  20.93 (spread  37.18)  go together  0.88  size 1.16
+weight: no spring                     n  10588  game   64.00 here   67.67  miss  18.64 (spread  37.18)  go together  0.90  size 1.11
+front less rear: body                 n  10588  game    2.00 here    2.20  miss   7.24 (spread   6.09)  go together  0.40  size 1.15
+front less rear: at rest              n  10588  game    2.00 here    2.20  miss   5.45 (spread   6.09)  go together  0.45  size 0.40
+left less right: body                 n  10588  game   -8.08 here   -6.69  miss   7.44 (spread  16.43)  go together  0.90  size 0.87
+left less right: at rest              n  10588  game   -8.08 here   -6.44  miss   6.82 (spread  16.43)  go together  0.93  size 0.78
+across: file                          n   6867  game   52.57 here   53.25  miss   4.76 (spread  25.12)  go together  0.98  size 0.98
+across: file and wheels               n   6867  game   52.57 here   52.27  miss   4.83 (spread  25.12)  go together  0.98  size 0.96
+onward: file                          n   6867  game    0.42 here    1.10  miss   4.41 (spread  18.07)  go together  0.97  size 1.00
+onward: file and wheels               n   6867  game    0.42 here    1.24  miss   4.36 (spread  18.07)  go together  0.97  size 0.99
+nose turns in 0.1 s: file             n    950  game    0.00 here   -0.06  miss   0.45 (spread   0.57)  go together  0.68  size 0.92
+nose turns in 0.1 s: file and wheels  n    950  game    0.00 here   -0.05  miss   0.45 (spread   0.57)  go together  0.68  size 0.91
+nose turns in 0.1 s: as now           n    950  game    0.00 here    0.00  miss   0.39 (spread   0.57)  go together  0.77  size 0.99
+wheels turn the nose by 1.92 rad/s2 in the mean, 21.7 at most

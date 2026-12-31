@@ -29,18 +29,17 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-30 21:35, D: D1001 landed and driven, packed for L
-- **ASSETTO, his GO (12-30 12:13): the real Mach 6 as OUR AI car, on any track, then quicker than he drives it.** Read `loop/collation_d1001_the_line_bends_in_2026-12-30.md`, then `p-d1001-drives-E`. Driver branch `d992-ai-car` 0d90442; its main stays 2a1e4bb until he has seen a lap.
-- **Driven from a stand, his folders SAME each time:** Thunderhead 0.84 128.2 s (his 101.2 flying) · Centrifuge 0.82 326.1 · Sakura 0.62 258.5. Hands of 21a7e83: the shorter lead (0d90442) gave nothing in the game.
-- **Next lap is L's, his 23:14 GO:** `loop/map_his_way_flat_and_sideways_2026-12-30.md`: nose thrown in, foot flat, one way, any track; no pace per place (his 23:12). First, off the game: what angle holds flat out. Share 1: 100.2 s (Alpha) or 107.4 (Echo)?
-- **Gate for several drivers:** Thunderhead under 101.2, three laps in one go. Then the hub map (LIB opens it).
-- **How a lap runs:** A speeds, B hands, C flight and ways, E reads the drives by inject and is the one join; Harmonia lands; I start the laid drives with `Z:/consonance/e-d1001/drv1001.sh <drive> <drive needed first or ->`, 35 s between two, exit 9 stops all.
+## State, 12-31 07:20, L: L420's night ends, D goes on
+- **lighthouse main is PUSHED FROM NEITHER MACHINE** until the librarian says: private lines wait in it. Bundle: private page `l-to-d-private-2026-12-31c`.
+- **ASSETTO, his 04:34: ONE network with a memory drives the real Mach 6, any track, better by practising.** Plan: `loop/map_l420_one_brain_the_plan_2026-12-31.md`, `exo_memory/research/t180_one_brain_2026-12-31/9.md`. Code: private driver repo, branch `one-brain`; tag real-driver-1; `main` 2a1e4bb and `d992-ai-car` bfb1493 do not move.
+- **It drives in the game.** Nine drives, one over Thunderhead's jump (T3-end, 59 % round). No whole lap yet; the mark: under 128.571, 206.130, 298.434 s. Before ordering read `handback/p-l420-` drive-E, practice-C, roads-A, grid-B, landing-R.
+- **D's list, in order:** (1) each road's true friction felt in practice (roads.rs:21 feeds 1.0; Thunderhead is 0.82), `taught_grip` in the weights; (2) a lesson anew over all roads, Sakura kept out; (3) practice for pay with starts already sliding, for copying cannot teach the catch: the coach loses those too; (4) curbs cut off square are counted as road (`loop/update_l420_thrown_by_the_track_2026-12-31.md`); (5) a floor that strikes the road. First there: Rust and a 64-bit `lua51.dll`.
+- Two drives of the same files differ: one proves little.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
-- LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Research named with `exo_memory/research/` in full. Harmonia is pane R on D, Q on L.
+- LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Harmonia is pane R on D, Q on L.
 - T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
 - No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The first public package of the map waits for his word.
-- **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
 - Assetto for a test is announced to him first by LIB (he plugs in his controller if he is to drive).
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
@@ -55,7 +54,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`.
 - **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Orders: the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
-- Assetto must look as good as the hub (his 11:00). C: stays over 60 GB.
+- Assetto as good-looking as the hub (his 11:00). C: over 60 GB.
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).

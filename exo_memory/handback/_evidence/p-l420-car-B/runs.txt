@@ -1,0 +1,50 @@
+seat_test.js with the learnt weights, on Echo's drive84
+== l1end
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  36528 steps, 9132 decisions; phases landing 832, runup 605, air 271, ground 34820; jacks held 196 steps; gears asked 1:10175 2:11823 3:6227 4:6717 5:1586
+--  COST a step that decides 0.117 ms in the middle, 0.441 at 99 in 100, 2.530 at most, mean 0.133; a step between 0.0055 in the middle, mean 0.0124
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 9132 of 9132, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 253 lines for 110 s, the longest 11700 characters
+== l0end
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  36528 steps, 9132 decisions; phases landing 832, runup 605, air 271, ground 34820; jacks held 196 steps; gears asked 1:10197 2:11798 3:6029 4:6918 5:1586
+--  COST a step that decides 0.108 ms in the middle, 0.382 at 99 in 100, 1.316 at most, mean 0.120; a step between 0.0057 in the middle, mean 0.0123
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 9132 of 9132, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 253 lines for 110 s, the longest 11700 characters
+== seat_look.js on the check's own record, l1end
+brain L1-end|sha made_up|road thunderhead_raceway__no_dogbowls|road_sha r|car_sha c|feels CAR ROAD|presses foot override stick|memory 128|hand 3.1|made in 197 ms
+9132 decisions, 109.6 s, 0 lost
+WHO PRESSED, 8699 decisions on the ground (95 % of all): foot the net's 100.0 %, hand on its way to the net's 100.0 %, override the net's 100.0 %, let go for heat 0.0 %
+SIGNS, 1 is wholly together, under 0 the other way round (near 0 says nothing):
+  turn_pitch: + is the nose going up: 0.76
+  turn_roll: + is the left side going down: 0.73
+  yaw: + is to the left: 0.73
+  spring speed: + is pressing together, beside the load: 0.73
+  slip, rear: beside the nose against the way: NaN
+  slip lengthwise: beside the push forward: NaN
+GRIP OF THE ROAD, least / middle / most: 1.000 / 1.000 / 1.000   (the practice car had it from the surface file)
+HEAT, most: core 400, frame 400 K

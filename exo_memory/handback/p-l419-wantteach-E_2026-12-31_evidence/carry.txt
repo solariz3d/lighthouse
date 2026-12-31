@@ -1,0 +1,9 @@
+# E's carry (L419 wantteach handed on, 2026-12-31 05:0x)
+- **HELD, 04:57:** after this page E rests. No driver code, no game drive, until a new map is rung (`exo_memory/loop/change_l419_hold_for_the_research_2026-12-31.md`). The old packet `teach` is not open.
+- **The coach is real-driver-1's own Lua, run outside the game** (`ask4.cjs`, `ask4.lua` in p-l419-wantteach-E evidence; `node ask4.cjs <drive> <from s> <to s> 1.4 1`, some 2 s a drive). A gives it a car that can be shoved; the coach rides beside the pupil.
+- **Before each step set `hands.stick` to the stick the pupil really pressed.** Without it the stick drifts and never comes back (0.06 to 0.25 off). Foot and override then need 1 to 2 s of lead, the stick 0.5.
+- **Judge the hands with STICK_RATE taken off** (data.set.STICK_RATE = 1e6): with it on, any replay from the pressed stick agrees by itself.
+- **Up to now only on the ground and on its own way.** First next: 5 m aside and 20 degrees round, then the jump (it counts its own jack time: give it the pupil's).
+- **Records:** `lk` is a touch flag, no load; newtons stand in custom_shaders_patch.log (REAL rows, 5 to 12 a second), not in log.txt. Stick 0.08 s late in the record. Only two jumps in drives 2 to 4 (rows 5322 and 17967).
+- **Two paces in the three drives** (tables of 0.8 and 0.9): teach from one.
+- **Side by side runs: one job file each.** Three in one file gave two void answers.

@@ -1,0 +1,71 @@
+#### the old driver's table 0.80, car: 0 (0 plain, 1 one spring, 2 the body), road2
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 18 of 20, about 124.5 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 300 km/h, -10.2 m to the left, nose 7
+    near row 1900: 1, over the edge, 263 km/h, -10.6 m to the left, nose 21
+2 s of work
+#### the old driver's table 0.80, car: 1 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 12 of 20, about 124.2 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -27
+    near row 1700: 1, over the edge, 307 km/h, -10.2 m to the left, nose 14
+    near row 4800: 6, over the edge, 274 km/h, 10.5 m to the left, nose -36
+    near row 4900: 1, over the edge, 194 km/h, 10.8 m to the left, nose -22
+1 s of work
+#### the old driver's table 0.80, car: 2 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.8 times a lap, whole 8 of 20, about 126.3 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -27
+    near row 1700: 1, over the edge, 302 km/h, -10.2 m to the left, nose 11
+    near row 1900: 1, over the edge, 260 km/h, -10.6 m to the left, nose 20
+    near row 4800: 12, over the edge, 298 km/h, 10.6 m to the left, nose -34
+2 s of work
+#### the old driver's table 0.82, car: 0 (0 plain, 1 one spring, 2 the body), road2
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 17 of 20, about 122.5 s
+    near row 1300: 1, over the edge, 442 km/h, 10.7 m to the left, nose -26
+    near row 1700: 2, over the edge, 302 km/h, -10.2 m to the left, nose 2
+    near row 1800: 1, over the edge, 287 km/h, -10.5 m to the left, nose 20
+1 s of work
+#### the old driver's table 0.82, car: 1 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 14 of 20, about 122.2 s
+    near row 1300: 1, over the edge, 442 km/h, 10.7 m to the left, nose -26
+    near row 1700: 2, over the edge, 306 km/h, -10.2 m to the left, nose 7
+    near row 4800: 3, over the edge, 274 km/h, 10.5 m to the left, nose -35
+    near row 4900: 2, over the edge, 212 km/h, 10.9 m to the left, nose -20
+1 s of work
+#### the old driver's table 0.82, car: 2 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 13 of 20, about 124.1 s
+    near row 1300: 1, over the edge, 442 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 315 km/h, -10.2 m to the left, nose 15
+    near row 4800: 5, over the edge, 321 km/h, 10.6 m to the left, nose -21
+    near row 9000: 1, over the edge, 333 km/h, -10.7 m to the left, nose 28
+2 s of work
+#### the old driver's table 0.84, car: 0 (0 plain, 1 one spring, 2 the body), road2
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 16 of 20, about 122.3 s
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 305 km/h, -10.2 m to the left, nose -3
+    near row 4900: 2, over the edge, 195 km/h, 10.9 m to the left, nose -21
+1 s of work
+#### the old driver's table 0.84, car: 1 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.9 times a lap, whole 7 of 20, about 120.4 s
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 305 km/h, -10.2 m to the left, nose -5
+    near row 1900: 3, over the edge, 263 km/h, -10.7 m to the left, nose 6
+    near row 4400: 1, over the edge, 400 km/h, 11.7 m to the left, nose -18
+    near row 4800: 2, over the edge, 287 km/h, 10.5 m to the left, nose -38
+    near row 4900: 9, over the edge, 186 km/h, 10.9 m to the left, nose -28
+1 s of work
+#### the old driver's table 0.84, car: 2 (0 plain, 1 one spring, 2 the body), road2
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 1.0 times a lap, whole 6 of 20, about 122.6 s
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 313 km/h, -10.2 m to the left, nose 7
+    near row 4800: 11, over the edge, 316 km/h, 10.6 m to the left, nose -33
+    near row 9000: 6, over the edge, 358 km/h, -10.7 m to the left, nose 28
+2 s of work

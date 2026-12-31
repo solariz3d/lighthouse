@@ -1,0 +1,22 @@
+VERDICT: GREEN
+BRIEF: wrong: the map's second paper is no policy that remembers grip: a planner with an LSTM belief, in a simulator only (arxiv 2301.13313v2)
+# ASSETTO. L419, what the brain and its practice need on the page (C)
+**1. On the page: 203 numbers in, 11 out, one step every 12 ms (each 4th physics step, the presses held between).** Each with unit, sign, divisor and source line: `p-l419-wantbrain-C_2026-12-31_evidence/numbers.md`. In: the car 39, the next jump 4, the road ahead 160. Out: stick, gas, brake, override, jacks (all four as one), the gear wanted (1 to 6). Everything + to the left, the stick too. Only what is known at that moment, no smoothing with later rows (helper 7's `prep.py` did, by 0.04 s), and one piece of code makes the numbers for all four of us.
+## 2. Not on it
+The asked speed, a line, row, track, seconds, phase, any note of a part (`w.turn`): that is the chain again. From my side I cannot give a coach's answer from a lost place; that is the teacher's.
+- **The teachers' laps as they lie cannot be copied:** real-driver-1's own presses are logged some 10 times a second and its jacks only as one line a jump (when let go, how long held); the car beside them 220 times, unevenly, gaps to 37 ms (checked, drive 2). Echo: log the page itself at every brain step, in the game or in Alpha's car.
+- **His hands are not for the first copy:** his rear wheels go to 59 degrees, ours to 40, so the same stick is another car. His laps come in later, as places to start from and as a measure.
+- Weights, slip, heat, gears, height: only if Alpha's car gives them as the game does. `CAR.md` has no gears, heat, jacks or springs. A number he cannot give comes off the page; a made-up one is worse than none.
+## 3. The road, the memory, the file
+16 looks, 0 to 4 s ahead at its own speed (never under 30 m/s): push needed and press in g at the speed it has now, in three lanes, slope, room to both edges from where it is, gap or road. 4 s is enough: from 574 km/h, our fastest, to 165 at 30 m/s2 takes some 390 m, 2.4 s of it (reckoned).
+- **Told only the road, no line and no speed.** The edges and the bank are what a line is made of, and practice must be free to leave the teacher's. Price: the copy will be rougher. Echo keeps the line's place beside each row, not as an input; if the copy without it is lost over twice as often as one with it, it goes in as a hint that is faded out. One number, `pace`, says 0.8 or 0.9 of the teacher's table, so that the two are not averaged.
+- **Size:** 203 to 96, a memory (GRU) of 96, to 11: 76,523 numbers. Cost in the game not measured; helper 7's net was some 5,000 multiplications, this is 75,840. Bravo: time a made-up one first; if over 0.5 ms at the worst, 64.
+- **Memory begins at zero,** at the lights (it runs while it waits), after a fall, and at every start in practice, anywhere on the road and moving, so it learns to begin blind. In the copy the first 0.5 s of each piece is not marked.
+- **Weights:** one text file, `%.9g`, names and order of the page in its head; both readers refuse another order. PyTorch's memory uses the reset gate after its table, others before: written out in `numbers.md` (its documentation, read).
+- **Without PyTorch** the copy can be made in numpy, by hand and slower; thousands of cars practising, I would not promise (inferred).
+## 4. Where it will fail
+the copy drives well beside the teacher and is lost once by itself, for it learns to repeat its last press; so the last presses are blanked in half the pieces and the teacher is asked again wherever the pupil got to. Then practice finds what is false in the car it practises in. First look: each of the 203, its spread in the game beside its spread in practice, before any lap is believed; and every version over many starts.
+- **Opened:** `7.md`, CAR, WITNESS, JOIN, THE_SEAM, the map whole; ROAD, HANDS, SHAPES, 5, 6, HIS_WORDS in their first part; E's whole page, A's "The jump"; of the papers 2301.13313 and 2410.20990 (it drifts on 4 looks of the bend 10 m apart, puts out changes, 2,048 cars at once) through a helper. **Not:** 9, 10, B's hold page, the laptop's talk, the MIT page. No code written, no game, nothing left running.
+BASE: C:/consonance-scratch/c-l419 6f03941dfd7e9543151aa836fc27a5a019ad1bef
+BASE: C:/consonance-scratch/c-l405-rec 1da44167f6a0bf8d289708181b71fd7b2494ddd9
+NEXT: B write the one page when the four answers are in

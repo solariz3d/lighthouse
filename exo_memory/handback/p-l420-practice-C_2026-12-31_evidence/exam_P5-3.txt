@@ -1,0 +1,10 @@
+P5-3: 1000 starts of 20 s, in the practice car. No word on the game.
+road                               driver    tries   lost per 100 km   where both came through
+thunderhead_raceway__no_dogbowls   coach       334     23        4.6   278 km/h, 122.0 s for a lap's length (292 tries)
+                                   P5-3        334     20        4.0   279 km/h, 121.3 s for a lap's length
+sakura_speedway (kept out)         coach       333     69       11.7   368 km/h, 213.1 s for a lap's length (196 tries)
+                                   P5-3        333     95       16.5   367 km/h, 213.8 s for a lap's length
+centrifuge                         coach       333     42        6.0   421 km/h, 310.3 s for a lap's length (266 tries)
+                                   P5-3        333     50        7.5   418 km/h, 312.3 s for a lap's length
+roads it was taught on             coach       667     65        5.4   346 km/h (558 tries)
+                                   P5-3        667     70        6.0   346 km/h

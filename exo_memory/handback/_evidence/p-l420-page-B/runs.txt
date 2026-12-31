@@ -1,0 +1,117 @@
+== t2
+CAR,ROAD: 12120 rows (10620 of the drive), 148 of 148 columns the same in every row
+CAR,OWN,JUMP,BODY,JET,ROAD: 12120 rows (10620 of the drive), 148 of 148 columns the same in every row
+a page: 17.4 millionths of a second in Lua, 3.10 in Rust
+beside a plain walk along the road, 260 rows, 99 in 100 within: need 0.021 (most 0.05), press 0.014 (most 0.08), light 0.059 (most 0.22), slope 0.001 (most 0.00), half 0.006 (most 0.03), road 0.000 (most 0.08)
+the page is the same in both
+== t3
+CAR,ROAD: 13572 rows (12072 of the drive), 148 of 148 columns the same in every row
+CAR,OWN,JUMP,BODY,JET,ROAD: 13572 rows (12072 of the drive), 148 of 148 columns the same in every row
+a page: 19.7 millionths of a second in Lua, 5.25 in Rust
+beside a plain walk along the road, 295 rows, 99 in 100 within: need 0.036 (most 0.14), press 0.029 (most 0.12), light 0.076 (most 0.17), slope 0.001 (most 0.00), half 0.004 (most 0.01), road 0.000 (most 0.12)
+the page is the same in both
+== t4
+CAR,ROAD: 25813 rows (24313 of the drive), 148 of 148 columns the same in every row
+CAR,OWN,JUMP,BODY,JET,ROAD: 25813 rows (24313 of the drive), 148 of 148 columns the same in every row
+a page: 22.9 millionths of a second in Lua, 5.13 in Rust
+beside a plain walk along the road, 593 rows, 99 in 100 within: need 0.030 (most 0.18), press 0.026 (most 0.14), light 0.066 (most 0.19), slope 0.001 (most 0.01), half 0.004 (most 0.03), road 0.000 (most 0.00)
+the page is the same in both
+== s2
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  48439 steps, 12110 decisions; phases ground 47515, landing 131, runup 598, air 195; jacks held 195 steps; gears asked 1:14699 2:15695 3:9196 4:6848 5:2001
+--  COST a step that decides 0.100 ms in the middle, 0.347 at 99 in 100, 2.518 at most, mean 0.116; a step between 0.0052 in the middle, mean 0.0120
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 12110 of 12110, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 317 lines for 145 s, the longest 11941 characters
+== s3
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  72890 steps, 18223 decisions; phases air 1722, ground 69275, landing 776, runup 1117; jacks held 216 steps; gears asked 1:7263 2:7467 3:10786 4:23554 5:23820
+--  COST a step that decides 0.112 ms in the middle, 0.347 at 99 in 100, 2.544 at most, mean 0.126; a step between 0.0054 in the middle, mean 0.0118
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 18223 of 18223, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 474 lines for 219 s, the longest 11941 characters
+== s4
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  103952 steps, 25988 decisions; phases landing 1951, air 2186, ground 99815; jacks held 0 steps; gears asked 1:4894 2:1491 3:9073 4:28956 5:59538
+--  COST a step that decides 0.102 ms in the middle, 0.344 at 99 in 100, 3.555 at most, mean 0.112; a step between 0.0045 in the middle, mean 0.0087
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 25988 of 25988, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 670 lines for 312 s, the longest 11941 characters
+== j_thunderhead_raceway__no_dogbowls
+thunderhead_raceway__no_dogbowls: 380938 pages of 256 cars, 3.1 millionths of a second each, 103 over a gap left out; middle / 99 in 100 / most apart
+  row 0.0001 / 0.0055 / 0.593
+  nose       0.0000 / 0.0001 / 0.001
+  way        0.0000 / 0.0002 / 0.002
+  left       1.0000 / 1.0053 / 1.021
+  right      1.0000 / 1.0059 / 1.020
+  need_here  0.0000 / 0.0017 / 0.018
+  press_here 0.0000 / 0.0126 / 0.342
+  next_lip   0.0000 / 0.0000 / 0.008
+  next_land  0.0000 / 0.0000 / 0.008
+  turn_yaw   0.0000 / 0.0000 / 0.000
+  weight     0.0000 / 0.0000 / 0.000
+  own_stick  0.0000 / 0.0000 / 0.000
+  own_foot   0.0000 / 0.0000 / 0.000
+== j_sakura_speedway
+sakura_speedway: 381167 pages of 256 cars, 3.6 millionths of a second each, 106 over a gap left out; middle / 99 in 100 / most apart
+  row 0.0002 / 0.0021 / 0.035
+  nose       0.0000 / 0.0001 / 0.001
+  way        0.0000 / 0.0002 / 0.001
+  left       1.0000 / 1.0042 / 1.030
+  right      1.0000 / 1.0032 / 1.019
+  need_here  0.0000 / 0.0017 / 0.449
+  press_here 0.0000 / 0.0138 / 1.044
+  next_lip   0.0000 / 0.0000 / 4.000
+  next_land  0.0000 / 0.0000 / 2.656
+  turn_yaw   0.0000 / 0.0000 / 0.000
+  weight     0.0000 / 0.0000 / 0.000
+  own_stick  0.0000 / 0.0000 / 0.000
+  own_foot   0.0000 / 0.0000 / 0.000
+== j_centrifuge
+centrifuge: 380982 pages of 256 cars, 3.3 millionths of a second each, 0 over a gap left out; middle / 99 in 100 / most apart
+  row 0.0003 / 0.0022 / 0.017
+  nose       0.0000 / 0.0001 / 0.001
+  way        0.0000 / 0.0001 / 0.001
+  left       1.0000 / 1.0022 / 1.029
+  right      1.0000 / 1.0025 / 1.019
+  need_here  0.0000 / 0.0015 / 0.035
+  press_here 0.0000 / 0.0056 / 0.545
+  next_lip   0.0000 / 0.0000 / 0.000
+  next_land  0.0000 / 0.0000 / 0.000
+  turn_yaw   0.0000 / 0.0000 / 0.000
+  weight     0.0000 / 0.0000 / 0.000
+  own_stick  0.0000 / 0.0000 / 0.000
+  own_foot   0.0000 / 0.0000 / 0.000

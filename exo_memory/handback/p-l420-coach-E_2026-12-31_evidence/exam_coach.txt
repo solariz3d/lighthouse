@@ -1,0 +1,6 @@
+coach: 1000 starts of 20 s, in the practice car. No word on the game.
+road                               driver    tries   lost per 100 km   where both came through
+thunderhead_raceway__no_dogbowls   coach       334     23        4.6   277 km/h, 122.4 s for a lap's length (311 tries)
+sakura_speedway (kept out)         coach       333     69       11.7   366 km/h, 214.5 s for a lap's length (264 tries)
+centrifuge                         coach       333     42        6.0   423 km/h, 309.1 s for a lap's length (291 tries)
+roads it was taught on             coach       667     65        5.4   347 km/h (602 tries)

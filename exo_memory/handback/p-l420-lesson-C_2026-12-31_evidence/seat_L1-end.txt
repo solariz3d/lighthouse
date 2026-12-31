@@ -1,0 +1,18 @@
+ok  before the lights it stands on its brake, and the net is not asked
+ok  at the green the memory is empty
+ok  one decision every four steps, the foot held between
+ok  the hand is no quicker than 3.1 sticks a second
+ok  the old parts fly the jump: run-up, air and landing are there and the jacks are held
+--  48439 steps, 12110 decisions; phases runup 598, air 195, landing 131, ground 47515; jacks held 195 steps; gears asked 1:13932 2:16286 3:8944 4:7272 5:2005
+--  COST a step that decides 0.074 ms in the middle, 0.317 at 99 in 100, 1.140 at most, mean 0.094; a step between 0.0040 in the middle, mean 0.0098
+ok  with the time standing still the same presses, and the memory does not move
+ok  after a put-back the memory is empty and nothing is pressed
+ok  a press of + left goes out as the game's minus, whole after a third of a second
+ok  - is right, the foot under 0 is the brake, the override is pressed over 0
+ok  hot, the override is let go, and comes again when it has cooled
+ok  a number missing for 0.18 s: it drives on by the last good one
+ok  missing for longer than 0.25 s: it stops, and says which
+ok  the record holds every decision: 12110 of 12110, 0 lost
+ok  the record's own characters, fed once more, give every press again to the last figure
+--  the record: 317 lines for 145 s, the longest 11941 characters
+exit 0

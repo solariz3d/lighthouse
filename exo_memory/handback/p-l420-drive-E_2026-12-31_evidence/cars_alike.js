@@ -1,0 +1,3 @@
+// cars_alike.js <data folder> <data folder>: files that differ, told apart by line endings and by content
+const fs=require('fs'),[,,a,b]=process.argv;for(const f of fs.readdirSync(a)){if(!fs.existsSync(b+'/'+f)){console.log('only in first',f);continue;}const x=fs.readFileSync(a+'/'+f),y=fs.readFileSync(b+'/'+f);if(x.equals(y))continue;const t=q=>q.toString('latin1').replace(/\r/g,'').split('\n'),X=t(x),Y=t(y),d=X.map((l,i)=>i).filter(i=>X[i]!==Y[i]);console.log(f,d.length||X.length!==Y.length?'CONTENT, lines '+d.slice(0,5).map(i=>i+1)+' '+(Y[d[0]]||'').slice(0,90):'line ends only');}
+for(const f of fs.readdirSync(b))if(!fs.existsSync(a+'/'+f))console.log('only in second',f);

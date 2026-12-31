@@ -1,0 +1,31 @@
+car on the driving line's file, page on road2
+page beside practice car, 256 starts	middle	9 in 10	worst	there (track, row)
+speed	0.0165	0.0316	0.0370	0 8792
+nose	0.0009	0.0041	0.0071	2 29647
+way	0.0214	0.1018	0.2897	0 9558
+turn_yaw	0.0000	0.0000	0.0000	0 6340
+push_side	0.0000	0.0000	0.0000	0 6340
+push_along	0.0000	0.0000	0.0000	0 6340
+weight	0.0000	0.0000	0.0000	0 6340
+left	1.0700	2.7941	4.4756	2 29647
+right	1.0628	2.2838	3.2017	2 29263
+need_here	0.1982	1.2300	6.3743	1 1807
+press_here	0.0195	0.0737	0.4886	0 4409
+grip	0.0002	0.0002	0.0002	0 6340
+untaught: held 9 of 256 for 5 s, 70.3 m/s
+
+both on road2
+page beside practice car, 256 starts	middle	9 in 10	worst	there (track, row)
+speed	0.0192	0.0321	0.0372	1 7469
+nose	0.0001	0.0002	0.0002	0 4207
+way	0.0001	0.0001	0.0001	0 1611
+turn_yaw	0.0000	0.0000	0.0000	0 6193
+push_side	0.0000	0.0000	0.0000	0 6193
+push_along	0.0000	0.0000	0.0000	0 6193
+weight	0.0000	0.0000	0.0000	0 6193
+left	1.0000	1.0035	1.0097	1 6857
+right	1.0000	1.0036	1.0081	0 4207
+need_here	0.0027	0.0052	0.0056	0 7494
+press_here	0.0018	0.0033	0.0037	1 6461
+grip	0.0002	0.0002	0.0002	0 6193
+untaught: held 7 of 256 for 5 s, 68.3 m/s

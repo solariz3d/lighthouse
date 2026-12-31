@@ -1,0 +1,32 @@
+=== springs off
+alone the car without springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.3 times a lap, whole 8 of 10, about 124.5 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 300 km/h, -10.2 m to the left, nose 7
+    near row 1900: 1, over the edge, 263 km/h, -10.6 m to the left, nose 21
+sakura_speedway                    lost 1.8 times a lap, whole 1 of 10, about 213.1 s
+    near row 1800: 2, over the edge, 369 km/h, -14.7 m to the left, nose -7
+    near row 2200: 6, over the edge, 379 km/h, 15.3 m to the left, nose 38
+    near row 2300: 1, over the edge, 390 km/h, -14.7 m to the left, nose -39
+    near row 7600: 1, over the edge, 328 km/h, 14.4 m to the left, nose -27
+    near row 7700: 1, over the edge, 370 km/h, -14.4 m to the left, nose 23
+    near row 8300: 3, over the edge, 371 km/h, -14.6 m to the left, nose -8
+    near row 8400: 1, over the edge, 342 km/h, -14.5 m to the left, nose 43
+    near row 18700: 3, over the edge, 354 km/h, 14.6 m to the left, nose -11
+centrifuge                         lost 0.0 times a lap, whole 10 of 10, about 298.7 s
+17 s of work
+=== springs on
+alone the car on springs, its copies all the measured one
+thunderhead_raceway__no_dogbowls   lost 0.5 times a lap, whole 6 of 10, about 124.2 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -27
+    near row 1700: 1, over the edge, 307 km/h, -10.2 m to the left, nose 14
+    near row 4800: 3, over the edge, 274 km/h, 10.5 m to the left, nose -36
+sakura_speedway                    lost 1.5 times a lap, whole 0 of 10
+    near row 1800: 2, over the edge, 383 km/h, -14.7 m to the left, nose 24
+    near row 2200: 8, over the edge, 375 km/h, 15.0 m to the left, nose 33
+    near row 2300: 1, over the edge, 385 km/h, 14.8 m to the left, nose 25
+    near row 2900: 1, over the edge, 395 km/h, -14.5 m to the left, nose 26
+    near row 19500: 2, over the edge, 369 km/h, -14.5 m to the left, nose 26
+    near row 19700: 1, over the edge, 402 km/h, -14.4 m to the left, nose 28
+centrifuge                         lost 0.0 times a lap, whole 10 of 10, about 298.6 s
+17 s of work

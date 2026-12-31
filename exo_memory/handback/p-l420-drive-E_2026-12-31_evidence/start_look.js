@@ -1,0 +1,5 @@
+// start_look.js <tsv>: where a drive of a brain stands at the green and what it does in its first seconds
+const fs=require('fs'),L=fs.readFileSync(process.argv[2],'latin1').trim().split('\n').map(l=>l.split('\t')),h=L[0],i=k=>h.indexOf(k),R=L.slice(1),v=(r,k)=>+r[i(k)];
+const g=R.find(r=>v(r,'gear')>=1),s=v(R[0],'t');console.log(`first row: ${v(R[0],'row').toFixed(1)}, at ${['x','y','z'].map(k=>v(R[0],k).toFixed(2)).join(' ')}; a gear is first in at ${g?(v(g,'t')-s).toFixed(2)+' s, gear '+v(g,'gear')+', '+(v(g,'v')*3.6).toFixed(0)+' km/h':'never'}`);
+let far=0;for(let k=1;k<R.length;k++){const a=R[k-1],b=R[k],d=Math.hypot(v(b,'x')-v(a,'x'),v(b,'z')-v(a,'z'));if(d>3&&v(b,'t')<20)console.log(`moved ${d.toFixed(1)} m between two decisions at s ${v(b,'t').toFixed(2)}`);}
+console.log('s row km/h gear rpm left nose stick foot(net) gas');let n=0;for(const r of R)if(v(r,'t')-s>=n&&v(r,'t')-s<=6){n+=0.25;console.log([(v(r,'t')-s).toFixed(2),v(r,'row').toFixed(0),(v(r,'v')*3.6).toFixed(0),v(r,'gear'),v(r,'rpm').toFixed(0),(v(r,'left')/4049*36).toFixed(1),(v(r,'nose')*57.3).toFixed(0),v(r,'p_stick').toFixed(2),v(r,'foot').toFixed(2),v(r,'p_gas').toFixed(2)].join(' '));}

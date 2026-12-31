@@ -126,6 +126,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `t180_garage_research_2026-12-10.md`: The garage theme: research for L316 (night item 4), pane A, 2026-12-10
 - `t180_hub_design_philosophy_2026-12-21.md`: The T-180 hub's design philosophy, from his words (refresher, 2026-12-21 L)
 - `t180_math_tools_2026-09-28.md`: Open math references and tools for the T-180 builder: what can be copied, what can only be cited, what computes. A research agent briefed by the libra
+- `t180_one_brain_2026-12-31/`: One network with a memory to drive the real T-180: the plan (`9.md` first, then the doubter, `8.md`), what others built, the practice car, the rebuilt tyre (`R.md`), how it is taught (2026-12-31, L)
 - `t180_real_track_research_2026-12-14.md`: What makes a T-180 track a real one: the layouts on disk, the room's research, and the score a design is held to (L365 stage 7b-0, 2026-12-14)
 - `t180_soft_contact_simulation_2026-11-27.md`: T-180: three blind simulations of the floor box in a soft road contact, scored against the record
 - `t180_track_mathematics_2026-09-28.md`: The mathematics of a sculptable closed high-speed track

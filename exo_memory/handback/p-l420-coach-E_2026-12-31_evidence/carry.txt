@@ -1,0 +1,10 @@
+# E's carry (L420 coach and exam handed on, 2026-12-31 06:2x)
+- **Where it stands:** `e-l420` 92c19b9: `driver/brain/coach` (real-driver-1 asked beside a pupil) and `driver/brain/exam` (1,000 fixed starts). Nothing half made. Records `e-l420-rec`. Next by the plan: the exam on Charlie's first versions, then the recording car on a string (`driver/brain/string/`, desktop).
+- **The mark in practice:** the coach is lost 4.6 / 11.7 / 6.0 times per 100 km (Thunderhead / Sakura kept out / Centrifuge). A version is told beside that, never as a result of the game.
+- **Everything on one road:** car, page and coach stand on `b-l420-out/road2` (laid along the true middle). The old road (`JOIN/after4`) made a false fall at Thunderhead 4652. The game's fall at 7347 comes in no practice car yet: judge each new car by it.
+- **Run it:** in `C:/consonance-scratch/e-l420-out`: `target-joined/release/ask.exe roads.txt alone 10`, `.. aside 60`, `exam.exe roads.txt coach_for_desktop/page.txt <weights|coach> --kept sakura_speedway`. All under 30 s. `joined/` holds the four branches side by side; the crates build only there.
+- **real-driver-1 in the game:** 128.4 to 128.6 s on Thunderhead; tables 0.82 and 0.84 fall at 7347: whole brake with the nose already going out. That is the open fault of the old driver.
+- **When a row, a clock or a place comes from another's piece, ask whose it is.** Three faults of this piece were that: the car's row taken for the coach's, 3 ms for 12, 5 m aside on a road 4.6 m wide.
+- **A rule chosen on a table is tried on places it has not seen** before it is told.
+- **Tier "check it":** the gate refuses `cargo test`; `cargo check --all-targets` is the way to see that tests compile. A refused command runs nothing of itself: look before going on.
+- **`rm` with a variable is refused:** make a new folder instead.

@@ -1,0 +1,21 @@
+Thunderhead with car file 4 (friction 1.0) in place of file 2 (0.82), the same starts
+== L1-end
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	17	0.43	4.6	75.1	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	25	0.64	6.8	75.5	0.0689	0.2769
+== R5-2
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	17	0.43	4.6	75.1	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	60	1.64	17.5	75.5	0.0954	0.4282
+== R5-3
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	17	0.43	4.6	75.1	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	91	2.58	27.4	76.0	0.0996	0.3878
+== R5-4
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	17	0.43	4.6	75.1	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	38	0.98	10.5	75.7	0.0968	0.3750
+== R5-end
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	17	0.43	4.6	75.1	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	41	1.04	11.1	76.0	0.0906	0.3503

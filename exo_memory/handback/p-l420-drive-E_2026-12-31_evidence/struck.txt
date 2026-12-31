@@ -1,0 +1,12 @@
+L0 rows 4160-4195: 413 -> 392 km/h, the hardest step -2 km/h in 12 ms at row 4172, 11.7 m from the left edge, 12.4 from the right; most load on a wheel 42 kN, most spring 290 mm
+L0 rows 4298-4326: 441 -> 447 km/h, the hardest step -1 km/h in 12 ms at row 4323, 13.2 m from the left edge, 11.0 from the right; most load on a wheel 37 kN, most spring 269 mm
+T3 rows 4160-4195: 434 -> 369 km/h, the hardest step -16 km/h in 12 ms at row 4180, 15.0 m from the left edge, 9.2 from the right; most load on a wheel 59 kN, most spring 301 mm
+T3 rows 4298-4326: 389 -> 242 km/h, the hardest step -42 km/h in 12 ms at row 4314, 19.6 m from the left edge, 4.6 from the right; most load on a wheel 54 kN, most spring 250 mm
+L0grid rows 4160-4195: 413 -> 392 km/h, the hardest step -2 km/h in 12 ms at row 4171, 11.7 m from the left edge, 12.5 from the right; most load on a wheel 40 kN, most spring 288 mm
+L0grid rows 4298-4326: 441 -> 447 km/h, the hardest step -1 km/h in 12 ms at row 4323, 13.2 m from the left edge, 11.0 from the right; most load on a wheel 37 kN, most spring 271 mm
+T3grid rows 4160-4195: 435 -> 390 km/h, the hardest step -13 km/h in 12 ms at row 4180, 15.0 m from the left edge, 9.2 from the right; most load on a wheel 66 kN, most spring 296 mm
+T3grid rows 4298-4326: 428 -> 438 km/h, the hardest step -0 km/h in 12 ms at row 4303, 16.4 m from the left edge, 7.8 from the right; most load on a wheel 50 kN, most spring 267 mm
+L0grid2 rows 4160-4195: 413 -> 393 km/h, the hardest step -2 km/h in 12 ms at row 4181, 12.6 m from the left edge, 11.6 from the right; most load on a wheel 40 kN, most spring 287 mm
+L0grid2 rows 4298-4326: 440 -> 447 km/h, the hardest step -0 km/h in 12 ms at row 4324, 13.1 m from the left edge, 11.1 from the right; most load on a wheel 37 kN, most spring 269 mm
+T3grid3 rows 4160-4195: 434 -> 375 km/h, the hardest step -17 km/h in 12 ms at row 4180, 15.0 m from the left edge, 9.1 from the right; most load on a wheel 66 kN, most spring 297 mm
+T3grid3 rows 4298-4326: 425 -> 351 km/h, the hardest step -35 km/h in 12 ms at row 4315, 19.6 m from the left edge, 4.6 from the right; most load on a wheel 50 kN, most spring 271 mm

@@ -1,0 +1,12 @@
+stage	round	min	million	lost per 100 km	stick	foot	judge	tell	far	passes	pace
+EXAM	coach	held its lane 30 s: 244 of 256	lost per 100 km: 4.4	metres a second: 35.6
+EXAM	to begin with	held its lane 30 s: 0 of 256	lost per 100 km: 1583.3	metres a second: 26.3
+copy	0	0.10	0.13	1287.2	0.3273	0.3579	0.000	0.0862	0.0000	3	1.000
+EXAM	copy 3	held its lane 30 s: 23 of 256	lost per 100 km: 123.6	metres a second: 37.0
+copy	5	0.52	0.77	112.3	0.0472	0.5542	0.000	0.0856	0.0000	3	1.000
+EXAM	copy 10	held its lane 30 s: 250 of 256	lost per 100 km: 2.1	metres a second: 37.9
+copy	10	0.90	1.41	53.3	0.0678	0.3732	0.000	0.0901	0.0000	3	1.000
+copy	15	1.20	2.05	25.4	0.0462	0.2707	0.000	0.0743	0.0000	3	1.000
+copy	20	1.52	2.69	9.4	0.0395	0.2118	0.000	0.0656	0.0000	3	1.000
+copy	24	1.77	3.20	13.0	0.0378	0.1858	0.000	0.0664	0.0000	3	1.000
+EXAM	copied	held its lane 30 s: 251 of 256	lost per 100 km: 1.8	metres a second: 36.2

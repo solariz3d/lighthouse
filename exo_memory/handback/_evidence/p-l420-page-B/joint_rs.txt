@@ -1,0 +1,23 @@
+use place::*; use page::{Page, NUMBERS};
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect(); let text = |p: &str| std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{p}: {e}"));
+    let id = &a[3]; let mut w = World::new(Figures::read(&text(&a[0])).unwrap()); w.add_road(Road::load(&a[2], id).unwrap(), CarFile::read(&text(&a[1])).unwrap(), 1.0);
+    let names: Vec<&str> = truth::LIST.iter().map(|i| i.name).collect(); let f = |s: &str| format!("{}/t180_one_{id}_road{s}.txt", a[2]);
+    let page = Page::new(&text("C:/consonance-scratch/b-l420/driver/brain/page/page.txt"), &text(&f("")), &std::fs::read(f("0")).unwrap(), &names, &["CAR", "OWN", "JUMP", "BODY", "JET", "ROAD"]).unwrap();
+    let cars = 256; let mut p = Place::new(&w, cars, 1, Widths::SPREAD); let mut c = Chance::new(5, 0); for i in 0..cars { p.put_anywhere(i, 0, 0.5, 0.5, 0.9); }
+    let mut near = vec![-1i32; cars]; let mut x = vec![[0f32; 5]; cars];
+    let look = ["nose", "way", "left", "right", "need_here", "press_here", "next_lip", "next_land", "turn_yaw", "weight", "own_stick", "own_foot"]; let own = ["nose", "way", "left", "right", "need_here", "press_here", "next_lip", "next_land", "turn_yaw", "weight", "stick", "foot"];
+    let at: Vec<(usize, usize)> = look.iter().zip(own).map(|(l, o)| (page.names.iter().position(|n| n == l).unwrap(), Truth::index(o).unwrap())).collect(); let row_at = Truth::index("row").unwrap();
+    let mut e = vec![Vec::<f64>::new(); look.len()]; let mut rows = vec![]; let (mut n, mut t_page, mut flown) = (0, 0f64, 0);
+    for s in 0..1500 {
+        for q in &mut x { if s % 8 == 0 { *q = [c.both() * 0.4, 0.5 + c.both(), c.both(), -1.0, press::BY_RULE]; } }
+        p.step(&x); let t0 = std::time::Instant::now(); let mut raws = vec![]; for i in 0..cars { if p.ended()[i] == Ended::No { raws.push((i, page.raw(p.truth()[i].row(), &mut near[i]))); } } t_page += t0.elapsed().as_secs_f64(); n += raws.len();
+        for (i, r) in &raws { let t = p.truth()[*i].row(); if p.truth()[*i].phase == 2.0 { flown += 1; continue; } if !r.iter().all(|v| v.is_finite()) { println!("NO NUMBER"); }
+            for (k, &(g, o)) in at.iter().enumerate() { let mut want = t[o] as f64; if look[k].starts_with("next") { want = want.min(4.0); } e[k].push((r[g] - want).abs()); }
+            let (row, _, _, _) = page.road.here(t[5] as f64, t[6] as f64, t[7] as f64, near[*i]); let d = (row - t[row_at] as f64).abs(); rows.push(d.min(d - 0.0)); }
+        for i in 0..cars { if p.ended()[i] != Ended::No { p.put_anywhere(i, 0, 0.5, 0.5, 0.9); near[i] = -1; } }
+    }
+    let q = |v: &mut Vec<f64>| { v.sort_by(f64::total_cmp); format!("{:.4} / {:.4} / {:.3}", v[v.len() / 2], v[v.len() * 99 / 100], v[v.len() - 1]) };
+    println!("{id}: {n} pages of {cars} cars, {:.1} millionths of a second each, {flown} over a gap left out; middle / 99 in 100 / most apart", t_page * 1e6 / n as f64); println!("  row {}", q(&mut rows)); for (k, v) in e.iter_mut().enumerate() { println!("  {:10} {}", look[k], q(v)); }
+    let _ = NUMBERS;
+}

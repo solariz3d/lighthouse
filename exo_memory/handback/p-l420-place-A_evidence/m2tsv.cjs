@@ -1,0 +1,3 @@
+// the drives 2, 3, 4 as follow text, from page 2's m_<n>.json (its columns: t v nose rate wayrate acc load side along stick gas brake over gear off ok | row d way press ..)
+const fs=require('fs');for(const n of [2,3,4]){const J=JSON.parse(fs.readFileSync(`C:/consonance-scratch/lib-swarm3-1231/2/m_${n}.json`));
+const L=['t\trow\td\tspeed\tway\tnose\trate\tstick\tfoot\toverride'];J.R.forEach((m,i)=>{const p=J.R[i-1];if(!m||!m[15]||m[1]<14||m[14]>.4||(p&&Math.abs(m[2]-p[2])>.25)){if(L[L.length-1]!=='')L.push('');return}L.push([m[0],m[16],m[17],m[1],m[18],m[2],m[3],m[9],m[11]>0?-m[11]:m[10],m[12]].join('\t'))});fs.writeFileSync(`C:/consonance-scratch/a-l420-out/drive${n}.tsv`,L.join('\n')+'\n')}

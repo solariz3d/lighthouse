@@ -1,0 +1,46 @@
+Practice car only. Lost of 256 starts of 20 s, plain car, the same starts as tables_lesson.txt
+
+== P5-1
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	58	1.55	16.5	75.3	0.0835	0.3144
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	54	2.57	11.8	99.2	0.1260	0.6292
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	26	1.79	4.9	112.5	0.0813	0.2349
+
+== P5-2
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	14	0.35	3.8	75.1	0.0866	0.3140
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	61	2.92	13.4	99.6	0.1289	0.6465
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	31	2.16	6.0	112.6	0.0815	0.2412
+
+== P5-3
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	12	0.30	3.2	75.4	0.0872	0.3377
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	68	3.28	15.0	100.0	0.1283	0.6493
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	28	1.93	5.3	113.0	0.0854	0.2633
+
+== P5-4
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	24	0.61	6.5	76.7	0.0980	0.4389
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	89	4.34	19.9	103.3	0.1238	0.6934
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	27	1.80	5.0	114.0	0.0930	0.2921
+
+== P5-end
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	47	1.25	13.3	77.6	0.1076	0.5416
+sakura_speedway (kept out)	plain	coach	256	56	2.71	12.5	100.4	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	256	112	5.68	26.1	105.0	0.1285	0.6942
+centrifuge	plain	coach	256	24	1.59	4.4	114.8	0.0000	0.0000
+centrifuge	plain	pupil	256	50	3.43	9.5	114.7	0.1038	0.3098

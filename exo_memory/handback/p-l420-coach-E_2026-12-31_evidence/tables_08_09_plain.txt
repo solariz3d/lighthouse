@@ -1,0 +1,11 @@
+the practice car without springs, 10 starts each
+2 round   sakura_08                          yes  lost in 10 of 10 starts, 2.2 times a lap (may: 99); near rows 18900 (10) 2000 (8) 2100 (1) 2200 (1) 7800 (1) 8400 (1)
+2 round   sakura_09                          yes  lost in 10 of 10 starts, 5.3 times a lap (may: 99); near rows 7400 (10) 18600 (10) 2000 (9) 6800 (6) 15000 (5) 6900 (4) 900 (3) 1900 (2)
+2 round   centrifuge_08                      yes  lost in 0 of 10 starts, 0.0 times a lap (may: 99); about 297.8 s where whole
+2 round   centrifuge_09                      yes  lost in 0 of 10 starts, 0.0 times a lap (may: 99); about 293.2 s where whole
+2 round   thunderhead_08                     yes  lost in 9 of 10 starts, 0.9 times a lap (may: 99); about 124.1 s where whole; near rows 4700 (6) 4600 (3)
+PASSED: all 5; 54 s of work
+
+real	0m54.458s
+user	0m0.015s
+sys	0m0.000s

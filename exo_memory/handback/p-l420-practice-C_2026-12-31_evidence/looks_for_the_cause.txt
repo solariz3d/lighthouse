@@ -1,0 +1,33 @@
+The earlier run T3 on its way, Thunderhead, 256 starts
+== T3-1
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	8	0.20	2.2	73.9	0.0717	0.3871
+== T3-2
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	7	0.18	1.9	74.1	0.0683	0.3303
+== T3-3
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	8	0.20	2.2	74.4	0.0652	0.2945
+== T3-4
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	15	0.39	4.1	74.7	0.0640	0.2823
+
+R5-2 on Thunderhead by hands
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	256	10	0.25	2.7	75.2	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	256	79	2.31	24.6	74.6	0.0979	0.4204
+thunderhead_raceway__no_dogbowls	plain	pupil's stick, coach's foot	256	130	4.12	43.8	76.3	0.1016	0.4478
+thunderhead_raceway__no_dogbowls	plain	coach's stick, pupil's foot	256	45	1.27	13.5	72.0	0.1247	0.4269
+
+R5-2 on the new roads
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+eagleton__eagleton	plain	coach	128	4	0.19	2.2	71.9	0.0000	0.0000
+eagleton__eagleton	plain	pupil	128	1	0.05	0.6	70.1	0.0857	0.5191
+serpents_spiral	plain	coach	128	4	0.05	2.2	71.7	0.0000	0.0000
+serpents_spiral	plain	pupil	128	59	0.82	39.5	71.0	0.0813	0.4812
+t180b_laniakea	plain	coach	128	18	1.14	8.6	93.8	0.0000	0.0000
+t180b_laniakea	plain	pupil	128	14	0.90	6.8	87.8	0.0919	0.5264

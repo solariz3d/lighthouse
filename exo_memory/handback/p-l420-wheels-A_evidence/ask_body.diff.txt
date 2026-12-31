@@ -1,0 +1,10 @@
+34,35c34,35
+< struct Set { springs: bool, widths: Widths }
+< fn place<'w>(w: &'w World, cars: usize, seed: u64, s: &Set) -> Place<'w> { let mut p = Place::new(w, cars, seed, s.widths); p.springs = s.springs; p }
+---
+> struct Set { body: bool, springs: bool, widths: Widths }
+> fn place<'w>(w: &'w World, cars: usize, seed: u64, s: &Set) -> Place<'w> { let mut p = Place::new(w, cars, seed, s.widths); p.springs = s.springs; p.body = s.body; p }
+135c135
+<         let set = Set { springs: opt("--springs", "1") != "0", widths }; let threads: usize = opt("--threads", "4").parse().map_err(|_| "--threads: a number")?;
+---
+>         let set = Set { body: opt("--springs", "1") == "2", springs: opt("--springs", "1") != "0", widths }; let threads: usize = opt("--threads", "4").parse().map_err(|_| "--threads: a number")?;

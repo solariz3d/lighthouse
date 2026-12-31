@@ -1,0 +1,11 @@
+the practice car on springs, beat 0.28 0.21 0.34 s, damping 0.05 0.1 0.2 0.4, 10 starts each
+2 round   sakura_08                          yes  lost in 10 of 10 starts, 2.6 times a lap (may: 99); near rows 18900 (10) 2100 (5) 2000 (4) 6500 (3) 2200 (1) 6600 (1) 8700 (1) 15200 (1)
+2 round   sakura_09                          yes  lost in 10 of 10 starts, 6.3 times a lap (may: 99); near rows 2000 (13) 7400 (10) 18600 (10) 6900 (9) 15100 (5) 8700 (3) 15000 (3) 800 (2)
+2 round   centrifuge_08                      yes  lost in 3 of 10 starts, 0.4 times a lap (may: 99); about 298.0 s where whole; near rows 9200 (2) 9300 (1) 29300 (1)
+2 round   centrifuge_09                      yes  lost in 2 of 10 starts, 0.3 times a lap (may: 99); about 293.6 s where whole; near rows 700 (1) 9200 (1) 29300 (1)
+2 round   thunderhead_08                     yes  lost in 7 of 10 starts, 0.7 times a lap (may: 99); about 123.9 s where whole; near rows 4700 (4) 4800 (1) 4900 (1) 9000 (1)
+PASSED: all 5; 55 s of work
+
+real	0m54.947s
+user	0m0.015s
+sys	0m0.015s

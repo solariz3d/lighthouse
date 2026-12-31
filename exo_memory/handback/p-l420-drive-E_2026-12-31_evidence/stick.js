@@ -1,0 +1,4 @@
+// stick.js <name=tsv,beside>..: is the net's stick wrong in one way? By how far the nose is out: the counter-steer of the net against the coach's. Needs beside's whole table: beside <roads> 0 <tsv> 5 999
+const fs=require('fs');console.log('drive\tnose out, deg\tdecisions(0.1 s)\tcoach steers against it\tnet steers against it\tshort by');
+for(const a of process.argv.slice(2)){const [n,f]=a.split('=');const R=fs.readFileSync(f,'utf8').split('\n').filter(l=>/^\d+\.\d\t/.test(l)).map(l=>l.split('\t').map(Number));
+for(const [lo,hi] of [[0,8],[8,16],[16,24],[24,90]]){let c=0,s=0,k=0;for(const r of R){const nose=r[5],st=r[6],co=r[7];if(Math.abs(nose)<lo||Math.abs(nose)>=hi||!Number.isFinite(co))continue;const g=Math.sign(nose)||1;c+=-g*co;s+=-g*st;k++;}if(k)console.log([n,lo+'-'+hi,k,(c/k).toFixed(3),(s/k).toFixed(3),((c-s)/k).toFixed(3)].join('\t'));}}

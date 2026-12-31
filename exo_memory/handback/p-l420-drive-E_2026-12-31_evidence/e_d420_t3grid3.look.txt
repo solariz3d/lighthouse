@@ -1,0 +1,56 @@
+brain T3-end|sha d126f1cf4184|road thunderhead_raceway__no_dogbowls|road_sha bcfd990c06a6|car_sha b41be7a9fefa|feels CAR ROAD|presses foot override stick|memory 128|hand 3.1|made in 232 ms
+4773 decisions, 57.3 s, 0 lost
+WHO PRESSED, 4763 decisions on the ground (100 % of all): foot the net's 100.0 %, hand on its way to the net's 100.0 %, override the net's 100.0 %, let go for heat 0.0 %
+SIGNS, 1 is wholly together, under 0 the other way round (near 0 says nothing):
+  turn_pitch: + is the nose going up: 0.62
+  turn_roll: + is the left side going down: 0.65
+  yaw: + is to the left: 0.74
+  spring speed: + is pressing together, beside the load: 0.73
+  slip, rear: beside the nose against the way: 0.92
+  slip lengthwise: beside the push forward: 0.43
+GRIP OF THE ROAD, least / middle / most: 1.000 / 1.000 / 1.000   (the practice car had it from the surface file)
+HEAT, most: core 859, frame 496 K
+THE BEGINNING (+ is left; metres to either edge)
+s	row	km/h	to left	to right	height	nose deg	asked	stick	foot	override	gear	phase
+0.00	9398	0	9.3	14.7	0.42	21	-0.15	-0.01	0.69	0.3	1	ground
+0.50	9399	26	9.3	14.7	0.42	-0	-0.25	-0.24	1.07	1.4	1	ground
+1.01	9405	59	9.7	14.2	0.42	-2	-0.05	-0.05	1.11	0.8	1	ground
+1.51	10	101	11.3	12.7	0.41	2	0.10	0.10	1.09	1.7	1	ground
+2.02	28	148	12.9	11.3	0.41	8	-0.07	-0.07	0.98	0.2	1	ground
+2.52	52	196	12.5	11.7	0.40	-1	0.01	0.01	1.03	1.5	0	ground
+3.02	81	229	11.9	12.3	0.40	0	-0.02	-0.02	1.03	2.4	2	ground
+3.53	116	271	11.4	12.7	0.39	-0	-0.01	-0.01	1.06	3.0	2	ground
+4.03	157	298	11.3	12.9	0.37	0	0.03	0.03	0.95	-1.4	3	ground
+4.54	198	278	8.0	10.1	0.37	-1	0.05	0.05	-0.61	-8.0	3	ground
+5.04	234	243	7.2	13.9	0.45	7	0.09	0.09	-0.25	-7.5	2	ground
+5.54	268	224	6.8	14.3	0.47	19	0.10	0.10	-0.18	-6.8	2	ground
+6.05	299	220	9.5	11.6	0.25	23	0.12	0.13	1.08	-1.8	2	ground
+6.55	332	251	11.9	9.1	0.33	12	-0.09	-0.09	0.94	2.9	2	ground
+7.06	369	272	12.6	8.5	0.30	-7	-0.22	-0.22	0.01	-5.1	2	ground
+7.56	404	225	8.3	12.8	0.37	-18	-0.10	-0.11	-0.58	-8.0	2	ground
+8.06	432	211	4.6	16.6	0.98	-17	-0.27	-0.27	0.76	-2.4	2	ground
+8.57	460	229	3.8	17.4	1.17	-11	-0.09	-0.09	0.70	1.7	2	ground
+9.07	492	263	4.8	16.4	0.86	-7	-0.19	-0.19	0.84	2.7	2	ground
+9.58	529	292	4.4	16.7	0.97	-10	-0.28	-0.28	0.97	-2.3	0	ground
+THE END
+s	row	km/h	to left	to right	height	nose deg	asked	stick	foot	override	gear	phase
+53.27	3934	356	9.1	12.0	0.17	12	0.05	0.06	1.16	3.9	0	ground
+53.47	3954	367	9.0	12.1	0.38	9	0.01	0.01	1.15	7.3	4	ground
+53.68	3976	380	9.5	8.4	0.38	6	-0.02	-0.02	1.12	7.2	4	ground
+53.88	3998	394	10.6	7.4	0.34	1	-0.01	-0.01	1.10	6.8	4	ground
+54.08	4020	407	11.9	6.2	0.39	1	0.04	0.06	1.15	8.0	4	ground
+54.29	4044	419	12.5	5.6	0.46	4	-0.03	-0.01	1.17	8.0	4	ground
+54.49	4068	430	14.9	9.3	0.38	1	0.02	0.02	1.13	6.6	4	ground
+54.70	4092	441	14.2	10.0	0.37	6	0.13	0.13	1.09	4.9	4	ground
+54.90	4117	448	13.8	10.3	0.33	14	0.34	0.33	0.19	-2.7	4	ground
+55.10	4143	441	13.2	10.9	0.22	24	0.12	0.11	0.67	-4.8	4	ground
+55.31	4167	431	13.7	10.5	-0.23	13	0.15	0.15	1.02	1.5	4	ground
+55.51	4189	377	16.1	8.1	-0.04	2	0.16	0.21	1.18	3.0	4	ground
+55.72	4210	383	18.1	6.1	0.64	3	0.14	0.13	1.16	5.2	4	ground
+55.92	4233	396	19.1	5.1	0.79	4	0.05	0.05	1.12	4.6	4	ground
+56.12	4255	401	16.9	7.2	0.21	-0	-0.19	-0.15	1.14	3.2	4	ground
+56.33	4278	416	16.7	7.5	0.30	-4	-0.16	-0.16	1.15	5.2	4	ground
+56.53	4302	426	18.2	6.0	0.57	-12	-0.26	-0.26	1.13	3.7	4	ground
+56.74	4324	351	20.3	3.9	1.27	-29	0.14	0.12	1.14	2.9	4	ground
+56.94	4345	360	22.6	1.6	2.33	1	0.38	0.38	1.08	5.4	4	ground
+57.14	4365	372	26.6	-2.4	2.21	6	0.42	0.42	0.98	0.8	4	ground

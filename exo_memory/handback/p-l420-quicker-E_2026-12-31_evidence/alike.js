@@ -1,0 +1,11 @@
+// alike.js <line folder> <run A> <run B> [...]: how far drives of one car part: seconds by stretch, and the gap in speed, place across the road and nose, row by row, against the first
+const L = 'C:/consonance-scratch/e-l420/driver/real/', { road } = require(L + 'hands_laps.js'), { drive } = require(L + 'hands_game.js'), fs = require('fs');
+const [folder, ...runs] = process.argv.slice(2), f = (k) => folder + '/' + fs.readdirSync(folder).find((x) => x.startsWith(`t180_${k}_`)), R = road(f('profile'), f('up'));
+const rows = runs.map((run) => { const M = new Map(); let t0 = null; for (const s of drive(run, R, { from: 13 })) { if (!s.ok) continue; t0 = t0 === null ? s.t : t0; if (!M.has(s.k)) M.set(s.k, { t: s.t - t0, v: s.kmh, off: s.off, nose: s.slide * 57.3 }); } return M; });
+const near = (M, k) => { for (let d = 0; d < 5; d++) { if (M.has(k - d)) return M.get(k - d); if (M.has(k + d)) return M.get(k + d); } return null; };
+const mid = (a, p) => { a.sort((x, y) => x - y); return a.length ? a[Math.min(a.length - 1, Math.floor(p * a.length))] : NaN; }, ends = rows.map((M) => Math.max(...M.keys()));
+console.log('last row: ' + ends.join(' '));
+for (let j = 1; j < runs.length; j++) { const D = { v: [], off: [], nose: [] }, first = {}, S = []; const to = Math.min(ends[0], ends[j], 9500);
+  for (let k = 20; k <= to; k++) { const a = near(rows[0], k), b = near(rows[j], k); if (!a || !b) continue; for (const c in D) { const d = Math.abs(a[c] - b[c]); D[c].push(d); const lim = { v: 10, off: 1, nose: 5 }[c]; if (d > lim && first[c] === undefined) first[c] = k; } }
+  for (let a = 300; a < to; a += 1000) { const e = Math.min(a + 1000, to), q = [0, j].map((i) => { const x = near(rows[i], a), y = near(rows[i], e); return x && y ? y.t - x.t : NaN; }); S.push(`${a}: ${q[0].toFixed(2)} / ${q[1].toFixed(2)}`); }
+  console.log(`\n${runs[j].split('/').slice(-3, -2)} against ${runs[0].split('/').slice(-3, -2)}, to row ${to}`); for (const c in D) console.log(`  ${c}: middle ${mid(D[c], 0.5).toFixed(2)}, 9 in 10 under ${mid(D[c], 0.9).toFixed(2)}, most ${mid(D[c], 1).toFixed(1)}; first over ${{ v: '10 km/h', off: '1 m', nose: '5 degrees' }[c]} at row ${first[c]}`); console.log('  seconds: ' + S.join(' | ')); }

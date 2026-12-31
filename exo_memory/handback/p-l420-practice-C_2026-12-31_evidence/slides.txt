@@ -1,0 +1,34 @@
+Every start with the nose 15 to 45 degrees out, 128 starts a road
+== L1-end
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	128	59	5.12	54.4	74.8	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	128	54	4.39	46.7	75.5	0.0524	0.2619
+sakura_speedway (kept out)	plain	coach	128	84	18.18	83.4	94.5	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	128	103	19.31	88.6	110.0	0.1401	0.8212
+centrifuge	plain	coach	128	73	19.54	53.8	114.8	0.0000	0.0000
+centrifuge	plain	pupil	128	51	10.02	27.6	117.0	0.0549	0.2054
+== R5-3
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	128	59	5.12	54.4	74.8	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	128	78	7.16	76.2	75.0	0.0916	0.3587
+sakura_speedway (kept out)	plain	coach	128	84	18.18	83.4	94.5	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	128	71	12.37	56.8	94.2	0.1327	0.6838
+centrifuge	plain	coach	128	73	19.54	53.8	114.8	0.0000	0.0000
+centrifuge	plain	pupil	128	70	17.62	48.5	111.6	0.0866	0.2107
+== R5-end
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	128	59	5.12	54.4	74.8	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	128	64	5.56	59.1	75.8	0.0805	0.3126
+sakura_speedway (kept out)	plain	coach	128	84	18.18	83.4	94.5	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	128	73	12.69	58.2	96.4	0.1281	0.6699
+centrifuge	plain	coach	128	73	19.54	53.8	114.8	0.0000	0.0000
+centrifuge	plain	pupil	128	64	14.97	41.3	113.7	0.0776	0.2234
+
+== P5-3
+road	car	at the wheel	tries	lost	lost a lap	lost per 100 km	metres a second	miss: stick	foot
+thunderhead_raceway__no_dogbowls	plain	coach	128	59	5.12	54.4	74.8	0.0000	0.0000
+thunderhead_raceway__no_dogbowls	plain	pupil	128	59	4.91	52.2	76.2	0.0884	0.3421
+sakura_speedway (kept out)	plain	coach	128	84	18.18	83.4	94.5	0.0000	0.0000
+sakura_speedway (kept out)	plain	pupil	128	72	11.82	54.3	98.1	0.1304	0.6817
+centrifuge	plain	coach	128	73	19.54	53.8	114.8	0.0000	0.0000
+centrifuge	plain	pupil	128	60	13.34	36.7	113.9	0.0794	0.2369

@@ -1,0 +1,14 @@
+the practice car with its body on four wheels, 10 starts each
+1 follow  drive2                             yes  lost 0 times in 129 s (may: 2); stick added 0.02 in the middle, 0.08 nine in ten; nose off 0.8 / 2.7 deg, aside 0.3 / 1.0 m
+1 follow  drive3                             yes  lost 1 times in 204 s (may: 2) at rows 1947; stick added 0.02 in the middle, 0.09 nine in ten; nose off 0.7 / 2.5 deg, aside 0.3 / 1.1 m
+1 follow  drive4                             yes  lost 0 times in 298 s (may: 2); stick added 0.02 in the middle, 0.07 nine in ten; nose off 0.6 / 1.8 deg, aside 0.3 / 1.0 m
+1 follow  drive2b                            yes  lost 0 times in 128 s (may: 2); stick added 0.02 in the middle, 0.09 nine in ten; nose off 0.8 / 2.7 deg, aside 0.3 / 1.0 m
+1 follow  drive2c                            yes  lost 0 times in 129 s (may: 2); stick added 0.02 in the middle, 0.09 nine in ten; nose off 0.9 / 3.0 deg, aside 0.3 / 1.1 m
+2 round   rd1_thunderhead                    yes  lost in 0 of 10 starts, 0.0 times a lap (may: 1); about 124.4 s where whole
+2 round   rd1_sakura                         NO   lost in 10 of 10 starts, 5.8 times a lap (may: 5); near rows 2000 (10) 7400 (10) 15000 (10) 18600 (10) 6800 (5) 6900 (5) 8300 (3) 8400 (2)
+2 round   rd1_centrifuge                     yes  lost in 0 of 10 starts, 0.0 times a lap (may: 0); about 293.0 s where whole
+3 lost    fallen_thunderhead                 NO   lost in 1 of 10 starts, 0.1 times a lap (must: in half of them); about 120.2 s where whole; near rows 7600 (1); the game at 2090 4287: within 150 m of it in 0 of 10
+3 lost    fallen_sakura                      yes  lost in 10 of 10 starts, 3.3 times a lap (must: in half of them); near rows 4100 (13) 9400 (10) 8500 (8) 8600 (2); the game at 3440: within 150 m of it in 0 of 10
+3 lost    thunderhead_084                    yes  lost in 7 of 10 starts, 0.7 times a lap (must: in half of them); about 120.1 s where whole; near rows 9000 (7); the game at 7347: within 150 m of it in 0 of 10
+3 lost    thunderhead_082                    yes  lost in 8 of 10 starts, 0.8 times a lap (must: in half of them); about 123.8 s where whole; near rows 9000 (7) 2000 (1); the game at 7347: within 150 m of it in 0 of 10
+NOT PASSED: 2 of 12; 31 s of work

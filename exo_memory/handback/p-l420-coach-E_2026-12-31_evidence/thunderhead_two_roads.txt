@@ -1,0 +1,71 @@
+=== old road (after4), table 0.80, springs 0
+thunderhead_raceway__no_dogbowls   lost 1.1 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 449 km/h, 4.5 m to the left, nose -27
+    near row 4600: 20, over the edge, 393 km/h, -4.5 m to the left, nose 28
+    near row 4700: 1, over the edge, 381 km/h, -4.5 m to the left, nose 29
+=== old road (after4), table 0.82, springs 0
+thunderhead_raceway__no_dogbowls   lost 1.1 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 453 km/h, 4.5 m to the left, nose -27
+    near row 1800: 1, over the edge, 304 km/h, -5.3 m to the left, nose 18
+    near row 4600: 20, over the edge, 397 km/h, -4.6 m to the left, nose 23
+    near row 4700: 1, over the edge, 381 km/h, -4.5 m to the left, nose 30
+=== old road (after4), table 0.84, springs 0
+thunderhead_raceway__no_dogbowls   lost 1.2 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 457 km/h, 4.5 m to the left, nose -27
+    near row 2000: 1, over the edge, 240 km/h, 4.5 m to the left, nose -20
+    near row 4600: 16, over the edge, 391 km/h, -4.6 m to the left, nose 27
+    near row 4700: 6, over the edge, 388 km/h, -4.6 m to the left, nose 29
+=== old road (after4), table 0.80, springs 1
+thunderhead_raceway__no_dogbowls   lost 1.1 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 449 km/h, 4.5 m to the left, nose -27
+    near row 4100: 3, over the edge, 333 km/h, -6.7 m to the left, nose 31
+    near row 4200: 1, over the edge, 376 km/h, -9.7 m to the left, nose 20
+    near row 4600: 16, over the edge, 390 km/h, -4.6 m to the left, nose 29
+    near row 4700: 2, over the edge, 384 km/h, -4.6 m to the left, nose 27
+=== old road (after4), table 0.82, springs 1
+thunderhead_raceway__no_dogbowls   lost 1.9 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 453 km/h, 4.5 m to the left, nose -27
+    near row 1800: 1, over the edge, 284 km/h, -4.8 m to the left, nose 18
+    near row 4600: 22, over the edge, 388 km/h, -4.5 m to the left, nose 28
+    near row 9000: 13, over the edge, 358 km/h, -4.6 m to the left, nose 21
+=== old road (after4), table 0.84, springs 1
+thunderhead_raceway__no_dogbowls   lost 1.6 times a lap, whole 0 of 20
+    near row 1300: 1, over the edge, 457 km/h, 4.5 m to the left, nose -26
+    near row 4600: 12, over the edge, 397 km/h, -4.6 m to the left, nose 22
+    near row 4700: 9, over the edge, 388 km/h, -4.6 m to the left, nose 28
+    near row 9000: 11, over the edge, 367 km/h, -4.7 m to the left, nose 15
+=== middle road (road2), table 0.80, springs 0
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 18 of 20, about 124.5 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -26
+    near row 1700: 1, over the edge, 300 km/h, -10.2 m to the left, nose 7
+    near row 1900: 1, over the edge, 263 km/h, -10.6 m to the left, nose 21
+=== middle road (road2), table 0.82, springs 0
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 17 of 20, about 122.5 s
+    near row 1300: 1, over the edge, 442 km/h, 10.7 m to the left, nose -26
+    near row 1700: 2, over the edge, 302 km/h, -10.2 m to the left, nose 2
+    near row 1800: 1, over the edge, 287 km/h, -10.5 m to the left, nose 20
+=== middle road (road2), table 0.84, springs 0
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 16 of 20, about 122.3 s
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 305 km/h, -10.2 m to the left, nose -3
+    near row 4900: 2, over the edge, 195 km/h, 10.9 m to the left, nose -21
+=== middle road (road2), table 0.80, springs 1
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 12 of 20, about 124.2 s
+    near row 1300: 1, over the edge, 438 km/h, 10.7 m to the left, nose -27
+    near row 1700: 1, over the edge, 307 km/h, -10.2 m to the left, nose 14
+    near row 4800: 6, over the edge, 274 km/h, 10.5 m to the left, nose -36
+    near row 4900: 1, over the edge, 194 km/h, 10.8 m to the left, nose -22
+=== middle road (road2), table 0.82, springs 1
+thunderhead_raceway__no_dogbowls   lost 0.4 times a lap, whole 14 of 20, about 122.2 s
+    near row 1300: 1, over the edge, 442 km/h, 10.7 m to the left, nose -26
+    near row 1700: 2, over the edge, 306 km/h, -10.2 m to the left, nose 7
+    near row 4800: 3, over the edge, 274 km/h, 10.5 m to the left, nose -35
+    near row 4900: 2, over the edge, 212 km/h, 10.9 m to the left, nose -20
+=== middle road (road2), table 0.84, springs 1
+thunderhead_raceway__no_dogbowls   lost 0.9 times a lap, whole 7 of 20, about 120.4 s
+    near row 1300: 1, over the edge, 447 km/h, 10.7 m to the left, nose -25
+    near row 1700: 2, over the edge, 305 km/h, -10.2 m to the left, nose -5
+    near row 1900: 3, over the edge, 263 km/h, -10.7 m to the left, nose 6
+    near row 4400: 1, over the edge, 400 km/h, 11.7 m to the left, nose -18
+    near row 4800: 2, over the edge, 287 km/h, 10.5 m to the left, nose -38
+    near row 4900: 9, over the edge, 186 km/h, 10.9 m to the left, nose -28

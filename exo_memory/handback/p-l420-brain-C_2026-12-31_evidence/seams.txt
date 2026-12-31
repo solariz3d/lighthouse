@@ -1,0 +1,18 @@
+page beside practice car, 256 starts	middle	9 in 10	worst	there (track, row)
+speed	0.0192	0.0321	0.0372	1 7469
+nose	0.0001	0.0002	0.0002	0 4207
+way	0.0001	0.0001	0.0001	0 1611
+turn_yaw	0.0000	0.0000	0.0000	0 6193
+push_side	0.0000	0.0000	0.0000	0 6193
+push_along	0.0000	0.0000	0.0000	0 6193
+weight	0.0000	0.0000	0.0000	0 6193
+left	1.0000	1.0035	1.0097	1 6857
+right	1.0000	1.0036	1.0081	0 4207
+need_here	0.0027	0.0052	0.0056	0 7494
+press_here	0.0018	0.0033	0.0037	1 6461
+grip	0.0002	0.0002	0.0002	0 6193
+untaught: held 7 of 256 for 5 s, 68.3 m/s
+round 1	lost per 100 km 760	judge 1.74	tell 0.437	far 0.0213	95521 decisions a second
+round 2	lost per 100 km 991	judge 1.41	tell 0.395	far 0.0052	46769 decisions a second
+round 3	lost per 100 km 999	judge 1.28	tell 0.342	far 0.0041	39700 decisions a second
+round 4	lost per 100 km 957	judge 1.17	tell 0.320	far 0.0055	37048 decisions a second

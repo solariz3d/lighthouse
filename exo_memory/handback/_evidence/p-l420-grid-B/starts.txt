@@ -1,0 +1,8 @@
+the starts, from the drives' own records (seat_read.js); km/h; first three are Echo's earlier drives, moved at the green
+run	first row	gear there	first in for good s	neutral before the change to 2nd	km/h at 1 s	2 s	2.8 s	5 s	most stick in 0-1 s	left of the middle m at 0, 2, 3 s	foot under 1 first at s
+b_d420_l1end	10.0	0	4.94	200 rows	33	70	101	187	0.20	11.6 11.8 10.6	6.28
+b_d420_l0end	9398.0	1	4.94	200 rows	33	70	101	187	-0.10	9.3 13.8 15.3	5.10
+e_d420_t3g1	9398.0	1	5.08	200 rows	29	66	96	179	0.17	9.3 12.2 11.2	6.28
+e_d420_l0grid	9398.0	1	0.01	0 rows	59	147	212	231	-0.38	9.3 15.6 17.7	3.90
+e_d420_t3grid	9398.0	1	0.01	0 rows	59	147	211	244	-0.27	9.3 12.9 11.9	4.00
+e_d420_t3grid2	9398.0	1	0.01	0 rows	59	147	211	245	-0.27	9.3 12.9 11.9	4.04

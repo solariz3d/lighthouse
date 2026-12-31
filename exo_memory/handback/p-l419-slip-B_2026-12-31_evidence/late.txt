@@ -1,0 +1,21 @@
+drive2 median frame ms 4.0
+   brake on -> slowing        14 times, changes by -11.6; half of it after 0.000 s, nine tenths after 0.000 s
+   gas on -> pushing          only 0
+   override on -> its push    38 times, changes by 0.1; half of it after 0.020 s, nine tenths after 0.112 s
+   gas on -> the jet          only 0
+   standing wheel, wheels all pressed: share 0.0274 with the brake on 0.93 rows [ 200  300  400 1700 2000 2100 2200 3200 3300 3400 3500 4800 4900 5000]
+   slowing under the whole brake, m/s2: no wheel under -0.2 slip 35.8 ; a wheel standing 32.1 ; share of braking with one standing 0.166
+drive3 median frame ms 5.0
+   brake on -> slowing        32 times, changes by -11.1; half of it after 0.000 s, nine tenths after 0.000 s
+   gas on -> pushing          only 0
+   override on -> its push    74 times, changes by 0.1; half of it after 0.016 s, nine tenths after 0.112 s
+   gas on -> the jet          only 0
+   standing wheel, wheels all pressed: share 0.0008 with the brake on 0.88 rows [20100]
+   slowing under the whole brake, m/s2: no wheel under -0.2 slip 37.1 ; a wheel standing 34.1 ; share of braking with one standing 0.006
+drive4 median frame ms 4.0
+   brake on -> slowing        45 times, changes by -12.6; half of it after 0.000 s, nine tenths after 0.000 s
+   gas on -> pushing          only 0
+   override on -> its push    101 times, changes by 0.1; half of it after 0.016 s, nine tenths after 0.100 s
+   gas on -> the jet          only 0
+   standing wheel, wheels all pressed: share 0.0018 with the brake on 0.88 rows [ 6100  6200  9400 14800 29600]
+   slowing under the whole brake, m/s2: no wheel under -0.2 slip 41.5 ; a wheel standing 42.5 ; share of braking with one standing 0.017
