@@ -23,7 +23,7 @@ Name in the hand-back what you opened.
 2. **Lighthouse main:** the four `-l418-rec` branches, with the commits of the librarian and mine that wait there. The film project's name looked for first.
 3. **Tests, once, on the trees you push:** the driver's test files in `harness/tools`, `real_check.js`, and what `touched-tests.js` names in lighthouse. No full suite; this is no release.
 4. The push alone in its command, its row looked for, the heads read back. Nothing of others' in the driver's repository, no lap id, no word of his: looked at BEFORE the push.
-5. Ring the librarian. The drive starts after that; you do not wait for it.
+5. Ring the librarian. The night's drives come BEFORE this landing (`exo_memory/loop/change_l418_the_game_decides_2026-12-31.md`); the ring comes when Echo has read the last, 06:00 at the latest.
 6. **Then the pack for the desktop, up and read back by 07:30:** the car or cars laid, what they are built from that the desktop does not have, the record of the drive and Echo's page on it, on the driver repository's private page, each with its sum. The laptop closes at 08:00. This second part is of this landing, not a new one.
 **Wrong if** something the desktop needs lies only on this laptop at 08:00, or the driver's main has moved.
 

@@ -21,9 +21,10 @@ Name in the hand-back what you opened.
 ## What must come out
 1. **One rule in the hands,** behind a switch of their settings; off, they drive as today. The angle comes from what the bend needs, its bank and the load, by your table; it is found at the way in, held through the whole arc with small corrections, and let go early enough: where the line lets go in under 0.15 s the slide needs 0.21 to 0.23 s (Echo), and the rest throws the car to the inside. So past the roof is in this piece too.
 2. **The hands tell the feet:** `w.nose`, the slide they want (rad, 0 when none), and `w.thrown`, true from the throw until they let go. Nothing there means the feet do as today. These two names are the seam with Charlie; change them only with him.
-3. **Tried with Echo's command** (`BENCH L418:` on the board), today's hands beside the new on the same roads: on today's speeds first, then on Alpha's new ones as they lie in `C:/consonance-scratch/a-l418-out/tables`. Thunderhead, and one other track with nothing changed for it.
-**Wrong if** the angle hunts instead of standing within some 6 degrees through a long bend; the nose goes past and does not come back; the car weaves on a straight; it leaves the road where today's does not.
-What misses is switched off and named. GREEN means the branch can be joined, and says whether to drive it on.
+3. **Rough and soon** (`exo_memory/loop/change_l418_the_game_decides_2026-12-31.md`, his word of 00:56). Done is "it can be driven": the first throw that swings the nose out, holds it and brings it back. Any trial you have, for one thing only: a car that cannot leave its first bends is not worth opening the game for. It need not come round, nor on a second track, nor beside today's. Hand on then; the game shows the rest, and you mend what it shows.
+4. Charlie's rule 2 has the clock and the formula from his lap (35 x the push the line needs for each unit pressing; one need for the whole bend). Where it and your table differ, take his lap.
+**Wrong if** the nose goes past and does not come back, or the car weaves on a straight.
+What misses is switched off and named. GREEN means it can be driven, not that it gets round.
 
 ## How to work
 `C:/consonance-scratch/b-l418`, branch `b-l418`; merge or stash with `git -c core.autocrlf=false`. Records in `C:/consonance-scratch/b-l405-rec`, branch `b-l418-rec`. Scratch in `C:/consonance-scratch/b-l418-out`. Yours: `t180_hands.lua`, `hands_*`. Commit by named paths, push nothing. No car's files, no number for one track, no lap id, room path or word of his in the repository's code. At most eight processes at once; a check ends in about a minute. The game stays shut.
@@ -35,4 +36,4 @@ You may refuse or change any of this: say why, with what you saw. Some thirty mi
 BASE: C:/consonance-scratch/b-l418 0d9044236a39285c86b78e7b17909b54a642b9bd
 BASE: C:/consonance-scratch/b-l405-rec acd649ad0e66b6e43e979d42645d0a27a2e7747e
 SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_his_way_flat_and_sideways_2026-12-30.md · C:/Consonance/lighthouse/exo_memory/loop/one_angle_held_in_an_arc_2026-12-30.md · C:/consonance-scratch/lib-driver-0d90442-lf/driver/real/t180_hands.lua
-NEXT: B hand_on exo_memory/handback/p-l418-hands-B_2026-12-31.md when the hands have gone round beside today's on two tracks
+NEXT: B hand_on exo_memory/handback/p-l418-hands-B_2026-12-31.md when the first throw can be driven

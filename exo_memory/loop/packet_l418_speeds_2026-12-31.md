@@ -24,8 +24,9 @@ Name in the hand-back what you opened.
 ## What must come out
 1. **The table made for a thrown car,** behind a switch of `speeds.js` and `track_car.js`; off, it is today's byte for byte. A bend is asked what the car holds at the angle Bravo's table gives for it, with the foot down; its speed may then rise through the bend instead of standing still. The brake only where a stop is needed. The engine's push is counted once.
 2. **What it costs in room:** a car thrown 30 degrees is wider across the road than one that is not. Say where the line lies too near an edge for it and what the rule does there.
-3. **A ladder of tables** for Thunderhead, from one the new driver should surely hold up to the whole of it, and the same for one other track with nothing changed for it: the lap each asks, metres braked, beside today's 0.84. In `C:/consonance-scratch/a-l418-out/tables`, a line on the board (`TABLES L418:`) as soon as the first lie there: Bravo and Charlie drive on them.
-4. **When their hands and feet stand,** which step of the ladder goes round with them, tried by Echo's command (`BENCH L418:` on the board). That step is Echo's to drive.
+3. **Rough and soon** (`exo_memory/loop/change_l418_the_game_decides_2026-12-31.md`, his word of 00:56). First one table for Thunderhead that needs the throw, high enough that a car at small angles would not hold it, and hand on when it lies there: in `C:/consonance-scratch/a-l418-out/tables`, a line on the board (`TABLES L418:`). Point 2 may be one sentence. No trial of it is asked; the game drives it.
+4. **Charlie has a limit from his lap already:** `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l418-his-C_2026-12-31.md` and `C:/consonance-scratch/c-l418-out/limit_thunderhead.csv`; he goes at 0.97 of it in the bends, ours at 0.77. If that is the quickest honest way to a first table, take it.
+5. **After the hand-on,** the steps above and below it, and the same for one other track with nothing changed for it, for the drives that follow.
 **Wrong if** a track has a number of its own; a stop is asked later than the brakes give it; or a row asks a load or an angle that neither his lap nor Bravo's table has seen, without saying so.
 
 ## How to work
@@ -39,4 +40,4 @@ You may refuse or change any of this: say why, with what you saw. Some thirty mi
 BASE: C:/consonance-scratch/a-l418 0d9044236a39285c86b78e7b17909b54a642b9bd
 BASE: C:/consonance-scratch/a-l405-rec acd649ad0e66b6e43e979d42645d0a27a2e7747e
 SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_his_way_flat_and_sideways_2026-12-30.md · C:/consonance-scratch/lib-driver-0d90442-lf/driver/real/speeds.js · C:/Consonance/lighthouse/exo_memory/handback/p-d1001-drives-E_2026-12-30.md
-NEXT: A hand_on exo_memory/handback/p-l418-speeds-A_2026-12-31.md when the ladder lies there and the step to drive is named
+NEXT: A hand_on exo_memory/handback/p-l418-speeds-A_2026-12-31.md when the first table for a thrown car lies there

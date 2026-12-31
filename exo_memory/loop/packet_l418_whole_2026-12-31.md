@@ -21,15 +21,16 @@ Name in the hand-back what you opened.
 
 ## What must come out
 1. **One branch, `e-l418`:** `a-l418`, `b-l418` and `c-l418` merged in, each merge with `git -c core.autocrlf=false`. What misses its part is switched off, and named.
-2. **The whole car outside the game,** by your own command, beside `t84q` on the same roads: Thunderhead, and one other track with the same rule and nothing set for it. His kind of numbers for both.
-3. **One drive laid and NOT started: Thunderhead, one lap,** the thrown car on the step Alpha names. With its start command, stop file and reader. A second one, the other track, laid behind it; it starts only when the first came round.
-4. The real queue, order and car go the whole way on copies of his folders with the stand-in game before you hand on.
-5. **What you expect,** written before the drive: lap time, foot flat, nose over 20, and the place where it is most likely to go off.
+2. **Drive 1, the first rough throw, laid at once** (`exo_memory/loop/change_l418_the_game_decides_2026-12-31.md`, his word of 00:56): Thunderhead, one lap. Outside the game only this: does it leave its first bends. No clean lap there first, no second track first, no landing first.
+3. **Laid and NOT started:** `C:/consonance-scratch/e-l418-out/drive<n>.ready` with the start command, the stop file, the read command and what you expect (lap time, foot flat, nose over 20, where it goes off). My watcher sees the file and I start it.
+4. **Read it, short:** came round or fell, the row and why, his kind of numbers, folders SAME. Write `C:/consonance-scratch/e-l418-out/drive<n>.read` with it, and who should mend what: Bravo, Charlie or Alpha, ten lines at most. I send it to them; you join the mend and lay the next. Several short tries, not one good one.
+5. The other track with the same rule follows the first good lap.
+**Hand on when the drives of the night are done, 06:00 at the latest,** with what they showed; Harmonia lands then.
 **The bar:** quicker than 128.160 s, foot flat over 0.27, nose over 20 degrees over 0.01.
-**Wrong if** a run could leave one file of his changed; a track got a number of its own; or the car is quicker outside the game only because the trial leaves something out.
+**Wrong if** a run could leave one file of his changed; a track got a number of its own; or three drives fall and none tells more than the trial had: then say so, and the trial goes in front again.
 
 ## The drive itself
-Nobody starts it from this packet. The librarian tells him first; then I start it. If his files do not come back SAME, or the game does not open: no more drives.
+You never start it. If his files do not come back SAME, or the game does not open: no more drives.
 
 ## How to work
 `C:/consonance-scratch/e-l418` and `C:/consonance-scratch/e-l405-rec`, branches `e-l418` and `e-l418-rec`. The runs in `C:/consonance-scratch/e-l418-out`. Commit by named paths, push nothing. The car's own files, his setup and a line read from a track never go into the repository; no lap id, room path or word of his in its code. At most eight processes at once.
@@ -41,4 +42,4 @@ You may refuse or change any of this: say why, with what you saw. Some twenty-fi
 BASE: C:/consonance-scratch/e-l418 0d9044236a39285c86b78e7b17909b54a642b9bd
 BASE: C:/consonance-scratch/e-l405-rec acd649ad0e66b6e43e979d42645d0a27a2e7747e
 SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_his_way_flat_and_sideways_2026-12-30.md · C:/Consonance/lighthouse/exo_memory/handback/p-d1001-drives-E_2026-12-30.md
-NEXT: E hand_on exo_memory/handback/p-l418-whole-E_2026-12-31.md when the parts are joined, have gone round outside the game, and the drive is laid
+NEXT: E hand_on exo_memory/handback/p-l418-whole-E_2026-12-31.md when the night's drives are done and read, 06:00 at the latest
