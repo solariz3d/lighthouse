@@ -1,0 +1,3 @@
+# bash share.sh <car data> <pace> <rough> <seed> <tag>: a whole Thunderhead lap, one line
+[ -f /c/Consonance/data/heavy-run.hold ] && exit 9
+o=$(NODE_OPTIONS=--max-old-space-size=1500 node C:/consonance-scratch/b-d994/driver/real/hands_lap.js --car $1 --tree Z:/consonance/p-d987/builder --track G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/thunderhead_raceway --layout no_dogbowls --pace $2 ${6:+--set $6} --rough $3 --seed $4 --out Z:/consonance/b-d999/sh_$5_$2_$3_$4 2>&1 | grep -vi warning); echo "$5 $2 rough $3/$4 | $(echo "$o" | grep -oE 'LEAVES at row [0-9]+|over an edge at [0-9][0-9 ]*' | tr '\n' ',') $(echo "$o" | grep -oE 'edge -?[0-9.]+ m at row [0-9]+' | sort -t' ' -k2 -n | head -1) | $(echo "$o" | tail -1 | cut -c1-120)"
