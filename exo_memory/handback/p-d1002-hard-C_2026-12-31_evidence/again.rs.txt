@@ -1,0 +1,7 @@
+// scratch: where does the next try begin after a fall? again <roads> <page>
+use lesson::*; use net::weights::Grip; use net::world::{Went, World}; use place::Truth;
+fn main() { let a: Vec<String> = std::env::args().skip(1).collect(); let all = All::read(&a[0], &a[1], Grip::Own).unwrap(); let ix = ["track", "row", "speed", "t"].map(|k| Truth::index(k).unwrap());
+    for (again, stand) in [(0.0f32, 0.0f32), (0.9, 0.0), (0.5, 0.1)] { let c = 40; let n = all.folders.len(); let mut w = all.real(&(0..n).collect::<Vec<_>>(), c, 9, None, true).unwrap().harder(join::Harder { again, slower: 0.5, stand }); let mut went = vec![Went::default(); c];
+        let (mut falls, mut near, mut slow, mut back) = (0, 0, 0, vec![]);
+        for _ in 0..12000 { w.step(&vec![[0.05, 0.6, 0.0, 0.0, 9.0]; c], &mut went); for i in 0..c { if went[i].ended == 0 { continue; } let (t, r) = (w.truth(i)[ix[0]], w.truth(i)[ix[1]]); w.put(i); falls += 1; let z = w.truth(i); let len = all.ground.world.tracks[t as usize].road.n as f32; let d = (r - z[ix[1]]).rem_euclid(len); if z[ix[0]] == t && d < 700.0 { near += 1; back.push(d); } if z[ix[2]] < 1.5 { slow += 1; } } }
+        back.sort_by(f32::total_cmp); println!("again {again} stand {stand}: {falls} falls; {near} next tries begin under 700 m before the fall (middle {:.0} m), {slow} from a stand | {}", back.get(back.len() / 2).copied().unwrap_or(-1.0), &w.told()[w.told().len() - 70..]); } }
