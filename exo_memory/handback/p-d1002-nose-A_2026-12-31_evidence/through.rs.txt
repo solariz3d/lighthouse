@@ -1,0 +1,9 @@
+//! through <roads> <track> <from row> <to row> <drive>.. : the practice car put down in a drive and given its presses and its gears, no look at the game again. Its nose beside the game's.
+use coach::{record, roads::Order}; use place::Ended;
+fn main() { let a: Vec<String> = std::env::args().collect(); let o = Order::read(&a[1]).unwrap(); let track: usize = a[2].parse().unwrap(); let (from, to): (f64, f64) = (a[3].parse().unwrap(), a[4].parse().unwrap());
+    for f in &a[5..] { let s = record::read(f).unwrap(); let name = std::path::Path::new(f).file_stem().unwrap().to_string_lossy().to_string(); let Some(i) = (0..s.len()).find(|&i| s[i].t > 5.0 && s[i].row >= from && s[i].row < to) else { println!("{name}: not there"); continue };
+        let Some(j) = (i..i + 12).find(|&j| record::put_down(&o.world, track, &s, j, 1).is_some()) else { println!("{name}: cannot be put down"); continue }; let (mut p, left) = record::put_down(&o.world, track, &s, j, 1).unwrap();
+        let mut say = format!("{name:<16} from {:.0} (turning off by {:.0} deg/s) row:game/practice", s[j].row, left.to_degrees()); let mut n = 0; let mut next = from + 30.0; let mut most = (0f32, 0f32);
+        loop { let q = s[j + n]; let mut x = q.given(); x[4] = q.box_(p.truth()[0].gear); p.step(&[x]); n += 1; if j + n + 1 >= s.len() { say += "  record ends"; break; } let w = s[j + n]; let y = p.truth()[0]; let (g, r) = (w.nose.to_degrees(), y.nose.to_degrees()); if g.abs() > most.0.abs() { most.0 = g; } if r.abs() > most.1.abs() { most.1 = r; }
+            if w.row >= next { say += &format!("  {:.0}:{:.0}/{:.0}", w.row, g, r); next += 30.0; } if p.ended()[0] != Ended::No { say += &format!("  PRACTICE {} at row {:.0}, {:.0} km/h, nose {:.0}", p.ended()[0].words(), y.row, y.speed * 3.6, r); break; } if w.row > to || w.phase != 1.0 || n > 400 { break; } }
+        println!("{say} | farthest {:.0}/{:.0}", most.0, most.1); } }

@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-31 12:3x, D, D1002 tables by grip done)
+# A's carry (written 2026-12-31 13:0x, D, D1002 nose: HOLD, asked the chair)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; D989 memory: `git show d30e70210:`; D990 paint: `git show 357f57f62:`.
 
@@ -16,10 +16,10 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D1002 nose, HOLD:** `…/p-d1002-nose-A_2026-12-31.md`; `Z:/consonance/a-d1002/nose` (`HOW.txt` in the evidence). The practice car does not spin at 3089. Next: nose and turning together, on Echo's Sakura and Centrifuge drives of today; always drive the coach on Centrifuge first.
 - **D1002 tables by grip, 12-31:** `Z:/consonance/a-d1002/tables` (README.txt there; `round_g*.txt` the good lists). Stops go by grip too. Open: Centrifuge falls at row 30200 under 0.85, 800-900 at 0.9 and 0.95; not the speed alone. `Place::swing` in: `a-d1002` d8402db. Thunderhead at 0.82 (`roads_all_th082.txt`): coach 12 whole of 12 for 6, but 142 s for 126.
 - **D1002 mend, ASSETTO, 12-31, handed on:** `…/p-d1002-mend-A_2026-12-31.md`, t180-ai-driver `a-d1002` 8bb4ef6, records `a-d988-rec` branch `a-d1002-rec`. The practice car's push on the brake mended; its nose still comes home too easily there. `Z:/consonance/a-d1002/judge`: `s.sh` Echo's table over my car, `show.py` tables side by side; lists `roads_tyres.txt`. **Judge every change of that car twice:** the record and the coach on Centrifuge, Sakura, Thunderhead (`ask.exe`). The slow nose failed the second twice.
-- **D1002 roads:** `…/p-d1002-roads-A_2026-12-31.md`. A "check it" piece runs no tests: the gate refuses them.
-- **L420, 12-31:** `…/p-l420-roads-A_2026-12-31.md`, `…/p-l420-wheels-A_2026-12-31.md` (the body on four wheels, a setting, off; next there: the belly, the road's raw bumps).
+- **L420, 12-31:** `…/p-l420-roads-A_2026-12-31.md`, `…/p-l420-wheels-A_2026-12-31.md`.
 - **A car's name may not have `_d1` in it** (his cars' guard): `a_d999k_…`.
 - **What we smooth away is still in the road:** `ride.js` reads the raw height. The record's `lk` columns are touch flags; loads in newtons are in the car's own log (`custom_shaders_patch.log`).
 - **`--can` must be named `t180_car.txt`.**
