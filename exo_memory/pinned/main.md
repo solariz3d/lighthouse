@@ -29,14 +29,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-30 07:30: L417 landed and filed, L is off, the desktop goes on
-- **ASSETTO, his GO (12-30 05:39): our driver in the REAL Mach 6, AS AN AI CAR, not the player's (his 07:12).** Read `loop/change_the_ai_slot_first_2026-12-30.md` first, then `loop/handoff_lighthouse_2026-12-30-L.md`, `loop/seams_l417_real_car_2026-12-30.md`, `handback/p-l417-landing-R_2026-12-30.md`. Four parts (hands B, feet C, speeds and air A, seam E) on the driver's branch `l417-real`; its main stays 2a1e4bb. NOT driven yet.
-- **Order on D, one change a run:** do an AI car's wheels turn (`driver/slot`, Charlie's, standing, branch `c-l417-slot` 421459e, commands in `p-l417-slot-C`; a no counts only where the control moved) · the seam for that car · a lap at 0.7 · the hands: one angle held through the arc (`loop/one_angle_held_in_an_arc_2026-12-30.md`, his) · the jump · pace.
-- The player's seat (Echo's second probe) is a bench only. For him: may a copy use his tune?
+## State, 12-30 18:50, D: D998 filed, D999 being landed
+- **ASSETTO, his GO (12-30 12:13): the real Mach 6 as OUR AI car, on any track, then quicker than he drives it; the only objective.** Read `loop/plan_real_car_day_2026-12-30.md`, then the newest `loop/collation_d99*`. Driver branch `d992-ai-car`; its main stays 2a1e4bb until he has seen a lap.
+- **Driven, his folders SAME each time (from a stand):** Thunderhead 0.82 135.9 s (three laps at 0.8: 136.8 flying; his 101.2) · Centrifuge 0.8 347.0, 358.8 without straying · Sakura 0.6 301.2 on a way from its road alone.
+- **Gate for several drivers:** Thunderhead under 101.2, three laps in one go. Then the hub map (LIB opens it).
+- **What holds the share (D999):** the hump at row 2227; the nose must stand BEFORE it (he goes in with 20 to 35 degrees, we with 3). The air's load is counted small (3.3 s).
+- **How a lap runs:** A speeds, B hands and trial, C flight, feet and ways, E reads the drives by inject (no graph), then is the one join; Harmonia lands; I start the laid drives with `Z:/consonance/e-d999/drv999.sh <drive> <drive needed first or ->`, 35 s between two, exit 9 stops all.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
-- **L417 taught:** LAP.md's old row closed and the new one in BEFORE the packets are written, or the gate refuses all. Research named with `exo_memory/research/` in full. Harmonia is pane **Q**.
+- LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Research named with `exo_memory/research/` in full. Harmonia is pane R on D, Q on L.
 - T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
-- **L415 taught:** LAP.md first: old row closed, new one open. Orders only through the Write tool (its gate). MAP.md in `allow` = rows committed in the branch, never also "in the hand-back".
 - No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The first public package of the map waits for his word.
 - **From next lap four builders (A, B, C, E); O and P rest, back only at his word. One join a lap, Harmonia's** (his 03:07).
