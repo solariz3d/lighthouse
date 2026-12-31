@@ -1,0 +1,48 @@
+from Z:\consonance\c-d1002\versions\D-end, grip own, flat out is the rest state
+a lost car costs 4333 m
+places: 8 x 16 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seed 3001000, Widths { hold: 0.04, hold_wander: 0.03, along_wander: 0.8, stick: 0.07, late: 0.004, beat: 0.06, damp: 0.15, shove: 0.12 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over, 0.3 of the tries begin with the nose 8 to 24 degrees out, in a bend into it
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second
+0.01	148.38	9.9	79.1	1.034	0.00	0.00	0.0000	1.000	0.075	0.150	92338
+0.30	149.88	0.0	80.7	0.070	0.00	0.00	0.0000	1.000	0.075	0.150	85392
+0.60	151.39	0.0	76.8	0.045	0.00	0.00	0.0000	1.000	0.075	0.150	84048
+0.91	152.89	0.0	85.2	0.070	0.00	0.00	0.0000	1.000	0.075	0.150	83258
+1.22	154.40	6.5	80.7	0.109	0.00	0.00	0.0000	1.000	0.075	0.150	82441
+1.50	155.90	3.2	81.5	0.086	0.00	0.00	0.0000	1.000	0.075	0.150	83937
+1.80	157.40	6.6	79.2	0.139	0.30	0.00	0.0102	0.161	0.075	0.150	83760
+3.39	158.91	0.0	77.4	0.056	0.29	0.00	0.0097	0.788	0.073	0.150	51942
+KEPT	D_flat-1
+4.90	160.41	3.2	80.6	0.056	0.28	0.01	0.0128	0.495	0.071	0.150	41007
+6.33	161.92	17.5	74.3	0.197	0.27	0.01	0.0069	0.978	0.070	0.147	35705
+7.76	163.42	0.0	88.7	0.032	0.26	0.02	0.0142	0.819	0.068	0.144	32361
+9.38	164.92	0.0	77.6	0.101	0.25	0.02	0.0071	0.594	0.066	0.146	29468
+10.91	166.43	3.3	78.1	0.062	0.24	0.03	0.0084	0.994	0.065	0.145	27617
+12.54	167.93	0.0	81.9	0.058	0.23	0.03	0.0167	0.320	0.064	0.145	26032
+14.19	169.44	0.0	81.0	0.104	0.22	0.04	0.0072	0.786	0.062	0.146	24774
+15.74	170.94	3.1	84.6	0.121	0.21	0.04	0.0068	0.963	0.061	0.144	23925
+KEPT	D_flat-2
+17.21	172.44	0.0	84.4	0.049	0.20	0.05	0.0132	0.770	0.059	0.142	23329
+18.26	173.21	0.0	81.8	0.098	0.20	0.05	0.0121	0.927	0.059	0.143	22694
+KEPT	D_flat-at414400
+the game is open: waiting, with nothing in memory but the roads
+the game is closed: going on
+from Z:/consonance/c-d1002/versions\D_flat-at414400, grip own, flat out is the rest state
+a lost car costs 4333 m
+places: 8 x 16 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seed 3001000, Widths { hold: 0.04, hold_wander: 0.03, along_wander: 0.8, stick: 0.07, late: 0.004, beat: 0.06, damp: 0.15, shove: 0.12 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over, 0.3 of the tries begin with the nose 8 to 24 degrees out, in a bend into it
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second
+0.03	173.24	21.1	74.0	0.120	0.20	0.05	0.0184	0.453	0.059	0.142	18454
+1.79	174.75	3.5	74.2	0.314	0.19	0.06	0.0134	0.278	0.057	0.141	14311
+3.70	176.25	6.1	85.0	0.259	0.18	0.06	0.0067	0.549	0.057	0.140	13710
+3.94	176.44	9.4	83.4	0.055	0.18	0.06	0.0102	1.264	0.057	0.139	13664
+KEPT	D_flat-at468266
+the game is open: waiting, with nothing in memory but the roads
+STOPPED before its end; the same command goes on from here
+from Z:/consonance/c-d1002/versions\D_flat-at468266, grip own, flat out is the rest state
+a lost car costs 4333 m
+places: 8 x 16 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], seed 3001000, Widths { hold: 0.04, hold_wander: 0.03, along_wander: 0.8, stick: 0.07, late: 0.004, beat: 0.06, damp: 0.15, shove: 0.12 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over, 0.3 of the tries begin with the nose 8 to 24 degrees out, in a bend into it
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second
+0.04	176.48	17.7	73.7	0.047	0.18	0.06	0.0141	0.618	0.057	0.139	14358
+1.61	177.98	16.5	79.0	0.268	0.17	0.07	0.0122	0.494	0.057	0.139	15870
+3.16	179.48	6.3	83.2	0.133	0.16	0.07	0.0053	0.716	0.057	0.141	16049
+3.19	179.52	12.6	82.9	0.097	0.16	0.07	0.0063	0.953	0.057	0.141	16051
+KEPT	D_flat-at519466
+STOPPED before its end; the same command goes on from here

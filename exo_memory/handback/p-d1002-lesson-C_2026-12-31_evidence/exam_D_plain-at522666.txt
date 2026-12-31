@@ -1,0 +1,26 @@
+D_plain-at522666: 2200 starts of 20 s, in the practice car. No word on the game.
+road                               driver    tries   lost per 100 km   where both came through
+thunderhead_raceway__no_dogbowls   coach       200     17        5.7   284 km/h, 119.0 s for a lap's length (115 tries)
+                                   D_plain-at522666    200     80       31.5   285 km/h, 118.6 s for a lap's length
+centrifuge                         coach       200     26        6.1   423 km/h, 309.1 s for a lap's length (139 tries)
+                                   D_plain-at522666    200     52       13.5   421 km/h, 310.4 s for a lap's length
+eagleton__eagleton                 coach       200     10        3.6   255 km/h, 121.8 s for a lap's length (187 tries)
+                                   D_plain-at522666    200      4        1.4   258 km/h, 120.2 s for a lap's length
+eagleton__eagleton_short           coach       200      2        0.8   230 km/h, 38.1 s for a lap's length (198 tries)
+                                   D_plain-at522666    200      0        0.0   230 km/h, 38.1 s for a lap's length
+serpents_spiral                    coach       200     10        3.6   261 km/h, 28.7 s for a lap's length (190 tries)
+                                   D_plain-at522666    200      1        0.3   260 km/h, 28.8 s for a lap's length
+t180b_laniakea                     coach       200     20        5.8   333 km/h, 142.6 s for a lap's length (167 tries)
+                                   D_plain-at522666    200     32       10.2   334 km/h, 142.5 s for a lap's length
+ohyeah2389_t180testtrack           coach       200      4        1.8   207 km/h, 140.0 s for a lap's length (183 tries)
+                                   D_plain-at522666    200     15        6.6   212 km/h, 136.4 s for a lap's length
+coast                              coach       200      7        2.4   270 km/h, 288.1 s for a lap's length (191 tries)
+                                   D_plain-at522666    200      3        1.0   271 km/h, 287.4 s for a lap's length
+ohyeah2389_nordic                  coach       200     18        4.1   417 km/h, 172.5 s for a lap's length (150 tries)
+                                   D_plain-at522666    200     44       10.7   422 km/h, 170.5 s for a lap's length
+t180b_test_track_100               coach       200      2        0.7   279 km/h, 48.8 s for a lap's length (174 tries)
+                                   D_plain-at522666    200     26        9.2   287 km/h, 47.5 s for a lap's length
+sakura_speedway (kept out)         coach       200     45       12.4   384 km/h, 204.3 s for a lap's length (126 tries)
+                                   D_plain-at522666    200     39       10.5   369 km/h, 212.8 s for a lap's length
+roads it was taught on             coach      2000    116        3.7   290 km/h (1694 tries)
+                                   D_plain-at522666   2000    257        8.6   292 km/h
