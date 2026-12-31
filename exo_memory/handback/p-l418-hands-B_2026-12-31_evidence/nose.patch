@@ -1,0 +1,36 @@
+diff --git a/driver/real/t180_hands.lua b/driver/real/t180_hands.lua
+index b2b23dc..7a68ecd 100644
+--- a/driver/real/t180_hands.lua
++++ b/driver/real/t180_hands.lua
+@@ -79,6 +79,9 @@ M.SET.HOME = 3                             -- rad/s: BRING with THROW. With 1.3
+ -- `far` is small on light wheels, so a nose that swings into such a place is past it at once. Told as quick there, the hands took its slowness for a push from outside, learned that, and threw the nose through to the other side when the weight came back
+ M.SET.FREE, M.SET.SLOW = 0.7, 0.4
+ M.SET.SOON_S = 0.2                         -- s: the least weight within this time counts for how far the nose will swing on
++M.SET.FIRMER = 1                           -- of that slowness: so much harder the stick is put there, for the nose to come as soon as elsewhere. At 0 it stayed out on light wheels after the bend was over
++M.SET.OVER, M.SET.OVER_FAR = 0.05, 0.9     -- a thrown car that comes faster than the speed asked: the nose goes farther out, at so great a share over it to OVER_FAR of `far` in HELD at the least weight in SOON_S:
++M.SET.OVER_IN = 1.5                        -- it slows the car and holds more across. Less so the farther the car is inside its line, none at so many m. Not near light wheels (FIRM): there more cars were lost by it
+ local G = 9.81
+ local abs, sqrt, sin, cos, exp, floor, min, max, atan2 = math.abs, math.sqrt, math.sin, math.cos, math.exp, math.floor, math.min, math.max, math.atan2
+ local function clamp(x, a, b) if x < a then return a elseif x > b then return b end return x end
+@@ -297,6 +300,11 @@ function M.new(data)
+       if self.caught and (side == 0 or l or self.caught <= 0 or back > S.BACK) then self.caught, self.rest = nil, S.CATCH_S end
+       if not self.caught and side ~= 0 and not l and self.rest <= 0 and wide > S.CATCH_M and back < S.BACK / 2 and is + S.DOWN * v + S.MORE * v * v > S.FIRM and self:firm(s.row, v, side) then self.caught = S.CATCH_S end
+       if self.caught then self.caught = self.caught - dt; want = side * max(side * want, min(most, max(side * slide, side * want) + S.CATCH)) end end
++    if T and S.OVER_FAR > 0 and w.speed and s.v > 15 and self:firm(s.row, v, T.side) then local over = clamp((v / max(w.speed(s.row) or v, 1) - 1) / S.OVER, 0, 1) * clamp(1 - T.side * off / S.OVER_IN, 0, 1)
++      if over > 0 then local low = is + S.DOWN * v + S.MORE * v * v
++        for j = 0, floor(v * S.SOON_S), 2 do local p = R.w(k + j); low = min(low, v * v * R.sag[p] + G * R.u[p].y + S.DOWN * v + S.MORE * v * v) end
++        local bears = min(S.MOST_SLIDE, S.OVER_FAR * (S.HELD.first + S.HELD.each * max(low, 1) / G) / 57.2958)
++        want = T.side * max(T.side * want, T.side * want + (bears - T.side * want) * over) end end
+     -- 3. the turning that brings the slide there: the path's own, and the rest of the way
+     local now = (M.push(PUSH, slide, held(press(k)), v) + self.more - G * cross(u, going).y) / v
+     local most = S.THROW and S.HOME or S.BRING
+@@ -312,7 +320,8 @@ function M.new(data)
+     local keen, home = answer(S.ANSWER, v)
+     local tell = -keen * self.stick - home * slide; self.told = self.told and self.told + (tell - self.told) * dt / (late + dt) or s.yaw
+     self.swing = clamp(self.swing + (s.yaw - self.told - self.swing) * dt / (S.FEEL_S * (late / S.SETTLE)), -S.FEEL_MAX, S.FEEL_MAX)
+-    local ask = self.bite * clamp(-(w.turn + home * slide - self.swing) / keen, -1, 1)
++    local turn_ = w.turn + (w.turn - s.yaw) * S.FIRMER * (late / S.SETTLE - 1)
++    local ask = self.bite * clamp(-(turn_ + home * slide - self.swing) / keen, -1, 1)
+     self.stick = clamp(ask, self.stick - S.STICK_RATE * dt, self.stick + S.STICK_RATE * dt)
+     self.off, self.head, self.slide, self.slideWant = off, head, slide, want
+     o.stick = self.stick

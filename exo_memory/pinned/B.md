@@ -1,4 +1,4 @@
-# B's carry (2026-12-30, on D). Under 4,000 bytes, the start hook cuts the rest. Older: `git show 9b2fcb088:exo_memory/pinned/B.md`
+# B's carry (2026-12-31, on L). Under 4,000 bytes, the start hook cuts the rest. Older: `git show 9b2fcb088:exo_memory/pinned/B.md`
 
 **How to work here (standing).**
 - Newest carry is on my record branch, not on main: `git log --all -3 -- exo_memory/pinned/B.md`.
@@ -14,11 +14,13 @@
 - To turn: `LARGE` in `store.rs`, `BOUNDS` and `dark` in `world/lost.js`. Never `--in-process-gpu` with Graphite: it loses the card at the first change of size.
 - `p-d990-quick-B`: shaders are built again (12 MB held). Inside with Graphite off keeps none on disk: find why.
 
+**L418 (ASSETTO): `handback/p-l418-hands-B_2026-12-31.md`.** `b-l418` af740f3: throw, mend, start. OPEN there: NOSE (`_evidence/nose.patch`), drive 5's two questions (`replay.js`), drive 0's bend. Trials: `bend.js`, `join.js`.
+
 **D1001 turn-in (ASSETTO): `handback/p-d1001-turnin-B_2026-12-30.md`.** t180-ai-driver `b-d1001-turnin` 80b41fd, not driven yet. The line sets the turn-in, not the hands. To turn: `LEAD_S`, `LEAD_LIFT_S`, `NEAR_S`. Trials: `Z:/consonance/b-d1001/queue.js`, 4 s a lap; the gate allows two sweeps.
 
-**D1000 slide (ASSETTO): `handback/p-d1000-slide-B_2026-12-30.md`**. t180-ai-driver `b-d1000-slide` 377115f. Not driven yet. `hands_lifts.js` marks each table, or the rule sleeps. To turn: `TAKE_S` 0.2, `DOWN_S` 0.15; `MOST_S` in the marker. Next: 0.85; 1 m lost at rows 5750, 8400. Trial blind at the roof 4340. Before it: `p-d999-hump-B`, `FULL` 60.
+**D1000 slide (ASSETTO): `handback/p-d1000-slide-B_2026-12-30.md`**. t180-ai-driver `b-d1000-slide` 377115f. Not driven yet. `hands_lifts.js` marks each table, or the rule sleeps. To turn: `TAKE_S` 0.2, `DOWN_S` 0.15; `MOST_S` in the marker. Next: 0.85; 1 m lost at rows 5750, 8400. Trial blind at the roof 4340.
 
-**L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** t180-ai-driver `b-l416-way` 6882fdc (before it: `b-l416-choose` b49081f, `p-l416-choose-B`). To turn: `SET` in `t180_choose.lua`: `HOPE`, `SHED`, `OPEN`, `SHAPE`. Tune with `duel.js --level`, 24 starts, then `--first 100`, the old version beside it.
+**L416 way (ASSETTO): `handback/p-l416-way-B_2026-12-30.md`.** `b-l416-way` 6882fdc. To turn: `SET` in `t180_choose.lua`.
 
 **L414 stored (HUB, ASSETTO): see `handback/p-l414-stored-B_2026-12-29.md`.**
 - To turn: Matte's maps in `src/paint/skin/sections.js` `mapsFor`; the model in `stickers.js`; how several read as one flat design in `app/home/paint/laid.js` `flatOf`. Open: this file in the game; a save through the real program.

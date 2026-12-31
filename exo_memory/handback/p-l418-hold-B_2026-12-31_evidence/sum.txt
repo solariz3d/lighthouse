@@ -1,0 +1,42 @@
+load: across at 10, 25, 35 (times 10) | along at 10,25,35 | with override along | engine across 10,35; at 300 / 400
+2 300 2.8 4.5 4.1 x 1.59 1.46 | 0.98 0.56 0.43 | 1.92 1.46 1.27 | 0.111 0.38 net 0.16 | top at 25 | wheels 30
+2 400 3.3 5.5 5.2 x 1.69 1.59 | 0.67 0.17 -0.01 | 1.61 1.06 0.82 | 0.097 0.331 net 0.24 | top at 30 | wheels 29.5
+4 300 3.5 6.0 5.8 x 1.73 1.67 | 0.94 0.37 0.11 | 1.88 1.26 0.94 | 0.111 0.38 net 0.22 | top at 30 | wheels 28.5
+4 400 3.8 6.8 6.9 x 1.78 1.82 | 0.64 0.01 -0.34 | 1.58 0.90 0.48 | 0.097 0.331 net 0.26 | top at 30 | wheels 27.9
+6 300 4.0 7.2 7.6 x 1.81 1.91 | 0.92 0.22 -0.22 | 1.86 1.11 0.61 | 0.111 0.38 net 0.25 | top at 30 | wheels 27
+6 400 4.2 7.8 8.5 x 1.85 2.01 | 0.62 -0.13 -0.63 | 1.56 0.76 0.20 | 0.097 0.331 net 0.25 | top at 35 | wheels 26.8
+9 300 4.5 8.6 9.7 x 1.91 2.15 | 0.89 0.03 -0.61 | 1.83 0.92 0.23 | 0.111 0.381 net 0.25 | top at 35 | wheels 25.6
+9 400 4.7 9.1 10.5 x 1.93 2.22 | 0.60 -0.30 -0.99 | 1.53 0.59 -0.16 | 0.097 0.331 net 0.28 | top at 40 | wheels 25.6
+11 300 4.8 9.4 10.9 x 1.95 2.27 | 0.87 -0.07 -0.83 | 1.81 0.82 0.00 | 0.111 0.381 net 0.31 | top at 40 | wheels 25
+11 400 5.0 9.9 11.6 x 1.98 2.32 | 0.58 -0.40 -1.19 | 1.52 0.49 -0.37 | 0.097 0.331 net 0.29 | top at 40 | wheels 25.3
+widest wheel 36.4 stick most 0.844 held worst 99 unsettled 0.69
+5 stays with the stick still in 76 of 77
+10 stays with the stick still in 72 of 77
+15 stays with the stick still in 27 of 77
+20 stays with the stick still in 0 of 77
+25 stays with the stick still in 0 of 77
+30 stays with the stick still in 0 of 77
+35 stays with the stick still in 0 of 77
+40 stays with the stick still in 0 of 77
+cells with data: his 373 ours 245 none 195 of 616
+his 5-10 106 cells, sum / car: middle 1.00 8 in 10 0.86 1.19 | along sum less car -0.14 | loads 1 11
+his 15-20 114 cells, sum / car: middle 1.00 8 in 10 0.91 1.15 | along sum less car -0.14 | loads 1 11
+his 25-30 85 cells, sum / car: middle 1.04 8 in 10 0.92 1.19 | along sum less car -0.15 | loads 1 11
+his 35-40 68 cells, sum / car: middle 1.03 8 in 10 0.85 1.15 | along sum less car -0.20 | loads 1 11
+our 5-10 138 cells, sum / car: middle 0.90 8 in 10 0.71 1.11 | along sum less car -0.29 | loads 1 11
+our 15-20 101 cells, sum / car: middle 0.90 8 in 10 0.84 1.01 | along sum less car -0.08 | loads 1 11
+our 25-30 6 cells, sum / car: middle 0.94 8 in 10 0.90 0.96 | along sum less car 0.08 | loads 8 10
+formula {
+  e: 0.05176860128193186,
+  a: 12,
+  b: 3.2000000000000006,
+  n: 2.4,
+  t: 1.0798761859828019,
+  p: 0.9432800285974091
+}
+angle from it, out by: middle 0.1 8 in 10 -0.7 1.5
+more angle costs speed in 539 of 539 steps
+his own angle from his own need 5-12 : out middle 0.3 half within 1.6
+his own angle from his own need 12-20 : out middle 0.6 half within 2.3
+his own angle from his own need 20-30 : out middle -0.6 half within 4.5
+his own angle from his own need 30-41 : out middle -8.4 half within 9.4
