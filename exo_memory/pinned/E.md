@@ -1,10 +1,13 @@
-# E's carry (D999 whole handed on, 2026-12-30)
-- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d999/whole/drives/<1-thunderhead|2-thunderhead-084|3-three-laps|4-centrifuge-clear>/go.sh`. Look in each `work/` first whether one was started. 2 and 3 only if 1 went round; 3 does not wait for 2. Driver `e-d999-whole` 008a256.
-- **Read then:** 1 beside `Z:/consonance/e-d998/whole/drives/2-thunderhead-082/runs/E-72-...` (same table: only hands and flight differ), 4 beside `.../3-centrifuge-way/runs/E-73-...`. Tools in the p-d998-drives-E evidence: `sum.cjs` (asked against had), `close.cjs`, `blocks.cjs`, `beat.cjs`; `hops.cjs` in Z:/consonance/e-d998.
-- **Look first:** Thunderhead 2140 to 2320, the roof 4344 to 4388 (push still + there = wide), the jump's word at 5322 (nose, m/s into the road, never under 5 m past); 0.84 also 8650 to 8750. Centrifuge 1470, 11700, 29808.
-- **D998's drives:** 139.600, 135.856, 358.764, Sakura 301.213. The game came 3.2 s over the table on Thunderhead, 12.4 on Centrifuge's way.
-- **Next for the pace:** Alpha's air load counted right (0.82 is 2.4 s quicker by it), not committed.
-- **Laying:** track_car.js with --line makes no pit file: copy it by track from the last lap's `line/`. The hands' trials are 2.5 min for 18, the copies 2 min; delete `restore_try` after (20 GB).
+# E's carry (D1000 whole handed on, 2026-12-30)
+- **Four drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d1000/whole/drives/<1-thunderhead|2-thunderhead-air|3-three-laps|4-sakura-062>/go.sh`. Look in each `work/` first whether one was started. 3 is the car of 1 and waits for it; 2 and 4 wait for none. Driver `e-d1000-whole` 756ca21.
+- **Read then:** 1 beside `Z:/consonance/e-d999/whole/drives/2-thunderhead-084/runs/E-76-...` (same table: only hands and the hop differ), 4 beside `Z:/consonance/e-d998/whole/drives/4-sakura/runs/E-74-...`. First `cache.cjs` on every run at once (20 s), then `passes.cjs`, `phase.cjs` and `spells_touches_edges.cjs`: seconds each. All in the p-d999-drives-E evidence.
+- **Look first:** did `landing` stay away at 2050 and 2238 (`phase.cjs`); metres off at 2107 and 2307 (1.4 m from the edge last time); the roof at row 4388, speed across; 5700 to 5850, where the new hands cost 1 m; for 2, the later brakes into 2000. Sakura: rows 2020 to 2230, 7282, the longer hold at 17967.
+- **D999's drives:** 135.892, 132.208, 136.017 / 133.188 / 133.198, Centrifuge 352.766.
+- **A rough road is seed AND number of parts:** the roughness begins anew in every part. Three roads rank nothing: 4 of 4 in one cut was 1 of 4 in another. Eight roads or more, the same for each car, and the car that went round in the game among them.
+- **All 11 roads:** the car of 132.208 s held 6, drive 1 6, drive 2 4. Drive 2 goes wrong at the hump.
+- **0.84 is the most on Alpha's new table:** 0.85 goes over an edge at 2303 on the road as it is. Sakura 0.68 leaves at 2230, 0.64 on one road of four. Centrifuge 0.84 held 3 of 3 and is built (`c84`), not laid.
+- **Free and not laid:** straights at full where under 0.35 of the tyres is asked, 1.8 s (Alpha, `v_straight.csv`).
+- **Laying:** three laps need `--set laps=3` at the build. `track_car.js` marks the lifts itself now. Delete `restore_try` after the copies.
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
