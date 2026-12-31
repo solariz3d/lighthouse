@@ -1,13 +1,13 @@
-# E's carry (D1001 whole handed on, 2026-12-30)
-- **Two drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d1001/whole/drives/<1-thunderhead-straight|2-thunderhead-turnin>/go.sh`. Look in each `work/` first whether one was started. **2 only if 1 stayed 1.0 m or more from the right edge at rows 4530 to 4660.**
-- **Read then:** 1 beside `Z:/consonance/e-d1000/whole/drives/2-thunderhead-air/runs/E-80-...` (129.527 s; only the straights differ), 2 beside 1 (only the hands differ). First `cache.cjs` (p-d999-drives-E evidence), then `turnin.cjs`, `carried.cjs`, `beside.cjs` (p-d1000-drives-E evidence): seconds each.
-- **Look first:** did it reach the 460 to 515 km/h the table asks at 9162 to 9581 and 7827 to 8069, and the brakes after them; the right edge at 4629 (1.1 m last time, the new hands lie 0.5 m farther right there in the trial); row 2150 (2.6 m).
-- **D1000's drives:** 131.938, 129.527, 132.016 / 129.147 / 129.135, Sakura 278.413.
-- **Past the roof is the next thing to mend:** the car comes back to its line with 6 to 8 m/s across and the next bend goes the other way. The way back looks at where the car is, not at the side of the next bend. Hump and hollows are the same kind.
-- **The turn-in is the line's, not the hands':** the line's own bend takes 0.42 to 0.49 s to come in. A quicker one is the way maker's work.
-- **hands_lap.js takes the hands from the checkout it stands in, not from the car.** Run each car from the checkout it was built from (`W=... bash one.sh`). I ran the first car with the new hands and saw it only because two figures were equal to the digit.
-- **A car's name takes `<letter>_d<two or three digits>_`,** no four. **`tar.exe` in Git Bash writes a plain tar under a .zip name:** /c/Windows/System32/tar.exe.
-- **Not driven and free:** Centrifuge 0.82 and Sakura 0.62 with `--straights` (Alpha: 14.8 and 22.8 s by the table; Sakura asks 521 km/h).
+# E's carry (D1001's four drives read, 2026-12-30)
+- **All four round:** Thunderhead 0.84 straights let go 128.160 s, with the shorter lead 128.273; Centrifuge 0.82 326.125; Sakura 0.62 258.481. No drive is waiting. The hands of 21a7e83 are the ones to build on.
+- **First next: the bend's END.** The line lets go in 0.03 to 0.13 s, the slide needs 0.21 to 0.23; over 300 km/h the car then swings 1.3 to 4.8 m to the inside. Past the roof (row 4306) begins so. Look farther ahead out of a bend than into it, or ease the line. One LEAD_S for both ends cannot be right.
+- **Tool for it:** `exits.cjs` (p-d1001-drives-E evidence), on caches made by `cache.cjs` (p-d999-drives-E evidence); caches of seven laps in `Z:/consonance/e-d1001/read/d*.json`.
+- **To his 101.2 s:** 24.2 s; 16.7 the share, 6.4 the table at 1, 1.0 ours under its ask (`his.cjs`).
+- **The car brakes as asked:** 20 m/s2 on 0.6 of the pedal from 500 km/h on a flat road.
+- **Sakura's jump:** the same to 0.04 s past the lip, then the nose parts by 7 degrees. It is known at the lip; nothing uses it.
+- **Laying a car built with --line:** copy the pit line into its `line/` first (Centrifuge from e-d999/whole/c80, Sakura from e-d1000/whole/s62), or `real_order.js` stops.
+- **A run ended at t 0.000 with "contact with car 0" and no `latched`:** an unfilled frame, lay it again. acs.exe's exit code 3221225477 is on every good run too.
+- **Packs:** 1 to 3 for the laptop; `stage3.cjs` lays one out with recordings. Never film or log.txt (account number).
 
 # E's carry (L417 seam handed on, 2026-12-30)
 - **Our driver sits in his real Mach 6:** `driver/real/` on t180-ai-driver `e-l417-real`; five places of the author's script, all else his, `on=0` is his car. `build.js` makes the car from the installed one.
