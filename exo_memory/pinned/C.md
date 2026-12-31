@@ -9,7 +9,7 @@
 - Write as few pieces as the packet names; tests are run by Harmonia, but a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**Newest: L418 `feet`** (`p-l418-feet-C_2026-12-31`), a651a21 in `C:/consonance-scratch/c-l418`: `--set THROW=1`; flat until one late brake, the brake before the throw. Not driven yet. Try it: `bench.sh`, and car copies under `cars/` with `real_lap.js --to 2600`, in `c-l418-out`. Echo joins; mend what the drives show.
+**Newest: L418 `feet`** (`p-l418-feet-C_2026-12-31`), a651a21 in `C:/consonance-scratch/c-l418`: `--set THROW=1`; flat until one late brake, the brake before the throw. Not driven yet. Try it: `bench.sh`, and a copy of built `t84q`, parts swapped, by `real_lap.js --to 2600`; `c-l418-out`. Echo joins; mend what the drives show.
 
 **L418 `his`** (`p-l418-his-C_2026-12-31`): his foot and throw as two rules. `limit.cjs` there: the limit for any line.
 
