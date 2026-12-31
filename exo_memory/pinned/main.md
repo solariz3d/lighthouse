@@ -29,11 +29,11 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-31 07:20, L: L420's night ends, D goes on
+## State, 12-31 12:5x, D
 - **lighthouse main is PUSHED FROM NEITHER MACHINE** until the librarian says: private lines wait in it. Bundle: private page `l-to-d-private-2026-12-31c`.
 - **ASSETTO, his 04:34: ONE network with a memory drives the real Mach 6, any track, better by practising.** Plan: `loop/map_l420_one_brain_the_plan_2026-12-31.md`, `exo_memory/research/t180_one_brain_2026-12-31/9.md`. Code: private driver repo, branch `one-brain`; tag real-driver-1; `main` 2a1e4bb and `d992-ai-car` bfb1493 do not move.
-- **It drives in the game.** Nine drives, one over Thunderhead's jump (T3-end, 59 % round). No whole lap yet; the mark: under 128.571, 206.130, 298.434 s. Before ordering read `handback/p-l420-` drive-E, practice-C, roads-A, grid-B, landing-R.
-- **D's list, in order:** (1) each road's true friction felt in practice (roads.rs:21 feeds 1.0; Thunderhead is 0.82), `taught_grip` in the weights; (2) a lesson anew over all roads, Sakura kept out; (3) practice for pay with starts already sliding, for copying cannot teach the catch: the coach loses those too; (4) curbs cut off square are counted as road (`loop/update_l420_thrown_by_the_track_2026-12-31.md`); (5) a floor that strikes the road. First there: Rust and a 64-bit `lua51.dll`.
+- **D1002 is open on D: HIS GO 12:37, work until 22:30 while he sleeps.** Map: `loop/map_the_driver_until_2230_2026-12-31.md`; graph_D1002.json, 13 nodes, extended 12:5x. Done: again, drive2, shift. Then: nose A -> mended C -> drive3 E; shiftdrive E -> tracks E; dials B + mended -> quick C -> quickdrive E; nose -> levels A (older driver, the fallback) -> leveldrive E. Harmonia lands once, when all are in. New nodes only by `extend`, never an edge out of a node already handed on.
+- The spin is at row 3089, 355 km/h: the practice car forgives there. Last drive over and game closed by 22:15. No word that it is near him (101.2) without a clock in the game. At a wake: each owing pane's last row; C hands on by 19:30.
 - Two drives of the same files differ: one proves little.
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Harmonia is pane R on D, Q on L.
