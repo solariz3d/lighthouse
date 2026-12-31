@@ -1,0 +1,3 @@
+#!/bin/bash
+# sides.sh <name> .. : N_plain-1 at the wheel from where the real car was, rows 3000, 3040, 3070 of its spin drive: nose in the game and in practice after 0.25 .. 2 s
+cd /z/consonance/b-d1002/spin; one(){ n=$1; nice -n 15 target/release/examples/sides.exe trial/th_$n.txt C:/consonance-scratch/c-l420/driver/brain/page/page.txt Z:/consonance/c-d1002/versions2/N_plain-1 0 Z:/consonance/e-d1002/drives/e_d902_np1.tsv 3000 3040 3070 2>&1 | awk -v n=$n '/from row/{if(l)print n,l;l=$3" game/practice nose:"}/\|/&&!/from/{split($0,a,"|");split(a[2],g," ");split(a[3],p," ");l=l" "g[3]"/"p[3]}END{print n,l}'; }; export -f one; printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'one {}'

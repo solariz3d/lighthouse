@@ -1,0 +1,6 @@
+#!/bin/bash
+# lost.sh <name> .. : 64 drawn cars from the real car's states. first the spin of row 3089, then places the game brought it through on three tracks (none of them within 4 s of a loss)
+cd /z/consonance/b-d1002/spin; one(){ n=$1; F=Z:/consonance/b-d1002/spin/files/$n; [ $n = b30 ] && F=Z:/consonance/b-d1002/carfile/files/b30; sed "s#Z:/consonance/b-d1002/carfile/files/b30#$F#" ../carfile/roads_all_b30.txt > trial/all_$n.txt; X="target/release/examples/lost.exe trial/all_$n.txt C:/consonance-scratch/c-l420/driver/brain/page/page.txt Z:/consonance/c-d1002/versions2/N_plain-1"; E=Z:/consonance/e-d1002/drives/e_d902_
+ no(){ grep -v "^figures" trial/all_$n.txt | grep -n "^$1" | head -1 | cut -d: -f1 | awk '{print $1-1}'; }
+ { nice -n 15 $X $(no thunder) ${E}np1.tsv 3 3000 3040 3070 2>&1 | grep ^row | sed "s/^/$n SPIN /"; nice -n 15 $X $(no thunder) ${E}np1.tsv 2.5 700 1100 1500 1900 2300 2600 2>&1 | grep -E "^row|rror|panic" | sed "s/^/$n th /"; nice -n 15 $X $(no saku) ${E}np1sakura.tsv 2.5 700 1300 1900 2500 3100 2>&1 | grep -E "^row|rror|panic" | sed "s/^/$n sak /"; nice -n 15 $X $(no centri) ${E}np1centri.tsv 2 300 600 900 1150 2>&1 | grep -E "^row|rror|panic" | sed "s/^/$n cen /"; } > log/$n.lost; }; export -f one
+printf '%s\n' "$@" | xargs -P 2 -I{} bash -c 'one {}'; for n in "$@"; do cat log/$n.lost; done

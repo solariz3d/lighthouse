@@ -1,0 +1,21 @@
+g_brk cen: coach:67: a car is 60 m from the line of its track: is it the right built car?;
+g_brk th:  lost 0.0 times a lap, whole 4 of 4, about 140.9 s;
+q_4 cen: coach:67: a car is 62 m from the line of its track: is it the right built car?;
+q_4 th:  lost 1.0 times a lap, whole 0 of 4; near row 4600: 4, over the edge, 337 km/h, -12.3 m to the left, nose 39;
+y_d2 cen: centrifuge lost 1.0 times a lap, whole 0 of 4; near row 14800: 4, over the edge, 255 km/h, -13.2 m to the left, nose -57;
+y_d2 th:  lost 0.0 times a lap, whole 4 of 4, about 140.9 s;
+y_d4 cen: centrifuge lost 0.0 times a lap, whole 4 of 4, about 300.6 s;
+y_d4 th:  lost 0.0 times a lap, whole 4 of 4, about 140.9 s;
+y_k10d3 cen: centrifuge lost 0.0 times a lap, whole 4 of 4, about 299.9 s;
+y_k10d3 th:  lost 0.0 times a lap, whole 4 of 4, about 140.8 s;
+
+more damping, against the drives:
+damp 0           0.24 s 0.798, 0.5 s 1.381, 1 s 1.916 | nose past 25: 1.37 2.78 4.28 | rows 1.268 | np1 at 3138 -59 -57 -48 (game -62)
+damp -1          0.24 s 0.816, 0.5 s 1.369, 1 s 1.930 | nose past 25: 1.50 2.98 4.86 | rows 1.348 | np1 at 3138 -43 -42 -40 (game -62)
+damp -2          0.24 s 0.898, 0.5 s 1.529, 1 s 2.152 | nose past 25: 1.84 3.75 5.93 | rows 1.495 | np1 at 3138 -36 -35 -35 (game -62)
+damp -3          0.24 s 1.006, 0.5 s 1.734, 1 s 2.413 | nose past 25: 2.24 4.53 6.80 | rows 1.685 | np1 at 3138 -30 -29 -31 (game -62)
+damp -4          0.24 s 1.122, 0.5 s 1.943, 1 s 2.685 | nose past 25: 2.64 5.22 7.53 | rows 1.904 | np1 at 3138 -24 -22 -27 (game -62)
+damp, way -2     0.24 s 1.203, 0.5 s 2.319, 1 s 3.386 | nose past 25: 2.25 5.03 7.32 | rows 1.728 | np1 at 3138 -31 -30 -31 (game -62)
+damp, way -3     0.24 s 1.525, 0.5 s 2.939, 1 s 4.208 | nose past 25: 2.90 6.21 8.46 | rows 2.146 | np1 at 3138 -21 -18 -24 (game -62)
+push 5 damp -2   0.24 s 1.160, 0.5 s 2.089, 1 s 2.879 | nose past 25: 2.09 4.24 6.60 | rows 1.752 | np1 at 3138 -36 -35 -34 (game -62)
+push 10 damp -3  0.24 s 1.700, 0.5 s 3.168, 1 s 4.350 | nose past 25: 3.18 6.54 9.59 | rows 2.414 | np1 at 3138 -30 -30 -28 (game -62)

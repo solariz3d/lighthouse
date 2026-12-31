@@ -1,0 +1,167 @@
+diff -ruN a/driver/brain/place/src/axles.rs b/driver/brain/place/src/axles.rs
+--- a/driver/brain/place/src/axles.rs	1969-12-31 18:00:00.000000000 -0600
++++ b/driver/brain/place/src/axles.rs	2026-12-31 14:27:00.349127600 -0600
+@@ -0,0 +1,34 @@
++//! The body's turning as a thing with a weight of its own. Two axles push it round, and each can break away: past its best slip a tyre holds less, and on light wheels
++//! there is little to stop a turning once begun. Tables on the car file's own grid set the sum right. Learnt from drives; a car file without these rows turns by its stick alone.
++use crate::road::numbers;
++/// slips at which the curve of an axle is known, rad; at 0 it is 0
++const SLIPS: [f32; 9] = [0.0, 0.03, 0.06, 0.1, 0.15, 0.22, 0.32, 0.5, 0.9];
++/// rad: 40 degrees, where a wheel's steering ends. The slip is nose and steering together, so past it the slip grows with the nose
++const STOP: f32 = 0.70;
++/// What the axles are told of this moment. load: g on all four wheels; foot: gas, brake, burner, 0..1; way: how fast the way itself turns, rad/s
++#[derive(Clone, Copy, Debug)] pub struct Now { pub nose: f32, pub yaw: f32, pub way: f32, pub v: f32, pub load: f32, pub stick: f32, pub gas: f32, pub brake: f32, pub burner: f32, pub friction: f32 }
++#[derive(Clone, Debug)] pub struct Axles {
++    /// slip of an axle: nose, stick, yaw / v, nose^3, how fast the nose turns: the wheels are steered by all of these
++    front: [f32; 5], rear: [f32; 5], pushes: [[f32; 9]; 2],
++    /// the override's own turning by nose, stick, double nose x speed; the air's by nose, nose^3; the yaw's by itself, x speed, x load / speed
++    burner: [f32; 3], air: [f32; 2], own: [f32; 3],
++    /// what brake (front, rear), override and gas (rear) take from an axle; powers of friction and load; the friction it was learnt on
++    takes: [f32; 4], friction: f32, load: f32, on: f32,
++}
++impl Axles {
++    pub fn read(text: &str) -> Result<Axles, String> {
++        let p = numbers(text)?; if p.len() != 41 { return Err(format!("the car's axles have {} numbers, not 41", p.len())); } if !(p[40] > 0.0) { return Err("the axles do not say on what friction they were learnt".into()); }
++        let curve = |a: usize| { let mut c = [0.0; 9]; c[1..].copy_from_slice(&p[a..a + 8]); c };
++        Ok(Axles { front: [p[0], p[1], p[2], p[3], p[38]], rear: [p[4], p[5], p[6], p[7], p[39]], pushes: [curve(8), curve(16)], burner: [p[24], p[25], p[26]], air: [p[27], p[28]], own: [p[29], p[30], p[31]], takes: [p[32], p[33], p[34], p[35]], friction: p[36], load: p[37], on: p[40] })
++    }
++    #[inline] fn curve(c: &[f32; 9], x: f32) -> f32 { let a = x.abs().min(SLIPS[8] - 1e-6); let mut i = 0; while a >= SLIPS[i + 1] { i += 1; } let f = (a - SLIPS[i]) / (SLIPS[i + 1] - SLIPS[i]); x.signum() * (c[i] * (1.0 - f) + c[i + 1] * f) }
++    #[inline] pub fn by_friction(&self, mu: f32) -> f32 { (mu / self.on).powf(self.friction) }
++    /// rad/s2, + to the left. table: still, keen, damp, way of the car file at this nose, press, speed and foot
++    #[inline] pub fn turns(&self, n: &Now, table: [f32; 4]) -> f32 {
++        let s = n.nose.clamp(-1.3, 1.3); let slip = |a: &[f32; 5]| a[0] * s + a[1] * n.stick + a[2] * n.yaw / n.v + a[3] * s * s * s + a[4] * (n.yaw - n.way); let slip = |a: &[f32; 5]| { let x = slip(a); if (s - x).abs() > STOP { s - (s - x).signum() * STOP } else { x } }; let (g, b, o) = (n.gas, n.brake, n.burner * (1.0 - n.brake)); let k = self.by_friction(n.friction);
++        let front = Axles::curve(&self.pushes[0], slip(&self.front)) * (1.0 - self.takes[0] * b); let rear = Axles::curve(&self.pushes[1], slip(&self.rear)) * (1.0 - self.takes[1] * b - self.takes[2] * o - self.takes[3] * g * (1.0 - n.burner) * (1.0 - b));
++        let base = n.load.max(0.02).powf(self.load) * k * 0.5 * (front + rear) + o * (self.burner[0] * s + self.burner[1] * n.stick + self.burner[2] * (2.0 * s).sin() * n.v / 100.0) + n.v * n.v * 1e-4 * (self.air[0] * s + self.air[1] * s * s * s) + n.yaw * (self.own[0] + self.own[1] * n.v / 100.0 + self.own[2] * n.load * 10.0 / n.v);
++        let side = if n.nose < 0.0 { -1.0 } else { 1.0 }; (base + k * (side * table[0] * (n.nose.abs() / 0.05).min(1.0) + table[1] * n.stick + table[2] * (n.yaw - n.way) + table[3] * n.way)).clamp(-60.0, 60.0)
++    }
++}
++
+diff -ruN a/driver/brain/place/src/car.rs b/driver/brain/place/src/car.rs
+--- a/driver/brain/place/src/car.rs	2026-12-31 13:28:18.000000000 -0600
++++ b/driver/brain/place/src/car.rs	2026-12-31 14:27:00.304562300 -0600
+@@ -1,5 +1,6 @@
+ //! The car learnt from drives: what it holds across, how it goes on, and what the stick does, by foot, nose, press and speed. The same sums as the
+ //! driver's own reader of that file; a test holds the two together step by step.
++use crate::axles::Axles;
+ use crate::road::{num, numbers, parse, At, Row};
+ pub const G: f32 = 9.81;
+ const KEYS: [&str; 6] = ["across", "along", "out", "home", "keep", "sure"];
+@@ -8,17 +9,20 @@
+ #[derive(Clone, Copy)] struct Axis { from: f32, step: f32, n: usize }
+ impl Axis { #[inline] fn at(&self, x: f32) -> (usize, f32) { let q = ((x - self.from) / self.step).clamp(0.0, self.n as f32 - 1.0001); let i = q as usize; (i, q - i as f32) } }
+ 
+-pub struct CarFile { nose: Axis, load: Axis, speed: Axis, t: Vec<[[f32; 6]; 4]>, pub down: f32, pub more: f32, pub dead: f32, pub lag: f32, pub light: f32, pub under: f32, pub most: f32, pub swing: f32 }
++pub struct CarFile { nose: Axis, load: Axis, speed: Axis, t: Vec<[[f32; 6]; 4]>, pub down: f32, pub more: f32, pub dead: f32, pub lag: f32, pub light: f32, pub under: f32, pub most: f32, pub swing: f32, pub axles: Option<Axles>, turn: Vec<[[f32; 4]; 4]> }
+ /// What it holds: m/s2 across (towards the side the nose is out to) and along, rad/s the whole stick turns the nose out and home, the stick at which it keeps, how sure 0..1
+ #[derive(Clone, Copy, Debug, Default)] pub struct Hold { pub across: f32, pub along: f32, pub out: f32, pub home: f32, pub keep: f32, pub sure: f32 }
+ 
+ impl CarFile {
+     pub fn read(text: &str) -> Result<CarFile, String> {
+-        let (o, rows) = parse(text, "car 1")?; let ax = |k: &str| -> Result<Axis, String> { let a = Axis { from: num(&o, &format!("{k}0"))? as f32, step: num(&o, &format!("{k}D"))? as f32, n: num(&o, &format!("{k}N"))? as usize }; if a.n < 2 || !(a.step > 0.0) { Err(format!("the car's {k} has no steps")) } else { Ok(a) } };
+-        let (nose, load, speed) = (ax("nose")?, ax("load")?, ax("speed")?); let sz = nose.n * load.n * speed.n; let mut t = vec![[[0f32; 6]; 4]; sz]; let mut seen = [false; 6];
+-        for r in &rows { let (k, rest) = r.split_once(',').ok_or("a row of the car without numbers")?; let Some(c) = KEYS.iter().position(|x| *x == k) else { continue }; let v = numbers(rest)?; if v.len() != 4 * sz { return Err(format!("the car's {k} is cut short")); } for (i, x) in v.iter().enumerate() { t[i % sz][i / sz][c] = *x; } seen[c] = true; }
++        let two = text.starts_with("car 2"); let (o, rows) = parse(text, if two { "car 2" } else { "car 1" })?; let ax = |k: &str| -> Result<Axis, String> { let a = Axis { from: num(&o, &format!("{k}0"))? as f32, step: num(&o, &format!("{k}D"))? as f32, n: num(&o, &format!("{k}N"))? as usize }; if a.n < 2 || !(a.step > 0.0) { Err(format!("the car's {k} has no steps")) } else { Ok(a) } };
++        let (nose, load, speed) = (ax("nose")?, ax("load")?, ax("speed")?); let sz = nose.n * load.n * speed.n; let mut t = vec![[[0f32; 6]; 4]; sz]; let mut seen = [false; 6]; let (mut axles, mut turn, mut told) = (None, vec![[[0f32; 4]; 4]; if two { sz } else { 0 }], 0);
++        for r in &rows { let (k, rest) = r.split_once(',').ok_or("a row of the car without numbers")?; if two && k == "axles" { axles = Some(Axles::read(rest)?); continue; }
++            if let (true, Some(c)) = (two, ["still", "keen", "damp", "way"].iter().position(|x| *x == k)) { let v = numbers(rest)?; if v.len() != 4 * sz { return Err(format!("the car's {k} is cut short")); } for (i, x) in v.iter().enumerate() { turn[i % sz][i / sz][c] = *x; } told |= 1 << c; continue; }
++            let Some(c) = KEYS.iter().position(|x| *x == k) else { continue }; let v = numbers(rest)?; if v.len() != 4 * sz { return Err(format!("the car's {k} is cut short")); } for (i, x) in v.iter().enumerate() { t[i % sz][i / sz][c] = *x; } seen[c] = true; }
+         if let Some(c) = seen.iter().position(|s| !s) { return Err(format!("the car has no {}", KEYS[c])); }
+-        let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0) })
++        if two && (axles.is_none() || told != 15) { return Err("a car of the second kind without its axles or their tables".into()); }
++        let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0), axles, turn })
+     }
+     /// the air on the car, m/s2
+     #[inline] pub fn air(&self, v: f32) -> f32 { self.down * v + self.more * v * v }
+@@ -31,6 +35,12 @@
+         for f in 0..4 { if foot[f] > 1e-4 { let g = [k, if f == feet::BRAKE { k } else { 1.0 }, k, k, 1.0, 1.0]; for q in 0..6 { s[q] += foot[f] * h[f][q] * g[q]; } } }
+         Hold { across: s[0], along: s[1], out: s[2], home: s[3], keep: s[4], sure: s[5] }
+     }
++    /// what the tables say of the body's turning: still (to the nose's own side), keen, damp (by the nose's rate), way (by the way's own turning). Only for a car with axles
++    #[inline] pub fn turning(&self, nose: f32, press: f32, v: f32, foot: &[f32; 4]) -> [f32; 4] {
++        let (a, x) = self.nose.at(nose.abs()); let (b, y) = self.load.at(press / G); let (e, z) = self.speed.at(v); let mut s = [0f32; 4];
++        for i in 0..8 { let w = (if i & 1 != 0 { x } else { 1.0 - x }) * (if i & 2 != 0 { y } else { 1.0 - y }) * (if i & 4 != 0 { z } else { 1.0 - z }); if w == 0.0 { continue; }
++            let c = &self.turn[((a + (i & 1)) * self.load.n + b + ((i >> 1) & 1)) * self.speed.n + e + (i >> 2)]; for f in 0..4 { if foot[f] > 1e-4 { for k in 0..4 { s[k] += w * foot[f] * c[f][k]; } } } } s
++    }
+     /// the car as a PLANNER rolls it: u is the share of the nose's quickest turn, no lateness, no springs. share None: the file's own caution.
+     /// Not what the practice car does; it is here to hold this reading of the file against the one the drivers have.
+     pub fn plan(&self, x: &mut Plan, u: f32, foot: usize, dt: f32, g: &At, share: Option<f32>) {
+diff -ruN a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+--- a/driver/brain/place/src/lib.rs	2026-12-31 13:28:18.000000000 -0600
++++ b/driver/brain/place/src/lib.rs	2026-12-31 14:27:00.312156200 -0600
+@@ -2,6 +2,7 @@
+ //!
+ //! One small step of one car is one function of its own state, its presses and tables that never change: no memory is taken, nothing is shared.
+ //! m, s, rad; plus is LEFT.
++pub mod axles;
+ pub mod body;
+ pub mod car;
+ pub mod door;
+@@ -24,6 +25,8 @@
+ /// Small steps in a decision: 12 ms.
+ pub const SMALL: usize = 4;
+ const RING: usize = 128;
++/// m/s under which nothing was learnt of the axles, and from which they have the whole word: a car that slow turns by its stick
++const SLOW: (f32, f32) = (28.0, 36.0);
+ /// How fast a hand moves the stick, in full sticks a second.
+ pub const HAND: f32 = 3.1;
+ /// s before a lip from which it is a run-up
+@@ -66,7 +69,7 @@
+ #[derive(Clone, Copy)]
+ struct Car {
+     track: usize, row: Row, d: f32, v: f32, way: f32, nose: f32,
+-    rate: f32, yaw: f32, turn: f32, across: f32, onward: f32, weight: f32, road_press: f32, flown: bool, spring: Option<(f32, f32)>, body: Option<Body>,
++    rate: f32, body_yaw: Option<f32>, yaw: f32, turn: f32, across: f32, onward: f32, weight: f32, road_press: f32, flown: bool, spring: Option<(f32, f32)>, body: Option<Body>,
+     sticks: [f32; RING], k: usize, late: usize, works: f32,
+     gear: i32, to: i32, change: f32, cut: f32, since: f32, stood_at: f32, going: f32, rpm: f32, turbine: f32, burner: f32,
+     stick: f32, foot: f32, over: bool, jacks: bool, held: f32,
+@@ -74,7 +77,7 @@
+     t: f32, gained: f32, driven: bool, stood: f32, ended: Ended, sum: f32, least: f32,
+ }
+ impl Car {
+-    fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, spring: None, body: None, sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
++    fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, body_yaw: None, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, spring: None, body: None, sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
+         gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0 } }
+ 
+     fn put(&mut self, w: &World, s: &Start, widths: &Widths) {
+@@ -105,7 +108,7 @@
+         self.sticks[self.k % RING] = self.stick; self.works = if self.k >= self.late { self.sticks[(self.k - self.late) % RING] } else { 0.0 }; self.k += 1; self.t += DT;
+         if self.tick % SMALL == 0 { self.wander(widths, DT * SMALL as f32, file.under); } self.tick += 1;
+         if self.flown {        // over a gap it is carried straight on: a flight is not made yet
+-            self.body = None; self.going = 0.0; self.rate *= 1.0 - DT; self.across = 0.0; self.onward = 0.0; self.weight = 0.0; self.road_press = 0.0; self.yaw = 0.0; self.turn = 0.0; self.row = self.row.plus(self.v * self.way.cos() * DT); self.d += self.v * self.way.sin() * DT; return;
++            self.body = None; self.going = 0.0; self.rate *= 1.0 - DT; self.body_yaw = Some(self.rate); self.across = 0.0; self.onward = 0.0; self.weight = 0.0; self.road_press = 0.0; self.yaw = 0.0; self.turn = 0.0; self.row = self.row.plus(self.v * self.way.cos() * DT); self.d += self.v * self.way.sin() * DT; return;
+         }
+         let asked = g.pressed(self.way) * v * v + g.down; self.road_press = asked; let mut on = asked;
+         if let Some(b) = body {   // the body on its four wheels, by the car's own files; it is told what pushed the car a moment ago
+@@ -115,15 +118,21 @@
+             let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; let (z, u) = self.spring.unwrap_or((asked / (w0 * w0), 0.0)); on = (w0 * w0 * z + 2.0 * self.secret.damp * w0 * u).max(0.0); let u = u + (asked - on) * DT; self.spring = Some(((z + u * DT).max(HANG), u));
+         }
+         self.weight = (on + file.air(v)).max(0.0); let s = if self.nose < 0.0 { -1.0 } else { 1.0 };
+-        let gas = if pulls { gas } else { 0.0 }; let rest_foot = (1.0 - brake) * (1.0 - self.burner); let mut h = file.hold(self.nose, on, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]);
++        let gas = if pulls { gas } else { 0.0 }; let rest_foot = (1.0 - brake) * (1.0 - self.burner); let feet = [brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]; let mut h = file.hold(self.nose, on, v, &feet);
+         if let (Some(t), true) = (&f.tyres, brake > 0.01 && self.weight > file.under) {   // where the file is not sure of the brake, the tyres say what it leaves
+             let (b, o) = (file.hold(self.nose, on, v, &[1.0, 0.0, 0.0, 0.0]), file.hold(self.nose, on, v, &[0.0, 1.0, 0.0, 0.0]));
+             h.across += brake * tyres::speaks(self.weight) * (1.0 - b.sure.clamp(0.0, 1.0)) * (t.beside_brake(self.weight, o.across, b.along.min(0.0), tr.friction) - b.across); }
+         let wheels = match (body, &self.body) { (Some(b), Some(y)) => { let (sn, cn) = self.nose.sin_cos(); let rest = b.at_rest(y.weight(), cn * self.onward + sn * self.across, cn * self.across - sn * self.onward, b.thrust(self.turbine, self.burner, self.nose), y.high(b, v)); body::grip(b, file, &y.load, &rest, self.nose, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]) } _ => body::Grip { across: 1.0, ..Default::default() } };
+         let out = self.works * s;      // + swings the nose out
+         let want = (if out >= h.keep { h.out * (out - h.keep) / (1.0 - h.keep).max(1e-6) } else { h.home * (h.keep - out) / (1.0 + h.keep).max(1e-6) }).clamp(h.home.min(h.out), h.home.max(h.out)).clamp(-file.swing, file.swing) * s * self.secret.stick;
+-        self.rate += (want - self.rate) * (DT / if self.weight < file.under { file.light } else { file.lag }).min(1.0) + wheels.turns * DT; self.shove -= self.shove / 0.1 * DT;
++        if file.axles.is_none() { self.rate += (want - self.rate) * (DT / if self.weight < file.under { file.light } else { file.lag }).min(1.0) + wheels.turns * DT; } self.shove -= self.shove / 0.1 * DT;
+         self.across = s * h.across * wheels.across * self.secret.hold * (1.0 + self.hold_now); self.onward = h.along + wheels.along + if self.weight > 1.0 { self.along_now } else { 0.0 }; self.turn = (self.across + g.side) / v;
++        if let Some(axles) = &file.axles {      // the body keeps its turning, whatever the way does; stick, nose and wheels can only push at it
++            let yaw = self.body_yaw.unwrap_or(self.rate + self.turn); let share = ((v - SLOW.0) / (SLOW.1 - SLOW.0)).clamp(0.0, 1.0);
++            let now = axles::Now { nose: self.nose, yaw, way: self.turn, v, load: self.weight / G, stick: self.works * self.secret.stick, gas, brake, burner: self.burner, friction: tr.friction };
++            let fast = if share > 0.0 { axles.turns(&now, file.turning(self.nose, on, v, &feet)) } else { 0.0 }; let slow = if share < 1.0 { (want + self.turn - yaw) / if self.weight < file.under { file.light } else { file.lag } } else { 0.0 };
++            let yaw = yaw + (share * fast + (1.0 - share) * slow + wheels.turns) * DT; self.body_yaw = Some(yaw); self.rate = yaw - self.turn;
++        }
+         let nose = self.rate + if self.weight > 0.0 { self.shove } else { 0.0 }; self.nose += nose * DT; self.going += (nose * s - self.going) * DT / gears::EVENED; self.yaw = nose + self.turn; self.way += (self.turn - g.bend * v * self.way.cos()) * DT;
+         self.d += v * self.way.sin() / g.wide * DT; self.row = self.row.plus(v * self.way.cos() / g.go * DT); self.v = (v + (self.onward + g.along) * DT).max(1.0);
+     }
+@@ -191,7 +200,7 @@
+         let c = &mut self.cars[car]; let t = &self.world.tracks[c.track]; let g = t.road.at(c.row, c.d); let s = if c.nose < 0.0 { -1.0 } else { 1.0 };
+         let h = t.car.hold(c.nose, g.pressed(c.way) * c.v * c.v + g.down, c.v, &[0.0, 1.0, 0.0, 0.0]); let out = rate * s / c.secret.stick;
+         let under_way = if h.out > 0.0 { (h.keep + (1.0 - h.keep) * out / h.out).clamp(0.0, 1.0) * s } else { s };
+-        c.rate = rate; c.yaw = rate; c.stick = stick; c.works = under_way; c.sticks = [under_way; RING]; c.k = RING; self.tell(car);
++        c.rate = rate; c.body_yaw = None; c.yaw = rate; c.stick = stick; c.works = under_way; c.sticks = [under_way; RING]; c.k = RING; self.tell(car);
+     }
+     fn tell(&mut self, car: usize) { self.truth[car] = self.cars[car].tell(self.world, 0); self.ended[car] = self.cars[car].ended; }
+     pub fn truth(&self) -> &[Truth] { &self.truth }
