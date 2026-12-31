@@ -1,0 +1,81 @@
+##### drive0.read
+DRIVE 0 (t84q at 0.90), the fall at row 434. E, from both game logs, his lap and the trial. Nose + = left; left bend to row 350, right bend after it.
+1. NOT too fast for the car: he takes both bends at 312 to 324 km/h. The nose came round late, and the first bend had already run wide.
+   | row | drive 0 | E-83 | his |
+   | 291-302 | 270-276 km/h, 1.8-2.3 m right of the line, nose 22-20 | 238-245, 1.1-1.3, nose 21-17 | 312, 1.3 left, nose 37-30 |
+   | 342-348 | 285, 4.0 right, nose 27, load 5.6 g | 267, 1.5, nose 10, 5.8 g | 321, 1.5 left, nose 11 |
+   | 377 | 281, crossing the line, nose -12, brake 0.4 | 256, 0.6, nose -11, brake 0.4 | 317, nose -37, gas flat |
+   | 411-434 | 249-246, 3.4 to 4.8 LEFT, nose -36 to -17, no brake, gas flat at 434 | 221-218, on the line, nose -23 | 313, 0.5-1.1, nose -41 to -28, gas flat |
+   It needed 22 % more push in the left bend than E-83 and ran 4 m wide. There the road already turns right, but the nose still went OUT, 20 to 27, while the hands asked it back; the change to third (rows 325 to 337, no push, 2.5 g on the wheels) fell in just then. So it crossed the line sideways at about 12 m/s, swung at 2.7 rad/s where 1.7 was asked, and the right bend could not catch it. Brake and turn together were small: 0.4 at most, and off from row 411.
+2. YES, the trial loses it here too: 5 of 7 runs at 0.90 lose it or go over the edge at 403 to 473, 3 of the 4 I looked at the same way (2 m wide, nose 20 to 27 still out at 348, then over to the left). At 0.84, six runs: none here, 5 of 6 round, 125.0 to 125.2 s, the game's flying lap 125.1. So it told these two cars apart. Worth more than we thought. But its falls hang on luck in single runs: count several rough roads. My own guess (first fall at 2040 to 2400) was wrong.
+3. What it needs: BRAVO first: let go of the left bend from about row 306 on (0.4 s before it changes sides) and be under 11 degrees by 342; then throw it right at once, to 40 by 390, and hold. That is Charlie's rule 2.5 and Bravo's own angle. CHARLIE: no change of gear while the nose comes back on light wheels; foot off only 0.15 to 0.3 s in the swing over (his 354 to 366), then flat. ALPHA: nothing slower here, he does 312; but one share for all rows asks more speed of hands that cannot let go yet.
+4. STEERING_RANGE 3 / 2 and model 0 / 1: as in every drive before; E-83's page has the same words. It changes nothing.
+##### drive1.read
+none: see the end of this file
+##### drive2.read
+DRIVE 2 (hands ce37b59, feet a651a21, Alpha's 0.8 table, Thunderhead): CAME ROUND, 128.571 s from a stand by the game (our best 128.160). His folders the same.
+1. Foot flat 0.46, nose over 20 0.04. 3.1 m off the line at most (row 8505). Nearest edge 1.0 m, row 7366 at 343 km/h. Jump landed. A flying lap put together: 125.7 s, E-83 125.1.
+2. Rows 300 to 9600: ours 121.65 s, E-83 121.35, the keeper 98.21. Ahead of E-83 by 1.65 s at row 3300, then all given back in the slow bends.
+3. ALPHA: the car keeps to the table in the slow bends within 0.2 s, and there 0.8 asks for less speed than E-83 drove (3300-3900: asked 10.39 s, E-83 9.97; 6300-6900: 10.04 and 9.36).
+4. CHARLIE: the brake on for 9.7 s while already over 7 km/h under the speed asked (4500-5100: 2.1 s; 8100-8700: 1.4). Beside the half pedal the chair measured (26.8 s).
+5. BRAVO: the place where drive 1 fell was passed at 0.8. Nothing new for you here.
+6. THE TRIAL is too hard on a thrown car, and here is where: long fast bends. Smooth road, rows 7296 to 7388: on full stick its nose stays at 22 to 24 degrees and it runs 8 m wide at 346 km/h. The game's car had its nose at 34 (row 7260) and was 2.7 m off at most, at 344. The same in the slow bends, smaller: rows 400 to 450 4.6 m wide for 2.1, 2191 to 2282 5.7 for 1.5.
+##### drive3.read
+DRIVE 3 (SAKURA, drive 1's car, Alpha's 0.9 table, nothing set for the track): CAME ROUND, 206.130 s from a stand by the game; our best there was 258.481 (share 0.62). His folders the same.
+1. Foot flat 0.56, nose over 20 0.11, up to 574 km/h, on the brake 2.6 km. 6.5 m off its line at most (row 21067, 439 km/h). Nearest edge 1.7 m (row 17413). Jump landed at 250 km/h.
+2. THE SAME KIND OF FALL ON BOTH TRACKS: none so far. Drive 1's (a throw begun on wheels with no load, row 1700) has no fellow here: of the 7 light places Sakura's table marks, none cost it the lap.
+3. ALPHA: the table asks 191.1 s, the car took 206.1; the start from a stand is a part of that. It rose off the road by itself 4 times (rows 3965, 8402, 9368, 9541), 0.2 to 0.6 s, and held each time.
+4. CHARLIE: the easing before the jump and the gas at 0.30 after it are in your order already.
+5. My guess that it would fall was wrong, as it was for drive 2: twice now the car held where we feared.
+##### drive4.read
+none: see the end of this file
+##### drive5.read
+DRIVE 5 (Thunderhead, e-l418 104067a: Bravo f838f5b, Charlie 30c5274, Alpha's 0.9 _lip table, from the grid): FELL at row 445, the right bend after the left one, over the LEFT edge at 251 km/h. The bend of drive 0; drives 1 and 2 got through it. His folders the same.
+1. THE START WORKS: from its place on the grid, 9.9 m beside the line, it was on the line after 24 m, swung 1.5 m past it and lay within 0.3 m from row 108 on; the edge was never nearer than 2.0 m (row 38).
+2. Up to row 330 drive 5 and drive 1 are alike (282 km/h, 3 m right, nose 20 and 18). Then:
+   | row | drive 5: km/h, off, nose, brake, stick | drive 1 |
+   | 350 | 287, 3.2 right, 12, 0, 0.32 | 295, 2.7 right, 1, 0.15, 0.27 |
+   | 370 | 297, 2.0 right, -9, 0, 0.30 | 265, 2.5 right, -8, 1.00, 0.12 |
+   | 390 | 287, 0.8 right, -22, 1.00, 0.44 | 262, 2.1 right, -13, 0, 0.22 |
+   | 410 | 246, 0.9 LEFT, -31, 0.31, -0.03 | 256, 1.3 right, -25, 0, 0.29 |
+   | 430 | 248, 2.6 left, -24, 0, 0.36 | 243, 0.1 right, -26, 0, 0.33 |
+   | 450 | 253, 3.9 left, -31, 0, 0.90 | 249, 1.4 left, -24, 0, 0.71 |
+3. CHARLIE and ALPHA: the whole brake came with the nose already out, rows 385 to 412, 298 to 246 km/h. Drive 1 braked at 352 to 375, nose nearly straight. The table asks 12 km/h more at 380 than in drive 1 and the same 241 at 420, so its stop lies later, in the throw. The rule was: all of the brake before the throw.
+4. BRAVO: the nose came home some 10 rows later than in drive 1 (12 degrees at 350, there 1). And at 410 to 420 the stick went to 0 with the nose at -31, while the car moved out at some 6 m/s. My guess: the new rule counts on the nose swinging on. Not proven.
+5. THE CAUSE UNDER IT, I think: the line. Two of our four Thunderhead drives tonight fell in this one bend (0 and 5; 1 and 2 passed it). The keeper takes it at 313, foot flat, and our table asks 241 at row 420. Charlie found that our line there needs 6 to 12 % more than the car has, and his does not. With a line like the keeper's there would be no stop in the throw at all.
+##### drive6.read
+DRIVE 6 (SAKURA, the same car as drive 5): NO LAP. Off the road at row 28 in the start, ended stalled at row 847. His folders the same. Nothing learned of the jump, the landing or a stop in a throw: it never came to them.
+1. THE GEAR: first was asked from the first moment and never went in, not once in the 45 s of its log: neutral at 9,000 to 9,250 rpm, the turbine alone pushed it. 35 km/h after 5 s.
+2. THE LINE: from 9.5 m beside it, full stick for 2 s, across it at some 33 km/h, over the RIGHT edge near row 28 with the stick at -0.14 to -0.31, 15.8 m off at row 75, then on under the road, on to its line again and up to 301 km/h, spun at row 700 to 800 in the first bend.
+3. The road at the start leans 8 degrees there, on Thunderhead 1.5.
+4. MINE: on drive 5 I wrote that the start was clean, with gear 0 in every row of my own print. I looked at the metres beside the line and not at the gear.
+##### drive4, the page
+end reason=end_at; freezes 2; his folders the same; 350 s
+C-1-cen09: 292.04 s for 35997 rows; foot flat 0.58; nose over 20 0.03; flat while the nose is over 15 0.61 (of 31.2 s); on the brake 3365 m
+  the foot: flat 170.2 s, part way down 60.6, off without brake 32.1, brake 29.1; leaves the floor 144 times; the override 99 times, 87.0 s, the longest 3.0, 0.6 s of it with the nose over 20
+  off the line 4.4 m at row 23057; most nose 36 degrees at row 656; up to 577 km/h at row 3724; no wheel pressed 5.8 s; edges not asked
+  a flying lap put together, its first 300 rows from the lap after: 294.2 s
+how far, by the game's record: row 10 to 36637 of 36637, 37.46 km in 300 s, up to 574 km/h at row 3957; at the end 456 km/h; ended by end_at, 2 freezes; his folders the same
+LAP 1: 298.434 s by the game, from a stand; up to 574 km/h; 4.3 m off at most, row 649; tyres 141 % at most, row 14969; skin 117, core 78 C at most
+##### drive 1: how it ended and its numbers (its fall is read in p-l418-hands-B)
+the start, -0.0 m beside its line: first gear in 0.31 s, 100 km/h 2.35 s, 200 km/h 3.42 s; 0.5 m over its line to the other side; looked at up to row 397
+C-1-throw09: 15.91 s for 1591 rows; foot flat 0.70; nose over 20 0.22; flat while the nose is over 15 0.54 (of 7.2 s); on the brake 115 m, 82 of them with the nose over 12
+  the foot: flat 11.2 s, part way down 2.2, off without brake 1.3, brake 1.2; leaves the floor 7 times; the override 6 times, 6.0 s, the longest 1.9, 0.2 s of it with the nose over 20
+how far, by the game's record: row 10 to 1799 of 9939, 1.80 km in 21 s, up to 493 km/h at row 1409; there, at 310 km/h and 6.8 m off its line, a wheel lost the road, and from row 1805 it fell; ended by in_the_air; his folders the same
+THE FALL: by its line until row 1775, gone at row 1799. Between them it drove 323 km/h at row 1775, asked 309, held by the table 309: as much as the car holds or more, by the table; in the first second of it the tyres gave 90 % of what they can at the load they had, reckoned: AT THEIR END OR NEAR IT, whatever the table says
+
+##### drives 7, 8, 9: the starts
+Thu Dec 31 01:48:36 CCST 2026
+== drive 7
+2026-12-31T07:45:51.042Z C-1-gos: {"0":0,"1":0} end reason=end_at; freezes 0; his folders the same; 49 s
+the start, 9.5 m beside its line: first gear in 0.06 s, 100 km/h 2.29 s, 200 km/h 3.36 s; 0.0 m over its line to the other side; nearest edge 4.8 m at row 384; looked at up to row 384
+how far, by the game's record: row 0 to 400 of 400, 0.40 km in 7 s, up to 424 km/h at row 400; at the end 424 km/h; ended by end_at; his folders the same
+== drive 8
+2026-12-31T07:47:13.157Z C-1-got: {"0":0,"1":0} end reason=end_at; freezes 0; his folders the same; 51 s
+the start, 9.9 m beside its line: first gear in 0.17 s, 100 km/h 2.30 s, 200 km/h 3.37 s; 7.1 m over its line to the other side; nearest edge 1.0 m at row 358; looked at up to row 396
+how far, by the game's record: row 9621 to 10029 of 400, 0.41 km in 8 s, up to 307 km/h at row 9813; at the end 253 km/h; ended by end_at; his folders the same
+== drive 9
+2026-12-31T07:48:35.233Z C-1-goc: {"0":0,"1":0} end reason=end_at; freezes 0; his folders the same; 51 s
+the start, 5.6 m beside its line: first gear in 0.15 s, 100 km/h 2.19 s, 200 km/h 3.26 s; 0.3 m over its line to the other side; nearest edge 4.3 m at row 351; looked at up to row 385
+how far, by the game's record: row 36326 to 36727 of 400, 0.41 km in 7 s, up to 379 km/h at row 36663; at the end 372 km/h; ended by end_at; his folders the same
+

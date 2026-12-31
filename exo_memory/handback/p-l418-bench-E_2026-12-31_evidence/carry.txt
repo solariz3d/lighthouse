@@ -1,0 +1,7 @@
+# E's carry (L418 bench handed on, 2026-12-31)
+- **The game decides, early** (his, 00:56). Lay a drive first, then the trial. A build is 7 s, a drive 2 to 4 minutes. A fall has a row.
+- **Lay one:** `track_car.js ... --share S --line --up`, copy the pit line into `car/line/`, `real_order.js --out <own queue>/C-n-what`; start, stop and read as in `C:/consonance-scratch/e-l418-out/drive0.ready`. Store: `l416-game/store`, `hashes.json` copied into the new work folder.
+- **The trial:** `bash C:/consonance-scratch/e-l418-out/t.sh <name> --hands --feet --speeds --pace --roads 6`. Falls over roads count, one fall does not.
+- **Drive 0, row 434:** lost in the bend before. The slide must be let go 0.3 to 0.4 s before the road changes sides; no gear change then.
+- **`slide` in the game's REAL log is + right; Bravo's and `lap_numbers.js` are + left.**
+- **First next:** join a, b, c-l418 into e-l418 (`git -c core.autocrlf=false`), lay drive 1, the first throw.

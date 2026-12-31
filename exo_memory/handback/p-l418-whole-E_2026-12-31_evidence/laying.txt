@@ -1,0 +1,53 @@
+##### relay.sh
+#!/bin/bash
+# [SPEEDS=<a table csv>] [ORDER="--to 400"] relay.sh <n> <name> <folder track_car.js has filled> <pit csv> [--set k=v]...: lays one drive from a line and a table that are finished already: the car from the branch
+# e-l418 with them, as track_car.js's last step does it. Light: no road is read. Starts nothing, writes no .ready.
+set -e
+test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 1; }
+n=$1; name=$2; from=$3; pit=$4; shift 4
+O=C:/consonance-scratch/e-l418-out; D=$O/drive$n; B=C:/consonance-scratch/e-l418; P=C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2
+[ -e "$D" ] && { echo "there already: $D"; exit 1; }
+[ -z "$(git -C $B status --porcelain -- driver harness)" ] || { echo "the branch has uncommitted changes"; exit 1; }
+mkdir -p $D/queue $D/runs $D/work $D/car/line $D/car/read
+cp $from/line/t180_profile_*.csv $from/line/t180_up_*.csv $from/line/t180_speeds_*.csv "$pit" $D/car/line/; cp $from/read/setup.ini $D/car/read/
+[ -z "$SPEEDS" ] || cp "$SPEEDS" $(ls $D/car/line/t180_speeds_*.csv)
+cmp $D/car/read/setup.ini $O/drive1/car/read/setup.ini || { echo "another setup than drive 1's"; exit 1; }
+node $B/driver/real/build.js $P/from/ohyeah2389_t180_mach6 $D/car/cars --name e_d418_$name --setup $D/car/read/setup.ini $(for k in profile up speeds; do echo --file $(ls $D/car/line/t180_${k}_*.csv); done) --file $P/from/t180_car.txt --set share=1 --set THROW=1 "$@" > $D/build.txt 2>&1 || { tail -5 $D/build.txt; exit 1; }
+cp $O/drive0/work/hashes.json $D/work/
+node $B/driver/real/real_order.js $D/car/cars/e_d418_$name --out $D/queue/C-1-$name $ORDER >> $D/build.txt 2>&1 || { tail -5 $D/build.txt; exit 1; }
+git -C $B log --oneline -1 > $D/commit.txt; MIN=$(sed -n "s/.*, \([0-9]*\) at the very most.*/\1/p" $D/build.txt); [ -n "$MIN" ] || { echo "no word on how long it holds the machine"; exit 1; }
+sed "s#e-l418-out/drive0/#e-l418-out/drive$n/#g; s@^# drive 0:.*@# drive $n: $name, one lap; ends by itself; his folders listed before and compared after@" $O/drive0.go.sh | sed "s/+8 minutes/+$MIN minutes/" > $O/drive$n.go.sh
+echo "laid: $D from $(cat $D/commit.txt)"
+echo "start: bash $O/drive$n.go.sh | stop file: $D/work/STOP | read: bash $O/drive.read.sh $D/runs/C-1-$name $D/car/line"
+##### lay789.sh
+#!/bin/bash
+# lay789.sh <n Sakura> <n Thunderhead> <n Centrifuge> <name>: the start alone, rows up to 400, on three tracks, one car, today's lines, Alpha's 0.9 _lip tables. Writes no .ready
+set -e
+cd C:/consonance-scratch/e-l418-out; T=C:/consonance-scratch/a-l418-out/tables; export ORDER="--to 400"
+one() { n=$1; tr=$2; from=$3; w=$4; tab=$T/${tr}_throw_0.9_lip.csv; SPEEDS=$tab bash relay.sh $n $w C:/consonance-scratch/e-l418-out/drive$from/car $(ls drive$from/car/line/t180_pit_*.csv) > lay_$n.txt || { cat lay_$n.txt; exit 1; }
+  d=drive$n/car/cars/e_d418_$w/data; for f in t180_hands t180_feet t180_real t180_air t180_speeds; do cmp $d/$f.lua C:/consonance-scratch/e-l418/driver/real/$f.lua; done; cmp $(ls $d/t180_speeds_*.csv) $tab; grep -q "^THROW=1" $d/t180_real.txt; q=drive$n/queue/C-1-$w; ! grep -q MOVE_CAR $q/order.json; [ -s $q/under.csv ]; grep -q '"END_LINE"' $q/order.json
+  sed -i 's/"limit_s": [0-9]*/"limit_s": 36/; s/"film_s": [0-9]*/"film_s": 56/' $q/order.json; grep -q '"limit_s": 36' $q/order.json   # 14 s to the lights, some 20 s of driving, 2 to spare
+  id=$(basename $(ls $d/t180_profile_*.csv) .csv); node C:/consonance-scratch/e-l418/driver/real/real_check.js --car drive$n/car/cars/e_d418_$w --track ${id#t180_profile_} > ck_$n.txt 2>&1; echo "OK drive $n: $(cat drive$n/commit.txt | cut -c1-7), $(grep -c '^ok' ck_$n.txt) part checks, $(grep -o 'row .* by the table.*' drive$n/build.txt), $(grep -o 'about .* very most' drive$n/build.txt)"; }
+one $1 sakura 3 $4s; one $2 thunderhead 1 $4t; one $3 centrifuge 4 $4c
+##### lay56.sh
+#!/bin/bash
+# lay56.sh <name> <n for Thunderhead> <n for Sakura>: both cars from the branch as it stands, on Alpha's _lip tables, or his _stop tables where a _lip is not there. Lays, checks, says what is in them;
+# writes no .ready
+set -e
+cd C:/consonance-scratch/e-l418-out; T=C:/consonance-scratch/a-l418-out/tables; w=$1
+one() { n=$1; tr=$2; from=$3; tab=$T/${tr}_throw_0.9_lip.csv; [ -s $tab ] || tab=$T/${tr}_throw_0.9_stop.csv
+  SPEEDS=$tab bash relay.sh $n $w$4 C:/consonance-scratch/e-l418-out/drive$from/car $(ls drive$from/car/line/t180_pit_*.csv)
+  d=drive$n/car/cars/e_d418_$w$4/data; for f in t180_hands t180_feet t180_real t180_air t180_speeds; do cmp $d/$f.lua C:/consonance-scratch/e-l418/driver/real/$f.lua; done; cmp $(ls $d/t180_speeds_*.csv) $tab; cmp $(ls $d/t180_profile_*.csv) $(ls drive$from/car/line/t180_profile_*.csv)
+  grep -q "^THROW=1" $d/t180_real.txt; ! grep -q MOVE_CAR drive$n/queue/*/order.json; [ -s drive$n/work/hashes.json ]; echo "   OK drive $n: $(basename $tab), $(grep -o 'row .* by the table' drive$n/build.txt), $(grep -o 'about .* very most' drive$n/build.txt)"; }
+one $2 thunderhead 1 t; one $3 sakura 3 s
+##### page.sh
+#!/bin/bash
+# page.sh <drive n> <the drive it is held against>: seconds, foot and override of both, from row 300 to the end or to where it fell, and how it ended
+cd C:/consonance-scratch/e-l418-out
+for n in $1 $2; do ( r=$(ls -d drive$n/runs/C-1-*); l=drive$n/car/line; p=$(ls $l/t180_profile_*.csv); u=$(ls $l/t180_up_*.csv); grep -o "end reason.*" drive$n/work/queue.log | head -1; node C:/consonance-scratch/e-l418/driver/real/lap_numbers.js --run $r --line $p --up $u | cut -c1-330; node C:/consonance-scratch/e-l418/driver/real/real_drive.js $r --tree C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2/from/builder | grep "^LAP 1\|^THE FALL\|by the game's record\|^the JUMP" | cut -c1-420; grep -o "COST|.*" $r/custom_shaders_patch.log | tail -4 ) > page_$n.txt 2>&1 & done; wait; for n in $1 $2; do echo "=== DRIVE $n"; cat page_$n.txt; done
+##### drive.read.sh
+#!/bin/bash
+# reads a drive, on the track the line folder is of: drive.read.sh <run folder> <line folder>
+I=$(basename "$2"/t180_profile_*.csv .csv); I=${I#t180_profile_}; TR=${I%%__*}; LY=; case $I in *__*) LY=${I#*__};; esac
+node C:/consonance-scratch/e-l418/driver/real/lap_numbers.js --run "$1" --line "$2/t180_profile_$I.csv" --up "$2/t180_up_$I.csv" --tree C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2/from/builder --track "C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/content/tracks/$TR" --layout "$LY"
+node C:/consonance-scratch/e-l418/driver/real/real_drive.js "$1" --tree C:/consonance-scratch/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2/from/builder
