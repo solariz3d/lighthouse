@@ -1,0 +1,2 @@
+// the trial, metres off the line, most to either side, by stretch: node roof.cjs <folder> ...   (rows of hands_lap's part files: 1 the row, 2 the metres off)
+const fs=require('fs'),W=[[2050,2160],[2240,2360],[4330,4450],[4460,4530],[4530,4700],[6100,6300]];for(const d of process.argv.slice(2)){const A=[];for(let i=0;i<8;i++)A.push(...JSON.parse(fs.readFileSync(d+'/part'+i+'.json')));console.log(d.padEnd(22),W.map(([a,b])=>{const z=A.filter(x=>x[1]>=a&&x[1]<=b).map(x=>x[2]);return `${a}-${b}: ${Math.min(...z).toFixed(1)} to ${Math.max(...z).toFixed(1)}`}).join(' | '))}

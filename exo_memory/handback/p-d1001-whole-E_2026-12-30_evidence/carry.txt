@@ -1,0 +1,10 @@
+# E's carry (D1001 whole handed on, 2026-12-30)
+- **Two drives lie ready, the chair starts them after the landing:** `bash Z:/consonance/e-d1001/whole/drives/<1-thunderhead-straight|2-thunderhead-turnin>/go.sh`. Look in each `work/` first whether one was started. **2 only if 1 stayed 1.0 m or more from the right edge at rows 4530 to 4660.**
+- **Read then:** 1 beside `Z:/consonance/e-d1000/whole/drives/2-thunderhead-air/runs/E-80-...` (129.527 s; only the straights differ), 2 beside 1 (only the hands differ). First `cache.cjs` (p-d999-drives-E evidence), then `turnin.cjs`, `carried.cjs`, `beside.cjs` (p-d1000-drives-E evidence): seconds each.
+- **Look first:** did it reach the 460 to 515 km/h the table asks at 9162 to 9581 and 7827 to 8069, and the brakes after them; the right edge at 4629 (1.1 m last time, the new hands lie 0.5 m farther right there in the trial); row 2150 (2.6 m).
+- **D1000's drives:** 131.938, 129.527, 132.016 / 129.147 / 129.135, Sakura 278.413.
+- **Past the roof is the next thing to mend:** the car comes back to its line with 6 to 8 m/s across and the next bend goes the other way. The way back looks at where the car is, not at the side of the next bend. Hump and hollows are the same kind.
+- **The turn-in is the line's, not the hands':** the line's own bend takes 0.42 to 0.49 s to come in. A quicker one is the way maker's work.
+- **hands_lap.js takes the hands from the checkout it stands in, not from the car.** Run each car from the checkout it was built from (`W=... bash one.sh`). I ran the first car with the new hands and saw it only because two figures were equal to the digit.
+- **A car's name takes `<letter>_d<two or three digits>_`,** no four. **`tar.exe` in Git Bash writes a plain tar under a .zip name:** /c/Windows/System32/tar.exe.
+- **Not driven and free:** Centrifuge 0.82 and Sakura 0.62 with `--straights` (Alpha: 14.8 and 22.8 s by the table; Sakura asks 521 km/h).
