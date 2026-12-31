@@ -32,3 +32,13 @@ TIER: check it — seen at once: yes; cheap to undo: yes
 - So a second fault of the start, the hands': **at a crawl the way back to the line must be steered in time, with as much stick as it takes**, and it should swing onto the line, not cross it. Thunderhead's start did join (off 9.9 to 2.0 by row 17, then on).
 - And the harness: a car that is 3 m or more under its line, or off the road for some seconds, is a fall: end the run there, instead of filming a car under the road.
 **Seen right when** from any place on the grid it is on its line, in gear, without crossing it by more than a metre, on Thunderhead, Sakura and Centrifuge. Looked at together with the gear, before the next drive opens: this one is seconds long.
+
+## Added 01:38: there is a second road under the road
+HIS, 01:37: "more context, there is a plane or track underneath the real track, that you can sometimes glitch into and drive underneath, like there is a semi traversable invis version of the track under the track"
+True, in the tracks' own physical meshes (`node exo_memory/librarian/2026-12-31_road_under_the_road.cjs <track folder> <layout or ""> <profile csv>`; every 10th row):
+- **Sakura:** something drivable 1.5 to 15 m under the line at 2051 of 2175 looks, 6.3 m down in the middle, all named `1ROAD_MainTrack`. Where drive 6 ended (y -8.7) there is one at -8.9, the road above it at -4.9.
+- **Thunderhead:** at 230 of 963 looks, `1ROAD_Underside...`, 1.7 m down in the middle.
+- Centrifuge not looked at.
+**So "wheels on the ground" and the game's "on the road" do not mean on the track.** Both the driver and the harness believed it: wheels 4, foot flat, stick over.
+1. **Lost is told by the height against the line,** beside the metres off it: well under the line's own road, wheels down or not, is a fall. The driver lets go, the harness ends the run. The limit is above 1.7 m where Thunderhead's underside lies near, so take the road's own surface under the line and not one number for every track, if one number does not part them.
+2. **Whatever reads the road from the mesh** (line, speeds, the trial, the jump's landing) takes the surface nearest the line, never the lowest or the first one found. Whether it does so everywhere: to be looked up, not assumed.
