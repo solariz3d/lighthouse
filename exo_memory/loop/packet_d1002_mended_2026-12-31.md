@@ -12,6 +12,7 @@ SPLIT: Charlie the runs; Alpha ready for questions on the car; Echo the drive; H
 READ FIRST:
 - `C:/consonance-scratch/a-d988-rec/exo_memory/handback/p-d1002-nose-A_2026-12-31.md` whole: what was wrong with the car and how to take the mended one
 - `C:/consonance-scratch/e-d988-rec/exo_memory/handback/p-d1002-drive2-E_2026-12-31.md`
+- your own `p-d1002-hislap-C_2026-12-31.md` and `exo_memory/loop/change_driver_learns_from_his_lap_2026-12-31.md`
 - your own "LOOK D1002:" lines on the board, and `exo_memory/loop/change_d1002_side_by_side_2026-12-31.md`
 - research: `exo_memory/research/t180_one_brain_2026-12-31/6.md`, line 3: paid for metres and a price for losing the car, nothing else
 
@@ -21,9 +22,10 @@ READ FIRST:
 3. **One version for the game:** on Thunderhead in the exam no worse than 4.0 lost per 100 km, asked twice with other starts, and through rows 3000 to 3200 nearly always. If two pass, the quicker one.
    **N_th082 is one of these runs** (Thunderhead's table for its true 0.82, `Z:/consonance/a-d1002/tables/roads_all_th082.txt`): it did not start before, and begins here, from the best plain version, in flat's place.
    **Start all the runs of this piece in one heavy-run call,** as you did at 12:21: a "check it" piece has two calls that end well (`consonance/GATES.md`:413), and a third only with a fault seen. The short bar of point 1 is the other.
+   **The run that starts out of his lap is one of these runs** and goes on in the mended car. If the car could not do his lap before, look once whether the mended one can, and start that run then.
 4. WILD is judged by its pace and its slides as before, and does not go by this bar; clearly quicker: board and `raise_pull`.
 **If nothing passes** after two readings: `raise_pull` with what you saw.
-**Wrong if** starts are heaped at row 3000, or a price or a share is set for one place or road by name.
+**Wrong if** starts are heaped at row 3000, or a price or a share is set for one place or road by name (his lap's starts on Thunderhead are the one exception).
 
 ## The machine
 7 of his 16 processors, low priority, at least 8 GB free. It goes on beside his game; at a stutter or a word of his it stops at once.
