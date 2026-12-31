@@ -1,0 +1,4 @@
+OLD
+th drive 1: clear 1.2 past 15.3 nose 1.1 into 8.6 t 1.86 pressed 0.46
+th drive 2: clear 0.8 past 10.4 nose 1.1 into 8.7 t 1.80 pressed 0.46
+sk drive 4: clear 1.4 past 13.5 nose -6.3 into 9.5 t 1.65 pressed 0.18
