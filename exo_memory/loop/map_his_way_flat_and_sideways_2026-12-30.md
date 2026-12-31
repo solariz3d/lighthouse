@@ -40,5 +40,36 @@ INQUIRY: our driver drives the real Mach 6 as an AI car on any track, then quick
 - The bend's end (Echo) and the quicker bend-in stay on the list; both may change once the car is driven this way.
 - **My miss:** piece 3 of the 13:1x map was his throw; I put it under the tyre sum in `collation_d996` and it was never built.
 
+## HIS GO, L, 12-31 00:41: "go, we neeed to make it faster"
+
+## Checked on L, 12-31: question 1 is half answered by his own lap
+`node exo_memory/librarian/2026-12-31_his_pull_by_slide.cjs <pack>`: foot flat, on the road; push across for each unit of load, the middle value; g along his way in brackets.
+| nose out, degrees | load 2 to 4 g | 4 to 7 g | 7 to 11 g |
+|---|---|---|---|
+| 5 to 12 | 1.01 (+1.0) | 0.74 (+1.4) | 0.62 (+1.0) |
+| 12 to 20 | 1.42 (+0.7) | 1.05 (+0.9) | 0.87 (+0.8) |
+| 20 to 30 | 1.56 (+0.6) | 1.23 (+0.4) | 0.95 (-0.2) |
+| 30 to 41 | 1.65 (+0.6) | 1.39 (0.0) | 1.06 (-0.5) |
+| over 41 | 1.56 (+0.2) | 1.36 (-0.8) | 1.11 (-1.0) |
+- **The "wrong if" did not happen on his lap:** at 30 to 41 there is more across than at 5 to 12, at every load. It levels off near 41, where our wheels end (40).
+- **What it costs hangs on the load:** pressed lightly he throws it 30 and still gains speed; at 7 g and more 20 to 30 begins to cost. So the angle may come from the load. His "more banking, less angle", in numbers.
+- **What this is not:** one lap, differenced over 0.3 s. It is what he USED: at small angles he may have needed no more. How much the car HOLDS at 10 and at 35 degrees on full gas is still piece 1, and it is the author's own tyres and script that can say it (`hands_tyres.lua`, `hands_wheels.lua`).
+
+## Where the table holds it back (read in `driver/real/speeds.js`, 0d90442)
+- :104 `HOLD` 0.62: no row is asked more than that part of the tyres, or the share squared if that is more. :108 `NOSE` 0.53: over that the nose is reckoned to come out past 12 degrees, and the override is not asked for.
+- :123 `HOLDS` 0.82 comes from HIS lap, so his thrown bends are in the sum; ours is asked 0.7 of it and never throws.
+
+## The turbine, looked up, so that nobody hunts it again
+- The author's script opens it by itself with the foot down and the nose out from 30 to 60 degrees; it passes what the gas alone gives (0.4) only past some 41 (`script.lua`:263-271 of our built car; my sum). So it is no reason to throw 30; under 41 the gas alone gives the same.
+- Our AI car runs the player's rule, not the opponent's (:220, `not Seam.on`). His corner pedal was not used on this lap (`handback/p-l417-feet-C_2026-12-30.md`:31).
+
+## On L
+- Driver at 0d90442 with D's line endings: `C:/consonance-scratch/lib-driver-0d90442-lf`. **Every checkout of the driver here: `git -c core.autocrlf=false worktree add ...`,** or `make.js build` says DIFFERS on 11 files.
+- Packs, sums right: `C:/consonance-scratch/d-to-l-1230/` (`laptop-lap-1230/laptop-lap-1230` his lap and ours; `laptop-car-*` cars, inputs, recordings; each has a `HOW.md`). `t84q` built here is the same as D's, all 184 files.
+- Tracks: Centrifuge, Sakura and Thunderhead no_dogbowls are D's files. His recordings: `C:/consonance-scratch/lib-s125/his_1230`.
+- His yes for a COPY of the car on his own tune: 12-30 09:58. His Thunderhead setup `1.ini` lies on this machine; read it into the copy, never write to it.
+- L closes at 08:00: everything on origin and packed for D by 07:30. A drive is announced to him first, by the librarian.
+- **The bar:** quicker than 128.160 s, with his kind of numbers moving the right way: foot flat over 0.27, nose over 20 degrees over 0.01. And the same rule on a second track, nothing set by hand.
+
 TIER: check it — seen at once: yes; cheap to undo: yes
-SOURCES: exo_memory/librarian/2026-12-30_foot_and_nose_whole_lap.cjs · exo_memory/loop/map_after_the_whole_lap_2026-12-30.md · exo_memory/loop/one_angle_held_in_an_arc_2026-12-30.md · exo_memory/loop/turbine_override_his_way_2026-12-30.md
+SOURCES: exo_memory/librarian/2026-12-30_foot_and_nose_whole_lap.cjs · exo_memory/loop/map_after_the_whole_lap_2026-12-30.md · exo_memory/loop/one_angle_held_in_an_arc_2026-12-30.md · exo_memory/loop/turbine_override_his_way_2026-12-30.md · exo_memory/librarian/2026-12-31_his_pull_by_slide.cjs
