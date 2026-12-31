@@ -1,0 +1,6 @@
+// stood.js: how the car stood on the grid against its line in the game's record, and its first metres
+const D='C:/consonance-scratch/b-l418/driver/real/',{road,dot,sub,unit,cross}=require(D+'hands_laps.js'),{drive}=require(D+'hands_game.js'),E='C:/consonance-scratch/e-l418-out/';
+for(const [r,ln,t] of [['drive6/runs/C-1-twos','drive6','sakura_speedway'],['drive5/runs/C-1-twot','drive1','thunderhead_raceway__no_dogbowls']]){const c=E+ln+'/car/line/t180_',R=road(c+'profile_'+t+'.csv',c+'up_'+t+'.csv'),A=drive(E+r,R,{from:0});
+const nose=(s,k)=>{const u=s.up,f=q=>unit(sub(q,u.map(z=>z*dot(q,u)))),p=f(R.T[k]),q=f(s.fwd);return Math.atan2(dot(cross(p,q),u),dot(p,q))*57.3};const i=A.findIndex(s=>s.ok&&s.v>3.1);console.log(t,'the nose off the line at the start',nose(A[i],A[i].k).toFixed(1),'row',A[i].k,'off',A[i].off.toFixed(2));
+let l=-1;for(const s of A){if(!s.ok||s.t-l<.4||s.t>A[i].t+3.4)continue;l=s.t;console.log(s.t.toFixed(1),s.k,'off',s.off.toFixed(2),'km/h',(s.v*3.6).toFixed(0),'nose',nose(s,s.k).toFixed(0),'way',(s.head*57.3).toFixed(0),'stick',s.stick.toFixed(2))}
+console.log([-15,-10,-5,0,5,10,20,30,50].map(k=>k+': '+(R.BEND[R.w(k)]*1000).toFixed(1)).join(' '),'(bend, per km)')}
