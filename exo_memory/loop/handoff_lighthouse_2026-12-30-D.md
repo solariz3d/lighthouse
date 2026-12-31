@@ -8,7 +8,7 @@
    - Nothing of the packs has been tried on L. Sums and what was looked for: `handback/p-d1001-landing-R_2026-12-30.md` 2 and 9.
    - What the four drives showed: `loop/collation_d1001_drives_the_bends_end_2026-12-30.md`. Its order for the next lap is replaced by 3.
 
-3. **The next lap opens here: `loop/map_his_way_flat_and_sideways_2026-12-30.md`.** He saw the film at 23:10 and called it consistent and way too slow; a pace for each place is out, his word. What ours lacks is his throw and his flat foot. His lap and ours, the script and the page he was shown are in `laptop-lap-1230.zip` (51 MB) on the same private page, sha256 `482eb1103486619fecc8f9451cc787d0a06ea0ac27418a38ad140d565a37e938`; unpack into its own folder, open `HOW.md`. Base for the driver: `d992-ai-car` at 0d90442. The page online, his only: https://claude.ai/artifact/GpimU9M9QJAme698UPmfB4
+3. **The next lap opens here: `loop/map_his_way_flat_and_sideways_2026-12-30.md`.** He saw the film at 23:10 and called it consistent and way too slow; a pace for each place is out, his word. What ours lacks is his throw and his flat foot. His lap and ours, the line and the script are in `laptop-lap-1230.zip` (4041 kB, no films) on the same private page, sha256 `cabcdf7a6f00e7ef0500b41a094ed92877f9c46fe8cb7fb08f9b36dcd224c6fd`; unpack into its own folder, open `HOW.md`. Base for the driver: `d992-ai-car` at 0d90442. The page online, his only: https://claude.ai/artifact/GpimU9M9QJAme698UPmfB4
 
 ## D wants from L
 - His own setup of the lap of 101.2, `1.ini`, is on the laptop only. His yes for a COPY of the car on his tune: 09:58 (`librarian/2026-12-30.desktop.md`). Until it comes, our copy carries what his recording shows.
