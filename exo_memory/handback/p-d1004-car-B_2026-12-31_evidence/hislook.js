@@ -1,0 +1,7 @@
+// hislook.js : every recording of his: seconds, seconds with the nose past 20 / 30 / 35 degrees over 40 km/h, and the laps in it (from one passing of the line to the next, by the road's rows)
+const F=require('Z:/consonance/b-d1002/carfile/driver/one/fit.js'),fs=require('fs'),D='C:/consonance-scratch/lib-s125/his_1230/'
+const P=fs.readFileSync('Z:/consonance/a-d1002/ground/road/t180_one_thunderhead_raceway__no_dogbowls_road.txt','utf8').split('\n').filter(l=>/^[-\d]/.test(l)).map(l=>l.split(',').slice(0,3).map(Number))
+console.log('spots',P.length);for(const f of fs.readdirSync(D).filter(x=>/tsv$/.test(x))){const A=F.read(D+f).A;let n=[0,0,0],last=null,laps=[],t0=null,far=0
+ A.forEach((s,i)=>{if(!i)return;const dt=Math.min(.1,s.t-A[i-1].t),v=Math.hypot(...s.vel);if(v>11){const h=Math.acos(Math.max(-1,Math.min(1,(s.vel[0]*s.fwd[0]+s.vel[1]*s.fwd[1]+s.vel[2]*s.fwd[2])/v/Math.hypot(...s.fwd))))*180/Math.PI;[20,30,35].forEach((q,k)=>{if(h>q&&h<100)n[k]+=dt})}
+  if(i%5)return;let b=0,e=1e18;P.forEach((p,k)=>{const q=(p[0]-s.pos[0])**2+(p[1]-s.pos[1])**2+(p[2]-s.pos[2])**2;if(q<e){e=q;b=k}});if(e>900)return;const r=b/P.length;if(last!==null&&last>.9&&r<.1){if(t0!==null)laps.push((s.t-t0).toFixed(1)+(far>.9?'':'(short)'));t0=s.t;far=0}if(r<.95)far=Math.max(far,r);last=r})
+ console.log(f.slice(11,17),A.length,'rows',(A[A.length-1].t-A[0].t).toFixed(0)+' s from '+A[0].t.toFixed(0),'nose>20/30/35',n.map(x=>x.toFixed(1)).join(' '),'laps',laps.join(' '),'gear0',(A.filter(s=>!s.gear).length/A.length).toFixed(2))}

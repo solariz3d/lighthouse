@@ -7,9 +7,9 @@
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, first block 15 lines at most, or the packet's number. MAP.md in the graph's `allow`: its rows go in the BRANCH (L414 red). Every path, evidence too, must fit `allow` (`.rs` goes as `.txt`, L420 red). Say "handed on" only after a green.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested". Whole pictures: T-180 `test/same.js`; `NODE_OPTIONS=--max-old-space-size=1500` before a test run.
 
-**D1003 newest: `p-d1003-cause-B`: the road's twist under a turned car, in `t_9` (`Z:/consonance/b-d1003`: `again.sh`, `exam.sh`, `laps.js`; patch `twist2.patch`, Alpha commits). NEXT: its strength on the brake (point 6). `b30` stays beside it. Before it `p-d1002-spin-B`.**
-**Before it: `p-d1002-dials-B` (level, temper, nearest car on the page, all off, 9bcd810; Charlie needs its `net_patch.txt`; owed: habits from a seed). Before it `p-d1002-shift-B` (gears held, not driven), `p-d1002-pace-B`.**
-**D1002 seat (ASSETTO): `handback/p-d1002-seat-B_2026-12-31.md`.** t180-ai-driver `b-d1002` 3f463cd. Any weights to a car on D: `Z:/consonance/b-d1002/brain_car.sh`; the seat on four recordings: `check4.sh`; a drive read: `seat_look.js`. Not driven yet. Before it: `p-l420-grid-B`, `-car-B`, `-page-B`.
+**D1004 newest: `p-d1004-car-B`: car `k_1` from all his drives, beside `t_9` (`Z:/consonance/b-d1004`: `again.sh`, `two.sh`, `laps.js`). The old his-lap exam gave no turning: its figures are void. NEXT: braking with the nose out (4,732 forgiven from a stand); new falls into `v1/`. Before it `p-d1003-cause-B`, `p-d1002-spin-B`.**
+**Before it: `p-d1002-dials-B` (level, temper, nearest car on the page, all off, 9bcd810; owed: habits from a seed). Before it `p-d1002-shift-B` (gears held, not driven), `p-d1002-pace-B`.**
+**D1002 seat (ASSETTO): `handback/p-d1002-seat-B_2026-12-31.md`.** t180-ai-driver `b-d1002` 3f463cd. Any weights to a car on D: `Z:/consonance/b-d1002/brain_car.sh`; the seat on four recordings: `check4.sh`; a drive read: `seat_look.js`. Not driven yet.
 
 **D991 gates (ROOM): `handback/p-d991-gates-B_2026-12-30.md`.** Open: `a & git push` is not seen.
 

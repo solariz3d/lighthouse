@@ -1,0 +1,32 @@
+P_cheaper-3  centrifu k_1   round 22/24 307.0 s | lost at 2 at 1637-1647
+P_cheaper-3  centrifu t_9   round 22/24 307.3 s | lost at 2 at 1587-1613
+P_cheaper-3  eagleton k_1   round 24/24 107.1 s | lost at 
+P_cheaper-3  eagleton t_9   round 24/24 107.1 s | lost at 
+P_cheaper-3  sakura_s k_1   round 19/24 207.6 s | lost at 5 at 4083-4102
+P_cheaper-3  sakura_s t_9   round 22/24 207.6 s | lost at 2 at 4082-4103
+P_cheaper-3  thunderh k_1   round 24/24 122.1 s | lost at 
+P_cheaper-3  thunderh t_9   round 24/24 122.9 s | lost at 
+S_hard-1     centrifu k_1   round 15/24 303.9 s | lost at 2 at 1536-1585, 1 at 2233, 1 at 9888, 5 at 10067-10153
+S_hard-1     centrifu t_9   round 3/24 304.0 s | lost at 1 at 2237, 20 at 9894-10091
+S_hard-1     eagleton k_1   round 16/24 106.5 s | lost at 4 at 2046-2078, 1 at 4270, 3 at 5948-5966
+S_hard-1     eagleton t_9   round 18/24 106.3 s | lost at 4 at 534-591, 2 at 5954-5964
+S_hard-1     sakura_s k_1   round 0/24 - s | lost at 22 at 771-867, 1 at 4102, 1 at 5078
+S_hard-1     sakura_s t_9   round 0/24 - s | lost at 19 at 808-836, 2 at 4096-4101, 3 at 5075-5080
+S_hard-1     thunderh k_1   round 0/24 - s | lost at 24 at 3153-3251
+S_hard-1     thunderh t_9   round 0/24 - s | lost at 24 at 3155-3256
+T_spin-1     centrifu k_1   round 24/24 306.2 s | lost at 
+T_spin-1     centrifu t_9   round 7/24 306.1 s | lost at 1 at 1607, 2 at 9732-9743, 14 at 9979-10066
+T_spin-1     eagleton k_1   round 24/24 107.0 s | lost at 
+T_spin-1     eagleton t_9   round 23/24 106.8 s | lost at 1 at 1061
+T_spin-1     sakura_s k_1   round 0/24 - s | lost at 1 at 834, 4 at 4089-4102, 19 at 5074-5082
+T_spin-1     sakura_s t_9   round 0/24 - s | lost at 1 at 835, 3 at 4091-4099, 20 at 5074-5080
+T_spin-1     thunderh k_1   round 4/24 122.6 s | lost at 20 at 3241-3294
+T_spin-1     thunderh t_9   round 19/24 123.3 s | lost at 2 at 3249-3364, 3 at 4867-4884
+U_far-1      centrifu k_1   round 24/24 312.6 s | lost at 
+U_far-1      centrifu t_9   round 24/24 312.6 s | lost at 
+U_far-1      eagleton k_1   round 24/24 111.0 s | lost at 
+U_far-1      eagleton t_9   round 24/24 110.9 s | lost at 
+U_far-1      sakura_s k_1   round 23/24 211.8 s | lost at 1 at 4076
+U_far-1      sakura_s t_9   round 23/24 211.8 s | lost at 1 at 4075
+U_far-1      thunderh k_1   round 24/24 125.3 s | lost at 
+U_far-1      thunderh t_9   round 24/24 126.3 s | lost at 
