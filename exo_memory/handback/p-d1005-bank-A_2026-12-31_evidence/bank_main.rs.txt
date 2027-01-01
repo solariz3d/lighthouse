@@ -1,0 +1,104 @@
+//! bank read <road list> <track> <drive.tsv> <out.tsv> : the game's own motion laid on the road file, and what the practice car's sums say at the same place
+//! Everything + to the LEFT, m, s, rad, m/s2. Loads in m/s2 of the whole car.
+use place::*;
+fn text(p: &str) -> String { std::fs::read_to_string(p).unwrap_or_else(|e| panic!("{p}: {e}")) }
+
+pub struct World1 { pub w: World, pub fr: f32 }
+pub fn world(list: &str, id: &str) -> World1 {
+    let t = text(list); let mut fig = String::new(); let mut got = None;
+    for l in t.lines() { let q: Vec<&str> = l.trim().split('|').collect(); if q[0] == "figures" { fig = text(q[1]); } else if q[0] == id { got = Some((q[1].to_string(), q[2].to_string(), q[4].parse::<f32>().unwrap())); } }
+    let (folder, car, fr) = got.unwrap_or_else(|| panic!("no {id} in {list}")); let mut w = World::new(Figures::read(&fig).unwrap()); w.add_road(Road::load(&folder, id).unwrap(), CarFile::read(&text(&car)).unwrap(), fr); World1 { w, fr }
+}
+
+/// one decision of a recorded drive, smoothed over 9 of them
+#[derive(Clone, Copy, Default, Debug)]
+pub struct Row1 { pub ok: bool, pub t: f64, pub row: f64, pub d: f32, pub v: f32, pub nose: f32, pub yaw: f32, pub h: f32, pub load: [f32; 4], pub gear: i32, pub turbine: f32, pub burner: f32, pub stick: f32, pub gas: f32, pub brake: f32, pub over: f32, pub jacks: f32, pub way: f32, pub turn: f32, pub on: f32, pub up: f32 }
+
+/// slope and bend in time of a fit of the second order over the samples around i
+fn fit(t: &[f64], x: &[f64], i: usize, h: usize) -> (f64, f64, f64) {
+    let (mut s, mut r) = ([0f64; 5], [0f64; 3]); for k in i - h..=i + h { let u = t[k] - t[i]; let mut p = 1.0; for j in 0..5 { s[j] += p; if j < 3 { r[j] += p * x[k]; } p *= u; } }
+    let m = [[s[0], s[1], s[2]], [s[1], s[2], s[3]], [s[2], s[3], s[4]]]; let det = |m: &[[f64; 3]; 3]| m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    let d = det(&m); let c = |k: usize| { let mut q = m; for j in 0..3 { q[j][k] = r[j]; } det(&q) / d }; (c(0), c(1), 2.0 * c(2))
+}
+
+pub fn drive(file: &str, r: &Road, mass: f32) -> Vec<Row1> {
+    let t = text(file); let mut l = t.lines(); let head: Vec<&str> = l.next().unwrap().split('\t').collect(); let c = |n: &str| head.iter().position(|x| *x == n).unwrap_or_else(|| panic!("no column {n}"));
+    let ix = ["t", "row", "d", "v", "nose", "yaw", "h", "load0", "load1", "load2", "load3", "gear", "turbine", "burner", "p_stick", "p_gas", "p_brake", "p_burner", "p_jacks"].map(c);
+    let q: Vec<[f64; 19]> = l.filter(|x| !x.is_empty()).map(|x| { let f: Vec<&str> = x.split('\t').collect(); ix.map(|i| f[i].parse::<f64>().unwrap_or(f64::NAN)) }).collect();
+    let n = r.n as f64; let t: Vec<f64> = q.iter().map(|x| x[0]).collect(); let mut row = vec![]; let mut add = 0.0; for (i, x) in q.iter().enumerate() { if i > 0 { let was: f64 = q[i - 1][1]; if x[1] - was < -n / 2.0 { add += n; } else if x[1] - was > n / 2.0 { add -= n; } } row.push(x[1] + add); }
+    let d: Vec<f64> = q.iter().map(|x| x[2]).collect(); let v: Vec<f64> = q.iter().map(|x| x[3]).collect(); let hh: Vec<f64> = q.iter().map(|x| x[6]).collect(); let h = 4; let mut way = vec![0f64; q.len()]; let mut out = vec![Row1::default(); q.len()];
+    for i in 0..q.len() { let x = &q[i]; let o = &mut out[i]; *o = Row1 { t: x[0], row: row[i], d: x[2] as f32, v: x[3] as f32, nose: x[4] as f32, yaw: x[5] as f32, h: x[6] as f32, load: [7, 8, 9, 10].map(|k| x[k] as f32 / mass), gear: x[11] as i32, turbine: x[12] as f32, burner: x[13] as f32, stick: x[14] as f32, gas: x[15] as f32, brake: x[16] as f32, over: x[17] as f32, jacks: x[18] as f32, ..*o };
+        if i < h || i + h >= q.len() || t[i + h] - t[i - h] > 0.15 || x[3] < 20.0 || q[i - h..=i + h].iter().any(|y| y.iter().any(|z| !z.is_finite())) { continue; }
+        o.ok = true; let g = r.at(Row::new(row[i].rem_euclid(n)), x[2] as f32); let (_, s, _) = fit(&t, &d, i, h); way[i] = (s * g.wide as f64 / x[3]).clamp(-1.0, 1.0).asin(); o.way = way[i] as f32; o.on = fit(&t, &v, i, h).1 as f32; o.up = fit(&t, &hh, i, h).1 as f32; }
+    for i in 0..q.len() { if i < h || i + h >= q.len() || !out[i - h..=i + h].iter().all(|o| o.ok) { out[i].turn = f32::NAN; continue; } let (_, w, _) = fit(&t, &way, i, h); let g = r.at(Row::new(row[i].rem_euclid(n)), d[i] as f32); out[i].turn = w as f32 + g.bend * out[i].v * out[i].way.cos(); }
+    for o in &mut out { if !o.turn.is_finite() { o.ok = false; } } out
+}
+fn feet(o: &Row1) -> [f32; 4] { let b = o.brake; let f = (1.0 - b) * (1.0 - o.burner); [b, f * (1.0 - o.gas), f * o.gas, o.burner * (1.0 - b)] }
+
+fn read(a: &[String]) {
+    let w = world(&a[0], &a[1]); let tr = &w.w.tracks[0]; let (r, c) = (&tr.road, &tr.car); let dr = drive(&a[2], r, w.w.figures.mass); let n = r.n as f64;
+    let mut s = String::from("t\trow\td\tv\tnose\tyaw\tway\tturn\thop\tup\tload\tl0\tl1\tl2\tl3\troad\tair\tacross\tfile_g\tfile_r\tonward\talong_g\tsure\tside\tdown\tbend\tpress\ttwist\tbowl\twarp\tslope\tstick\tgas\tbrake\tburner\tturbine\tleft\tright\tflight\n");
+    for o in dr.iter().filter(|o| o.ok) { let p = Row::new(o.row.rem_euclid(n)); let g = r.at(p, o.d); let air = c.air(o.v); let road = g.pressed(o.way) * o.v * o.v + g.down + air; let load: f32 = o.load.iter().sum(); let f = feet(o); let k = if o.nose < 0.0 { -1.0 } else { 1.0 };
+        let hg = c.hold(o.nose, load - air, o.v, &f); let hr = c.hold(o.nose, road - air, o.v, &f); let (a1, b1) = r.room(p); let hop = o.h - g.high; let e = (r.at(p, o.d + 0.5).high - r.at(p, o.d - 0.5).high) / 1.0;
+        s += &[o.t as f32, p.f32(), o.d, o.v, o.nose, o.yaw, o.way, o.turn, hop, o.up, load, o.load[0], o.load[1], o.load[2], o.load[3], road, air, o.turn * o.v - g.side, k * hg.across, k * hr.across, o.on - g.along, hg.along, hg.sure, g.side, g.down, g.bend, g.press, g.twist, g.bowl, g.warped(o.way + o.nose), e, o.stick, o.gas, o.brake, o.burner, o.turbine, b1 - o.d, o.d - a1, r.flight(p).is_some() as u8 as f32].map(|x| format!("{x:.4}")).join("\t"); s.push('\n'); }
+    std::fs::write(&a[3], s).unwrap();
+}
+
+/// bank roll <road list> <track> <drive.tsv> <s> <row from>.. : put down as the real one was, pressed as it was pressed, one thing after another held to the game's own; how far to the left of the game it is then
+fn roll(a: &[String]) {
+    let w = world(&a[0], &a[1]); let r = &w.w.tracks[0].road; let dr = drive(&a[2], r, w.w.figures.mass); let long: f64 = a[3].parse().unwrap(); let n = r.n as f64; let every: usize = std::env::var("EVERY").ok().and_then(|x| x.parse().ok()).unwrap_or(21);
+    let kinds = ["nothing", "nose", "nose+speed", "nose+speed+load", "nose+speed+push", "load", "push"];
+    for from in &a[4..] { let from: f64 = from.parse().unwrap(); let Some(i0) = dr.iter().position(|o| { let p = o.row.rem_euclid(n); o.ok && p >= from && p < from + 6.0 }) else { continue }; println!("== from row {:.0}: after s | game row, d, nose, km/h | d of the practice car less the game's: {}", dr[i0].row, kinds.join(" | "));
+        let mut all = vec![]; for (k, _) in kinds.iter().enumerate() { all.push(one(&w, &dr, i0, long, |f, o, g| { let (ns, sp, ld, pu) = (matches!(k, 1..=4), matches!(k, 2..=4), matches!(k, 3 | 5), matches!(k, 4 | 6)); if ns { f.nose = Some((o.nose, o.yaw)); } if sp { f.speed = Some(o.v); } if ld { f.load = Some(o.load.iter().sum()); } if pu { f.across = Some(o.turn * o.v - g.side); } })); }
+        let mut j = every; while i0 + j < dr.len() && dr[i0 + j].t - dr[i0].t <= long { let o = &dr[i0 + j]; println!("  {:.2} | {:.0} {:+.2} {:+.0} {:.0} | {}", o.t - dr[i0].t, o.row.rem_euclid(n), o.d, o.nose.to_degrees(), o.v * 3.6, all.iter().map(|x| x.get(j).map_or("   -  ".into(), |z| format!("{:+.2}", z.0 - o.d))).collect::<Vec<_>>().join(" | ")); j += every; } }
+}
+/// -> after every decision (d, nose, v, high, load)
+pub fn one(w: &World1, dr: &[Row1], i0: usize, long: f64, hold: impl Fn(&mut Force, &Row1, &At)) -> Vec<(f32, f32, f32, f32, f32)> { one_as(w, dr, i0, long, std::env::var("BODY").is_ok(), hold) }
+pub fn one_as(w: &World1, dr: &[Row1], i0: usize, long: f64, body: bool, hold: impl Fn(&mut Force, &Row1, &At)) -> Vec<(f32, f32, f32, f32, f32)> {
+    let r = &w.w.tracks[0].road; let n = r.n as f64; let o = &dr[i0]; let mut p = Place::new(&w.w, 1, 1, Widths::NONE); p.hand = f32::INFINITY; p.body = body;
+    p.put(0, &Start { track: 0, row: o.row.rem_euclid(n), d: o.d, speed: o.v, way: o.way, nose: o.nose }); p.set(0, o.yaw, o.stick, o.turbine, o.burner, o.gear); let g = r.at(Row::new(o.row.rem_euclid(n)), o.d); let hop = o.h - g.high; let down: f32 = o.load.iter().sum(); if down < 2.0 && hop > 0.1 { p.lift(0, hop - 0.05, o.up); }
+    let mut out = vec![(o.d, o.nose, o.v, hop, down)]; for j in i0..dr.len() - 1 { let o = &dr[j]; if o.t - dr[i0].t > long || !o.ok { break; } let many = ((dr[j + 1].t - o.t) / DT as f64).round().clamp(1.0, 12.0) as usize;
+        let c = p.truth()[0]; let g = r.at(Row::new((c.row as f64).rem_euclid(n)), c.d); let mut f = Force::default(); hold(&mut f, o, &g); p.force(0, f); for _ in 0..many { p.step_small(&[[o.stick, o.gas - o.brake, if o.over > 0.0 { 1.0 } else { -1.0 }, if o.jacks > 0.0 { 1.0 } else { -1.0 }, press::BY_RULE]]); } let c = p.truth()[0]; if p.ended()[0] != Ended::No { break; } out.push((c.d, c.nose, c.speed, c.high, c.weight_now * G)); } out
+}
+
+/// bank weights <road list> <track> <drive.tsv> <out.tsv> : held to the game's nose, speed and push all the way and put down anew every 2 s, so that only the weight is the practice car's own: with the one spring, with the body on its wheels. Rows from 0.4 s after each putting down
+fn weights(a: &[String]) {
+    let w = world(&a[0], &a[1]); let tr = &w.w.tracks[0]; let (r, c) = (&tr.road, &tr.car); let dr = drive(&a[2], r, w.w.figures.mass); let n = r.n as f64; let mut s = String::from("t\trow\td\tv\tnose\tload\thop\troad\tspring\tspring_high\tbody\tbody_high\tacross\tpush_game\tpush_spring\tpush_body\n"); let mut i = 0;
+    while i + 5 < dr.len() { if !dr[i].ok || dr[i].v < 35.0 { i += 1; continue; } let f = |f: &mut Force, o: &Row1, g: &At| { f.nose = Some((o.nose, o.yaw)); f.speed = Some(o.v); f.across = Some(o.turn * o.v - g.side); };
+        let x = one_as(&w, &dr, i, 2.0, false, f); let y = one_as(&w, &dr, i, 2.0, true, f); let m = x.len().min(y.len()); for j in 0..m { let o = &dr[i + j]; if o.t - dr[i].t < 0.4 || !o.ok { continue; } let p = Row::new(o.row.rem_euclid(n)); let g = r.at(p, o.d); let air = c.air(o.v); let load: f32 = o.load.iter().sum(); let ft = feet(o); let k = if o.nose < 0.0 { -1.0 } else { 1.0 }; let push = |l: f32| k * c.hold(o.nose, l - air, o.v, &ft).across;
+            s += &[o.t as f32, p.f32(), o.d, o.v, o.nose, load, o.h - g.high, g.pressed(o.way) * o.v * o.v + g.down + air, x[j].4, x[j].3, y[j].4, y[j].3, o.turn * o.v - g.side, push(load), push(x[j].4), push(y[j].4)].map(|z| format!("{z:.3}")).join("\t"); s.push('\n'); } i += m.max(2) - 1; }
+    std::fs::write(&a[3], s).unwrap();
+}
+
+/// bank shape <road list> <track> <drive.tsv> <out.tsv> : the pull the way itself asks, from the car's true path in the world (row, d, h laid on the road's frame, fitted over 17 decisions), beside what the road file's bend and press say of the same path
+fn shape(a: &[String]) {
+    let w = world(&a[0], &a[1]); let r = &w.w.tracks[0].road; let dr = drive(&a[2], r, w.w.figures.mass); let n = r.n as f64; let t: Vec<f64> = dr.iter().map(|o| o.t).collect(); let hh = 8;
+    let p: Vec<[f64; 3]> = dr.iter().map(|o| { let q = Row::new(o.row.rem_euclid(n)); let g = r.at(q, o.d); r.world(q, o.d, g.high).map(|x| x as f64) }).collect(); let mut s = String::from("t\trow\td\tv\tnose\tload\tturnv_path\tturnv_file\tpress_path\tpress_file\tslope\tspeed_path\tturnv_flat\n");
+    for i in hh..dr.len() - hh { let o = &dr[i]; if !o.ok || t[i + hh] - t[i - hh] > 0.25 { continue; } let q = Row::new(o.row.rem_euclid(n)); let g = r.at(q, o.d); let k = [0, 1, 2].map(|c| { let x: Vec<f64> = (i - hh..=i + hh).map(|j| p[j][c] - p[i][c]).collect(); fit(&t[i - hh..=i + hh], &x, hh, hh) }); let (vel, acc) = (k.map(|x| x.1), k.map(|x| x.2));
+        let (_, u, l) = r.frame(q); let e = (r.at(q, o.d + 0.4).high - r.at(q, o.d - 0.4).high) / 0.8; let dot = |a: &[f64; 3], b: &[f64; 3]| a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let norm = |a: [f64; 3]| { let m = dot(&a, &a).sqrt(); a.map(|x| x / m) };
+        let f = norm(vel); let up = norm([0, 1, 2].map(|c| u[c] as f64 - e as f64 * l[c] as f64)); let c0 = dot(&up, &f); let up = norm([0, 1, 2].map(|c| up[c] - c0 * f[c])); let left0 = [0, 1, 2].map(|c| l[c] as f64 + e as f64 * u[c] as f64); let cl = dot(&left0, &f); let cu = dot(&left0, &up); let left = norm([0, 1, 2].map(|c| left0[c] - cl * f[c] - cu * up[c]));
+        let c1 = dot(&{ let x = u.map(|z| z as f64); x }, &f); let uf = norm([0, 1, 2].map(|c| u[c] as f64 - c1 * f[c])); let lf0 = l.map(|z| z as f64); let (x1, x2) = (dot(&lf0, &f), dot(&lf0, &uf)); let lf = norm([0, 1, 2].map(|c| lf0[c] - x1 * f[c] - x2 * uf[c]));
+        s += &[o.t, q.f64(), o.d as f64, o.v as f64, o.nose as f64, o.load.iter().sum::<f32>() as f64, dot(&acc, &left), (o.turn * o.v) as f64, dot(&acc, &up), (g.pressed(o.way) * o.v * o.v) as f64, e as f64, dot(&vel, &vel).sqrt(), dot(&acc, &lf)].map(|z| format!("{z:.4}")).join("\t"); s.push('\n'); }
+    std::fs::write(&a[3], s).unwrap();
+}
+
+/// bank lean <road list> <track> <drive.tsv> : the turning by the car's own yaw (less the nose's) against the turning of its path, and how far the body leans against the road, from nose_y and left_y
+fn lean(a: &[String]) {
+    let w = world(&a[0], &a[1]); let r = &w.w.tracks[0].road; let dr = drive(&a[2], r, w.w.figures.mass); let n = r.n as f64; let tx = text(&a[2]); let mut l = tx.lines(); let head: Vec<&str> = l.next().unwrap().split('\t').collect(); let c = |n: &str| head.iter().position(|x| *x == n).unwrap(); let (a1, b1) = (c("nose_y"), c("left_y")); let ny: Vec<(f64, f64)> = l.filter(|x| !x.is_empty()).map(|x| { let f: Vec<&str> = x.split('\t').collect(); (f[a1].parse().unwrap(), f[b1].parse().unwrap()) }).collect();
+    let t: Vec<f64> = dr.iter().map(|o| o.t).collect(); let nn: Vec<f64> = dr.iter().map(|o| o.nose as f64).collect(); println!("t\tload\tv\texcess\tlean\tpress\tflat\tturnv");
+    for i in 8..dr.len() - 8 { let o = &dr[i]; if !o.ok || o.v < 40.0 || t[i + 8] - t[i - 8] > 0.25 { continue; } let q = Row::new(o.row.rem_euclid(n)); let g = r.at(q, o.d); let mean = |f: &dyn Fn(usize) -> f64| (i - 5..=i + 5).map(f).sum::<f64>() / 11.0; let dn = fit(&t, &nn, i, 5).1; let yaw = mean(&|j| dr[j].yaw as f64); let (sn, cn) = (nn[i].sin(), nn[i].cos());
+        // gravity along the body's left, turned into the way's left: the height of that direction; the road's own says side = -9.81 x its height
+        let left_y = mean(&|j| { let (f, l) = ny[j]; cn * l + sn * f }); let road_y = -(g.side as f64) / 9.81; let up_y = (g.down as f64 / 9.81).max(0.2); println!("{:.3}\t{:.3}\t{:.3}\t{:.4}\t{:.5}\t{:.3}\t{up_y:.3}\t{:.3}", o.t, o.load.iter().sum::<f32>(), o.v, (yaw - dn) * o.v as f64 - (o.turn * o.v) as f64, (left_y - road_y) / up_y, g.pressed(o.way) * o.v * o.v, o.turn * o.v); }
+}
+
+/// bank rolls <road list> <track> <drive.tsv> <s> : put down every second of the drive and rolled so long, nose and speed held to the game's, the rest the car's own; d of the practice car less the game's at the end, + to the turn's inside. kinds: nose+speed; nose alone
+fn rolls(a: &[String]) {
+    let w = world(&a[0], &a[1]); let r = &w.w.tracks[0].road; let dr = drive(&a[2], r, w.w.figures.mass); let long: f64 = a[3].parse().unwrap(); let n = r.n as f64; let mut last = -1.0; println!("row\tload\tpress\tside\tnose\tinside\terr\terr_nose\tleft\tright\tlight");
+    for i in 0..dr.len() { let o = &dr[i]; if !o.ok || o.v < 45.0 || o.t - last < 1.0 { continue; } last = o.t; let m = (long / 0.012) as usize; if i + m + 2 >= dr.len() || !dr[i..=i + m + 1].iter().all(|x| x.ok) { continue; }
+        if (0..=m).step_by(8).any(|k| r.flight(Row::new(dr[i + k].row.rem_euclid(n))).is_some()) { continue; }
+        let at = |k: usize| { let x = &dr[i + k]; (r.at(Row::new(x.row.rem_euclid(n)), x.d), *x) }; let mut z = [0f32; 6]; for k in 0..m { let (g, x) = at(k); z[0] += x.load.iter().sum::<f32>(); z[1] += g.pressed(x.way) * x.v * x.v + g.down; z[2] += g.side; z[3] += x.nose; z[4] += x.turn * x.v - g.side; z[5] += (x.load.iter().sum::<f32>() < 15.0) as u8 as f32; } for q in &mut z { *q /= m as f32; } let s = if z[4] < 0.0 { -1.0 } else { 1.0 };
+        let x = one_as(&w, &dr, i, long, false, |f, o, _| { f.nose = Some((o.nose, o.yaw)); f.speed = Some(o.v); }); let y = one_as(&w, &dr, i, long, false, |f, o, _| { f.nose = Some((o.nose, o.yaw)); }); let e = dr[i + m].d; let (a1, b1) = r.room(Row::new(dr[i + m].row.rem_euclid(n))); let g = |v: &Vec<(f32, f32, f32, f32, f32)>| v.get(m).map_or(f32::NAN, |q| (q.0 - e) * s);
+        println!("{:.0}\t{}", o.row.rem_euclid(n), [z[0], z[1], z[2] * s, z[3].abs().to_degrees(), z[4].abs(), g(&x), g(&y), b1 - e, e - a1, z[5]].map(|q| format!("{q:.3}")).join("\t")); }
+}
+
+fn main() { let a: Vec<String> = std::env::args().skip(1).collect(); match a[0].as_str() { "read" => read(&a[1..]), "roll" => roll(&a[1..]), "rolls" => rolls(&a[1..]), "lean" => lean(&a[1..]), "shape" => shape(&a[1..]), "weights" => weights(&a[1..]), x => panic!("{x}?") } }

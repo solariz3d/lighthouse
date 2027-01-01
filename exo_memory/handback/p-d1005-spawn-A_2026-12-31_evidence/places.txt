@@ -1,0 +1,24 @@
+thunderhead_raceway__no_dogbowls rows [33m9393[39m
+thtrack.kn5 AC_TIME_0_L -100.2 -6.9 -27.1 row [33m2[39m off 12.8 dy -0.76 look 4deg
+thtrack.kn5 AC_HOTLAP_START_0 455.7 37.0 -3.5 row [33m-1241[39m off 5.9 dy 2.53 look 1deg
+thtrack.kn5 AC_START_1 -84.6 -4.9 -45.8 row [33m-13[39m off 6.7 dy 1.27 look 2deg
+thtrack.kn5 AC_TIME_0_R -100.2 -9.1 -58.8 row [33m3[39m off 19.1 dy -2.95 look 4deg
+eagleton__eagleton rows [33m8627[39m
+ertrack.kn5 AC_START_1 -71.0 2.4 13.5 row [33m-5[39m off 4.2 dy 1.31 look 1deg
+ertrack.kn5 AC_HOTLAP_START_0 -313.2 -14.2 -74.0 row [33m-642[39m off 2.3 dy 1.06 look 3deg
+timinglong.kn5 AC_TIME_0_L -52.9 4.1 -5.6 row [33m13[39m off 15.5 dy 2.96 look 0deg
+timinglong.kn5 AC_TIME_0_R -52.9 4.1 42.9 row [33m13[39m off 33.3 dy 2.96 look 0deg
+centrifuge rows [33m36300[39m
+centrifuge.kn5 AC_START_1 -14.6 2.3 305.4 row [33m-4[39m off 6.3 dy 3.17 look 0deg
+centrifuge.kn5 AC_TIME_0_L -0.0 -2.5 281.2 row [33m11[39m off 18.9 dy -1.69 look 3deg
+centrifuge.kn5 AC_TIME_0_R -0.0 -4.3 321.1 row [33m11[39m off 21.4 dy -3.46 look 3deg
+centrifuge.kn5 AC_HOTLAP_START_0 60.9 19.5 -202.9 row [33m-1605[39m off 4.8 dy 3.29 look 2deg
+sakura_speedway rows [33m21787[39m
+sktrack.kn5 AC_START_1 955.4 0.9 94.5 row [33m-6[39m off 3.1 dy 1.55 look 0deg
+sktrack.kn5 AC_TIME_0_L 933.9 -4.7 112.4 row [33m16[39m off 15.6 dy -4.14 look 0deg
+sktrack.kn5 AC_TIME_0_R 933.9 -4.7 11.4 row [33m15[39m off 86.1 dy -4.14 look 0deg
+sktrack.kn5 AC_HOTLAP_START_0 1324.8 18.5 -353.8 row [33m-2035[39m off 6.1 dy 2.08 look 5deg
+thunderhead_raceway__no_dogbowls | marker 455.69 37.00 -3.50 | by the line -2.77 tilt 2.7
+eagleton__eagleton | marker -313.24 -14.17 -73.96 | by the line -0.95 tilt 3.0
+centrifuge | marker 60.93 19.48 -202.92 | by the line -3.77 tilt 7.7 | -738.30 Sphere_SUB0 16.5deg ; 699.34 Sphere_SUB0 16.5deg ; -744.40 Sp
+sakura_speedway | marker 1324.82 18.47 -353.85 | by the line -3.54 tilt 14.8

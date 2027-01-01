@@ -1,0 +1,12 @@
+// each marker of each track against our line: row, metres off it, height over it, angle of its look to the line's way
+const G=require('C:/consonance-scratch/a-l420/harness/tools/gate286.js'),{readKn5}=require('C:/consonance-scratch/a-l420/harness/tools/kn5read286.js'),fs=require('fs'),path=require('path');
+const R='G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/';
+for(const [t,l] of [['thunderhead_raceway','no_dogbowls'],['eagleton','eagleton'],['centrifuge',''],['sakura_speedway','']]){
+ const id=l?t+'__'+l:t,P=fs.readFileSync('Z:/consonance/b-d1002/roads/line/t180_profile_'+id+'.csv','utf8').split(/\r?\n/).filter(x=>/^[\d-]/.test(x)).map(x=>x.split(',').map(Number)),N=P.length;
+ console.log('\n'+id,'rows',N);
+ const ini=path.join(R,t,l?`models_${l}.ini`:'models.ini');const ks=fs.existsSync(ini)?[...fs.readFileSync(ini,'latin1').matchAll(/^\s*FILE\s*=\s*(\S.*?)\s*$/gm)].map(m=>m[1]):fs.readdirSync(R+t).filter(f=>/\.kn5$/.test(f));
+ for(const k of ks)for(const d of readKn5(path.join(R,t,k)).dummies)if(/HOTLAP|AC_TIME_|AC_START_[01]$|AC_PIT_[01]$|AC_AB/.test(d.name)){
+  let b=[1e9,0];P.forEach((p,r)=>{const m=Math.hypot(...[0,1,2].map(i=>p[i+1]-d.pos[i]));if(m<b[0])b=[m,r]});
+  const r=b[1],a=P[(r+N-4)%N],c=P[(r+4)%N],v=[1,2,3].map(i=>c[i]-a[i]),h=Math.hypot(...v),f=Math.hypot(...d.fwd),dot=v.reduce((s,x,i)=>s+x/h*d.fwd[i]/f,0);
+  console.log(k,d.name,d.pos.map(x=>x.toFixed(1)).join(' '),'row',r>N/2?r-N:r,'off',b[0].toFixed(1),'dy',(d.pos[1]-P[r][2]).toFixed(2),'look',(Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI).toFixed(0)+'deg');
+ }}

@@ -1,0 +1,18 @@
+rolls of 1.2 s 3724 left out 544
+m too far in at the end, old > new (middle; half of them within; share further off than before by over 0.3 m)
+thund  flat or outward lean        n  137 | +0.44 > +0.29 | size 1.38 > 1.29 | nearer 18 further 3
+thund  bank                        n  490 | +0.99 > +0.24 | size 1.77 > 1.21 | nearer 235 further 32
+thund  bank, heavy press           n  130 | +2.35 > +0.74 | size 2.59 > 1.41 | nearer 128 further 1
+sakur  flat or outward lean        n  145 | +0.47 > +0.04 | size 1.38 > 0.97 | nearer 48 further 6
+sakur  bank                        n  390 | +1.13 > +0.01 | size 1.81 > 1.28 | nearer 205 further 53
+sakur  bank, heavy press           n  132 | +1.46 > -0.19 | size 2.15 > 1.55 | nearer 95 further 17
+sakur  no bank to speak of, heavy  n   31 | +0.54 > -0.14 | size 1.12 > 0.77 | nearer 16 further 6
+eagle  flat or outward lean        n  104 | +0.05 > -0.01 | size 1.37 > 1.30 | nearer 4 further 0
+eagle  bank                        n  268 | +0.59 > +0.14 | size 1.50 > 1.06 | nearer 90 further 8
+eagle  bank, heavy press           n   34 | +1.46 > +0.11 | size 1.68 > 0.93 | nearer 27 further 4
+centr  flat or outward lean        n  443 | -0.13 > -0.20 | size 1.06 > 0.97 | nearer 60 further 8
+centr  bank                        n 1203 | +1.13 > +0.39 | size 1.66 > 1.10 | nearer 843 further 37
+centr  bank, heavy press           n  658 | +1.12 > +0.33 | size 1.59 > 0.88 | nearer 565 further 12
+centr  no bank to speak of, heavy  n   74 | +0.57 > +0.32 | size 1.22 > 1.02 | nearer 31 further 6
+Thunderhead 8480 to 8800, row old new: 8516 +0.1 +0.0; 8597 +2.1 +1.2; 8683 +5.6 +4.9; 8767 +1.5 -0.2; 8513 +0.1 +0.1; 8594 +2.1 +1.2; 8680 +6.7 +6.0; 8764 +1.8 +0.2; 8510 +0.0 -0.0; 8591 +2.2 +1.4; 8518 +0.6 +0.5; 8599 +1.9 +1.0; 8684 +0.7 -0.1; 8767 +1.9 +0.9; 8518 +0.6 +0.6; 8599 +1.9 +1.0; 8684 +0.7 -0.1; 8767 +1.9 +0.8;
+made worse by over 0.5 m: [((np.str_('thund'), 7300), 7), ((np.str_('thund'), 1800), 5), ((np.str_('sakur'), 6500), 3), ((np.str_('sakur'), 10200), 3), ((np.str_('sakur'), 10600), 3), ((np.str_('sakur'), 13100), 3), ((np.str_('sakur'), 19400), 3), ((np.str_('sakur'), 6300), 2), ((np.str_('sakur'), 6600), 2), ((np.str_('sakur'), 6800), 2), ((np.str_('sakur'), 14400), 2), ((np.str_('sakur'), 9400), 2), ((np.str_('eagle'), 3100), 2), ((np.str_('eagle'), 5400), 2)]

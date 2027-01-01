@@ -1,0 +1,10 @@
+#!/bin/bash
+# one drive of e_d903_kmore1 from the hotlap place; ends by itself; his folders listed before and compared after. The four below are set only by the try on copies
+WORK=${WORK:-Z:/consonance/b-d1002/work}; RUNS=${RUNS:-Z:/consonance/a-d1005/hotlap/runs}; STORE=${STORE:-Z:/consonance/b-d1002/store}; HEAVY=${HEAVY:-C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js}
+no() { echo "NOT STARTED: $1"; exit 1; }
+[ -e /c/Consonance/data/heavy-run.hold ] && no "a hold stands"
+tasklist | grep -iE '^(acs|AssettoCorsa|Content Manager|acmanager)' && no "the game or its manager is open"
+[ -e $WORK/STOP ] && no "$WORK/STOP is there"
+[ -e $RUNS/A-1-e_d903_kmore1-hotlap ] && no "this drive has been started before: copy the order to a new name"
+mkdir -p $WORK
+node C:/consonance-scratch/a-l420/harness/tools/queue987.js Z:/consonance/a-d1005/hotlap/queue $RUNS $WORK --store $STORE --until "$(date -u -d "+829 seconds" +%Y-%m-%dT%H:%M:%SZ)" --heavy $HEAVY --once

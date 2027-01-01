@@ -1,0 +1,3 @@
+k_1: nose 0-8 n 291 lost 12;nose 8-20 n 216 lost 6;nose 20-35 n 181 lost 17;nose 35-90 n 73 lost 8;nose 0-90 n 761 lost 43;
+V2: nose 0-8 n 291 lost 12;nose 8-20 n 215 lost 10;nose 20-35 n 184 lost 19;nose 35-90 n 73 lost 8;nose 0-90 n 763 lost 49;
+Lrule: nose 0-8 n 291 lost 12;nose 8-20 n 208 lost 19;nose 20-35 n 171 lost 18;nose 35-90 n 74 lost 12;nose 0-90 n 744 lost 61;
