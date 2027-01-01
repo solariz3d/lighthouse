@@ -23,6 +23,7 @@ READ FIRST:
 2. **Two or three versions for the game,** in order, each with its tracks: the quickest you believe in for Thunderhead, one for Centrifuge that comes past row 1,500, and the version from your foot piece if it still teaches us something. K_more-1 to fall back on.
 3. **For each, before it is driven, what you expect:** the time, the share of the straights flat, the place it is most likely to fall. The game then judges the practice car as well.
 4. Sakura stays out of every lesson.
+5. **Some tries begin at the hotlap spawn.** His, 21:48: "you could start the solo ais from the hotlap spawn,. meaning they get a jump on the lap like i do in my times". Alpha's list of those starts is on the board as "SPAWN D1005:" (`C:/consonance-scratch/a-d988-rec/exo_memory/handback/p-d1005-spawn-A_2026-12-31.md`). The first bend is then met quicker than from a stand, and it has thrown this driver before: say for each version whether it holds it from there. Races still start from a stand, so keep those tries. Say with every time which start it is from. If the list is not there when you begin, begin without it and put it in the next run.
 
 **Wrong if** it gets slower in practice and you practise on for hope. Then hand on the foot version alone and name the cause.
 
