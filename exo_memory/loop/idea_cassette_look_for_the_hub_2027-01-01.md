@@ -18,3 +18,9 @@
 **Shown 04:0x:** the same artifact, new version. Files: `C:/consonance-scratch/lib-euro-0101/app/themes/nova.css` over `euro.css`, textures `tex/nova-*`, made by `lib-euro-0101-work/tex2.py`; photographed by `shoot2.sh <name>`.
 **Open:** his eye on the new theme, and its name ("nova" is only the file's).
 **For the build:** the cassette's car needs a clear-ground picture of every car from the hub's own renderer; fields from `ui_car.json` (maker, name, power, torque, weight, top speed), missing ones left out; long names must fit the front and the spine. The glass blur lies over the live world: its cost on the laptop is not measured.
+
+## His answer, 04:01
+**HIS:** "i like it a lot more, but im not sure what that shape in the middle above race is, i know its like some abstract styling but i dont like it, also all the stylized fonts need to be more serious, but elegant"
+
+**Done:** the chrome blades are out everywhere, never to come back. Every fat, rounded and brush letter is out, the cassette's included, and its "hot lap!" scribble. Two letterings shown on the real hub: WIDE (Michroma, mine to recommend: it fits the black glass and its 0 reads as a 0) and ROMAN (Marcellus: the more elegant, but its 0 in "T-180" looks like an O). A fashion serif (Bodoni Moda) was tried and dropped: its thin strokes vanish over the swirl. Styles: `nova-type.css` over `nova.css`; `shoot3.sh <name>`.
+**Open:** which lettering, and the theme's name.
