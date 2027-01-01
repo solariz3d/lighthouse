@@ -1,0 +1,8 @@
+nose+way    correlation of the road twist under the car with the measured cross load: {'th': 0.86, 'cen': 0.89, 'eag': 0.75, 'sak': 0.61} nose>14: {'th': 0.82, 'cen': 0.91, 'eag': 0.71, 'sak': 0.71}
+nose alone  correlation of the road twist under the car with the measured cross load: {'th': 0.83, 'cen': 0.86, 'eag': 0.73, 'sak': 0.58} nose>14: {'th': 0.79, 'cen': 0.89, 'eag': 0.7, 'sak': 0.68}
+way alone   correlation of the road twist under the car with the measured cross load: {'th': 0.41, 'cen': 0.32, 'eag': 0.39, 'sak': 0.28} nose>14: {'th': 0.05, 'cen': 0.11, 'eag': 0.18, 'sak': 0.09}
+-nose       correlation of the road twist under the car with the measured cross load: {'th': -0.42, 'cen': -0.65, 'eag': -0.35, 'sak': -0.21} nose>14: {'th': -0.69, 'cen': -0.83, 'eag': -0.61, 'sak': -0.54}
+th g of cross for a twist of 1/m: [-1.000e-02  8.707e+01] spread of twist 0.0101 | from the springs: 4 x 108 kN/m x 1.715 x .9 /mass/g = 80.0
+cen g of cross for a twist of 1/m: [-3.000e-02  8.636e+01] spread of twist 0.0113 | from the springs: 4 x 108 kN/m x 1.715 x .9 /mass/g = 80.0
+eag g of cross for a twist of 1/m: [ 0.   69.73] spread of twist 0.0067 | from the springs: 4 x 108 kN/m x 1.715 x .9 /mass/g = 80.0
+sak g of cross for a twist of 1/m: [8.0000e-02 1.0782e+02] spread of twist 0.0061 | from the springs: 4 x 108 kN/m x 1.715 x .9 /mass/g = 80.0

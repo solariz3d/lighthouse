@@ -1,0 +1,331 @@
+# exam.sh: of 64 practice cars put down where the real one was, the drive's own version at the wheel, how many are lost. rows, by drive: exam.sh itself. on Alpha's b9eebc9 with the twist, ground before the crest was mended
+== t_9, HANDED OUT
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 1/64, widest nose: middle 85, 1 in 10 over 88
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 80, 1 in 10 over 81
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 18/64, widest nose: middle 89, 1 in 10 over 90
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 35/64, widest nose: middle 89, 1 in 10 over 90
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 46/64, widest nose: middle 55, 1 in 10 over 65
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 54, 1 in 10 over 60
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 50, 1 in 10 over 52
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 33
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 50, 1 in 10 over 51
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 56, 1 in 10 over 57
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 62/64, widest nose: middle 73, 1 in 10 over 77
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 63/64, widest nose: middle 61, 1 in 10 over 64
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 69, 1 in 10 over 72
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 89, 1 in 10 over 90
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 23
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 48, 1 in 10 over 53
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 37
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 27
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 35, 1 in 10 over 35
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 13
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 13
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 30
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 5
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 29
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 55, 1 in 10 over 56
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 6/64, widest nose: middle 41, 1 in 10 over 44
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+== q_4, T_spin-1 in its own drive, spun in the game at row 3,120, seen by no car file
+row 2900 251 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 38, 1 in 10 over 40
+row 2960 267 km/h | game: widest nose 120 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 39
+row 3000 301 km/h | game: widest nose 174 | practice lost 14/64, widest nose: middle 45, 1 in 10 over 63
+row 3040 331 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 37
+row 3070 352 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+== t_9, T_spin-1 in its own drive, spun in the game at row 3,120, seen by no car file
+row 2900 251 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 42, 1 in 10 over 46
+row 2960 267 km/h | game: widest nose 120 | practice lost 0/64, widest nose: middle 41, 1 in 10 over 46
+row 3000 301 km/h | game: widest nose 174 | practice lost 15/64, widest nose: middle 48, 1 in 10 over 63
+row 3040 331 km/h | game: widest nose 179 | practice lost 1/64, widest nose: middle 41, 1 in 10 over 45
+row 3070 352 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+== b30 
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 0/64, widest nose: middle 41, 1 in 10 over 41
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 38, 1 in 10 over 39
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 40, 1 in 10 over 40
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 43, 1 in 10 over 44
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 35
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 37
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 35
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 39, 1 in 10 over 40
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 43, 1 in 10 over 44
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 42, 1 in 10 over 43
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 29
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 27
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 26
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 33
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 32
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 13
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 21
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 28
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 27
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 27
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 40, 1 in 10 over 41
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 39, 1 in 10 over 40
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 39
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 36
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 17, 1 in 10 over 18
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 26
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 35, 1 in 10 over 35
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 14
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 34
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 6
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 30
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 40, 1 in 10 over 40
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 39, 1 in 10 over 39
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 28
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 7/64, widest nose: middle 33, 1 in 10 over 36
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+== q_4 
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 28
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 0/64, widest nose: middle 49, 1 in 10 over 56
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 57, 1 in 10 over 67
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 52, 1 in 10 over 58
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 39
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 28
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 43, 1 in 10 over 44
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 6/64, widest nose: middle 46, 1 in 10 over 51
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 78, 1 in 10 over 90
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 88, 1 in 10 over 90
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 23
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 38, 1 in 10 over 39
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 34
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 33
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 27
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 33, 1 in 10 over 33
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 13
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 14
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 29
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 6, 1 in 10 over 6
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 29
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 33
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 87, 1 in 10 over 88
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 20/64, widest nose: middle 27, 1 in 10 over 28
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+== a1 (the wider drives, no twist)
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 0/64, widest nose: middle 68, 1 in 10 over 73
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 47, 1 in 10 over 49
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 9/64, widest nose: middle 63, 1 in 10 over 70
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 11/64, widest nose: middle 70, 1 in 10 over 80
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 28/64, widest nose: middle 53, 1 in 10 over 60
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 83, 1 in 10 over 90
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 52, 1 in 10 over 54
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 52, 1 in 10 over 54
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 29
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 42, 1 in 10 over 44
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 53, 1 in 10 over 53
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 82, 1 in 10 over 90
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 64, 1 in 10 over 70
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 71, 1 in 10 over 74
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 13
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 24
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 1/64, widest nose: middle 49, 1 in 10 over 52
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 33
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 42, 1 in 10 over 43
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 42, 1 in 10 over 43
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 39, 1 in 10 over 40
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 41, 1 in 10 over 42
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 40, 1 in 10 over 41
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 38, 1 in 10 over 39
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 27
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 35, 1 in 10 over 35
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 13
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 13
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 5
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 29
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 35
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 59, 1 in 10 over 59
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 22
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 3/64, widest nose: middle 51, 1 in 10 over 53
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 27
+== wA (= t_8, the first form)
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 2/64, widest nose: middle 85, 1 in 10 over 88
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 78, 1 in 10 over 80
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 23/64, widest nose: middle 89, 1 in 10 over 90
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 38/64, widest nose: middle 90, 1 in 10 over 90
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 53/64, widest nose: middle 59, 1 in 10 over 67
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 57/64, widest nose: middle 48, 1 in 10 over 51
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 47, 1 in 10 over 49
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 33
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 49, 1 in 10 over 51
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 56, 1 in 10 over 57
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 63/64, widest nose: middle 75, 1 in 10 over 79
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 62, 1 in 10 over 66
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 70, 1 in 10 over 73
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 23
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 0/64, widest nose: middle 48, 1 in 10 over 53
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 32
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 31, 1 in 10 over 32
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 38
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 37, 1 in 10 over 37
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 37
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 37
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 27
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 36, 1 in 10 over 36
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 13
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 13
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 30
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 5
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 29
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 56, 1 in 10 over 56
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 6/64, widest nose: middle 41, 1 in 10 over 44
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+== wB (as t_8, but learnt from the fallen drives too)
+FALL cen row 9700 210 km/h | game: widest nose 132 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL cen row 9780 291 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL cen row 9830 294 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL cen row 9850 269 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL sak row 580 323 km/h | game: widest nose 155 | practice lost 63/64, widest nose: middle 90, 1 in 10 over 91
+FALL sak row 640 307 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL sak row 680 306 km/h | game: widest nose 179 | practice lost 22/64, widest nose: middle 49, 1 in 10 over 50
+FALL sak row 700 308 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 49, 1 in 10 over 52
+FALL eag row 1750 403 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+FALL eag row 1800 425 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 48, 1 in 10 over 49
+FALL eag row 1830 428 km/h | game: widest nose 121 | practice lost 0/64, widest nose: middle 52, 1 in 10 over 53
+FALL th np1 row 3000 292 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th np1 row 3040 324 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th np1 row 3070 346 km/h | game: widest nose 180 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th hard row 3000 304 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL th hard row 3040 336 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 91
+FALL th hard row 3070 356 km/h | game: widest nose 179 | practice lost 64/64, widest nose: middle 90, 1 in 10 over 90
+FALL th wide 2280 row 2150 202 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+FALL th wide 2280 row 2200 182 km/h | game: widest nose 50 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+FALL eag 250 row 100 221 km/h | game: widest nose 45 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 26
+FALL eag 250 row 180 291 km/h | game: widest nose 46 | practice lost 8/64, widest nose: middle 55, 1 in 10 over 65
+FALL cen 32300 row 32100 576 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+FALL cen 32300 row 32228 564 km/h | game: widest nose 49 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 31
+HELD cen row 9780 291 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 37
+HELD cen row 9830 308 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 36, 1 in 10 over 36
+HELD cen row 9850 288 km/h | game: widest nose 35 | practice lost 0/64, widest nose: middle 34, 1 in 10 over 35
+HELD cen wup row 9780 294 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 36
+HELD cen wup row 9830 307 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 35, 1 in 10 over 35
+HELD cen wup row 9850 286 km/h | game: widest nose 33 | practice lost 0/64, widest nose: middle 33, 1 in 10 over 34
+HELD th row 700 354 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+HELD th row 1100 451 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 27
+HELD th row 1500 428 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 1900 267 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+HELD th row 2300 224 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD th row 2600 363 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 700 295 km/h | game: widest nose 35 | practice lost 64/64, widest nose: middle 37, 1 in 10 over 38
+HELD sak row 1300 454 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+HELD sak row 1900 270 km/h | game: widest nose 16 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 13
+HELD sak row 2500 493 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 14
+HELD sak row 3100 376 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+HELD cen np1 row 300 340 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+HELD cen np1 row 600 324 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 30
+HELD cen np1 row 900 334 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+HELD cen np1 row 1150 450 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 5
+HELD eag row 1400 226 km/h | game: widest nose 30 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 29
+HELD eag row 1750 402 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 32, 1 in 10 over 32
+HELD eag row 1850 414 km/h | game: widest nose 180 | practice lost 0/64, widest nose: middle 53, 1 in 10 over 54
+HELD eag row 2300 253 km/h | game: widest nose 18 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+HELD eag row 3300 469 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+HELD eag row 4600 352 km/h | game: widest nose 24 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+HELD eag row 5800 320 km/h | game: widest nose 49 | practice lost 8/64, widest nose: middle 42, 1 in 10 over 46
+HELD eag row 7300 234 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 25

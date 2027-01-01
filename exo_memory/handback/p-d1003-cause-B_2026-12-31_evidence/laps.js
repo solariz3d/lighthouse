@@ -1,0 +1,9 @@
+// laps.js <version,..> <name:folder> .. : 24 cars of each version from a stand, one lap, on the roads the game has spoken about; two at a time, 45 s at most each. ROADS=.. for others
+const {spawn}=require('child_process'),fs=require('fs'),os=require('os');if(fs.existsSync('C:/Consonance/data/heavy-run.hold'))process.exit(1)
+const [vs,...cars]=process.argv.slice(2),src=fs.readFileSync('car/roads_wA.txt','utf8').split('\n'),J=[],out={}
+const roads=(process.env.ROADS||'centrifuge,thunderhead_raceway__no_dogbowls,eagleton__eagleton,sakura_speedway').split(',')
+for(const v of vs.split(','))for(const r of roads)for(const c of cars){const i=c.indexOf(':'),n=c.slice(0,i),d=c.slice(i+1),f=`laps/${v}.${r}.${n}.txt`;fs.writeFileSync(f,[src.find(l=>l.startsWith('figures')),src.find(l=>l.startsWith(r+'|')).replace(/\|[^|]*\/files\/wA_([\d.]+)\.txt/,(_,m)=>`|${d}/${n}_${m}.txt`),''].join('\n'));J.push([v,r,n,f])}
+const next=()=>{const j=J.shift();if(!j)return;const [v,r,n,f]=j,p=spawn(process.env.X||'target/release/examples/laps.exe',[f,'tree/driver/brain/page/page.txt','Z:/consonance/c-d1002/versions2/'+v],{stdio:['ignore','pipe','pipe'],windowsHide:true});try{os.setPriority(p.pid,os.constants.priority.PRIORITY_LOW)}catch{}
+ let o='';p.stdout.on('data',x=>o+=x);p.stderr.on('data',x=>o+=x);const t=setTimeout(()=>{o+='\nSTOPPED at 45 s';p.kill()},45000);p.on('close',()=>{clearTimeout(t);const l=o.trim().split('\n').pop().split('\t');const at=(l[9]||'').trim().split(' ').filter(Boolean).map(Number),g=[];for(const x of at){const q=g[g.length-1];if(q&&x-q[1]<=120){q[1]=x;q[2]++}else g.push([x,x,1])}
+  out[[v,r,n]]=`${v.padEnd(11)} ${r.slice(0,8)} ${n.padEnd(4)} round ${l[2]||o.slice(-200)} ${l[3]||''} s | lost at ${g.map(q=>q[2]+' at '+(q[0]===q[1]?q[0]:q[0]+'-'+q[1])).join(', ')}`;next()})}
+next();next();process.on('exit',()=>console.log(Object.keys(out).sort().map(k=>out[k]).join('\n')))
