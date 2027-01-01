@@ -1,10 +1,8 @@
-# E's carry (D1003, lastdrive handed on, 2026-12-31 18:1x)
-- Where it stands: the NETWORK round three tracks in the game, from a stand: Thunderhead U_far-1 127.085, 127.116; Centrifuge P_cheaper-3 307.179, 307.206 (U_far-1 312.739, then lost at 1,600); Eagleton U_far-1 112.398, 112.360 (S_hard-1 108.763 stays quickest). Sakura, never taught: all but the last 47 m, twice, 212.97 s, no game time (parked car by the line). Versions in Z:/consonance/c-d1003/versions.
-- Older driver, by hand: levels round Thunderhead 132.1, 136.8, 146.0, 155.6.
-- Open, by cause: (1) the floor's blow at Centrifuge 1,500 throws U_far-1 up the bank; practice has no such blow. (2) P_cheaper-3 brakes with the nose going out at Thunderhead 4,732 and spins; practice forgives it, 0 of 64 in both cars.
-- Two drives from the same grid place repeat to 0.03 s unless the floor strikes. To learn how often, change the start; that has not been done.
-- Build: Z:/consonance/e-d1003/buildn.sh name,weights,track,pit (7 s for two; game closed). Row of drives with a one-line report each: rowl.sh <log> name:road .. ; road 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Pit lines: see the page's evidence and build lines; Eagleton's in e-d1002/eagle/line.
-- Read: rows.js (nose at a row), fine.js (by the metre), par.js (two drives by the clock), contacts.js (touches). Ask practice: askfalls.sh what:version:road:rows; road 0 Thunderhead, 1 Centrifuge, 2 Eagleton, 10 Sakura.
-- While the game drives, no search over Z: or C:/consonance-scratch: one of mine most likely froze it three times.
-- Read a fall beside a version that held the place before naming its cause: "too fast" was wrong.
+# E's carry (D1004, lastdrive handed on, 2026-12-31 21:40)
+- Where it stands: the NETWORK in the game, from a stand: Thunderhead K_more-1 123.900, 124.064 (2 of 2); Eagleton M_more-3 106.130, 106.672 (2 of 2); Centrifuge L_free-3 298.014, 301.575 (2 of 3), P_cheaper-3 307.2 to 307.4 (3 of 4); Sakura, never taught, U_far-1 all but the last 47 m (3 of 3). Versions: Z:/consonance/c-d1004/versions, U_far-1 and P_cheaper-3 in c-d1003/versions.
+- The older driver's FOUR LEVELS: Thunderhead 130.668, 137.228, 144.880, 157.642 (mended feet); Centrifuge 307.934, 318.235, 362.323, 387.628 (old feet, mended not driven there). Branch e-d1004 4dceedb.
+- Open, by cause: (1) the blow at Centrifuge 1,500, most likely the floor (car at 3 to 5 cm, rear springs pressed to 0.21), throws 4 of 10 and every version once; practice has none. (2) The foot: flat 23 s of a Thunderhead lap, his 78. (3) Sakura 614 and 4,045 throw the quicker versions. (4) A nudge in mid lap has not been tried; another start place only brings the same lap back.
+- Build: Z:/consonance/e-d1003/buildn.sh name,weights,track,pit ('-' for Thunderhead; game closed). Other grid place: node e-d1004/otherplace.cjs name track layout|- place (2 or more; 1 is the parked car). Drive: e-d1003/rowl.sh <log> name:road, road 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Pit lines: Z:/consonance/e-d1001/pack/p3/laptop-car-3/built/c82s and s62s/line, Eagleton e-d1002/eagle/line.
+- Read: e-d1004/beside.cjs (two drives), knock.cjs (a blow), foot.cjs, e-d1003/rows.js, par.js. Ask practice about a fall: e-d1004/asks4.sh "drive|version folder|road|rows", road 0 Thunderhead, 1 Centrifuge, 2 Eagleton, 10 Sakura. Frames of films: sheets.sh.
+- A grid marker can stand metres over the road: set a car down at the line's height.
 - Never name the graph's file in a shell command: a hook refuses the whole command.
