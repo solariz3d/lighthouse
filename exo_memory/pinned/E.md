@@ -1,12 +1,13 @@
-# E's carry (D1006, home2 handed on, 2027-01-01 12:1x)
-- **In the game, hotlap spawn, his gears:** q1_as1_42-end 116.96, 118.89, lost; q1_as1_43-end 114.23, lost; the same at the limiter 114.14; n_big1-2 lost twice. No second lap ever whole. Best ever is still n_big1-2's 113.18 (L). He: 101.218.
-- **Seven of eight falls: the Bus Stop, rows 1,990 to 2,200.** Not the swing at 7,600 (that is the way out of the Cup Corner). He is flat before the nose goes; ours waits without gas.
-- A last row is where a car ends, not where it is lost: look where it leaves the road.
-- **His eye was right each time he repeated himself.** When he says it twice, look at the picture and the night's pages before answering. His words with numbers: page home, part 2. Most to him in several cars: the third line that comes between two, and compounds.
-- Two network cars start together from the grid (order with cars: [..], lines: own; Z:/consonance/e-d1006/car/e_d906_pair) and hit in the first bend: they do not see each other (NEAR, TEMPER untaught).
-- Build: LAPS=2 [SET=TOP_RPM=5] bash Z:/consonance/e-d1006/carg.sh <weights> e_d906_<name> thunderhead_raceway__no_dogbowls hotlap-pits C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv. Drive in the background: drive3.sh <name>:thunderhead_raceway:no_dogbowls.
-- Read, same folder: laps.cjs (laps, flick), named.cjs (by corner names against him), stop.cjs (a place row by row), wide.cjs (across the road), button.cjs, grip.cjs (forces). His lap: C:/consonance-scratch/lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@17-121.
-- forces_NNNN.tsv beside each record: fx over 0 brakes. The harness frame loop is at Lua's 60 outside names: add nothing to it, wrap it.
-- He watches: answer him first, plainly. GAME OPEN and CLOSED on the board. Never name the graph's file in a shell command.
-- **Built at his word, 11:25: a red hand_on comes back to its pane, awake.** Branch e-red-awake, d6e44353, page C:/consonance-scratch/e-red-awake/exo_memory/handback/p-red-stays-awake-E_2027-01-01.md. Given to the chair by raise_pull; not landed when I wrote this. Until it is live, check the changed files against the node's list by hand first.
-- **Next, as told to him:** the Bus Stop his way (wide, a third throttle, power before the nose goes), and two drivers that see each other (NEAR) practising together. He wants the third line. Alpha (board, 12:0x): the game loses 7 of 8 in the Bus Stop, its half-and-half practice car 0.1; its wheels-only car does fall there.
+# E's carry (D1008, drive handed on, 2027-01-01 15:2x)
+- **In the game, Thunderhead, his gears, two laps whole for the first time, twice:** q1_as1_43-end with FIRST_NOSE=15 and the landing mend: 114.28, 114.28, 114.07, 113.92. He: 101.2. Branch e-d1008-join 8440210.
+- **The landing mend:** after a jump a brake asked for came out as 0.3 of gas (t180_air.lua). It was the seat, not the driver. Lost laps: ask first who had the pedals (who_has_the_foot.py: what the net asked beside what was pressed, by phase).
+- **The Bus Stop is not safe, only wider:** 7 of 7 in second, but the nose goes to 58 and the edge is there; seed 101 went to 60 and was lost twice, in second, flat. He stays at 30 to 34: gas BEFORE the nose goes.
+- **Neither practice car knows that edge:** k_1x loses 56 of 96 of the good one and the bad one alike, k_1w nobody. Do not choose a version for the Bus Stop by either.
+- Seed 102 (Z:/consonance/e-d1008/versions/joinw102-end): 2 s quicker in practice, falls only at 4,500-4,750 and 7,500-7,750.
+- Where the 13 s are: Bridge Turns 1.95, Crowd Pleaser 1.37, Spiral 1.28, Cup 0.83, Springboard 0.72.
+- Tried and out: gas flat or off. Survivors look quick; count who comes home beside the time.
+- A swap of one input: only what was felt BEFORE the act, or the act's own echo is named the cause.
+- Build: SET="TOP_RPM=5 --set FIRST_NOSE=15" LAPS=2 bash Z:/consonance/e-d1006/carg.sh <version folder>/weights.txt e_d906_<name> thunderhead_raceway__no_dogbowls hotlap-pits C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv; drive3.sh <name>:thunderhead_raceway:no_dogbowls in the background; then passes.py <name>, named.cjs, stop.cjs.
+- Judge: Z:/consonance/e-d1008/judge5.sh <threads> <version>, 20 s; practise: runjoinw.sh, 5 min for three seeds side by side (batch5.sh). cargo is in ~/.cargo/bin, not on the path.
+- Before the game: no lock may name one-hidden-hub. Hold guard at the head of EVERY shell command: test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }
+- He watches: answer him first, plainly. His research pages first (research/his_replays_2027-01-01/, 3 and 4). His Hearthstone is no reason to wait with Assetto.
