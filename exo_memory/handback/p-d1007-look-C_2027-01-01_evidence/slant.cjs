@@ -1,0 +1,6 @@
+// slant.cjs: how far each scored wall runs off the joints (23 deg and square to it), 0 along them, 45 wholly slantwise; beside the readers' marks for ribs, before and after
+process.chdir('C:/consonance-scratch/c-d988');const fs=require('fs'),S=require('C:/consonance-scratch/c-d988/tools/land/stands.cjs'),b=S.landOf('C:/consonance-scratch/c-d988');
+const E=JSON.parse(fs.readFileSync('Z:/consonance/c-d1007/look/eyes.json')),R=JSON.parse(fs.readFileSync('Z:/consonance/c-d1007/look/scores.json')),out=[];
+for(const w of R){const[x,z]=E[w.pic].split(' to ')[1].split(',').map(Number);let gx=0,gz=0;/* the land's broad slope round the point looked at */for(let u=-300;u<=300;u+=20)for(let v=-300;v<=300;v+=20){if(Math.hypot(u,v)>300)continue;const h=b(x+u,z+v);gx+=h*u;gz+=h*v;}
+ let a=(Math.atan2(gz,gx)*180/Math.PI-23)%90;if(a<0)a+=90;const off=Math.min(a,90-a);out.push({w:w.wall,off,rb:w.b.r,ra:w.a.r});}
+out.sort((p,q)=>p.off-q.off);console.log(out.map(o=>`${o.w} ${o.off.toFixed(0)} ${o.rb}->${o.ra}`).join('\n'));for(const[n,f]of[['under 22',o=>o.off<22.5],['over 22',o=>o.off>=22.5]]){const l=out.filter(f);console.log(n,l.length,'walls, marks',l.reduce((s,o)=>s+o.rb,0),'->',l.reduce((s,o)=>s+o.ra,0));}

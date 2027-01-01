@@ -1,0 +1,53 @@
+
+worst (9): 8.0 -> 4.5; r1 8.1 -> 4.6, r2 7.9 -> 4.4; lower 9, same 0, higher 0; ribs by both 0 -> 0, by either 0 -> 2; faults by either 1 -> 0
+ w060-mid 8,7 -> 3,4  -4.0  ribs 0->0 fault 0->0
+ w106-mid 8,7 -> 3,3  -4.5  ribs 0->0 fault 0->0
+ w012-mid 8,8 -> 6,8  -1.0  ribs 0->0 fault 1->0
+ w254-mid 9,8 -> 6,6  -2.5  ribs 0->0 fault 0->0
+ w305-mid 9,9 -> 3,3  -6.0  ribs 0->0 fault 0->0
+ w017-mid 7,7 -> 4,3  -3.5  ribs 0->1 fault 0->0  WORSE: Jagged pale walls with many slanting flutes but an irregular rim. / Uneven buttresses, slots and a broken rim, with fine detail.
+ w289-mid 8,8 -> 6,5  -2.5  ribs 0->0 fault 0->0
+ w290-mid 9,9 -> 6,5  -3.5  ribs 0->0 fault 0->0
+ w124-mid 7,8 -> 4,3  -4.0  ribs 0->1 fault 0->0  WORSE: A long wall of repeated upright prisms with two similar towers, beside a darker broad face. / Varied columns, slots and two spires, meeting the sand fairly cleanly.
+
+ribbed (6): 6.6 -> 5.3; r1 6.3 -> 5.3, r2 6.8 -> 5.2; lower 5, same 1, higher 0; ribs by both 2 -> 1, by either 2 -> 2; faults by either 1 -> 0
+ w222-mid 8,7 -> 6,5  -2.0  ribs 2->1 fault 0->0
+ w214-mid 6,7 -> 5,4  -2.0  ribs 2->0 fault 0->0
+ w116-mid 6,7 -> 6,7  0.0  ribs 0->0 fault 0->0
+ w080-mid 8,7 -> 6,6  -1.5  ribs 0->2 fault 0->0  WORSE: A wall of tapering rounded columns repeated side by side like organ pipes. / Wall lined with a series of similar rounded pillars.
+ w152-mid 4,7 -> 4,4  -1.5  ribs 0->0 fault 2->0
+ w098-mid 6,6 -> 5,5  -1.0  ribs 0->0 fault 0->0
+
+good (8): 2.8 -> 2.6; r1 2.9 -> 2.8, r2 2.6 -> 2.5; lower 4, same 2, higher 2; ribs by both 0 -> 0, by either 1 -> 1; faults by either 0 -> 0
+ w089-mid 3,3 -> 5,3  +1.0  ribs 0->1 fault 0->0  WORSE: Big rounded smooth-topped buttresses in a repeated series above a good apron. / Large rounded buttresses with uneven slots, a stepped top and a sandy apron.
+ w198-mid 3,2 -> 2,2  -0.5  ribs 0->0 fault 0->0
+ w280-mid 2,1 -> 2,1  0.0  ribs 0->0 fault 0->0
+ w149-mid 3,5 -> 3,3  -1.0  ribs 1->0 fault 0->0
+ w150-mid 3,2 -> 2,2  -0.5  ribs 0->0 fault 0->0
+ w157-mid 3,3 -> 3,3  0.0  ribs 0->0 fault 0->0
+ w283-mid 3,3 -> 2,3  -0.5  ribs 0->0 fault 0->0
+ w046-mid 3,2 -> 3,3  +0.5  ribs 0->0 fault 0->0
+
+drawn (20): 4.3 -> 4.2; r1 4.4 -> 4.0, r2 4.2 -> 4.3; lower 6, same 7, higher 7; ribs by both 2 -> 3, by either 6 -> 6; faults by either 2 -> 3
+ w016-mid 4,5 -> 4,4  -0.5  ribs 0->0 fault 0->0
+ w032-mid 8,7 -> 7,6  -1.0  ribs 0->2 fault 0->0  WORSE: A pale stepped wall densely ribbed with near-equal vertical folds. / Stacked rounded columns of similar width streaked top to bottom.
+ w047-mid 3,3 -> 4,5  +1.5  ribs 0->1 fault 0->0  WORSE: A long even wall with level rim, beside a tall face fluted in parallel ribs. / Long level-topped wall of plain streaked face, with a fluted tower at right.
+ w063-mid 4,3 -> 3,3  -0.5  ribs 1->0 fault 0->0
+ w075-mid 5,6 -> 4,3  -2.0  ribs 2->1 fault 0->0
+ w090-mid 3,4 -> 2,3  -1.0  ribs 0->0 fault 1->0
+ w105-mid 4,4 -> 4,4  0.0  ribs 0->0 fault 0->0
+ w122-far 2,3 -> 2,5  +1.0  ribs 0->0 fault 0->0  WORSE: A long jagged-rimmed escarpment with joints, ledges and talus fading into haze. / Long sheer escarpment with repetitive streaked face, thin ledges and rubble foot in haze.
+ w137-mid 5,4 -> 5,5  +0.5  ribs 1->2 fault 0->1  WORSE: Terraced blocks with rounded drum-like lobes repeated in rows, and pale rounded caps. / Stacked tiers of similar rounded drums, behind a smeared band with a ruler-straight edge.
+ w153-mid 3,3 -> 4,4  +1.0  ribs 0->0 fault 0->0  WORSE: A sheer buttressed cliff with rounded turrets, faint benches and uniform streaked stripes. / Broken-topped wall with rounded turrets, ledges and streaks all over.
+ w167-mid 5,4 -> 5,4  0.0  ribs 0->0 fault 0->0
+ w179-mid 2,2 -> 2,2  0.0  ribs 0->0 fault 0->0
+ w191-mid 6,4 -> 5,6  +0.5  ribs 0->0 fault 0->2  WORSE: A ledged banded cliff stands behind huge smooth ramps of stretched, smeared texture. / A huge smooth smeared slope cuts in front of a ledged cliff.
+ w204-far 3,3 -> 3,5  +1.0  ribs 0->0 fault 0->0  WORSE: Broken cliffs with blocky buttresses and uneven rim behind an industrial plant. / Long sheer wall with columns, level benches and regular stripes behind the plant.
+ w217-mid 6,4 -> 6,4  0.0  ribs 1->1 fault 0->0
+ w230-mid 4,5 -> 4,6  +0.5  ribs 0->0 fault 1->1
+ w242-mid 6,6 -> 6,6  0.0  ribs 2->2 fault 0->0
+ w255-mid 8,8 -> 4,5  -3.5  ribs 0->0 fault 0->0
+ w267-mid 3,3 -> 3,3  0.0  ribs 0->0 fault 0->0
+ w281-mid 4,3 -> 3,4  0.0  ribs 1->0 fault 0->0
+
+readers apart, a picture: 0.7
