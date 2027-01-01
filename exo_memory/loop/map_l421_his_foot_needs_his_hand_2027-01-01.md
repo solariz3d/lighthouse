@@ -41,3 +41,5 @@ INQUIRY: a driver for the real T-180, on any track, that is one thing and gets b
 On disk, for no repository: `C:/consonance-scratch/lib-swarm4-0101`, 217 MB, rows of his drives in it.
 TIER: check it — seen at once: yes; cheap to undo: yes
 SOURCES: exo_memory/research/his_replays_2027-01-01/7.md · exo_memory/research/his_replays_2027-01-01/8.md
+
+**CORRECTION, 02:2x: my reading was wrong for that bend, the larger part is the brake.** Alpha mixed the drivers there: `long_him-3`'s own stick with the older version's foot brings 78 of 96 through, whole it brings 24 (the chair's report of it; Alpha's page is not read by me yet). It had stopped braking before the bend and comes in at 264 km/h where the older one comes at 215; he slows there too. So the order is: the brake back first, then his stick. My table had it in it: he is down to 229 at the tightest place. I looked at the nose.

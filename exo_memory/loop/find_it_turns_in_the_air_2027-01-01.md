@@ -17,3 +17,5 @@ HIS, 02:07, watching H_calm5-end from the grid: "it was a decent run, it isnt li
 - Inferred: the page tells it nothing is wrong, for its WAY is straight. What is missing is no turning at the lip, and wheels straight at the landing.
 - Not looked at: whether the practice car turns in the air like this. If it does not, practice cannot teach it.
 **Wrong if** the same version's next flight leaves without turning and still lands crooked.
+
+**CORRECTION, 02:2x (Echo's catch, on the board):** the stick of -0.42 above is what the network ASKS, not what the wheels did. From the lip until 0.3 s after the touch the old flight part holds the stick, and what was pressed is +0.10. So "the wheels still turned" is wrong. What the network does itself is the last 10 m before the lip: its stick goes from -0.06 to +0.08 there, and the car leaves turning at 8 degrees a second, K_more-1 at 3. That it leaves straight and already turning stands.
