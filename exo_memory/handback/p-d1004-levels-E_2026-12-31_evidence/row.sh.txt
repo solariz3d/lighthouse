@@ -1,0 +1,10 @@
+#!/bin/bash
+# row.sh <log> <run> ... : one drive of each order in q/, one after another, a line of each in <log>; stops at once where his folders are not said to be the same or a start is refused. A car that falls does not stop the row
+E=Z:/consonance/e-d1004; cd $E; L=$1; shift; : > $L
+for N in "$@"; do [ -e /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands" >> $L; exit 1; }; [ -e STOP ] && { echo "my STOP file" >> $L; exit 1; }; [ -e runs/$N ] && { echo "$N driven before" >> $L; continue; }
+ bash Z:/consonance/e-d1002/may_start.sh > read/$N.may || { echo "NOT STARTED $N: $(grep NO read/$N.may)" >> $L; exit 1; }
+ mkdir -p q1/$N && cp -r q/$N q1/$N/
+ node C:/consonance-scratch/e-l420/harness/tools/queue987.js $E/q1/$N $E/runs Z:/consonance/b-d1002/work --store Z:/consonance/b-d1002/store --until "$(date -u -d '+900 seconds' +%Y-%m-%dT%H:%M:%SZ)" --heavy C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --once > read/$N.out 2>&1
+ J=runs/$N/done.json; echo "$(date +%T) $N: $( [ -f $J ] && tr -d '\n ' < $J | grep -oE 'lap=[0-9]+;ms=[0-9]+|"collisions":[0-9]+' | sort -u | tr '\n' ' ') | $(grep -oE 'end reason=[a-z_]+; freezes [0-9]+; his folders [a-zA-Z ]+; [0-9]+ s|REFUSED.*' read/$N.out | head -1 | cut -c1-220)" >> $L
+ grep -q "his folders the same" read/$N.out || { echo "$(date +%T) STOPPED at $N" >> $L; exit 1; }
+done; echo "$(date +%T) ROW OVER" >> $L

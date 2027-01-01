@@ -1,0 +1,3 @@
+// lip.js <drive.tsv> <from> <to>: a network drive by wheels on or off the ground: speed, nose, across, height, every change and every 40 m
+const L=require('fs').readFileSync(process.argv[2],'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift(),i=n=>h.indexOf(n),[a,b]=process.argv.slice(3).map(Number);let p=-1e9,w=null;
+for(const c of L){const r=+c[i('row')];if(r<a||r>b)continue;const on=[0,1,2,3].some(k=>+c[i('load'+k)]>0)?'down':'AIR';if(on!==w||r-p>40){console.log(r.toFixed(0),on,(c[i('v')]*3.6).toFixed(0)+' km/h','nose',(c[i('nose')]*57.3).toFixed(0),'across',(+c[i('d')]).toFixed(1),'h',(+c[i('h')]).toFixed(1),'stick',(+c[i('stick')]).toFixed(2),'foot',(+c[i('foot')]).toFixed(2));p=r;w=on}}

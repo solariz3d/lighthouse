@@ -1,0 +1,50 @@
+## kmore1 and kmore1g
+e_d903_kmore1.tsv widest noses: -27 at 6759 (274 km/h), 26 at 4492 (367 km/h), 26 at 4500 (362 km/h), -26 at 7117 (339 km/h), -25 at 5777 (221 km/h)
+e_d903_kmore1g.tsv widest noses: -27 at 6759 (274 km/h), -26 at 7116 (340 km/h), 25 at 4492 (363 km/h), -25 at 5777 (221 km/h), 25 at 300 (221 km/h)
+across, apart: middle 0.04 m, 9 of 10 under 0.33
+  row 4250: -8.7 and -5.7 m, 361 and 385 km/h, nose 4 and 3
+  row 20: -1.6 and -3.5 m, 106 and 143 km/h, nose -0 and 1
+  row 8810: -6.9 and -7.8 m, 326 and 319 km/h, nose 17 and 18
+  row 4540: -8.3 and -9.0 m, 345 and 336 km/h, nose 23 and 24
+  row 5510: 5.5 and 5.0 m, 317 and 315 km/h, nose 4 and 5
+  row 9000: 1.3 and 1.7 m, 424 and 423 km/h, nose 2 and 2
+## mmore3eag and mmore3eagg
+e_d903_mmore3eag.tsv widest noses: -25 at 436 (292 km/h), 24 at 5888 (237 km/h), -24 at 3364 (423 km/h), 24 at 1878 (384 km/h), -23 at 4680 (325 km/h)
+e_d903_mmore3eagg.tsv widest noses: -24 at 434 (294 km/h), -24 at 3364 (424 km/h), 24 at 5888 (236 km/h), 24 at 1879 (384 km/h), -23 at 8815 (297 km/h)
+across, apart: middle 0.02 m, 9 of 10 under 0.39
+  row 1040: 3.2 and -0.6 m, 357 and 363 km/h, nose -7 and -4
+  row 20: 5.4 and 3.5 m, 79 and 110 km/h, nose -0 and 0
+  row 450: 7.3 and 8.1 m, 284 and 283 km/h, nose -14 and -15
+  row 1200: 2.4 and 1.8 m, 417 and 421 km/h, nose 5 and 5
+  row 690: 7.0 and 7.6 m, 299 and 300 km/h, nose -2 and -3
+  row 4920: 5.5 and 5.6 m, 212 and 212 km/h, nose -16 and -15
+## lfree3c and lfree3cg
+e_d903_lfree3c.tsv widest noses: 34 at 12812 (421 km/h), -34 at 9106 (420 km/h), 33 at 6214 (504 km/h), 32 at 14022 (379 km/h), -32 at 9099 (422 km/h)
+e_d903_lfree3cg.tsv widest noses: 35 at 12812 (421 km/h), 33 at 6221 (497 km/h), -33 at 9104 (420 km/h), 32 at 14023 (379 km/h), -32 at 9099 (422 km/h)
+across, apart: middle 0.03 m, 9 of 10 under 0.16
+  row 20: 4.3 and -0.2 m, 81 and 93 km/h, nose -0 and 1
+  row 1690: 10.2 and 5.9 m, 456 and 429 km/h, nose 5 and 7
+  row 1920: -2.4 and -0.3 m, 480 and 470 km/h, nose -4 and -6
+  row 2260: -9.3 and -8.3 m, 345 and 348 km/h, nose 6 and 2
+  row 750: 9.0 and 8.0 m, 332 and 335 km/h, nose -11 and -10
+  row 510: -5.3 and -4.5 m, 330 and 327 km/h, nose 12 and 12
+## pchcen and pchceng
+e_d903_pchcen.tsv widest noses: 42 at 6220 (479 km/h), 34 at 12806 (393 km/h), 34 at 6199 (506 km/h), 33 at 12800 (398 km/h), -31 at 9119 (397 km/h)
+e_d903_pchceng.tsv widest noses: 44 at 6221 (477 km/h), 35 at 6199 (506 km/h), 34 at 12806 (392 km/h), 32 at 12799 (398 km/h), -31 at 9120 (396 km/h)
+across, apart: middle 0.04 m, 9 of 10 under 0.22
+  row 1590: 1.8 and 6.5 m, 458 and 416 km/h, nose -3 and -6
+  row 2260: -6.9 and -10.7 m, 338 and 346 km/h, nose 0 and 8
+  row 1960: -8.3 and -5.3 m, 416 and 479 km/h, nose -1 and -4
+  row 30: 3.0 and 1.4 m, 99 and 131 km/h, nose 0 and 0
+  row 4070: 1.1 and 0.3 m, 582 and 582 km/h, nose 1 and 1
+  row 13710: -2.4 and -1.7 m, 424 and 424 km/h, nose 1 and 1
+## ufarsak and ufarsakg
+e_d903_ufarsak.tsv widest noses: 46 at 6397 (343 km/h), 46 at 6400 (337 km/h), -41 at 18552 (354 km/h), -40 at 20204 (261 km/h), -39 at 20199 (266 km/h)
+e_d903_ufarsakg.tsv widest noses: 46 at 6396 (344 km/h), 45 at 6401 (335 km/h), -42 at 18552 (355 km/h), -41 at 20204 (260 km/h), -39 at 20199 (265 km/h)
+across, apart: middle 0.04 m, 9 of 10 under 0.26
+  row 770: 7.2 and 9.1 m, 298 and 297 km/h, nose -0 and -15
+  row 20: 2.0 and 0.6 m, 76 and 123 km/h, nose -1 and 1
+  row 10420: 1.6 and 3.0 m, 475 and 471 km/h, nose -3 and -4
+  row 900: -5.8 and -6.9 m, 287 and 287 km/h, nose 9 and 10
+  row 590: 2.9 and 2.2 m, 312 and 314 km/h, nose -10 and -10
+  row 12130: -4.9 and -4.3 m, 404 and 406 km/h, nose -0 and -1

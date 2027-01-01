@@ -1,0 +1,29 @@
+# Sakura, the two falls beside the drive that held: node rows.js
+== mdear2sak
+row 550: 7.8 s, 335 km/h, nose -6, stick -0.05, foot -0.65, across 2.7
+row 600: 8.4 s, 317 km/h, nose -13, stick -0.20, foot 0.53, across 1.4
+row 650: 8.9 s, 312 km/h, nose -21, stick -0.55, foot 0.63, across -1.7
+== kmore1sak
+row 550: 7.8 s, 333 km/h, nose -6, stick -0.04, foot -0.66, across 2.6
+row 600: 8.4 s, 312 km/h, nose -12, stick -0.20, foot 0.32, across 1.2
+row 650: 8.9 s, 306 km/h, nose -21, stick -0.57, foot 0.59, across -2.2
+row 3950: 38.8 s, 468 km/h, nose 7, stick -0.10, foot 0.45, across 9.0
+row 4000: 39.2 s, 466 km/h, nose -11, stick -0.57, foot 0.48, across 4.4
+row 4040: 39.5 s, 455 km/h, nose -5, stick -0.61, foot 0.96, across 5.5
+row 4080: 39.9 s, 341 km/h, nose -121, stick -0.66, foot 1.09, across 15.5
+== ufarsak
+row 550: 8.1 s, 336 km/h, nose -6, stick -0.05, foot -0.68, across 3.0
+row 600: 8.7 s, 309 km/h, nose -12, stick -0.21, foot -0.08, across 2.1
+row 650: 9.2 s, 297 km/h, nose -20, stick -0.51, foot 0.47, across -1.4
+row 3950: 39.4 s, 462 km/h, nose 8, stick -0.09, foot 0.35, across 8.9
+row 4000: 39.8 s, 459 km/h, nose -10, stick -0.59, foot 0.10, across 5.1
+row 4040: 40.2 s, 445 km/h, nose -18, stick -0.22, foot 0.72, across 4.7
+row 4080: 40.5 s, 452 km/h, nose -5, stick 0.06, foot 0.86, across 3.0
+== ufarsakg
+row 550: 8.5 s, 337 km/h, nose -6, stick -0.04, foot -0.71, across 2.5
+row 600: 9.1 s, 311 km/h, nose -12, stick -0.20, foot -0.07, across 1.4
+row 650: 9.7 s, 300 km/h, nose -21, stick -0.53, foot 0.48, across -2.0
+row 3950: 39.9 s, 462 km/h, nose 8, stick -0.09, foot 0.36, across 8.9
+row 4000: 40.3 s, 459 km/h, nose -10, stick -0.59, foot 0.03, across 5.1
+row 4040: 40.6 s, 445 km/h, nose -17, stick -0.22, foot 0.69, across 4.6
+row 4080: 40.9 s, 452 km/h, nose -4, stick 0.06, foot 0.87, across 2.9

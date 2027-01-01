@@ -1,0 +1,9 @@
+# E's carry (D1004, levels handed on, 2026-12-31 21:0x)
+- Where it stands: the older driver's FOUR LEVELS round two tracks, same dials: Thunderhead 130.668, 137.228, 144.880, 157.642 (mended feet); Centrifuge 307.934, 318.235, 362.323, 387.628 (old feet, mended not driven there). Branch e-d1004 4dceedb, records e-d1004-rec. Next: packet_d1004_lastdrive.
+- The network: Thunderhead K_more-1 123.900 (best), Centrifuge L_free-3 298.014 (best), Eagleton S_hard-1 108.763. Each once only. Lost on Thunderhead: L_rule-1 5,461, L_free-2 536, M_more-2 8,745, all over an edge. K_more-1 was near the same edge at 8,700. Versions: Z:/consonance/c-d1004/versions.
+- Open: another place on the grid has not been tried.
+- Build network cars: Z:/consonance/e-d1003/buildn.sh name,weights,track,pit ('-' for Thunderhead; Centrifuge's pit line Z:/consonance/e-d1001/pack/p3/laptop-car-3/built/c82s/line). Drive: e-d1003/rowl.sh <log> name:road, road 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Read: e-d1003/rows.js, e-d1004/lip.js (wheels off the ground), records e-d1003/drives.
+- A record's LAST row can be another piece of road it fell past: look for where the wheels leave the ground.
+- Levels: e-d1004/make8.sh <th|sak|cen> <folder> "name dial seed"; orders by real_order.js into q/, row.sh; read4.js, draw4.py, fallsx.js, noses.js, touch.js. Practice: near3.sh, tyres 0.82 on Thunderhead and 1 elsewhere.
+- A watch on the board: no cut after the last grep, it holds the lines back.
+- Never name the graph's file in a shell command: a hook refuses the whole command.

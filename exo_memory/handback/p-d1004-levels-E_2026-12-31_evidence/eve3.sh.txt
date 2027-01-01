@@ -1,0 +1,5 @@
+#!/bin/bash
+# opening 4: what is named on the line first (network cars, name:road), then the four mended levels; no start that could not end by 21:05
+E=Z:/consonance/e-d1004; cd Z:/consonance/e-d1003
+for x in "$@"; do w=${x%:*}; bash rowl.sh $E/row_$w.log $x; echo "$w $(cat $E/row_$w.log | tr '\n' ' ')"; grep -q 'ROW OVER' $E/row_$w.log || exit 1; done
+cd $E; for n in D-1-tamateur:210059 D-2-teasy:210055 D-3-ttop:210115 D-4-tfast:210110; do [ $(date +%H%M%S) -le ${n#*:} ] || { echo "no time left for ${n%:*}"; continue; }; n=${n%:*}; bash row.sh row_$n.log $n; echo "$n $(cat row_$n.log | tr '\n' ' ')"; grep -q 'ROW OVER' row_$n.log || exit 1; done; echo "ALL OVER"

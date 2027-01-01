@@ -1,0 +1,9 @@
+// otherplace.cjs <car name> <track> <layout or -> <place>: the built order starts its car from another free place of the grid (set down there, standing, as the lights go out)
+const fs=require('fs');const [n,t,l0,k]=process.argv.slice(2),l=l0==='-'?'':l0,id=l?t+'__'+l:t;if(+k<2)throw new Error('place 0 is its own, 1 the parked car\'s');
+const g=require('C:/consonance-scratch/e-l420/harness/tools/gate286.js').gridPlaces('G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/'+t,l)[k];if(!g)throw new Error('no place '+k);
+const P=fs.readFileSync('Z:/consonance/b-d1002/roads/line/t180_profile_'+id+'.csv','utf8').split(/\r?\n/).filter(x=>/^[\d-]/.test(x)).map(x=>x.split(',').map(Number)),N=P.length,w=r=>((r%N)+N)%N;
+let b=[1e9,0];P.forEach((p,r)=>{const d=Math.hypot(...[0,1,2].map(i=>p[i+1]-g[i]));if(d<b[0])b=[d,r]});
+const d=[1,2,3].map(i=>P[w(b[1]+4)][i]-P[w(b[1]-4)][i]),h=Math.hypot(...d),f='Z:/consonance/b-d1002/car/e_d903_'+n+'/queue/C-1-e_d903_'+n+'/order.json',o=JSON.parse(fs.readFileSync(f,'utf8'));
+if(o.track!==t||(o.layout||'')!==l)throw new Error('the order is for '+o.track);if(o.run_ini.MOVE_CAR1)throw new Error('moved already');
+const low=[g[0],+(P[b[1]][2]+0.9).toFixed(3),g[2]];if(Math.abs(low[1]-g[1])>4)throw new Error("the line is not the road here"); // the marker can stand metres over the road: the line is the height to set down at
+o.run_ini={MOVE_CAR1:[...low,...d.map(x=>x/h)].map(x=>x.toFixed(3)).join(' '),...o.run_ini};fs.writeFileSync(f,JSON.stringify(o,null,1)+'\n');console.log(n,'place',k,'row',b[1]-N,o.run_ini.MOVE_CAR1,'| end',o.run_ini.END_AT);

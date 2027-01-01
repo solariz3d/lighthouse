@@ -1,0 +1,4 @@
+D-3-ttop: nose at 8,430 to 8,700 20 at most; widest: 38 at 1744 (352 km/h, -1.5 m off), 30 at 7590 (248 km/h, 0.5 m off), 30 at 7600 (243 km/h, 0.9 m off), 29 at 2939 (262 km/h, -1.4 m off); whole brake 15.2 s, 3.0 of it already slow enough
+D-4-tfast: nose at 8,430 to 8,700 21 at most; widest: 34 at 1744 (334 km/h, -1.6 m off), 30 at 2934 (249 km/h, -1.8 m off), 29 at 7589 (219 km/h, 0.4 m off), 25 at 1634 (394 km/h, 0.2 m off); whole brake 15.3 s, 3.2 of it already slow enough
+D-1-tamateur: nose at 8,430 to 8,700 16 at most; widest: 28 at 7583 (220 km/h, 0.4 m off), 28 at 1791 (311 km/h, -1.8 m off), 25 at 7623 (204 km/h, 1.3 m off), 24 at 1411 (444 km/h, 0.2 m off); whole brake 15.4 s, 2.4 of it already slow enough
+D-2-teasy: nose at 8,430 to 8,700 23 at most; widest: 24 at 7568 (207 km/h, 0.2 m off), 23 at 8558 (178 km/h, -2.7 m off), 23 at 7617 (191 km/h, 1.4 m off), 22 at 433 (185 km/h, 1.8 m off); whole brake 16.6 s, 2.7 of it already slow enough
