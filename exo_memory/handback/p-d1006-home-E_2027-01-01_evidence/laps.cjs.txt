@@ -1,0 +1,10 @@
+// laps.cjs <name>=<table of seat_read.js> ... : one line a lap of Thunderhead: round or not, the time line to line by the row, where it ended, seconds over rows 1,500 to 5,190, km/h at 7,300 and 7,340, then the flick's five figures (driver/real/flicks.js) over rows 100 to 7,590
+const fs=require('fs'),{execFileSync}=require('child_process'),N=9086,F='C:/consonance-scratch/e-l420/driver/real/flicks.js';
+console.log(['drive','lap','round','line to line s','ended at row','1,500-5,190 s','km/h 7,300','km/h 7,340','flicks: '].join('\t'));
+for(const a of process.argv.slice(2)){const i=a.indexOf('='),name=a.slice(0,i),f=a.slice(i+1),L=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k),[t,r,v]=['t','row','v'].map(c),S=L.map(l=>[+l[t],+l[r],+l[v]*3.6]);
+ // the line: the row goes from the last ones to the first; a lap begins there
+ const n=Math.max(N,...S.map(s=>Math.ceil(s[1]))),cut=[];for(let k=1;k<S.length;k++)if(S[k-1][1]>n*0.9&&S[k][1]<n*0.1){const g=S[k][1]+n-S[k-1][1];cut.push([k,S[k-1][0]+(S[k][0]-S[k-1][0])*(n-S[k-1][1])/g])}
+ if(!cut.length){console.log(name+'\tnever at the line, ended at row '+S[S.length-1][1].toFixed(0));continue}
+ cut.forEach(([k,t0],q)=>{const e=cut[q+1],P=S.slice(k,e?e[0]:undefined),at=(row,j)=>{for(let m=1;m<P.length;m++)if(P[m-1][1]<row&&P[m][1]>=row&&P[m][1]-P[m-1][1]<50){const w=(row-P[m-1][1])/(P[m][1]-P[m-1][1]);return P[m-1][j]+w*(P[m][j]-P[m-1][j])}return NaN},z=x=>isNaN(x)?'-':x;
+  const a1=at(1500,0),b1=at(5190,0),end=P[P.length-1];let fl='';if(!e&&end[1]<400){fl='the run-out past the line'}else try{fl=execFileSync('node',[F,`x=${f}@${t0}-${e?e[1]:end[0]}`,'--rows','100:7590'],{encoding:'utf8'}).trim().split('\n').pop().replace(/^x\s+/,'')}catch(x){fl='no flick read: '+String(x.stderr||x).slice(0,80)}
+  console.log([name,q+1,e?'YES':end[1]<400?'-':'no',e?(e[1]-t0).toFixed(2):'-',e?'-':end[1].toFixed(0),z(+(b1-a1).toFixed(1)),z(+at(7300,2).toFixed(0)),z(+at(7340,2).toFixed(0)),fl].join('\t'))})}

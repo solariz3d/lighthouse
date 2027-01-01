@@ -1,0 +1,27 @@
+#!/bin/bash
+# carg.sh <weights.txt> <name> <track id> <hotlap-pits|hotlap|grid> <pit csv>: a car of the joined driver with HIS gears; LAPS=2 for two laps; writes the wheel forces. Starts nothing
+set -e
+LAPS=${LAPS:-1}; W=$(cygpath -m "$1"); N=$2; ID=$3; ST=$4; PIT=$5
+S=C:/consonance-scratch; B=$S/e-l420; O=Z:/consonance/e-d1006; D=$O/car/$N; P=$S/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2
+no() { echo "NOT BUILT: $1"; exit 1; }
+[ -f /c/Consonance/data/heavy-run.hold ] && no "a hold stands"; tasklist | grep -qi '^acs.exe' && no "the game is open"; [ -e "$D" ] && no "$D is there"; [ -f "$PIT" ] || no "no pit line $PIT"
+case $ST in hotlap|hotlap-pits) A="--start hotlap";; grid) A="";; *) no "start $ST";; esac
+mkdir -p $D/queue $D/runs
+node $B/driver/real/build.js $P/from/ohyeah2389_t180_mach6 $D/car/cars --name $N --setup $S/e-l421-out/his_lap_1230_gears.ini --stab -3 --set laps=$LAPS ${SET:+--set $SET} --file $P/from/t180_car.txt --brain "$W" --net $B/driver/brain/net/net.lua --road Z:/consonance/b-d1002/roads/t180_one_${ID}_road.txt
+node $B/driver/real/real_order.js $D/car/cars/$N $A --laps $LAPS --pit $PIT --out $D/queue/E-1-$N
+if [ $ST = hotlap-pits ]; then sed -i 's/"start": "hotlap"/"start": "hotlap-pits"/' $D/queue/E-1-$N/order.json; fi
+node -e "const fs=require('fs'),f='$D/queue/E-1-$N/order.json',o=JSON.parse(fs.readFileSync(f));o.run_ini={...o.run_ini,WHEEL_FORCES:1};fs.writeFileSync(f,JSON.stringify(o,null,1))"
+LIMIT=$(node -e "process.stdout.write(String(require('$D/queue/E-1-$N/order.json').limit_s))")
+cat > $D/go.sh <<G
+#!/bin/bash
+# one drive of $N, $ID, from the $ST; ends by itself; his folders listed before and compared after. The four below are set only by the try on copies
+WORK=\${WORK:-$O/work}; RUNS=\${RUNS:-$D/runs}; STORE=\${STORE:-$O/store}; HEAVY=\${HEAVY:-C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js}
+no() { echo "NOT STARTED: \$1"; exit 1; }
+[ -e /c/Consonance/data/heavy-run.hold ] && no "a hold stands"
+tasklist | grep -iE '^(acs|AssettoCorsa|Content Manager|acmanager)' && no "the game or its manager is open"
+[ -e \$WORK/STOP ] && no "\$WORK/STOP is there"
+[ -e \$RUNS/E-1-$N ] && no "this drive has been started before"
+mkdir -p \$WORK
+node $B/harness/tools/queue987.js $D/queue \$RUNS \$WORK --store \$STORE --until "\$(date -u -d "+$((LIMIT + 600)) seconds" +%Y-%m-%dT%H:%M:%SZ)" --heavy \$HEAVY --once
+G
+cmp "$W" $D/car/cars/$N/data/brain.txt && echo "weights in the car: the same, byte for byte"; echo "ready: $D/go.sh limit $LIMIT s"
