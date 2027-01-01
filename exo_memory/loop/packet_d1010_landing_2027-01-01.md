@@ -27,6 +27,8 @@ Name in the hand-back what you opened.
 6. **Lighthouse main:** the `-d1010-rec` branches and the commits waiting there. The room change of D1008's landing order goes with whichever landing is first.
 7. **A picture for him** of Content and of Drive out of the built hub, its path in the hand-back.
 
+8. **One small branch more, ASSETTO, no part of the graph: `lib-far-sun`** f5092dee, off 8f322f8c, four files: the light written into far rock, so that no dark edge slides over the cliffs (`exo_memory/loop/result_far_sun_2027-01-01.md`). Onto main with the rest, and into his hub's branch too, or the next map written from his hub brings the fault back. Its files are the same on both lines, the changelog apart. Its own test runs with yours. The map in his game has the cure already: do not touch it.
+
 If one piece is red, the others go in without it, and it is named.
 **For him, in your page:** what is new and where to find it, the theme under Settings; that its name "Night Tape" is ours and his to change; that the Korean, Japanese, Russian and French words have been read by nobody who speaks them; and that none of the cards goes public before the makers' licence is settled.
 The laptop's copy goes by the private page, by the librarian: give the file's path and its sha256.
