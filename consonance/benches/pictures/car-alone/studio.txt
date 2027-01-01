@@ -1,0 +1,45 @@
+<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/three.webgpu.js","three/webgpu":"/three/three.webgpu.js","three/tsl":"/three/three.tsl.js"}}</script>
+<script type="module">
+import * as THREE from 'three'; import kn5 from '/app/kn5car.js'; import dds from '/app/ddstex.js';
+const { readCar, skinOverrides, shownPictures, mergeByMaterial } = kn5, { readDds, decodeBc, plan } = dds;
+const canvas = document.getElementById('c'), renderer = new THREE.WebGPURenderer({ canvas, antialias: true, alpha: true }); await renderer.init();
+renderer.setClearColor(0x000000, 0); renderer.toneMapping = THREE.NeutralToneMapping; const bc = renderer.backend.device ? renderer.backend.device.features.has('texture-compression-bc') : false;
+const FORMAT = { bc1: THREE.RGBA_S3TC_DXT1_Format, bc2: THREE.RGBA_S3TC_DXT3_Format, bc3: THREE.RGBA_S3TC_DXT5_Format, bc7: THREE.RGBA_BPTC_Format };
+const get = async (p) => { const r = await fetch('/file?p=' + encodeURIComponent(p)); if (!r.ok) throw new Error(`${p}: ${r.status}`); return new Uint8Array(await r.arrayBuffer()); };
+const prop = (m, n, q = 'a') => { const p = m.props.find((x) => x.name === n); return p ? p[q][0] : 0; };
+// the studio: a dark room with a soft roof and long side lamps, so the body's lines are drawn by what it mirrors
+function studio({ roof = 5, left = 7, right = 2.2, back = 5, room = 0.05, tint = [1, 1, 1], tint2 = [1, 1, 1] }) {
+  const s = new THREE.Scene(), box = (w, h, d, x, y, z, c, k, side = THREE.DoubleSide) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(c[0] * k, c[1] * k, c[2] * k), side })); m.position.set(x, y, z); s.add(m); };
+  box(40, 18, 40, 0, 7, 0, [1, 1, 1.08], room, THREE.BackSide); box(7, 0.1, 20, 0, 12, 0, [1, 1, 1], roof); box(0.1, 4, 18, -15, 4.5, 2, tint, left); box(0.1, 2.5, 18, 15, 3, 0, tint2, right); box(16, 2.5, 0.1, 0, 5, -16, tint2, back); box(12, 1.2, 0.1, 0, 2.6, 17, tint, left * 0.45); box(40, 0.1, 40, 0, -1.9, 0, [1, 1, 1], 0.1);
+  return s;
+}
+let car = null, normal = null, scene = null;
+window.load = async ({ file, skin, light }) => {
+  const model = readCar(await get(file)), own = new Map(model.textures.map((t) => [t.name.toLowerCase(), t.bytes])), used = new Set(model.materials.flatMap((m) => m.samplers.map((s) => String(s.texture || '').toLowerCase()))), over = skinOverrides(skin, used), pictures = new Map(), said = [];
+  const picture = async (name, srgb) => { const k = name.toLowerCase(); if (pictures.has(k)) return pictures.get(k); let t = null; try { const b = over.has(k) ? await get(over.get(k)) : own.get(k); if (!b) return null;
+      if (b[0] === 0x44 && b[1] === 0x44 && b[2] === 0x53) { const p = plan(readDds(b), { bc }); if (p.upload === 'compressed') { t = new THREE.CompressedTexture(p.mips.map((m) => ({ data: m.data, width: m.width, height: m.height })), p.mips[0].width, p.mips[0].height, FORMAT[p.format]); t.generateMipmaps = false; t.minFilter = p.mips.length > 1 ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; }
+        else { const m = p.mips[0]; t = new THREE.DataTexture(m.data, m.width, m.height, THREE.RGBAFormat, THREE.UnsignedByteType); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; } }
+      else { t = new THREE.Texture(await createImageBitmap(new Blob([b]), { imageOrientation: 'none' })); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; }
+      t.magFilter = THREE.LinearFilter; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.needsUpdate = true; } catch (e) { said.push(`${name}: ${e.message}`); } pictures.set(k, t); return t; };
+  const made = await Promise.all(model.materials.map(async (m) => { const s = (n) => { const x = shownPictures(m).find((q) => q.slot === n); return x ? x.texture : null; }, d = s('txDiffuse'), n = s('txNormal'), paint = s('txDetail'), exp = prop(m, 'ksSpecularEXP') || 1, rough = Math.min(1, Math.max(0.04, Math.sqrt(2 / (exp + 2)))), o = { roughness: rough, metalness: 0 };
+    if (d) o.map = await picture(d, true); if (n && !/7F7FFF/i.test(n)) o.normalMap = await picture(n, false); if (paint) { const q = await picture(paint, true); if (q) o.map = q; }
+    if (/MultiMap/.test(m.shader)) Object.assign(o, { roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.04 });
+    else if ((/Reflection/.test(m.shader) && prop(m, 'fresnelMaxLevel') >= 1) || (m.shader === 'ksPerPixelNM' && prop(m, 'fresnelMaxLevel') >= 1 && prop(m, 'fresnelC') >= 0.2 && !/glass|light|lamp/i.test(m.name))) Object.assign(o, { metalness: prop(m, 'ksSpecular') >= 0.9 ? 1 : 0.85, roughness: Math.min(rough, 0.3) });
+    if (m.shader === 'ksTyres') o.roughness = 0.88; if (m.name === 'mirror') Object.assign(o, { metalness: 1, roughness: 0.02, map: null }); if (m.alphaBlend) Object.assign(o, { transparent: true, depthWrite: false, roughness: 0.05 }); if (m.alphaTested) o.alphaTest = 0.5;
+    for (const k of Object.keys(o)) if (o[k] === null || o[k] === undefined) delete o[k]; return new THREE.MeshPhysicalMaterial(o); }));
+  const { groups, bounds } = mergeByMaterial(model.meshes); car = new THREE.Group(); normal = new THREE.Group();
+  for (const g of groups) { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.BufferAttribute(g.positions, 3)); q.setAttribute('normal', new THREE.BufferAttribute(g.normals, 3)); q.setAttribute('uv', new THREE.BufferAttribute(g.uvs, 2)); q.setIndex(new THREE.BufferAttribute(g.indices, 1)); const m = made[g.material] || new THREE.MeshPhysicalMaterial(); car.add(new THREE.Mesh(q, m)); if (!m.transparent) normal.add(new THREE.Mesh(q, new THREE.MeshNormalMaterial())); }
+  scene = new THREE.Scene(); scene.add(car, normal); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio(light || {}), 0.015).texture; car.userData.b = bounds; car.userData.light = light || {}; return { bounds, groups: groups.length, said };
+};
+// one picture: round (degrees from the nose, + to the car's left), up, fov, lean; fitted to the frame by the car's own corners
+window.take = async ({ round = 35, up = 12, fov = 24, lean = 0, size = 2400, way = 'paint', exposure = 1.15, key = 1.6 }) => {
+  const b = car.userData.b, w = size, h = Math.round(size * 0.75), a = round * Math.PI / 180, e = up * Math.PI / 180, mid = new THREE.Vector3((b.lo[0] + b.hi[0]) / 2, (b.lo[1] + b.hi[1]) / 2, (b.lo[2] + b.hi[2]) / 2), dir = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e));
+  renderer.setPixelRatio(1); renderer.setSize(w, h, true); const cam = new THREE.PerspectiveCamera(fov, w / h, 0.05, 200), r = mid.distanceTo(new THREE.Vector3(...b.hi)); let dist = r / Math.sin(fov * Math.PI / 360);
+  const corners = [...Array(8).keys()].map((i) => new THREE.Vector3(i & 1 ? b.hi[0] : b.lo[0], i & 2 ? b.hi[1] : b.lo[1], i & 4 ? b.hi[2] : b.lo[2])), put = () => { cam.position.copy(mid).addScaledVector(dir, dist); cam.up.set(0, 1, 0); if (Math.abs(up) > 88) cam.up.set(0, 0, 1); cam.lookAt(mid); cam.rotateZ(lean * Math.PI / 180); cam.updateMatrixWorld(true); cam.updateProjectionMatrix(); };
+  for (let k = 0; k < 12; k++) { put(); const m = Math.max(...corners.map((c) => { const q = c.clone().project(cam); return Math.max(Math.abs(q.x), Math.abs(q.y)); })); dist *= 1 + (m / 0.97 - 1) * 0.8; } put();
+  scene.children.filter((x) => x.isLight).forEach((x) => scene.remove(x)); const L = new THREE.DirectionalLight(0xffffff, key); L.position.copy(mid).addScaledVector(dir, 6).add(new THREE.Vector3(-5, 9, 0)); L.target.position.copy(mid); scene.add(L, L.target);
+  car.visible = way !== 'normal'; normal.visible = way === 'normal'; renderer.toneMapping = way === 'normal' ? THREE.NoToneMapping : THREE.NeutralToneMapping; renderer.toneMappingExposure = exposure; await renderer.compileAsync(scene, cam); await renderer.renderAsync(scene, cam); return { w, h };
+};
+window.__ok = true;
+</script>

@@ -1,0 +1,22 @@
+{
+  "use_when": "You want a car of the game by itself on clear ground, from any side and in any of its skins: for a cover, a poster, a sheet or a drawing made from it.",
+  "words": ["a car cut out, transparent ground, no backdrop", "studio picture of a car, product shot", "cassette cover, poster, sticker with a car", "side view, front view, from above of a car", "outlines of a car, a line drawing made from the model"],
+  "inputs": {
+    "checkout": { "what": "the T-180 checkout whose car reader and three are used; only read", "required": true },
+    "game": { "what": "an Assetto Corsa folder; its cars are only read", "required": true },
+    "cars": { "what": "cars' folder names with commas, each with /skin after it if not its first skin", "required": true, "like": "a_car/red,another_car" },
+    "views": { "what": "name:round,up,fov,lean with ; between: degrees from the nose (+ the car's left side), degrees up, how wide it sees (24), how far it leans (0)", "default": "front:35,12" },
+    "size": { "what": "the picture's width in dots; its height is three quarters", "default": "2400" },
+    "bright": { "what": "how bright", "default": "1.15" },
+    "key": { "what": "the one hard lamp's strength; 0: soft light only", "default": "1.6" },
+    "light": { "what": "the studio, JSON: roof, left, right, back, room (strengths), tint and tint2 (the lamps' colours, three numbers)", "like": "{\"left\":9,\"tint\":[1,0.4,0.2]}" },
+    "lines": { "what": "yes: beside each picture the same view coloured by the way each surface faces, to draw outlines from", "values": ["yes", "no"], "default": "no" }
+  },
+  "out": "<car>__<skin>__<view>.png with a see-through ground, and with lines <...>_lines.png. Exit 1 when a car could not be drawn.",
+  "reset": "Nothing is left in the station. The cars and the checkout are only read.",
+  "notes": ["Real cars: the pictures stay in scratch and never go into a commit."],
+  "variations": [
+    { "id": "three-quarter", "what": "one car from the front at an angle", "set": { "checkout": "worktree", "game": "game", "cars": "a_car" }, "job": "idea_cassette_look_for_the_hub_2027-01-01.md" },
+    { "id": "many-sides", "what": "two cars in chosen skins, from the side and from above, with the picture outlines are drawn from", "set": { "checkout": "worktree", "game": "game", "cars": "a_car/red,another_car", "views": "side:90,2;above:0,89", "lines": "yes" }, "job": "idea_cassette_look_for_the_hub_2027-01-01.md" }
+  ]
+}

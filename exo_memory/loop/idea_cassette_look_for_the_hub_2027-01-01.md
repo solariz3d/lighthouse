@@ -40,3 +40,12 @@
 **Done:** `themes/corner.css` over `nova-type.css`; `scale.css` is not loaded; the list row is back to 28. Shown on the same artifact.
 **For the build, now:** the corner, the cassette, the new theme. In the app the window's own buttons stand right of Rescan: there the 16 is the gap to them, not to the edge.
 **Open:** the theme's name; his word to build.
+
+## His order, 04:18
+**HIS:** "now we need to make an art piece for each t-180 that is unique and in different unique cassette styles"
+
+**What it changes:** the cassette is no longer one eurodisco style for every car. Each car has its own, shown whichever theme is on. Augury keeps the eurodisco swirl.
+**Done, 04:28:** fourteen covers, each with flap, spine and front in one style, shown on the same artifact as a shelf of spines. Styles: Augury eurodisco · Mach 6 seventies blank tape, its wheels dead centre on two reels · Gigerbon royal gold, banknote rings · GRX art deco · Hangul eighties Korean pop · Lightning Japanese city pop with a paper strip · Matryoshka Soviet MK-60, the car nested three times · Corsair two-ink jazz sleeve, 18 cylinders · Talon radar drawing · Fumée smoke · Type A supermarket own brand · Type E new age water · Type F Memphis · Demo Chassis photocopied punk demo.
+**Where:** `C:/consonance-scratch/lib-euro-0101-work/` on L: `covers.js` (all fourteen, writes `covers.html` and `cov/<car>.jpg`), `art/`, `fonts/`, `page6/` (the artifact). The cars were photographed with the new bench `car-alone`. Figures from each car's `ui_car.json`.
+**For the build:** the front and spine as a picture per car, the flap as live text (his best and distance are blank in the mock). Font licences to be confirmed and bundled. The Korean, Japanese and Russian words are mine: nobody who reads them has checked them. Cars are drawn unchanged, except the Talon (lines), Corsair (two inks), Demo (photocopy) and the Type E's reflection: weigh those against the cars' art licence (no changed versions) before any release. Car pictures stay out of commits.
+**Open:** which covers he wants changed; the theme's name; his word to build.
