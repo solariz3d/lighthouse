@@ -1,0 +1,5 @@
+// fit.cjs : which box of the car's own two lists gives the measured engine turns per wheel turn? Ours, whose box is known, says how much the measure reads over the files, gear by gear
+const fs=require('fs'),rd=f=>fs.readFileSync(f,'latin1').trim().split(/\r?\n/).map((l,i)=>({i,l,v:+l.split('|')[1]})),F=rd('unpacked/final.rto'),R=rd('unpacked/ratios.rto');
+const he=[6.268,4.551,3.848,3.127,2.501],us=[6.689,4.672,3.893,3.112,2.458],ours=[2.857,2,1.667,1.333,1.053].map(g=>g*2.333),over=us.map((u,i)=>u/ours[i]);console.log('measure over files, ours:',over.map(o=>o.toFixed(4)).join(' '));
+const A=F.map(f=>{const g=he.map((h,i)=>R.map(r=>({r,e:(r.v*f.v*over[i]/h-1)*100})).sort((a,b)=>Math.abs(a.e)-Math.abs(b.e))[0]);return{f,g,worst:Math.max(...g.map(q=>Math.abs(q.e)))}}).sort((a,b)=>a.worst-b.worst);
+for(const a of A.slice(0,5))console.log('final row',a.f.i,a.f.l,'worst %',a.worst.toFixed(2),'| gears',a.g.map(q=>`row ${q.r.i} ${q.r.v} (${q.e.toFixed(2)})`).join(', '));

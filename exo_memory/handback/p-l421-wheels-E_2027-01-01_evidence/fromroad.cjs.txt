@@ -1,0 +1,5 @@
+// fromroad.cjs <tsv of his in the one shape> ... : the gears a drive had, from revs and road speed alone. The wheels' lead over the road by speed is read off he.tsv (0.395 m), nose under 10, no brake
+const fs=require('fs'),md=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]},R=(p)=>{const L=fs.readFileSync(p,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=L.shift();return L.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]===''?NaN:+r[i]])))};
+const H=R('he.tsv').filter(s=>s.nose<10&&s.gas>.9&&s.brake<.02&&s.gear>0),B={};for(const s of H){const w=(s.w0+s.w1+s.w2+s.w3)/4;(B[Math.floor(s.v*3.6/20)]??=[]).push(w/s.v)}for(const k in B)B[k]=B[k].length>7?md(B[k]):NaN;
+for(const p of process.argv.slice(2)){const S=R(p);let g0=-1,t0=0;const G={};for(const s of S){if(s.gear!==g0){g0=s.gear;t0=s.t}if(s.t-t0<.35||s.gear<1||s.gas<.9||s.brake>.02||!(Math.abs(s.slide)<10))continue;const k=B[Math.floor(s.kmh/20)];if(k)(G[s.gear]??=[]).push(s.rpm/9.5493/(s.kmh/3.6*k))}
+console.log(p.split(/[\\/]/).pop().slice(0,48).padEnd(48),[1,2,3,4,5,6].filter(g=>G[g]&&G[g].length>11).map(g=>`${g}: ${md(G[g]).toFixed(2)} (${G[g].length})`).join(' | '))}
