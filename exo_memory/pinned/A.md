@@ -1,6 +1,6 @@
 # A's carry (written 2027-01-01 13:0x, D, D1008 car handed on)
 
-Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; L420: `git show efae2dbb4:`; D1002 to D1005 in full, and L408 (bfc91eaad: do not merge): `git show ae42ac069:`; L421 swing, land: `git show e4b1017e0:`; push, fall, same: `git show 3de506d48:`; wall, road: `git show 3badca48e:`; snap in full: `git show c55abf56f:`; revs, brink, snap: `git show e4dede5ca:`.
+Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads, with the list of where each stands: `git show a952cef1e:exo_memory/pinned/A.md`, its first paragraph. L408 (bfc91eaad): do not merge.
 
 ## How this seat works best
 - **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
