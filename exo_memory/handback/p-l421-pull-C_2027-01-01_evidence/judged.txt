@@ -1,0 +1,64 @@
+== H_calm5-end
+H_calm5-end	0.251	0.908	flat 23 %, brake 54 %, override 20 %	0-8: 2971, +0.02, -0.19, 52 % | 8-16: 1658, +0.21, +0.03, 48 % | 16-24: 1250, +0.11, -0.36, 59 % | 24-35: 1386, +0.08, -0.73, 76 % | 35-45: 539, -0.07, -0.54, 73 %	brake begun 17 times, by 3 of the recording's 17 within 0.6 s, -0.56 s after it in the middle
+H_calm5-end	its moments	96	8	30.0, 30.0, 30.0	2343	flat 35 %, brake 41 %, override 31 %	7
+H_calm5-end	a stand	1	0	200.0, 200.0, 200.0	15646	flat 33 %, brake 39 %, override 34 %	8
+   near straights: flat 36 %, brake 36 % | button: 32.9 presses a 100 s, 0.69 s each | turbine 0.37
+H_calm5-end	thunderhead_raceway__no_dogbowls	51/96	120.7	119.3	0.0	25	8	40	466 1423 2125 2147 2148 2158 2229 2234 2236 2
+H_calm5-end	centrifuge	45/96	305.8	302.2	0.1	23	6	39	752 941 949 1531 1536 1543 1547 1550 1553 1554 1554 1557 1557 1558 
+== q_none-end
+q_none-end	0.253	0.901	flat 24 %, brake 53 %, override 21 %	0-8: 2971, +0.02, -0.13, 51 % | 8-16: 1658, +0.22, +0.01, 49 % | 16-24: 1250, +0.11, -0.38, 59 % | 24-35: 1386, +0.08, -0.72, 77 % | 35-45: 539, -0.08, -0.53, 74 %	brake begun 15 times, by 3 of the recording's 17 within 0.6 s, -0.56 s after it in the middle
+q_none-end	its moments	96	7	30.0, 30.0, 30.0	2349	flat 36 %, brake 40 %, override 32 %	8
+q_none-end	a stand	1	0	200.0, 200.0, 200.0	15671	flat 35 %, brake 39 %, override 34 %	10
+   near straights: flat 37 %, brake 36 % | button: 31.9 presses a 100 s, 0.73 s each | turbine 0.37
+q_none-end	thunderhead_raceway__no_dogbowls	54/96	120.4	119.2	0.0	25	9	40	347 465 476 2135 2157 2229 2233 2235 2236 2238
+q_none-end	centrifuge	44/96	304.9	301.9	0.1	23	6	38	746 932 1529 1531 1540 1550 1552 1556 1558 1561 1564 1564 1565 1571 
+== q_03-end
+q_03-end	0.250	0.888	flat 25 %, brake 53 %, override 21 %	0-8: 2971, +0.02, -0.11, 51 % | 8-16: 1658, +0.21, +0.04, 48 % | 16-24: 1250, +0.10, -0.38, 58 % | 24-35: 1386, +0.08, -0.70, 75 % | 35-45: 539, -0.06, -0.45, 67 %	brake begun 16 times, by 3 of the recording's 17 within 0.6 s, -0.56 s after it in the middle
+q_03-end	its moments	96	8	30.0, 30.0, 30.0	2350	flat 37 %, brake 40 %, override 32 %	8
+q_03-end	a stand	1	0	200.0, 200.0, 200.0	15687	flat 37 %, brake 38 %, override 35 %	10
+   near straights: flat 38 %, brake 35 % | button: 33.7 presses a 100 s, 0.67 s each | turbine 0.37
+q_03-end	thunderhead_raceway__no_dogbowls	51/96	120.2	119.1	0.0	24	9	40	1421 2120 2144 2147 2150 2228 2233 2237 2237 224
+q_03-end	centrifuge	53/96	303.8	301.2	0.0	23	6	37	742 757 932 944 1532 1544 1545 1545 1552 1555 1561 1564 1568 1569 1570
+== q_1-end
+q_1-end	0.252	0.882	flat 24 %, brake 54 %, override 18 %	0-8: 2971, +0.02, -0.15, 52 % | 8-16: 1658, +0.22, +0.14, 47 % | 16-24: 1250, +0.11, -0.32, 57 % | 24-35: 1386, +0.07, -0.68, 75 % | 35-45: 539, -0.08, -0.51, 71 %	brake begun 17 times, by 3 of the recording's 17 within 0.6 s, -0.56 s after it in the middle
+q_1-end	its moments	96	7	30.0, 30.0, 30.0	2344	flat 38 %, brake 39 %, override 30 %	7
+q_1-end	a stand	1	1	34.1, 34.1, 34.1	2768	flat 37 %, brake 9 %, override 76 %	11
+   near straights: flat 40 %, brake 34 % | button: 33.0 presses a 100 s, 0.63 s each | turbine 0.36
+q_1-end	thunderhead_raceway__no_dogbowls	58/96	121.0	119.6	0.0	22	8	40	1421 2130 2142 2148 2150 2154 2232 2235 2238 2240
+q_1-end	centrifuge	53/96	305.9	302.3	0.0	21	6	37	749 1540 1541 1550 1552 1552 1554 1556 1557 1557 1559 1561 1562 1564 15
+== q_3-end
+q_3-end	0.252	0.844	flat 25 %, brake 52 %, override 16 %	0-8: 2971, +0.02, -0.08, 51 % | 8-16: 1658, +0.22, +0.22, 44 % | 16-24: 1250, +0.12, -0.19, 54 % | 24-35: 1386, +0.08, -0.60, 73 % | 35-45: 539, -0.07, -0.40, 65 %	brake begun 16 times, by 3 of the recording's 17 within 0.6 s, -0.49 s after it in the middle
+q_3-end	its moments	96	7	30.0, 30.0, 30.0	2346	flat 41 %, brake 37 %, override 25 %	9
+q_3-end	a stand	1	1	34.2, 34.2, 34.2	2766	flat 54 %, brake 6 %, override 63 %	13
+   near straights: flat 42 %, brake 31 % | button: 30.9 presses a 100 s, 0.55 s each | turbine 0.34
+q_3-end	thunderhead_raceway__no_dogbowls	52/96	120.9	119.4	0.0	19	9	38	343 464 472 2086 2140 2145 2160 2228 2231 2232 22
+q_3-end	centrifuge	57/96	304.5	301.3	0.1	18	6	34	933 1536 1541 1542 1552 1553 1554 1558 1564 1564 1565 1566 1569 1569 15
+== r_3-end
+r_3-end	0.252	0.836	flat 24 %, brake 51 %, override 13 %	0-8: 2971, +0.03, -0.07, 50 % | 8-16: 1658, +0.21, +0.25, 45 % | 16-24: 1250, +0.11, -0.25, 55 % | 24-35: 1386, +0.08, -0.59, 74 % | 35-45: 539, -0.08, -0.46, 69 %	brake begun 15 times, by 3 of the recording's 17 within 0.6 s, -0.48 s after it in the middle
+r_3-end	its moments	96	8	30.0, 30.0, 30.0	2328	flat 43 %, brake 36 %, override 22 %	8
+r_3-end	a stand	1	0	200.0, 200.0, 200.0	15598	flat 40 %, brake 34 %, override 24 %	8
+   near straights: flat 44 %, brake 30 % | button: 26.6 presses a 100 s, 0.53 s each | turbine 0.33
+r_3-end	thunderhead_raceway__no_dogbowls	56/96	121.6	120.0	0.0	16	9	38	334 457 466 475 2088 2140 2143 2145 2154 2157 216
+r_3-end	centrifuge	37/96	305.3	301.4	0.1	16	6	35	934 1538 1550 1552 1554 1560 1561 1562 1566 1567 1567 1567 1569 1569 15
+== r_10-end
+r_10-end	0.252	0.709	flat 26 %, brake 47 %, override 7 %	0-8: 2971, +0.03, +0.17, 46 % | 8-16: 1658, +0.22, +0.59, 38 % | 16-24: 1250, +0.12, +0.10, 46 % | 24-35: 1386, +0.09, -0.28, 65 % | 35-45: 539, -0.08, -0.19, 56 %	brake begun 17 times, by 6 of the recording's 17 within 0.6 s, -0.41 s after it in the middle
+r_10-end	its moments	96	17	30.0, 30.0, 30.0	2332	flat 45 %, brake 34 %, override 18 %	10
+r_10-end	a stand	1	1	68.9, 68.9, 68.9	5448	flat 58 %, brake 22 %, override 20 %	13
+   near straights: flat 48 %, brake 29 % | button: 31.1 presses a 100 s, 0.31 s each | turbine 0.32
+r_10-end	thunderhead_raceway__no_dogbowls	33/96	120.3	118.9	0.1	11	10	35	342 455 457 462 1786 1788 1789 2091 2107 2119 2
+r_10-end	centrifuge	35/96	303.4	301.0	0.1	14	7	29	754 759 932 942 1537 1551 1553 1558 1565 1571 1576 1583 1600 1635 1022
+== t_3-end
+t_3-end	0.253	0.791	flat 26 %, brake 48 %, override 21 %	0-8: 2971, +0.02, +0.09, 47 % | 8-16: 1658, +0.21, +0.28, 42 % | 16-24: 1250, +0.12, +0.04, 48 % | 24-35: 1386, +0.08, -0.53, 68 % | 35-45: 539, -0.08, -0.33, 65 %	brake begun 16 times, by 3 of the recording's 17 within 0.6 s, -0.49 s after it in the middle
+t_3-end	its moments	96	11	30.0, 30.0, 30.0	2374	flat 38 %, brake 38 %, override 31 %	10
+t_3-end	a stand	1	1	142.9, 142.9, 142.9	11577	flat 40 %, brake 33 %, override 39 %	14
+   near straights: flat 38 %, brake 35 % | button: 33.9 presses a 100 s, 0.65 s each | turbine 0.37
+t_3-end	thunderhead_raceway__no_dogbowls	34/96	118.5	116.9	0.1	24	11	40	339 463 1422 2116 2137 2140 2148 2149 2151 2155 
+t_3-end	centrifuge	36/96	300.9	297.4	0.1	24	7	36	743 751 1531 1540 1547 1548 1556 1557 1558 1558 1559 1559 1560 1562 156
+== t_6-end
+t_6-end	0.254	0.716	flat 26 %, brake 48 %, override 21 %	0-8: 2971, +0.03, +0.18, 46 % | 8-16: 1658, +0.22, +0.46, 41 % | 16-24: 1250, +0.11, +0.22, 44 % | 24-35: 1386, +0.10, -0.26, 61 % | 35-45: 539, -0.07, -0.20, 58 %	brake begun 16 times, by 5 of the recording's 17 within 0.6 s, -0.53 s after it in the middle
+t_6-end	its moments	96	26	27.7, 30.0, 30.0	2318	flat 38 %, brake 38 %, override 30 %	10
+t_6-end	a stand	1	1	33.3, 33.3, 33.3	2768	flat 35 %, brake 6 %, override 79 %	19
+   near straights: flat 36 %, brake 35 % | button: 33.1 presses a 100 s, 0.65 s each | turbine 0.37
+t_6-end	thunderhead_raceway__no_dogbowls	21/96	117.6	116.1	0.1	24	11	40	335 451 464 464 469 470 2138 2139 2140 2151 2154
+t_6-end	centrifuge	20/96	298.0	296.0	0.1	24	7	34	741 741 747 752 758 935 944 1501 1524 1538 1551 1556 1559 1561 1561 156
+the recording	0.000	0.000	flat 78 %, brake 18 %, override 23 %	0-8: 2971, +0.00, +1.00, 19 % | 8-16: 1658, +0.22, +1.00, 11 % | 16-24: 1250, +0.32, +1.00, 9 % | 24-35: 1386, +0.52, +1.00, 2 % | 35-45: 539, +0.61, +1.00, 0 %	brake begun 17 times, by 17 of the recording's 17 within 0.6 s, +0.00 s after it in the middle
