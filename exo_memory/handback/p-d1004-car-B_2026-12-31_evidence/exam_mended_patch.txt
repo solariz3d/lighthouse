@@ -1,0 +1,18 @@
+--- hislap.rs
++++ hislap2.rs
+@@ -1,5 +1,5 @@
+ // scratch: hislap <roads> <lap.tab> <recording.tsv> <from s> <to s> <out.tsv>: the practice car put down all along a recorded lap and given its presses; after 0.5 and 1 s beside what happened
+-use coach::{record::{put_down, Seen, BEFORE}, roads::Order};
++use coach::{record::{nose_rate, put_down, Seen, BEFORE}, roads::Order};
+ use net::learn::side_by_side;
+ use place::Ended;
+ use std::fmt::Write;
+@@ -25,7 +25,7 @@
+         let air = (i.saturating_sub(83)..(i + 84).min(s.len())).any(|j| s[j].phase != 1.0);
+         let mut e = [[[f32::NAN; 5]; 2]; 2]; let mut lost = [[false; 2]; 2]; let mut could = false;
+         for own in 0..2 {
+-            let Some((mut p, _)) = put_down(&o.world, 0, &s, i, 1) else { continue }; could = true;
++            let Some((mut p, _)) = put_down(&o.world, 0, &s, i, 1) else { continue }; could = true; p.swing(0, nose_rate(&s, i), s[i].stick);
+             for m in 0..83 {
+                 let z = s[(i + m).min(s.len() - 1)]; let mut x = z.given();
+                 if own == 1 { let g = p.truth()[0].gear; x[4] = if g == 0.0 { 0.0 } else { (gear(z.t) - g).clamp(-1.0, 1.0) }; }
