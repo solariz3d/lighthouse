@@ -17,6 +17,10 @@ READ FIRST:
 - `exo_memory/loop/map_l421_his_foot_needs_his_hand_2027-01-01.md`
 - research: `exo_memory/research/his_replays_2027-01-01/8.md`, section 3, and `7.md` · `exo_memory/research/t180_one_brain_2026-12-31/6.md`, sections 1 and 3
 
+## Known since this was first written (02:15)
+- **The tight bend is lost by the foot, not the hand** (Alpha, board, "BEND L421:"): the version pulled to him no longer brakes before it and comes in at 264 km/h for 215. With `H_calm5-end`'s foot its own stick brings 78 of 96 through. So the braking has to come back first; his hand is second.
+- **In the game `H_calm5-end` fell in that bend at once,** where practice brings 85 of 96 through, and at the jump it turns in the air (`exo_memory/loop/find_it_turns_in_the_air_2027-01-01.md`). Alpha is laying the practice car beside the game: if "SAME L421:" is on the board with a list of roads when you begin, practise on that one. If it is not, look at Alpha's page before you start, and say which car you used.
+
 ## What must come out
 1. **One long practice from `H_calm5-end`, with Bravo's options,** on the starts and roads that the first practice showed to be sound. If `long_none` lost its cars too, mend that first, and say what it was.
 2. **Beside it, one run that differs in one thing only.** Yours to choose, and say why: Bravo's second way, or his older drives on five more roads as places for the pull (`C:/consonance-scratch/lib-swarm4-0101/8/today/`, the command is in `8.md`, section 3). The older drives only if his hand came through in Bravo's short try: without it they press harder where it hurts.

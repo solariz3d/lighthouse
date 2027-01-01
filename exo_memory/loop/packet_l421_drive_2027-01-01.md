@@ -19,7 +19,7 @@ READ FIRST:
 - research: `exo_memory/research/t180_one_brain_2026-12-31/6.md`, sections 1 and 3
 
 ## What must come out
-1. **The cars built and tried on copies, then your hand raised to MAIN** (`raise_pull`): "READY TO DRIVE", how many openings and how many minutes. The game opens only when the answer says so. Never while an `acs.exe` of his is open, and none of his is ever closed.
+1. **The cars built and tried on copies, then driven.** He is told, not asked (his, 1 January, 02:00: "yes if u need to use assetto u can always open it withput askign"): one line on the board before the game opens, and it opens. Never while an `acs.exe` of his is open, and none of his is ever closed.
 2. **Charlie's versions on Thunderhead from the hotlap spawn,** the one that learnt from him among them; then the other tracks in Charlie's order. One that comes round drives once more.
 3. **Each whole lap on the board at once, with its start named,** beside K_more-1 from the same start and his 101.2.
 4. **Does it drive as he does?** On the near straights the share flat, the presses and their length, and the seconds with the nose over 20 degrees: it, K_more-1 and him, by one ruler.
