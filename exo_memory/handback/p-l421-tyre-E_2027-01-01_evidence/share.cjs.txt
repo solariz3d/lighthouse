@@ -1,0 +1,12 @@
+// share.cjs: windows of 1 s: what practice's car file says at the game's own state, integrated, less the game: speed (m/s) and place to the side (m). Which moments carry it
+const{drives,read}=require('./read.cjs');const K={1:160.4258,2:110.9022,3:91.4653};const W=[];
+for(const[n,,f]of drives()){const Q=read(n,f).filter(o=>!isNaN(o.onward)&&!isNaN(o.along_g)&&!isNaN(o.across)&&!isNaN(o.file_g));let last=0;for(const o of Q){if(K[o.gear])last=o.t;o.since=o.t-last;const m=K[o.gear]?o.rpm/(K[o.gear]*o.v)-1:NaN;o.stands=o.brake>.05&&(o.rear<-.3||2*m-o.rear<-.3)}
+ for(let i=0;i<Q.length;){let j=i;while(j<Q.length&&Q[j].t-Q[i].t<1)j++;const w=Q.slice(i,j);i=j;if(w.length<50||w.some(o=>o.flight||o.v<25)||w[w.length-1].t-w[0].t>1.05)continue;W.push(w)}}
+const cat=o=>o.stands?'a wheel stands under the brake':o.brake>.05?(o.load<30?'brake, wheels turn, light (<30)':'brake, wheels turn, heavy'):o.gear===0?'changing gear':o.burner>.1?'override':o.gas>.1?(o.load<20?'gas, light (<20)':o.load>80?'gas, heavy (>80)':'gas, between'):'no foot';
+const run=(w,dv,ds)=>{let v=0,s=0,u=0;for(let k=1;k<w.length;k++){const h=w[k].t-w[k-1].t;v+=dv(w[k])*h;u+=ds(w[k])*h;s+=u*h}return[v,s]};
+const E=w=>run(w,o=>o.along_g-o.onward,o=>o.file_g-o.across);const all=W.map(E);const ms=a=>a.reduce((s,x)=>s+x*x,0)/a.length;const V=ms(all.map(x=>x[0])),S=ms(all.map(x=>x[1]));
+const q=(a,p)=>{a=a.map(Math.abs).sort((x,y)=>x-y);return a[Math.floor(p*a.length)]};
+console.log('windows',W.length,' speed wrong after 1 s: rms',Math.sqrt(V).toFixed(2),'m/s, middle',q(all.map(x=>x[0]),.5).toFixed(2),', worst tenth over',q(all.map(x=>x[0]),.9).toFixed(2),'| to the side rms',Math.sqrt(S).toFixed(2),'m, middle',q(all.map(x=>x[1]),.5).toFixed(2),', worst tenth over',q(all.map(x=>x[1]),.9).toFixed(2));
+const cs=[...new Set(W.flat().map(cat))];console.log('moments'.padEnd(34),'share of time | of the speed error gone if right there | of the side error');
+console.log(cs.map(c=>{const t=W.flat().filter(o=>cat(o)===c).length/W.flat().length;const r=W.map(w=>run(w,o=>cat(o)===c?0:o.along_g-o.onward,o=>cat(o)===c?0:o.file_g-o.across));return[c,t,1-ms(r.map(x=>x[0]))/V,1-ms(r.map(x=>x[1]))/S]}).sort((a,b)=>b[2]+b[3]-a[2]-a[3]).map(r=>r[0].padEnd(34)+(100*r[1]).toFixed(1).padStart(6)+' %'+(100*r[2]).toFixed(0).padStart(8)+' %'+(100*r[3]).toFixed(0).padStart(10)+' %').join('\n'));
+module.exports={W,run,cat,ms,V,S};

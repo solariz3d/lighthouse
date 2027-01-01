@@ -1,0 +1,14 @@
+slip of an axle from nose, stick, turning: R2 on drives not fitted: front 0.78 rear 0.71
+moments learnt from 12605  seconds judged 90
+  practice's table                                     side after 1 s: middle 0.57 worst tenth 1.32
+  the game's own slips                                 side after 1 s: middle 0.34 worst tenth 1.24
+nose, stick, turning: R2 front 0.97 rear 0.91, off by 1.6 and 1.8 deg
+    the wheels with it                                 side after 1 s: middle 0.29 worst tenth 1.20
+and speed, feet: R2 front 0.97 rear 0.92, off by 1.5 and 1.7 deg
+    the wheels with it                                 side after 1 s: middle 0.39 worst tenth 1.23
+and stick and nose 50 and 100 ms ago: R2 front 0.97 rear 0.91, off by 1.5 and 1.8 deg
+    the wheels with it                                 side after 1 s: middle 0.35 worst tenth 1.19
+
+real	0m5.601s
+user	0m0.000s
+sys	0m0.030s

@@ -1,0 +1,28 @@
+seconds 1005  table and wheels miss together, corr 0.60
+worst tenth of the wheels: of it also in the worst tenth of the table 0.35
+they hold 80 % of the squared error
+by place (row, seconds of the worst tenth, of how many drives there, wheels miss m, table miss m, lowest load, nose, km/h):
+  7500  21 of 17  1.1 1.2 1.8 2.8 2.7 1.7 | 1.2 1.1 1.8 2.7 2.6 1.6 | 0 21 218
+  5750  10 of 18  1.4 1.7 2.5 -1.1 2.0 -1.6 | -1.7 -5.3 -2.1 -1.8 0.3 -1.5 | 0 42 269
+  2000  9 of 17  -1.5 1.7 -1.4 1.2 1.8 -1.7 | -1.3 2.0 -1.3 -0.4 0.7 -1.7 | 4 27 277
+  6000  7 of 17  -1.1 -1.1 -1.2 1.6 1.3 -1.9 | -0.3 -0.3 -0.9 0.3 0.4 -0.0 | 16 18 208
+  2750  6 of 18  -1.3 -1.1 -1.2 1.1 1.7 -1.1 | -1.3 -1.2 -1.2 -0.3 0.8 -1.3 | 40 32 253
+  4750  6 of 18  1.5 1.7 1.1 2.0 1.3 1.4 | -0.3 0.9 -0.5 0.0 0.6 -0.4 | 5 10 149
+  1750  5 of 17  -1.1 1.2 -1.2 1.7 -1.1 | -1.4 1.4 -1.3 1.3 -1.3 | 0 15 332
+  3500  5 of 18  1.1 1.2 1.4 1.1 -1.3 | -0.8 2.1 -1.0 -0.4 -1.6 | 23 25 246
+  5500  5 of 18  1.1 1.2 1.3 1.7 -3.2 | 0.7 0.7 -0.3 -5.2 -3.2 | 0 34 280
+  7250  5 of 17  -3.9 -1.8 -1.9 2.0 1.3 | -0.0 0.1 1.2 0.7 0.1 | 0 26 213
+  8250  5 of 3  -1.4 -1.5 3.3 -15.5 -1.6 | 0.8 -1.5 4.4 -15.4 -1.6 | 0 12 295
+  1500  3 of 17  -1.2 -1.2 -1.3 | -1.1 -0.7 -1.0 | 13 13 299
+  6250  3 of 17  -1.6 -2.5 -2.3 | -0.0 -0.0 -0.5 | 14 13 214
+  7000  3 of 17  1.1 2.1 2.0 | 0.9 1.6 0.6 | 44 23 290
+single very bad:
+   big2s 8407-3550 wheels -15.5 table -15.4 load 0 low 0 nose 12 yaw 1.0 km/h 218 | at the peak: game 1854 wheels -1 table -0
+   oca13 7543-7584 wheels 10.5 table 10.9 load 11 low 0 nose 75 yaw 8.0 km/h 167 | at the peak: game -248 wheels 1 table 0
+   big2g 7490-7545 wheels -3.9 table -0.0 load 39 low 0 nose 26 yaw 1.8 km/h 201 | at the peak: game 73 wheels 98 table 85
+   box 5764-5839 wheels 3.7 table -0.2 load 75 low 17 nose 42 yaw 3.6 km/h 276 | at the peak: game -94 wheels -70 table -100
+   again 5781-5842 wheels 3.5 table -4.9 load 58 low 3 nose 84 yaw 3.1 km/h 226 | at the peak: game -67 wheels -48 table -69
+   big2s 8351-8406 wheels 3.3 table 4.4 load 11 low 0 nose 7 yaw 0.9 km/h 231 | at the peak: game 31 wheels 0 table 0
+   wcb24 5686-5751 wheels -3.2 table -3.2 load 0 low 0 nose 12 yaw 1.0 km/h 246 | at the peak: game 18 wheels 0 table 0
+   good2 7576-7633 wheels 2.8 table 2.7 load 1 low 0 nose 17 yaw 1.0 km/h 211 | at the peak: game -1 wheels 17 table 18
+the other nine tenths, rms: table 0.63 wheels 0.43

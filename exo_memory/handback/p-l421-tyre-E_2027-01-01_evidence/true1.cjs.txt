@@ -1,0 +1,10 @@
+// true1.cjs: practice's own second, put down as the game's car was and pressed as it was pressed: what is wrong at its end, and what goes with it
+const fs=require('fs');const R=[];for(const f of fs.readdirSync('n')){const L=fs.readFileSync('n/'+f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift();for(const r of L){const o={n:f};h.forEach((k,i)=>o[k]=+r[i]);o.ev=(o.v_p-o.kmh)/3.6;o.en=o.nose_p-o.nose;o.ed=o.d_p-o.d;if([o.ev,o.en,o.ed].every(x=>Math.abs(x)<1e4))R.push(o)}}
+const q=(a,p)=>{a=a.map(Math.abs).sort((x,y)=>x-y);return a[Math.floor(p*a.length)]},rms=a=>Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length);
+const say=(n,v)=>v.length>25&&console.log(n.padEnd(26),String(v.length).padStart(5),' speed m/s',q(v.map(o=>o.ev),.5).toFixed(2),q(v.map(o=>o.ev),.9).toFixed(1),rms(v.map(o=>o.ev)).toFixed(1),' nose deg',q(v.map(o=>o.en),.5).toFixed(1),q(v.map(o=>o.en),.9).toFixed(1),rms(v.map(o=>o.en)).toFixed(1),' side m',q(v.map(o=>o.ed),.5).toFixed(2),q(v.map(o=>o.ed),.9).toFixed(1),rms(v.map(o=>o.ed)).toFixed(1));
+console.log('1 s, each: middle, worst tenth, rms');say('all',R);const u=o=>o.brake_m;
+say('no brake, no override',R.filter(o=>u(o)<.02&&o.burner_m<.02));say('override',R.filter(o=>o.burner_m>.3));say('brake, some',R.filter(o=>u(o)>=.02&&u(o)<.3));say('brake, most of it',R.filter(o=>u(o)>=.3));
+for(const[a,b]of[[0,15],[15,30],[30,50],[50,80],[80,250]])say(`load ${a}-${b}`,R.filter(o=>o.load>=a&&o.load<b));for(const[a,b]of[[0,8],[8,20],[20,35],[35,90]])say(`nose at start ${a}-${b}`,R.filter(o=>Math.abs(o.nose0)>=a&&Math.abs(o.nose0)<b));
+say('swing 7,400-7,700',R.filter(o=>o.row>7340&&o.row<7650));
+// where the push across goes wrong over the second: the table at the game's own state | the rest: practice's own weight, nose and speed
+const g=R.filter(o=>!isNaN(o.push_m)&&!isNaN(o.across_f));console.log('push across over the second, m/s2 rms: all',rms(g.map(o=>o.push_m-o.across)).toFixed(2),' the table',rms(g.map(o=>o.across_f-o.across)).toFixed(2),' its own weight, nose, speed',rms(g.map(o=>o.push_m-o.across_f)).toFixed(2),'| weight, practice less game rms',rms(g.map(o=>o.press_m-(o.load-0))).toFixed(1));
