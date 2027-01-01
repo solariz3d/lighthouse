@@ -1,6 +1,6 @@
-# A's carry (written 2027-01-01 12:1x, D, D1006 real handed on)
+# A's carry (written 2027-01-01 13:3x, D, D1010 cards handed on)
 
-Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; L420: `git show efae2dbb4:`; D1002 to D1005 in full, and L408 (bfc91eaad: do not merge): `git show ae42ac069:`; L421 swing, land: `git show e4b1017e0:`; push, fall, same: `git show 3de506d48:`; wall, road: `git show 3badca48e:`; snap in full: `git show c55abf56f:`; revs, brink, snap: `git show e4dede5ca:`.
+Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads, with the list of where each stands: `git show a952cef1e:exo_memory/pinned/A.md`, its first paragraph. L408 (bfc91eaad): do not merge.
 
 ## How this seat works best
 - **The gate first, as its own step:** `heavy-run*.lock` and `.hold` in `C:/Consonance/data` by Glob and Read, then the run in a NEW command, a grep too. On a hold only Read, Write and Edit.
@@ -15,11 +15,15 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **A cause that fits every picture is still a reading.** Ask it where it did nothing (D998), and a rule on a drive it was not fitted on. Same digits twice: the switch is off.
 - **`setup.ini` defaults are rows counted from 0,** and the game picks an AI car's final drive and wing: pin them, log what is driven.
 - Nothing waits for his game but a frame-time figure and an install (his, 12-26). His game's times count only with its window in front.
-- Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
+- Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D1010 cards, handed on:** `…/p-d1010-cards-A_2027-01-01.md`; `a-d1010-cards` 2b6a5462, `a-d1010-pictures-NEVER-PUSH` 67abf56a. Tools in `Z:/consonance/a-d1010/tools` (`bake.cjs`, `beside.cjs` against the pictures, `answers.cjs` for the bench app-page's content). For a browser: `CONSONANCE_PUPPETEER=C:/consonance-scratch/.tools/node_modules/puppeteer-core`. OPEN: the curve is stored, not read live.
+- **"Check it" runs no tests at all here:** the gate refuses them; write them and leave them to the landing.
+- **D1008 car, handed on:** `…/p-d1008-car-A_2027-01-01.md`, its part 7 is the order to go on by; `a-d1008` 31d7bc1. Car `k_1x`, list `Z:/consonance/a-d1008/practise`. Tools in `Z:/consonance/a-d1008/w/fast`: `step4.sh` (all judging in one run, about 5 min) with `pick.cjs`, `stop.cjs` (a slide by gear over every drive), `read1b.cjs`, `read3.cjs` (short rolls by gear, by row). OPEN: last night's drivers in second are lost too often (5.6 of 16, the game 1); far out on the gas the car is 4 to 5 km/h too slow.
+- **"Check it" has three heavy runs, "prove it" is free:** put all the judging in one run, check its lists first, and ask the chair by `raise_pull` when it is spent.
 - **D1006 real, handed on:** `…/p-d1006-real-A_2027-01-01.md`, its part 5 is the order to go on by; `a-d1006` 564240a. Car `k_1w`, list `Z:/consonance/a-d1006/practise`. Tools in `Z:/consonance/a-d1006/w`: `real/forces.sh` with `onsum.cjs` (held to the game), `fast/caln.sh` with `cal2.cjs` (falls, 120 cars), `calh.sh` with `calh2.cjs` (his gears), `push.sh`, `lapsn.sh`, `ns.sh`, `lightb.cjs`. OPEN: light brake 8.5 km/h fast (row `locks`); row 2,000; `fades`; Echo's mean of four.
-- **L421 fast and real:** `…/p-l421-fast-A_2027-01-01.md`, `…/p-l421-real-A_2027-01-01.md`; the older carry: `git show bafc42c96:exo_memory/pinned/A.md`.
+- **L421 fast and real:** `…/p-l421-fast-A_2027-01-01.md`, `…/p-l421-real-A_2027-01-01.md`.
 - **One branch per node:** the gate counts all since the graph's base and takes no other base.
 - **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line, the bridges, the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
 
