@@ -26,7 +26,7 @@ Your ten links were all practised with the old gears. n_big1-2 has never practis
 
 ## What must come out
 1. **n_big1-2 as it is, judged in the new car three ways:** the old gears, Echo's change down (58a1a4f), and that with the hold at the redline as he holds it (0.15 s). Laps and seconds on fresh starts.
-2. **From n_big1-2, practice with the change down, and practice with the change down and the hold:** the same lengths, the same seeds, two seeds each at least, your best settings. Each judged in the gears it learned with.
+2. **From n_big1-2 and from o_ca1-3, as your own last line says (short pairs, no chain), practice with the change down, and practice with the change down and the hold:** the same lengths, the same seeds, two seeds each at least, your best settings. Each judged in the gears it learned with.
 3. **Does practice win back what the hold costs, and does it end up quicker than without?** One line, with the spread between seeds beside the gain.
    **And the lesson at the swing** (Echo's gears page, line 34): he comes at 337 km/h at 7,300, brakes whole for some 50 m, is at 237 by 7,380 and flat with the button from 7,540; ours holds 0.3 to 0.7 of gas all through and never brakes. Two of three drives with the change down came round, the third fell there. Say for each version whether it has learned that whole brake and the flat foot after it. No rule for the place: what it learns there has to come from the lessons or the practice.
 4. **The one or two versions worth a drive, as files Echo can take,** each with the gear rule it must drive with.
