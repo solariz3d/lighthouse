@@ -1,0 +1,4 @@
+wheels_row.txt holds figures taken from the physics files of the Assetto T-180 by ohyeah2389,
+https://github.com/ohyeah2389/Assetto-T-180. Changed: the engine's curve times 2.2, and the rest set out as one row.
+Licence of those physics files and of this row: Creative Commons Attribution-NonCommercial-ShareAlike 4.0,
+https://creativecommons.org/licenses/by-nc-sa/4.0/
