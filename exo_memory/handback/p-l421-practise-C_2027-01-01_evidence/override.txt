@@ -1,0 +1,17 @@
+K_more-1       H: 0.69 s a press, 35 in 100 s, on 24 %, turbine 0.38 | G: 0.61 s a press, 35 in 100 s, on 23 %, turbine 0.35
+H_calm5-end    H: 0.79 s a press, 33 in 100 s, on 25 %, turbine 0.39 | G: 0.69 s a press, 33 in 100 s, on 25 %, turbine 0.37
+L_free-3       H: 0.83 s a press, 35 in 100 s, on 28 %, turbine 0.41 | G: 0.63 s a press, 38 in 100 s, on 26 %, turbine 0.38
+long_none-1    H: 0.79 s a press, 33 in 100 s, on 26 %, turbine 0.40 | G: 0.70 s a press, 33 in 100 s, on 25 %, turbine 0.37
+long_none-2    H: 0.85 s a press, 32 in 100 s, on 26 %, turbine 0.40 | G: 0.74 s a press, 32 in 100 s, on 26 %, turbine 0.37
+long_none-3    H: 0.89 s a press, 31 in 100 s, on 27 %, turbine 0.40 | G: 0.76 s a press, 32 in 100 s, on 26 %, turbine 0.38
+long_him-1     H: 0.82 s a press, 33 in 100 s, on 27 %, turbine 0.41 | G: 0.65 s a press, 34 in 100 s, on 24 %, turbine 0.37
+long_him-2     H: 1.08 s a press, 31 in 100 s, on 32 %, turbine 0.49
+long_him-3     H: 0.96 s a press, 34 in 100 s, on 31 %, turbine 0.49 | G: 0.54 s a press, 26 in 100 s, on 20 %, turbine 0.36
+long_coach-1   H: 0.55 s a press, 39 in 100 s, on 21 %, turbine 0.33
+long_coach-2   H: 0.49 s a press, 39 in 100 s, on 18 %, turbine 0.31
+long_coach-3   H: 0.61 s a press, 32 in 100 s, on 19 %, turbine 0.33 | G: NaN s a press, 0 in 100 s, on 14 %, turbine 0.30
+long_copy-1    H: 2.11 s a press, 1 in 100 s, on 1 %, turbine 0.37 | G: 1.30 s a press, 13 in 100 s, on 14 %, turbine 0.48
+long_copy-2    H: 0.45 s a press, 2 in 100 s, on 1 %, turbine 0.33 | G: 0.30 s a press, 2 in 100 s, on 1 %, turbine 0.31
+long_copy-3    H: 0.75 s a press, 3 in 100 s, on 2 %, turbine 0.34 | G: 0.70 s a press, 3 in 100 s, on 2 %, turbine 0.33
+long_copy-4    H: 0.49 s a press, 2 in 100 s, on 1 %, turbine 0.34 | G: 0.53 s a press, 3 in 100 s, on 1 %, turbine 0.33
+long_copy-end  H: 0.50 s a press, 1 in 100 s, on 1 %, turbine 0.34 | G: 0.44 s a press, 2 in 100 s, on 1 %, turbine 0.33

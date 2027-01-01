@@ -1,0 +1,242 @@
+03:21:40 begins: 15 million, p1_b600, p1_b0
+03:22:14 under 8 GB (6.5): stops and goes on
+03:25:09 under 8 GB (8.0): stops and goes on
+03:26:17 under 8 GB (7.3): stops and goes on
+03:32:21 EXAM p1_b600-3, exit 0
+p1_b600-3       H     thunderhead  37/192   113.9   111.4 |  28.6 |  81/ 12 |  15 | 459, 0 | 2500:28 2200:27 300:21 4500:14 2100:10 1400:8 4800:8 5600:8 | jump: 59 touch, nose 7, 1 in 4 over 15, lost 1
+p1_b600-3       G     thunderhead  25/192   117.2   114.2 |  30.6 |  66/ 23 |  21 | - | 2500:33 2200:27 1400:15 4500:13 300:11 2100:8 5600:8 1600:6 | jump: 48 touch, nose 8, 1 in 4 over 15, lost 0
+03:32:32 under 8 GB (7.8): stops and goes on
+03:32:39 EXAM p1_b0-3, exit 0
+p1_b0-3         H     thunderhead   7/192   107.9   106.1 |  23.0 |  92/  5 |  15 | 462, 2 | 300:96 1400:27 1600:9 1300:6 400:5 1100:5 2200:5 2500:5 | jump: 15 touch, nose 7, 1 in 4 over 11, lost 1
+p1_b0-3         G     thunderhead  11/192   113.1   111.0 |  23.0 |  72/ 16 |  31 | - | 1400:69 2200:20 1100:13 2500:13 1300:9 300:8 400:8 1200:7 | jump: 18 touch, nose 9, 1 in 4 over 19, lost 1
+03:36:04 p1_b600 done, exit 0
+03:36:05 p1_b0 done, exit 0
+03:36:12 EXAM p1_b600-end, exit 0
+p1_b600-end     H     thunderhead  14/192   113.8   109.0 |  27.0 |  85/  9 |  17 | 459, 0 | 2500:41 2200:35 4500:31 1400:13 300:12 2100:12 1600:8 2000:5 | jump: 28 touch, nose 9, 1 in 4 over 15, lost 3
+p1_b600-end     G     thunderhead  15/192   117.3   115.3 |  28.5 |  67/ 23 |  23 | - | 2500:45 2200:43 4500:23 1400:16 300:12 3700:5 1200:4 1600:4 | jump: 21 touch, nose 7, 1 in 4 over 13, lost 2
+03:36:21 EXAM p1_b0-end, exit 0
+p1_b0-end       H     thunderhead   7/192   110.0   108.2 |  23.6 |  93/  4 |  10 | 460, 1 | 300:139 1400:14 1300:5 2000:4 400:3 1500:3 2500:3 1100:2 | jump: 12 touch, nose 7, 1 in 4 over 16, lost 2
+p1_b0-end       G     thunderhead  12/192   114.4   112.1 |  23.8 |  72/ 16 |  28 | - | 1400:49 2500:33 2200:24 1100:15 300:11 2000:7 1300:5 1600:5 | jump: 19 touch, nose 8, 1 in 4 over 15, lost 2
+03:36:21 over: p1_b600 done, p1_b0 done
+03:36:40 begins: 15 million, p2_wide, p2_own
+03:40:30 under 8 GB (7.2): stops and goes on
+03:41:54 EXAM p2_wide-3, exit 0
+p2_wide-3       H     thunderhead  36/192   115.7   112.1 |  28.5 |  77/ 14 |  12 | 459, 0 | 2500:22 4800:19 5600:16 6800:13 2200:12 8100:12 1600:11 300:7 | jump: 96 touch, nose 9, 1 in 4 over 16, lost 0
+p2_wide-3       G     thunderhead  33/192   118.8   115.5 |  30.6 |  64/ 22 |  16 | - | 2500:22 2200:18 5600:16 4800:15 5800:11 6800:11 1600:10 8100:8 | jump: 88 touch, nose 10, 1 in 4 over 18, lost 1
+03:42:10 EXAM p2_own-3, exit 0
+p2_own-3        H     thunderhead  57/192   114.5   111.3 |  25.8 |  80/ 12 |  10 | 459, 0 | 2200:35 2500:28 300:11 2000:9 1400:6 6800:6 2100:5 4800:5 | jump: 77 touch, nose 8, 1 in 4 over 11, lost 0
+p2_own-3        G     thunderhead  60/192   117.4   113.7 |  27.4 |  68/ 20 |  14 | - | 2200:38 2500:22 400:15 300:7 2000:6 2100:6 1600:5 3700:3 | jump: 76 touch, nose 8, 1 in 4 over 11, lost 0
+03:44:05 under 8 GB (7.9): stops and goes on
+03:45:10 p2_own done, exit 0
+03:45:13 p2_wide done, exit 0
+03:45:18 EXAM p2_own-end, exit 0
+p2_own-end      H     thunderhead  86/192   117.2   113.2 |  24.3 |  79/ 14 |   9 | 459, 0 | 2500:33 2200:27 300:10 2000:5 6800:5 2100:4 3400:3 7500:3 | jump: 103 touch, nose 8, 1 in 4 over 12, lost 0
+p2_own-end      G     thunderhead  72/192   120.0   117.1 |  24.7 |  70/ 20 |  11 | - | 2500:35 2200:28 300:10 400:9 3700:4 2000:3 7500:3 7600:3 | jump: 84 touch, nose 7, 1 in 4 over 11, lost 1
+03:45:29 EXAM p2_wide-end, exit 0
+p2_wide-end     H     thunderhead  66/192   117.4   113.6 |  28.4 |  81/ 13 |   8 | 459, 1 | 2200:31 2500:25 2100:23 5600:7 4800:6 1600:5 6800:5 4500:3 | jump: 90 touch, nose 10, 1 in 4 over 15, lost 0
+p2_wide-end     G     thunderhead  66/192   120.0   116.7 |  30.2 |  71/ 20 |   9 | - | 2200:24 2500:22 2100:17 4800:14 1600:8 300:6 400:6 5600:5 | jump: 87 touch, nose 10, 1 in 4 over 18, lost 3
+03:45:29 over: p2_wide done, p2_own done
+03:48:14 SERIES pair p3_all, p3_two
+03:48:14 begins: 15 million, p3_all, p3_two
+03:51:47 p3_two failed, exit 101
+03:53:15 EXAM p3_all-3, exit 0
+p3_all-3        H     thunderhead  61/192   116.2   112.4 |  24.9 |  78/ 13 |  12 | 459, 0 | 2500:31 4800:22 300:14 2200:12 5600:9 1400:5 2100:4 6800:4 | jump: 88 touch, nose 6, 1 in 4 over 10, lost 0
+p3_all-3        G     thunderhead  58/192   118.7   116.2 |  26.6 |  67/ 21 |  15 | - | 2500:27 4800:25 400:18 5600:10 1400:6 2200:6 300:5 1600:5 | jump: 86 touch, nose 6, 1 in 4 over 11, lost 1
+03:55:51 p3_all done, exit 0
+03:56:00 EXAM p3_all-end, exit 0
+p3_all-end      H     thunderhead  43/192   114.9   111.4 |  24.4 |  80/ 13 |  11 | 459, 0 | 2500:33 300:30 2200:12 6200:12 1400:10 5600:6 1600:4 3400:4 | jump: 75 touch, nose 7, 1 in 4 over 14, lost 0
+p3_all-end      G     thunderhead  47/192   117.8   115.1 |  25.6 |  68/ 22 |  15 | - | 2500:31 400:21 1400:10 6200:10 5600:9 300:8 4800:7 8400:6 | jump: 85 touch, nose 7, 1 in 4 over 12, lost 2
+03:56:00 over: p3_all done, p3_two failed
+03:56:00 SERIES FAILED, exit 1
+03:56:00 SERIES pair p4_all03, p4_button
+03:56:00 begins: 15 million, p4_all03, p4_button
+04:00:30 EXAM p4_all03-3, exit 0
+p4_all03-3      H     thunderhead  58/192   117.7   113.9 |  23.6 |  80/ 12 |  11 | 458, 1 | 2500:39 300:18 2200:18 1400:8 7600:8 2000:5 400:4 2100:4 | jump: 84 touch, nose 7, 1 in 4 over 13, lost 4
+p4_all03-3      G     thunderhead  48/192   120.6   115.9 |  25.2 |  69/ 20 |  14 | - | 2500:47 2200:16 400:15 2000:7 4800:6 7600:6 300:5 1400:5 | jump: 73 touch, nose 8, 1 in 4 over 13, lost 4
+04:00:45 EXAM p4_button-3, exit 0
+p4_button-3     H     thunderhead  59/192   117.2   113.5 |  24.6 |  80/ 12 |  14 | 458, 1 | 2500:30 1400:17 300:16 2200:8 4800:7 400:6 7600:6 1100:5 | jump: 81 touch, nose 8, 1 in 4 over 15, lost 1
+p4_button-3     G     thunderhead  49/192   120.1   116.5 |  25.8 |  69/ 19 |  20 | - | 2500:40 1100:16 400:15 1400:11 1200:7 4800:7 7600:6 1000:5 | jump: 65 touch, nose 6, 1 in 4 over 12, lost 1
+04:03:16 p4_all03 done, exit 0
+04:03:34 EXAM p4_all03-end, exit 0
+p4_all03-end    H     thunderhead  62/192   116.4   113.1 |  24.5 |  82/ 12 |   9 | 458, 0 | 2500:38 2200:24 300:12 2000:10 5600:7 400:6 2100:6 4800:4 | jump: 83 touch, nose 8, 1 in 4 over 14, lost 1
+p4_all03-end    G     thunderhead  62/192   119.2   116.3 |  26.2 |  72/ 18 |  12 | - | 2500:43 2200:23 400:16 2000:9 4800:9 300:6 5600:5 700:2 | jump: 74 touch, nose 9, 1 in 4 over 14, lost 2
+04:03:37 p4_button done, exit 0
+04:03:51 EXAM p4_button-end, exit 0
+p4_button-end   H     thunderhead  40/192   116.4   112.9 |  24.5 |  83/ 10 |  18 | 458, 0 | 2500:32 1400:21 4800:20 1200:13 300:9 1600:9 1100:8 1300:7 | jump: 54 touch, nose 10, 1 in 4 over 13, lost 0
+p4_button-end   G     thunderhead  29/192   118.5   116.3 |  25.6 |  69/ 20 |  25 | - | 2500:36 1400:25 4800:21 1100:19 1200:9 1600:9 1300:7 400:5 | jump: 40 touch, nose 6, 1 in 4 over 11, lost 0
+04:03:51 over: p4_all03 done, p4_button done
+04:03:51 SERIES pair p5_all03, p5_button
+04:03:51 begins: 15 million, p5_all03, p5_button
+04:05:53 EXAM p5_all03-1, exit 0
+p5_all03-1      H     thunderhead  40/192   114.8   111.3 |  25.0 |  80/ 12 |  13 | 459, 1 | 2500:35 2200:29 1600:12 300:11 5600:11 1400:9 4800:8 2100:7 | jump: 66 touch, nose 7, 1 in 4 over 13, lost 0
+p5_all03-1      G     thunderhead  39/192   117.8   114.7 |  27.5 |  66/ 21 |  17 | - | 2200:31 2500:31 400:10 5600:9 300:7 1400:7 1600:7 2100:6 | jump: 66 touch, nose 7, 1 in 4 over 12, lost 1
+04:06:19 EXAM p5_button-1, exit 0
+p5_button-1     H     thunderhead  45/192   115.5   111.2 |  26.0 |  80/ 12 |  14 | 460, 1 | 2500:33 2200:29 1600:15 300:8 1400:8 4800:7 8400:6 2100:5 | jump: 67 touch, nose 8, 1 in 4 over 12, lost 0
+p5_button-1     G     thunderhead  43/192   116.9   114.4 |  28.0 |  67/ 20 |  19 | - | 2500:31 2200:30 1600:15 400:11 1200:7 1400:7 300:5 4800:5 | jump: 67 touch, nose 7, 1 in 4 over 11, lost 0
+04:07:40 EXAM p5_all03-2, exit 0
+p5_all03-2      H     thunderhead  28/192   113.7   109.4 |  25.0 |  81/ 12 |  14 | 461, 1 | 2200:37 2500:28 300:15 2100:14 7500:9 1600:8 5800:8 4800:6 | jump: 59 touch, nose 7, 1 in 4 over 12, lost 1
+p5_all03-2      G     thunderhead  30/192   116.1   113.8 |  27.1 |  64/ 23 |  18 | - | 2200:51 2500:26 400:8 1600:8 2100:8 7500:8 300:6 4800:6 | jump: 56 touch, nose 9, 1 in 4 over 15, lost 0
+04:07:57 EXAM p5_button-2, exit 0
+p5_button-2     H     thunderhead  46/192   116.2   112.7 |  24.0 |  80/ 12 |  13 | 459, 1 | 2500:34 300:23 1400:15 2200:15 1600:10 4800:9 1500:5 6800:5 | jump: 67 touch, nose 7, 1 in 4 over 13, lost 0
+p5_button-2     G     thunderhead  48/192   119.1   115.7 |  26.4 |  68/ 20 |  19 | - | 2500:40 1400:17 400:14 4800:12 1600:7 300:6 1200:6 2200:6 | jump: 65 touch, nose 7, 1 in 4 over 12, lost 0
+04:09:12 EXAM p5_all03-3, exit 0
+p5_all03-3      H     thunderhead  29/192   115.1   111.9 |  24.3 |  81/ 12 |  13 | 460, 1 | 2200:30 2500:26 4800:19 1600:16 2100:13 300:8 5800:8 1500:5 | jump: 58 touch, nose 7, 1 in 4 over 11, lost 0
+p5_all03-3      G     thunderhead  32/192   118.1   116.1 |  26.8 |  67/ 21 |  17 | - | 2200:40 2500:21 4800:16 1600:14 2100:10 5800:8 400:6 5600:6 | jump: 59 touch, nose 5, 1 in 4 over 9, lost 0
+04:09:29 EXAM p5_button-3, exit 0
+p5_button-3     H     thunderhead  52/192   116.4   112.8 |  24.7 |  80/ 12 |  13 | 459, 1 | 2500:27 2200:18 300:17 1400:17 1600:9 4800:9 2000:4 2100:4 | jump: 65 touch, nose 11, 1 in 4 over 16, lost 2
+p5_button-3     G     thunderhead  41/192   118.8   114.9 |  27.6 |  66/ 21 |  20 | - | 2500:40 2200:19 400:18 1400:13 4800:9 6800:7 1100:5 1200:5 | jump: 63 touch, nose 13, 1 in 4 over 18, lost 1
+04:10:59 EXAM p5_all03-4, exit 0
+p5_all03-4      H     thunderhead  15/192   114.4   111.9 |  23.0 |  85/  9 |  17 | 461, 1 | 1600:32 2200:30 2500:23 1500:22 4800:10 1400:9 2100:9 300:8 | jump: 35 touch, nose 5, 1 in 4 over 10, lost 0
+p5_all03-4      G     thunderhead  13/192   116.9   114.8 |  25.2 |  68/ 20 |  25 | - | 1600:32 2200:27 2500:27 1500:18 1400:15 1200:7 2100:7 4800:6 | jump: 27 touch, nose 4, 1 in 4 over 12, lost 0
+04:11:25 EXAM p5_button-4, exit 0
+p5_button-4     H     thunderhead  55/192   118.4   114.6 |  24.3 |  78/ 13 |  13 | 459, 0 | 2500:42 1600:14 2200:12 300:9 4800:8 7600:8 1400:7 6800:7 | jump: 78 touch, nose 9, 1 in 4 over 13, lost 0
+p5_button-4     G     thunderhead  42/192   120.4   117.1 |  26.9 |  66/ 21 |  19 | - | 2500:40 4800:20 1600:16 2200:12 400:9 1400:8 1100:7 1200:5 | jump: 58 touch, nose 9, 1 in 4 over 14, lost 0
+04:12:29 p5_all03 done, exit 0
+04:12:39 p5_button done, exit 0
+04:12:41 EXAM p5_all03-end, exit 0
+p5_all03-end    H     thunderhead  24/192   114.8   111.9 |  23.6 |  85/  9 |  16 | 461, 1 | 2200:35 2500:22 1600:21 300:16 5600:13 1500:11 1400:9 2100:8 | jump: 46 touch, nose 6, 1 in 4 over 14, lost 0
+p5_all03-end    G     thunderhead  22/192   117.4   114.7 |  25.4 |  69/ 20 |  23 | - | 2200:31 2500:26 1600:22 1400:15 1500:12 4800:11 5600:10 1200:8 | jump: 40 touch, nose 8, 1 in 4 over 11, lost 0
+04:12:51 EXAM p5_button-end, exit 0
+p5_button-end   H     thunderhead  33/192   117.9   114.6 |  24.3 |  82/ 12 |  15 | 459, 0 | 2500:34 1400:24 1600:19 300:13 6800:11 2200:10 4800:8 1500:7 | jump: 60 touch, nose 10, 1 in 4 over 18, lost 0
+p5_button-end   G     thunderhead  31/192   119.7   117.0 |  26.8 |  68/ 21 |  22 | - | 2500:33 1600:22 1400:20 400:15 4800:12 2200:10 1200:7 1500:7 | jump: 47 touch, nose 9, 1 in 4 over 16, lost 1
+04:12:51 over: p5_all03 done, p5_button done
+04:12:51 SERIES pair p6_both1, p6_both2
+04:12:51 begins: 15 million, p6_both1, p6_both2
+04:14:30 EXAM p6_both1-1, exit 0
+p6_both1-1      H     thunderhead  45/192   115.7   112.4 |  27.0 |  78/ 13 |  12 | 459, 0 | 2200:27 2500:23 300:18 7600:18 5600:9 1600:7 4800:5 6800:5 | jump: 95 touch, nose 8, 1 in 4 over 13, lost 0
+p6_both1-1      G     thunderhead  50/192   117.9   115.5 |  29.1 |  67/ 20 |  16 | - | 2500:34 2200:22 400:15 4800:12 7600:11 7500:8 300:5 1600:4 | jump: 79 touch, nose 7, 1 in 4 over 12, lost 0
+04:14:49 EXAM p6_both2-1, exit 0
+p6_both2-1      H     thunderhead  45/192   114.7   111.5 |  25.4 |  79/ 12 |  15 | 459, 1 | 2500:27 2200:21 4800:19 1400:13 7600:12 1600:10 6800:6 300:5 | jump: 75 touch, nose 7, 1 in 4 over 14, lost 1
+p6_both2-1      G     thunderhead  40/192   117.8   113.5 |  27.7 |  66/ 21 |  20 | - | 2500:23 4800:15 1400:14 2200:14 400:13 7600:12 1600:7 6800:6 | jump: 78 touch, nose 8, 1 in 4 over 14, lost 2
+04:16:01 EXAM p6_both1-2, exit 0
+p6_both1-2      H     thunderhead  33/192   114.7   111.5 |  27.9 |  82/ 11 |  12 | 459, 2 | 300:43 2500:26 2200:22 5600:10 3400:7 1500:4 8100:4 400:3 | jump: 63 touch, nose 5, 1 in 4 over 12, lost 0
+p6_both1-2      G     thunderhead  40/192   117.2   113.3 |  30.2 |  68/ 19 |  18 | - | 2500:30 2200:26 400:20 5600:9 1400:8 1600:6 3400:5 1200:4 | jump: 73 touch, nose 5, 1 in 4 over 12, lost 0
+04:16:23 EXAM p6_both2-2, exit 0
+p6_both2-2      H     thunderhead  49/192   114.9   111.5 |  26.4 |  79/ 12 |  14 | 459, 0 | 2500:18 2200:16 300:14 4800:14 5600:13 1400:9 6800:8 1600:7 | jump: 87 touch, nose 9, 1 in 4 over 15, lost 0
+p6_both2-2      G     thunderhead  50/192   117.4   115.0 |  28.2 |  68/ 20 |  18 | - | 2500:21 2200:18 4800:16 400:13 1400:10 7600:10 5600:9 1100:5 | jump: 80 touch, nose 8, 1 in 4 over 14, lost 0
+04:17:52 EXAM p6_both1-3, exit 0
+p6_both1-3      H     thunderhead  35/192   115.9   112.5 |  26.0 |  82/ 10 |  10 | 458, 1 | 300:57 2500:25 5600:19 2200:16 4500:5 400:4 1600:3 1900:3 | jump: 67 touch, nose 4, 1 in 4 over 10, lost 0
+p6_both1-3      G     thunderhead  44/192   118.5   115.6 |  29.4 |  68/ 19 |  15 | - | 2500:32 2200:27 400:24 5600:18 4500:6 2100:4 7600:4 300:3 | jump: 78 touch, nose 7, 1 in 4 over 12, lost 0
+04:18:09 EXAM p6_both2-3, exit 0
+p6_both2-3      H     thunderhead  46/192   115.2   111.3 |  25.5 |  80/ 12 |  14 | 459, 0 | 1400:26 2500:19 300:18 4800:12 2200:10 1600:8 7600:7 1200:5 | jump: 74 touch, nose 7, 1 in 4 over 14, lost 0
+p6_both2-3      G     thunderhead  33/192   118.0   115.1 |  26.9 |  67/ 20 |  20 | - | 1400:24 2500:23 1600:12 7600:10 400:8 2200:8 1300:7 1100:6 | jump: 72 touch, nose 9, 1 in 4 over 15, lost 0
+04:19:18 EXAM p6_both1-4, exit 0
+p6_both1-4      H     thunderhead  48/192   116.0   112.2 |  27.2 |  78/ 12 |  11 | 458, 0 | 300:31 2500:27 2200:26 5600:9 8100:6 4800:5 7600:5 4500:4 | jump: 81 touch, nose 7, 1 in 4 over 11, lost 0
+p6_both1-4      G     thunderhead  60/192   118.4   115.3 |  28.8 |  67/ 20 |  15 | - | 2200:31 2500:29 400:17 5600:9 2100:5 7500:4 300:3 3700:3 | jump: 86 touch, nose 6, 1 in 4 over 12, lost 0
+04:19:36 EXAM p6_both2-4, exit 0
+p6_both2-4      H     thunderhead  45/192   115.7   112.1 |  24.9 |  78/ 13 |  15 | 459, 0 | 2500:25 1400:21 2200:14 4800:11 6800:10 300:9 1600:9 2800:5 | jump: 75 touch, nose 7, 1 in 4 over 12, lost 0
+p6_both2-4      G     thunderhead  43/192   118.2   115.6 |  26.4 |  66/ 21 |  19 | - | 1400:23 2500:20 2200:13 1600:12 4800:9 400:8 5600:7 6800:7 | jump: 73 touch, nose 8, 1 in 4 over 14, lost 1
+04:20:24 p6_both1 done, exit 0
+04:20:27 p6_both2 done, exit 0
+04:20:34 EXAM p6_both1-end, exit 0
+p6_both1-end    H     thunderhead  33/192   115.1   112.5 |  26.4 |  82/ 11 |  12 | 458, 0 | 300:38 2200:31 2500:23 5600:15 1600:10 4500:10 2100:4 4800:4 | jump: 62 touch, nose 7, 1 in 4 over 12, lost 0
+p6_both1-end    G     thunderhead  33/192   117.9   115.3 |  28.6 |  66/ 21 |  17 | - | 2200:37 2500:32 5600:21 400:17 1600:6 2100:6 4500:6 300:4 | jump: 67 touch, nose 7, 1 in 4 over 14, lost 0
+04:20:43 EXAM p6_both2-end, exit 0
+p6_both2-end    H     thunderhead  30/192   114.3   111.2 |  24.1 |  82/ 11 |  17 | 459, 0 | 1400:29 2500:23 2200:16 4800:12 300:11 1600:10 1300:7 1100:6 | jump: 50 touch, nose 8, 1 in 4 over 14, lost 1
+p6_both2-end    G     thunderhead  31/192   117.2   114.1 |  26.1 |  67/ 21 |  23 | - | 1400:32 2500:16 400:12 2200:12 1100:9 1200:9 1300:9 1600:9 | jump: 55 touch, nose 8, 1 in 4 over 13, lost 0
+04:20:43 over: p6_both1 done, p6_both2 done
+04:20:43 SERIES pair n_big1, n_big2
+04:20:43 begins: 15 million, n_big1, n_big2
+04:22:10 EXAM n_big2-1, exit 0
+n_big2-1        H     thunderhead  37/192   114.5   111.4 |  25.5 |  80/ 12 |  14 | 459, 1 | 2500:29 300:25 2200:21 1400:17 5600:10 4800:9 3400:6 6200:4 | jump: 70 touch, nose 7, 1 in 4 over 14, lost 0
+n_big2-1        G     thunderhead  36/192   117.0   114.2 |  27.6 |  66/ 21 |  18 | - | 2500:30 2200:21 1400:17 400:15 300:7 5600:7 4800:6 6200:5 | jump: 72 touch, nose 9, 1 in 4 over 11, lost 0
+04:22:31 EXAM n_big1-1, exit 0
+n_big1-1        H     thunderhead  46/192   115.9   112.3 |  26.6 |  78/ 13 |  14 | 459, 1 | 2500:26 2200:20 7600:16 4800:13 1600:12 300:9 2800:8 1500:5 | jump: 77 touch, nose 8, 1 in 4 over 14, lost 0
+n_big1-1        G     thunderhead  49/192   118.0   113.4 |  29.1 |  65/ 21 |  18 | - | 2500:26 2200:15 400:12 4800:12 7600:11 1600:9 2800:7 6800:6 | jump: 88 touch, nose 6, 1 in 4 over 13, lost 1
+04:23:20 EXAM n_big2-2, exit 0
+n_big2-2        H     thunderhead  50/192   115.1   112.0 |  25.9 |  78/ 13 |  14 | 459, 1 | 2500:33 2200:18 1400:12 4800:11 300:10 5600:9 8100:8 3400:6 | jump: 86 touch, nose 9, 1 in 4 over 16, lost 1
+n_big2-2        G     thunderhead  42/192   117.2   113.2 |  27.8 |  66/ 21 |  19 | - | 2500:45 1400:15 400:11 4800:10 2200:9 3400:5 5600:5 300:4 | jump: 67 touch, nose 12, 1 in 4 over 18, lost 1
+04:23:35 EXAM n_big1-2, exit 0
+n_big1-2        H     thunderhead  49/192   115.5   112.4 |  25.5 |  78/ 13 |  14 | 459, 1 | 2200:26 2500:24 1600:20 4800:12 300:10 1500:7 7600:5 2900:4 | jump: 74 touch, nose 7, 1 in 4 over 10, lost 0
+n_big1-2        G     thunderhead  59/192   118.3   114.9 |  28.1 |  66/ 21 |  18 | - | 2500:33 2200:16 4800:15 1600:14 400:6 1500:5 2800:5 7500:5 | jump: 81 touch, nose 6, 1 in 4 over 12, lost 0
+04:24:22 EXAM n_big2-3, exit 0
+n_big2-3        H     thunderhead  44/192   114.7   111.5 |  26.2 |  80/ 13 |  13 | 459, 1 | 2500:42 2200:19 4800:18 300:15 3400:6 6200:6 7600:5 1400:4 | jump: 74 touch, nose 7, 1 in 4 over 11, lost 0
+n_big2-3        G     thunderhead  38/192   117.0   114.3 |  28.4 |  67/ 21 |  18 | - | 2500:41 400:16 2200:13 6200:13 4800:10 1400:7 7600:7 8100:7 | jump: 77 touch, nose 8, 1 in 4 over 13, lost 0
+04:24:37 EXAM n_big1-3, exit 0
+n_big1-3        H     thunderhead  39/192   116.2   113.1 |  24.2 |  78/ 13 |  15 | 460, 0 | 2500:33 2200:21 1600:17 4800:16 300:13 1500:11 6800:6 5600:5 | jump: 66 touch, nose 8, 1 in 4 over 13, lost 0
+n_big1-3        G     thunderhead  47/192   119.1   114.6 |  27.3 |  64/ 22 |  19 | - | 2500:41 1600:17 4800:11 2200:10 2800:7 1500:5 2100:5 6800:5 | jump: 75 touch, nose 7, 1 in 4 over 12, lost 0
+04:25:20 EXAM n_big2-4, exit 0
+n_big2-4        H     thunderhead  49/192   116.6   112.2 |  25.2 |  79/ 13 |  13 | 459, 1 | 2500:49 300:18 2200:12 5600:8 8100:8 7600:7 1400:5 4800:5 | jump: 87 touch, nose 10, 1 in 4 over 15, lost 0
+n_big2-4        G     thunderhead  49/192   119.4   116.0 |  27.4 |  67/ 20 |  17 | - | 2500:45 400:13 8100:10 4800:8 5600:7 2000:6 2200:6 6800:6 | jump: 89 touch, nose 8, 1 in 4 over 15, lost 1
+04:25:33 EXAM n_big1-4, exit 0
+n_big1-4        H     thunderhead  22/192   113.7   111.5 |  24.9 |  82/ 10 |  19 | 462, 1 | 2500:47 1600:25 300:17 2200:15 4800:9 1500:8 1400:7 2800:7 | jump: 42 touch, nose 8, 1 in 4 over 11, lost 0
+n_big1-4        G     thunderhead  17/192   115.7   113.4 |  27.7 |  63/ 23 |  26 | - | 2500:46 1600:22 2200:13 1400:11 1500:10 4800:9 8100:6 2800:5 | jump: 48 touch, nose 8, 1 in 4 over 12, lost 0
+04:26:08 n_big2 done, exit 0
+04:26:11 n_big1 done, exit 0
+04:26:18 EXAM n_big2-end, exit 0
+n_big2-end      H     thunderhead  50/192   117.0   113.0 |  23.8 |  80/ 12 |  13 | 458, 1 | 2500:65 1400:15 300:13 2200:13 8100:5 5600:4 2000:3 4800:3 | jump: 73 touch, nose 12, 1 in 4 over 19, lost 1
+n_big2-end      G     thunderhead  48/192   119.5   115.6 |  25.9 |  68/ 20 |  17 | - | 2500:69 1400:11 400:9 2200:6 4800:5 5600:5 6800:5 8100:5 | jump: 73 touch, nose 11, 1 in 4 over 19, lost 3
+04:26:27 EXAM n_big1-end, exit 0
+n_big1-end      H     thunderhead  27/192   114.8   111.9 |  25.6 |  79/ 12 |  19 | 462, 1 | 2500:49 1600:17 300:16 2200:16 4800:12 6800:10 1500:8 7600:5 | jump: 61 touch, nose 6, 1 in 4 over 13, lost 1
+n_big1-end      G     thunderhead  23/192   117.0   114.4 |  27.5 |  64/ 22 |  23 | - | 2500:56 1600:17 8300:11 4800:10 400:9 6800:8 2200:6 300:5 | jump: 60 touch, nose 7, 1 in 4 over 12, lost 1
+04:26:27 over: n_big1 done, n_big2 done
+04:26:27 SERIES pair n_small1, n_small2
+04:26:27 begins: 15 million, n_small1, n_small2
+04:28:06 EXAM n_small2-1, exit 0
+n_small2-1      H     thunderhead  26/192   113.4   110.3 |  26.4 |  81/ 11 |  15 | 460, 0 | 2200:31 2500:26 300:19 1400:11 1500:9 8100:9 1600:8 3400:7 | jump: 59 touch, nose 7, 1 in 4 over 13, lost 0
+n_small2-1      G     thunderhead  20/192   116.9   114.0 |  28.8 |  64/ 22 |  21 | - | 2200:34 2500:23 1400:12 1600:12 4800:9 400:8 2100:7 6800:7 | jump: 57 touch, nose 7, 1 in 4 over 11, lost 1
+04:28:24 EXAM n_small1-1, exit 0
+n_small1-1      H     thunderhead  25/192   114.8   111.3 |  26.7 |  81/ 11 |  15 | 461, 1 | 2500:29 1600:25 2200:19 4800:17 300:13 1500:9 6800:9 8300:7 | jump: 57 touch, nose 9, 1 in 4 over 16, lost 0
+n_small1-1      G     thunderhead  18/192   115.9   114.0 |  29.4 |  65/ 21 |  21 | - | 2500:30 1600:27 2200:23 400:14 4800:14 1500:7 6800:7 2800:5 | jump: 45 touch, nose 6, 1 in 4 over 11, lost 0
+04:29:47 EXAM n_small1-2, exit 0
+n_small1-2      H     thunderhead  25/192   115.3   112.4 |  25.2 |  81/ 11 |  13 | 462, 1 | 300:45 1600:23 2200:19 2500:19 4800:9 1500:7 6800:6 2800:5 | jump: 49 touch, nose 7, 1 in 4 over 10, lost 1
+n_small1-2      G     thunderhead  31/192   118.4   115.8 |  28.6 |  64/ 21 |  18 | - | 2500:22 1600:20 2200:20 400:13 4800:11 2800:9 3600:8 6800:7 | jump: 55 touch, nose 7, 1 in 4 over 11, lost 0
+04:30:06 EXAM n_small2-2, exit 0
+n_small2-2      H     thunderhead  40/192   115.3   111.6 |  25.1 |  82/ 12 |  15 | 460, 0 | 2200:28 2500:25 300:15 1600:14 1400:12 2100:8 5600:8 1500:6 | jump: 70 touch, nose 6, 1 in 4 over 11, lost 0
+n_small2-2      G     thunderhead  23/192   117.2   115.1 |  27.3 |  67/ 22 |  20 | - | 2500:28 2200:27 1600:16 4800:12 1400:11 5600:7 300:6 2100:6 | jump: 59 touch, nose 8, 1 in 4 over 13, lost 0
+04:31:27 EXAM n_small1-3, exit 0
+n_small1-3      H     thunderhead  18/192   114.7   111.9 |  24.1 |  84/  9 |  14 | 463, 4 | 300:46 1600:20 2500:19 2200:16 1400:15 4800:13 1500:9 6800:6 | jump: 36 touch, nose 9, 1 in 4 over 13, lost 0
+n_small1-3      G     thunderhead  25/192   116.9   114.8 |  27.0 |  66/ 20 |  20 | - | 2500:29 2200:25 1600:21 1400:11 400:8 300:7 4800:7 6200:7 | jump: 53 touch, nose 8, 1 in 4 over 13, lost 0
+04:31:43 EXAM n_small2-3, exit 0
+n_small2-3      H     thunderhead  36/192   114.2   111.6 |  24.1 |  81/ 11 |  16 | 459, 0 | 1400:45 300:26 2200:17 2500:11 4800:8 2100:6 6800:6 5600:5 | jump: 65 touch, nose 7, 1 in 4 over 11, lost 1
+n_small2-3      G     thunderhead  34/192   117.1   114.9 |  26.4 |  68/ 20 |  22 | - | 1400:43 2200:29 2500:15 4800:15 300:6 2100:6 400:4 1300:4 | jump: 52 touch, nose 7, 1 in 4 over 11, lost 1
+04:33:07 EXAM n_small1-4, exit 0
+n_small1-4      H     thunderhead  14/192   114.2   112.0 |  23.4 |  85/  8 |  15 | 462, 3 | 300:57 1400:33 1600:18 2500:11 2200:9 1500:7 4800:7 6800:6 | jump: 31 touch, nose 6, 1 in 4 over 12, lost 0
+n_small1-4      G     thunderhead  22/192   117.3   115.0 |  26.7 |  67/ 19 |  24 | - | 1400:47 2200:24 2500:22 1600:14 4800:8 400:6 1500:6 300:5 | jump: 38 touch, nose 7, 1 in 4 over 15, lost 0
+04:33:26 EXAM n_small2-4, exit 0
+n_small2-4      H     thunderhead  53/192   116.0   112.8 |  23.8 |  80/ 13 |  15 | 459, 0 | 1400:30 4800:23 2200:18 300:11 2500:11 2100:8 1600:4 4500:4 | jump: 68 touch, nose 8, 1 in 4 over 13, lost 0
+n_small2-4      G     thunderhead  38/192   119.3   116.4 |  25.7 |  67/ 21 |  20 | - | 1400:32 2500:24 2200:18 4800:15 400:7 2100:7 1600:5 8100:5 | jump: 59 touch, nose 8, 1 in 4 over 16, lost 1
+04:34:35 n_small1 done, exit 0
+04:34:42 n_small2 done, exit 0
+04:34:51 EXAM n_small1-end, exit 0
+n_small1-end    H     thunderhead  34/192   117.0   113.2 |  22.9 |  81/ 11 |  14 | 460, 0 | 1400:39 300:34 2500:21 1600:18 2200:11 1500:7 4800:5 6800:4 | jump: 51 touch, nose 8, 1 in 4 over 13, lost 0
+n_small1-end    G     thunderhead  35/192   120.1   116.6 |  25.5 |  65/ 21 |  20 | - | 1400:32 2500:25 1600:16 2200:16 4800:13 1500:11 1300:7 7500:6 | jump: 53 touch, nose 9, 1 in 4 over 16, lost 0
+04:35:06 EXAM n_small2-end, exit 0
+n_small2-end    H     thunderhead  58/192   115.3   111.8 |  26.6 |  79/ 13 |  15 | 459, 0 | 2200:34 1400:20 2500:15 2100:13 300:11 4800:5 6800:5 1500:3 | jump: 78 touch, nose 5, 1 in 4 over 9, lost 0
+n_small2-end    G     thunderhead  49/192   118.0   115.9 |  28.4 |  67/ 21 |  18 | - | 2200:39 2500:19 1400:17 2100:12 400:7 6800:5 1600:4 4500:4 | jump: 72 touch, nose 6, 1 in 4 over 11, lost 0
+04:35:06 over: n_small1 done, n_small2 done
+04:35:06 SERIES no room for another pair, 1 left
+04:35:43 begins: 15 million, n_narrow1, n_narrow2
+04:37:34 EXAM n_narrow2-1, exit 0
+n_narrow2-1     H     thunderhead  42/192   113.7   109.6 |  25.7 |  80/ 12 |  11 | 459, 0 | 2200:37 2500:27 2100:13 1400:12 300:11 6800:8 2000:5 1500:4 | jump: 65 touch, nose 9, 1 in 4 over 14, lost 0
+n_narrow2-1     G     thunderhead  41/192   116.1   113.9 |  26.8 |  67/ 21 |  15 | - | 2200:38 400:19 2500:18 1400:16 2100:10 300:7 3700:7 2000:6 | jump: 57 touch, nose 9, 1 in 4 over 14, lost 0
+04:37:54 EXAM n_narrow1-1, exit 0
+n_narrow1-1     H     thunderhead  57/192   113.9   111.0 |  26.0 |  80/ 13 |   9 | 459, 1 | 2200:29 2500:26 300:23 2000:8 2100:8 6800:4 1400:3 4800:3 | jump: 79 touch, nose 12, 1 in 4 over 22, lost 1
+n_narrow1-1     G     thunderhead  49/192   117.3   114.9 |  27.2 |  68/ 21 |  11 | - | 2200:37 2500:28 400:20 300:10 2000:7 8100:5 4800:4 6200:4 | jump: 73 touch, nose 11, 1 in 4 over 18, lost 1
+04:39:26 EXAM n_narrow2-2, exit 0
+n_narrow2-2     H     thunderhead  32/192   113.4   109.4 |  24.7 |  81/ 12 |  12 | 459, 2 | 2500:36 2200:34 2000:12 2100:12 1400:11 300:9 6800:5 1500:4 | jump: 52 touch, nose 13, 1 in 4 over 20, lost 1
+n_narrow2-2     G     thunderhead  36/192   116.1   113.6 |  26.2 |  67/ 21 |  16 | - | 2200:41 2500:35 1400:14 300:10 400:10 2100:9 3700:6 1600:5 | jump: 49 touch, nose 13, 1 in 4 over 23, lost 0
+04:39:53 EXAM n_narrow1-2, exit 0
+n_narrow1-2     H     thunderhead  32/192   112.9   110.0 |  26.7 |  83/ 11 |  11 | 459, 1 | 2200:38 2500:26 300:24 2100:11 2000:9 5600:7 1400:5 6800:5 | jump: 60 touch, nose 16, 1 in 4 over 24, lost 1
+n_narrow1-2     G     thunderhead  46/192   116.0   113.8 |  28.6 |  69/ 20 |  13 | - | 2200:44 2500:26 400:12 300:9 2100:7 500:4 1600:4 2000:4 | jump: 67 touch, nose 17, 1 in 4 over 24, lost 3
+04:41:27 EXAM n_narrow2-3, exit 0
+n_narrow2-3     H     thunderhead  29/192   112.9   109.3 |  24.9 |  82/ 11 |  12 | 459, 2 | 2200:33 2500:33 1400:17 2100:13 2000:11 300:9 5600:7 1600:5 | jump: 52 touch, nose 13, 1 in 4 over 24, lost 0
+n_narrow2-3     G     thunderhead  39/192   116.3   112.9 |  26.2 |  67/ 21 |  16 | - | 2200:38 2500:32 1400:16 300:11 2100:10 400:8 1600:5 2000:5 | jump: 53 touch, nose 17, 1 in 4 over 24, lost 0
+04:41:54 EXAM n_narrow1-3, exit 0
+n_narrow1-3     H     thunderhead  27/192   112.9   110.8 |  26.8 |  83/ 11 |  11 | 459, 1 | 2200:40 2500:36 300:22 2000:11 2100:8 7500:6 5600:4 8100:4 | jump: 52 touch, nose 19, 1 in 4 over 25, lost 1
+n_narrow1-3     G     thunderhead  32/192   115.6   113.6 |  28.2 |  68/ 21 |  14 | - | 2200:47 2500:33 400:15 300:9 2100:9 2000:5 1400:4 1600:4 | jump: 50 touch, nose 18, 1 in 4 over 26, lost 1
+04:43:32 EXAM n_narrow1-4, exit 0
+n_narrow1-4     H     thunderhead  34/192   114.1   111.9 |  26.9 |  82/ 12 |   9 | 459, 0 | 2200:45 2500:34 300:15 2100:10 1600:6 4800:6 7500:6 2000:5 | jump: 58 touch, nose 12, 1 in 4 over 21, lost 0
+n_narrow1-4     G     thunderhead  38/192   117.7   115.2 |  28.7 |  67/ 21 |  12 | - | 2200:46 2500:34 2100:10 300:9 400:6 6800:5 8100:5 4800:4 | jump: 66 touch, nose 13, 1 in 4 over 19, lost 0
+04:43:54 EXAM n_narrow2-4, exit 0
+n_narrow2-4     H     thunderhead  40/192   113.3   110.1 |  26.7 |  80/ 12 |  10 | 459, 1 | 2200:29 2500:25 2000:16 300:15 2100:14 1400:5 1600:5 6800:5 | jump: 64 touch, nose 17, 1 in 4 over 27, lost 1
+n_narrow2-4     G     thunderhead  40/192   116.1   114.0 |  28.0 |  66/ 21 |  12 | - | 2200:35 2500:29 2100:15 2000:13 300:12 400:7 1600:6 8400:5 | jump: 58 touch, nose 19, 1 in 4 over 26, lost 1
+04:45:01 n_narrow2 done, exit 0
+04:45:01 n_narrow1 done, exit 0
+04:45:13 EXAM n_narrow2-end, exit 0
+n_narrow2-end   H     thunderhead  43/192   113.7   110.5 |  27.2 |  80/ 12 |  10 | 459, 2 | 2500:32 2200:24 300:16 3400:11 2000:10 2100:7 1600:5 8400:5 | jump: 68 touch, nose 13, 1 in 4 over 22, lost 2
+n_narrow2-end   G     thunderhead  53/192   117.1   113.6 |  28.4 |  67/ 21 |  12 | - | 2500:37 2200:24 300:11 2100:9 2000:6 3600:6 6200:6 7500:6 | jump: 75 touch, nose 14, 1 in 4 over 22, lost 2
+04:45:28 EXAM n_narrow1-end, exit 0
+n_narrow1-end   H     thunderhead  29/192   113.8   111.7 |  26.9 |  81/ 12 |  10 | 459, 0 | 2200:45 2500:27 2100:20 300:15 7500:7 4500:6 7400:6 1600:4 | jump: 58 touch, nose 17, 1 in 4 over 24, lost 2
+n_narrow1-end   G     thunderhead  34/192   117.2   114.5 |  28.4 |  67/ 21 |  13 | - | 2200:59 2500:30 2100:17 400:7 300:6 1500:4 2000:4 3600:4 | jump: 47 touch, nose 14, 1 in 4 over 25, lost 0
+04:45:28 over: n_narrow1 done, n_narrow2 done

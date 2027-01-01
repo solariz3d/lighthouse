@@ -1,0 +1,24 @@
+UNDER 8 GB 6.6
+b_leave exit [33m3[39m 0.1 min, least free GB 6.6
+b_button exit [33m3[39m 0.1 min, least free GB 6.6
+a_copy exit [33m3[39m 0.1 min, least free GB 6.6
+a_copy exit [33m0[39m 2.4 min, least free GB 8.7
+b_button exit [33m0[39m 2.4 min, least free GB 8.7
+b_leave exit [33m0[39m 2.4 min, least free GB 8.7
+40 pieces, 13 s
+version         test  road        whole   middle   best | over 20, s a lap-time of 100 | near straights flat/brake (Thunderhead) | override % | km/h at the line, lost before it | lost at rows, by hundreds
+H_calm5-end     H     thunderhead  44/96   118.6   117.2 |   6.8 |  40/ 29 |  25 | 491, 31 | 8700:15 8300:13 5400:6 3700:4 8600:4 8400:3 2700:2 1600:1
+H_calm5-end     G     thunderhead  46/96   120.8   119.6 |   7.5 |  36/ 36 |  24 | - | 3700:13 8700:7 400:6 2200:6 5400:5 5500:3 7500:3 2700:2
+long_copy-4     H     thunderhead   9/96   116.8   114.3 |  28.3 |  80/ 12 |   1 | 463, 0 | 3600:30 300:15 3500:10 2200:8 6200:5 5000:3 8300:3 2100:2
+long_copy-4     G     thunderhead   6/96   121.0   120.0 |  30.7 |  61/ 23 |   2 | - | 3600:31 400:16 2200:7 3500:7 6200:6 300:3 5000:3 2100:2
+a_copy-end      H     thunderhead   0/96       -       - |  30.6 |  86/  8 |  12 | 463, 1 | 300:32 4500:11 2100:7 3600:7 3700:5 2200:4 2500:4 3400:4
+a_copy-end      G     thunderhead   1/96   116.3   116.3 |  35.8 |  62/ 29 |  20 | - | 4500:16 3600:14 400:12 3700:10 2100:6 2200:6 2800:6 1600:5
+b_leave-end     H     thunderhead  30/96   117.8   116.2 |   7.9 |  45/ 26 |  25 | 492, 51 | 8400:33 8700:13 8300:9 2700:2 5400:2 8600:2 1600:1 2200:1
+b_leave-end     G     thunderhead  48/96   120.1   118.7 |   8.5 |  40/ 35 |  23 | - | 3700:16 400:7 5400:5 2100:3 2200:3 8400:3 500:2 2700:2
+b_button-end    H     thunderhead  34/96   118.9   117.9 |   7.3 |  51/ 23 |  19 | 492, 38 | 8400:27 8300:6 8700:6 400:3 2600:3 2700:3 3700:3 5400:3
+b_button-end    G     thunderhead  40/96   121.5   120.1 |   7.6 |  43/ 32 |  18 | - | 3700:11 2200:10 400:8 2600:3 8700:3 300:2 2000:2 2700:2
+H_calm5-end    H: 0.79 s a press, 33 in 100 s, on 25 %, turbine 0.40 | G: 0.68 s a press, 33 in 100 s, on 24 %, turbine 0.37
+long_copy-4    H: 0.52 s a press, 2 in 100 s, on 1 %, turbine 0.34 | G: 0.54 s a press, 3 in 100 s, on 2 %, turbine 0.33
+a_copy-end     H: 1.18 s a press, 11 in 100 s, on 12 %, turbine 0.42 | G: 1.32 s a press, 17 in 100 s, on 20 %, turbine 0.47
+b_leave-end    H: 0.75 s a press, 35 in 100 s, on 25 %, turbine 0.40 | G: 0.67 s a press, 32 in 100 s, on 23 %, turbine 0.36
+b_button-end   H: 0.58 s a press, 33 in 100 s, on 19 %, turbine 0.37 | G: 0.51 s a press, 30 in 100 s, on 18 %, turbine 0.34

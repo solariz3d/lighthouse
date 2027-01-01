@@ -1,0 +1,58 @@
+// scratch: lip <roads> <page> <version>..: 96 cars from the grid to row 5,600 of the first road; the middle of each at the lip of the jump and at the touch, and who is lost
+use lesson::*;
+use net::brain::Trace;
+use net::learn::{plain_press, side_by_side};
+use net::weights::{File, PRESSES};
+use net::world::{Went, World};
+use place::{Start, Truth};
+type At = [f32; 6]; // nose, turning deg/s, metres off the middle, km/h, way against the road deg, stick
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let ix = |n: &str| Truth::index(n).unwrap();
+    let (row, d, nose, yaw, turn, speed, way, phase, stick) = (ix("row"), ix("d"), ix("nose"), ix("turn_yaw"), ix("turn_way"), ix("speed"), ix("way"), ix("phase"), ix("stick"));
+    for who in &a[2..] {
+        let mut all = All::read(&a[0], &a[1], grip_of(who).unwrap()).unwrap();
+        all.widths = place::Widths::SPREAD;
+        let f = File::read(&text(&format!("{who}/weights.txt")).unwrap(), &all.page).unwrap();
+        let (brain, fed, own) = (f.brain(), all.page.iter().map(|i| f.groups.contains(&i.group)).collect::<Vec<bool>>(), PRESSES.map(|p| f.presses.iter().any(|q| q == p)));
+        let all = &all; let brain = &brain; let fed = &fed;
+        let parts = side_by_side(4, 4, |q| {
+            let c = 24;
+            let mut w = all.real(&[0], c, 91_000 + q as u64 * 100, None, true).unwrap();
+            for i in 0..c { w.lay(i, Start { track: 0, row: 9386.0, d: -0.9, speed: 1.0, way: 0.0, nose: 0.0 }); }
+            let (mut h, mut o, mut t) = (vec![0f32; c * brain.sizes.mem], vec![0f32; c * 7], Trace::default());
+            let (mut press, mut went) = (vec![[0f32; 5]; c], vec![Went::default(); c]);
+            let (mut lip, mut touch, mut over, mut air) = (vec![None::<At>; c], vec![None::<At>; c], vec![0u8; c], vec![0f32; c]);
+            for _ in 0..(110.0 / 0.012) as usize {
+                let ni = brain.sizes.ins; let mut x = vec![0f32; c * ni];
+                for (i, x) in x.chunks_exact_mut(ni).enumerate() { w.page(i, x); x.iter_mut().zip(fed).filter(|(_, f)| !**f).for_each(|(v, _)| *v = 0.0); }
+                brain.step(&x, &mut h, &mut o, &mut t);
+                for (p, o) in press.iter_mut().zip(o.chunks_exact(7)) { *p = plain_press(o, &own); }
+                w.step(&press, &mut went);
+                for i in 0..c {
+                    if over[i] != 0 { continue; }
+                    let z = w.truth(i); let r = z[row];
+                    let now: At = [z[nose].to_degrees(), (z[yaw] - z[turn]).to_degrees(), z[d], z[speed] * 3.6, z[way].to_degrees(), z[stick]];
+                    if went[i].ended != 0 { over[i] = if (5190.0..5600.0).contains(&r) { 2 } else { 1 }; continue; }
+                    if r > 5600.0 && r < 9000.0 { over[i] = 3; continue; }
+                    if (5150.0..5600.0).contains(&r) {
+                        if z[phase] == 2.0 { if air[i] == 0.0 && lip[i].is_none() { lip[i] = Some(now); } air[i] += 0.012; }
+                        else { if air[i] > 0.3 && touch[i].is_none() { touch[i] = Some(now); } air[i] = 0.0; }
+                    }
+                }
+                if over.iter().all(|x| *x != 0) { break; }
+            }
+            (0..c).map(|i| (lip[i], touch[i], over[i])).collect::<Vec<_>>()
+        });
+        let cars: Vec<_> = parts.into_iter().flatten().collect();
+        let say = |name: &str, v: Vec<At>| {
+            let m = |k: usize, abs: bool, p: f32| { let mut s: Vec<f32> = v.iter().map(|x| if abs { x[k].abs() } else { x[k] }).collect(); s.sort_by(f32::total_cmp); s.get(((s.len().max(1) - 1) as f32 * p) as usize).copied().unwrap_or(f32::NAN) };
+            println!("  {name:<16} {:>3} cars | nose off {:.0} ({:.0} to {:.0}) | turning {:.0} deg/s | across {:+.1} m ({:+.1} to {:+.1}) | {:.0} km/h | way {:+.1} deg", v.len(), m(0, true, 0.5), m(0, true, 0.25), m(0, true, 0.75), m(1, true, 0.5), m(2, false, 0.5), m(2, false, 0.25), m(2, false, 0.75), m(3, false, 0.5), m(4, false, 0.5));
+        };
+        println!("{}: lost before {}, at the jump {}, on {}", who.rsplit(['/', '\\']).next().unwrap(), cars.iter().filter(|c| c.2 == 1).count(), cars.iter().filter(|c| c.2 == 2).count(), cars.iter().filter(|c| c.2 == 3).count());
+        say("lip, held", cars.iter().filter(|c| c.2 == 3).filter_map(|c| c.0).collect());
+        say("lip, lost", cars.iter().filter(|c| c.2 == 2).filter_map(|c| c.0).collect());
+        say("touch, held", cars.iter().filter(|c| c.2 == 3).filter_map(|c| c.1).collect());
+        say("touch, lost", cars.iter().filter(|c| c.2 == 2).filter_map(|c| c.1).collect());
+    }
+}

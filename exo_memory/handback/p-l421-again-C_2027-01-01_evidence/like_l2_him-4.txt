@@ -1,0 +1,8 @@
+BESIDE: 101.2 s of the recording
+who	miss: stick	foot	near straights	by the nose, degrees: moments, stick into the slide, foot (middle), brake on
+the recording	0.000	0.000	flat 78 %, brake 18 %, override 23 %	0-8: 2971, +0.00, +1.00, 19 % | 8-16: 1658, +0.22, +1.00, 11 % | 16-24: 1250, +0.32, +1.00, 9 % | 24-35: 1386, +0.52, +1.00, 2 % | 35-45: 539, +0.61, +1.00, 0 %	brake begun 17 times, by 17 of the recording's 17 within 0.6 s, +0.00 s after it in the middle
+l2_him-4	0.171	0.165	flat 58 %, brake 20 %, override 9 %	0-8: 2971, +0.06, +1.00, 22 % | 8-16: 1658, +0.35, +0.96, 13 % | 16-24: 1250, +0.48, +0.94, 8 % | 24-35: 1386, +0.57, +0.93, 4 % | 35-45: 539, +0.64, +0.97, 2 %	brake begun 22 times, by 17 of the recording's 17 within 0.6 s, +0.02 s after it in the middle
+ALONE in the practice car, at most 30 s
+who	from	tries	lost	before it is lost, or all the time: s (1 in 4, middle, 3 in 4)	m (middle)	near straights	nose over 20, % of the time
+l2_him-4	its moments	96	2	30.0, 30.0, 30.0	2441	flat 65 %, brake 23 %, override 8 %	29
+l2_him-4	a stand	1	1	28.0, 28.0, 28.0	2274	flat 93 %, brake 1 %, override 0 %	37

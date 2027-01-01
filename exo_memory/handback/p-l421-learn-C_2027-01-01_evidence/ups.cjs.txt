@@ -1,0 +1,5 @@
+// node ups.cjs <exe folder> <list> <version> <gears>..   at what road speed practice leaves each gear, 24 cars from the grid
+const {spawnSync}=require('child_process'),[exe,list,v,...gs]=process.argv.slice(2),q=(a,p)=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[Math.floor((b.length-1)*p)].toFixed(0):'-'}
+console.log('he, in the game: 1st 212 to 221, 2nd 298 to 312, 3rd 362 to 369 km/h (Echo). '+v+', middle (1 in 10 to 9 in 10), count:')
+for(const g of gs){const r=spawnSync(exe,[list,'C:/consonance-scratch/c-l420/driver/brain/page/page.txt','C:/consonance-scratch/c-l421-out/versions/'+v],{env:{...process.env,GEARS:g,WIDE:'0.35',RAW:'1',N:'24',SEED:'9100000',T:'8',GRID:'1',FROM:'1e9',UPS:'1'},windowsHide:true,maxBuffer:1<<28});if(r.status!==0)throw new Error(String(r.stderr).slice(-300));const P={};for(const x of String(r.stdout).split(/\r?\n/))if(x.startsWith('UP ')){const z=x.split(' ');(P[z[2]]=P[z[2]]||[]).push(+z[3])}
+console.log(g.padEnd(5),[1,2,3,4].map(k=>{const a=P[k]||[];return `${k}: ${q(a,.5)} (${q(a,.1)} to ${q(a,.9)}) n ${a.length}`}).join(' | '))}

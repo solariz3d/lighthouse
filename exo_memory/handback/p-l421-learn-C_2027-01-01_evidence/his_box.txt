@@ -1,0 +1,56 @@
+06:08:57 START in old: n_big1-2 laps 168.8 of 192 (768 cars), 115.64 s (spawn 114.2, grid 117.1), button 12/14 %, part gas 31 %, falls 8200:31 8300:21 8100:19 1600:8 7600:6
+06:08:57 START in old: o_ca1-3 laps 185 of 192 (768 cars), 114.86 s (spawn 113.4, grid 116.4), button 13/15 %, part gas 29 %, falls 7600:16 7400:3 8200:3 8100:2 2500:1
+06:09:18 START in down: n_big1-2 laps 168.8 of 192 (768 cars), 115.57 s (spawn 114.1, grid 117.0), button 12/14 %, part gas 31 %, falls 8100:26 8200:20 8300:19 7600:13 7500:6
+06:09:18 START in down: o_ca1-3 laps 182.3 of 192 (768 cars), 114.79 s (spawn 113.3, grid 116.2), button 13/15 %, part gas 28 %, falls 7600:15 6800:13 8100:3 6900:2 8200:2
+
+06:42:45 begins: {"tag":"lb","exe":"revcar","roads":"C:/consonance-scratch/e-l421-out/wheels/roads_k_1s_hisbox.txt","parents":["n_big1-2","o_ca1-3"],"gears":["down"],"judge_gears":["down","hold"],"seeds":[31,32,33],"side":3,"threads":6}
+06:42:45 waits: 18.0 GB free
+06:43:51 START in down: n_big1-2 laps 104.3 of 192 (768 cars), 114.67 s (spawn 113.0, grid 116.3), button 13/16 %, part gas 30 %, falls 7600:187 8300:50 8100:42 8200:35 7400:10
+06:43:51 START in down: o_ca1-3 laps 85.3 of 192 (768 cars), 113.98 s (spawn 112.3, grid 115.7), button 14/17 %, part gas 28 %, falls 7600:202 6800:126 8100:35 7400:21 8200:17
+06:44:12 START in hold: n_big1-2 laps 81 of 192 (768 cars), 114.73 s (spawn 113.1, grid 116.4), button 14/16 %, part gas 30 %, falls 7600:223 8100:86 8300:43 8200:41 7500:15
+06:44:12 START in hold: o_ca1-3 laps 95 of 192 (768 cars), 114.28 s (spawn 112.6, grid 116.0), button 14/17 %, part gas 28 %, falls 7600:231 6800:71 8100:31 8200:21 7400:17
+06:47:13 lb_d1_31: practised from o_ca1-3 in down, 3.0 min
+06:47:14 lb_d0_31: practised from n_big1-2 in down, 3.0 min
+06:47:26 lb_d0_32: practised from n_big1-2 in down, 3.2 min
+06:50:02 lb_d1_32: practised from o_ca1-3 in down, 2.8 min
+06:50:08 lb_d0_33: practised from n_big1-2 in down, 2.9 min
+06:50:15 lb_d1_33: practised from o_ca1-3 in down, 2.8 min
+06:52:21 CHOICE in down, parent: n_big1-2 laps 105 of 192 (384 cars), 114.75 s (spawn 113.1, grid 116.4), button 13/16 %, part gas 30 %, falls 7600:83 8200:22 8300:22 8100:18 7400:9
+06:52:21 CHOICE in down, parent: o_ca1-3 laps 87 of 192 (384 cars), 114 s (spawn 112.4, grid 115.6), button 14/17 %, part gas 28 %, falls 7600:107 6800:53 8100:12 7400:11 8200:9
+06:52:21   lb_d0_31-2 laps 70.5 of 192 (384 cars), 114.61 s (spawn 113.0, grid 116.2), button 14/17 %, part gas 30 %, falls 8100:76 7600:58 8300:43 8200:34 7500:14
+06:52:21   lb_d0_31-3 laps 99.5 of 192 (384 cars), 115.19 s (spawn 113.6, grid 116.8), button 14/17 %, part gas 30 %, falls 8100:65 7600:46 8200:26 8300:15 7400:11
+06:52:21   lb_d0_31-4 laps 93.5 of 192 (384 cars), 114.7 s (spawn 113.0, grid 116.4), button 14/16 %, part gas 30 %, falls 8100:71 8300:36 8200:32 7600:24 7500:11
+06:52:21   lb_d0_31-end laps 88.5 of 192 (384 cars), 113.48 s (spawn 111.7, grid 115.2), button 15/17 %, part gas 30 %, falls 8100:64 8300:37 6800:31 8200:28 7600:23
+06:52:21 RUN lb_d0_31 (down, from n_big1-2): the mean of its four -17.0 laps, -0.25 s beside its parent; best lb_d0_31-end
+06:52:21   lb_d1_31-2 laps 160 of 192 (384 cars), 115.66 s (spawn 114.0, grid 117.3), button 12/14 %, part gas 34 %, falls 7600:19 6800:18 8100:14 8200:7 8400:3
+06:52:21   lb_d1_31-3 laps 173 of 192 (384 cars), 116.34 s (spawn 114.8, grid 117.9), button 10/13 %, part gas 34 %, falls 7600:12 8100:12 6800:7 8200:5 2500:1
+06:52:21   lb_d1_31-4 laps 101.5 of 192 (384 cars), 115.04 s (spawn 113.3, grid 116.7), button 12/14 %, part gas 35 %, falls 7600:62 8100:53 6800:49 8200:8 6900:5
+06:52:21   lb_d1_31-end laps 114.5 of 192 (384 cars), 114.73 s (spawn 113.0, grid 116.4), button 11/14 %, part gas 34 %, falls 7600:63 8100:45 6800:25 8200:12 6900:2
+06:52:21 RUN lb_d1_31 (down, from o_ca1-3): the mean of its four 50.3 laps, 1.44 s beside its parent; best lb_d1_31-2
+06:52:21   lb_d0_32-2 laps 51 of 192 (384 cars), 114.03 s (spawn 112.5, grid 115.6), button 15/18 %, part gas 30 %, falls 8100:127 7600:94 6800:34 8200:15 7400:4
+06:52:21   lb_d0_32-3 laps 91.5 of 192 (384 cars), 114.65 s (spawn 113.1, grid 116.3), button 15/17 %, part gas 30 %, falls 8100:119 7600:54 8200:15 6800:9 8300:2
+06:52:21   lb_d0_32-4 laps 146.5 of 192 (384 cars), 114.58 s (spawn 112.7, grid 116.4), button 14/16 %, part gas 31 %, falls 8100:37 7600:33 8200:14 8300:5 2500:1
+06:52:21   lb_d0_32-end laps 160.5 of 192 (384 cars), 114.74 s (spawn 112.9, grid 116.6), button 14/16 %, part gas 29 %, falls 7600:41 8100:8 8200:7 6800:2 7400:2
+06:52:21 RUN lb_d0_32 (down, from n_big1-2): the mean of its four 7.4 laps, -0.25 s beside its parent; best lb_d0_32-end
+06:52:21   lb_d1_32-2 laps 123 of 192 (384 cars), 115.26 s (spawn 113.7, grid 116.9), button 13/15 %, part gas 31 %, falls 7600:60 6800:53 8100:15 8200:4 5600:3
+06:52:21   lb_d1_32-3 laps 126.5 of 192 (384 cars), 115.49 s (spawn 113.8, grid 117.2), button 12/15 %, part gas 31 %, falls 6800:82 7600:27 8100:16 8200:2 2500:1
+06:52:21   lb_d1_32-4 laps 95 of 192 (384 cars), 114.98 s (spawn 113.3, grid 116.6), button 12/15 %, part gas 33 %, falls 7600:86 6800:52 8100:37 8200:13 5600:2
+06:52:21   lb_d1_32-end laps 186.5 of 192 (384 cars), 117.01 s (spawn 115.4, grid 118.6), button 10/13 %, part gas 32 %, falls 6800:6 8100:3 7600:2
+06:52:21 RUN lb_d1_32 (down, from o_ca1-3): the mean of its four 45.8 laps, 1.69 s beside its parent; best lb_d1_32-end
+06:52:21   lb_d0_33-2 laps 152 of 192 (384 cars), 115.4 s (spawn 113.7, grid 117.1), button 12/14 %, part gas 31 %, falls 8300:23 7600:16 6800:11 4300:10 8400:10
+06:52:21   lb_d0_33-3 laps 161 of 192 (384 cars), 115.11 s (spawn 113.5, grid 116.7), button 12/14 %, part gas 32 %, falls 8300:23 4300:10 7500:9 8400:9 7600:5
+06:52:21   lb_d0_33-4 laps 171 of 192 (384 cars), 114.85 s (spawn 113.2, grid 116.5), button 13/15 %, part gas 31 %, falls 4300:11 8300:9 8400:7 3600:5 7600:5
+06:52:21   lb_d0_33-end laps 168 of 192 (384 cars), 115.01 s (spawn 113.5, grid 116.5), button 12/15 %, part gas 32 %, falls 4300:16 7600:7 8300:7 7500:6 8400:5
+06:52:21 RUN lb_d0_33 (down, from n_big1-2): the mean of its four 58.0 laps, 0.34 s beside its parent; best lb_d0_33-4
+06:52:21   lb_d1_33-2 laps 91.5 of 192 (384 cars), 114.68 s (spawn 113.1, grid 116.3), button 14/17 %, part gas 29 %, falls 7600:129 8300:16 7400:13 7500:11 6800:10
+06:52:21   lb_d1_33-3 laps 111 of 192 (384 cars), 114.89 s (spawn 113.3, grid 116.5), button 14/17 %, part gas 30 %, falls 7600:107 6800:37 7400:4 8100:4 8300:3
+06:52:21   lb_d1_33-4 laps 139 of 192 (384 cars), 115.22 s (spawn 113.6, grid 116.9), button 14/17 %, part gas 30 %, falls 7600:92 8300:4 6800:3 8400:3 7400:2
+06:52:21   lb_d1_33-end laps 140 of 192 (384 cars), 114.65 s (spawn 113.0, grid 116.3), button 14/17 %, part gas 31 %, falls 7600:77 8300:11 8400:5 4300:4 4400:3
+06:52:21 RUN lb_d1_33 (down, from o_ca1-3): the mean of its four 33.4 laps, 0.86 s beside its parent; best lb_d1_33-end
+06:53:22 FRESH in down: lb_d0_31-end laps 89 of 192 (768 cars), 113.5 s (spawn 111.8, grid 115.2), button 14/17 %, part gas 30 %, falls 8300:124 8100:97 6800:49 7600:38 8200:38
+06:53:22 FRESH in down: lb_d1_31-2 laps 165.3 of 192 (768 cars), 115.71 s (spawn 114.1, grid 117.3), button 11/14 %, part gas 34 %, falls 7600:45 6800:29 8100:14 8200:12 6900:2
+06:53:22 FRESH in down: lb_d0_32-end laps 156.8 of 192 (768 cars), 114.55 s (spawn 112.7, grid 116.4), button 14/16 %, part gas 29 %, falls 7600:90 8100:25 8200:8 7400:6 6800:5
+06:53:22 FRESH in down: lb_d1_32-end laps 184.3 of 192 (768 cars), 116.99 s (spawn 115.5, grid 118.5), button 10/13 %, part gas 32 %, falls 6800:15 7600:9 7500:2 8100:2 7400:1
+06:53:22 FRESH in down: lb_d0_33-4 laps 170 of 192 (768 cars), 114.86 s (spawn 113.3, grid 116.4), button 13/15 %, part gas 31 %, falls 8300:19 4300:18 7500:18 7600:18 8400:7
+06:53:22 FRESH in down: lb_d1_33-end laps 142.8 of 192 (768 cars), 114.64 s (spawn 113.1, grid 116.2), button 14/17 %, part gas 31 %, falls 7600:149 8300:17 4300:9 7500:7 8400:7
+06:53:22 over

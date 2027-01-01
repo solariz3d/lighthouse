@@ -1,0 +1,27 @@
+H_calm5-end	0.251	0.908	flat 23 %, brake 54 %, override 20 %	0-8: 2971, +0.02, -0.19, 52 % | 8-16: 1658, +0.21, +0.03, 48 % | 16-24: 1250, +0.11, -0.36, 59 % | 24-35: 1386, +0.08, -0.73, 76 % | 35-45: 539, -0.07, -0.54, 73 %	brake begun 17 times, by 3 of the recording's 17 within 0.6 s, -0.56 s after it in the middle
+H_calm5-end	its moments	96	8	30.0, 30.0, 30.0	2343	flat 35 %, brake 41 %, override 31 %	7
+H_calm5-end	a stand	1	0	200.0, 200.0, 200.0	15646	flat 33 %, brake 39 %, override 34 %	8
+long_none-2	0.252	0.928	flat 23 %, brake 52 %, override 22 %	0-8: 2971, +0.02, -0.07, 50 % | 8-16: 1658, +0.22, -0.17, 55 % | 16-24: 1250, +0.11, -0.37, 60 % | 24-35: 1386, +0.08, -0.78, 75 % | 35-45: 539, -0.10, -0.52, 76 %	brake begun 16 times, by 2 of the recording's 17 within 0.6 s, -0.40 s after it in the middle
+long_none-2	its moments	96	9	30.0, 30.0, 30.0	2337	flat 36 %, brake 41 %, override 34 %	7
+long_none-2	a stand	1	0	200.0, 200.0, 200.0	15617	flat 37 %, brake 40 %, override 37 %	8
+long_him-2	0.256	0.574	flat 32 %, brake 37 %, override 24 %	0-8: 2971, +0.03, +0.50, 37 % | 8-16: 1658, +0.22, +0.68, 28 % | 16-24: 1250, +0.09, +0.53, 24 % | 24-35: 1386, +0.09, +0.22, 37 % | 35-45: 539, -0.06, +0.23, 32 %	brake begun 23 times, by 11 of the recording's 17 within 0.6 s, -0.38 s after it in the middle
+long_him-2	its moments	96	63	7.4, 20.9, 30.0	1706	flat 40 %, brake 38 %, override 33 %	16
+long_him-2	a stand	1	1	23.6, 23.6, 23.6	2049	flat 82 %, brake 0 %, override 84 %	21
+long_him-3	0.256	0.550	flat 35 %, brake 35 %, override 24 %	0-8: 2971, +0.03, +0.63, 35 % | 8-16: 1658, +0.24, +0.63, 24 % | 16-24: 1250, +0.11, +0.56, 21 % | 24-35: 1386, +0.09, +0.18, 36 % | 35-45: 539, -0.07, +0.25, 34 %	brake begun 22 times, by 13 of the recording's 17 within 0.6 s, -0.38 s after it in the middle
+long_him-3	its moments	96	66	6.8, 18.7, 30.0	1445	flat 39 %, brake 39 %, override 28 %	18
+long_him-3	a stand	1	1	20.8, 20.8, 20.8	1811	flat 82 %, brake 0 %, override 82 %	15
+long_coach-2	0.257	1.206	flat 4 %, brake 67 %, override 11 %	0-8: 2971, +0.01, -0.57, 67 % | 8-16: 1658, +0.18, -0.69, 81 % | 16-24: 1250, +0.07, -0.68, 81 % | 24-35: 1386, +0.03, -0.88, 91 % | 35-45: 539, -0.12, -0.75, 88 %	brake begun 13 times, by 1 of the recording's 17 within 0.6 s, -0.59 s after it in the middle
+long_coach-2	its moments	96	10	30.0, 30.0, 30.0	2141	flat 8 %, brake 33 %, override 25 %	5
+long_coach-2	a stand	1	1	5.6, 5.6, 5.6	167	flat 0 %, brake 0 %, override 9 %	0
+long_copy-1	0.123	0.113	flat 62 %, brake 15 %, override 10 %	0-8: 2971, +0.02, +1.00, 18 % | 8-16: 1658, +0.26, +1.00, 11 % | 16-24: 1250, +0.42, +1.00, 5 % | 24-35: 1386, +0.54, +1.00, 2 % | 35-45: 539, +0.57, +1.00, 0 %	brake begun 16 times, by 15 of the recording's 17 within 0.6 s, +0.02 s after it in the middle
+long_copy-1	its moments	96	94	3.5, 5.4, 10.3	516	flat 49 %, brake 16 %, override 4 %	33
+long_copy-1	a stand	1	1	11.6, 11.6, 11.6	728	flat 28 %, brake 1 %, override 0 %	12
+long_copy-2	0.177	0.151	flat 49 %, brake 18 %, override 5 %	0-8: 2971, +0.05, +0.97, 20 % | 8-16: 1658, +0.41, +1.00, 12 % | 16-24: 1250, +0.56, +0.95, 8 % | 24-35: 1386, +0.61, +0.91, 3 % | 35-45: 539, +0.65, +0.98, 2 %	brake begun 19 times, by 17 of the recording's 17 within 0.6 s, +0.02 s after it in the middle
+long_copy-2	its moments	96	59	7.5, 16.9, 30.0	1264	flat 38 %, brake 23 %, override 2 %	33
+long_copy-2	a stand	1	1	29.4, 29.4, 29.4	2158	flat 25 %, brake 1 %, override 0 %	28
+long_copy-4	0.192	0.165	flat 60 %, brake 19 %, override 6 %	0-8: 2971, +0.01, +1.00, 21 % | 8-16: 1658, +0.38, +0.97, 12 % | 16-24: 1250, +0.51, +0.95, 7 % | 24-35: 1386, +0.61, +0.92, 1 % | 35-45: 539, +0.70, +0.98, 3 %	brake begun 20 times, by 17 of the recording's 17 within 0.6 s, +0.02 s after it in the middle
+long_copy-4	its moments	96	41	19.6, 30.0, 30.0	2323	flat 66 %, brake 18 %, override 3 %	33
+long_copy-4	a stand	1	1	28.6, 28.6, 28.6	2166	flat 93 %, brake 2 %, override 0 %	40
+long_copy-end	0.180	0.175	flat 59 %, brake 20 %, override 3 %	0-8: 2971, +0.06, +1.00, 21 % | 8-16: 1658, +0.37, +0.98, 13 % | 16-24: 1250, +0.51, +0.95, 10 % | 24-35: 1386, +0.64, +0.90, 3 % | 35-45: 539, +0.73, +1.00, 3 %	brake begun 20 times, by 17 of the recording's 17 within 0.6 s, +0.04 s after it in the middle
+long_copy-end	its moments	96	38	19.8, 30.0, 30.0	2263	flat 69 %, brake 20 %, override 3 %	29
+long_copy-end	a stand	1	1	27.7, 27.7, 27.7	2171	flat 93 %, brake 2 %, override 0 %	33
