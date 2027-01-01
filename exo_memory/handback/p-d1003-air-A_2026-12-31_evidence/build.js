@@ -1,0 +1,5 @@
+// build.js <cargo args..>: builds only while no game stands open, one thread, low priority; ends its own cargo when a game opens and goes on when it has closed
+const {spawn,execSync}=require('child_process'),os=require('os');const game=()=>/acs\.exe/i.test(execSync('tasklist /FI "IMAGENAME eq acs.exe" /NH',{encoding:'utf8',windowsHide:true}));
+const args=process.argv.slice(2),wait=ms=>new Promise(r=>setTimeout(r,ms));(async()=>{for(;;){while(game())await wait(2000);const t=Date.now(),c=spawn(process.env.USERPROFILE+'/.cargo/bin/cargo.exe',args,{stdio:'inherit',windowsHide:true,env:{...process.env,CARGO_BUILD_JOBS:'2',CARGO_TARGET_DIR:'Z:/consonance/a-d1003/target'}});try{os.setPriority(c.pid,os.constants.priority.PRIORITY_LOW)}catch{}
+let done=null;c.on('exit',x=>done=x??1);let stopped=false;while(done===null){await wait(700);if(done===null&&game()){try{execSync('taskkill /PID '+c.pid+' /T /F',{windowsHide:true})}catch{}stopped=true;while(done===null)await wait(100)}}
+if(!stopped){console.log('built in',((Date.now()-t)/1000).toFixed(0),'s, exit',done);process.exit(done)}console.log('stopped: the game opened')}})();

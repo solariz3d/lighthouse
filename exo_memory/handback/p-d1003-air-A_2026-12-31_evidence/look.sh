@@ -1,0 +1,7 @@
+#!/bin/bash
+# look.sh <exe>: the crest by the version, and three recorded drives flown with what their drivers asked for
+cd Z:/consonance/a-d1003; D=Z:/consonance/e-d1002/drives; P=C:/consonance-scratch/c-l420/driver/brain/page/page.txt; X=exe/$1; V=Z:/consonance/c-d1002/versions2
+{ $X/sides.exe roads.txt $P $V/S_hard-1 2 $D/e_d902_hardeag.tsv 760 800 820 850 890 > out/c1_$1.txt 2>&1; $X/sides.exe roads.txt $P $V/S_hard-1 2 $D/e_d902_hardeagb.tsv 760 800 820 > out/c2_$1.txt 2>&1; } &
+{ $X/sides.exe roads.txt $P $V/S_hard-2 2 $D/e_d902_hard2eag.tsv 760 800 820 > out/c3_$1.txt 2>&1; for d in hardeag hardeagb hard2eag; do echo "== $d"; $X/hop.exe roads.txt 2 $D/e_d902_$d.tsv 800 3; done > out/hops_$1.txt 2>&1; } & wait
+for i in 1 2 3; do echo "drive $i: $(grep LOST out/c${i}_$1.txt | sed 's/.*5 s: //' | paste -sd'|')"; done
+awk -F'|' '/^==/{if(n)print n,"game tops",g1,g2,"land",gl,"| practice tops",p1,p2,"land",pl,"| km/h after 0.9 s:",kg,kp," after 2.1 s:",kg2,kp2; n=$2=$0;g1=g2=p1=p2=0;gl=pl=0;next}{split($2,a," ");split($3,b," ");if(!gl){if(a[3]>g1)g1=a[3];if(g1>2&&a[3]<.7)gl=a[1]}else if(a[1]<990&&a[3]>g2)g2=a[3]; if(!pl){if(b[3]>p1)p1=b[3];if(p1>1&&b[3]<=0)pl=b[1]}else if(b[1]<1000&&b[3]>p2)p2=b[3]; if($1+0==0.9){kg=a[2];kp=b[2]} if($1+0==2.1){kg2=a[2];kp2=b[2]}}END{print n,"game tops",g1,g2,"land",gl,"| practice tops",p1,p2,"land",pl,"| km/h after 0.9 s:",kg,kp," after 2.1 s:",kg2,kp2}' out/hops_$1.txt

@@ -1,0 +1,134 @@
+diff --git a/driver/brain/place/ends.js b/driver/brain/place/ends.js
+new file mode 100644
+index 0000000..70b4be6
+--- /dev/null
++++ b/driver/brain/place/ends.js
+@@ -0,0 +1,23 @@
++// ends.js: where a track's road truly ends, beside a road whose edges width.js has drawn in. The car's middle is kept inside the drawn-in ones; its wheels run out of road only at the true ones.
++//   node ends.js <road folder with the true edges> <road folder practice reads> <track id>
++// Writes t180_one_<id>_ends.txt into the second folder: a row for each place, right and left end in metres from the line. Without that file a car hangs over no end.
++// Both roads must lie on one line, place by place. Made from somebody's track: never committed.
++'use strict';
++const fs = require('fs'), path = require('path'), NEAR = 0.05;   // m two places of one line may lie apart
++
++/** the head and the places of a road's text */
++function read(text, name) {
++  const l = text.split(/\r?\n/), o = {}, rows = []; if (l[0].trim() !== 'road 1') throw new Error(`${name} is no road`);
++  for (const x of l.slice(1)) { const m = /^([A-Za-z]\w*)=(.*)$/.exec(x); if (m) o[m[1]] = m[2]; else if (x) rows.push(x.split(',').map(Number)); }
++  if (rows.length !== +o.places || rows.some((r) => r.length !== 15 || !r.every(Number.isFinite))) throw new Error(`${name} is cut short`); return { every: +o.every, n: +o.n, rows };
++}
++function ends(truth, road) {
++  if (truth.n !== road.n || truth.every !== road.every || truth.rows.length !== road.rows.length) throw new Error('the two roads are not of one making');
++  truth.rows.forEach((a, k) => { const b = road.rows[k]; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > NEAR) throw new Error(`the two roads lie apart at row ${k * road.every}`); });
++  return `ends 1\nevery=${road.every}\nplaces=${road.rows.length}\n` + truth.rows.map((r) => `${r[12]},${r[13]}`).join('\n') + '\n';
++}
++module.exports = { read, ends };
++if (require.main === module) {
++  const [from, to, id] = process.argv.slice(2); if (!id) { console.error('usage: node ends.js <road folder with the true edges> <road folder practice reads> <track id>'); process.exit(2); }
++  const f = (d) => read(fs.readFileSync(path.join(d, `t180_one_${id}_road.txt`), 'utf8'), d), out = path.join(to, `t180_one_${id}_ends.txt`); fs.writeFileSync(out, ends(f(from), f(to))); console.log(out);
++}
+diff --git a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+index 62ea0d1..91e7e93 100644
+--- a/driver/brain/place/src/lib.rs
++++ b/driver/brain/place/src/lib.rs
+@@ -40,6 +40,8 @@ const FLOOR: f32 = 0.25;
+ const SOFT: f32 = 9.0;
+ /// and the springs keep this share of what it comes down with: they were measured on small movements, and after a flight stops and floor take the rest
+ const KEPT: f32 = 0.7;
++/// m past the road's true end at which a side of the car carries nothing; the drives in the game had 0.44 of the load on that side at 0.1 m, 0.28 at 0.35, 0.18 past 0.5
++const BARE: f32 = 0.7;
+ /// m over the road from which nobody comes back
+ const GONE: f32 = 6.0;
+ 
+@@ -150,7 +152,9 @@ impl Car {
+             let (b, o) = (file.hold(self.nose, on, v, &[1.0, 0.0, 0.0, 0.0]), file.hold(self.nose, on, v, &[0.0, 1.0, 0.0, 0.0]));
+             h.across += brake * tyres::speaks(self.weight) * (1.0 - b.sure.clamp(0.0, 1.0)) * (t.beside_brake(self.weight, o.across, b.along.min(0.0), tr.friction) - b.across); }
+         let wheels = match (body, &self.body) { (Some(b), Some(y)) => { let (sn, cn) = self.nose.sin_cos(); let rest = b.at_rest(y.weight(), cn * self.onward + sn * self.across, cn * self.across - sn * self.onward, b.thrust(self.turbine, self.burner, self.nose), y.high(b, v)); body::grip(b, file, &y.load, &rest, self.nose, v, &[brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]) } _ => body::Grip { across: 1.0, ..Default::default() } };
+-        let out = self.works * s;      // + swings the nose out
++        // a side past the road's end hangs: what is left of the wheels holds and steers
++        let stands = if self.high > 0.0 { 1.0 } else { 1.0 - 0.5 * (road.hangs(self.row, self.d).0 / BARE).min(1.0) }; if stands < 1.0 { h.across *= stands; }
++        let out = self.works * s * stands;      // + swings the nose out
+         let want = (if out >= h.keep { h.out * (out - h.keep) / (1.0 - h.keep).max(1e-6) } else { h.home * (h.keep - out) / (1.0 + h.keep).max(1e-6) }).clamp(h.home.min(h.out), h.home.max(h.out)).clamp(-file.swing, file.swing) * s * self.secret.stick;
+         let lag = if self.weight < file.under { file.light * file.under / self.weight.max(1e-3) } else { file.lag };
+         if file.axles.is_none() { self.rate += (want - self.rate) * (DT / lag).min(1.0) + wheels.turns * DT; } self.shove -= self.shove / 0.1 * DT;
+@@ -178,7 +182,7 @@ impl Car {
+     fn lost(&mut self, w: &World) -> Ended {
+         let r = &w.tracks[self.track].road; if !(self.stick.is_finite() && self.foot.is_finite() && self.v.is_finite() && self.d.is_finite() && self.nose.is_finite() && self.way.is_finite()) { return Ended::NoNumber; }
+         if self.v > 15.0 { self.driven = true; } self.stood = if self.driven && self.v < 3.0 { self.stood + DT } else { 0.0 };
+-        let (a, b) = r.room(self.row); if !self.flown && (self.d > b + r.half || self.d < a - r.half || self.high > GONE) { Ended::OverTheEdge } else if self.nose.cos() < 0.0 { Ended::TurnedRound } else if self.way.cos() < 0.0 { Ended::WrongWay } else if self.stood > 3.0 { Ended::Stands } else { Ended::No }
++        let (a, b) = r.room(self.row); if !self.flown && (self.d > b + r.half || self.d < a - r.half || self.high > GONE || self.high <= 0.0 && r.hangs(self.row, self.d).1) { Ended::OverTheEdge } else if self.nose.cos() < 0.0 { Ended::TurnedRound } else if self.way.cos() < 0.0 { Ended::WrongWay } else if self.stood > 3.0 { Ended::Stands } else { Ended::No }
+     }
+     /// the small step with all that hangs on it
+     fn go(&mut self, w: &World, p: &[f32; 5], widths: &Widths, springs: bool, body: Option<&BodyFigures>, hand: f32) {
+diff --git a/driver/brain/place/src/road.rs b/driver/brain/place/src/road.rs
+index acf4e2d..bfe1a61 100644
+--- a/driver/brain/place/src/road.rs
++++ b/driver/brain/place/src/road.rs
+@@ -29,7 +29,8 @@ struct Spot { p: [f32; 3], t: [f32; 3], u: [f32; 3], l: [f32; 3], right: f32, le
+ /// turn: rad/s, how far either way it sets the nose turning; aside: rad it bends the way by, + to the left.
+ #[derive(Clone, Copy, Debug, Default, PartialEq)] pub struct Blow { pub from: f32, pub to: f32, pub right: f32, pub left: f32, pub every: f32, pub lost: f32, pub turn: f32, pub aside: f32 }
+ 
+-pub struct Road { pub blows: Vec<Blow>, pub id: String, pub n: i32, pub every: i32, pub half: f32, pub lips: Vec<(i32, i32)>, m: usize, nd: usize, spots: Vec<Spot>, cells: Vec<f32> }
++pub struct Road { pub blows: Vec<Blow>, /// (right, left) of each place: where the road truly ends, for the wheels; empty: not known (../ends.js)
++    pub ends: Vec<(f32, f32)>, pub id: String, pub n: i32, pub every: i32, pub half: f32, pub lips: Vec<(i32, i32)>, m: usize, nd: usize, spots: Vec<Spot>, cells: Vec<f32> }
+ 
+ /// the head of a text file of the driver's: key=value lines, and the rows of numbers after them
+ pub(crate) fn parse(text: &str, name: &str) -> Result<(HashMap<String, String>, Vec<String>), String> {
+@@ -45,6 +46,9 @@ pub(crate) fn num(o: &HashMap<String, String>, k: &str) -> Result<f64, String> {
+ }
+ pub(crate) fn numbers(l: &str) -> Result<Vec<f32>, String> { l.split(',').map(|x| x.trim().parse::<f32>().ok().filter(|v| v.is_finite()).ok_or(format!("no number: {}", &x[..x.len().min(20)]))).collect() }
+ 
++/// m a side must hang to stand before a face, and m a kerb must jump out to have one
++const FACE: (f32, f32) = (0.2, 0.5);
++
+ impl Road {
+     pub fn read(head: &str, cells: &[u8]) -> Result<Road, String> {
+         const NAMES: [&str; COLS] = ["bend", "press", "side", "down", "along", "go", "wide", "high", "twist", "bowl"];
+@@ -57,19 +61,30 @@ impl Road {
+         let mut spots = Vec::with_capacity(m);
+         for r in &rows { let v = numbers(r)?; if v.len() != 15 { return Err("a place of a road cut short".into()); } let a = |i: usize| [v[i], v[i + 1], v[i + 2]]; spots.push(Spot { p: a(0), t: a(3), u: a(6), l: a(9), right: v[12], left: v[13], kind: v[14] as u8 }); }
+         let mut lips = vec![]; for x in o.get("lips").map(String::as_str).unwrap_or("").split_whitespace() { let (a, b) = x.split_once(':').ok_or("a lip without its landing")?; lips.push((a.parse().map_err(|_| "a lip is no number")?, b.parse().map_err(|_| "a landing is no number")?)); }
+-        let r = Road { blows: vec![], id: o.get("id").cloned().unwrap_or_default(), n: num(&o, "n")? as i32, every: num(&o, "every")? as i32, half: num(&o, "half")? as f32, lips, m, nd, spots, cells: c };
++        let r = Road { blows: vec![], ends: vec![], id: o.get("id").cloned().unwrap_or_default(), n: num(&o, "n")? as i32, every: num(&o, "every")? as i32, half: num(&o, "half")? as f32, lips, m, nd, spots, cells: c };
+         if r.every < 1 || r.n < r.every || (m as i32 - 1) * r.every >= r.n { return Err("a road whose places do not fit its length".into()); } Ok(r)
+     }
+     /// the text ../blows.js writes
+     pub fn read_blows(text: &str) -> Result<Vec<Blow>, String> {
+         let (_, rows) = parse(text, "blows 1")?; rows.iter().map(|r| { let v = numbers(r)?; if v.len() != 8 || !(v[0] < v[1] && v[2] < v[3] && v[4] > 0.0 && v[5] >= 0.0) { return Err(format!("a stretch of blows that is none: {r}")); } Ok(Blow { from: v[0], to: v[1], right: v[2], left: v[3], every: v[4], lost: v[5], turn: v[6], aside: v[7] }) }).collect()
+     }
++    /// the text ../ends.js writes, for this road
++    pub fn read_ends(&self, text: &str) -> Result<Vec<(f32, f32)>, String> {
++        let (o, rows) = parse(text, "ends 1")?; if num(&o, "every")? as i32 != self.every || rows.len() != self.m { return Err("ends of another road".into()); }
++        rows.iter().map(|r| { let v = numbers(r)?; if v.len() == 2 && v[0] < v[1] { Ok((v[0], v[1])) } else { Err(format!("ends that are none: {r}")) } }).collect()
++    }
++    /// how far, m, a side of the car hangs past the road's true end, `half` from its middle; and whether a square face stands before that side: a kerb that begins again within the next place
++    #[inline] pub fn hangs(&self, r: Row, d: f32) -> (f32, bool) {
++        if self.ends.is_empty() { return (0.0, false); } let (k, j, _) = self.between(r); let (a, b) = (self.ends[k], self.ends[j]); let (right, left) = (a.0 - (d - self.half), d + self.half - a.1);
++        let (past, more) = if left > right { (left, b.1 - a.1) } else { (right, a.0 - b.0) }; (past.max(0.0), past > FACE.0 && more > FACE.1.max(past))
++    }
+     /// the stretch that strikes a car there, if any
+     #[inline] pub fn strikes(&self, r: Row, d: f32) -> Option<&Blow> { if self.blows.is_empty() { return None; } let w = r.whole.rem_euclid(self.n) as f32 + r.part; self.blows.iter().find(|b| w >= b.from && w < b.to && d > b.right && d < b.left) }
+-    /// `t180_one_<id>_road.txt` and `t180_one_<id>_road0.txt` of a folder, and `t180_one_<id>_blows.txt` where there is one: without it the road strikes nowhere
++    /// `t180_one_<id>_road.txt` and `t180_one_<id>_road0.txt` of a folder, `t180_one_<id>_blows.txt` where there is one: without it the road strikes nowhere; and `t180_one_<id>_ends.txt`: without it no wheel hangs over an end
+     pub fn load(folder: &str, id: &str) -> Result<Road, String> {
+         let f = |e: &str| { let p = format!("{folder}/t180_one_{id}_road{e}.txt"); std::fs::read(&p).map_err(|e| format!("{p}: {e}")) }; let mut r = Road::read(&String::from_utf8_lossy(&f("")?), &f("0")?)?;
+-        let p = format!("{folder}/t180_one_{id}_blows.txt"); match std::fs::read_to_string(&p) { Ok(t) => r.blows = Road::read_blows(&t).map_err(|e| format!("{p}: {e}"))?, Err(e) if e.kind() == std::io::ErrorKind::NotFound => {} Err(e) => return Err(format!("{p}: {e}")) } Ok(r)
++        let p = format!("{folder}/t180_one_{id}_blows.txt"); match std::fs::read_to_string(&p) { Ok(t) => r.blows = Road::read_blows(&t).map_err(|e| format!("{p}: {e}"))?, Err(e) if e.kind() == std::io::ErrorKind::NotFound => {} Err(e) => return Err(format!("{p}: {e}")) }
++        let p = format!("{folder}/t180_one_{id}_ends.txt"); match std::fs::read_to_string(&p) { Ok(t) => r.ends = r.read_ends(&t).map_err(|e| format!("{p}: {e}"))?, Err(e) if e.kind() == std::io::ErrorKind::NotFound => {} Err(e) => return Err(format!("{p}: {e}")) } Ok(r)
+     }
+     pub fn wrap(&self, r: Row) -> Row { Row { whole: r.whole.rem_euclid(self.n), part: r.part } }
+     /// the two places round a row and the share of the second; at a road's end there is only the one before
+diff --git a/driver/brain/place/tests/place.rs b/driver/brain/place/tests/place.rs
+index 843d382..7f1b96f 100644
+--- a/driver/brain/place/tests/place.rs
++++ b/driver/brain/place/tests/place.rs
+@@ -130,3 +130,9 @@ fn crest(blows: &str) -> World {
+     let mut h = Hand::default(); assert_eq!(after(&mut h, 0, 0.5), Has::Air); assert_eq!(after(&mut h, 4, 0.2), Has::Landing); assert_eq!(h.press(1.0, -1.0, 4, 2.0, 0.0, 9000.0, 90.0).1, 0.3); assert_eq!(after(&mut h, 0, 0.1), Has::Landing); assert_eq!(after(&mut h, 4, 0.24), Has::Landing); assert_eq!(after(&mut h, 4, 0.02), Has::Driver);
+     let mut h = Hand::default(); after(&mut h, 0, 0.5); assert_eq!(after(&mut h, 2, 2.9), Has::Landing); assert_eq!(after(&mut h, 2, 0.2), Has::Driver);
+ }
++#[test] fn a_side_past_the_roads_end_holds_less_and_a_kerb_that_begins_again_stops_it() {
++    let go = |ends: &dyn Fn(usize) -> f32| { let w0 = crest(""); let r0 = w0.road(0); let (n, every) = (r0.n as usize, r0.every as usize); let mut w = World::new(Figures::read(&text(format!("{DIR}/figures.txt"))).unwrap()); let mut r = Road::load(DIR, "made_up").unwrap();
++        let t = format!("ends 1\nevery={every}\n{}", (0..n / every).map(|k| format!("-20,{}\n", ends(k * every))).collect::<String>()); r.ends = r.read_ends(&t).unwrap(); assert!(r.read_ends("ends 1\nevery=4\n-1,1\n").is_err()); w.add_road(r, file(DIR), 1.0);
++        let mut p = Place::new(&w, 1, 1, Widths::NONE); p.springs = false; p.put(0, &Start { speed: 40.0, d: 3.0, nose: 0.3, ..start(100.0) }); let push = { p.step(&[FLAT]); p.truth()[0].push_across }; for _ in 0..40 { p.step(&[FLAT]); } (push, p.ended()[0]) };
++    let (whole, on) = go(&|_| 20.0); let (half, still) = go(&|_| 3.0); let (_, face) = go(&|row| if row < 112 { 3.0 } else { 20.0 }); assert!(half < 0.6 * whole && half > 0.4 * whole, "{half} of {whole}"); assert_eq!((on, still, face), (Ended::No, Ended::No, Ended::OverTheEdge));
++}

@@ -1,0 +1,26 @@
+b_d902_np1g rows 2661-2678 0.14 s, 0.23 m past at most, that side bare 0 %, 393->396 km/h, the drive went on 5.7 s
+e_d902_dend rows 316-328 0.20 s, 0.97 m past at most, that side bare 33 %, 213->217 km/h, the drive went on 0.3 s
+e_d902_flat rows 360-377 0.25 s, 1.86 m past at most, that side bare 73 %, 245->205 km/h, the drive went on 0.1 s
+e_d902_hard4 rows 197-204 0.08 s, 0.24 m past at most, that side bare 0 %, 316->317 km/h, the drive went on 2.2 s
+e_d902_hard4 rows 333-344 0.15 s, 0.15 m past at most, that side bare 0 %, 244->242 km/h, the drive went on 0.2 s
+e_d902_hfoot rows 3025-3083 0.66 s, 1.29 m past at most, that side bare 63 %, 324->306 km/h, the drive went on 0.8 s
+e_d902_hfsak rows 743-788 0.53 s, 0.86 m past at most, that side bare 96 %, 289->285 km/h, the drive went on 30.5 s
+e_d902_np1centri rows 1586-1597 0.13 s, 1.90 m past at most, that side bare 92 %, 322->333 km/h, the drive went on 0.0 s
+e_d902_np1sakura rows 721-731 0.12 s, 1.40 m past at most, that side bare 55 %, 294->296 km/h, the drive went on 0.1 s
+e_d902_plain rows 304-315 0.19 s, 1.94 m past at most, that side bare 59 %, 215->218 km/h, the drive went on 0.0 s
+e_d902_wide rows 2251-2281 0.64 s, 1.98 m past at most, that side bare 13 %, 188->198 km/h, the drive went on 0.0 s
+e_d902_widecen rows 32401-32453 0.44 s, 1.92 m past at most, that side bare 16 %, 457->426 km/h, the drive went on 0.0 s
+e_d902_wideeag rows 387-390 0.04 s, 1.80 m past at most, that side bare 100 %, 310->310 km/h, the drive went on 0.0 s
+e_d902_wildcentri rows 1589-1634 0.44 s, 2.00 m past at most, that side bare 92 %, 353->381 km/h, the drive went on 0.0 s
+e_d902_wup rows 2292-2301 0.17 s, 1.29 m past at most, that side bare 80 %, 208->218 km/h, the drive went on 0.1 s
+e_d902_wup rows 2304-2305 0.02 s, 1.96 m past at most, that side bare 100 %, 220->220 km/h, the drive went on 0.0 s
+e_d902_wupcen rows 26178-26193 0.17 s, 1.96 m past at most, that side bare 93 %, 350->344 km/h, the drive went on 0.0 s
+e_d902_wupsak rows 721-733 0.13 s, 1.93 m past at most, that side bare 67 %, 313->314 km/h, the drive went on 0.0 s
+side past the true end by, m | moments | side bare % | its share of the load
+<-1 87097 0 0.55
+-1..-.5 287 4 0.58
+-.5..-.2 183 10 0.53
+-.2..0 135 5 0.51
+0...2 70 6 0.44
+.2...5 81 42 0.28
+>.5 250 72 0.18

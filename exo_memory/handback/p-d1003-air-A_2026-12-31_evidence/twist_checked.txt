@@ -1,0 +1,63 @@
+tree is d7dab83
+built in 8 s, exit 0
+built in 5 s, exit 0
+11
+ 2857 tw/base/b30_eagle.txt
+  249 tw/base/b30_laps.txt
+  562 tw/base/b30_sakura.txt
+ 3873 tw/base/b30_thunder.txt
+ 2857 tw/base/q4_eagle.txt
+  360 tw/base/q4_laps.txt
+  911 tw/base/q4_sakura.txt
+ 2503 tw/base/q4_thunder.txt
+14172 total
+Thu Dec 31 16:02:18 CCST 2026
+81c3ce76e9950f9c92c49319cedece94 *exe/air/sides.exe
+86cf91aa61e3e0b307011fe3857ed519 *exe/air/fall.exe
+f7381e255c732eca15350eb30c47a1d6 *exe/air/laps.exe
+bdcbd14b297965de2b95c4d0ca25793b *exe/tw_base/sides.exe
+3e1aba07f5bc742b72a5e15235beac6e *exe/tw_base/fall.exe
+c31a942812752bb329033feef90976b8 *exe/tw_base/laps.exe
+who	road	came round	middle s	best s	nose over 33, % of the time	override on, %	nose over 20, %	part gas, %	lost at rows
+S_hard-1	thunderhead_raceway__no_dogbowls	24/24	121.6	121.0	0.0	35	10	48	
+S_hard-1	centrifuge	23/24	304.5	303.4	0.5	29	9	48	2230
+who	road	came round	middle s	best s	nose over 33, % of the time	override on, %	nose over 20, %	part gas, %	lost at rows
+S_hard-1	thunderhead_raceway__no_dogbowls	0/24	-	-	1.4	40	16	49	3158 3159 3160 3160 3160 3160 3161 3161 3161 3162 3163 3163 3164 3164 3164 3165 3165 3165 3166 3167 3168 3168 3168 3187
+S_hard-1	centrifuge	23/24	303.9	302.6	0.5	29	10	48	2230
+
+[exited with code 0]
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+built in 5 s, exit 0
+built in 8 s, exit 0
+built in 5 s, exit 0
+11
+ 2857 tw/with/b30_eagle.txt
+  249 tw/with/b30_laps.txt
+  562 tw/with/b30_sakura.txt
+ 3873 tw/with/b30_thunder.txt
+ 2857 tw/with/q4_eagle.txt
+  360 tw/with/q4_laps.txt
+  911 tw/with/q4_sakura.txt
+ 2503 tw/with/q4_thunder.txt
+14172 total
+same: b30_eagle.txt
+same: b30_laps.txt
+same: b30_sakura.txt
+same: b30_thunder.txt
+same: q4_eagle.txt
+same: q4_laps.txt
+same: q4_sakura.txt
+same: q4_thunder.txt
+who	road	came round	middle s	best s	nose over 33, % of the time	override on, %	nose over 20, %	part gas, %	lost at rows
+S_hard-1	thunderhead_raceway__no_dogbowls	0/24	-	-	1.4	40	16	49	3155 3156 3156 3156 3156 3156 3157 3157 3157 3158 3158 3159 3159 3159 3159 3159 3160 3162 3162 3163 3165 3165 3168 3256
+Thu Dec 31 16:05:55 CCST 2026
+old sum in: 1
+test a_twisted_road_turns_a_car_only_through_tyres_that_hold_less_the_more_they_carry ... FAILED
+a hanging wheel changed what the car weighs: -1.875
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test place`
+
+[exited with code 0]

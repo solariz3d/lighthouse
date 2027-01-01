@@ -1,0 +1,4 @@
+// edges.js <id> <from> <to> <step>: left and right edge of the road as practice reads it, and as the track has it (mid2)
+const fs=require('fs');const [id,a,b,st]=process.argv.slice(2);const rd=(d)=>{const t=fs.readFileSync(d+'/t180_one_'+id+'_road.txt','utf8').split('\n');const o={};for(const l of t){const m=/^(\w+)=(.*)$/.exec(l);if(m)o[m[1]]=m[2]}return{o,R:t.filter(l=>/^-?[\d.]+,/.test(l)).map(l=>l.split(',').map(Number))}};
+const A=rd('Z:/consonance/a-d1002/ground/road'),B=rd('Z:/consonance/a-d1002/mid2');console.log('n',A.o.n,B.o.n,'every',A.o.every,B.o.every,'half',A.o.half,B.o.half);
+for(let r=+a;r<=+b;r+=+st){const p=A.R[Math.round(r/A.o.every)],q=B.R[Math.round(r/B.o.every)];console.log(r,'practice',p[13].toFixed(2),p[12].toFixed(2),'true',q[13].toFixed(2),q[12].toFixed(2),'apart m',Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]).toFixed(2))}

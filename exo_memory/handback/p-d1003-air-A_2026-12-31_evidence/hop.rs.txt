@@ -1,0 +1,9 @@
+//! hop <roads.txt> <track no.> <drive.tsv> <row> [s, 2.5]: one practice car put down in a drive at a row with what the drive's driver ASKED for; beside the game: row, km/h, m over the ride height, foot and stick as pressed
+use coach::{record, roads::Order}; use place::{Ended, Place, Start, Widths};
+fn main() { let a: Vec<String> = std::env::args().collect(); let o = Order::read(&a[1]).unwrap(); let track: usize = a[2].parse().unwrap(); let s = record::read(&a[3]).unwrap(); let row: f64 = a[4].parse().unwrap(); let secs: f32 = a.get(5).map_or(2.5, |x| x.parse().unwrap());
+    let t = std::fs::read_to_string(&a[3]).unwrap(); let mut l = t.lines(); let ih = l.next().unwrap().split('\t').position(|c| c == "h").unwrap(); let h: Vec<f32> = l.map(|l| l.split('\t').nth(ih).unwrap().parse().unwrap_or(0.0)).collect();
+    let i = (1..s.len()).find(|&k| s[k].row >= row && s[k - 1].row < row && s[k].t > 3.0).unwrap(); let z = s[i]; let mut p = Place::new(&o.world, 1, 1, Widths::NONE); p.put(0, &Start { track, row: z.row, d: z.d, speed: z.v, way: z.way, nose: z.nose }); p.swing(0, record::nose_rate(&s, i), z.p_stick);
+    println!("s | game row km/h h foot stick phase | practice row km/h high foot stick weight nose(game) d(game)");
+    for n in 0..(secs / 0.012) as usize { let q = s[(i + n).min(s.len() - 1)]; p.step(&[q.asked()]); let t = p.truth()[0]; if (n + 1) % 5 == 0 || p.ended()[0] != Ended::No { let g = s[(i + n + 1).min(s.len() - 1)]; let hh = h[(i + n + 1).min(s.len() - 1)];
+        println!("{:.2} | {:.0} {:.0} {:.2} {:+.2} {:+.2} {} | {:.0} {:.0} {:.2} {:+.2} {:+.2} {:.1} {:+.0}({:+.0}) {:+.1}({:+.1})", (n + 1) as f32 * 0.012, g.row, g.v * 3.6, hh, g.p_foot, g.p_stick, g.phase, t.row, t.speed * 3.6, t.high, t.foot, t.stick, t.weight, t.nose.to_degrees(), g.nose.to_degrees(), t.d, g.d); }
+        if p.ended()[0] != Ended::No { println!("{}", p.ended()[0].words()); break; } } }
