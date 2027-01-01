@@ -24,16 +24,15 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on; a second pass is a node with its own hand-back name, and the landing takes branch tips (L413). A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery, none until the pane has written a row.
 - **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). His builder or hub open: only a timing and an install over it wait, and on L what its memory leaves no room for.
-- Look in the folder before saying what is in his game.
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 2027-01-01 11:4x: on D
+## State, 2027-01-01 12:3x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- L421: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600. Practice's car put right; whether practice pays in the game is NOT driven.
+- L421: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600. Practised ones come round more often, no quicker; 7 of 8 falls at the Bus Stop.
 - **OPEN, HUB: D1007, the canyon walls** (`loop/map_canyon_walls_2027-01-01.md`): B `land`, C `paint`, then C `look`. No release, hub build or Assetto map before his look. Its order carries the shadow cure: `loop/result_far_shadows_2027-01-01.md`.
-- **OPEN, ASSETTO: graph_D1006** (orders say `LAP: D1002`): `real` A runs; `home2` E waits for HIS word to Echo, do not ring; `seam` green. Landing: `packet_d1006_landing_2027-01-01.md`. Then, after the canyons, practice for pace (Bus Stop his way, his lines, more turbine, two drivers).
+- **OPEN, ASSETTO: graph_D1008** (orders say `LAP: D1002`): `car` A (practice loses at the Bus Stop as the game does), `teach` E (his line, his button), then `drive` E in the game. Landing: `packet_d1008_landing_2027-01-01.md`; Echo's room change (`e-red-awake`) goes with the first landing. Then: two drivers that see each other.
 - Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause (three wrong in a night). Say "I think" until a second reading stands.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 record branches: never pushed.
