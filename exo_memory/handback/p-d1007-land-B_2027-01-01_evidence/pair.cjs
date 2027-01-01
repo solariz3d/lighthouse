@@ -1,0 +1,11 @@
+// pair.cjs <before> <after> <out.png> <wall,wall,...|@part/of> : each wall from the judges' own eye, before over after. A land is a .f32 sheet or a pressed .bin
+const fs = require('fs'), zlib = require('zlib'), W = 620, H = 349, T = 'C:/consonance-scratch/b-d988/', PIC = require('C:/Users/nname/Desktop/lighthouse/consonance/benches/world/land-from-above/picture.js');
+const [A, B, out, list] = process.argv.slice(2);
+const open = (f) => { const b = fs.readFileSync(f); if (f.endsWith('.f32')) { const h = new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)), N = Math.sqrt(h.length); return (x, z) => { const p = Math.min(N - 1.001, Math.max(0, (x + 7680) / 5)), q = Math.min(N - 1.001, Math.max(0, (z + 7680) / 5)), i = p | 0, j = q | 0, u = p - i, v = q - j, k = j * N + i; return (h[k] * (1 - u) + h[k + 1] * u) * (1 - v) + (h[k + N] * (1 - u) + h[k + N + 1] * u) * v; }; }
+  const p = zlib.gunzipSync(b), L = require(T + 'app/home/world/outside/land.js').parseLand(p.buffer.slice(p.byteOffset, p.byteOffset + p.byteLength)); return (x, z) => L.at(Math.min(7679, Math.max(-7679, x)), Math.min(7679, Math.max(-7679, z))); };
+const eyes = {}; for (let b = 1; b < 9; b++) Object.assign(eyes, JSON.parse(fs.readFileSync(`Z:/consonance/lib-tour-0101/hub_${b}.json`)));
+const walls = list.split(','), lands = [open(A), open(B)], COLS = 3, rows = Math.ceil(walls.length / COLS), px = new Uint8Array(COLS * W * rows * 2 * H * 3), FULL = COLS * W;
+walls.forEach((w, n) => { const [a, b] = eyes[w.includes('-') ? w : `${w}-mid`].split(' to ').map((s) => s.split(',').map(Number)); 
+  lands.forEach((at, k) => { const gy = at(a[0], a[1]) + a[2], ty = lands[0](b[0], b[1]) + b[2]; const cx = (a[0] + b[0]) / 2, cz = (a[1] + b[1]) / 2, R = 900, c = (v) => Math.max(-7680, Math.min(7680, v)), g = PIC.light(PIC.grid(at, [c(cx - R), c(cx + R), c(cz - R), c(cz + R)], 5)), F = PIC.light(PIC.grid(at, [-7680, 7680, -7680, 7680], 40)); F.skip = (x, z) => Math.abs(x - cx) < R - 80 && Math.abs(z - cz) < R - 80;
+    const p = PIC.shoot({ grids: [g, F], eye: [a[0], gy, a[1]], at: [b[0], ty, b[1]], lens: 24, W, H, labels: [] }), ox = (n % COLS) * W, oy = (Math.floor(n / COLS) * 2 + k) * H; for (let j = 0; j < H; j++) px.set(p.px.subarray(j * W * 3, (j + 1) * W * 3 - 9), ((oy + j) * FULL + ox) * 3); }); });
+PIC.save(out, { W: FULL, H: rows * 2 * H, px });

@@ -1,0 +1,3 @@
+looked at: drift track 20664, race circuit 24213, road 359359, road on the land 53767, flat 5792, yard 158680, bridge foot 435, place 262272, pylon 315, water 1015
+place, hidden: the ground came up 154.8 m at 2290, -790 (7227 of 18125 points)
+1 to look at

@@ -1,0 +1,60 @@
+scored 8 or more        53 walls; a drop over 350 m in one: before 42 after 20 | mean longest drop 420 -> 315
+scored 4 to 7          141 walls; a drop over 350 m in one: before 30 after 22 | mean longest drop 268 -> 268
+scored 3 or less        84 walls; a drop over 350 m in one: before 6 after 10 | mean longest drop 231 -> 246
+w254 score 10 549 -> 547 | high road 345 m off: the north rim
+w104 score 8 544 -> 542 | high road 315 m off: the west rim
+w123 score 6 535 -> 541 | high road 274 m off: the west rim
+w232 score 9 553 -> 486 | high road 631 m off: the north rim
+w168 score 8 445 -> 472 | high road 106 m off: the rim loop, north
+w146 score 8 437 -> 437 | high road 550 m off: the east rim
+w245 score 7 436 -> 436 | high road 1733 m off: the rim loop, north
+w270 score 9 444 -> 431 | high road 90 m off: the rim loop, north
+w034 score 8 434 -> 421 | high road 91 m off: the rim loop, south
+w024 score 3 418 -> 418 | high road 166 m off: the rim loop, south
+w251 score 7 437 -> 418 | high road 185 m off: the rim loop, north
+w029 score undefined 312 -> 418 | high road 415 m off: the rim loop, south
+w298 score 8 428 -> 415 | high road 517 m off: the rim loop, north
+w289 score 10 436 -> 412 | high road 105 m off: the rim loop, north
+w274 score 7 422 -> 412 | high road 104 m off: the north rim
+w042 score 8 411 -> 409 | high road 1432 m off: the rim loop, south
+w215 score 5 399 -> 405 | high road 1046 m off: the east climb
+w171 score 8 470 -> 402 | high road 491 m off: the east rim
+w214 score 8 409 -> 402 | high road 868 m off: the east climb
+w291 score 7 439 -> 401 | high road 178 m off: the rim loop, north
+w170 score 7 470 -> 398 | high road 538 m off: the east rim
+w175 score 6 393 -> 397 | high road 354 m off: the mountain road
+w036 score 4 396 -> 396 | high road 8 m off: the rim loop, south past the gap
+w194 score 4 367 -> 395 | high road 1073 m off: the east climb
+w221 score 2 393 -> 393 | high road 2411 m off: the rim loop, north
+w212 score 5 392 -> 392 | high road 40 m off: up to the corner
+w159 score 7 415 -> 391 | high road 2796 m off: the mountain road
+w190 score 7 550 -> 389 | high road 633 m off: the east rim
+w204 score 3 399 -> 388 | high road 328 m off: the rim loop, north
+w025 score 3 309 -> 387 | high road 122 m off: the rim loop, south
+w184 score 6 403 -> 387 | high road 521 m off: the west climb
+w302 score 8 461 -> 386 | high road 170 m off: the rim loop, north
+w290 score 10 470 -> 383 | high road 140 m off: the rim loop, north
+w273 score 8 314 -> 380 | high road 49 m off: the north rim
+w206 score 9 438 -> 379 | high road 154 m off: the rim loop, north
+w080 score 9 432 -> 377 | high road 762 m off: the rim loop, south
+w045 score 7 390 -> 377 | high road 1374 m off: the rim loop, south
+w180 score 3 255 -> 376 | high road 2353 m off: the west climb
+w061 score 3 224 -> 376 | high road 204 m off: the rim loop, south past the gap
+w011 score 6 364 -> 376 | high road 152 m off: the rim loop, south
+w032 score 9 557 -> 370 | high road 373 m off: the rim loop, south
+w182 score 7 265 -> 370 | high road 1555 m off: the west climb
+w231 score 7 548 -> 369 | high road 813 m off: the north rim
+w004 score undefined 438 -> 366 | high road 214 m off: the rim loop, south to the gap
+w264 score 7 298 -> 365 | high road 497 m off: the rim loop, north
+w017 score 10 463 -> 364 | high road 280 m off: the loop at the edge
+w116 score 9 363 -> 364 | high road 2234 m off: the west rim
+w013 score undefined 439 -> 363 | high road 260 m off: the rim loop, south
+w165 score 3 267 -> 361 | high road 529 m off: the west climb
+w135 score 3 358 -> 361 | high road 2128 m off: the mountain road
+w051 score undefined 397 -> 360 | high road 751 m off: the rim loop, south
+w117 score 5 358 -> 356 | high road 2204 m off: the west rim
+w211 score 6 356 -> 356 | high road 124 m off: the east rim
+w253 score 5 277 -> 355 | high road 116 m off: the rim loop, north
+w303 score undefined 431 -> 354 | high road 173 m off: the rim loop, north
+w169 score 2 259 -> 352 | high road 300 m off: the west rim
+w250 score 3 390 -> 350 | high road 101 m off: the rim loop, north
