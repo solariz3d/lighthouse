@@ -1,0 +1,30 @@
+
+ribbed5 (5): last 5.3, ribs by both 3, by either 4, faults 0 | now 3.3, ribs by both 1, by either 1, faults 0 | before 6.7, ribs by both 0, by either 1, faults 0
+  w080  last 7,7=7.0 ribs 2 | now 4,3=3.5 ribs 0 | before 7,8=7.5 ribs 0
+  w032  last 6,6=6.0 ribs 2 | now 5,4=4.5 ribs 2 | before 7,8=7.5 ribs 0
+  w047  last 5,6=5.5 ribs 2 | now 2,2=2.0 ribs 0 | before 4,6=5.0 ribs 1
+  w124  last 4,3=3.5 ribs 0 | now 3,3=3.0 ribs 0 | before 7,8=7.5 ribs 0
+  w017  last 5,4=4.5 ribs 1 | now 3,4=3.5 ribs 0 | before 6,6=6.0 ribs 0
+
+worst9 (9): last 5.0, ribs by both 1, by either 2, faults 0 | now 4.1, ribs by both 0, by either 0, faults 1 | before 7.6, ribs by both 0, by either 0, faults 1
+  w017  last 5,4=4.5 ribs 1 | now 3,4=3.5 ribs 0 | before 6,6=6.0 ribs 0
+  w012  last 7,7=7.0 ribs 0 | now 6,8=7.0 ribs 0 | before 9,9=9.0 ribs 0
+  w305  last 4,4=4.0 ribs 0 | now 3,3=3.0 ribs 0 | before 8,9=8.5 ribs 0
+  w060  last 5,5=5.0 ribs 2 | now 3,2=2.5 ribs 0 | before 7,8=7.5 ribs 0
+  w289  last 6,6=6.0 ribs 0 | now 6,5=5.5 ribs 0 | before 8,8=8.0 ribs 0
+  w254  last 7,6=6.5 ribs 0 | now 6,6=6.0 ribs 0 | before 8,3=5.5 ribs 0
+  w124  last 4,3=3.5 ribs 0 | now 3,3=3.0 ribs 0 | before 7,8=7.5 ribs 0
+  w290  last 5,4=4.5 ribs 0 | now 5,3=4.0 ribs 0 | before 8,9=8.5 ribs 0
+  w106  last 5,3=4.0 ribs 0 | now 2,3=2.5 ribs 0 | before 8,8=8.0 ribs 0
+
+good8 (8): last 3.4, ribs by both 0, by either 0, faults 1 | now 2.4, ribs by both 0, by either 0, faults 0 | before 2.9, ribs by both 2, by either 3, faults 0
+  w157  last 3,2=2.5 ribs 0 | now 3,2=2.5 ribs 0 | before 3,2=2.5 ribs 0
+  w198  last 3,3=3.0 ribs 0 | now 2,2=2.0 ribs 0 | before 4,3=3.5 ribs 2
+  w283  last 3,8=5.5 ribs 0 | now 1,2=1.5 ribs 0 | before 4,3=3.5 ribs 2
+  w280  last 2,2=2.0 ribs 0 | now 2,1=1.5 ribs 0 | before 2,2=2.0 ribs 0
+  w150  last 2,3=2.5 ribs 0 | now 2,2=2.0 ribs 0 | before 2,3=2.5 ribs 0
+  w046  last 4,4=4.0 ribs 0 | now 4,3=3.5 ribs 0 | before 4,4=4.0 ribs 0
+  w089  last 4,5=4.5 ribs 0 | now 3,3=3.0 ribs 0 | before 3,2=2.5 ribs 0
+  w149  last 4,3=3.5 ribs 0 | now 3,3=3.0 ribs 0 | before 3,3=3.0 ribs 1
+
+the same picture twice: r1 0.0 apart, ribs changed 0 of 10; r2 0.1 apart, ribs changed 0 of 10 | readers apart 0.8

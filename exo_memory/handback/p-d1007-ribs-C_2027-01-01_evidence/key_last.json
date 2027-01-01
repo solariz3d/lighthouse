@@ -1,0 +1,846 @@
+{
+ "r1": {
+  "p01": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p02": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p03": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p04": {
+   "wall": "w280",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p05": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p06": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "before",
+   "again": 0
+  },
+  "p07": {
+   "wall": "w089",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p08": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p09": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "now",
+   "again": 1
+  },
+  "p10": {
+   "wall": "w280",
+   "set": "good",
+   "side": "last",
+   "again": 1
+  },
+  "p11": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p12": {
+   "wall": "w089",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p13": {
+   "wall": "w157",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p14": {
+   "wall": "w089",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p15": {
+   "wall": "w149",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p16": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "last",
+   "again": 0
+  },
+  "p17": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "before",
+   "again": 0
+  },
+  "p18": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p19": {
+   "wall": "w280",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p20": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "now",
+   "again": 0
+  },
+  "p21": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p22": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p23": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p24": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p25": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p26": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p27": {
+   "wall": "w283",
+   "set": "good",
+   "side": "last",
+   "again": 1
+  },
+  "p28": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p29": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "last",
+   "again": 0
+  },
+  "p30": {
+   "wall": "w149",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p31": {
+   "wall": "w283",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p32": {
+   "wall": "w046",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p33": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p34": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "now",
+   "again": 0
+  },
+  "p35": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p36": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "now",
+   "again": 0
+  },
+  "p37": {
+   "wall": "w283",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p38": {
+   "wall": "w157",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p39": {
+   "wall": "w280",
+   "set": "good",
+   "side": "before",
+   "again": 1
+  },
+  "p40": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "before",
+   "again": 0
+  },
+  "p41": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p42": {
+   "wall": "w149",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p43": {
+   "wall": "w046",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p44": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p45": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p46": {
+   "wall": "w046",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p47": {
+   "wall": "w283",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p48": {
+   "wall": "w150",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p49": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "now",
+   "again": 1
+  },
+  "p50": {
+   "wall": "w150",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p51": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p52": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p53": {
+   "wall": "w198",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p54": {
+   "wall": "w280",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p55": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "last",
+   "again": 1
+  },
+  "p56": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p57": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "last",
+   "again": 0
+  },
+  "p58": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p59": {
+   "wall": "w150",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p60": {
+   "wall": "w198",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p61": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p62": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p63": {
+   "wall": "w198",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p64": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p65": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p66": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p67": {
+   "wall": "w157",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p68": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p69": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p70": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  }
+ },
+ "r2": {
+  "p01": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p02": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p03": {
+   "wall": "w046",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p04": {
+   "wall": "w089",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p05": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p06": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "before",
+   "again": 0
+  },
+  "p07": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "now",
+   "again": 1
+  },
+  "p08": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p09": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p10": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p11": {
+   "wall": "w089",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p12": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p13": {
+   "wall": "w046",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p14": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p15": {
+   "wall": "w157",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p16": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p17": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p18": {
+   "wall": "w150",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p19": {
+   "wall": "w157",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p20": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p21": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p22": {
+   "wall": "w198",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p23": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "last",
+   "again": 0
+  },
+  "p24": {
+   "wall": "w198",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p25": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p26": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p27": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "last",
+   "again": 1
+  },
+  "p28": {
+   "wall": "w149",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p29": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p30": {
+   "wall": "w149",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p31": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "now",
+   "again": 0
+  },
+  "p32": {
+   "wall": "w149",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p33": {
+   "wall": "w283",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p34": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "before",
+   "again": 0
+  },
+  "p35": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p36": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "last",
+   "again": 0
+  },
+  "p37": {
+   "wall": "w290",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p38": {
+   "wall": "w157",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p39": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p40": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p41": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "before",
+   "again": 0
+  },
+  "p42": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p43": {
+   "wall": "w150",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p44": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "now",
+   "again": 0
+  },
+  "p45": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p46": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "last",
+   "again": 0
+  },
+  "p47": {
+   "wall": "w280",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p48": {
+   "wall": "w046",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p49": {
+   "wall": "w289",
+   "set": "worst",
+   "side": "last",
+   "again": 0
+  },
+  "p50": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "now",
+   "again": 1
+  },
+  "p51": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "before",
+   "again": 1
+  },
+  "p52": {
+   "wall": "w280",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p53": {
+   "wall": "w283",
+   "set": "good",
+   "side": "last",
+   "again": 1
+  },
+  "p54": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p55": {
+   "wall": "w280",
+   "set": "good",
+   "side": "before",
+   "again": 1
+  },
+  "p56": {
+   "wall": "w198",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p57": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p58": {
+   "wall": "w089",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p59": {
+   "wall": "w280",
+   "set": "good",
+   "side": "last",
+   "again": 1
+  },
+  "p60": {
+   "wall": "w150",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p61": {
+   "wall": "w254",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p62": {
+   "wall": "w283",
+   "set": "good",
+   "side": "now",
+   "again": 0
+  },
+  "p63": {
+   "wall": "w280",
+   "set": "good",
+   "side": "before",
+   "again": 0
+  },
+  "p64": {
+   "wall": "w060",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p65": {
+   "wall": "w106",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p66": {
+   "wall": "w283",
+   "set": "good",
+   "side": "last",
+   "again": 0
+  },
+  "p67": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "now",
+   "again": 0
+  },
+  "p68": {
+   "wall": "w305",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  },
+  "p69": {
+   "wall": "w012",
+   "set": "worst",
+   "side": "before",
+   "again": 0
+  },
+  "p70": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "now",
+   "again": 0
+  }
+ }
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+# page.sh <out.jpg> <wall:group of the tour ...>: each wall three times: before, last round, now
+cd Z:/consonance/c-d1007/ribs; o=$1; shift; t=$(mktemp -d); i=""; n=0; F="fontfile='C\:/Windows/Fonts/segoeui.ttf':fontsize=26:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=8:x=14:y=14"
+for w in $*; do b=$(node -e "const l=JSON.parse(require('fs').readFileSync('../look/list.json')).find(l=>l.wall==='$w');console.log(l.before)"); ffmpeg -loglevel error -y -i $b -i ../look/after/noon_$w-mid.jpg -i strip/noon_$w-mid.jpg -filter_complex "[0]scale=800:450,drawtext=text='$w before':$F[a];[1]scale=800:450,drawtext=text='last round':$F[b];[2]scale=800:450,drawtext=text='now':$F[c];[a][b][c]hstack=3" $t/$w.png & i="$i -i $t/$w.png"; n=$((n+1)); done; wait; ffmpeg -loglevel error -y $i -filter_complex vstack=$n -q:v 3 ../page/$o; rm -r $t; ls -la ../page/$o
