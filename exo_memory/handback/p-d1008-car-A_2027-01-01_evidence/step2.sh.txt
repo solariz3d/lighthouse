@@ -1,0 +1,7 @@
+# step2.sh <roll suffix> <cars> <name>..: rolls 0.36 s, falls of this morning and last night
+cd /z/consonance/a-d1008/w/fast; X=$1; export CARS=$2 LEAD=12 EACH=1 MASS=872; shift 2; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; V=C:/consonance-scratch/c-l421-out/versions; M=Z:/consonance/e-d1006/read; N=C:/consonance-scratch/e-l421-out/read; R=../real
+ver () { case $1 in as42*) echo q1_as1_42-end;; as43*|red43*) echo q1_as1_43-end;; oca*) echo o_ca1-3;; *own3*) echo p2_own-3;; *) echo n_big1-2;; esac; }
+{ for c in "$@"; do
+ for d in as42a as42b as42c as43a as43b big2a big2b red43; do echo "./wall_$X.exe many $R/roads_${c}_box.txt $PG $V/$(ver $d) $M/e_d906_$d.tsv 7 99999 2000 4150 7200 > calh/${c}_$d.txt 2>&1"; [ -n "$ROLLS" ] && echo "EVERY=0.05 GEARS=game ./roll_$X.exe noses $R/roads_${c}_box.txt thunderhead_raceway__no_dogbowls $M/e_d906_$d.tsv 0.36 > n4/${c}_$d.tsv 2>/dev/null"; done
+ for d in again big2r big2s good2 big2 big2g held2 redline2 up clock box oca13 oca13h p2own3 own3 own3g; do f=$N/e_d421_$d.tsv; [ $d = again ] && f=$N/big2r_again.tsv; echo "./wall_$X.exe many $R/roads_$c.txt $PG $V/$(ver $d) $f 7 99999 2000 4150 7200 > cal/${c}_$d.txt 2>&1"; done
+ [ -n "$ROLLS" ] && for d in clock good2 box up oca13 own3; do echo "EVERY=0.05 GEARS=game ./roll_$X.exe noses $R/roads_$c.txt thunderhead_raceway__no_dogbowls $N/e_d421_$d.tsv 0.36 > n4/${c}_$d.tsv 2>/dev/null"; done; done; } | xargs -P6 -d '\n' -I{} nice -n 15 bash -c 'while tasklist | grep -qi acs.exe; do sleep 3; done; {}'
