@@ -1,8 +1,9 @@
-# E's carry (D1004, lastdrive handed on, 2026-12-31 21:40)
-- Where it stands: the NETWORK in the game, from a stand: Thunderhead K_more-1 123.900, 124.064 (2 of 2); Eagleton M_more-3 106.130, 106.672 (2 of 2); Centrifuge L_free-3 298.014, 301.575 (2 of 3), P_cheaper-3 307.2 to 307.4 (3 of 4); Sakura, never taught, U_far-1 all but the last 47 m (3 of 3). Versions: Z:/consonance/c-d1004/versions, U_far-1 and P_cheaper-3 in c-d1003/versions.
-- The older driver's FOUR LEVELS: Thunderhead 130.668, 137.228, 144.880, 157.642 (mended feet); Centrifuge 307.934, 318.235, 362.323, 387.628 (old feet, mended not driven there). Branch e-d1004 4dceedb.
-- Open, by cause: (1) the blow at Centrifuge 1,500, most likely the floor (car at 3 to 5 cm, rear springs pressed to 0.21), throws 4 of 10 and every version once; practice has none. (2) The foot: flat 23 s of a Thunderhead lap, his 78. (3) Sakura 614 and 4,045 throw the quicker versions. (4) A nudge in mid lap has not been tried; another start place only brings the same lap back.
-- Build: Z:/consonance/e-d1003/buildn.sh name,weights,track,pit ('-' for Thunderhead; game closed). Other grid place: node e-d1004/otherplace.cjs name track layout|- place (2 or more; 1 is the parked car). Drive: e-d1003/rowl.sh <log> name:road, road 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Pit lines: Z:/consonance/e-d1001/pack/p3/laptop-car-3/built/c82s and s62s/line, Eagleton e-d1002/eagle/line.
-- Read: e-d1004/beside.cjs (two drives), knock.cjs (a blow), foot.cjs, e-d1003/rows.js, par.js. Ask practice about a fall: e-d1004/asks4.sh "drive|version folder|road|rows", road 0 Thunderhead, 1 Centrifuge, 2 Eagleton, 10 Sakura. Frames of films: sheets.sh.
-- A grid marker can stand metres over the road: set a car down at the line's height.
-- Never name the graph's file in a shell command: a hook refuses the whole command.
+# E's carry (D1005, floor handed on, 2026-12-31 22:1x)
+- THE BLOW AT CENTRIFUGE 1,500 IS THE CAR'S OWN FOLDED JUMP JACKS, not the floor (my D1004 page was wrong). script_jumpjack.lua: mount 0.8 aside, 0.77 fore/aft, 0.22 m under the car's middle; 0 to 1 cm over the road = touch; push 4,000 N per m/s the car falls, straight up in the world. Only while the car hangs (roof under level) and goes down. One jack, one 3 ms step: 1.24 % x sin2(dive) of the speed.
+- The same script file is in every network car. Nobody presses the jacks there.
+- Without the mesh: height = body.high - 0.22, shake 0.027 m, switch full from roof -0.22, none over -0.07, scale 0.55. Right at the knock (L_free drives 582 > 578 km/h); charges some 50 km/h a lap too much elsewhere on Centrifuge and Sakura.
+- A true floor hit exists: Thunderhead 2,187, 4,170, 5,385, up to 9 km/h once; its surfaces.ini has FRICTION 0.82, the other three tracks 0.05.
+- x, y, z in the raw record (runs/*/rec) are the picture's origin, 0.40 m under the middle; the drive's own h is over the line, not over the mesh. Raw record = every frame; drop frames that repeat a speed and each step is 3 ms.
+- Tools, Z:/consonance/e-d1005: mesh.cjs (a track's touchable faces), hang.cjs (the rule on a drive), box.cjs (the floor on the mesh), steps.cjs (losses a step), moments.tsv (14 starts). Older tools: D1004's carry, e-d1003 and e-d1004 folders.
+- Network's times stand as in D1004: Thunderhead 123.900, Eagleton 106.130, Centrifuge 298.014 (2 of 3), Sakura all but 47 m.
+- Before naming a cause: look what Alpha and Bravo wrote of the place, and measure one frame at a time. Never name the graph's file in a shell command.
