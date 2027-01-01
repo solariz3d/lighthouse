@@ -1,0 +1,74 @@
+# losses a physics step, by place (where.cjs); the game's own record
+== lfree3c
+  row 1474-1589, -2.3 across, room 9.7: 468 km/h, 38 ticks in 0.947 s, lost 132.8, most in a tick 1.59 %, springs 0.16 0.15 0.15 0.15
+  row 4222-4227, 9.1 across, room 2.9: 543 km/h, 2 ticks in 0.034 s, lost 3.7, most in a tick 0.38 %, springs 0.19 0.16 0.15 0.20
+  row 13532-13532, 2.4 across, room 9.6: 480 km/h, 1 ticks in 0.000 s, lost 1.9, most in a tick 0.40 %, springs 0.14 0.15 0.14 0.16
+== lfree3cg
+  row 36289-36289, 5.2 across, room 6.8: 16 km/h, 4 ticks in 0.021 s, lost 7.0, most in a tick 33.25 %, springs 0.12 0.14 0.12 0.14
+  row 1458-1553, -1.5 across, room 10.5: 463 km/h, 70 ticks in 0.877 s, lost 186.1, most in a tick 1.65 %, springs 0.15 0.15 0.14 0.15
+== lfree3ch
+  row 1474-1584, -2.2 across, room 9.8: 468 km/h, 70 ticks in 1.041 s, lost 197.4, most in a tick 2.12 %, springs 0.16 0.15 0.15 0.15
+  row 20238-20239, 13.7 across, room -1.7: 380 km/h, 5 ticks in 0.044 s, lost 142.5, most in a tick 21.35 %, springs -0.00 0.00 -0.20 -0.17 marked 0.229
+== lfree4c
+  row 1474-1588, -2.1 across, room 10.0: 474 km/h, 59 ticks in 1.003 s, lost 188.1, most in a tick 1.57 %, springs 0.16 0.15 0.15 0.15
+  row 20203-20211, -11.0 across, room 1.0: 404 km/h, 13 ticks in 0.142 s, lost 208.5, most in a tick 14.11 %, springs 0.00 0.00 -0.33 -0.33 marked 0.284
+  row 20343-20345, -6.3 across, room 5.7: 195 km/h, 11 ticks in 0.036 s, lost 38.3, most in a tick 3.26 %, springs -0.40 -0.40 -0.36 -0.31 marked 0.115
+== pchcen
+  row 1424-1486, -4.1 across, room 7.9: 436 km/h, 16 ticks in 0.534 s, lost 40.6, most in a tick 1.21 %, springs 0.16 0.14 0.18 0.15
+  row 13536-13536, 1.3 across, room 10.6: 466 km/h, 1 ticks in 0.000 s, lost 2.0, most in a tick 0.43 %, springs 0.14 0.15 0.13 0.16
+== pchcenb
+  row 1424-1466, -4.1 across, room 7.9: 438 km/h, 10 ticks in 0.350 s, lost 23.4, most in a tick 1.11 %, springs 0.15 0.14 0.17 0.14
+== pchceng
+  row 1422-1550, -4.1 across, room 7.9: 442 km/h, 33 ticks in 1.114 s, lost 87.0, most in a tick 1.42 %, springs 0.15 0.15 0.15 0.15
+  row 13541-13542, 1.4 across, room 10.6: 464 km/h, 2 ticks in 0.003 s, lost 4.0, most in a tick 0.44 %, springs 0.15 0.15 0.14 0.16
+== pchcenh
+  row 1426-1600, -4.2 across, room 7.8: 445 km/h, 65 ticks in 1.543 s, lost 206.8, most in a tick 2.43 %, springs 0.14 0.15 0.14 0.16
+== ufarcen
+  row 1430-1550, -4.0 across, room 8.0: 443 km/h, 71 ticks in 1.090 s, lost 159.8, most in a tick 1.33 %, springs 0.15 0.15 0.17 0.16
+  row 10622-10622, 1.9 across, room 10.2: 464 km/h, 1 ticks in 0.000 s, lost 1.8, most in a tick 0.39 %, springs 0.15 0.13 0.13 0.14
+== ufarcenb
+  row 1429-1470, -4.1 across, room 7.9: 444 km/h, 8 ticks in 0.338 s, lost 21.6, most in a tick 1.09 %, springs 0.19 0.14 0.16 0.12
+  row 1536-1611, 0.0 across, room 11.9: 461 km/h, 55 ticks in 0.699 s, lost 180.1, most in a tick 3.18 %, springs 0.14 0.12 0.14 0.13
+  row 20237-20242, -11.5 across, room 0.4: 378 km/h, 27 ticks in 0.079 s, lost 235.1, most in a tick 10.63 %, springs 0.00 0.00 -0.31 -0.30 marked 0.27
+share lost a tick, %, on the road and unmarked: 0.3:3 0.4:37 0.5:63 0.6:97 0.7:141 0.8:83 0.9:18 1.0:2 1.1:7 1.2:4 1.3:2 1.4:9 1.5:7 1.6:7 1.7:2 1.9:1 2.1:1 2.2:1 2.3:1 2.4:2 3.2:1 10.0:1 13.8:1 13.9:1 33.2:1
+== kmore1
+  row 2187-2187, 4.1 across, room 4.3: 219 km/h, 1 ticks in 0.000 s, lost 1.7, most in a tick 0.79 %, springs 0.19 0.17 0.29 0.19
+  row 4166-4189, 1.8 across, room 9.0: 416 km/h, 4 ticks in 0.213 s, lost 27.5, most in a tick 2.33 %, springs 0.26 0.28 0.23 0.25
+  row 4246-4246, -8.8 across, room 2.5: 359 km/h, 1 ticks in 0.000 s, lost 1.6, most in a tick 0.45 %, springs 0.25 0.19 0.18 0.28
+  row 5385-5386, 3.3 across, room 4.7: 341 km/h, 2 ticks in 0.004 s, lost 3.8, most in a tick 0.61 %, springs 0.15 0.17 0.13 0.17
+  row 8717-8736, -9.8 across, room -0.2: 322 km/h, 3 ticks in 0.231 s, lost 5.9, most in a tick 0.74 %, springs 0.00 0.11 0.10 0.00
+== kmore1g
+  row 2187-2187, 4.1 across, room 4.2: 219 km/h, 2 ticks in 0.003 s, lost 3.5, most in a tick 0.83 %, springs 0.18 0.17 0.26 0.18
+  row 4167-4185, 1.8 across, room 9.0: 416 km/h, 3 ticks in 0.174 s, lost 12.5, most in a tick 2.24 %, springs 0.25 0.28 0.23 0.24
+  row 4277-4283, -4.8 across, room 5.9: 403 km/h, 4 ticks in 0.054 s, lost 6.2, most in a tick 0.40 %, springs 0.13 0.17 0.16 0.14
+  row 5390-5390, 3.5 across, room 4.5: 340 km/h, 2 ticks in 0.003 s, lost 3.7, most in a tick 0.62 %, springs 0.14 0.19 0.14 0.18
+  row 8717-8718, -9.8 across, room -0.2: 322 km/h, 2 ticks in 0.002 s, lost 4.0, most in a tick 0.76 %, springs 0.01 0.11 0.10 -0.01
+== mmore2
+  row 4176-4188, 0.1 across, room 10.9: 400 km/h, 3 ticks in 0.115 s, lost 12.9, most in a tick 1.54 %, springs 0.24 0.32 0.28 0.25
+  row 4282-4283, -3.0 across, room 7.9: 411 km/h, 6 ticks in 0.014 s, lost 15.3, most in a tick 0.80 %, springs 0.15 0.16 0.15 0.15
+  row 8712-8750, -10.0 across, room -0.4: 319 km/h, 11 ticks in 0.485 s, lost 26.6, most in a tick 1.45 %, springs 0.02 0.09 0.07 -0.01
+== pchth
+  row 4181-4185, -0.6 across, room 10.4: 396 km/h, 2 ticks in 0.035 s, lost 10.7, most in a tick 2.28 %, springs 0.21 0.29 0.30 0.23
+  row 4280-4286, -4.5 across, room 6.3: 412 km/h, 5 ticks in 0.057 s, lost 9.5, most in a tick 0.80 %, springs 0.14 0.18 0.16 0.14
+  row 4680-4680, 1.2 across, room 8.6: 320 km/h, 1 ticks in 0.000 s, lost 1.7, most in a tick 0.53 %, springs 0.10 0.08 0.07 0.07
+== ufar
+  row 4168-4180, 2.2 across, room 8.6: 420 km/h, 2 ticks in 0.110 s, lost 11.8, most in a tick 2.25 %, springs 0.25 0.25 0.26 0.23
+  row 4282-4284, -2.9 across, room 7.9: 406 km/h, 4 ticks in 0.015 s, lost 9.5, most in a tick 0.81 %, springs 0.15 0.15 0.17 0.14
+== ufarb
+  row 4176-4188, 1.0 across, room 10.1: 408 km/h, 3 ticks in 0.113 s, lost 5.0, most in a tick 0.48 %, springs 0.23 0.31 0.28 0.24
+  row 4288-4288, -2.1 across, room 8.6: 425 km/h, 1 ticks in 0.000 s, lost 1.9, most in a tick 0.44 %, springs 0.15 0.19 0.17 0.14
+share lost a tick, %, on the road and unmarked: 0.4:18 0.5:7 0.6:2 0.7:3 0.8:8 1.3:1 1.5:1 2.2:3 2.3:3
+== mmore3eag
+  row 916-918, -6.6 across, room 9.6: 366 km/h, 3 ticks in 0.023 s, lost 9.4, most in a tick 1.10 %, springs -0.02 0.18 0.07 0.06 marked 0.081
+== mmore3eagg
+  row 917-917, -6.8 across, room 9.4: 363 km/h, 2 ticks in 0.002 s, lost 4.9, most in a tick 0.91 %, springs 0.24 0.18 0.38 0.35 marked 0.091
+== ufareag
+  row 914-918, -7.6 across, room 8.4: 371 km/h, 2 ticks in 0.041 s, lost 8.1, most in a tick 1.75 %, springs -0.02 0.12 0.11 -0.00 marked 0.29
+== ufareagb
+  row 915-918, -7.3 across, room 8.9: 370 km/h, 3 ticks in 0.030 s, lost 8.8, most in a tick 1.42 %, springs -0.04 0.17 0.12 -0.02 marked 0.158
+share lost a tick, %, on the road and unmarked: 1.1:1
+== kmore1sak
+  row 4055-4062, 6.8 across, room 6.6: 454 km/h, 21 ticks in 0.071 s, lost 103.2, most in a tick 2.61 %, springs -0.33 -0.29 -0.14 -0.29 marked 0.367
+== mdear2sak
+  row 828-841, -7.0 across, room 6.7: 272 km/h, 5 ticks in 0.241 s, lost 9.7, most in a tick 0.90 %, springs 0.26 -0.02 -0.07 0.24 marked 0.156
+share lost a tick, %, on the road and unmarked: 0.7:2 0.8:1 1.0:1 1.5:1

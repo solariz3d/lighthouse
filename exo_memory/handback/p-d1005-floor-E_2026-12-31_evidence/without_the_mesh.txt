@@ -1,0 +1,58 @@
+# the rule without the mesh, 200 draws a pass (draw2.cjs with the switch and the scale of the page): scale .55, then 1
+mesh less files: middle 0.118 m, two in three within +- 0.027 | at the knock 0.124 +- 0.025
+pchcen the knock         game   63 | rule: middle   68  1 in 10 under 47  over 105
+pchcen rest of the lap   game    6 | rule: middle   53  1 in 10 under 33  over 95
+pchcenb the knock        game   36 | rule: middle   83  1 in 10 under 54  over 127
+pchcenb rest of the lap  game    0 | rule: middle   56  1 in 10 under 37  over 81
+pchceng the knock        game  103 | rule: middle   84  1 in 10 under 61  over 113
+pchceng rest of the lap  game   11 | rule: middle   48  1 in 10 under 34  over 65
+pchcenh the knock        game  165 | rule: middle   99  1 in 10 under 69  over 130
+ufarcen the knock        game  146 | rule: middle  131  1 in 10 under 104  over 165
+ufarcen rest of the lap  game    6 | rule: middle   54  1 in 10 under 31  over 97
+ufarcenb the knock       game  103 | rule: middle   93  1 in 10 under 51  over 140
+lfree3c the knock        game  139 | rule: middle  166  1 in 10 under 99  over 201
+lfree3c rest of the lap  game    5 | rule: middle   39  1 in 10 under 23  over 62
+lfree3cg the knock       game  137 | rule: middle  127  1 in 10 under 93  over 165
+lfree3cg rest of the lap game    3 | rule: middle   44  1 in 10 under 29  over 69
+lfree3ch the knock       game  146 | rule: middle  135  1 in 10 under 93  over 183
+lfree4c the knock        game  160 | rule: middle  150  1 in 10 under 112  over 200
+kmore1 whole lap         game   12 | rule: middle   21  1 in 10 under 8  over 36
+kmore1g whole lap        game   16 | rule: middle   21  1 in 10 under 8  over 36
+mmore2 whole lap         game    9 | rule: middle   16  1 in 10 under 2  over 41
+pchth whole lap          game   20 | rule: middle   15  1 in 10 under 3  over 35
+ufar whole lap           game   21 | rule: middle   18  1 in 10 under 2  over 30
+ufarb whole lap          game    3 | rule: middle   18  1 in 10 under 4  over 35
+lrule1 whole lap         game    2 | rule: middle   11  1 in 10 under 2  over 33
+ufarsak whole lap        game    7 | rule: middle   44  1 in 10 under 34  over 107
+ufarsakb whole lap       game    5 | rule: middle   52  1 in 10 under 34  over 85
+ufarsakg whole lap       game   12 | rule: middle   79  1 in 10 under 40  over 132
+inside 8 in 10: [33m14[39m of [33m26[39m | sum game 1336 rule 1724
+
+mesh less files: middle 0.118 m, two in three within +- 0.027 | at the knock 0.124 +- 0.025
+pchcen the knock         game   63 | rule: middle  119  1 in 10 under 84  over 178
+pchcen rest of the lap   game    6 | rule: middle   99  1 in 10 under 63  over 161
+pchcenb the knock        game   36 | rule: middle  143  1 in 10 under 94  over 216
+pchcenb rest of the lap  game    0 | rule: middle   96  1 in 10 under 64  over 137
+pchceng the knock        game  103 | rule: middle  146  1 in 10 under 120  over 188
+pchceng rest of the lap  game   11 | rule: middle   83  1 in 10 under 66  over 115
+pchcenh the knock        game  165 | rule: middle  174  1 in 10 under 129  over 239
+ufarcen the knock        game  146 | rule: middle  229  1 in 10 under 187  over 284
+ufarcen rest of the lap  game    6 | rule: middle   91  1 in 10 under 59  over 160
+ufarcenb the knock       game  103 | rule: middle  171  1 in 10 under 94  over 250
+lfree3c the knock        game  139 | rule: middle  283  1 in 10 under 187  over 367
+lfree3c rest of the lap  game    5 | rule: middle   67  1 in 10 under 42  over 112
+lfree3cg the knock       game  137 | rule: middle  229  1 in 10 under 166  over 295
+lfree3cg rest of the lap game    3 | rule: middle   78  1 in 10 under 57  over 127
+lfree3ch the knock       game  146 | rule: middle  247  1 in 10 under 172  over 327
+lfree4c the knock        game  160 | rule: middle  269  1 in 10 under 188  over 353
+kmore1 whole lap         game   12 | rule: middle   36  1 in 10 under 13  over 61
+kmore1g whole lap        game   16 | rule: middle   38  1 in 10 under 17  over 62
+mmore2 whole lap         game    9 | rule: middle   31  1 in 10 under 4  over 64
+pchth whole lap          game   20 | rule: middle   27  1 in 10 under 7  over 61
+ufar whole lap           game   21 | rule: middle   37  1 in 10 under 4  over 51
+ufarb whole lap          game    3 | rule: middle   33  1 in 10 under 8  over 63
+lrule1 whole lap         game    2 | rule: middle   21  1 in 10 under 3  over 53
+ufarsak whole lap        game    7 | rule: middle   89  1 in 10 under 62  over 195
+ufarsakb whole lap       game    5 | rule: middle   91  1 in 10 under 63  over 151
+ufarsakg whole lap       game   12 | rule: middle  144  1 in 10 under 67  over 205
+inside 8 in 10: [33m5[39m of [33m26[39m | sum game 1336 rule 3072

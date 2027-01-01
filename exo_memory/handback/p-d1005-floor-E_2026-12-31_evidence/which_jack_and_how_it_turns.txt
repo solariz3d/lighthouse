@@ -1,0 +1,27 @@
+steps in a dive [33m1652[39m
+before (mounts in the band > jacks lost) {"0>0":1282,"1>0":96,"1>1":139,"0>1":97,"3>1":2,"2>3":2,"1>2":11,"2>1":8,"2>2":8,"2>0":3,"0>2":4}
+after (mounts in the band > jacks lost) {"0>0":1236,"1>0":137,"1>1":96,"0>1":138,"3>1":2,"2>1":10,"1>3":2,"0>2":11,"2>2":4,"1>2":8,"2>0":8}
+either (mounts in the band > jacks lost) {"0>0":1185,"1>0":176,"1>1":145,"0>1":77,"3>1":5,"2>3":2,"1>2":10,"2>1":19,"2>2":10,"2>0":17,"3>0":3,"0>2":3}
+nearest mount after the step, m: steps without a loss, with one jack
+-0.035 79 1
+-0.030 83 0
+-0.025 69 1
+-0.020 70 9
+-0.015 68 12
+-0.010 73 27
+-0.005 79 34
+0.000 75 60
+0.005 70 48
+0.010 63 23
+0.015 45 22
+0.020 44 5
+0.025 42 0
+0.030 37 0
+0.035 34 1
+single-jack steps with one mount near: [33m64[39m
+nose up/down mount 0.22 under the middle | share of the reckoned turning seen 0.64 | going together 0.53 | reckoned 0.29 seen 0.35 rad/s
+nose up/down mount 0.18 over it | share of the reckoned turning seen 1.14 | going together 0.77 | reckoned 0.24 seen 0.35 rad/s
+left/right mount 0.22 under the middle | share of the reckoned turning seen 1.22 | going together 0.93 | reckoned 0.69 seen 0.91 rad/s
+left/right mount 0.18 over it | share of the reckoned turning seen 1.22 | going together 0.93 | reckoned 0.69 seen 0.91 rad/s
+roll mount 0.22 under the middle | share of the reckoned turning seen 1.00 | going together 0.72 | reckoned 1.22 seen 1.69 rad/s
+roll mount 0.18 over it | share of the reckoned turning seen 1.09 | going together 0.88 | reckoned 1.36 seen 1.69 rad/s
