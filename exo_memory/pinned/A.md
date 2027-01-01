@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-31 17:1x, D, D1003 two handed on)
+# A's carry (written 2026-12-31 19:1x, D, D1004 pair handed on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; L420: `git show efae2dbb4:`.
 
@@ -16,7 +16,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **D1003 two, handed on:** `…/p-d1003-two-A_2026-12-31.md`; `a-d1003` 8182c9b `driver/real/t180_beside.lua`; `Z:/consonance/a-d1003/two` (`pairs.sh` practice, `build.sh`, `drive.sh`, `pairread.js`). OPEN: Aggressive pushes the Clean one off near row 640: the hands stray more than two cars have room; settle it before the bend. The hands wind up at the lights in every older car.
+- **D1004 pair, handed on:** `…/p-d1004-pair-A_2026-12-31.md`; `a-d1004` 66d2163 `driver/real/t180_beside.lua`; `Z:/consonance/a-d1004` (`pairs.sh` practice, `build2.sh`, `drive.sh`, `meets.js`); film `runs/B-2-clean-aggressive`. OPEN: two Clean now run in line (19 s abreast, was 82); top behind fast not driven with the last rule; Dirty waits for a measure of a touch.
+- **D1003 two:** `…/p-d1003-two-A_2026-12-31.md`; film D-1, two Clean abreast.
 - **D1003 air:** `…/p-d1003-air-A_2026-12-31.md`; 3f2db9c, Bravo's twist in. `figures_air.txt`. A build of 1 s built nothing: `tar -m`. OPEN: Thunderhead's left edge at 3024.
 - **One branch per node:** the gate counts all since the graph's base and takes no other base.
 - **D1002 levels, handed on:** `…/p-d1002-levels-A_2026-12-31.md`; `a-d1002` b5c108e `driver/real/levels/level.js`, `--dares`; `Z:/consonance/a-d1002/levels` (`cars.sh`, `trial.sh`, `draw.js`; `echo/` the four). Falls at rows 4400-4950; easy 46 % over the top. Two judges: `ask.exe` (12 starts = one lap) and `lap_trial.js`.
