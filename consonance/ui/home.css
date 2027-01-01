@@ -1,11 +1,11 @@
-/* the Home tab: the room as one ring (home.js) */
-#home { position: relative; overflow: hidden; background: #020307; color: #f4f7fb; font-family: "Segoe UI", system-ui, sans-serif; }
-#home [hidden] { display: none !important; }
-#homeweb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-#homehead { position: absolute; left: 0; right: 0; top: 22px; margin: 0; text-align: center; font-weight: 300; font-size: 25px; letter-spacing: 0; pointer-events: none; text-shadow: 0 2px 18px #000; }
-#homenextrow { position: absolute; right: 30px; top: 28px; font-size: 13px; color: rgba(226,233,243,.8); }
-#homenextrow b { color: #fff; font-weight: 600; }
-.hseat { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 8px; white-space: nowrap; font: inherit; color: inherit; letter-spacing: 0; }
+/* the ring view (home.js): the same page, its bars put away, its web behind, and the picked section hung in front of it */
+#ring { position: fixed; inset: 0; z-index: 1; overflow: hidden; background: #020307; color: #f4f7fb; font-family: "Segoe UI", system-ui, sans-serif; }
+#ringfront { position: fixed; inset: 0; z-index: 3; pointer-events: none; color: #f4f7fb; }
+#ringfront button { pointer-events: auto; }
+#ring[hidden], #ringfront[hidden], #ringfront [hidden] { display: none !important; }
+#ringweb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#ringseats { transition: opacity .35s; }
+.hseat { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 8px; white-space: nowrap; font: inherit; color: inherit; }
 .hdot { width: 9px; height: 9px; border-radius: 50%; background: rgba(235,243,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.5); margin-bottom: 5px; transition: all .4s; }
 .hnm { font-size: 14px; font-weight: 600; color: rgba(244,247,251,.86); text-shadow: 0 1px 10px #000, 0 0 3px #000; transition: all .4s; }
 .hsub { font-size: 12px; color: rgba(214,223,236,.72); text-shadow: 0 1px 8px #000; }
@@ -17,24 +17,31 @@
 .hseat.hold .hnm { color: #fff; text-shadow: 0 0 16px rgba(130,215,255,.95), 0 1px 10px #000; }
 .hseat.baton .hdot { background: #ffe2bd; box-shadow: 0 0 10px #ffd9a8, 0 0 26px #ffb869; }
 .hseat.dim .hnm, .hseat.dim .hdot, .hseat.dim .hsub { opacity: .5; }
-.hseat.sel { box-shadow: 0 0 0 1px rgba(255,150,226,.9), 0 0 18px rgba(255,122,217,.4); }
-.hseat:focus-visible, #homeside button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
-#homeside { position: absolute; right: 30px; top: 72px; width: 400px; max-width: calc(100% - 60px); max-height: calc(100% - 102px); box-sizing: border-box; padding: 22px; border-radius: 14px; background: rgba(7,9,15,.78); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(20px) saturate(1.25); box-shadow: 0 30px 80px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
-.hhead { display: flex; align-items: flex-start; gap: 10px; }
-.hhead div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.hhead b { font-size: 19px; font-weight: 600; }
-.hhead span { font-size: 13px; line-height: 18px; color: rgba(214,223,236,.76); }
-#homex { width: 40px; height: 40px; margin: -10px -10px 0 0; border: 0; border-radius: 8px; background: none; cursor: pointer; color: rgba(230,236,245,.8); font-size: 20px; }
-#homex:hover { background: rgba(255,255,255,.08); color: #fff; }
-.hrow { display: flex; flex-direction: column; gap: 4px; }
-.hrow small, .hrow label { font-size: 12px; color: rgba(190,201,216,.78); margin: 0; letter-spacing: 0; }
-.hrow p { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
-#homesaid { white-space: pre-wrap; max-height: 220px; overflow-y: auto; font-size: 14px; line-height: 20px; color: rgba(226,233,243,.92); }
-#homesay { height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18); color: #f4f7fb; font: 14px "Segoe UI", system-ui, sans-serif; }
-#homesay:focus { border-color: rgba(150,215,255,.8); }
-#homesay::placeholder { color: rgba(190,201,216,.62); }
-#homesent { font-size: 12px; line-height: 17px; color: rgba(214,223,236,.8); }
-#homesent:empty { display: none; }
-#homeopen { height: 42px; flex: none; border-radius: 8px; cursor: pointer; font: 14px "Segoe UI", system-ui, sans-serif; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.26); }
-#homeopen:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.5); }
-#homeopen:disabled, #homesay:disabled { opacity: .5; cursor: default; }
+#ring button:focus-visible, #ringfront button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+#ringline { position: absolute; left: 26px; bottom: 18px; max-width: 60%; font-size: 12px; color: rgba(214,223,236,.72); text-shadow: 0 1px 8px #000; }
+#ringcorner { position: absolute; right: 18px; bottom: 10px; display: flex; gap: 4px; }
+#ringcorner button, #ringback { background: none; border: 0; border-radius: 6px; padding: 8px; cursor: pointer; font: 12px "Segoe UI", system-ui, sans-serif; color: rgba(214,223,236,.72); text-shadow: 0 1px 8px #000; }
+#ringcorner button:hover, #ringback:hover { color: #fff; }
+#ringcorner #ringasks, #ringcorner #ringrestart { color: #ffd9a8; }
+#ringhead { position: absolute; left: 50%; top: 14px; width: min(1180px, 100% - 120px); transform: translateX(-50%); display: none; align-items: baseline; gap: 14px; font-size: 13px; text-shadow: 0 1px 8px #000; }
+#ringhead b { font-size: 16px; font-weight: 600; }
+#ringjob { flex: 1; color: rgba(214,223,236,.86); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+body.ringview { padding: 0; }
+body.ringview #topbar, body.ringview #stream { display: none; }
+body.ringview main { position: fixed; z-index: 2; left: 50%; top: 52px; bottom: 46px; width: min(1180px, 100% - 120px); transform: translateX(-50%) scale(.95); visibility: hidden; opacity: 0; transition: opacity .15s, transform .2s, visibility 0s .2s; }
+body.ringin main { visibility: visible; opacity: 1; transform: translateX(-50%); transition: opacity .4s .25s, transform .5s .2s; }
+body.ringin #ringhead { display: flex; }
+body.ringin #ringseats { opacity: 0; pointer-events: none; }
+/* only the picked pane of the builders' tab; no frame round it, and the web dimmed softly behind its words */
+body.ringview #panes { display: flex; overflow: visible; }
+body.ringview #panes > * { display: none; }
+body.ringview #panes > .pane.ringpick { display: flex; flex: 1; min-width: 0; min-height: 0; }
+body.ringview .pane { border-color: transparent; border-radius: 0; background: rgba(2,3,7,.66); box-shadow: 0 0 46px 34px rgba(2,3,7,.66); overflow: visible; }
+body.ringview .pane .phead { background: none; border-color: rgba(255,255,255,.1); }
+body.ringview .pane .phead .pname { display: none; }   /* its name stands above it */
+body.ringview .pane .xterm-viewport, body.ringview .pane .xterm-screen, body.ringview .pane .xterm { background-color: transparent !important; }
+body.ringview.ringwoken .mainbar { display: none; }
+body.ringview #settings select { padding: 7px 10px; border-radius: 8px; color: #f4f7fb; background: #10131c; border: 1px solid rgba(255,255,255,.2); font: inherit; }
+body.ringview #settings { background: rgba(2,3,7,.8); box-shadow: 0 0 46px 34px rgba(2,3,7,.8); }
+@media (prefers-reduced-motion: reduce) { body.ringview main { transition: none; } }

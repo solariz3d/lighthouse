@@ -47,7 +47,6 @@
          remaining job is to keep the two superseded renders — the per-tab aura and #chainarrow —
          off the bar. The chip in the stream bar at the bottom stays as the detail line. -->
     <nav class="tabs" id="tabs">
-      <button data-tab="home" title="the room as one ring: who is working, on what, and where the baton is">Home</button>
       <button data-tab="terminal" class="active">Terminal</button>
       <button data-tab="main">★ Orchestrator</button>
       <button data-tab="librarian" title="the seat that holds the room so the others do not have to — it cites, it does not recall">▤ Librarian</button>
@@ -118,22 +117,18 @@
     </div>
   </div>
 
+  <!-- the ring view (home.js), behind the page: shown only when Settings' "view" says the ring -->
+  <div id="ring" hidden>
+    <canvas id="ringweb" aria-hidden="true"></canvas>
+    <div id="ringseats"></div>
+  </div>
+  <div id="ringfront" hidden>
+    <div id="ringhead"><b id="ringname"></b><span id="ringjob"></span><button id="ringback" type="button">Back to the ring</button></div>
+    <div id="ringline" role="status"></div>
+    <div id="ringcorner"><button id="ringasks" type="button" hidden></button><button id="ringrestart" type="button" hidden>Restart</button><button id="ringset" type="button">Settings</button></div>
+  </div>
+
   <main>
-    <section id="home" class="tab">
-      <canvas id="homeweb" aria-hidden="true"></canvas>
-      <h1 id="homehead"></h1>
-      <div id="homenextrow" hidden>Next: <b id="homenext"></b></div>
-      <div id="homeseats"></div>
-      <aside id="homeside" hidden>
-        <div class="hhead"><div><b id="homename"></b><span id="homerole"></span></div><button id="homex" aria-label="Close">&times;</button></div>
-        <div class="hrow" id="homejobrow"><small id="homejoblab">Working on</small><p id="homejob"></p></div>
-        <div class="hrow"><small>Right now</small><p id="homestate"></p></div>
-        <div class="hrow" id="homesaidrow"><small>Last thing it said</small><p id="homesaid"></p></div>
-        <div class="hrow"><small>Hands to</small><p id="hometo"></p></div>
-        <div class="hrow"><label for="homesay">Say it to this seat directly</label><input id="homesay" type="text" spellcheck="false" autocomplete="off" placeholder="Enter sends it straight to the pane" /><span id="homesent" role="status"></span></div>
-        <button id="homeopen">Open the pane</button>
-      </aside>
-    </section>
     <section id="terminal" class="tab active">
       <div id="gatecards" class="gatecards"></div>
       <div id="convbar">
@@ -268,6 +263,13 @@
     </section>
 
     <section id="settings" class="tab">
+      <div class="field">
+        <label for="viewpick">view: how the room is shown</label>
+        <select id="viewpick">
+          <option value="panes">Panes and tabs</option>
+          <option value="ring">The ring</option>
+        </select>
+      </div>
       <div class="field">
         <label>startup brief — the BOOT.md every briefed instance loads at startup (the shared brief)</label>
         <div style="display:flex; gap:8px; align-items:stretch;">
@@ -427,7 +429,7 @@
   <script src="message-waiting.js"></script>
   <!-- unsent-alarm.js, in one function scope: the bar across the top while a message of the app's stands unsent in a pane's input box. -->
   <script src="unsent-alarm.js"></script>
-  <!-- home.js AFTER term.js and app.js, in one function scope: it reads term.js's panes and letters, and the Home tab's own click. -->
+  <!-- home.js AFTER term.js and app.js, in one function scope: it reads term.js's panes and letters, and uses the tabs' own clicks. -->
   <script src="home.js"></script>
   <!-- chain-indicator.js LAST, and for the same reason the two above are ordered. It reads term.js's
        `paneLetters` to name a pane by its letter, and `typeof` on a `let` still in its temporal dead
