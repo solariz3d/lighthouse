@@ -1,0 +1,13 @@
+// node judge.js [--wait <min>] <version>..: first the places the game settled today, then whole laps (48, from the grid, cars widely apart) in both cars. Env X: the programs (exe1), L: '' or '_new' for the lists
+const {spawn}=require('child_process'),fs=require('fs'),os=require('os'),D='Z:/consonance/c-d1003/',P='C:/consonance-scratch/c-l420/driver/brain/page/page.txt',R='Z:/consonance/e-d1002/drives/e_d902_',X=D+(process.env.X||'exe4')+'/'
+os.setPriority(10);let a=process.argv.slice(2),w=0;if(a[0]==='--wait'){w=+a[1];a=a.slice(2)}
+const at=v=>[D+'versions/',Z='Z:/consonance/c-d1002/versions2/'].map(p=>p+v).find(p=>fs.existsSync(p+'/version.txt'));var Z
+const run=(x,args,env={})=>new Promise(k=>{let s='',e='';const c=spawn(X+x+'.exe',args,{windowsHide:true,env:{...process.env,...env}});c.stdout.on('data',d=>s+=d);c.stderr.on('data',d=>e+=d);c.on('close',q=>k(q?'FAILED '+e.slice(0,200):s))})
+// the game LOST these (a good version should not be lost in q4) and HELD the crest
+const SPIN=['hard','../../e-d1003/drives/e_d903_tspin'],CREST='hardeag'
+const spin=async(v,d)=>(await run('lost',[D+'air/t9.txt',P,v,'0',(d.includes('/')?'Z:/consonance/e-d1003/drives/e_d903_tspin':R+d)+'.tsv','3','2940','3000','3040','3070'])).split(/\r?\n/).filter(l=>/^row|FAIL/.test(l)).map(l=>(/lost (\d+)\/64/.exec(l)||[,l])[1]).join(' ')
+const crest=async(v,k)=>(await run('lost',[D+'air/'+k+'.txt',P,v,'2',R+CREST+'.tsv','3','760','800','820'])).split(/\r?\n/).filter(l=>/^row|FAIL/.test(l)).map(l=>(/lost (\d+)\/64/.exec(l)||[,l])[1]).join(' ')
+const laps=async(v,k)=>(await run('laps',[D+'air/lap_'+k+'.txt',P,v],{GRID:'1',WIDE:'1',N:'96',SEED:'91000',T:'2'})).trim().split(/\r?\n/).slice(1).map(l=>{const f=l.split('\t'),g=[];for(const r of (f[9]||'').split(' ').filter(Boolean).map(Number)){const q=g[g.length-1];if(q&&r-q[1]<80){q[1]=r;q[2]++}else g.push([r,r,1])}return '  '+k.padEnd(4)+f[1].slice(0,11).padEnd(12)+(f[2]||f[0]).padStart(6)+'  '+f[3]+' s  nose>33 '+f[5]+' ovr '+f[6]+'  falls '+g.sort((a,b)=>b[2]-a[2]).slice(0,5).map(q=>q[0]+(q[1]>q[0]?'-'+q[1]:'')+' x'+q[2]).join(', ')}).join('\n')
+;(async()=>{for(const n of a){const t0=Date.now();while(!at(n)){if(Date.now()-t0>w*60e3){console.log(n+': not there');break}await new Promise(k=>setTimeout(k,2000))}const v=at(n);if(!v)continue;await new Promise(k=>setTimeout(k,1500))
+ const [s1,s2,c1,c2,l1,l2]=await Promise.all([spin(v,SPIN[0]),spin(v,SPIN[1]),crest(v,'b30'),crest(v,'t9'),laps(v,'b30'),laps(v,'t9')])
+ console.log(`== ${n}\n  spin at 3090 in t9, lost of 64 from 2940 3000 3040 3070: ${s1} | ${s2}\n  Eagleton's crest, lost of 64 from 760 800 820: b30 ${c1}, t9 ${c2}\n${l1}\n${l2}`)}})()

@@ -9,9 +9,11 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**NOW: D1002 `hard` handed on and driven** (`p-d1002-hard-C`, Echo's `p-d1002-harddrive-E`): `S_hard-1` round Eagleton in the game, twice of two, 108.8 s; spun at Centrifuge 9850, Sakura 610; `S_hard-2` at Thunderhead 3089. Practice is wrong at all eight places (false fall at Eagleton's crest, the rest forgiven). All runs STOPPED for that, versions kept in `Z:/consonance/c-d1002/versions2`. Next, when ordered: the crest mended by Alpha, and Bravo's spin car (`b-d1002/spin/files/q_4`) as a second list beside b30: `practise` takes several lists, no coach needed at pull 0. Runs: `Z:/consonance/c-d1002/g3/runs3.js`, `exe14`. Score: `g3/hard.js`, `g3/spin.sh`, `g3/look.sh`.
+**NOW: D1003 `both` handed on** (`p-d1003-both-C_2026-12-31`): `U_far-1` for the game (round Thunderhead 127.1 s and Centrifuge 312.7 s there), `P_cheaper-3` quicker beside it; Echo drives next (`lastdrive`). All in `Z:/consonance/c-d1003`: `versions/`, lists `air/b30.txt,air/t9.txt`, build `exe4`, runs `runs3.js` (stop file `STOP_P`), judge `air/judge9.js <version>`, `air/final.js` (96 other cars), the nose at a row `exe4/arrive.exe`, practice beside a game drive `exe4/sides.exe`.
 
-**What brings pace:** a cheap fall and no pull, then the price up again; more practice goes on buying pace with safety. **What brings margin:** cars drawn wide (`--spread 1`), going back before a fall and slower (`--again --slower --stand`). Not: a dearer fall, the mean of versions. Practice still forgives the spin at Thunderhead 3089, its hop at 2212, Centrifuge's blows. The lap's rows and `begins.txt` never in a repository. Driver repository `c-d1002` eac8bba in `C:/consonance-scratch/c-l420`, records `c-d1002-rec`, build tree `Z:/consonance/c-d1002/tree`.
+**What works:** two cars at once, cars drawn wide (`--spread 1`), back before a fall and slower (`--again .5 --slower .5 --stand .03`), a nose past 30 degrees is lost (`--far 30`). **Pace then:** a fall at a quarter (`--lost 558`), each step falls more. Not: more practice at the old price (slower), the mean of versions, q_4 alone. Next: the way out of a slide made right in the car (Thunderhead 3140), then the 30 degrees can go.
+
+Driver repository `c-d1003` 0762bc7 in `C:/consonance-scratch/c-l420`, records `c-d1003-rec`. `begins.txt` and the lap's rows never in a repository.
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 
