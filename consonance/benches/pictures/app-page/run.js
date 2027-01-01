@@ -177,7 +177,7 @@ async function run({ inputs, out, log }) {
   for (const [pre, root] of trees) {
     const srv = await serve(root, game, null, content, inputs.skins === 'yes' ? skinsOf(inputs.game) : null); let browser = null;
     try {
-      browser = await launch(sizes[0]);
+      browser = await launch(sizes[0], inputs.rate === 'uncapped' ? ['--disable-gpu-vsync', '--disable-frame-rate-limit'] : []);
       for (const size of sizes) good = await visit({ browser, base: `http://127.0.0.1:${srv.address().port}/`, size, look: inputs.look, inputs, steps, out, pre, log }) && good;
     } finally { try { if (browser) await browser.close(); } finally { srv.close(); srv.closeAllConnections(); } }
   }
