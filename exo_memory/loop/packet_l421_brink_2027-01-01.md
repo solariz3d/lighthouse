@@ -24,6 +24,11 @@ Three drives, two versions, two starts, one fall: at 7,360 to 7,540 over the rig
 4. **If the car is right there and the driver just gets away with it by chance,** say so: then it is the driver's lesson, and one line on what in his rows at 7,300 to 7,440 ours has not learned.
 5. **"BRINK L421:" on the board by 06:05:** the car's file and the commit it needs, or none and why. Later than 06:15 the parcel goes with `k_1o`.
 
+## Amended 05:32, after Echo drove n_big1-2 at 05:26 with his way of changing down
+It came through the swing and finished the lap; the driver was the same, only the change down was new. Practice changes down at once; the car in the game waited 0.25 s (`driver/real/t180_feet.lua:324`). See "CLIMB/BRINK L421, a CORRECTION" on the board, 05:30. So:
+- **No harder car at 7,300 to 7,560 on the five falls:** they were driven with the late change down. One small proof instead: the same states, the same car, the wait put into practice. Do the falls come back? If they do, the cause is found; if not, say so. One drive came through, so this is the second witness.
+- **What is left is the wide slide at 6,720 to 6,840:** the game has 328 km/h at 6,840, practice 297; at 6,960 380 against 346 to 353. Practice takes too much speed off. If the mend is small, it is this lap's new car; if not by 06:05, name it as owed with what you saw.
+
 **Wrong if** the new car loses K_more-1 or him there more often than `k_1o` does.
 
 ## How to work
