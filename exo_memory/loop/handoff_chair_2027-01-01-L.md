@@ -11,15 +11,25 @@ Practice did not help because its car was not the game's car: it had the wrong g
 - **The early change up was the gearbox.** Ours was not his, in the game and in practice, in every car since 30 December. His: final 8//20, gears 2.5, 1.818, 1.538, 1.25, 1.0. In his box our car changes at his road speeds (216, 305, 363 km/h; he 216, 309, 367). It was not quicker for it (44.8 s over rows 1,500 to 5,190, before 44.4 to 44.9; he 40.7).
 - **The redline hold and the change up by road speed earned nothing.** Not merged.
 - **Practice now loses the fast cars where the game does:** of 17 drives the game lost 14; laid down just before the brake practice expects 13.9 (7.0 before), from 240 rows sooner 8.5 (3.5 before).
-- **What is still false there is one number, `push_along`:** 4.8 g in the game at the swing, 3.7 in practice; the network brakes some 50 ms early on it. With the game's number put in until the brake, 12.0 for 8.5. The cure is four wheels that each push by their own load and slip (`real`), not a term in the stick: that was tried and made it worse.
+- **What is still false there is one number, `push_along`:** 4.8 g in the game at the swing, 3.7 in practice; the network brakes some 50 ms early on it. With the game's number put in until the brake, 12.0 for 8.5. A term in the stick was tried and made it worse. Four wheels that each push by their own load and slip are the likely cure; they run, and are not good enough yet (next).
 
-## FILL: what the last three pages and the landing say
+## The four wheels (`p-l421-real-A`): built, unfinished, out of the merge
+Branch `a-l421-wheels`, e374e4f. `k_1t` stays the car to practise in.
+| | the game | `k_1t` | wheels |
+|---|---|---|---|
+| lost of 17, laid down at 7,440; at 7,200 | 14; 14 | 13.9; 8.5 | 9.9; 2.4 |
+| after 1 s, Thunderhead: km/h, nose, place | | 3.4, 2.4 deg, 0.80 m | 3.4, 3.8 deg, 1.03 m |
+
+- Known now, not fitted: how far each wheel is turned (from the car's own open script, to 0.5 degrees); that brake and engine pull at the pressed-flat radius; the load on each wheel. Read off the drives: a wheel pushes half its length behind its middle.
+- **Corrects the tyre page:** there is no sign of a drag that grows with slip; that was the flat tyre.
+
+## FILL: the practised drivers and the landing
 
 ## First on D, in this order
-1. **Check that it arrived.** The private parcel `l-to-d-private-2027-01-01` on the driver repository, its `HOW.md` first; then the one command in it that judges `n_big1-2` in `k_1t` with his gears. D's count must be L's within the spread named there.
+1. **Check that it arrived.** The private parcel `l-to-d-private-2027-01-01` on the driver repository, its `HOW.md` first; then `node C:/consonance-scratch/c-l421-out/learn/judge_one.js`, which has to end with THE SAME (36 + 35 of 192, 113.952 and 117.396 s).
 2. **`home`: the newly practised drivers in the game.** `loop/packet_l421_home_2027-01-01.md` stands as written, except for the seats, paths and bases, which are L's. Charlie's order is on `p-l421-quick-C`. Two timed laps each, hotlap spawn, his gearbox (`his_lap_1230_gears.ini`, never `his_lap_1230.ini`), the clock panel on. He is told in a line, not asked: his standing word, 02:00.
    **Wrong if** the practised version does no better in the game than `n_big1-2`, in laps and in seconds: then practice still does not carry over, and that line goes first.
-3. **Finish `real`:** the four wheels inside practice's car, judged first by `push_along` at rows 7,435 to 7,450, then the 17 drives from 7,200, then all other places. Fit them to how the car moves, and add the body's lean to what it is told. Then light wheels, then the nose.
+3. **Finish the four wheels,** in Alpha's order (its page, part 3): the front wheels stand too seldom on the brake when light; the nose comes home too far on the gas; the bounce fitted again with this car; and if that is not done in a day's work, the push along from the wheels and nose and side from the tables. Judge by `push_along` at rows 7,435 to 7,450, then the 17 drives from 7,200, then all other places. Add the body's lean to what the car is told. In the next opening of the game, write down `fx`, `fy` and `mz` of each wheel.
 4. **Practise in the car that stands then.** Practise with the wide draw, judge with the narrow one. Never compare counts from two practice cars.
 5. **The flick.** Ours throws the nose out nearly as fast as he does but brings it back at 29 degrees a second where he has 48, and is 54 km/h slower at the least speed. With the foot flat on the way back it is 1.2 to 1.5 s quicker in 44 and lost 92 times of 96: it has to be learnt, not ordered.
 
@@ -36,7 +46,7 @@ Bravo's input box held text from 05:11 and the app would not deliver past it. Tw
 - **`seam`:** every rule, wait, rounding and delay between the network's seven numbers and the car, game and practice side by side. Echo answered two parts: the gearbox, and that the seat passes the brake on with no delay. **Still unread:** override, jacks, clutch, air, and whether the turbine gets all the network asks for (his question of 02:07). Packet: `loop/packet_l421_seam_2027-01-01.md`.
 
 ## Owed, small
-- `push_mean.diff` (practice tells the last step, the game the mean of four): right, worth little alone, in the evidence of `p-l421-late-E`.
+- Branch `e-l421-push`, 5646052c: practice tells the last step, the game the mean of four. Right, worth little alone, not merged.
 - Practice's tables end at 55 degrees of nose. With his box practice leaves each gear 5 to 8 km/h late: no lead of the driven wheels.
 - The learnt and measured order of four drivers in `k_1t` is settled by about one standard error only.
 - Older drives on five more roads, for practising on them: on L only, `C:/consonance-scratch/lib-swarm4-0101/8/today/`. The rest of his replays are on D.
