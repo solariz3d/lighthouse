@@ -647,12 +647,12 @@ numbers are `HANDBACK_BAR_BYTES` and `FIRST_BLOCK_LINES` there.
 **What.** A graph's edge names the gates its hand-back must pass (`digest`, `map`, `lap`, `private`, `scope`, `verdict`; `tests` is no longer
 listed: the graph-write hook refuses a graph that names it, the chair's too, since tests run once, at the landing), and
 `hand_on` runs them on **the file that was handed on**: a worktree's file where the pane wrote it, never a file of the same name in
-the room's checkout. Three things it refuses, each with the line to fix:
+the room's checkout. **Any red comes back to the pane,** with each red named: nothing is recorded, the pane stays awake, mends it and
+hands on again, as often as it takes. Only a hand-back whose own verdict line says `RED` or `HOLD` is recorded as a red. Three things it refuses, each with the line to fix:
 
 - **No `BRIEF:` line.** A green hand-back says whether the packet held against the files, on a line of its own: `BRIEF: held`, or
-  `BRIEF: wrong: <what the packet said, and the path that shows it>`. Missing, or in neither form, it comes back to the pane as a
-  form fix, like a missing `VERDICT:` line: nothing is recorded, and the pane adds the line and hands on again (two returns, then
-  the red route). A `VERDICT: HOLD` or `RED` takes the red route whatever the brief line says.
+  `BRIEF: wrong: <what the packet said, and the path that shows it>`. Missing, or in neither form, it comes back to the pane,
+  like a missing `VERDICT:` line, and the pane adds the line and hands on again. A `VERDICT: HOLD` or `RED` takes the red route whatever the brief line says.
 - **A file never added to git.** `map`, `scope` and `tests` are red when the checkout holds a file, anywhere in its tree, that is untracked and
   not ignored, and name it (`… holds 2 file(s) never added to git, so the commit handed on does not carry them: …`). These gates read
   the committed diff and run the tests in the tree, so a forgotten `git add` used to pass all three. A file git ignores does not count.

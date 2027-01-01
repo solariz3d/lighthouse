@@ -236,20 +236,18 @@ seat's in-flight file. Checkable from git history.*
   `verdict` gate reads the first such line; a green hand-back without one, or with one in neither form, is a form red.
   Why: a reader who had opened no evidence repeated its superior's false claim 88.5% of the time, and 1.1% once it had
   (`exo_memory/research/authority_between_agents_2026-12-22.md`:20-23); the line is where the opening shows.
-- A form-only red comes back to you at `hand_on`: fix the line and hand on again. Form is a missing or malformed
-  `VERDICT:` line (two lines included) when no verdict line names HOLD or RED, a missing or malformed `BRIEF:` line
-  beside it, a missing or unparsable `BASE:` line, a
-  path other than your node's hand-back, and the hand-back's MAP.md section for Harmonia missing or short. When every red
-  is one of these, `hand_on` refuses with what to fix, records no red and delivers nothing. After 2 returns per node and
-  registration, a form red takes the red route. Any other red takes it at once: a HOLD or RED verdict, a `BASE:` at
-  another commit, scope, tests, private, lap, a dirty tree. The `tests` gate does not run before the return, so a tests
-  red shows on the hand-on after your fix.
+- A red comes back to you at `hand_on`: it names each red, records nothing and delivers nothing, and you stay awake. Mend it
+  and hand on again, as often as it takes. If it is not yours to mend (the graph's list, another seat's file), `raise_pull`
+  at M and hand on once it is settled. If it cannot be mended, write `VERDICT: RED` (or `HOLD`) with the reason and hand on:
+  only then is it recorded as a red, and the pass goes on without your node. The `tests` gate runs after the reply, so a
+  tests red reaches you a little later, as a message.
   A file you made and never added to git is a dirty tree too: map, scope and tests are red and name it. Add and commit
   it, or remove it, before you hand on; a file git ignores does not count. Why: a node that forgot `git add` passed all
   three with its new files left behind at the land (`graph_gates.rs` `never_added`).
-  Why (D751, lever 1, `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds went
-  down the graph and cost a pass and its full check, for fixes of one line each (map :9-10). The set and the bound are
-  `graph_gates.rs` `is_form` and `graph.rs` `form_return` (`exo_memory/handback/p-d751-form-C_2026-12-20.md`).
+  Why (2027-01-01, the keeper: "if its Red u just dont hand it off and fix whatever it is before giving it to harmonia"): a
+  red used to end the node and start its pane fresh, so at D1006 two paths missing from a list cost a new node and a new
+  packet. Before that only a form red came back, twice at most (D751). The code is `graph.rs` `red_return` and
+  `graph_gates.rs` `says_cannot`.
 - Write it to be stopped early. Its FIRST BLOCK, line 1 up to the first `## ` heading, is the summary the next pane can
   stop at: the `VERDICT:` line, a `READ FIRST opened:` line when the packet carries READ FIRST, and what was done and found,
   in at most 15 non-blank lines. Detail goes under `## ` headings, each claim cited as path:line, never pasted whole.

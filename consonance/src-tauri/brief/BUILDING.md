@@ -425,16 +425,15 @@ the plan, register again (`extend: true` when it only adds nodes).
   (COMMITTEE.md, "The hand-back") and is green only on `VERDICT: GREEN` with a `BRIEF:` line beside it. A HOLD, a RED, a missing line or a malformed one
   is red. List it on an edge, or in `land_gates`, to stop a held hand-back going on. An edge that does not list it never
   reads the line.
-- **A form-only red goes back to the pane.** When every red at `hand_on` is form (a missing or malformed `VERDICT:` line
-  with none naming HOLD or RED, a missing or malformed `BRIEF:` line, a missing or unparsable `BASE:` line, the wrong hand-back path, the hand-back's MAP.md
-  section for Harmonia missing or short), `hand_on` returns it to the pane with what to fix, records no red and delivers
-  nothing; the pane fixes the line and hands on again. After 2 returns per node and registration, a form red takes the red
-  route. Every other red takes it at once, except a `tests` red: the `tests` gate does not run before the return, so that
-  red shows one hand_on later, on the hand-on after the fix (`COMMITTEE.md`, "The hand-back"). Why (D751, lever 1,
-  `exo_memory/loop/map_lap_speed_2026-12-20-D.md`:19): at D749 two panes' verdict-line form reds cost a pass and its full
-  check (map :9-10).
+- **A red goes back to its pane and is not handed on.** When any gate is red, `hand_on` names each red to the pane, records
+  nothing and delivers nothing; the pane stays awake, mends it and hands on again, as often as it takes. A `tests` red is told
+  to the pane a little later, since that gate runs after the reply. It counts as a red, and the pass goes on without the node,
+  only when the hand-back's own verdict line says RED or HOLD: the pane's word that it cannot mend it. Why: until 2027-01-01
+  the first red ended the node and started its pane fresh, and at D1006 two paths missing from a node's list cost a new node,
+  a new packet and the seat that knew the work. The keeper: "if its Red u just dont hand it off and fix whatever it is before
+  giving it to harmonia".
 - **The shape.** A node with several out-edges fans out: every edge's gates run, all green delivers each next node, and one
-  red delivers nothing from that node. A node with several in-edges is a join, delivered once, when the
+  red delivers nothing from that node and goes back to its pane. A node with several in-edges is a join, delivered once, when the
   last of them goes green. A node with no out-edge is a sink. There is no `end`: every graph ends at Harmonia. Once every
   node is in that is neither red nor downstream of a red, the app rings Harmonia once, `[graph:<lap> →Harmonia]`, with
   every hand-back in the order of `nodes`, the gates that read each, and the red nodes and their descendants named not
@@ -447,6 +446,8 @@ the plan, register again (`extend: true` when it only adds nodes).
   no in-edge) once; a failed delivery is retried by registering again. The app delivers the rest. An edit to the file after
   registering makes `hand_on` refuse it; a replan is a new registration, which starts a fresh join and delivers every
   root again. To add nodes to a running graph, register with `extend: true`: its greens and deliveries carry forward.
+  A path a node's list missed is added the same way, while that node is not handed on: nothing is taken off a list, and no other
+  seat starts again.
 
 **Worked example: L377's shape.** E reads first; O and C build from E's read, side by side; B writes the briefs alone.
 So E → O ∥ C, B alone: the roots are E and B, the sinks are O, C and B, and Harmonia is rung once all three are green.
