@@ -21,3 +21,6 @@ Hold to the sun every copy that can be SEEN past the ring, with the stretch coun
 - The clock asked for 16 came out at about 13:27 and did not go back to 12 after it (13:21 to 13:25 for the turn and ring rows): no late sun was seen. Rows are compared only within an hour of their own.
 - Turning the camera on one spot: photographed (`w021-turn-0` to `4`), not looked at. Three walls for the ring, no drive at speed.
 TIER: check it — seen at once: yes; cheap to undo: yes
+
+## His word on it, 11:52
+"yep thats it good job, theres lots of that around multiple locations". So this is the fault he sees, and three walls are too few to call it cured: the test after the cure takes walls all round the map. `Z:/consonance/lib-tour-0101/shade.py` finds 90 that stay in sight from 3,200 m in to 600 m; take a dozen or more, spread out, at 9:30 and in the afternoon, and one drive at speed past several.
