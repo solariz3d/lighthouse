@@ -1,0 +1,3 @@
+clutch rule on boost miss: middle 0.0045 90 % 0.1059 n 45252
+clutch rule off boost miss: middle 0.0022 90 % 0.0386 n 45252
+clutch half down s 74.1 of it within 0.45 s of a gear change 58.3 changes of the gear figure 372

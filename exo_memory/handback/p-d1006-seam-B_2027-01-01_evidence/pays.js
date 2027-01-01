@@ -1,0 +1,9 @@
+// what the button brings more than a flat foot, m/s2 along the nose, nose 0: the car's own sums after so many s, and practice's table
+const fs=require('fs'),J=require('./jet.js');const read=f=>{const o={};for(const l of fs.readFileSync(f,'utf8').split(/\r?\n/)){let m=/^(\w+)=(.*)$/.exec(l);if(m)o[m[1]]=m[2];else if(m=/^(across|along),(.*)$/.exec(l))o[m[1]]=m[2].split(',').map(Number)}return o};
+const f=read('C:/consonance-scratch/a-l421-out/fast/car/k_1t_0.82.txt'),N=+f.noseN,L=+f.loadN,S=+f.speedN,sz=N*L*S;const P=f.pulls.split(';').map(x=>x.split(',').map(Number));
+const at=(foot,nose,g,v)=>{let s=0;const a=Math.min(nose/+f.noseD,N-1.001),b=Math.min(g/+f.loadD,L-1.001),c=Math.min(v/+f.speedD,S-1.001);for(let i=0;i<8;i++){const w=(i&1?a%1:1-a%1)*(i&2?b%1:1-b%1)*(i&4?c%1:1-c%1);s+=w*f.along[foot*sz+(((a|0)+(i&1))*L+(b|0)+(i>>1&1))*S+(c|0)+(i>>2)]}return s};
+const had=(t,nose,v)=>{let b=0;while(b<P[3].length-2&&nose>P[3][b+1])b++;const z=Math.min(1,(nose-P[3][b])/(P[3][b+1]-P[3][b])),c=Math.min(v/+f.speedD,S-1.001),e=c|0,y=c%1,r=k=>t[k*S+e]*(1-y)+t[k*S+e+1]*y;return r(b)*(1-z)+r(b+1)*z};
+console.log('km/h | practice, by g on the wheels 1 2 3 5 | the game: after 0.1 0.2 0.5 1 2 s of button');
+for(const deg of [0,15,30])for(const kmh of[150,200,250,300,350,400,450]){const v=kmh/3.6,n=deg*J.R;const pr=[1,2,3,5].map(g=>(at(3,n,g,v)-had(P[6],n,v)-(at(2,n,g,v)-had(P[5],n,v))).toFixed(1));
+ const base=J.make(),s=J.make();const p={gas:1,clutch:1,burn:false,nose:n,kmh,ground:true};for(let i=0;i<2000;i++){J.step(base,p,false);J.step(s,p,false)}const o=[];const T=[.1,.2,.5,1,2];let t=0,k=0;while(k<5){J.step(s,{...p,burn:true},false);t+=.003;if(t>=T[k]-1e-6){o.push((s.push-base.push).toFixed(1));k++}}
+ console.log(deg,kmh,'|',pr.join(' '),'|',o.join(' '),'| flat alone',base.push.toFixed(1))}
