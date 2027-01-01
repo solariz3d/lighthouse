@@ -1,0 +1,13 @@
+# step3.sh: every candidate small, pick.cjs takes two by the rule in it, those and k_1w counted large and on the other roads
+cd /z/consonance/a-d1008/w/fast; set -euo pipefail; R=../real; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; X=p3; ALL="k_1w F0 F5 F7 E3 E5 G0 G5 H0 H5"; export MASS=872 LEAD=12 EACH=1
+his () { for c in "$@"; do for s in 83 166 225; do echo "ROWS=1960,2140 LONG=$s ./hisg_$X.exe $R/roads_${c}_box.txt $PG lapfile thunderhead_raceway__no_dogbowls his/${c}_$s.beg his/${c}_$s.tsv > his/${c}_$s.out"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'; }
+for c in $ALL; do for b in "" _box; do test -s $R/roads_$c$b.txt; done; test -s $R/car/${c}_0.82.txt; test -s $R/car/${c}_1.txt; done
+bash step2.sh $X 24 $ALL; his $ALL; K=$(node pick.cjs $ALL 2> pick.txt); set -- $K; cat pick.txt; echo "PICKED $*"; P="F0 $(echo "$*" | tr " " "\n" | grep -vx F0 | tr "\n" " ")"; echo "COUNTED LARGE k_1w $P"
+
+rm -rf cal_24 calh_24; mv cal cal_24; mv calh calh_24; mkdir cal calh; export ROLLS=1; bash step2.sh $X 120 k_1w $P; node pick.cjs k_1w $P 2> pick120.txt >/dev/null; cat pick120.txt
+mkdir -p n lapsn oo; for s in 1 2; do bash ns.sh roll_$X.exe $s 0.5 k_1w=$R/roads_k_1w.txt $(for c in $P; do echo $c=$R/roads_$c.txt; done); done
+export GEARS=game EVERY=1; for c in k_1w $P; do for s in 1 2; do for z in "sak sakura_speedway him4sh" "cen centrifuge none3c"; do read -r k r d <<< "$z"; echo "./roll_$X.exe noses $R/roads_$c.txt $r C:/consonance-scratch/e-l421-out/read/e_d421_$d.tsv $s > oo/${c}_${k}_${d}_$s.tsv"; done; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'; unset GEARS EVERY
+bash lapsn.sh wall_$X.exe 48 77 k_1w=$R/roads_k_1w.txt=$R/roads_k_1w_box.txt $(for c in $P; do echo $c=$R/roads_$c.txt=$R/roads_${c}_box.txt; done)
+for e in g0 p3; do for l in ../fast/roads_k_1t.txt $R/roads_k_1w.txt; do for z in "thunderhead_raceway__no_dogbowls big2" "sakura_speedway him4sh"; do read -r r d <<< "$z"; echo "$e $(basename $l) $r $(GEARS=game EVERY=0.5 ./roll_$e.exe noses $l $r C:/consonance-scratch/e-l421-out/read/e_d421_$d.tsv 1 | sha256sum | cut -c1-16)"; done; done; done
+../../target_speed/release/speed.exe $R/car/k_1w_0.82.txt $(for c in $P; do echo $R/car/${c}_0.82.txt; done)
+echo FINISHED

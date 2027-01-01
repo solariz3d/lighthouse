@@ -1,0 +1,21 @@
+// stop.cjs: every drive of this morning and last night through the slide at one stretch: gear, revs, gas, nose, speed at its farthest nose, and whether it came on
+const fs = require('fs');
+const M = 'Z:/consonance/e-d1006/read', N = 'C:/consonance-scratch/e-l421-out/read';
+const A = +(process.argv[2] || 2000), B = +(process.argv[3] || 2200);
+const files = [...fs.readdirSync(M).filter(f => /^e_d906_.*\.tsv$/.test(f)).map(f => [M, f]), ...fs.readdirSync(N).filter(f => /\.tsv$/.test(f) && /^(e_d421_|big2r_again)/.test(f)).map(f => [N, f])];
+console.log('drive pass | at ' + A + ': km/h nose yaw-rate weight | farthest nose: deg, row, km/h, gear, rpm | gas while nose>25 by gear (s) 1st 2nd 3rd change | came on');
+for (const [dir, f] of files) {
+  const L = fs.readFileSync(dir + '/' + f, 'utf8').trim().split('\n').map(l => l.split('\t')), h = L.shift(), k = n => h.indexOf(n);
+  const g = (r, n) => +r[k(n)];
+  let pass = 0;
+  for (let i = 250; i < L.length; i++) {
+    if (!(g(L[i], 'row') >= A && g(L[i - 1], 'row') < A && g(L[i - 1], 'row') > A - 60)) continue;
+    pass++; let far = null; const s = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }; let on = false, first = null, t0 = g(L[i], 't');
+    for (let j = i; j < L.length && g(L[j], 't') - t0 < 5; j++) {
+      const r = L[j], row = g(r, 'row'), no = Math.abs(g(r, 'nose')); if (row > B + 150) break; if (row >= B) { on = true; break; }
+      if (!far || no > Math.abs(g(far, 'nose'))) far = r; if (no > 0.436 && g(r, 'foot') > 0.5) s[g(r, 'gear')] += g(r, 't') - g(L[j - 1], 't');
+    }
+    const r = L[i], d = x => (x * 57.2958).toFixed(0);
+    console.log(f.replace('.tsv', '').padEnd(20), pass, '|', g(r, 'v').toFixed(1), d(g(r, 'nose')), g(r, 'yaw').toFixed(2), '|', d(g(far, 'nose')), g(far, 'row').toFixed(0), g(far, 'v').toFixed(1), 'g' + g(far, 'gear'), g(far, 'rpm').toFixed(0), '|', [1, 2, 3, 0].map(x => s[x].toFixed(2)).join(' '), '|', on && Math.abs(g(far, 'nose')) < 1.2 ? 'yes' : on ? 'SPUN, came on' : 'LOST');
+  }
+}
