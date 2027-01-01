@@ -1,0 +1,3 @@
+#!/bin/bash
+# three.sh: the three further drives, one after another; stops if the game did not open or his folders differ
+cd /c/consonance-scratch/e-l421-out; for r in E-2-hcalm5-grid E-3-kmore1-hot2 E-4-hcalm5-hot2; do bash q/$r.sh > drive_$r.txt 2>&1; grep -q 'his folders the same' drive_$r.txt || { echo "STOPPED at $r"; tail -5 drive_$r.txt; exit 1; }; grep 'end reason' drive_$r.txt | cut -c1-300; bash after.sh ${r:4} C:/consonance-scratch/e-l421-out/runs/$r > read/${r:4}.all 2>&1; grep -E 'line to line|SAME|decisions, ' read/${r:4}.all | cut -c1-260; done; tasklist | grep -iE '^acs'; date

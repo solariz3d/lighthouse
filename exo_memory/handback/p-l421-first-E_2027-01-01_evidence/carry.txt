@@ -1,0 +1,14 @@
+# E's carry (L421, first drives from the hotlap spawn, 2027-01-01 02:1x)
+- **Where it stands:** Thunderhead, five drives, no whole lap. From the hotlap spawn K_more-1 falls at row 8,710 and H_calm5-end at 8,357, each twice, to 0.1 m alike. H_calm5-end from the grid: to 5,420, lost at the landing. Branches `e-l421` (no change) and `e-l421-rec`. Next by the graph: `packet_l421_drive_2027-01-01.md`.
+- **He said (1 Jan, 02:00): a test drive in Assetto needs no asking.** Tell him in a line, then open. Never beside an acs.exe of his; his folders compared after.
+- **Nose out AND quick over a crest loses the car** (8,320: 266 km/h with 19 degrees lost, 237 with 16 held, he 318 with 3). He throws after the crest.
+- **Practice fails them in the same places, too seldom:** 11 and 17 of 96 before the line against 2 of 2 and 2 of 2.
+- **The foot carries over:** near straights flat 21 % against 9 % on the same road; presses of the override no longer.
+- **In the air the old part holds the stick,** to 0.3 s after the touch. The column `stick` is what the net asks, `p_stick` what was pressed. Look which one a page means.
+- **Same files from the same spawn repeat to 0.1 m,** over 5 to 10 s. Over a lap they part.
+- **Build, drive, read on L,** in `C:/consonance-scratch/e-l421-out`: `car.sh <weights> <name>` (10 s), `car/<name>/go.sh` in the background (70 to 140 s), `after.sh <name> <run folder>` (3 s: end, folders, lap by the record, film sheet), `copies.cjs` (start on copies), `three.sh` (several in a row). More orders of a built car: `q/`.
+- **Lay drives side by side by position:** `across.cjs` (speed, nose, place across), `foot_to.cjs` and `straight_foot.cjs` (the foot), `turn.cjs` (turning, asked and pressed). His lap is in there as a name=file.
+- **Charlie's exam from the spawn** is in `c-l421-out/judge/<version>.json`, test H; G is the grid. Read which before quoting.
+- Network's times stand as in D1004: Thunderhead 123.900 from the grid.
+- The Centrifuge blow at 1,500 is the car's own folded jump jacks (D1005 floor). `Z:` on L is a subst to `d-to-l-1231/Zroot`.
+- Never name the graph's file in a shell command.
