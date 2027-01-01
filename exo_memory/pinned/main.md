@@ -32,9 +32,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 2027-01-01 11:4x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
 - L421: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600. Practice's car put right; whether practice pays in the game is NOT driven.
-- **OPEN, HUB: D1007, the canyon walls** (`loop/map_canyon_walls_2027-01-01.md`): B `land`, C `paint`, then C `look`. No release, hub build or Assetto map before his look.
+- **OPEN, HUB: D1007, the canyon walls** (`loop/map_canyon_walls_2027-01-01.md`): B `land`, C `paint`, then C `look`. No release, hub build or Assetto map before his look. That map's order carries the shadow cure: `loop/result_far_shadows_2027-01-01.md`.
 - **OPEN, ASSETTO: graph_D1006** (orders say `LAP: D1002`): `real` A runs; `home2` E waits for HIS word to Echo, do not ring; `seam` green. Landing: `packet_d1006_landing_2027-01-01.md`. Then, after the canyons, practice for pace (Bus Stop his way, his lines, more turbine, two drivers).
-- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause: I told him three wrong ones in a night (clock, wheelspin, "ahead for the first time"). Say "I think" until a second reading stands.
+- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause (three wrong in a night). Say "I think" until a second reading stands.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 record branches: never pushed.
 - Never merge a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
