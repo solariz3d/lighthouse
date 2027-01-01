@@ -1,0 +1,34 @@
+UNDER 8 GB 7.9
+long_coach exit 3 5.9 min, least free GB 7.9
+long_him exit 3 5.9 min, least free GB 7.9
+UNDER 8 GB 7.9
+long_him exit 3 0.9 min, least free GB 7.9
+long_coach exit 3 0.9 min, least free GB 7.9
+long_coach exit 3 10.7 min, least free GB 8.1
+long_him exit 3 10.7 min, least free GB 8.1
+UNDER 8 GB 7.5
+long_copy exit 3 2.4 min, least free GB 7.5
+long_none exit 3 2.5 min, least free GB 6.8
+UNDER 8 GB 8.0
+long_copy exit 3 1.3 min, least free GB 7.9
+long_none exit 3 1.3 min, least free GB 7.9
+UNDER 8 GB 7.5
+long_copy exit 3 1.5 min, least free GB 7.5
+long_none exit 3 1.5 min, least free GB 7.5
+UNDER 8 GB 7.9
+long_copy exit 3 1.0 min, least free GB 7.9
+long_none exit 3 1.0 min, least free GB 7.9
+UNDER 8 GB 7.8
+long_copy exit 3 0.8 min, least free GB 7.8
+long_none exit 3 0.8 min, least free GB 7.8
+UNDER 8 GB 7.9
+long_none exit 3 2.5 min, least free GB 7.9
+long_copy exit 3 2.5 min, least free GB 7.9
+UNDER 8 GB 7.9
+long_none exit 3 2.2 min, least free GB 7.9
+long_copy exit 3 2.2 min, least free GB 7.9
+UNDER 8 GB 7.9
+long_copy exit 3 2.6 min, least free GB 7.9
+long_none exit 3 2.6 min, least free GB 7.9
+long_none exit 4294967295 3.8 min, least free GB 8.5
+long_copy exit 0 12.9 min, least free GB 8.5

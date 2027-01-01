@@ -9,7 +9,7 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**NOW: L421 `pull` handed on GREEN** (`p-l421-pull-C_2027-01-01`), `c-l421` e5663d2, records `c-l421-rec`. Owed next: `practise`, the long run: `bash C:/consonance-scratch/c-l421-out/long.sh`, 50 min, under heavy-run, whose gate had counted my tries against it (ask the chair). Him 3, coach 0.3, nobody. First look at `-2`: do whole laps come back? His stick was not learnt by any pull. 3.2 GB a run, two at a time.
+**NOW: L421 `practise` handed on GREEN** (`p-l421-practise-C_2027-01-01`), code unchanged, `c-l421` e5663d2, records `c-l421-rec`. Owed next: `again` (packet_l421_again). Versions in `C:/consonance-scratch/c-l421-out/versions`: `long_none-3` (Thunderhead from the GRID 74 of 96, 121.6 s; Centrifuge 51 of 96, 297.6 from the spawn), `long_copy-4` (begun at the copy of him, his stick, 11 of 96, passes the bends before the line, no override: I had left it out). Next: the copy's line with his override copied; beside it `long_him`'s line with Bravo's `--pedal 1`. Exam: `node exam.js <versions>` there (ONLY=H:thunder, JOBS, QUARTERS), `press.js` for the override; look first at the cars lost before the line from the spawn, the game lost 2 of 2 where practice said 11 and 17 of 96. A practice grows to 4.5 GB and stops itself under 8 free, then goes on.
 
 **D1005 `foot`** (`p-d1005-foot-C_2026-12-31`): best `Z:/consonance/c-d1005/versions/H_calm5-end` (Thunderhead 120.7 s, flat 37 %). In the game: `K_more-1` Thunderhead 123.9 s, `L_free-3` Centrifuge 298.0.
 
