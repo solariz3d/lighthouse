@@ -87,9 +87,9 @@ How it moves. No generator, no transponder. Air enters the nose and is squeezed 
 
 How it moves. Under the jewels is a V10 hotblock of the old Uniron line, tuned for a propellant that would melt the customer car. Turbines flank it, their blade tips plated in beryllium so they can run hotter without stretching. Low down, the block works alone. Near 7,500 rpm the turbines' spare air reaches the pressure of the intake, the valves between them swing open, and both engines breathe as one: that is the step in the curve. Titanium-osmium longerons, hollow to the core, flex in time with the firing order and hand each shock back as forward motion.
 
-**grx.** Royalton calls it the future. Built in secret for the 91st Grand Prix, for Jack "Cannonball" Taylor. The show finish is velvet purple, platinum flake and two microns of copper-gold. The claim is 800 km/h. Under the floor is a hatch that no drawing explains.
+**grx.** Royalton's answer to the Mach 6, built for the 91st Grand Prix and Jack "Cannonball" Taylor. Both cars make 1168 bhp. The Mach 6 gets there with torque, the GRX with revs. Only two factories can make the transponder inside it, Royalton's and Musha's. Velvet purple paint, platinum flake, copper-gold plate.
 
-How it moves. At heart it is built like a Mach 6, though nobody at Royalton will say so: an engine, a six-speed gearbox you shift yourself, and drive to all four wheels. The secret sits between them. An inter-positive transponder, cast from ore mined on the Moon, feels the load on each wheel and passes torque along the spine to whichever can use it. Behind it is the lightest jet on the grid, awake almost before you ask. Its eight ports throw waste heat out as thrust. Each wheel can steer all the way round, which Royalton sells as T-360, and twenty-four ground effect channels hold the car to any surface, ceilings included.
+How it moves. It pulls to 12,000 rpm on short gears, and torque stays nearly flat from 6,000 up. Between the gearbox and the axles sits the inter-positive transponder, a centre differential with no clutches. A magnetic field joins the front and rear shafts, and shifting the field moves torque between them within one turn of the engine. That makes heat. Eight exchangers at the tail use it to expand the turbine's air, which adds thrust. The turbine is light and spools fast, so when the car is turned across the road the push comes early, aimed into the bend. Twenty-four channels under the floor keep the tyres loaded.
 
 **hangul.** Flagship of Togokhan Motors, the firm Tetsuo Togokhan built on precision and punishing road tests. His son Taejo drives it, and took the City-to-City two years running. At Fuji it landed on a rival's roof, fired its jump jacks and sent him into the volcano. Hangul is also an alphabet, designed to be easy to learn. The car is not.
 
@@ -146,3 +146,9 @@ His, 05:16: "also reading the GRX description, doesnt make sense, bc it has gear
 - **For the build:** the line breaker must come along (or its breaks be stored), and the fonts' licences.
 
 Open: his eye; the theme's name; his go to build.
+
+## 05:20: how the engine text should sound
+
+His, 05:20: "the grx description is still like grasping at straws like a larper"
+
+Rewritten. The fault: claims stacked up with no mechanism, and winks at the reader. The rule now: start from a true figure of the car, name one part, say what it does and what that leads to, and what the driver feels; no boast, no joke to cover a gap. For GRX the true figure is that it makes the same 1168 bhp as the Mach 6 (cars.json), at 10,800 rpm instead of 8,250, with 806 Nm against 1,065 and shorter gearing (final 3.667 against 2.625).
