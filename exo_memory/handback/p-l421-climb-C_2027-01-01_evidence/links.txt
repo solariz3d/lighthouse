@@ -1,0 +1,125 @@
+04:59:04 begins, no new link after 05:44, stops 05:50
+05:09:30 old and new program drive k_1n alike, 24 cars
+05:09:51 START n_big1-2 laps 186 of 192 (768 cars), 117.32 s (spawn 115.9, grid 118.8), button 12/14 %, touch 4, falls 1600:8 2500:4 7600:4 2200:2
+05:09:51 START l2_him-4 laps 158.5 of 192 (768 cars), 116.28 s (spawn 114.7, grid 117.9), button 12/13 %, touch 4, falls 7500:56 7600:30 2500:20 2200:14
+05:09:51 the floor: 179
+05:13:32 LINK a1 CHANGES HANDS; 2.8 + 0.9 min
+  choice, holder: n_big1-2 laps 185 of 192 (192 cars), 117.22 s (spawn 115.7, grid 118.8), button 12/14 %, touch 4, falls 1600:3 2500:2 6800:2
+  choice: o_ca1-3 laps 189 of 192 (192 cars), 116.08 s (spawn 114.7, grid 117.5), button 12/15 %, touch 2, falls 3600:3
+  choice: o_ca1-4 laps 181 of 192 (192 cars), 116.08 s (spawn 114.6, grid 117.5), button 13/15 %, touch 3, falls 7600:4 2500:2 1600:1 2200:1
+  choice: o_ca1-2 laps 180 of 192 (192 cars), 115.98 s (spawn 114.6, grid 117.4), button 12/15 %, touch 2, falls 2500:6 7400:2 3600:1 6800:1
+  choice: o_ca1-end laps 184 of 192 (192 cars), 116.65 s (spawn 115.1, grid 118.2), button 13/15 %, touch 4, falls 7600:5 5600:2 3600:1
+  fresh, holder: n_big1-2 laps 180 of 192 (384 cars), 117.23 s (spawn 115.8, grid 118.7), button 12/14 %, touch 4, falls 7600:8 1600:7 2500:2 8300:2
+  fresh, best:   o_ca1-3 laps 182.5 of 192 (384 cars), 116.26 s (spawn 114.8, grid 117.7), button 13/15 %, touch 2, falls 7600:9 2500:4 2200:2 3500:1
+05:14:02 LINK b1 holds; 3.3 + 0.9 min
+  choice, holder: n_big1-2 laps 183 of 192 (192 cars), 117.37 s (spawn 116.0, grid 118.8), button 12/14 %, touch 4, falls 7600:3 2500:2 1600:1 4300:1
+  choice: o_cb1-4 laps 188 of 192 (192 cars), 117.2 s (spawn 115.7, grid 118.7), button 12/14 %, touch 4, falls 7600:2 4800:1 5600:1
+  choice: o_cb1-3 laps 180 of 192 (192 cars), 116.7 s (spawn 115.1, grid 118.3), button 12/14 %, touch 7, falls 8100:7 2500:2 7600:2 7400:1
+  choice: o_cb1-end laps 168 of 192 (192 cars), 116.93 s (spawn 115.4, grid 118.5), button 12/15 %, touch 5, falls 2500:10 7600:8 5600:5 8100:1
+  choice: o_cb1-2 laps 144 of 192 (192 cars), 115.23 s (spawn 113.7, grid 116.7), button 13/15 %, touch 7, falls 8100:15 7600:14 2500:5 7400:5
+  fresh, holder: n_big1-2 laps 187 of 192 (384 cars), 117.31 s (spawn 115.8, grid 118.8), button 12/14 %, touch 4, falls 4300:2 4800:2 7500:2 7600:2
+  fresh, best:   o_cb1-4 laps 187 of 192 (384 cars), 117.11 s (spawn 115.6, grid 118.6), button 12/14 %, touch 5, falls 7600:5 1400:1 2500:1 5600:1
+05:16:51 LINK a2 holds; 2.8 + 0.5 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 181 of 192 (192 cars), 116.29 s (spawn 114.9, grid 117.7), button 13/15 %, touch 3, falls 7600:4 2500:3 3600:2 7400:1
+  choice: o_ca2-3 laps 189 of 192 (192 cars), 117.74 s (spawn 116.2, grid 119.3), button 11/13 %, touch 2, falls 2500:1 4800:1 7600:1
+  choice: o_ca2-4 laps 180 of 192 (192 cars), 117.83 s (spawn 116.3, grid 119.4), button 11/13 %, touch 4, falls 1600:2 4300:2 8300:2 8400:2
+  choice: o_ca2-2 laps 191 of 192 (192 cars), 118.96 s (spawn 117.6, grid 120.3), button 11/13 %, touch 2, falls 7400:1
+  choice: o_ca2-end laps 168 of 192 (192 cars), 118.24 s (spawn 116.7, grid 119.8), button 11/13 %, touch 4, falls 1600:6 4300:5 8300:5 8400:4
+05:17:15 LINK b2 holds; 2.8 + 0.5 min; none near the holder on the starts of the choice
+  choice, holder: n_big1-2 laps 189 of 192 (192 cars), 117.53 s (spawn 116.0, grid 119.1), button 12/14 %, touch 4, falls 2500:2 7600:1
+  choice: o_cb2-end laps 173 of 192 (192 cars), 116.07 s (spawn 114.8, grid 117.4), button 13/15 %, touch 6, falls 6800:6 1600:5 2500:3 7500:2
+  choice: o_cb2-2 laps 188 of 192 (192 cars), 118.55 s (spawn 117.1, grid 120.0), button 11/12 %, touch 5, falls 2500:3 1600:1
+  choice: o_cb2-3 laps 172 of 192 (192 cars), 117.32 s (spawn 116.0, grid 118.7), button 12/14 %, touch 6, falls 4300:8 1600:4 2500:3 6800:3
+  choice: o_cb2-4 laps 168 of 192 (192 cars), 116.99 s (spawn 115.6, grid 118.4), button 12/14 %, touch 6, falls 1600:10 4300:4 6800:3 7500:3
+05:20:17 LINK a3 holds; 3 + 0.5 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 181 of 192 (192 cars), 116.03 s (spawn 114.7, grid 117.4), button 13/15 %, touch 2, falls 3600:4 7600:4 2200:1 2500:1
+  choice: o_ca3-2 laps 174 of 192 (192 cars), 115.79 s (spawn 114.3, grid 117.3), button 14/16 %, touch 2, falls 7600:10 2500:3 8100:3 7400:2
+  choice: o_ca3-3 laps 173 of 192 (192 cars), 115.87 s (spawn 114.3, grid 117.4), button 14/16 %, touch 3, falls 7600:13 7400:3 1600:1 2500:1
+  choice: o_ca3-end laps 171 of 192 (192 cars), 115.84 s (spawn 114.3, grid 117.4), button 14/16 %, touch 2, falls 7600:15 6800:3 1600:1 7400:1
+  choice: o_ca3-4 laps 163 of 192 (192 cars), 116 s (spawn 114.5, grid 117.6), button 14/17 %, touch 2, falls 7600:19 1400:2 6800:2 7400:2
+05:20:38 LINK b3 holds; 2.9 + 0.5 min; none near the holder on the starts of the choice
+  choice, holder: n_big1-2 laps 185 of 192 (192 cars), 117.28 s (spawn 115.7, grid 118.8), button 12/14 %, touch 5, falls 2500:2 7600:2 1600:1 2300:1
+  choice: o_cb3-3 laps 177 of 192 (192 cars), 117.38 s (spawn 116.1, grid 118.7), button 12/15 %, touch 2, falls 7600:7 2500:4 1600:3 4300:1
+  choice: o_cb3-end laps 171 of 192 (192 cars), 117.01 s (spawn 115.5, grid 118.5), button 12/15 %, touch 3, falls 7600:16 1600:2 2200:1 2500:1
+  choice: o_cb3-2 laps 177 of 192 (192 cars), 117.93 s (spawn 116.5, grid 119.3), button 11/13 %, touch 3, falls 1600:4 7600:3 8300:3 8400:3
+  choice: o_cb3-4 laps 174 of 192 (192 cars), 118.42 s (spawn 117.0, grid 119.8), button 12/14 %, touch 3, falls 7600:9 1600:3 4300:3 2500:1
+05:23:45 LINK a4 holds; 3 + 0.4 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 182 of 192 (192 cars), 116.41 s (spawn 115.0, grid 117.8), button 13/15 %, touch 2, falls 2500:3 3600:3 7600:3 2200:1
+  choice: o_ca4-2 laps 182 of 192 (192 cars), 117.44 s (spawn 115.9, grid 119.0), button 12/15 %, touch 3, falls 6800:3 7600:3 7400:2 400:1
+  choice: o_ca4-3 laps 172 of 192 (192 cars), 116.65 s (spawn 115.2, grid 118.1), button 13/15 %, touch 2, falls 7600:11 6800:3 2500:2 6900:2
+  choice: o_ca4-4 laps 158 of 192 (192 cars), 116.88 s (spawn 115.3, grid 118.5), button 13/15 %, touch 2, falls 7600:22 6800:5 2500:4 400:1
+  choice: o_ca4-end laps 115 of 192 (192 cars), 117.61 s (spawn 116.0, grid 119.2), button 13/16 %, touch 2, falls 7600:60 6800:8 2500:3 5600:3
+05:24:14 LINK b4 holds; 2.8 + 0.8 min
+  choice, holder: n_big1-2 laps 183 of 192 (192 cars), 117.2 s (spawn 115.7, grid 118.7), button 12/14 %, touch 5, falls 1600:4 7600:2 2200:1 2500:1
+  choice: o_cb4-end laps 171 of 192 (192 cars), 115.32 s (spawn 113.9, grid 116.8), button 15/17 %, touch 9, falls 1600:9 4300:4 6800:2 7600:2
+  choice: o_cb4-2 laps 177 of 192 (192 cars), 116.8 s (spawn 115.3, grid 118.3), button 13/15 %, touch 2, falls 1600:4 7500:3 7600:2 2200:1
+  choice: o_cb4-3 laps 170 of 192 (192 cars), 116.48 s (spawn 115.1, grid 117.9), button 13/15 %, touch 5, falls 1600:10 7600:3 2200:2 2500:2
+  choice: o_cb4-4 laps 159 of 192 (192 cars), 115.57 s (spawn 114.2, grid 116.9), button 14/17 %, touch 9, falls 1600:15 4300:7 2500:4 2200:3
+  fresh, holder: n_big1-2 laps 185 of 192 (384 cars), 117.2 s (spawn 115.7, grid 118.8), button 12/14 %, touch 4, falls 1600:3 8100:3 2500:2 7600:2
+  fresh, best:   o_cb4-end laps 174.5 of 192 (384 cars), 115.31 s (spawn 113.9, grid 116.8), button 15/17 %, touch 9, falls 1600:17 4300:9 2500:2 4800:2
+05:26:05 o_cb5: 7.1 GB free, stops and goes on
+05:26:06 o_ca5: 7.2 GB free, stops and goes on
+05:26:07 waits: 5.9 GB free, the game is open
+05:28:19 waits: 8.1 GB free, the game is open
+05:31:13 LINK b5 holds; 6.6 + 0.4 min; none near the holder on the starts of the choice
+  choice, holder: n_big1-2 laps 184 of 192 (192 cars), 117.39 s (spawn 115.9, grid 118.9), button 12/14 %, touch 4, falls 7600:3 7500:2 2500:1 4300:1
+  choice: o_cb5-2 laps 169 of 192 (192 cars), 116.5 s (spawn 115.0, grid 118.0), button 12/15 %, touch 4, falls 4300:8 1600:5 2500:3 6800:3
+  choice: o_cb5-3 laps 175 of 192 (192 cars), 117.67 s (spawn 116.3, grid 119.0), button 11/14 %, touch 2, falls 7500:6 1600:4 2500:2 4300:2
+  choice: o_cb5-4 laps 176 of 192 (192 cars), 118.46 s (spawn 117.0, grid 119.9), button 11/13 %, touch 2, falls 4300:6 1600:4 2500:3 4400:2
+  choice: o_cb5-end laps 176 of 192 (192 cars), 118.57 s (spawn 117.2, grid 120.0), button 11/13 %, touch 3, falls 1600:6 4300:4 4800:2 2500:1
+05:31:14 LINK a5 holds; 7.1 + 0.4 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 188 of 192 (192 cars), 116.29 s (spawn 114.8, grid 117.8), button 12/15 %, touch 2, falls 7600:2 3600:1 7400:1
+  choice: o_ca5-2 laps 186 of 192 (192 cars), 117 s (spawn 115.5, grid 118.5), button 11/13 %, touch 2, falls 7500:2 8400:2 4400:1 7600:1
+  choice: o_ca5-3 laps 179 of 192 (192 cars), 116.23 s (spawn 114.8, grid 117.6), button 12/14 %, touch 2, falls 7600:7 7500:3 6800:1 7400:1
+  choice: o_ca5-end laps 184 of 192 (192 cars), 116.97 s (spawn 115.5, grid 118.5), button 11/13 %, touch 2, falls 7600:6 3600:1 8300:1
+  choice: o_ca5-4 laps 171 of 192 (192 cars), 116.2 s (spawn 114.7, grid 117.7), button 12/14 %, touch 3, falls 7600:9 3600:6 4800:2 3500:1
+05:32:16 o_ca6: 7.9 GB free, stops and goes on
+05:32:16 o_cb6: 7.9 GB free, stops and goes on
+05:32:18 waits: 6.4 GB free, the game is open
+05:32:53 ended by hand after ten links: links 6 had run one minute and do not count; the narrow cars follow in w_climb.txt
+
+== narrower practice cars
+05:32:57 begins, no new link after 05:46, stops 05:51
+05:39:45 begins, no new link after 05:52, stops 05:57
+05:42:07 old and new program drive k_1n alike, 24 cars
+05:42:07 START n_big1-2 laps 186 of 192 (768 cars), 117.32 s (spawn 115.9, grid 118.8), button 12/14 %, touch 4, falls 1600:8 2500:4 7600:4 2200:2
+05:42:07 START l2_him-4 laps 158.5 of 192 (768 cars), 116.28 s (spawn 114.7, grid 117.9), button 12/13 %, touch 4, falls 7500:56 7600:30 2500:20 2200:14
+05:42:07 the floor: 179
+05:43:52 w_cb1: 7.8 GB free, stops and goes on
+05:43:52 w_ca1: 7.8 GB free, stops and goes on
+05:43:56 waits: 5.6 GB free, the game is open
+05:46:06 waits: 19.0 GB free
+05:47:48 w_ca1: 7.8 GB free, stops and goes on
+05:47:48 w_cb1: 7.8 GB free, stops and goes on
+05:47:51 waits: 7.8 GB free, the game is open
+05:50:01 waits: 17.4 GB free
+05:50:58 LINK a1 holds; 8.6 + 0.3 min; none near the holder on the starts of the choice
+  choice, holder: n_big1-2 laps 184 of 192 (192 cars), 117.23 s (spawn 115.8, grid 118.6), button 12/14 %, touch 5, falls 1600:3 4300:2 2500:1 7500:1
+  choice: w_ca1-4 laps 170 of 192 (192 cars), 115.87 s (spawn 114.2, grid 117.5), button 12/14 %, touch 2, falls 7600:5 2500:3 4300:3 2200:2
+  choice: w_ca1-2 laps 168 of 192 (192 cars), 116.61 s (spawn 115.0, grid 118.2), button 12/14 %, touch 5, falls 8300:6 2500:4 7500:3 7600:3
+  choice: w_ca1-3 laps 162 of 192 (192 cars), 115.91 s (spawn 114.4, grid 117.4), button 13/15 %, touch 3, falls 2500:6 7600:5 7500:4 8300:3
+  choice: w_ca1-end laps 156 of 192 (192 cars), 115.9 s (spawn 114.4, grid 117.4), button 12/14 %, touch 2, falls 4300:10 7500:4 8300:4 8400:4
+05:51:25 LINK b1 holds; 9 + 0.3 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 183 of 192 (192 cars), 116.24 s (spawn 114.7, grid 117.8), button 13/15 %, touch 2, falls 2500:6 2200:1 3600:1 7500:1
+  choice: w_cb1-end laps 162 of 192 (192 cars), 115.41 s (spawn 113.9, grid 116.9), button 13/15 %, touch 4, falls 2500:15 7600:11 7400:2 7500:1
+  choice: w_cb1-4 laps 154 of 192 (192 cars), 114.92 s (spawn 113.4, grid 116.4), button 13/16 %, touch 3, falls 2500:15 7600:11 8100:4 7500:3
+  choice: w_cb1-2 laps 148 of 192 (192 cars), 114.3 s (spawn 112.7, grid 115.9), button 14/16 %, touch 3, falls 2500:18 7600:11 5600:6 8100:3
+  choice: w_cb1-3 laps 143 of 192 (192 cars), 114.59 s (spawn 113.1, grid 116.1), button 14/16 %, touch 3, falls 7600:21 2500:11 8100:6 2200:3
+05:53:54 LINK a2 holds; 2.6 + 0.4 min; none near the holder on the starts of the choice
+  choice, holder: n_big1-2 laps 184 of 192 (192 cars), 117.43 s (spawn 115.9, grid 118.9), button 12/14 %, touch 5, falls 2500:2 4300:1 4400:1 6800:1
+  choice: w_ca2-2 laps 169 of 192 (192 cars), 116.42 s (spawn 114.9, grid 117.9), button 12/14 %, touch 4, falls 2500:5 6800:5 1600:4 7500:3
+  choice: w_ca2-4 laps 165 of 192 (192 cars), 116.54 s (spawn 115.0, grid 118.1), button 13/15 %, touch 3, falls 6800:9 1600:4 2500:4 7600:4
+  choice: w_ca2-end laps 157 of 192 (192 cars), 116.23 s (spawn 114.8, grid 117.7), button 13/15 %, touch 3, falls 6800:11 1600:5 400:4 4300:3
+  choice: w_ca2-3 laps 149 of 192 (192 cars), 116.23 s (spawn 114.8, grid 117.6), button 13/15 %, touch 2, falls 6800:19 1600:9 2500:5 7600:3
+05:54:13 LINK b2 holds; 2.5 + 0.3 min; none near the holder on the starts of the choice
+  choice, holder: o_ca1-3 laps 182 of 192 (192 cars), 116.3 s (spawn 114.8, grid 117.8), button 12/15 %, touch 2, falls 7600:4 7500:2 2200:1 2500:1
+  choice: w_cb2-4 laps 168 of 192 (192 cars), 114.92 s (spawn 113.4, grid 116.4), button 13/15 %, touch 3, falls 7600:12 2200:6 2500:5 400:1
+  choice: w_cb2-3 laps 171 of 192 (192 cars), 115.31 s (spawn 113.7, grid 116.9), button 13/15 %, touch 4, falls 7600:7 2200:6 2500:5 500:1
+  choice: w_cb2-2 laps 169 of 192 (192 cars), 115.16 s (spawn 113.5, grid 116.8), button 13/15 %, touch 3, falls 7600:15 2500:4 2200:3 8100:1
+  choice: w_cb2-end laps 149 of 192 (192 cars), 114.23 s (spawn 112.5, grid 115.9), button 14/16 %, touch 2, falls 7600:23 2200:6 5600:5 400:2
+05:54:13 at the end, all holders on starts nobody was chosen by: l2_him-4, n_big1-2, o_ca1-3, o_cb4-end
+05:54:48 END l2_him-4 laps 159.8 of 192 (768 cars), 116.18 s (spawn 114.6, grid 117.7), button 12/13 %, touch 5, falls 7500:48 7600:39 2500:18 2200:13
+05:54:48 END n_big1-2 laps 182.5 of 192 (768 cars), 117.23 s (spawn 115.8, grid 118.7), button 12/14 %, touch 4, falls 1600:12 2500:7 4300:6 2200:3
+05:54:48 END o_ca1-3 laps 183 of 192 (768 cars), 116.19 s (spawn 114.7, grid 117.7), button 12/15 %, touch 3, falls 7600:12 2500:10 2200:5 3600:4
+05:54:48 END o_cb4-end laps 165.8 of 192 (768 cars), 115.37 s (spawn 113.9, grid 116.8), button 15/18 %, touch 9, falls 1600:36 4300:25 2500:14 6800:7
+05:54:48 over
