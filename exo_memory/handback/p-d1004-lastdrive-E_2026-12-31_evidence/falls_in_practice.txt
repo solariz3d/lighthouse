@@ -1,0 +1,75 @@
+== kmore1sak_b30
+row 3800 478 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+row 3900 479 km/h | game: widest nose 11 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 19
+row 3950 468 km/h | game: widest nose 7 | practice lost 63/64, widest nose: middle 17, 1 in 10 over 18
+row 4000 466 km/h | game: widest nose 0 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+== kmore1sak_k1
+row 3800 478 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+row 3900 479 km/h | game: widest nose 11 | practice lost 1/64, widest nose: middle 15, 1 in 10 over 19
+row 3950 468 km/h | game: widest nose 7 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 15
+row 4000 466 km/h | game: widest nose 0 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 17
+== kmore1sak_t9
+row 3800 478 km/h | game: widest nose 15 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 25
+row 3900 479 km/h | game: widest nose 11 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 20
+row 3950 468 km/h | game: widest nose 7 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 14
+row 4000 466 km/h | game: widest nose 0 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 16
+== lfree3ch_b30
+row 1200 458 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 15
+row 1440 459 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+row 1480 459 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 16
+row 1500 419 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 21
+== lfree3ch_k1
+row 1200 458 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 27
+row 1440 459 km/h | game: widest nose 13 | practice lost 1/64, widest nose: middle 18, 1 in 10 over 28
+row 1480 459 km/h | game: widest nose 13 | practice lost 1/64, widest nose: middle 14, 1 in 10 over 27
+row 1500 419 km/h | game: widest nose 13 | practice lost 4/64, widest nose: middle 19, 1 in 10 over 35
+== lfree3ch_t9
+row 1200 458 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 24
+row 1440 459 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 29
+row 1480 459 km/h | game: widest nose 13 | practice lost 2/64, widest nose: middle 14, 1 in 10 over 25
+row 1500 419 km/h | game: widest nose 13 | practice lost 4/64, widest nose: middle 19, 1 in 10 over 33
+== lfree4c_b30
+row 1200 462 km/h | game: widest nose 8 | practice lost 0/64, widest nose: middle 13, 1 in 10 over 16
+row 1440 464 km/h | game: widest nose 17 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 16
+row 1480 470 km/h | game: widest nose 17 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+row 1500 449 km/h | game: widest nose 17 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 15
+== lfree4c_k1
+row 1200 462 km/h | game: widest nose 8 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 23
+row 1440 464 km/h | game: widest nose 17 | practice lost 4/64, widest nose: middle 19, 1 in 10 over 29
+row 1480 470 km/h | game: widest nose 17 | practice lost 2/64, widest nose: middle 15, 1 in 10 over 25
+row 1500 449 km/h | game: widest nose 17 | practice lost 1/64, widest nose: middle 14, 1 in 10 over 22
+== lfree4c_t9
+row 1200 462 km/h | game: widest nose 8 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 24
+row 1440 464 km/h | game: widest nose 17 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 29
+row 1480 470 km/h | game: widest nose 17 | practice lost 3/64, widest nose: middle 16, 1 in 10 over 26
+row 1500 449 km/h | game: widest nose 17 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 22
+== mdear2sak_b30
+row 400 423 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 29
+row 500 374 km/h | game: widest nose 38 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 30
+row 550 335 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 30
+row 600 317 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 28
+== mdear2sak_k1
+row 400 423 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 500 374 km/h | game: widest nose 38 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 26
+row 550 335 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 27
+row 600 317 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 26
+== mdear2sak_t9
+row 400 423 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+row 500 374 km/h | game: widest nose 38 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 26
+row 550 335 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 27
+row 600 317 km/h | game: widest nose 58 | practice lost 0/64, widest nose: middle 25, 1 in 10 over 26
+== pchcenh_b30
+row 1200 451 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 18
+row 1440 433 km/h | game: widest nose 47 | practice lost 0/64, widest nose: middle 15, 1 in 10 over 17
+row 1480 430 km/h | game: widest nose 47 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+row 1500 420 km/h | game: widest nose 47 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+== pchcenh_k1
+row 1200 451 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 17, 1 in 10 over 27
+row 1440 433 km/h | game: widest nose 47 | practice lost 2/64, widest nose: middle 18, 1 in 10 over 27
+row 1480 430 km/h | game: widest nose 47 | practice lost 3/64, widest nose: middle 18, 1 in 10 over 29
+row 1500 420 km/h | game: widest nose 47 | practice lost 3/64, widest nose: middle 17, 1 in 10 over 41
+== pchcenh_t9
+row 1200 451 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 17, 1 in 10 over 24
+row 1440 433 km/h | game: widest nose 47 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 29
+row 1480 430 km/h | game: widest nose 47 | practice lost 1/64, widest nose: middle 17, 1 in 10 over 31
+row 1500 420 km/h | game: widest nose 47 | practice lost 4/64, widest nose: middle 17, 1 in 10 over 40

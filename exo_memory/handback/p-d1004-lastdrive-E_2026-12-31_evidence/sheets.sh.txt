@@ -1,0 +1,4 @@
+#!/bin/bash
+# sheets.sh <name>=<film.mp4>=<s,s,..> ... : one sheet a film, its frames at those seconds, into look/sheet_<name>.jpg; films side by side, one decode at a time each
+O=Z:/consonance/e-d1004/look; for x in "$@"; do IFS='=' read -r n f ts <<<"$x"; ( i=0; for t in ${ts//,/ }; do ffmpeg -v error -y -ss $t -i "$f" -frames:v 1 -vf scale=640:-2 $O/s_${n}_$(printf %02d $i).jpg; i=$((i+1)); done
+ ffmpeg -v error -y -i $O/s_${n}_%02d.jpg -vf tile=3x$(((i+2)/3)) -frames:v 1 $O/sheet_$n.jpg && rm $O/s_${n}_*.jpg && echo "$n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s" ) & done; wait

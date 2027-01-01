@@ -1,0 +1,11 @@
+# all ten network drives at Centrifuge's knock, rows 1420 to 1600: node knock.cjs 1420 1600 <drives>
+ufarcen    comes 426 km/h, -3.6 across | hardest -10.4 g at row 1511, height 0.09 | at row 1600: 377 km/h, 7.7 across
+ufarcenb   comes 435 km/h, -3.6 across | hardest -14.4 g at row 1595, height 1.16 | at row 1600: 337 km/h, 8.9 across
+pchcen     comes 429 km/h, -3.4 across | hardest -4.6 g at row 1476, height 0.08 | at row 1600: 468 km/h, 1.8 across
+pchcenb    comes 424 km/h, -3.4 across | hardest -4.2 g at row 1429, height 0.06 | at row 1600: 490 km/h, 0.6 across
+pchceng    comes 419 km/h, -3.4 across | hardest -8.0 g at row 1483, height 0.07 | at row 1600: 426 km/h, 6.4 across
+pchcenh    comes 434 km/h, -3.8 across | hardest -19.8 g at row 1596, height 2.75 | at row 1600: 314 km/h, 12.1 across
+lfree3c    comes 461 km/h, -1.3 across | hardest -10.8 g at row 1589, height 1.24 | at row 1600: 394 km/h, 9.1 across
+lfree3cg   comes 461 km/h, -1.1 across | hardest -15.8 g at row 1519, height 0.15 | at row 1600: 355 km/h, 10.1 across
+lfree3ch   comes 462 km/h, -1.2 across | hardest -19.7 g at row 1545, height 0.17 | at row 1600: 338 km/h, 18.1 across
+lfree4c    comes 467 km/h, -1.0 across | hardest -13.4 g at row 1553, height 0.14 | at row 1600: 352 km/h, 13.9 across

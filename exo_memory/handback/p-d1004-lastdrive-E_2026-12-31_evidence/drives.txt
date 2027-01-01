@@ -1,0 +1,12 @@
+# every drive of the evening, by rowl.sh: the game's clock, where it ended, the folders
+21:09:52 kmore1g: lap=1;ms=124064  | last: 127.0 s row 274, 237 km/h, nose 18 | "collisions":0 | freezes 0; his folders the same | 
+21:12:27 mmore3eag: lap=1;ms=106130  | last: 109.2 s row 296, 306 km/h, nose -3 | "collisions":48 | freezes 0; his folders the same | 
+21:13:25 mdear2sak: NO LAP | last: 13.8 s row 927, 203 km/h, nose 39 | "collisions":30 | freezes 0; his folders the same | e_d903_mdear2sak 8.5 614 318 58 2.9 +0.80 +0.09 +0.23 +0.14 Lost Struck
+21:19:25 lfree3cg: lap=1;ms=301575  | last: 303.2 s row 257, 490 km/h, nose 6 | "collisions":1416 | freezes 0; his folders the same | 
+21:22:23 mmore3eagg: lap=1;ms=106672  | last: 109.7 s row 288, 300 km/h, nose -5 | "collisions":36 | freezes 0; his folders the same | 
+21:23:52 kmore1sak: NO LAP | last: 42.2 s row 4266, 300 km/h, nose -175 | "collisions":76 | freezes 0; his folders the same | 
+21:25:00 lfree4c: NO LAP | last: 22.2 s row 20344, 188 km/h, nose 154 | "collisions":127 | freezes 0; his folders the same | e_d903_lfree4c 17.8 1597 349 17 0.1 +1.00 -0.22 -0.14 +0.08 Lost -
+21:29:39 ufarsakg: NO LAP | last: 213.1 s row 21690, 593 km/h, nose -0 | "collisions":106 | freezes 0; his folders the same | 
+21:30:47 lfree3ch: NO LAP | last: 22.6 s row 23055, 313 km/h, nose 111 | "collisions":49 | freezes 0; his folders the same | 
+21:37:28 pchceng: lap=1;ms=307381  | last: 309.0 s row 251, 491 km/h, nose 5 | "collisions":608 | freezes 0; his folders the same | 
+21:38:37 pchcenh: NO LAP | last: 21.3 s row 20239, 374 km/h, nose 32 | "collisions":46 | freezes 0; his folders the same | e_d903_pchcenh 18.6 1595 326 47 0.2 +1.00 +0.23 +0.26 +0.03 Lost -

@@ -1,0 +1,4 @@
+# K_more-1's foot, row 300 to the line
+e_d903_ufar.tsv 120.7 s: flat 18.3 (0.15), part 68.0 (0.56), off 5.7 (0.05), brake 28.8 (0.24) | flat stretch, mean 0.68 s, longest 6.7 | nose over 20: 10.5 s
+e_d903_kmore1.tsv 117.8 s: flat 23.5 (0.20), part 60.5 (0.51), off 6.6 (0.06), brake 27.2 (0.23) | flat stretch, mean 0.62 s, longest 7.7 | nose over 20: 9.0 s
+e_d903_kmore1g.tsv 117.7 s: flat 23.3 (0.20), part 59.9 (0.51), off 7.1 (0.06), brake 27.3 (0.23) | flat stretch, mean 0.65 s, longest 7.7 | nose over 20: 9.1 s
