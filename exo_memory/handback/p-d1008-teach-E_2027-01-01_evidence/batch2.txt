@@ -1,0 +1,55 @@
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+lineB exit 0
+lineA exit 0
+ped2 exit 0
+both2 exit 0
+bothB exit 0
+lineB82 exit 0
+OUT	lineA-3	thunderh	91/96	112.5	before 2.4	in 2.5	off the line 0.34	button of flat 0.18	of all 0.13	at 250 0.00 2000 0.00 7600 0.03 8750 0.00
+OUT	lineA-3	thunderh	91/96	116.4	before 2.4	in 2.7	off the line 0.32	button of flat 0.20	of all 0.15	at 250 0.27 2000 0.00 7600 0.04 8750 0.00
+OUT	lineA-3	centrifu	0/48	NaN	before 3.2	in 1.9	off the line 0.42	button of flat 0.09	of all 0.09	at 250 0.00 2000 0.00 7600 0.73 8750 0.00
+OUT	lineA-3	sakura_s	0/48	NaN	before 3.3	in 0.8	off the line 0.39	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	lineA-end	thunderh	91/96	113.2	before 2.4	in 2.4	off the line 0.33	button of flat 0.16	of all 0.12	at 250 0.00 2000 0.00 7600 0.02 8750 0.00
+OUT	lineA-end	thunderh	88/96	116.8	before 2.4	in 2.7	off the line 0.32	button of flat 0.18	of all 0.14	at 250 0.22 2000 0.00 7600 0.03 8750 0.00
+OUT	lineA-end	centrifu	2/48	304.0	before 2.9	in 2.1	off the line 0.43	button of flat 0.08	of all 0.08	at 250 0.00 2000 0.00 7600 0.57 8750 0.00
+OUT	lineA-end	sakura_s	0/48	NaN	before 3.4	in 0.9	off the line 0.39	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	lineB-3	thunderh	95/96	114.7	before 2.4	in 2.2	off the line 0.34	button of flat 0.17	of all 0.12	at 250 0.00 2000 0.00 7600 0.01 8750 0.00
+OUT	lineB-3	thunderh	96/96	118.2	before 2.4	in 2.5	off the line 0.32	button of flat 0.19	of all 0.13	at 250 0.22 2000 0.00 7600 0.01 8750 0.00
+OUT	lineB-3	centrifu	0/48	NaN	before 2.7	in 1.7	off the line 0.44	button of flat 0.09	of all 0.08	at 250 0.00 2000 0.00 7600 0.61 8750 0.00
+OUT	lineB-3	sakura_s	0/48	NaN	before 3.5	in 0.4	off the line 0.42	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	lineB-end	thunderh	93/96	113.4	before 2.4	in 2.5	off the line 0.34	button of flat 0.17	of all 0.13	at 250 0.00 2000 0.00 7600 0.03 8750 0.00
+OUT	lineB-end	thunderh	91/96	116.9	before 2.4	in 2.8	off the line 0.32	button of flat 0.20	of all 0.15	at 250 0.24 2000 0.00 7600 0.03 8750 0.00
+OUT	lineB-end	centrifu	0/48	NaN	before 2.8	in 1.7	off the line 0.44	button of flat 0.11	of all 0.10	at 250 0.00 2000 0.00 7600 0.70 8750 0.00
+OUT	lineB-end	sakura_s	0/48	NaN	before 3.3	in 0.5	off the line 0.41	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	ped2-3	thunderh	94/96	113.5	before 2.5	in 2.3	off the line 0.35	button of flat 0.16	of all 0.11	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	ped2-3	thunderh	86/96	117.0	before 2.4	in 2.5	off the line 0.33	button of flat 0.19	of all 0.13	at 250 0.18 2000 0.00 7600 0.02 8750 0.00
+OUT	ped2-3	centrifu	0/48	NaN	before 2.4	in 1.7	off the line 0.43	button of flat 0.07	of all 0.08	at 250 0.00 2000 0.00 7600 0.40 8750 0.00
+OUT	ped2-3	sakura_s	0/48	NaN	before 3.3	in 0.7	off the line 0.38	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	ped2-end	thunderh	42/96	113.3	before 2.3	in 2.2	off the line 0.36	button of flat 0.20	of all 0.13	at 250 0.00 2000 0.00 7600 0.37 8750 0.00
+OUT	ped2-end	thunderh	59/96	116.8	before 2.2	in 2.5	off the line 0.35	button of flat 0.22	of all 0.14	at 250 0.14 2000 0.00 7600 0.36 8750 0.00
+OUT	ped2-end	centrifu	6/48	303.4	before 2.9	in 2.1	off the line 0.43	button of flat 0.13	of all 0.12	at 250 0.00 2000 0.00 7600 0.28 8750 0.00
+OUT	ped2-end	sakura_s	0/48	NaN	before 3.1	in 0.7	off the line 0.37	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	both2-3	thunderh	94/96	114.1	before 2.4	in 2.3	off the line 0.34	button of flat 0.17	of all 0.11	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	both2-3	thunderh	95/96	117.5	before 2.5	in 2.6	off the line 0.32	button of flat 0.19	of all 0.12	at 250 0.17 2000 0.00 7600 0.00 8750 0.00
+OUT	both2-3	centrifu	0/48	NaN	before 2.9	in 2.1	off the line 0.43	button of flat 0.11	of all 0.10	at 250 0.00 2000 0.00 7600 0.47 8750 0.00
+OUT	both2-3	sakura_s	0/48	NaN	before 3.5	in 0.5	off the line 0.40	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	both2-end	thunderh	92/96	113.8	before 2.5	in 2.4	off the line 0.34	button of flat 0.18	of all 0.11	at 250 0.00 2000 0.00 7600 0.01 8750 0.00
+OUT	both2-end	thunderh	89/96	117.3	before 2.5	in 2.7	off the line 0.32	button of flat 0.22	of all 0.13	at 250 0.15 2000 0.00 7600 0.04 8750 0.00
+OUT	both2-end	centrifu	0/48	NaN	before 2.7	in 2.1	off the line 0.41	button of flat 0.08	of all 0.07	at 250 0.00 2000 0.00 7600 0.55 8750 0.00
+OUT	both2-end	sakura_s	0/48	NaN	before 3.4	in 0.7	off the line 0.38	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	bothB-3	thunderh	88/96	113.4	before 2.5	in 2.4	off the line 0.35	button of flat 0.18	of all 0.11	at 250 0.00 2000 0.00 7600 0.01 8750 0.00
+OUT	bothB-3	thunderh	90/96	117.0	before 2.4	in 2.7	off the line 0.33	button of flat 0.19	of all 0.13	at 250 0.19 2000 0.00 7600 0.01 8750 0.00
+OUT	bothB-3	centrifu	1/48	304.4	before 3.0	in 2.7	off the line 0.41	button of flat 0.18	of all 0.13	at 250 0.00 2000 0.00 7600 0.43 8750 0.00
+OUT	bothB-3	sakura_s	0/48	NaN	before 3.3	in 1.0	off the line 0.36	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	bothB-end	thunderh	92/96	112.2	before 2.6	in 2.6	off the line 0.34	button of flat 0.18	of all 0.11	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	bothB-end	thunderh	91/96	115.8	before 2.4	in 2.9	off the line 0.33	button of flat 0.21	of all 0.13	at 250 0.15 2000 0.00 7600 0.00 8750 0.00
+OUT	bothB-end	centrifu	5/48	302.6	before 2.9	in 2.6	off the line 0.41	button of flat 0.16	of all 0.13	at 250 0.00 2000 0.00 7600 0.44 8750 0.00
+OUT	bothB-end	sakura_s	0/48	NaN	before 3.2	in 1.0	off the line 0.36	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	lineB82-3	thunderh	95/96	112.0	before 2.5	in 2.6	off the line 0.34	button of flat 0.19	of all 0.14	at 250 0.00 2000 0.00 7600 0.04 8750 0.00
+OUT	lineB82-3	thunderh	90/96	115.8	before 2.4	in 2.9	off the line 0.32	button of flat 0.22	of all 0.15	at 250 0.25 2000 0.00 7600 0.04 8750 0.00
+OUT	lineB82-3	centrifu	0/48	NaN	before 3.2	in 2.0	off the line 0.41	button of flat 0.10	of all 0.10	at 250 0.00 2000 0.00 7600 0.72 8750 0.00
+OUT	lineB82-3	sakura_s	0/48	NaN	before 3.1	in 0.7	off the line 0.38	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	lineB82-end	thunderh	84/96	112.0	before 2.4	in 2.7	off the line 0.34	button of flat 0.19	of all 0.14	at 250 0.00 2000 0.00 7600 0.06 8750 0.00
+OUT	lineB82-end	thunderh	91/96	115.8	before 2.3	in 2.9	off the line 0.32	button of flat 0.22	of all 0.15	at 250 0.24 2000 0.00 7600 0.05 8750 0.00
+OUT	lineB82-end	centrifu	0/48	NaN	before 3.1	in 2.0	off the line 0.41	button of flat 0.09	of all 0.09	at 250 0.00 2000 0.00 7600 0.64 8750 0.00
+OUT	lineB82-end	sakura_s	0/48	NaN	before 2.9	in 0.6	off the line 0.39	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
