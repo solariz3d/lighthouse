@@ -1,0 +1,7 @@
+// the tool `push` also says how the game's body stands against the road's own face there (nose up, left up, rad), and practice's
+const fs=require('fs');const Q='tools/wall/src/main.rs';let s=fs.readFileSync(Q,'utf8');const ed=(a,b)=>{if(s.split(a).length!==2)throw Error(s.split(a).length-1+' times: '+a.slice(0,80));s=s.replace(a,()=>b)};
+ed('\\tnose_y\\tleft_y"); let mut w','\\tnose_y\\tleft_y\\tpitch_g\\troll_g\\tpitch_p\\troll_p"); let mut w');
+ed('let up = r.frame(place::Row::new(z.row)).1[1]; let n','let rw = place::Row::new(z.row); let (fo, upv, le) = r.frame(rw); let up = upv[1]; let hi = |a: f32, d: f32| r.at(rw.plus(a), d).high; let (ga, gd) = ((hi(1.5, z.d) - hi(-1.5, z.d)) / 3.0, (hi(0.0, z.d + 0.75) - hi(0.0, z.d - 0.75)) / 1.5); let (sh, ch) = (z.way + z.nose).sin_cos(); let num = |k: usize| ls[i][k].parse::<f32>().unwrap_or(0.0); let pg = ((num(more[7]) - ch * fo[1] - sh * le[1]) / up).clamp(-1.0, 1.0).asin() - (ch * ga + sh * gd); let qg = ((num(more[8]) - ch * le[1] + sh * fo[1]) / up).clamp(-1.0, 1.0).asin() - (ch * gd - sh * ga); let n');
+ed('\\t{:.3}\\t{}", z.row','\\t{:.3}\\t{}\\t{pg:.4}\\t{qg:.4}\\t{:.4}\\t{:.4}", z.row');
+ed('.collect::<Vec<_>>().join("\\t")); } i += ev;','.collect::<Vec<_>>().join("\\t"), c[tr("dive")], -c[tr("lean")]); } i += ev;');
+fs.writeFileSync(Q,s);

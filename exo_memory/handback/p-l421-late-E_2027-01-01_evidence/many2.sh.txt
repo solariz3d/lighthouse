@@ -1,0 +1,5 @@
+# many.sh <exe> <name=list> <cars>: each drive that came to 7,200 laid down as it was there and at its neighbours, 14 s, the network | the game's presses at the wheel; each car's end as a line -> C:/consonance-scratch/e-l421-out/late/net/
+PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; N=C:/consonance-scratch/c-l421-out/versions; R=C:/consonance-scratch/e-l421-out/read; EX=$1; c=${2%%=*}; L=${2#*=}; export CARS=${3:-1} LEAD=${LD:-12} EACH=1
+D="big2:n_big1-2 big2g:n_big1-2 big2r:n_big1-2 again:n_big1-2 big2s:n_big1-2 good2:n_big1-2 held2:n_big1-2 redline2:n_big1-2 up:n_big1-2 oca13:o_ca1-3 oca13h:o_ca1-3 p2own3:p2_own-3 own3:p2_own-3 own3g:p2_own-3 him4:l2_him-4 himend:l2_him-end wcb24:w_cb2-4"
+for x in $D; do n=${x%%:*}; v=$N/${x#*:}; f=$R/e_d421_$n.tsv; [ $n = again ] && f=$R/big2r_again.tsv; S="${ROWS:-7140 7200 7260 7320 7380 7440}"; [ $n = wcb24 ] && S="${ROWSW:-5400 5450 5500 5550 5600}"
+echo "$EX many $L $PG $v $f 14 7580 $S > C:/consonance-scratch/e-l421-out/late/net/${c}_${n}_net.txt 2>&1"; done | xargs -P${P:-4} -d '\n' -I{} nice -n 15 bash -c 'while tasklist | grep -qi acs.exe; do sleep 3; done; {}'

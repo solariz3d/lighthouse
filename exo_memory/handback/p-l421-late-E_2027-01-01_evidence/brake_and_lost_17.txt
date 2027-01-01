@@ -1,0 +1,4 @@
+c_none     7200:  -60 ms, late in 1/17, lost 8.5 of 17 | 7320:  -72 ms, late in 1/17, lost 9.8 of 17 | 7400:  -48 ms, late in 0/17, lost 10.3 of 17 | 7440:  -47 ms, late in 0/17, lost 13.9 of 17
+c_mean     7200:  -60 ms, late in 2/17, lost 8.4 of 17 | 7320:  -72 ms, late in 1/17, lost 9.6 of 17 | 7400:  -48 ms, late in 0/17, lost 10.2 of 17 | 7440:  -36 ms, late in 0/17, lost 13.9 of 17
+u_along    7200:    0 ms, late in 16/17, lost 12.0 of 17 | 7320:   -1 ms, late in 13/17, lost 11.5 of 17 | 7400:   -1 ms, late in 13/17, lost 10.8 of 17 | 7440:    0 ms, late in 16/17, lost 14.6 of 17
+u_both     7200:    0 ms, late in 16/17, lost 12.1 of 17 | 7320:   -1 ms, late in 11/17, lost 11.6 of 17 | 7400:   -1 ms, late in 12/17, lost 10.9 of 17 | 7440:    0 ms, late in 15/17, lost 14.5 of 17
