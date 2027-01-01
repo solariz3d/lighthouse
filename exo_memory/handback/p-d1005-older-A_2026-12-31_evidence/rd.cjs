@@ -1,0 +1,9 @@
+// one reader: a replay as rows of every channel we know
+const fs=require('fs');const B=require('C:/Users/nname/Desktop/blackbox/ui/acreplay.js');
+const f16=h=>{const s=h>>15?-1:1,e=h>>10&31,m=h&1023;return e===0?s*m*2**-24:e===31?NaN:s*(1+m/1024)*2**(e-15)};
+exports.f16=f16;exports.read=(f,ci=0)=>{const b=fs.readFileSync(f);const r=B.parseReplay(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));const x=B.extractCar(r,ci),dv=r.dv,P=x.car.posOff,S=x.car.stride;
+ const u=o=>{const a=new Float32Array(x.N-1);for(let i=0;i<x.N-1;i++)a[i]=dv.getUint8(P+i*S+o);return a},h=o=>{const a=new Float32Array(x.N-1);for(let i=0;i<x.N-1;i++)a[i]=f16(dv.getUint16(P+i*S+o,true));return a};
+ return Object.assign(x,{r,track:r.track,ncar:r.cars.length,S,gas:u(244).map(v=>v/255),brake:u(245).map(v=>v/255),boost:u(254),gear:u(234).map(v=>v-1),steer:h(212),rpm:h(170),vx:h(164),vy:h(166),vz:h(168),load:[196,198,200,202].map(h),slip:[180,182,184,186].map(h),w:[172,174,176,178].map(h),l2:[204,206,208,210].map(h),u,h})};
+exports.rec=f=>{let C=null;const o=[];let car='',track='';for(const l of fs.readFileSync(f,'utf8').split('\n')){const q=l.replace(/\r$/,'').split('\t');if(q[1]==='cols_S')C=q[2].split(',');if(q[1]==='car')car=q[2];if(q[1]==='track')track=q.slice(2).join('/');if(q[0]==='S'){const r={};C.forEach((k,i)=>r[k]=+q[i+1]);o.push(r)}}o.car=car;o.track=track;return o};
+exports.lay=(x,rec)=>{const{N,dt,pos}=x;let best=[1e9,0,0];const go=(off,st)=>{let s=0,n=0;for(let k=10;k<rec.length;k+=st){const q=rec[k],i=Math.round((q.t-off)/dt);if(i<0||i>=N||q.kmh<40)continue;s+=Math.min(50,Math.hypot(pos[i*3]-q.x,pos[i*3+2]-q.z));n++}if(n>15&&s/n<best[0])best=[s/n,off,n]};
+ const T=N*dt;for(let off=rec[0].t-T;off<rec[rec.length-1].t;off+=.25)go(off,Math.max(1,rec.length>>7));let c=best[1];for(const st of[.05,.01,.002]){c=best[1];for(let d=-6;d<=6;d++)go(c+d*st,Math.max(1,rec.length>>9))}return best};

@@ -1,0 +1,10 @@
+const R=require('./rd.cjs');const H='C:/consonance-scratch/lib-s125/his_1230/';const x=R.read(H+'AC_301226-044656_O_ohyeah2389_t180_mach6_thunderhead_raceway_no_dogbowls.acreplay');const rec=R.rec(H+'2026-12-30_044329_thunderhead_raceway.tsv');
+const[m,off,n]=R.lay(x,rec);console.log('laid on, miss',m,off,n);const rows=rec.filter(q=>{const i=(q.t-off)/x.dt;return i>40&&i<x.N-40&&q.kmh>40});
+const med=a=>a.sort((p,q)=>p-q)[a.length>>1];
+const lag=(ch,k,sc=1)=>[-4,-3,-2,-1,0,1,2,3,4].map(g=>g+':'+(rows.reduce((s,q)=>s+Math.abs(ch[Math.round((q.t-off)/x.dt)+g]*sc-q[k]),0)/rows.length).toFixed(4)).join(' ');
+console.log('gas',lag(x.gas,'gas'));console.log('brake',lag(x.brake,'brake'));console.log('steer',lag(x.steer,'steer'));console.log('gear',lag(x.gear,'gear'));console.log('boost',lag(x.boost,'boost',1/255));console.log('rpm',lag(x.rpm,'rpm'));
+console.log('recorder boost range',Math.min(...rows.map(q=>q.boost)),Math.max(...rows.map(q=>q.boost)),'byte max',Math.max(...x.boost),'clutch range',Math.min(...rows.map(q=>q.clutch)),Math.max(...rows.map(q=>q.clutch)));
+for(const on of[0,32]){const a=rows.filter(q=>(q.btn&32)===on);const h=new Array(13).fill(0);a.forEach(q=>h[Math.min(12,Math.floor(q.boost*10))]++);console.log('button',on,'n',a.length,'boost in tenths',h.join(' '),'| clutch>.5',a.filter(q=>q.clutch>.5).length)}
+// one press, row by row
+let pr=-1;for(let i=1;i<rows.length;i++)if(rows[i].btn&32&&!(rows[i-1].btn&32)){let j=i;while(j<rows.length&&rows[j].btn&32)j++;const d=rows[j-1].t-rows[i].t;if(d>.8){pr=i;console.log('press of',d.toFixed(2),'s');for(let k=i-8;k<Math.min(j+14,rows.length);k+=6){const q=rows[k],f=Math.round((q.t-off)/x.dt);console.log((q.t-rows[i].t).toFixed(2),'btn',q.btn,'gas',q.gas,'clutch',q.clutch,'boost',q.boost,'byte',x.boost[f],'rpm',q.rpm,'kmh',q.kmh)}if(++globalThis.c>1)break;globalThis.c=(globalThis.c||0)+1;if(globalThis.c>1)break}}
+for(const[k,a]of[['load',x.load],['l2',x.l2],['slip',x.slip],['w',x.w]])console.log(k,a.map(c=>[500,2000,4000].map(i=>c[i].toFixed(3)).join('/')).join('  '));
