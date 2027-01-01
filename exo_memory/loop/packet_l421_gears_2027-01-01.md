@@ -1,4 +1,4 @@
-# Packet L421, the keeper's find: it changes up too often and coasts out of its power: pane E: ASSETTO
+# Packet L421, the keeper's find: it coasts out of its power: pane E: ASSETTO
 
 LAP: L421 — gears and foot as he uses them, in the game and in practice alike (graph L421, added 05:13)
 INQUIRY: a driver for the real T-180, on any track, that is one thing and gets better by practising; small finds go on its list
@@ -13,7 +13,9 @@ The stored data is his: his game's folders are the same after every drive.
 - 31 December, 21:38: "it still seems like not reving of turbining overriding enough in the straights"
 
 READ FIRST:
-- your own figures of 05:09: 34 changes up where he makes 15; down some 1,000 revs later than he; part gas without brake 31 to 35 % of the time, he 7 %
+- your own figures, as you put them right at 05:11 (`the_gears.txt` beside your page): changes UP as often as he, 16 or 17 for his 15, at 9,145 revs for his 9,114 (the 34 was each one counted twice); changes DOWN 0.38 to 0.47 s late, at 5,764 to 6,183 revs, he 0.02 s and 6,917; under 7,000 revs 22 to 28 % of the time, he 6; part gas without brake 30 to 35 %, he 7
+- the cause as you read it, not tried: `driver/real/t180_feet.lua`:324 waits 0.25 s of firm stand before a change down, practice (`place/src/lib.rs`:106) does not
+- Charlie's "BRINK L421, for ALPHA" of 05:12: where the game's car and practice's part before the fall
 - research: `exo_memory/research/t180_one_brain_2026-12-31/8.md`, line 64, and `9.md`, lines 47 to 49: the gears are an old rule, a crutch with an end date; `3.md`, line 71: each change takes the push away for 0.2 s, and he brakes to make room for the lower gear
 - the code: `driver/brain/place/src/gears.rs` and where `place/src/lib.rs` asks it; `shift` in `driver/brain/seat/`
 
