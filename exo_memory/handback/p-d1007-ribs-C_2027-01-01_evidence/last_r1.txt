@@ -1,0 +1,74 @@
+p01|8|0|0|0|1,2,3,5,6,10|One sheer curved sheet from flat sand to rim, beds waving with its folds and equal stripes all the way up.
+p02|3|0|0|0|1,10|Stepped butte with benches, thin spires and broken rim; its foot is out of frame and its detail is much the same size.
+p03|3|0|0|0|1,10|Buttresses of different depth with ledges and a notched rim, above a sand rise that hides the foot.
+p04|3|0|0|0|10|Joint-cut towers, slots, several ledges and a road shelf; vertical streaking is dense and alike everywhere.
+p05|9|0|0|0|2,3,5,6,7,8,10|A single smooth slab with wavy equal stripes and a finely sawtoothed rim.
+p06|8|1|0|0|2,3,4,5,6,10|Smooth rounded folds and bulges in a row, beds rippling across them.
+p07|2|0|0|0|4,5|Tiered pale cliff with ledges, deep breaks and a sandy apron; a few buttresses look softly rounded.
+p08|8|0|0|0|1,2,3,5,6,8,10|A curved, even-faced amphitheatre wall with wavy stripes and dense streaks, dropping into a sand mound.
+p09|6|0|0|0|2,5,6,10|Curved wall with some cracks and one slanting ledge, but beds sag and repeat evenly to the top.
+p10|3|0|0|0|10|Broken towers, terraces and a road ledge with sand at the foot; streaked texture repeats.
+p11|8|0|0|0|1,2,3,5,6,8,10|A big smooth-sided block with wavy stripes and streaks all over, standing straight in the dunes.
+p12|4|1|0|0|4,8,10|Many upright flutes on a tiered pale wall, with a rubble apron.
+p13|3|0|0|0|6,10|Central butte with a broken top, clefts and a boulder apron; the spire beside it is smooth and odd.
+p14|6|1|0|0|4,5,8|Fat rounded pleats like hanging cloth under several upper tiers.
+p15|5|0|0|0|1,2,3,6|Near right wall is a flat sheer face ending on a smooth sand bank; the far wall is well stepped.
+p16|6|1|0|0|4,8,10|Pale wall made of many narrow rounded columns side by side, heavily striped downward.
+p17|3|0|0|0|8,10|Long jointed cliff with a flat capped rim, some rubble and a higher tier behind.
+p18|3|0|0|0|1,2|Irregular towers and corners with a notched rim; the foot is a plain line at the sand.
+p19|3|0|0|0|10|Broken towers, terraces and road shelf, with uneven slots.
+p20|4|0|0|0|1,2,10|Buttresses and one spire with a few ledges, rising fairly sheer.
+p21|4|0|0|0|4,8|Pale rounded buttresses and deep clefts with uneven rim; some bulges look melted.
+p22|5|1|0|0|1,4,8,10|A stepped wall built of repeating upright columns, streaked all over.
+p23|6|0|0|0|2,3,6,8|The central-right wall is a flat, plain red slab with polygon-straight rim edges beside a much richer wall.
+p24|8|0|0|0|1,2,3,5,6,10|Broad smooth folds with wavy stripes, sheer to the sand and a fine jagged rim.
+p25|7|0|0|0|2,3,5,6,8|Smooth curved faces with swirling bent beds and streaks; the red block in front is a plain slab.
+p26|4|1|0|0|4,8,10|Long run of upright columns and two cut-off towers with pale lit and dark shaded parts.
+p27|2|0|0|0|10|Stepped butte with benches, a separate pillar and ledgy slopes at the base.
+p28|4|1|0|0|1,4,8|Pale walls ribbed with many narrow vertical flutes, uneven on the rim.
+p29|5|1|0|0|1,4,8,10|A row of similar rounded columns stepping away to the right.
+p30|2|0|0|0|10|Several tiers, benches, road ledges and notched towers, with clear large and small forms.
+p31|3|0|0|0|1,8,10|Butte with uneven ribs, ledges and a broken crown, foot partly met by mounds.
+p32|4|0|0|0|1,3,8|Tall red wall on a craggy slope apron; behind it a pale notched cliff with rounded joints.
+p33|7|0|0|0|1,3,5,6,10|Big smooth rounded bulges with wavy stripes and one plain concave recess.
+p34|4|1|0|0|4,6,8,10|Pale tiered wall covered in close vertical fluting.
+p35|6|0|0|0|2,3,6,8|Main red slab is nearly featureless, with straight polygon rim segments.
+p36|3|0|0|0|8,10|Capped cliff line with buttresses, a spire and higher tiers behind.
+p37|1|0|0|0|10|A butte with distinct cliff bands, sloping benches, a crisp rim and broken base.
+p38|3|0|0|0|6,10|Buttes with aprons and boulders; the middle one is irregular, the spire smooth and pointed.
+p39|3|0|0|0|10|Broken towers, slots, terraces and road shelf with sand lapping the base.
+p40|8|0|0|0|1,2,5,6,10|A flat folded face with equal pale and tan stripes from bottom to top.
+p41|3|0|0|0|1,10|Wall with level ledgy beds, a projecting tower block and uneven rim, going straight into dunes.
+p42|4|0|0|0|2,8|Stepped far cliff is good; the near wall is a sheer smooth face with streaks.
+p43|4|0|0|0|1,3,8|Red wall on a craggy apron and a pale notched wall with slanted grooves behind.
+p44|9|0|0|0|1,2,5,6,10|One rippled curtain of wavy equal stripes with a sawtooth rim and no ledges.
+p45|8|0|0|0|1,2,3,5,6,10|Smooth folded sheet with bending stripes, ending on a clean sand line.
+p46|4|0|0|0|1,3,8|Sheer red wall above a heavily textured slope, with a pale tiered cliff and pinnacle behind.
+p47|3|0|0|0|1,8,10|Irregular butte with pillar, ledges and buttresses, densely streaked.
+p48|2|0|0|0|10|Massive wall with stepped benches, joint-like buttresses, notched rim and rubble apron.
+p49|3|0|0|0|1,10|Buttresses, corners, a few ledges and a pillar top, foot mostly out of frame.
+p50|2|0|0|0|10|Layered buttressed wall with a rubble apron and stepped right end.
+p51|3|0|0|0|1,10|Jagged butte-like wall with ledges and a deep notch, small detail alike.
+p52|5|0|0|0|1,2,6,8,10|Long sheer wall with rounded pilasters, dense streaks and little bench, meeting sand cleanly.
+p53|3|0|0|0|4,6|Tiered cliffs and towers on ridged cone aprons that look somewhat shaped alike.
+p54|2|0|0|0|10|Broken towers, benches, level beds and talus around a road ledge.
+p55|4|1|0|0|4,8,10|Pale wall of many narrow upright flutes with jagged rim.
+p56|4|1|0|0|1,4,8|Wall and towers divided into repeated rounded columns over a sand rise.
+p57|4|0|0|0|2,3,8,10|Long even cliff with streaks and a fluted near wall at right, flat capped top.
+p58|8|0|0|0|1,2,5,6,10|Broad smooth folds with equal wavy stripes, sheer into the sand.
+p59|2|0|0|0|10|Deeply broken layered wall with benches, ribbed aprons and a varied rim.
+p60|4|1|0|0|4,8,10|Cliffs and towers covered in repeated vertical pleats above talus cones.
+p61|9|0|0|0|2,3,5,6,7,8,10|Plain slab with rippled stripes and a finely sawtoothed rim.
+p62|7|0|1|0|1,2,5,6,10|Curved face with sagging stripes, and a smeared blocky strip runs down the right tower.
+p63|3|0|0|0|4,10|Stepped towers and buttresses on aprons; some stumps look rounded and conical.
+p64|8|0|0|0|1,2,3,5,6,10|Sheer curved sheet with waving equal stripes and streaks, straight into sand.
+p65|5|0|0|0|1,2,6,10|Wall with rough level beds and one turret, but no real bench and uniform grain.
+p66|6|0|0|0|2,5,6,10|Tall folded face with beds bending round every bulge, rim notched at the right.
+p67|3|0|0|0|6,10|Buttes with boulder aprons and blocky broken faces; the spire is faceted and odd.
+p68|8|0|0|0|1,2,5,6,10|Smooth folded wall with striped waves and dense streaks behind a sand rise.
+p69|6|0|0|0|2,5,6,8,10|Rounded folds with sagging stripes and streaks, plus a few thin pinnacles.
+p70|6|1|0|0|2,6,8,10|Curved wall with repeated pilasters and uniform streaked bands, almost no benches.
+
+The worst are single sheer sheets with smooth folds, beds waving with the surface, equal stripes top to bottom, no benches, and sometimes sawtooth rims.
+
+The best have separate cliff bands and benches, deep uneven breaks, level beds, notched rims and rubble aprons.

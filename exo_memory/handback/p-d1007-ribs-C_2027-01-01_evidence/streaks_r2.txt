@@ -1,0 +1,38 @@
+p01|3|0|0|0|1,9|A broad stepped butte with ledges, level beds and notched rim meets the sand almost without rubble.
+p02|6|1|0|0|1,4,8|A long wall of repeated upright pillars and slots drops straight into smooth sand.
+p03|3|0|0|0|6,9|The middle butte has an irregular cracked face, notched top and broad rubble apron.
+p04|6|0|0|0|1,2,8,9|A long, level-topped, single-height wall has dark streaks all along it and fluted ribs at right.
+p05|2|0|0|0|9|A terraced, ledged and jointed cliff with a broken rim carries a road shelf.
+p06|6|1|0|0|1,4,9|The far pale wall is a row of rounded pleats; the near left block has a ruler-straight edge.
+p07|7|1|0|0|1,4,8|Rounded columns repeat side by side like organ pipes, streaked all over.
+p08|6|1|0|0|4,9,7|Big smooth rounded buttresses with deep even grooves rise from a sloping apron.
+p09|4|0|0|0|4,6,8|Stepped towers and buttes with aprons show rounded, soft-edged columns and busy stripes.
+p10|4|0|0|0|4,6,9|A huge layered wall with benches and apron has rounded lobes repeating along its top.
+p11|7|1|0|0|1,4,8|Upright pillars and slots repeat along the wall, which is streaked everywhere and meets bare sand.
+p12|5|0|0|0|8,4,9|The central stepped wall has real benches, but streaks cover it and the flanking walls are sheer slabs.
+p13|6|1|0|0|1,4,9|The far pale wall has evenly spaced rounded folds, and the near block has a dead-straight edge.
+p14|7|1|0|0|1,4,8,9|The same pleated shapes carry dense vertical streaks on nearly every surface.
+p15|4|0|0|0|8,4,6|A massive benched wall with apron is covered in dark vertical streaks and repeated lobes.
+p16|3|0|0|0|8,9|A ledged, cracked and notched cliff with a road shelf is heavily streaked.
+p17|6|1|0|0|1,4,9|Rounded columns with smooth tops line up along the wall, crossed by horizontal bands.
+p18|7|1|0|0|1,4,8|Repeated pillars and slots stand on smooth sand under streaks everywhere.
+p19|7|1|0|0|4,2,6,7|A pale face is divided into many narrow, similar, soft vertical flutes in stacked tiers.
+p20|6|1|0|0|4,8,9|Smooth bulging buttresses and even grooves are overlaid with long streaks.
+p21|3|0|0|0|4,6|Varied towers, benches and aprons show level beds, with some rounded columns.
+p22|3|0|0|0|6,9|The middle butte is irregular and craggy on a rubble apron; the spire at right looks odder.
+p23|3|0|0|0|8,9|A terraced, jointed cliff with a broken rim has dark streaking over most faces.
+p24|6|1|0|0|1,4,9|Both walls are ranked with near-parallel ribs, though the skyline is broken.
+p25|7|1|0|0|1,4,8|Organ-pipe columns repeat across the wall under dense streaks.
+p26|5|0|0|0|1,2,9|A long, flat-faced, level-topped wall shows blocky cracks; a fluted curtain stands at right.
+p27|8|1|0|0|4,8,2,7|A pale face of many thin parallel flutes and streaks reads as a pleated curtain.
+p28|3|0|0|0|1,8,9|A stepped butte with varied towers and ledges is streaked all over and has almost no rubble.
+p29|6|1|0|0|1,4,8,9|Parallel slanting ribs and streaks run down both walls.
+p30|2|0|0|0|9|A ledged, jointed and notched cliff with terraces has varied large and small forms.
+p31|3|0|0|0|1,9|A stepped butte with level beds and uneven towers meets the sand sharply.
+p32|6|0|0|0|1,2,8,9|A long, even-height wall is streaked evenly along its length, with a fluted curtain at right.
+p33|4|0|0|0|8,4,6|A large benched wall with apron and rounded lobes is streaked everywhere.
+p34|4|0|0|0|4,6,9|Towers and stepped walls with aprons show level stripes and repeated rounded columns.
+p35|4|0|0|0|4,9|The central stepped wall has benches and level beds, but the side walls are sheer smooth slabs.
+p36|4|0|0|0|4,6,8|Stepped towers with aprons carry streaks, stripes and soft-edged columns.
+
+Worst: repeated rounded ribs or pipes, often streaked throughout, with few hollows and feet running straight into smooth sand. Best: ledges and terraces, irregular blocky cracks, uneven broken rims and forms of several sizes.

@@ -1,0 +1,23 @@
+
+ribbed5 (5): off 6.2, ribs by both 4, by either 4, faults 0 | on 7.1, ribs by both 4, by either 4, faults 0
+  w080  off 7,6=6.5 ribs 2 | on 8,7=7.5 ribs 2
+  w032  off 8,7=7.5 ribs 2 | on 9,8=8.5 ribs 2
+  w047  off 5,5=5.0 ribs 0 | on 6,6=6.0 ribs 0
+  w124  off 6,6=6.0 ribs 2 | on 7,7=7.0 ribs 2
+  w017  off 6,6=6.0 ribs 2 | on 7,6=6.5 ribs 2
+
+worst9 (2): off 6.0, ribs by both 2, by either 2, faults 0 | on 6.8, ribs by both 2, by either 2, faults 0
+  w017  off 6,6=6.0 ribs 2 | on 7,6=6.5 ribs 2
+  w124  off 6,6=6.0 ribs 2 | on 7,7=7.0 ribs 2
+
+good8 (8): off 3.8, ribs by both 1, by either 2, faults 1 | on 4.3, ribs by both 1, by either 2, faults 1
+  w198  off 4,3=3.5 ribs 0 | on 4,4=4.0 ribs 0
+  w157  off 2,3=2.5 ribs 0 | on 2,3=2.5 ribs 0
+  w046  off 5,6=5.5 ribs 1 | on 6,7=6.5 ribs 1
+  w280  off 2,2=2.0 ribs 0 | on 2,3=2.5 ribs 0
+  w089  off 7,6=6.5 ribs 2 | on 8,6=7.0 ribs 2
+  w149  off 4,4=4.0 ribs 0 | on 5,5=5.0 ribs 0
+  w283  off 3,3=3.0 ribs 0 | on 3,3=3.0 ribs 0
+  w150  off 2,4=3.0 ribs 0 | on 3,4=3.5 ribs 0
+
+the same picture twice: r1 0.3 apart, ribs changed 0 of 10; r2 0.1 apart, ribs changed 0 of 10 | readers apart 0.7

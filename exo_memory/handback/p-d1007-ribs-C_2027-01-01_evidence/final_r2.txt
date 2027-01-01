@@ -1,0 +1,74 @@
+p01|4|0|0|0|1,6,10|Rounded buttresses and a stepped rim, with fine stripes all the way up and no rubble visible.
+p02|6|1|0|0|4,6,7|A long, flat-topped red wall is cut by many similar vertical slots under a lumpy pale cap.
+p03|2|0|0|0|10|A stepped mesa has ledges, towers and blocky joints above the road, with busy texture of one grain.
+p04|4|0|0|0|6,10|The far pale wall has one bench and a run of rounded pleat-like columns on top, standing behind a red wall with a rubble apron.
+p05|3|0|0|0|4,7|A tiered massif has real benches, but its upper tiers are rows of similar rounded columns.
+p06|6|0|0|0|1,2,3,9|A single sheer face with soft shallow bulges meets the sand on one line, with fine stripes everywhere.
+p07|2|0|0|0|10|A blocky butte sits on a rubble cone with boulders, beside a very pointed, smooth spire.
+p08|8|0|0|0|1,2,3,5,7,9|Smooth folded curtain of a wall, with beds that sag around the bends and a rounded rim.
+p09|4|0|0|0|1,6|A jointed cliff has a few ledges and a deep notch in the rim, with busy stripes.
+p10|6|1|0|0|4,6,1|A pale stepped wall is made of many parallel rounded ribs with streaks all over.
+p11|9|0|0|0|1,2,3,5,6,7,9,10|One huge smooth slab with equal wavy stripes and a saw-toothed rim.
+p12|2|0|0|0|10|Stepped blocks, slots and a rubble apron make large and middle forms, with heavy vertical streaking.
+p13|3|1|0|0|4,8|Towers, tiers and aprons vary well, but the left wall is fluted with repeated vertical ribs.
+p14|6|0|0|0|1,5,6,9|Beds bend around rounded bulges on a sheer wall, and thin peg-like spires stand on the rim.
+p15|8|0|0|0|1,2,3,7,9,10|The red right wall is a plain flat slab with a straight-edged polygonal rim.
+p16|9|0|0|0|1,2,3,5,6,7,9,10|A smooth undulating sheet with evenly stacked wavy stripes and no breaks.
+p17|3|0|0|0|1,8|A butte has buttresses, a pillar, a bench and a notched top, rising quite cleanly from the sand.
+p18|3|1|0|0|4,5|A stepped butte is covered in repeated vertical ribs, and its beds wave in zigzags.
+p19|1|0|0|0|10|Level beds, ledges, turrets and rubble feet give a convincing terraced mesa.
+p20|3|0|0|0|8,6|A tall buttressed wall has benches and an apron, with streaks and stripes everywhere.
+p21|2|0|0|0|10|Jointed blocks, ledges and towers above the road look broken and varied.
+p22|8|0|0|0|1,2,3,5,6,9,10|A faceted sheer face with equal stripes from bottom to top and wavy beds.
+p23|3|0|0|0|1,6|Buttresses, alcove-like recesses and a varied rim, with the foot meeting the sand cleanly.
+p24|6|0|0|0|1,2,3,9|A sheer wall with soft rounded pilasters and dense streaks meets the sand on one line.
+p25|2|0|0|0|10|A blocky butte on a bouldered apron reads well, though the spire beside it is too pointed and smooth.
+p26|4|0|0|0|6,10|The far pale wall is sheer with slanting slot lines and streaks, behind a red wall with a sloped rubble foot.
+p27|2|0|0|0|10|A mesa with level beds, benches, slopes and a crisp rim.
+p28|2|0|0|0|6|A banded wall has real setbacks, an apron and a notched rim.
+p29|2|0|0|0|10|Level-bedded towers and tiers stand on rubble slopes, with rather cone-like middle towers.
+p30|3|0|0|0|1,6|A blocky, level-bedded wall with a projecting buttress meets low dunes abruptly.
+p31|8|0|0|0|1,2,3,5,6,9,10|A big smooth block with equal wavy stripes and ruled dark streaks.
+p32|3|0|0|0|6,10|The far pale wall has a bench, slots, a pinnacle and an uneven rim behind a sloped red foot.
+p33|5|0|0|0|1,2,9,6|One sheer banded face with shallow joints and a rounded tower, with no apron or bench.
+p34|3|0|0|0|4,1|Varied buttresses and two towers, though the towers are alike and the left part is columnar.
+p35|9|0|1|0|1,2,3,5,7,9,10|Beds swirl with the surface on a smooth curved sheet, and the right block carries thin ruled lines like smearing.
+p36|3|0|0|0|1,6|Blocky cliff with buttresses, ledges and a broken rim.
+p37|8|0|0|0|1,2,3,5,6,8,9|A sheer curtain with wavy beds and streaks everywhere, meeting the sand on one line.
+p38|3|0|0|0|1,2,6|A concave wall of level blocky beds with joints and some ledges, but one long sheer face.
+p39|3|0|0|0|1,6|A jointed, level-bedded wall with buttresses and a varied rim stands behind the dune.
+p40|6|1|0|0|4,7,6|A flat-topped wall with evenly repeated dark slots, beside a strongly fluted cliff at right.
+p41|6|0|0|0|1,5,6,9|Beds sag around rounded bulges on a sheer wall with thin peg spires.
+p42|3|0|0|0|1,8|A stepped, jointed wall with rounded buttresses and many vertical streaks.
+p43|4|0|0|0|6,10|The far pale wall is a sheer streaked face with slanting grooves behind a red wall with a rubble slope.
+p44|7|1|0|0|4,6,8,1|Row upon row of similar rounded organ-pipe columns runs along the wall.
+p45|3|0|0|0|8,6|A large buttressed wall with benches and an apron, heavily streaked.
+p46|5|1|0|0|4,6,1|The wall is ribbed with many similar vertical columns, though heights and setbacks vary.
+p47|2|0|0|0|1,6|Ledges, setbacks, blocks and a ragged rim, with somewhat rounded edges.
+p48|2|0|0|0|6|A flat-topped wall has a protruding buttress, uneven slots, a spire and rubble below.
+p49|9|0|1|0|1,2,3,5,7,9,10|A smooth curved sheet has swirling beds, and the lower block has thin ruled stripes like a smeared picture.
+p50|6|0|1|0|1,2,5,9|A sheer wall with bending beds, and a stair-stepped strip of distorted blocks runs down the right tower.
+p51|2|0|0|0|10|A stepped butte on a rubble apron reads well, beside a smooth pointed spire.
+p52|4|1|0|0|4,6,1|A pale tiered wall is covered in close vertical pleats and equal streaks.
+p53|5|0|0|0|4,7,9|Smooth rounded fat columns with deep folds stand over a rubble apron.
+p54|7|0|0|0|1,2,3,7,9|The red slab is a featureless flat face with a polygonal rim, next to a well-jointed pale wall.
+p55|3|0|0|0|4,8|Towers and tiers on rubble cones vary well, with some repeated fluting and rounded knobs.
+p56|6|0|0|0|1,2,3,5,9|Rounded swollen buttresses with bending beds and few cracks.
+p57|9|0|0|0|1,2,3,5,6,8,9,10|A plain concave wall with equal wavy stripes and streaks all over.
+p58|4|0|0|0|1,2,6|A concave sheer wall has shallow columns and two towers, with dense streaking.
+p59|8|0|0|0|1,2,3,5,6,9|Smooth extruded-looking folds with sharp straight sides and wavy stripes.
+p60|2|0|0|0|10|Stepped blocks, slots and a rubble apron, with vertical streaking.
+p61|3|0|0|0|1,6|A level-bedded buttressed cliff with thin spires and a ragged rim.
+p62|2|0|0|0|6|A flat-topped wall with a buttress, uneven slots, a spire and several tiers behind.
+p63|3|0|0|0|1,6|Jointed buttresses, ledges and a broken rim.
+p64|8|0|0|0|1,2,3,7,9,10|The red right wall is a flat plain slab with a straight-edged rim.
+p65|3|0|0|0|1,2|Terraced pale massif is convincing, but the near red face on the right is a plain sheer sheet.
+p66|6|1|0|0|4,6,7|A long, flat-topped wall is cut by repeated dark vertical slots under a lumpy cap.
+p67|3|0|0|0|4,8|Big stepped blocks with a rubble apron, with smooth rounded faces and soft edges.
+p68|4|0|0|0|6,8,4|A pale and red wall is crowded with vertical fluting and streaks, though the rim is well broken.
+p69|3|0|1|0|8,2|The central tiered massif is good, but the near wall at the left edge is visibly stretched and smeared.
+p70|8|0|0|0|1,2,3,5,6,9|A sheer folded sheet with wavy equal stripes, streaks everywhere and no ledges.
+
+**Worst:** one unbroken sheer face, with no benches, through-joints or rubble; smooth bends; wavy, equal stripes; streaks or ruled lines. The flat red slab also has a straight-edged rim.
+
+**Best:** level beds, real ledges and setbacks, blocky joints, broken rims, forms of several sizes, and usually rubble aprons.

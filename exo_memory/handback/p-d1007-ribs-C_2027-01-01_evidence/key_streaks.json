@@ -1,0 +1,438 @@
+{
+ "r1": {
+  "p01": {
+   "wall": "w198",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p02": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "off",
+   "again": 0
+  },
+  "p03": {
+   "wall": "w157",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p04": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "off",
+   "again": 0
+  },
+  "p05": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "off",
+   "again": 0
+  },
+  "p06": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "on",
+   "again": 1
+  },
+  "p07": {
+   "wall": "w046",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p08": {
+   "wall": "w280",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p09": {
+   "wall": "w198",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p10": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "on",
+   "again": 0
+  },
+  "p11": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "off",
+   "again": 0
+  },
+  "p12": {
+   "wall": "w280",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p13": {
+   "wall": "w089",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p14": {
+   "wall": "w198",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p15": {
+   "wall": "w149",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p16": {
+   "wall": "w046",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p17": {
+   "wall": "w283",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p18": {
+   "wall": "w280",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p19": {
+   "wall": "w150",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p20": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "on",
+   "again": 0
+  },
+  "p21": {
+   "wall": "w157",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p22": {
+   "wall": "w089",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p23": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "on",
+   "again": 1
+  },
+  "p24": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "on",
+   "again": 0
+  },
+  "p25": {
+   "wall": "w150",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p26": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "on",
+   "again": 1
+  },
+  "p27": {
+   "wall": "w198",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p28": {
+   "wall": "w149",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p29": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "off",
+   "again": 0
+  },
+  "p30": {
+   "wall": "w283",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p31": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "on",
+   "again": 0
+  },
+  "p32": {
+   "wall": "w150",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p33": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "on",
+   "again": 0
+  },
+  "p34": {
+   "wall": "w283",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p35": {
+   "wall": "w280",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p36": {
+   "wall": "w046",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  }
+ },
+ "r2": {
+  "p01": {
+   "wall": "w283",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p02": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "off",
+   "again": 0
+  },
+  "p03": {
+   "wall": "w157",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p04": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "on",
+   "again": 1
+  },
+  "p05": {
+   "wall": "w280",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p06": {
+   "wall": "w046",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p07": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "on",
+   "again": 0
+  },
+  "p08": {
+   "wall": "w089",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p09": {
+   "wall": "w198",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p10": {
+   "wall": "w150",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p11": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "on",
+   "again": 1
+  },
+  "p12": {
+   "wall": "w149",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p13": {
+   "wall": "w046",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p14": {
+   "wall": "w046",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p15": {
+   "wall": "w150",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p16": {
+   "wall": "w280",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p17": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "off",
+   "again": 0
+  },
+  "p18": {
+   "wall": "w124",
+   "set": "worst",
+   "side": "on",
+   "again": 0
+  },
+  "p19": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "off",
+   "again": 0
+  },
+  "p20": {
+   "wall": "w089",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p21": {
+   "wall": "w198",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p22": {
+   "wall": "w157",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p23": {
+   "wall": "w280",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p24": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "off",
+   "again": 0
+  },
+  "p25": {
+   "wall": "w080",
+   "set": "ribbed",
+   "side": "on",
+   "again": 1
+  },
+  "p26": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "off",
+   "again": 0
+  },
+  "p27": {
+   "wall": "w032",
+   "set": "drawn",
+   "side": "on",
+   "again": 0
+  },
+  "p28": {
+   "wall": "w283",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  },
+  "p29": {
+   "wall": "w017",
+   "set": "worst",
+   "side": "on",
+   "again": 0
+  },
+  "p30": {
+   "wall": "w280",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p31": {
+   "wall": "w283",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p32": {
+   "wall": "w047",
+   "set": "drawn",
+   "side": "on",
+   "again": 0
+  },
+  "p33": {
+   "wall": "w150",
+   "set": "good",
+   "side": "on",
+   "again": 1
+  },
+  "p34": {
+   "wall": "w198",
+   "set": "good",
+   "side": "off",
+   "again": 1
+  },
+  "p35": {
+   "wall": "w149",
+   "set": "good",
+   "side": "off",
+   "again": 0
+  },
+  "p36": {
+   "wall": "w198",
+   "set": "good",
+   "side": "on",
+   "again": 0
+  }
+ }
+}

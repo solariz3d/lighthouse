@@ -1,0 +1,3 @@
+const fs=require('fs'),W='C:/consonance-scratch/c-d988/tools/land/faces.cjs';let s=fs.readFileSync(W,'utf8');const put=(a,b)=>{const n=s.split(a).length-1;if(n!==1)throw Error(n+' of '+a.slice(0,70));s=s.replace(a,()=>b);};
+put("const OUT = 9, BACK = 20, LEAN","const OUTS = [18, 14], BACKS = [40, 32], LEAN");put("// m a panel stands out or in; m more for one in six that has lost a slab;","// m a panel stands out or in, the lowest bed's and the others': a wide one by more, or the wall is one sheet; m more for one in six that has lost a slab;");
+put("const [WIDE, LEAST, OFTEN] = WIDTHS[Math.min(k, 1)];","const bed = Math.min(k, 1), [WIDE, LEAST, OFTEN] = WIDTHS[bed], OUT = OUTS[bed], BACK = BACKS[bed];");fs.writeFileSync(W,s);console.log('deep ok');

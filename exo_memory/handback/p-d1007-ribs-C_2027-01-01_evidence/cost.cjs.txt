@@ -1,0 +1,3 @@
+// cost.mjs: ms to make all of the land's points, the old land.js and the new by turns, three times each
+import fs from 'node:fs'; const O='file:///C:/consonance-scratch/c-d988/app/home/world/outside/'; const {openLand,HALVES}=await import(O+'landfile.js'),buf=await openLand(HALVES.map(f=>fs.readFileSync(new URL(O+f))));
+const out={old:[],now:[]}; for(let i=0;i<3;i++)for(const [n,u] of [['old','file:///Z:/consonance/c-d1007/ribs/land_old.mjs'],['now',O+'land.js']]){const {parseLand}=await import(u),l=parseLand(buf),t=performance.now();for(const q of l.tiles)l.meshOf(q);out[n].push(Math.round(performance.now()-t));} console.log(out);

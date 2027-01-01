@@ -1,0 +1,38 @@
+p01|4|0|0|0|4,5,6|Stepped buttresses and towers stand on patchy aprons; rounded, fluted faces carry closely repeated stripes.
+p02|5|0|0|0|1,2,6,8|A long, level, single-slope wall meets the sand almost bare; a pleated cliff stands at the right.
+p03|2|0|0|0|8|A blocky butte with a broken rim, uneven slots and a rubble apron; the needle at the right is odder.
+p04|7|1|0|0|4,1,2,6,10|A row of rounded, similar columns folds like a curtain and drops straight to the floor.
+p05|6|1|0|0|4,1,6|Both walls are combed with many near-parallel vertical ridges; the rim is nicely notched.
+p06|8|1|0|0|4,8,1,6,2,10|Rounded curtain columns, with dark vertical streaks spread over nearly the whole face.
+p07|5|0|0|0|4,6,2|The pale far wall has similar shallow flutes and even stripes; the near block at left has a ruler-straight edge.
+p08|2|0|0|0|8|A stepped, jointed cliff with ledges, buttresses and a broken rim, with a road cut along a bench.
+p09|4|0|0|0|4,5,6|Buttresses and towers on aprons, with rounded shoulders and busy, equal stripes.
+p10|6|0|0|0|8,1,2,6|A long, flat, level-topped wall is covered in dark vertical streaks; the right-hand cliff is pleated.
+p11|6|1|0|0|4,1,6|The left half is a run of upright pleats; the right half is a more convincing bedded mass.
+p12|2|0|0|0||A jointed, ledged cliff with uneven recesses, level beds and a ragged rim.
+p13|8|1|0|0|4,7,8,3|Fat, smooth, rounded folds with melted tops hang like drapery over a sandy apron.
+p14|4|0|0|0|4,6,8|Stepped towers with aprons, overlaid with a fairly regular streaked and striped pattern.
+p15|5|0|1|0|8,7,1|A benched mountain and a smooth buttress are streaked heavily; the sliver at far left is smeared and stretched.
+p16|5|0|0|0|4,6,2|A pale wall with repeated shallow flutes behind a dark block with a knife-straight edge.
+p17|3|0|0|0|6,1|A stepped butte with ledges, a detached pillar and a notched top; the stripes are rather uniform.
+p18|3|0|0|0|8|A ledged, jointed cliff with benches and a road; dark streaking is spread widely.
+p19|3|0|0|0|8,6|A big tiered wall with an apron and broken rim; grey, untextured-looking slabs on the floor catch the eye.
+p20|8|1|0|0|4,8,1,6,2,10|Similar round columns in a row, streaked all over and meeting the ground with no apron.
+p21|2|0|0|0|8|A blocky butte on a rubble apron with irregular slots; a very sharp spire stands at the right.
+p22|7|1|0|0|4,7,3|Smooth, rounded buttresses bulge side by side, with soft melted tops, above a sandy apron.
+p23|6|0|0|0|8,1,2,6|A level, even wall has streaks all along it and no rubble foot; a pleated cliff is at the right.
+p24|7|1|0|0|4,8,1,6|Both walls are combed with vertical ridges, and streaks exaggerate the ribbing.
+p25|3|0|0|0|8,6|A tiered, benched wall with an apron, streaked throughout; grey slabs in front look unfinished.
+p26|7|1|0|0|4,8,1,6|Upright pleats on the left half, with heavy vertical streaking across the whole wall.
+p27|5|0|0|0|4,8,6,5|Towers and buttresses on aprons, criss-crossed by streaks and stripes into a repeating weave.
+p28|4|0|1|0|7,6|A benched mountain with level beds and a smooth right buttress; the left-edge sliver is smeared.
+p29|8|1|0|0|4,1,2,10,3|A pale wall of many narrow, closely spaced pleats rising in one sweep.
+p30|3|0|0|0|8,6|A stepped butte with ledges and a pillar, streaked almost everywhere.
+p31|9|1|0|0|4,8,1,2,10,6|A pale pleated wall whose dense vertical streaks make it look like hanging cloth.
+p32|2|0|0|0|6|A tiered wall with level beds, ledges, uneven buttresses and an apron; the grey floor slabs are not rock.
+p33|7|1|0|0|4,8,1,6|A pleated left half and streaks everywhere; the wall meets the sand bare.
+p34|2|0|0|0|6,1|A stepped butte with level ledges, joints and a notched rim.
+p35|2|0|0|0||A ledged, jointed cliff with level beds, uneven recesses and a crisp rim.
+p36|6|0|0|0|4,8,6,2|A fluted pale wall streaked all over, behind a streaked block with a ruler-straight edge.
+
+Worst: rows of similar rounded vertical folds, often reaching the floor without rubble; heavy all-over streaks made them look more like cloth. Best: level ledges and benches, cross-joints, uneven recesses, broken rims, and often a rubble apron.

@@ -1,0 +1,94 @@
+p01|6|0|0|0|1,2,6,10|Long sheer wall, uniform stripes top to bottom, bare straight foot, one rounded tower.
+p02|2|0|0|0|1|Stepped butte with ledges, level beds and a crisp broken top.
+p03|6|0|0|0|1,2,5,6,10|Pale sheer face, equal wavy stripes, beds bending around smooth folds.
+p04|6|1|0|0|4,6,1|Row of rounded vertical columns like pleats, repeating along the wall.
+p05|5|1|0|0|4,6|Pale stepped mass covered in close vertical flutes.
+p06|4|0|0|0|4,1|Rounded buttresses with smooth noses, varied heights and slots.
+p07|4|0|0|0|10,5|Stepped middle wall with benches; smooth near slabs at the edges.
+p08|4|0|0|0|1,2,6|Blocky headland with corners, but evenly striped, mostly sheer face.
+p09|2|0|0|0|7|Squat butte on a lumpy rubble apron, uneven broken faces.
+p10|3|0|0|0|4,6|Big stepped wall with ledges and apron; some rounded columns.
+p11|5|0|0|0|1,5,6,2|Sheer rounded bulges with stripes sagging around them.
+p12|7|0|0|0|1,2,5,6,8|Flat-sided block, wavy equal bands and dense streaks, no bench, no foot.
+p13|2|0|0|0|7|Butte with apron, blocky faces and uneven corners.
+p14|3|0|0|0|8|Stepped butte with detached pillar, ledges and buttresses, heavily streaked.
+p15|8|0|1|0|1,2,5,9,10|Smooth curved slabs with smeared wavy texture and thin ruled lines; near slab cuts across flatly.
+p16|5|1|0|0|4,6|Pale stepped mass with curtain-like vertical fluting.
+p17|3|0|0|0|6|Tiered massif with benches, small pinnacles and a ragged outline.
+p18|2|0|0|0|7|Squat butte on rubble, irregular faces.
+p19|3|0|0|0|4,10|Towers and benched walls with aprons; some repeated rounded columns.
+p20|8|0|0|0|1,2,3,7,9,10|Near red wall is a blank curved slab with a straight-segment polygon rim.
+p21|4|1|0|0|4,6|Tall stepped wall of many vertical ridges above a good rubble apron.
+p22|3|0|0|0|6,4|Benched towers on sloping aprons, level beds.
+p23|7|0|0|0|1,2,5,9|Smooth folded curtain of rock, wavy beds, no ledges, rounded tops.
+p24|3|0|0|0|6|Long flat-topped wall with buttresses, slots and a low scree foot.
+p25|6|1|0|0|4,2,10|Pale far wall with regular rounded pleats; near red foot is a crumpled-looking slope.
+p26|8|0|0|0|1,2,3,7,9,10|Near red wall is a featureless slab with an angular polygon top.
+p27|3|0|0|0|6,2|Large stepped wall with rubble apron, ledges and uneven buttresses.
+p28|5|1|0|0|4,6|Many close vertical flutes over walls and towers.
+p29|2|0|0|0|4|Stepped pale cliff with benches, alcove shadows and a sand apron.
+p30|3|0|0|0|6|Benched wall with buttresses and apron, even stripes.
+p31|3|0|0|0|6,8|Very broken, ledged wall with rubble foot; many streaks.
+p32|8|0|0|0|1,2,3,7,9,10|Blank red slab with a polygon rim fills the middle.
+p33|2|0|0|0|6|Jointed towers and benches, road ledge, broken crisp rim.
+p34|2|0|0|0|6|Broken ledged cliff with slots and terraces, varied forms.
+p35|2|0|0|0|7|Squat butte with apron and irregular faces.
+p36|4|0|0|0|6,1|Wall with turrets, corners and a few benches; even banding.
+p37|4|0|0|0|1,6|Flat-topped block with corners and some ledges, striped, little foot.
+p38|7|0|0|0|1,2,5,6,9|Smooth rounded lobes, wavy beds, sheer from sand to rim.
+p39|4|1|0|0|4,6|Stepped wall whose faces repeat as rounded ribs, over an apron.
+p40|7|0|0|0|1,2,5,6,9|Same-width curved buttresses with wavy bands, no ledge.
+p41|7|0|0|0|1,2,6,8,10|Smooth concave wall, uniform stripes and streaks everywhere.
+p42|6|1|0|0|4,6,1|Organ-pipe columns marching along the wall.
+p43|2|0|0|0|7|Butte on rubble, uneven faces.
+p44|7|0|0|0|1,2,5,6|Plain sheer folded face, wavy equal bands, no bench.
+p45|6|0|0|0|1,2,5,6,10|Curved wall, one busy texture, ledges only faint.
+p46|5|1|0|0|4,10|Pale walls cut into many sharp vertical flutes.
+p47|5|0|0|0|2,10|Pale benched far wall; near red wall rises smooth from a crumpled slope.
+p48|2|0|0|0|6|Benched walls and towers on aprons, level beds.
+p49|3|0|0|0|1,6|Wall with a tall buttress, shadowed recesses and an uneven rim.
+p50|5|0|0|0|1,2,5,8|Sheer wavy face, curved bands and thin turrets.
+p51|3|0|0|0|4,8|Butte with stepped buttresses and ribs of varied size.
+p52|3|0|0|0|1,6|Low wall with flat panels, slots, a pinnacle and some foot.
+p53|4|0|0|0|4,1,8|Big mass with rounded columns and benches, streaked.
+p54|4|0|0|0|10,5|Stepped pale wall with benches; smooth tall slabs beside it.
+p55|3|0|0|0|6|Broken, benched wall with rubble foot.
+p56|5|0|0|0|2,10|Pale far wall with a bench; near red wall smooth above crumpled skirt.
+p57|7|1|0|0|4,6,10|Pale pleated mass, ribs packed side by side all over.
+p58|6|0|0|0|1,2,6,10|Long sheer wall, same stripes throughout, bare foot.
+p59|2|0|0|0|6|Ledged, jointed cliff with road shelf and varied towers.
+p60|6|0|0|0|1,2,5,6|Concave wall of uniform ledgy texture, little large form.
+p61|3|0|0|0|6,4|Benched wall with rounded buttresses, varied rim.
+p62|2|0|0|0|6|Broken terraced cliff with towers and slots.
+p63|5|0|0|0|1,5,6,2|Sheer bulging wall with sagging stripes.
+p64|7|0|0|0|1,2,5,6,8|Sheer folded wall, wavy bands and streaks all over, no bench.
+p65|4|0|0|0|6,2|Tiered massif with pinnacles, uniform banding.
+p66|4|0|0|0|4,8,6|Massif with a narrow notch and rounded repeating buttresses.
+p67|5|0|0|0|1,2,6,8|Sheer wall with rounded pilasters, streaked everywhere.
+p68|5|1|0|0|4,6|Pale and red wall of repeated columns, two twin towers.
+p69|7|0|0|0|2,3,9,10|Huge near slab, smooth sloping planes, enlarged soft texture, hard polygon edges.
+p70|4|0|0|0|4,6|Rounded buttresses and towers with corners and slots.
+p71|4|0|0|0|6,1|Wall with turrets and a few ledges, even stripes.
+p72|5|1|0|0|4,6|Benched mass whose upper tiers are rows of pleats.
+p73|6|0|0|0|1,2,5,9|Smooth rounded bulges with wavy beds.
+p74|3|0|0|0|4|Stepped pale cliff, benches, shadowed recesses, sand apron.
+p75|3|0|0|0|6,8|Large ledged wall with rubble apron, streaked.
+p76|3|0|0|0|6|Benched wall with broken ledges and rounded buttresses.
+p77|8|0|0|0|1,2,5,6,8,9|A single smooth block, wallpaper stripes, sawtooth rim.
+p78|5|1|0|0|4,6|Pale stepped mass with curtain fluting.
+p79|7|0|0|0|1,2,5,6,8|Rippled curtain face, wavy equal stripes, no ledges.
+p80|5|1|0|0|4,6|Benched mass with pleated upper tiers.
+p81|4|0|0|0|1,6|Wall with buttresses and corners, bare foot.
+p82|5|1|0|0|4,7,2|Long flat-topped wall with regular vertical slots and folds.
+p83|2|0|0|0|7|Stepped butte with ledges and apron.
+p84|3|0|0|0|6|Tiered massif with spire and ragged outline.
+p85|2|0|0|0|6|Ledged, broken cliff with towers above a road shelf.
+p86|5|0|0|0|2,7,8|Long uniform flat-topped wall with dense streaks; fluted cliff at right.
+p87|5|1|0|0|4,10,2|Pale far wall of repeated ribs; near red wall on a crumpled skirt.
+p88|5|0|0|0|1,2,6,8|Sheer wall with rounded pilasters and streaks everywhere.
+p89|5|0|0|0|1,2,5,6|Concave wall, two towers, otherwise uniform texture.
+p90|7|0|0|0|1,2,5,6,8|Smooth concave wall, wavy equal bands, streaks all over.
+
+Worst: blank or smooth curved faces rising unbroken to the rim, polygon or rounded tops, wavy or uniform stripes and streaks, no benches or hollows (p15, p20, p26, p32, p77).
+
+Best: level benches, sloping rubble aprons, uneven corners and slots, broken rims, detached towers, detail at several sizes (p02, p09, p33, p59, p85).

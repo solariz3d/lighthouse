@@ -1,0 +1,72 @@
+p01|8|0|0|1,2,3,5,7|Smooth curved slabs drop sheer into the sand in one line, and their beds wave with the surface.
+p02|6|0|0|1,2,5,6|A tall banded face bulges and folds, and its stripes bend around it from top to bottom.
+p03|4|1|0|4,6|The pale far wall has a bench and a rounded, fairly regular row of vertical pleats.
+p04|2|0|0|4|Stepped buttresses with ledges and a rubble apron, though vertical flutes show in places.
+p05|9|0|0|1,2,3,7,9,10|The red wall is one flat, blank slab with a smooth polygonal rim.
+p06|5|1|0|4,7|A long, level-topped far wall is cut by many similar vertical slots above a little rubble.
+p07|7|0|0|1,2,5,6,9|A concave amphitheatre of uniform stripes runs from the sand to a low rim, with wavy beds.
+p08|4|0|0|1,2,6|A blocky headland with some steps and corners stands on sand with no apron.
+p09|4|1|0|1,4|A row of similar pale columns and two twin towers sits beside a darker, more broken face.
+p10|4|0|0|2,4,6|A stepped massif is covered in rounded, similar knobs and flutes, with small benches.
+p11|2|0|0|3|Broad faces, ledges, an uneven rim and a sloping apron, with rather soft smooth panels.
+p12|5|1|0|1,4|The wall is a run of closely repeated rounded vertical ribs that rise from the sand.
+p13|4|0|0|4,7|The pale far wall has slanting grooves at fairly regular spacing and a soft rim.
+p14|7|0|0|1,2,3,5,7|Big rounded drum-like bulges have melted tops and beds that bend with them.
+p15|3|0|0|2|The central butte is broken and irregular on its apron, while the needle beside it looks odd.
+p16|4|0|0|4,7|A lumpy stepped wall with rounded knobs and columns has a soft, bumpy rim.
+p17|9|0|0|1,2,3,5,6,7,9|A curved blank curtain of identical stripes and streaks fills the view from floor to rim.
+p18|3|0|0|4|A large stepped wall with ledges and an apron has somewhat repetitive rounded buttresses.
+p19|2|0|0|4|The central butte is irregular, with an apron and fallen blocks.
+p20|9|0|0|1,2,3,5,6,7,8,9|A single huge smooth face has wavy equal stripes and a finely sawtoothed rim.
+p21|9|0|0|1,2,3,5,6,7,8|A sheer curtain of wavy stripes and uniform streaks bends in broad folds.
+p22|3|1|0|4,6|Stepped cliffs and towers with aprons carry many similar vertical flutes.
+p23|6|1|0|4,6,7|A row of rounded organ-pipe columns repeats across the right half.
+p24|4|1|0|4,6|Massifs and towers on aprons are densely and evenly fluted.
+p25|9|0|0|1,2,3,5,6,7,8|A smooth undulating face has regular wavy bands and a sawtooth rim.
+p26|8|0|0|1,2,3,5,7|Smooth curved slabs meet the sand on one line, with sagging beds.
+p27|4|1|0|4,8|Many similar slanting ribs and streaks cover an otherwise broken, notched wall.
+p28|3|0|0|6|A terraced wall with benches and varied buttresses rises behind a road.
+p29|7|0|0|1,2,5,6|A concave wall of uniform banding has rounded pilasters and a low, plain rim.
+p30|2|0|0|1|Terraced tiers, level beds and broken corners make up the wall, beside a smooth left pillar.
+p31|4|0|0|7|A blocky level wall has varied buttresses, under a soft rounded cap.
+p32|4|1|0|4,6|A terraced mountain has benches, but its upper tiers are evenly pleated.
+p33|3|0|0|4|A stepped, irregular butte has ledges and many vertical buttresses.
+p34|8|0|0|1,2,3,5,6,7|A folded flat sheet of equal pale stripes has no ledges.
+p35|9|0|0|1,2,3,5,6,7,8|A smooth curtain of wavy stripes and streaks runs unbroken into the sand.
+p36|6|1|0|4,8|The pale wall is rows of similar upright columns covered in vertical streaks.
+p37|7|0|0|1,2,5,6,9|A concave wall of uniform stripes has wavy beds and a low, plain rim.
+p38|2|0|0|4|The central butte is ragged and varied above a boulder apron.
+p39|6|0|0|1,2,6,9|A long sheer wall of even banding has shallow relief and one stepped bastion.
+p40|4|0|0|1,4|A broken tiered massif has rounded columns and a bare foot.
+p41|8|0|0|1,2,3,5,6,7|Smooth rounded folds like draped cloth carry bending beds.
+p42|4|1|0|4,8|Many similar slanting ribs and streaks cover an otherwise broken, notched wall.
+p43|3|0|0|6|A large stepped wall with ledges, corners and an apron looks repetitive only in its banding.
+p44|4|0|0|4,6|A pale stepped mass has benches, many soft flutes and a rounded rim.
+p45|8|0|0|1,2,3,5,7,9|Flat folded faces drop sheer to the sand under wavy stripes.
+p46|5|0|0|4,7|A long level-topped wall has shallow streaked slots, and a strongly fluted cliff stands at right.
+p47|2|0|0|10|Layered ledges, cut blocks and varied towers form a very broken wall with a road on a shelf.
+p48|4|0|0|3,5|The pale far wall has a bench and uneven breaks, but its faces are soft.
+p49|6|0|0|1,2,6|A long sheer wall is evenly streaked, with rounded pilasters and a bare foot.
+p50|4|0|0|1,2|Sharp buttresses, a turret and a few ledges break up the wall, which has no apron.
+p51|9|0|0|1,2,3,5,6,7,8,9|A single huge smooth face has wavy equal stripes and a finely sawtoothed rim.
+p52|2|0|0|10|A very broken ledged wall has level beds and blocks, with equally busy detail all over.
+p53|3|0|0|6|A stepped butte with a tower, corners and ledges has heavy streaking.
+p54|5|0|0|1,2,6|A long wall with rounded buttresses and jointed texture rises straight from the sand.
+p55|2|0|0|10|Ledged tiers, sharp slots and varied towers make a craggy wall.
+p56|2|0|0|6|Terraced walls and towers on aprons have level beds and an uneven skyline.
+p57|9|0|0|1,2,3,7,9,10|The red wall is a flat featureless slab with a polygonal rim.
+p58|4|1|0|4,7|Large rounded, similar lobes stand in a row above an apron.
+p59|2|0|0|10|A very broken ledged wall has level beds and blocks, with equally busy detail all over.
+p60|3|0|0|6|A large stepped wall with ledges and an apron has many similar vertical breaks.
+p61|6|0|1|1,2,5,6|Bulging faces carry bending stripes, and a smeared, stair-like strip runs down the right tower.
+p62|2|0|0|2|A stepped butte has clear benches, level beds and broken corners.
+p63|2|0|0|10|Layered ledges, cut blocks and varied towers form a very broken wall.
+p64|8|0|0|1,2,3,5,6,7,8|A smooth folded face has regular streaks and wavy stripes.
+p65|8|0|0|1,2,3,5,6,8,9|A massive sheer block is wrapped evenly in wavy bands and streaks.
+p66|3|0|0|6|A stepped butte with a tower, corners and ledges has heavy streaking.
+p67|4|0|0|1,2|Sharp buttresses, a turret and a few ledges break up the wall, which has no apron.
+p68|4|0|0|1,6|A tiered headland with small pinnacles has varied relief but busy, similar banding.
+p69|9|0|1|1,2,3,5,7,9,10|Two blank slabs show smeared wavy bands and thin ruled vertical lines.
+p70|3|0|0|4,7|Irregular buttresses and recesses have mostly level beds, with rounded edges.
+
+The worst are blank sheer slabs or curtains with wavy, even stripes, no ledges, no apron and smooth or sawtoothed rims. The best have benches, level beds, cut blocks and sharp corners, uneven towers and usually rubble aprons.
