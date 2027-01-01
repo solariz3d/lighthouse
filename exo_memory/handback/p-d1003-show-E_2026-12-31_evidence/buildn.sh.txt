@@ -1,0 +1,7 @@
+#!/bin/bash
+# buildn.sh <what:weights.txt:track id:pit csv or -> ... : network cars by the tree of this branch (page of 159 numbers), names e_d903_<what>; starts nothing; the weights in the car compared byte for byte
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }
+tasklist | grep -qi '^acs.exe' && { echo "the game is open: no build"; exit 1; }
+B=Z:/consonance/b-d1002; E=Z:/consonance/e-d1003; export TREE=C:/consonance-scratch/e-l420 ROADS=$B/roads; bad=0
+for x in "$@"; do IFS=, read -r n w t p <<<"$x"; if [ "$p" = - ]; then unset PIT; else export PIT=$p; fi; bash $B/brain_car.sh $w e_d903_$n $t > $E/build_$n.txt 2>&1
+ grep -q "^ready:" $E/build_$n.txt && [ -n "$(find $B/car/e_d903_$n/car/cars -type f -size +500k -exec cmp -s {} $w \; -print | head -1)" ] && echo "ok $n" || { echo "BAD $n"; tail -4 $E/build_$n.txt; bad=1; }; done; exit $bad

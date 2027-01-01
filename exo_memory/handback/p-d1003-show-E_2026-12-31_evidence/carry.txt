@@ -1,0 +1,10 @@
+# E's carry (D1003, show handed on, 2026-12-31 16:2x)
+- Where it stands: FOUR LEVELS ROUND on Thunderhead in the game, real-driver-1, one lap each: top 132.1, fast 136.8, amateur 146.0, easy 155.6 s. Branch e-d1003 01b7204, records e-d1003-rec. Next: the evening's drives (packet lastdrive).
+- The network: S_hard-1 round Eagleton twice (108.8, 109.2). No lap on Thunderhead: S_hard-1, S_hard-2 and T_spin-1 all spin at 3,090 to 3,100. T_spin-1 was taught in q_4 and lost there only 8 of 512; the game lost it all the same.
+- The driver's fault was the whole brake with the nose going out. STOP_NOSE (degrees, --set) lets go of it and goes flat where slow enough. The cars that came round: Z:/consonance/e-d1003 six/top5, five/fast2, four/amateur, six/easy4; they do not all have the same feet.
+- Judge first, then drive: Z:/consonance/e-d1003/near2.sh <name>=<data folder> (2 s a car). ASK=.../e-d1003/target2/release/ask.exe; CARF=.../b-d1002/spin/files/q_4_0.82.txt for q_4, unset for b30; NEAR=27,1.5. Ask both cars. b30 is blind to braking with the nose out, q_4 is too hard on some. Its rows are of 9,393, the game's line has 9,629.
+- When practice marks a place as near, believe it: I set 8,990 aside because older laps had held, and it cost a drive.
+- Build a level: make6.sh (flick on) or make5.sh (flick off), DARES=0.94. A network car with 159 numbers: buildn.sh name,weights,track,pit; drive: ROAD=0 drive.sh e_d903_<name>. Row of drives: lev/row4.sh as the pattern. Read: lev/read.sh, lev/fallsx.js <run> <car folder> <from> <to> <every>.
+- lap_trial.js drives without THROW unless told: no judge of a thrown car.
+- A picture with a real track's plan stays on Z:, never in the repository.
+- Never name the graph's file in a shell command: a hook refuses the whole command.

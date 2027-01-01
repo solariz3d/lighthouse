@@ -1,0 +1,11 @@
+#!/bin/bash
+# row.sh: the four levels and then S_hard-4, one drive each, in one opening; stops at once where his folders are not said to be the same or a start is refused; a level that falls does not stop the row
+E=Z:/consonance/e-d1003; L=$E/lev; W=Z:/consonance/b-d1002/work
+one() { local N=$1; [ -e /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }; [ -e $L/STOP ] && { echo "my STOP file"; exit 1; }; [ -e $L/runs/$N ] && { echo "$N driven before"; return; }
+ bash Z:/consonance/e-d1002/may_start.sh > /dev/null || { echo "NOT STARTED $N: something is in the way"; exit 1; }
+ mkdir -p $L/q1/$N && cp -r $L/q/$N $L/q1/$N/; echo "$N starts $(date +%T)"
+ node C:/consonance-scratch/e-l420/harness/tools/queue987.js $L/q1/$N $L/runs $W --store Z:/consonance/b-d1002/store --until "$(date -u -d '+900 seconds' +%Y-%m-%dT%H:%M:%SZ)" --heavy C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --once > $L/read/$N.out 2>&1
+ echo "$N ended $(date +%T)"; grep -E "end reason|REFUSED|DIFFER|NOT " $L/read/$N.out | cut -c1-260; grep -q "his folders the same" $L/read/$N.out || { echo "STOP: no word that his folders are the same"; exit 1; }; }
+one A-1-top; one A-2-fast; one A-3-amateur; one A-4-easy
+cd $E; ROAD=0 bash Z:/consonance/e-d1002/drive_t4.sh e_d902_hard4b > $E/run_hard4b.txt 2>&1; echo "S_hard-4: $(grep -E 'end reason' $E/run_hard4b.txt | cut -c1-200)"
+echo "ROW DONE $(date +%T)"

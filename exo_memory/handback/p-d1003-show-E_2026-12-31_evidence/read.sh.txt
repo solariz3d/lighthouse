@@ -1,0 +1,7 @@
+#!/bin/bash
+# read.sh: the four levels read back from the game: times and how far apart, the flat foot, near misses, contacts, folders, films; and the picture. Seconds
+cd Z:/consonance/e-d1003/lev; RUNS="top=runs/${TOP:-B-1-top} fast=runs/B-2-fast amateur=runs/A-3-amateur easy=runs/C-2-easy"; a=(); for x in $RUNS; do [ -f ${x#*=}/done.json ] && a+=("$x"); done
+declare -A C=([top]=${TOPC:-five/top2} [fast]=five/fast2 [amateur]=four/amateur [easy]=six/easy4)
+node drawgame.js "${a[@]}"; node foot.js "${a[@]}"
+for x in "${a[@]}"; do n=${x%%=*}; r=${x#*=}; node ../gnear.js Z:/consonance/e-d1003/${C[$n]}/line $r 25; echo "   $(grep -ohE 'lap=1;ms=[0-9]+' $r/done.json | sort -u | head -1) $(tr -d '\n ' < $r/done.json | grep -oE '"collisions":[0-9]+|"his_folders_same":[a-z]*' | sort -u | tr '\n' ' ') $(find $r -iname '*.mp4' -size +1M | head -1)"; done
+py -3.14 drawgame.py game > /dev/null && ls game/*.png

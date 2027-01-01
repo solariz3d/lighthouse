@@ -1,0 +1,69 @@
+#### top985 0.0001 0.985 1  15:32:55
+lost 1.2 times a lap, whole 0 of 12
+    near row 1300: 1, over the edge, 432 km/h, 10.6 m to the left, nose -29
+    near row 1700: 2, over the edge, 294 km/h, -9.3 m to the left, nose 4
+    near row 9000: 12, over the edge, 349 km/h, -11.2 m to the left, nose 26
+    close in rows 1700: nose 28 at 274 km/h, 3.0 m to an edge at 310 km/h
+    close in rows 2400: nose 19 at 307 km/h, 1.5 m to an edge at 301 km/h
+    close in rows 4400: nose 34 at 388 km/h, 3.1 m to an edge at 395 km/h
+    close in rows 4500: nose 28 at 380 km/h, 0.8 m to an edge at 378 km/h
+    close in rows 4600: nose 21 at 383 km/h, 1.4 m to an edge at 383 km/h
+    close in rows 6000: nose 12 at 156 km/h, 0.9 m to an edge at 194 km/h
+    close in rows 7000: nose 31 at 346 km/h, 4.0 m to an edge at 361 km/h
+    close in rows 8700: nose 27 at 349 km/h, -1.0 m to an edge at 349 km/h
+#### top955 0.0001 0.955 1  15:33:17
+lost 0.2 times a lap, whole 10 of 12, about 128.6 s
+    near row 1300: 1, over the edge, 425 km/h, 10.6 m to the left, nose -30
+    near row 1700: 1, over the edge, 276 km/h, -9.4 m to the left, nose 3
+    near row 1800: 1, over the edge, 250 km/h, -10.6 m to the left, nose 31
+    close in rows 4400: nose 36 at 379 km/h, 3.0 m to an edge at 382 km/h
+    close in rows 4500: nose 27 at 381 km/h, 1.4 m to an edge at 382 km/h
+    close in rows 4900: nose 11 at 134 km/h, 1.5 m to an edge at 146 km/h
+    close in rows 6000: nose 10 at 155 km/h, 0.8 m to an edge at 185 km/h
+    close in rows 7000: nose 33 at 337 km/h, 4.0 m to an edge at 343 km/h
+    close in rows 7100: nose 29 at 345 km/h, 1.0 m to an edge at 343 km/h
+    close in rows 7200: nose 27 at 339 km/h, 1.4 m to an edge at 339 km/h
+    close in rows 8700: nose 29 at 340 km/h, 2.1 m to an edge at 340 km/h
+#### fast30_7 0.3 0.97 7  15:33:40
+lost 0.0 times a lap, whole 12 of 12, about 132.1 s
+    close in rows 1500: nose 28 at 317 km/h, 2.4 m to an edge at 275 km/h
+    close in rows 4300: nose 28 at 399 km/h, 3.9 m to an edge at 399 km/h
+    close in rows 4400: nose 39 at 375 km/h, 2.2 m to an edge at 380 km/h
+    close in rows 4500: nose 29 at 371 km/h, 2.1 m to an edge at 373 km/h
+#### fast30_3 0.3 0.97 3  15:34:05
+lost 0.0 times a lap, whole 12 of 12, about 134.1 s
+    close in rows 1500: nose 28 at 320 km/h, 2.4 m to an edge at 281 km/h
+    close in rows 4400: nose 32 at 351 km/h, 1.6 m to an edge at 353 km/h
+#### fast35_5 0.35 0.98 5  15:34:30
+lost 0.0 times a lap, whole 12 of 12, about 130.2 s
+    close in rows 4300: nose 28 at 385 km/h, 2.5 m to an edge at 385 km/h
+    close in rows 4400: nose 39 at 363 km/h, 0.4 m to an edge at 364 km/h
+    close in rows 4500: nose 30 at 364 km/h, 3.3 m to an edge at 366 km/h
+    close in rows 6000: nose 12 at 156 km/h, 0.6 m to an edge at 195 km/h
+#### am50_8 0.5 0.95 8  15:34:57
+lost 0.0 times a lap, whole 12 of 12, about 148.0 s
+#### am50_4 0.5 0.95 4  15:35:21
+lost 0.0 times a lap, whole 12 of 12, about 141.3 s
+    close in rows 1500: nose 28 at 295 km/h, 2.8 m to an edge at 256 km/h
+    close in rows 4400: nose 40 at 303 km/h, 4.3 m to an edge at 306 km/h
+#### am45_6 0.45 0.94 6  15:35:41
+lost 0.0 times a lap, whole 12 of 12, about 134.9 s
+    close in rows 4300: nose 29 at 358 km/h, 2.1 m to an edge at 359 km/h
+    close in rows 4400: nose 35 at 351 km/h, 0.8 m to an edge at 351 km/h
+    close in rows 7000: nose 32 at 316 km/h, 3.5 m to an edge at 325 km/h
+    close in rows 7100: nose 29 at 328 km/h, 1.1 m to an edge at 328 km/h
+#### easy75_8 0.75 0.95 8  15:36:05
+lost 0.0 times a lap, whole 12 of 12, about 164.1 s
+    close in rows 200: nose 16 at 194 km/h, 1.5 m to an edge at 196 km/h
+#### easy60_8 0.6 0.93 8  15:36:28
+lost 0.0 times a lap, whole 12 of 12, about 155.0 s
+#### easy75_6 0.75 0.93 6  15:36:53
+lost 0.0 times a lap, whole 12 of 12, about 145.9 s
+    close in rows 4200: nose 31 at 357 km/h, 6.0 m to an edge at 338 km/h
+    close in rows 4300: nose 30 at 326 km/h, 8.2 m to an edge at 318 km/h
+#### easy70_2 0.7 0.94 2  15:37:18
+lost 0.1 times a lap, whole 11 of 12, about 148.6 s
+    near row 1800: 1, over the edge, 230 km/h, -10.8 m to the left, nose 17
+    close in rows 4300: nose 28 at 363 km/h, 2.9 m to an edge at 363 km/h
+    close in rows 4400: nose 35 at 353 km/h, 0.7 m to an edge at 354 km/h
+    close in rows 8200: nose 13 at 145 km/h, 1.5 m to an edge at 149 km/h

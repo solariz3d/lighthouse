@@ -1,0 +1,3 @@
+// foot.js <data folder>.. : from each car's table: where the first car's asks over 400 km/h: how fast it asks there, and the part where the speed asked still rises or stands (the foot is flat); a guess before the drive, held against two drives known
+const fs=require('fs'),id='thunderhead_raceway__no_dogbowls',T=d=>fs.readFileSync(d+`/t180_speeds_${id}.csv`,'utf8').trim().split(/\r?\n/).slice(1).map(l=>+l.split(',')[1]);
+const A=process.argv.slice(2),top=T(A[0]);for(const d of A){const v=T(d),K=[...v.keys()].filter(k=>top[k]>400),m=K.map(k=>v[k]).sort((a,b)=>a-b);console.log(d.split('/').slice(-4)[0].padEnd(12),`over there: middle ${m[m.length>>1].toFixed(0)} km/h, rising ${(100*K.filter(k=>v[(k+10)%v.length]>=v[k]-0.05).length/K.length).toFixed(0)} %`)}

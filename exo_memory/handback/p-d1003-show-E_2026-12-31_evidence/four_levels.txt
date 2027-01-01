@@ -1,0 +1,27 @@
+top begins row 9621 of 9629 ; stands until 13.92 ; round 131.70 s from the first movement ; ends row 9921
+  beside its own trial: middle 0.47 m, 9 in 10 under 1.54 ; most speed 518 km/h; at the lip 348
+fast begins row 9621 of 9629 ; stands until 13.16 ; round 136.38 s from the first movement ; ends row 9921
+  beside its own trial: middle 0.64 m, 9 in 10 under 1.65 ; most speed 505 km/h; at the lip 348
+amateur begins row 9621 of 9629 ; stands until 12.84 ; round 145.58 s from the first movement ; ends row 9921
+  beside its own trial: middle 0.82 m, 9 in 10 under 2.24 ; most speed 497 km/h; at the lip 347
+easy begins row 9621 of 9629 ; stands until 13.90 ; round 155.14 s from the first movement ; ends row 9921
+  beside its own trial: middle 1.28 m, 9 in 10 under 2.66 ; most speed 493 km/h; at the lip 348
+top / fast: apart 1.0 m in the middle, 9 in 10 under 2.2; over 1 m 52 %, over 2 m 13 % of the way
+top / amateur: apart 2.1 m in the middle, 9 in 10 under 3.7; over 1 m 76 %, over 2 m 54 % of the way
+top / easy: apart 3.6 m in the middle, 9 in 10 under 5.4; over 1 m 86 %, over 2 m 72 % of the way
+fast / amateur: apart 1.2 m in the middle, 9 in 10 under 2.4; over 1 m 57 %, over 2 m 18 % of the way
+fast / easy: apart 2.1 m in the middle, 9 in 10 under 4.4; over 1 m 78 %, over 2 m 54 % of the way
+amateur / easy: apart 0.9 m in the middle, 9 in 10 under 3.1; over 1 m 48 %, over 2 m 25 % of the way
+top      row 9574 131.3 s from the first movement; where the top is over 400: flat 68 %, 436 km/h; elsewhere flat 34 %, 247 km/h
+fast     row 9574 136.0 s from the first movement; where the top is over 400: flat 73 %, 423 km/h; elsewhere flat 34 %, 238 km/h
+amateur  row 9574 145.2 s from the first movement; where the top is over 400: flat 70 %, 389 km/h; elsewhere flat 29 %, 220 km/h
+easy     row 9574 154.7 s from the first movement; where the top is over 400: flat 48 %, 325 km/h; elsewhere flat 22 %, 203 km/h
+runs/D-1-top: 400: nose 26, off 1.7 | 1600: nose 29, off -1.9 | 1700: nose 31, off -2.0 | 2200: nose 17, off -2.5 | 2800: nose 20, off -2.3 | 4200: nose 13, off 4.3 | 4300: nose 23, off 4.3 | 4600: nose 6, off 2.3 | 7000: nose 28, off -1.2 | 7300: nose 30, off -0.8 | 7400: nose 30, off 1.6 | 7500: nose 18, off -2.4 | 8200: nose 19, off -2.2 | 8600: nose 19, off -2.4
+   lap=1;ms=132129 "collisions":0 "collisions":36 "his_folders_same":true  runs/D-1-top/film.mp4
+runs/B-2-fast: 1600: nose 30, off -2.4 | 1700: nose 30, off -2.5 | 4200: nose 12, off 4.6 | 4300: nose 25, off 5.5 | 4400: nose 27, off -1.2 | 7300: nose 29, off 0.4 | 7400: nose 29, off 1.6
+   lap=1;ms=136818 "collisions":0 "collisions":86 "his_folders_same":true  runs/B-2-fast/film.mp4
+runs/A-3-amateur: 300: nose 17, off -2.4 | 400: nose 19, off 3.1 | 1900: nose 33, off -3.5 | 2000: nose 17, off -3.4 | 2100: nose 11, off 3.3 | 2200: nose 24, off -3.0 | 4100: nose 23, off -3.1 | 4200: nose 25, off -3.4 | 4300: nose 17, off 3.0 | 8200: nose 19, off -2.8 | 8300: nose 14, off -2.8
+   lap=1;ms=146010 "collisions":0 "collisions":13 "his_folders_same":true  runs/A-3-amateur/film.mp4
+runs/C-2-easy: 2000: nose 15, off 3.2 | 2100: nose 11, off 3.0 | 2200: nose 15, off -2.5 | 8300: nose 28, off -2.2
+   lap=1;ms=155574 "collisions":0 "collisions":67 "his_folders_same":true  runs/C-2-easy/film.mp4
+game/four_levels_game.png
