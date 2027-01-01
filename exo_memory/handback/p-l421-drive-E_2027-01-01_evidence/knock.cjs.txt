@@ -1,0 +1,10 @@
+// knock.cjs <run's rec folder> <seat_read tsv> <from row> <to row>: every physics step that loses over 1.5 km/h, told in whole jacks (one jack, one 3 ms step: 1.24 % x sin2(dive) of the speed; D1005 floor)
+const fs=require('fs'),[,,R,TS,A,B]=process.argv;const T=fs.readFileSync(TS,'utf8').trim().split('\n').map(l=>l.split('\t')),h=T.shift(),c=k=>h.indexOf(k),G=T.map(r=>['x','y','z','row','p_brake'].map(k=>+r[c(k)]));
+let I,p=null,out=[],stp=0,v0=0;const keep=['t','kmh','x','y','z','brake','st0','st1','st2','st3'];
+for(const f of fs.readdirSync(R).filter(f=>/^rec_\d+\.tsv$/.test(f)).sort())for(const l of fs.readFileSync(R+'/'+f,'utf8').split(/\r?\n/)){
+ if(l[0]=='H'){const x=l.split('\t');if(x[1]=='cols_S'){const C=x[2].split(',');I=keep.map(k=>C.indexOf(k)+1);if(I.includes(0))throw new Error('no column '+keep[I.indexOf(0)])}continue}
+ if(l[0]!='A')continue;const x=l.split('\t');if(x[2]!='1')continue;const q=I.map(i=>+x[i]);if(p&&q[1]===p[1])continue;
+ if(p){const d=p[1]-q[1],dt=q[0]-p[0],s=Math.hypot(q[2]-p[2],q[3]-p[3],q[4]-p[4]);if(dt<.02&&p[1]>150){let b=1e9,r;if(d>1.5||1)for(let k=Math.max(0,(p.k||0)-3);k<G.length;k++){const e=Math.hypot(G[k][0]-q[2],G[k][1]-q[3],G[k][2]-q[4]);if(e<b){b=e;r=k}else if(k>(p.k||0)+60&&b<8)break}q.k=b<12?r:p.k;const row=G[q.k||0][3];if(row>=+A&&row<=+B){stp++;v0=Math.max(v0,p[1]);if(d>1.5){const sin=(p[3]-q[3])/Math.max(s,1e-6);out.push({row,v:p[1],d,sin,jacks:d/(p[1]*.0124*sin*sin),br:G[q.k][4]})}}}else q.k=p.k}p=q}
+const H={};for(const o of out){const k=Math.round(o.jacks);H[k]=(H[k]||0)+1}
+console.log(`rows ${A} to ${B}: ${stp} steps, ${out.length} lose over 1.5 km/h, together ${out.reduce((a,o)=>a+o.d,0).toFixed(0)} km/h; braking in ${out.filter(o=>o.br>.05).length}; rows ${out.length?out[0].row.toFixed(0)+' to '+out[out.length-1].row.toFixed(0):'-'}; whole jacks a loss:`,JSON.stringify(H));
+for(const o of out.slice(0,12))console.log(o.row.toFixed(0),o.v.toFixed(0)+' km/h','lost',o.d.toFixed(2),'dive sine',o.sin.toFixed(2),'jacks',o.jacks.toFixed(2))

@@ -1,0 +1,29 @@
+# the four drives: start, end, his folders
+== car/e_d421_copy4/runs/E-1-e_d421_copy4
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:34:19.261Z start hotlap reason=contact freezes [] folders same true RUN ABORTED (contact with car 0): the app ended the session at t 28.503, in the frame another car touched car 0 (depth=0.230;with=2;latched=2;paused=true)
+== car/e_d421_none3/runs/E-1-e_d421_none3
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:35:33.544Z start grid reason=in_the_air freezes [] folders same true 
+== car/e_d421_none3c/runs/E-1-e_d421_none3c
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:37:35.701Z start hotlap reason=in_the_air freezes [] folders same true 
+== car2/e_d421_copy4/runs/E-1-e_d421_copy4
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:40:08.007Z start hotlap-pits reason=in_the_air freezes [] folders same true 
+
+# the starts tried on copies
+try_none3.txt:GREEN, 7 s
+try_copy4.txt:GREEN, 8 s
+try_none3c.txt:GREEN, 15 s
+try_copy4p.txt:GREEN, 8 s
+the parked car stands 6.7 m from the line at row 9380, and is passed
+weights in the car: the same, byte for byte
+the parked car stands 6.7 m from the line at row 9380, and is passed
+weights in the car: the same, byte for byte
+the parked car stands 6.3 m from the line at row 36296, and is passed
+weights in the car: the same, byte for byte
