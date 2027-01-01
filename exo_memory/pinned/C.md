@@ -9,11 +9,11 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**NOW: D1003 `both` handed on** (`p-d1003-both-C_2026-12-31`): `U_far-1` for the game (round Thunderhead 127.1 s and Centrifuge 312.7 s there), `P_cheaper-3` quicker beside it; Echo drives next (`lastdrive`). All in `Z:/consonance/c-d1003`: `versions/`, lists `air/b30.txt,air/t9.txt`, build `exe4`, runs `runs3.js` (stop file `STOP_P`), judge `air/judge9.js <version>`, `air/final.js` (96 other cars), the nose at a row `exe4/arrive.exe`, practice beside a game drive `exe4/sides.exe`.
+**NOW: D1004 `pace` handed on** (`p-d1004-pace-C_2026-12-31`): `K_more-1` for Thunderhead (123.9 s in the game), `L_free-3` for Centrifuge (298.0), `M_more-3` Eagleton and `M_dear-2` Sakura not driven yet; Echo drives (`lastdrive`). Nothing runs. All in `Z:/consonance/c-d1004`: `versions/`, lists `air/k1.txt,air/t9.txt`, build `exe1`, `judge.js <version>` (CAR=k1), `places.js` (the game's places), `runs3.js`. Practice put into a game drive: `exe1/sides.exe`.
 
-**What works:** two cars at once, cars drawn wide (`--spread 1`), back before a fall and slower (`--again .5 --slower .5 --stand .03`), a nose past 30 degrees is lost (`--far 30`). **Pace then:** a fall at a quarter (`--lost 558`), each step falls more. Not: more practice at the old price (slower), the mean of versions, q_4 alone. Next: the way out of a slide made right in the car (Thunderhead 3140), then the 30 degrees can go.
+**What works:** Bravo's k_1 and t_9 half and half, `--spread 1 --again .5 --slower .5 --stand .03 --far 30 --brake 600 --lost 558`, pull 0. More practice buys pace with laps. Not: a dearer fall for steadiness, the mean of versions. **Missing in practice:** the nose turning over a gap (5,461), a bank's ride out (8,745).
 
-Driver repository `c-d1003` 0762bc7 in `C:/consonance-scratch/c-l420`, records `c-d1003-rec`. `begins.txt` and the lap's rows never in a repository.
+Driver repository `c-d1004` 5c2c64a in `C:/consonance-scratch/c-l420`, records `c-d1004-rec`. `begins.txt` and the lap's rows never in a repository.
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 

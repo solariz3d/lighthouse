@@ -1,0 +1,12 @@
+k1 M_more-2	thunderhead_raceway__no_dogbowls	68/96	121.8	120.1
+k1 M_more-2	centrifuge	69/96	307.0	304.1
+k1 M_more-2	eagleton__eagleton	73/96	108.5	107.2
+k1 M_more-2	sakura_speedway	51/96	207.6	206.0
+k1 K_more-1	thunderhead_raceway__no_dogbowls	65/96	122.4	120.9
+k1 K_more-1	centrifuge	85/96	307.8	304.3
+k1 K_more-1	eagleton__eagleton	82/96	108.3	106.6
+k1 K_more-1	sakura_speedway	46/96	207.4	205.5
+k1 M_dear-2	thunderhead_raceway__no_dogbowls	72/96	122.8	120.9
+k1 M_dear-2	centrifuge	82/96	307.7	304.1
+k1 M_dear-2	eagleton__eagleton	81/96	108.5	107.2
+k1 M_dear-2	sakura_speedway	54/96	207.3	205.8
