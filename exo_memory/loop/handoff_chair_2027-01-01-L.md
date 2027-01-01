@@ -70,7 +70,7 @@ Bravo's input box held text from 05:11 and the app would not deliver past it. Tw
 - Branch `e-l421-push`, 5646052c: practice tells the last step, the game the mean of four. Right, worth little alone, not merged.
 - Practice's tables end at 55 degrees of nose. With his box practice leaves each gear 5 to 8 km/h late: no lead of the driven wheels.
 - The learnt and measured order of four drivers in `k_1t` is settled by about one standard error only.
-- Older drives on five more roads, for practising on them: on L only, `C:/consonance-scratch/lib-swarm4-0101/8/today/`. The rest of his replays are on D.
+- Older drives on five more roads, for practising on them: `l421-older-drives.tar.zst` on the same private page, 1.2 MB before packing, asked of Echo at 07:49. If it is not there: on L, `C:/consonance-scratch/lib-swarm4-0101/8/today/`. The rest of his replays are on D.
 - The app reads Bravo's empty box as text. `piece.js` counts wrong. The bench test is red for `car-parts`. The old coach's memory grows; the Lua coach ends at 60 m off.
 - His question whether he drives the practice car by hand: offered, not answered.
 
