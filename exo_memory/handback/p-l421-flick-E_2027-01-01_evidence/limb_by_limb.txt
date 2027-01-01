@@ -1,0 +1,13 @@
+n_big1-2             pairs [33m27[39m top -6 (less in 20, p 0.019) | out -17 (less in 18, p 0.122) | stays 0.00 (less in 10, p 0.832) | back -11 (less in 19, p 0.052) | least -2 (less in 15, p 0.701)
+n_big1-2_HISFOOT     pairs [33m28[39m top -1 (less in 17, p 0.345) | out -9 (less in 20, p 0.036) | stays +0.01 (less in 14, p 1.000) | back -5 (less in 19, p 0.087) | least +0 (less in 14, p 1.000)
+n_big1-2_HISSTICK    pairs [33m31[39m top -4 (less in 20, p 0.150) | out -3 (less in 19, p 0.281) | stays 0.00 (less in 13, p 1.000) | back -1 (less in 18, p 0.473) | least -1 (less in 19, p 0.281)
+o_ca1-3              pairs [33m28[39m top -8 (less in 21, p 0.013) | out -16 (less in 20, p 0.036) | stays -0.01 (less in 15, p 0.851) | back -10 (less in 20, p 0.036) | least -2 (less in 15, p 0.851)
+o_ca1-3_HISFOOT      pairs [33m28[39m top -0 (less in 16, p 0.572) | out -7 (less in 21, p 0.013) | stays +0.01 (less in 14, p 1.000) | back -5 (less in 19, p 0.087) | least -0 (less in 15, p 0.851)
+o_ca1-3_HISSTICK     pairs [33m32[39m top -3 (less in 20, p 0.215) | out -3 (less in 20, p 0.215) | stays 0.00 (less in 12, p 0.701) | back -0 (less in 18, p 0.597) | least -2 (less in 18, p 0.597)
+-- 0.5 s before
+n_big1-2             pairs [33m14[39m top -3 (less in 10, p 0.180) | out -7 (less in 10, p 0.180) | stays -0.01 (less in 8, p 0.388) | back -5 (less in 10, p 0.180) | least -5 (less in 9, p 0.424)
+n_big1-2_HISFOOT     pairs [33m13[39m top -3 (less in 10, p 0.092) | out -2 (less in 7, p 1.000) | stays -0.01 (less in 8, p 0.581) | back -4 (less in 9, p 0.267) | least +1 (less in 4, p 0.267)
+n_big1-2_HISSTICK    pairs [33m15[39m top -3 (less in 13, p 0.007) | out -7 (less in 12, p 0.035) | stays -0.01 (less in 8, p 0.388) | back +0 (less in 7, p 1.000) | least -4 (less in 10, p 0.302)
+o_ca1-3              pairs [33m14[39m top -3 (less in 10, p 0.180) | out -6 (less in 9, p 0.424) | stays -0.01 (less in 8, p 0.388) | back -5 (less in 10, p 0.180) | least -7 (less in 10, p 0.180)
+o_ca1-3_HISFOOT      pairs [33m13[39m top -2 (less in 9, p 0.267) | out -0 (less in 7, p 1.000) | stays -0.01 (less in 8, p 0.581) | back -4 (less in 9, p 0.267) | least +1 (less in 5, p 0.581)
+o_ca1-3_HISSTICK     pairs [33m15[39m top -4 (less in 13, p 0.007) | out -7 (less in 13, p 0.007) | stays -0.01 (less in 8, p 0.388) | back -1 (less in 8, p 1.000) | least -4 (less in 11, p 0.118)

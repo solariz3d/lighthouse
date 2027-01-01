@@ -1,0 +1,12 @@
+n_big1-2  u0.1_g0    lost 69 of 96   s 44.40 (seeds 44.40 44.40 ) top 37 out 48 stays 0.52 back 33 least 246 off 280
+n_big1-2  u0.2_g0    lost 79 of 96   s 44.48 (seeds 44.32 44.59 ) top 36 out 49 stays 0.49 back 41 least 256 off 281
+n_big1-2  u0.2_g1    lost 96 of 96   s 43.38 (seeds 43.39 43.38 ) top 37 out 49 stays 0.50 back 45 least 273 off 296
+n_big1-2  u0.35_g0   lost 96 of 96   s 44.38 (seeds NaN 44.38 ) top 35 out 51 stays 0.41 back 59 least 290 off 296
+n_big1-2  u0_g0      lost 62 of 96   s 44.40 (seeds 44.36 44.51 ) top 36 out 48 stays 0.53 back 30 least 243 off 281
+n_big1-2  u0_g1      lost 93 of 96   s 42.92 (seeds 42.84 43.03 ) top 38 out 54 stays 0.53 back 30 least 259 off 293
+o_ca1-3   u0.1_g0    lost 71 of 96   s 43.90 (seeds 43.93 43.90 ) top 37 out 49 stays 0.53 back 34 least 256 off 282
+o_ca1-3   u0.2_g0    lost 72 of 96   s 43.92 (seeds 43.74 43.99 ) top 37 out 48 stays 0.50 back 41 least 261 off 282
+o_ca1-3   u0.2_g1    lost 95 of 96   s 43.36 (seeds 43.36 43.57 ) top 38 out 50 stays 0.50 back 43 least 273 off 297
+o_ca1-3   u0.35_g0   lost 95 of 96   s 44.27 (seeds 44.27 43.50 ) top 35 out 49 stays 0.46 back 58 least 288 off 295
+o_ca1-3   u0_g0      lost 56 of 96   s 43.90 (seeds 43.76 43.98 ) top 37 out 50 stays 0.54 back 30 least 252 off 282
+o_ca1-3   u0_g1      lost 92 of 96   s 42.71 (seeds 42.65 42.71 ) top 38 out 54 stays 0.53 back 31 least 265 off 294

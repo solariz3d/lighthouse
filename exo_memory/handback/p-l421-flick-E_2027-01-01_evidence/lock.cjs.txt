@@ -1,0 +1,4 @@
+// lock.cjs <his tsv>: his steering by speed: biggest, 99 %, and how quickly it moves; against the nose's side
+const fs=require('fs');const L=fs.readFileSync(process.argv[2],'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k),B={};
+for(let i=1;i<L.length;i++){const v=+L[i][c('kmh')],s=+L[i][c('steer')],dt=L[i][0]-L[i-1][0],b=Math.floor(v/50)*50;(B[b]=B[b]||[]).push([Math.abs(s),dt>0&&dt<.1?Math.abs(s-L[i-1][c('steer')])/dt:0,Math.sign(s*L[i][c('slide')]),s])}
+for(const b in B){const a=B[b],q=(k,p)=>{const x=a.map(r=>r[k]).sort((x,y)=>x-y);return x[Math.floor(p*(x.length-1))].toFixed(0)};console.log(b,a.length,'deg 50/90/99/max',[.5,.9,.99,1].map(p=>q(0,p)).join(' '),'deg/s 90/99/max',[.9,.99,1].map(p=>q(1,p)).join(' '),'same sign as slide',(a.filter(r=>r[2]>0).length/a.length).toFixed(2))}
