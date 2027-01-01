@@ -1,0 +1,7 @@
+#!/bin/bash
+# drive3.sh <name>:<track>:<layout> ... : built cars driven one after another and read; stops if a game did not open or his folders differ
+O=Z:/consonance/e-d1006; cd $O
+for x in "$@"; do IFS=: read n tr la <<< "$x"; echo "=== $n $(date +%H:%M:%S)"; bash car/$n/go.sh > drive_$n.txt 2>&1
+ grep -q 'his folders the same' drive_$n.txt || { echo "STOPPED at $n"; tail -6 drive_$n.txt; exit 1; }
+ bash after.sh $n $O/car/$n/runs/E-1-$n $tr "$la" > read/$n.all 2>&1; grep 'end ' drive_$n.txt | cut -c1-300; grep -E 'line to line|SAME|DIFF|decisions, ' read/$n.all | cut -c1-260; done
+tasklist | grep -iE '^acs' && echo "STILL OPEN"; echo "all done $(date +%H:%M:%S)"
