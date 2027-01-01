@@ -42,7 +42,6 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
 - No map into his game before one picture from the game is looked at.
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The first public package of the map waits for his word.
-- Assetto for a test is announced to him first by LIB (he plugs in his controller if he is to drive).
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
 - `app/home/intro/**` is LIB's.
