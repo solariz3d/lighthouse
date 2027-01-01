@@ -24,3 +24,11 @@
 
 **Done:** the chrome blades are out everywhere, never to come back. Every fat, rounded and brush letter is out, the cassette's included, and its "hot lap!" scribble. Two letterings shown on the real hub: WIDE (Michroma, mine to recommend: it fits the black glass and its 0 reads as a 0) and ROMAN (Marcellus: the more elegant, but its 0 in "T-180" looks like an O). A fashion serif (Bodoni Moda) was tried and dropped: its thin strokes vanish over the swirl. Styles: `nova-type.css` over `nova.css`; `shoot3.sh <name>`.
 **Open:** which lettering, and the theme's name.
+
+## His answer, 04:04 and 04:05
+**HIS:** "wide lettering and then its close, we just need to unslopify the sizing with real design philosophy of graphic design, we may have some research on hand, but should do new research too" · then: "what we learn could also affect all themes if we learn how to do it right"
+
+**Decided:** WIDE lettering (Michroma).
+**Done:** one scale under every theme, `research/one_scale_for_every_theme_2027-01-01.md`. Shown before and after on the same artifact: new theme (Drive, Content), his Hub theme (Drive), and the cassette with its grid. Styles: `C:/consonance-scratch/lib-euro-0101/app/themes/scale.css`, over the others; dressed by `lib-euro-0101-work/scale.js`, photographed by `n.sh <name>`; the list row is 32 in `content/page.js`.
+**For the build, in this order:** the scale first, for every look (it is the floor the rest stands on), then the cassette, then the new theme.
+**Open:** his eye on the sizes, and the theme's name.
