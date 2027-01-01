@@ -1,0 +1,21 @@
+['turbine', 'burner', 'heat_core', 'heat_frame']
+('off>.6s', 'nose 10-20', 'gas .4-.9') 1013 turbine 0.25
+('off>.6s', 'nose 10-20', 'gas<.4') 1455 turbine 0.07
+('off>.6s', 'nose 10-20', 'gas>.9') 691 turbine 0.39
+('off>.6s', 'nose<10', 'gas .4-.9') 191 turbine 0.27
+('off>.6s', 'nose<10', 'gas<.4') 1838 turbine 0.05
+('off>.6s', 'nose<10', 'gas>.9') 42 turbine 0.38
+('off>.6s', 'nose>20', 'gas .4-.9') 233 turbine 0.23
+('off>.6s', 'nose>20', 'gas<.4') 428 turbine 0.09
+('off>.6s', 'nose>20', 'gas>.9') 20 turbine 0.38
+('on', 'since 0.0') 389 turbine 0.73 flame 0.10
+('on', 'since 0.1') 238 turbine 0.99 flame 0.85
+('on', 'since 0.2') 215 turbine 1.00 flame 0.99
+('on', 'since 0.3') 194 turbine 1.00 flame 1.00
+('on', 'since 0.4') 167 turbine 1.00 flame 1.00
+('on', 'since 0.5') 170 turbine 1.00 flame 1.00
+('on', 'since 0.6') 130 turbine 1.00 flame 1.00
+('on', 'since 0.7') 109 turbine 1.00 flame 1.00
+('on', 'since 0.8') 597 turbine 1.00 flame 1.00
+heat_core max 681.43161
+heat_frame max 494.68462
