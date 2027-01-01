@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="vendor/xterm.css" />
   <link rel="stylesheet" href="app.css" />
   <link rel="stylesheet" href="intro.css" />
+  <link rel="stylesheet" href="home.css" />
 </head>
 <body>
   <!-- Intro overlay: covers the app while playing; CSS transition fades it out, JS removes
@@ -46,6 +47,7 @@
          remaining job is to keep the two superseded renders — the per-tab aura and #chainarrow —
          off the bar. The chip in the stream bar at the bottom stays as the detail line. -->
     <nav class="tabs" id="tabs">
+      <button data-tab="home" title="the room as one ring: who is working, on what, and where the baton is">Home</button>
       <button data-tab="terminal" class="active">Terminal</button>
       <button data-tab="main">★ Orchestrator</button>
       <button data-tab="librarian" title="the seat that holds the room so the others do not have to — it cites, it does not recall">▤ Librarian</button>
@@ -117,6 +119,21 @@
   </div>
 
   <main>
+    <section id="home" class="tab">
+      <canvas id="homeweb" aria-hidden="true"></canvas>
+      <h1 id="homehead"></h1>
+      <div id="homenextrow" hidden>Next: <b id="homenext"></b></div>
+      <div id="homeseats"></div>
+      <aside id="homeside" hidden>
+        <div class="hhead"><div><b id="homename"></b><span id="homerole"></span></div><button id="homex" aria-label="Close">&times;</button></div>
+        <div class="hrow" id="homejobrow"><small id="homejoblab">Working on</small><p id="homejob"></p></div>
+        <div class="hrow"><small>Right now</small><p id="homestate"></p></div>
+        <div class="hrow" id="homesaidrow"><small>Last thing it said</small><p id="homesaid"></p></div>
+        <div class="hrow"><small>Hands to</small><p id="hometo"></p></div>
+        <div class="hrow"><label for="homesay">Say it to this seat directly</label><input id="homesay" type="text" spellcheck="false" autocomplete="off" placeholder="Enter sends it straight to the pane" /><span id="homesent" role="status"></span></div>
+        <button id="homeopen">Open the pane</button>
+      </aside>
+    </section>
     <section id="terminal" class="tab active">
       <div id="gatecards" class="gatecards"></div>
       <div id="convbar">
@@ -410,6 +427,8 @@
   <script src="message-waiting.js"></script>
   <!-- unsent-alarm.js, in one function scope: the bar across the top while a message of the app's stands unsent in a pane's input box. -->
   <script src="unsent-alarm.js"></script>
+  <!-- home.js AFTER term.js and app.js, in one function scope: it reads term.js's panes and letters, and the Home tab's own click. -->
+  <script src="home.js"></script>
   <!-- chain-indicator.js LAST, and for the same reason the two above are ordered. It reads term.js's
        `paneLetters` to name a pane by its letter, and `typeof` on a `let` still in its temporal dead
        zone THROWS rather than returning "undefined" — so the guard in that file only holds once

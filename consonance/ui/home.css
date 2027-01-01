@@ -1,0 +1,40 @@
+/* the Home tab: the room as one ring (home.js) */
+#home { position: relative; overflow: hidden; background: #020307; color: #f4f7fb; font-family: "Segoe UI", system-ui, sans-serif; }
+#home [hidden] { display: none !important; }
+#homeweb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#homehead { position: absolute; left: 0; right: 0; top: 22px; margin: 0; text-align: center; font-weight: 300; font-size: 25px; letter-spacing: 0; pointer-events: none; text-shadow: 0 2px 18px #000; }
+#homenextrow { position: absolute; right: 30px; top: 28px; font-size: 13px; color: rgba(226,233,243,.8); }
+#homenextrow b { color: #fff; font-weight: 600; }
+.hseat { position: absolute; transform: translate(-50%, -50%); background: none; border: 0; padding: 6px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: 8px; white-space: nowrap; font: inherit; color: inherit; letter-spacing: 0; }
+.hdot { width: 9px; height: 9px; border-radius: 50%; background: rgba(235,243,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.5); margin-bottom: 5px; transition: all .4s; }
+.hnm { font-size: 14px; font-weight: 600; color: rgba(244,247,251,.86); text-shadow: 0 1px 10px #000, 0 0 3px #000; transition: all .4s; }
+.hsub { font-size: 12px; color: rgba(214,223,236,.72); text-shadow: 0 1px 8px #000; }
+.hseat.small .hnm { font-size: 13px; }
+.hobj { font-size: 12px; line-height: 15px; color: rgba(214,223,236,.86); max-width: 140px; white-space: normal; text-align: center; text-wrap: balance; margin-bottom: 6px; text-shadow: 0 1px 8px #000, 0 0 3px #000; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hobj:empty { display: none; }
+.hseat:hover .hnm, .hseat:hover .hobj, .hseat.hold .hobj { color: #fff; }
+.hseat.hold .hdot { background: #fff; box-shadow: 0 0 10px #bfefff, 0 0 24px #5cc6ff; transform: scale(1.5); }
+.hseat.hold .hnm { color: #fff; text-shadow: 0 0 16px rgba(130,215,255,.95), 0 1px 10px #000; }
+.hseat.baton .hdot { background: #ffe2bd; box-shadow: 0 0 10px #ffd9a8, 0 0 26px #ffb869; }
+.hseat.dim .hnm, .hseat.dim .hdot, .hseat.dim .hsub { opacity: .5; }
+.hseat.sel { box-shadow: 0 0 0 1px rgba(255,150,226,.9), 0 0 18px rgba(255,122,217,.4); }
+.hseat:focus-visible, #homeside button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+#homeside { position: absolute; right: 30px; top: 72px; width: 400px; max-width: calc(100% - 60px); max-height: calc(100% - 102px); box-sizing: border-box; padding: 22px; border-radius: 14px; background: rgba(7,9,15,.78); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(20px) saturate(1.25); box-shadow: 0 30px 80px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+.hhead { display: flex; align-items: flex-start; gap: 10px; }
+.hhead div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.hhead b { font-size: 19px; font-weight: 600; }
+.hhead span { font-size: 13px; line-height: 18px; color: rgba(214,223,236,.76); }
+#homex { width: 40px; height: 40px; margin: -10px -10px 0 0; border: 0; border-radius: 8px; background: none; cursor: pointer; color: rgba(230,236,245,.8); font-size: 20px; }
+#homex:hover { background: rgba(255,255,255,.08); color: #fff; }
+.hrow { display: flex; flex-direction: column; gap: 4px; }
+.hrow small, .hrow label { font-size: 12px; color: rgba(190,201,216,.78); margin: 0; letter-spacing: 0; }
+.hrow p { margin: 0; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+#homesaid { white-space: pre-wrap; max-height: 220px; overflow-y: auto; font-size: 14px; line-height: 20px; color: rgba(226,233,243,.92); }
+#homesay { height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18); color: #f4f7fb; font: 14px "Segoe UI", system-ui, sans-serif; }
+#homesay:focus { border-color: rgba(150,215,255,.8); }
+#homesay::placeholder { color: rgba(190,201,216,.62); }
+#homesent { font-size: 12px; line-height: 17px; color: rgba(214,223,236,.8); }
+#homesent:empty { display: none; }
+#homeopen { height: 42px; flex: none; border-radius: 8px; cursor: pointer; font: 14px "Segoe UI", system-ui, sans-serif; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.26); }
+#homeopen:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.5); }
+#homeopen:disabled, #homesay:disabled { opacity: .5; cursor: default; }

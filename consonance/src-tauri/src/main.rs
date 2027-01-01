@@ -42,6 +42,7 @@ mod cut_at_handback;  // a listed builder pane cut at its hand-back, or before i
 mod priority;  // High class and no EcoQoS for this process and its WebView2 children, set at startup and kept (A, D338)
 mod native_door;  // ONE seat's rings posted into its own inbox pipe instead of pasted, the paste kept as the fallback (B, D694)
 mod premise;  // L370 piece 5: a ring's or hand-back's `premise_disputed:` line, routed to MAIN as its own counted back-edge (C)
+mod home;  // what the Home view shows: the baton and each builder's objective, read only
 mod waiting;  // the waiting messages on disk, and how a transcript shows that one was read
 #[cfg(test)] mod test_scratch;  // test folders that remove themselves on drop (A, D299)
 
@@ -2840,7 +2841,8 @@ fn main() {
             messages_waiting, unsent::messages_unsent, unsent::enter_unsent,
             audio_sources, audio_start, audio_stop, audio_status, audio_snapshot,
             leave_confirmed, close_confirm_shown,
-            next_move_facts, restart_app
+            next_move_facts, restart_app,
+            home::home_state
         ]))
         // P-LEAVE §2.2: the main window's close is PREVENTED and becomes the Leave (D317: after the question, when a seat is working). `app.exit` (the applier's confirm,
         // the Leave's own button) raises ExitRequested, not CloseRequested, so it does not come back through here —
