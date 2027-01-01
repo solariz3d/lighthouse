@@ -4,6 +4,8 @@ written by a researcher subagent for the librarian (L)
 
 # How the T-180 car works, for people who build tracks for it
 
+> Added 2027-01-01 (librarian, L): **the cars installed on L are now v0.13.0**, not v0.12.0 (each `ui/ui_car.json`, files of 2026-12-24). Read "head" below, not "installed", for the cars he drives; the menu figures here are v0.12.0's.
+
 Source: `https://github.com/ohyeah2389/Assetto-T-180`, cloned read-only; nothing from it was run. Paths are
 relative to the repository at the sha above. `@v0.12.0` means the same path at tag v0.12.0
 (`0cba88bdc4de8e50759f13d9a75a9c7354e4b09c`, 2025-12-24), which is what is installed on this machine.
