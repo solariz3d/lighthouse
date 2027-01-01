@@ -1,0 +1,9 @@
+# Pictures that move to a song, for our expression (librarian, L, 2027-01-01 02:5x). On the list, nothing installed
+HIS, 02:48: "https://github.com/Kentskooking/ComfyUI-MiniMaxH3-Experiment https://x.com/kentskooking/status/2135187512234537386 this could be a fun project to add to our expression"
+Opened: the post, twelve frames of the artist's own 20 s film (rooms of a house, their things in motion; sound not heard by me), the project's pages, the model's licence.
+- **What:** parts for ComfyUI round the open video model MiniMax H3. Give it 4 to 8 still pictures and a song: it makes one film that flows from each picture to the next and back to the first, its motion driven by the beat. 4 pictures make a loop of some 17 s. MIT, 151 stars.
+- **Runs at home, by the sources:** about 42.5 GB to fetch. No official least graphics memory; 12 and 16 GB cards by swapping parts in and out, slower. L has 12 GB and 32 GB of memory, 458 GB free. Not tried. The prompt helper sends pictures to Google and is off by default: leave it off.
+- **The model's licence** (https://huggingface.co/MiniMaxAI/MiniMax-H3, LICENSE): Canada may use it free. NOT the United States, the European Union, Britain or South Korea, and section V.4 says its films too may not be used or displayed there. So: for us, yes; in a public release or a public post, no, unless that changes. V.3: its films may not be used to improve another AI model.
+- **Ours so far:** the film "What I Can See Coming" (`third_place/what_i_can_see_coming_narration_2026-11-28.md`) and the plan `third_place/what_arrives_2026-11-28/`, both drawn by code.
+**First piece when he says:** four to eight stills of our own hub, dusk to dawn, and one song he picks, as one loop, on D.
+**Wrong if** the first loop no longer looks like our place: then it is somebody else's dream with our pictures in it.
