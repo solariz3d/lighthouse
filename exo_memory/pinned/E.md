@@ -1,9 +1,10 @@
-# E's carry (D1002, harddrive handed on, 2026-12-31 15:19)
-- Where it stands: the network's FIRST WHOLE LAP in the game: S_hard-1, Eagleton, twice of twice, 108.763 and 109.190 s from a stand. No lap yet on Thunderhead (spin at 3092, S_hard-1 and S_hard-2), Centrifuge (S_hard-1 9,850; W_hard-1 32,300), Sakura (610).
-- Practice as it now is (Alpha's ground, Bravo's b30) loses the car in none of eight falls of the game, and does lose it at Eagleton's crest, which the game's car flies (4.6 m) and lands. Bravo's breaking rear axle (q_4) sees the Thunderhead spin and none of the others.
-- Open: Sakura 610 and Centrifuge 9,850: both cars slide alike to 22 to 29 degrees, then practice gathers the nose and the game does not. Why is not known. In the air practice's car gains 17 km/h in 0.25 s, the game's none.
-- Weak counter-steer does not tell a lost slide from a caught one (steer.js). Do not name it.
-- Build and drive: Z:/consonance/e-d1002/buildw.sh <what:version:track:pit> .. (12 s, game closed), then a row like driveh.sh. roads4.txt numbers for a row: 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Pit lines: Sakura and Centrifuge in buildq.sh; Eagleton's in e-d1002/eagle/line.
-- Ask practice about every fall: practice.sh (2 s) and q4.sh; add a line per drive. Numbers there: 0 Thunderhead, 1 Centrifuge, 2 Eagleton, 10 Sakura; a comment line in a roads file is not a road.
-- Built, not driven: hardb, hardcenb, hardsakb, hard2b, hardeagc, hard2eagb.
+# E's carry (D1003, lastdrive handed on, 2026-12-31 18:1x)
+- Where it stands: the NETWORK round three tracks in the game, from a stand: Thunderhead U_far-1 127.085, 127.116; Centrifuge P_cheaper-3 307.179, 307.206 (U_far-1 312.739, then lost at 1,600); Eagleton U_far-1 112.398, 112.360 (S_hard-1 108.763 stays quickest). Sakura, never taught: all but the last 47 m, twice, 212.97 s, no game time (parked car by the line). Versions in Z:/consonance/c-d1003/versions.
+- Older driver, by hand: levels round Thunderhead 132.1, 136.8, 146.0, 155.6.
+- Open, by cause: (1) the floor's blow at Centrifuge 1,500 throws U_far-1 up the bank; practice has no such blow. (2) P_cheaper-3 brakes with the nose going out at Thunderhead 4,732 and spins; practice forgives it, 0 of 64 in both cars.
+- Two drives from the same grid place repeat to 0.03 s unless the floor strikes. To learn how often, change the start; that has not been done.
+- Build: Z:/consonance/e-d1003/buildn.sh name,weights,track,pit (7 s for two; game closed). Row of drives with a one-line report each: rowl.sh <log> name:road .. ; road 0 Thunderhead, 1 Sakura, 2 Centrifuge, 3 Eagleton. Pit lines: see the page's evidence and build lines; Eagleton's in e-d1002/eagle/line.
+- Read: rows.js (nose at a row), fine.js (by the metre), par.js (two drives by the clock), contacts.js (touches). Ask practice: askfalls.sh what:version:road:rows; road 0 Thunderhead, 1 Centrifuge, 2 Eagleton, 10 Sakura.
+- While the game drives, no search over Z: or C:/consonance-scratch: one of mine most likely froze it three times.
+- Read a fall beside a version that held the place before naming its cause: "too fast" was wrong.
 - Never name the graph's file in a shell command: a hook refuses the whole command.
