@@ -1,0 +1,10 @@
+long1-end	in: 5990 at 234 (216 to 258) km/h, lost 50 %
+long2-end	in: 5990 at 232 (214 to 255) km/h, lost 46 %
+long1-4	in: 5990 at 233 (215 to 257) km/h, lost 49 %
+long2-4	in: 5990 at 232 (215 to 254) km/h, lost 46 %
+runup1-end	in: 5990 at 227 (206 to 250) km/h, lost 39 %
+runup2-end	in: 5990 at 229 (210 to 253) km/h, lost 46 %
+runup1-4	in: 5990 at 231 (212 to 255) km/h, lost 44 %
+runup2-4	in: 5990 at 228 (209 to 250) km/h, lost 42 %
+on10-best	in: 5990 at 270 (248 to 280) km/h, lost 84 %
+p2_own-3	in: 5990 at 233 (216 to 257) km/h, lost 49 %

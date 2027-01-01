@@ -1,0 +1,108 @@
+2026-12-25_092411_G.tsv	27 s	held 0.3	lost 2.1
+   106.5 s row 2745: nose 85 for 0.11 s, 290 km/h there, lost
+   106.9 s row 2769: nose 109 for 0.31 s, 224 km/h there, lost
+   163.8 s row 3116: nose 95 for 0.38 s, 233 km/h there, lost
+2026-12-25_092701_G.tsv	4 s	held 0.0	lost 0.0
+2026-12-25_092734_G.tsv	4 s	held 0.0	lost 0.0
+2026-12-25_092827_G.tsv	15 s	held 0.0	lost 0.0
+2026-12-25_093012_G.tsv	27 s	held 0.0	lost 0.0
+   49.8 s row 3070: nose 83 for 0.07 s, 240 km/h there, lost
+2026-12-25_093125_G.tsv	15 s	held 0.5	lost 0.0
+   20.1 s row 288: nose 77 for 0.20 s, 295 km/h there, HELD
+2026-12-25_093214_G.tsv	15 s	held 0.0	lost 0.0
+2026-12-25_093307_G.tsv	26 s	held 0.0	lost 0.6
+   56.2 s row 3990: nose 111 for 0.08 s, 450 km/h there, lost
+2026-12-25_093533_G.tsv	9 s	held 0.0	lost 0.0
+2026-12-25_093602_G.tsv	27 s	held 0.0	lost 1.6
+   64.6 s row 3881: nose 158 for 0.17 s, 422 km/h there, lost
+   65.6 s row 3991: nose 115 for 0.06 s, 433 km/h there, lost
+2026-12-25_093734_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_093839_G.tsv	15 s	held 0.0	lost 0.0
+2026-12-25_093942_G.tsv	13 s	held 1.4	lost 1.3
+   34.6 s row 1634: nose 81 for 0.20 s, 280 km/h there, HELD
+   48.9 s row 2788: nose 80 for 0.16 s, 350 km/h there, lost
+   49.2 s row 2815: nose 94 for 0.13 s, 269 km/h there, lost
+2026-12-25_094035_G.tsv	5 s	held 1.8	lost 0.0
+   24.6 s row 1655: nose 80 for 0.34 s, 173 km/h there, HELD
+2026-12-25_094112_G.tsv	9 s	held 0.0	lost 0.0
+2026-12-25_094137_G.tsv	13 s	held 0.0	lost 0.0
+2026-12-25_094223_G.tsv	21 s	held 0.0	lost 2.5
+   38.8 s row 2725: nose 91 for 0.05 s, 313 km/h there, lost
+   52.1 s row 3879: nose 180 for 0.12 s, 447 km/h there, lost
+   53.0 s row 3999: nose 102 for 0.07 s, 465 km/h there, lost
+2026-12-25_094329_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_094402_G.tsv	39 s	held 0.0	lost 1.6
+   53.0 s row 3878: nose 167 for 0.18 s, 410 km/h there, lost
+   54.0 s row 3995: nose 105 for 0.06 s, 431 km/h there, lost
+   65.5 s row 4945: nose 104 for 0.04 s, 394 km/h there, lost
+   65.5 s row 4955: nose 103 for 0.11 s, 395 km/h there, lost
+2026-12-25_094533_G.tsv	7 s	held 0.0	lost 0.0
+2026-12-25_094630_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_094709_G.tsv	47 s	held 0.0	lost 2.6
+   59.2 s row 3877: nose 164 for 0.16 s, 448 km/h there, lost
+   71.1 s row 4947: nose 104 for 0.05 s, 375 km/h there, lost
+   71.2 s row 4960: nose 102 for 0.10 s, 376 km/h there, lost
+   74.8 s row 5308: nose 84 for 0.44 s, 356 km/h there, lost
+   106.0 s row 7369: nose 93 for 0.24 s, 177 km/h there, lost
+   107.4 s row 7418: nose 114 for 0.25 s, 62 km/h there, lost
+   107.7 s row 7420: nose 97 for 0.02 s, 47 km/h there, lost
+   107.8 s row 7421: nose 109 for 0.17 s, 49 km/h there, lost
+2026-12-25_094928_G.tsv	21 s	held 0.0	lost 0.0
+2026-12-25_095030_G.tsv	30 s	held 0.0	lost 1.4
+   49.2 s row 3875: nose 178 for 0.12 s, 456 km/h there, lost
+2026-12-25_095134_G.tsv	74 s	held 0.0	lost 5.6
+   34.3 s row 1895: nose 109 for 0.44 s, 223 km/h there, lost
+   57.2 s row 3876: nose 177 for 0.11 s, 451 km/h there, lost
+   72.2 s row 5307: nose 96 for 0.58 s, 374 km/h there, lost
+   111.1 s row 8192: nose 85 for 0.55 s, 269 km/h there, lost
+   112.2 s row 8258: nose 93 for 1.10 s, 198 km/h there, lost
+   164.2 s row 3873: nose 157 for 0.11 s, 462 km/h there, lost
+2026-12-25_095422_G.tsv	3 s	held 1.4	lost 0.0
+   23.1 s row 1631: nose 79 for 0.18 s, 288 km/h there, HELD
+2026-12-25_095451_G.tsv	8 s	held 0.0	lost 1.6
+   21.8 s row 1381: nose 109 for 0.22 s, 402 km/h there, lost
+2026-12-25_095518_G.tsv	28 s	held 0.0	lost 1.4
+   49.3 s row 3874: nose 180 for 0.11 s, 468 km/h there, lost
+2026-12-25_095720_G.tsv	42 s	held 1.2	lost 1.8
+   49.6 s row 3876: nose 179 for 0.16 s, 452 km/h there, lost
+   50.5 s row 3992: nose 114 for 0.07 s, 470 km/h there, lost
+   53.9 s row 4367: nose 76 for 0.14 s, 315 km/h there, HELD
+   64.9 s row 5325: nose 85 for 0.26 s, 360 km/h there, lost
+   89.8 s row 7271: nose 75 for 0.13 s, 139 km/h there, HELD
+2026-12-25_095921_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_095954_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_100042_G.tsv	2 s	held 0.0	lost 0.0
+2026-12-25_100125_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_100156_G.tsv	25 s	held 1.4	lost 0.0
+   23.2 s row 1633: nose 78 for 0.14 s, 278 km/h there, HELD
+   40.5 s row 3058: nose 108 for 0.25 s, 239 km/h there, lost
+   61.1 s row 4953: nose 105 for 0.17 s, 390 km/h there, lost
+2026-12-25_100306_G.tsv	25 s	held 0.0	lost 1.4
+   49.9 s row 3888: nose 121 for 0.13 s, 350 km/h there, lost
+   50.9 s row 3985: nose 140 for 0.07 s, 395 km/h there, lost
+2026-12-25_100410_G.tsv	4 s	held 0.0	lost 0.0
+2026-12-25_100437_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_100532_G.tsv	25 s	held 0.0	lost 0.0
+2026-12-25_100634_G.tsv	3 s	held 0.0	lost 0.0
+2026-12-25_100708_G.tsv	37 s	held 0.0	lost 1.5
+   41.0 s row 3057: nose 94 for 0.22 s, 253 km/h there, lost
+   50.0 s row 3871: nose 120 for 0.07 s, 458 km/h there, lost
+   61.7 s row 4977: nose 106 for 0.04 s, 398 km/h there, lost
+   61.8 s row 4986: nose 106 for 0.08 s, 399 km/h there, lost
+   62.0 s row 5009: nose 109 for 0.11 s, 364 km/h there, lost
+   62.3 s row 5035: nose 109 for 0.08 s, 364 km/h there, lost
+2026-12-25_100843_G.tsv	47 s	held 1.5	lost 1.9
+   22.5 s row 1630: nose 80 for 0.20 s, 293 km/h there, HELD
+   47.5 s row 3055: nose 75 for 0.06 s, 242 km/h there, lost
+   56.5 s row 3870: nose 165 for 0.13 s, 444 km/h there, lost
+   68.3 s row 4971: nose 109 for 0.43 s, 397 km/h there, lost
+   71.7 s row 5329: nose 75 for 0.02 s, 368 km/h there, lost
+2026-12-25_101047_G.tsv	39 s	held 0.0	lost 0.1
+   61.3 s row 4979: nose 104 for 0.05 s, 402 km/h there, lost
+   61.4 s row 4987: nose 104 for 0.04 s, 403 km/h there, lost
+   61.5 s row 4998: nose 109 for 0.04 s, 356 km/h there, lost
+   61.5 s row 5004: nose 109 for 0.08 s, 360 km/h there, lost
+   61.7 s row 5023: nose 109 for 0.11 s, 360 km/h there, lost
+   61.9 s row 5036: nose 109 for 0.07 s, 360 km/h there, lost
+2026-12-25_101215_G.tsv	4 s	held 0.0	lost 0.0
+ALL	776 s	held 9.5	lost 28.8

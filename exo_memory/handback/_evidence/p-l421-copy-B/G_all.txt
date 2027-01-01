@@ -1,0 +1,14 @@
+BESIDE: 776.0 s of the recording
+who	miss: stick	foot	near straights	by the nose, degrees: moments, stick into the slide, foot (middle), brake on
+the recording	0.000	0.000	flat 73 %, brake 12 %, override not said	0-8: 13446, +0.02, +1.00, 15 % | 8-16: 10147, +0.10, +1.00, 14 % | 16-24: 6838, +0.14, +1.00, 9 % | 24-35: 5733, +0.33, +1.00, 6 % | 35-45: 2717, +0.35, +1.00, 5 %	brake begun 168 times, by 168 of the recording's 168 within 0.6 s, +0.00 s after it in the middle
+both1-best	0.109	0.121	flat 64 %, brake 12 %, override not said	0-8: 13446, +0.04, +1.00, 15 % | 8-16: 10147, +0.13, +1.00, 15 % | 16-24: 6838, +0.21, +1.00, 12 % | 24-35: 5733, +0.40, +1.00, 10 % | 35-45: 2717, +0.39, +1.00, 6 %	brake begun 188 times, by 141 of the recording's 168 within 0.6 s, +0.02 s after it in the middle
+both5-best	0.115	0.121	flat 63 %, brake 15 %, override not said	0-8: 13446, +0.04, +1.00, 17 % | 8-16: 10147, +0.12, +1.00, 18 % | 16-24: 6838, +0.21, +1.00, 12 % | 24-35: 5733, +0.40, +1.00, 7 % | 35-45: 2717, +0.40, +1.00, 4 %	brake begun 182 times, by 151 of the recording's 168 within 0.6 s, +0.02 s after it in the middle
+him2-best	0.134	0.178	flat 68 %, brake 11 %, override not said	0-8: 13446, +0.04, +1.00, 16 % | 8-16: 10147, +0.15, +1.00, 13 % | 16-24: 6838, +0.25, +1.00, 8 % | 24-35: 5733, +0.42, +1.00, 4 % | 35-45: 2717, +0.41, +1.00, 1 %	brake begun 137 times, by 111 of the recording's 168 within 0.6 s, +0.04 s after it in the middle
+ALONE in the practice car, at most 10 s
+who	from	tries	lost	before it is lost, or all the time: s (1 in 4, middle, 3 in 4)	m (middle)	near straights	nose over 20, % of the time
+both1-best	its moments	141	115	2.0, 3.7, 8.6	314	flat 60 %, brake 21 %, override 20 %	32
+both1-best	a stand	1	1	6.5, 6.5, 6.5	68	flat 0 %, brake 98 %, override 0 %	0
+both5-best	its moments	141	103	2.4, 4.8, 10.0	424	flat 69 %, brake 24 %, override 30 %	28
+both5-best	a stand	1	1	179.6, 179.6, 179.6	1405	flat 0 %, brake 100 %, override 0 %	6
+him2-best	its moments	141	123	1.9, 3.2, 5.5	273	flat 72 %, brake 12 %, override 23 %	29
+him2-best	a stand	1	1	8.3, 8.3, 8.3	150	flat 35 %, brake 53 %, override 0 %	0

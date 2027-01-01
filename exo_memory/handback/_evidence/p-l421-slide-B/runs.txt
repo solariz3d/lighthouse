@@ -1,0 +1,3 @@
+04:02:15 begins: s2_new C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 2 | s3_new C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 3
+04:18:15 s2_new done, exit 0
+04:18:24 s3_new done, exit 0

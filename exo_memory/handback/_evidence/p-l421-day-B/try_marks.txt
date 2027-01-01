@@ -1,0 +1,31 @@
+03:38:51 exit 0
+03:34 begins from start/l2_him-4, until 03:38
+03:35 day_him begins from start/l2_him-4: 5 million, a lost car at 558 m; at 33333 a second over by about 03:37
+03:35 l2_him-4 | 0.00 million | whole 52 of 192 (spawn 26, grid 26) | middle 114.9, 117.2 s | lost before the line 0 | most lost at rows 2500:31 2200:22 4800:12 | button 15 % | nose at the touch 7 deg, 84 landings
+03:35 day_him-1 | 1.04 million | whole 52 of 192 (spawn 25, grid 27) | middle 114.1, 117.4 s | lost before the line 1 | most lost at rows 2500:32 2200:20 300:10 | button 15 % | nose at the touch 8 deg, 74 landings
+03:35 day_him-m001 | 1.04 million | whole 52 of 192 (spawn 25, grid 27) | middle 114.1, 117.4 s | lost before the line 1 | most lost at rows 2500:32 2200:20 300:10 | button 15 % | nose at the touch 8 deg, 74 landings
+03:35 no 10 whole laps more in 1 million: the practice stops
+03:36 day_him2 begins from versions/day_him-1: 4 million, a lost car at 1117 m; at 38095 a second over by about 03:37
+03:36 day_him-2 | 2.00 million | whole 22 of 192 (spawn 10, grid 12) | middle 110.9, 114.7 s | lost before the line 1 | most lost at rows 2200:30 2500:28 300:15 | button 18 % | nose at the touch 8 deg, 52 landings
+03:36 day_him-m002 | 2.00 million | whole 22 of 192 (spawn 10, grid 12) | middle 110.9, 114.7 s | lost before the line 1 | most lost at rows 2200:30 2500:28 300:15 | button 18 % | nose at the touch 8 deg, 52 landings
+03:36 day_him2-1 | 0.80 million | whole 49 of 192 (spawn 24, grid 25) | middle 115.2, 117.8 s | lost before the line 1 | most lost at rows 2500:28 2200:19 300:16 | button 15 % | nose at the touch 6 deg, 73 landings
+03:36 day_him2-m001 | 1.04 million | whole 47 of 192 (spawn 22, grid 25) | middle 114.0, 117.4 s | lost before the line 0 | most lost at rows 2500:35 300:21 2200:16 | button 15 % | nose at the touch 7 deg, 73 landings
+03:36 day_him2-2 | 1.60 million | whole 37 of 192 (spawn 22, grid 15) | middle 113.3, 116.2 s | lost before the line 0 | most lost at rows 2500:33 1400:29 300:20 | button 18 % | nose at the touch 7 deg, 55 landings
+03:36 day_him2-m002 | 2.00 million | whole 40 of 192 (spawn 18, grid 22) | middle 113.1, 116.2 s | lost before the line 1 | most lost at rows 2500:29 1400:23 300:21 | button 17 % | nose at the touch 5 deg, 57 landings
+03:37 day_him2-3 | 2.40 million | whole 36 of 192 (spawn 20, grid 16) | middle 112.9, 116.6 s | lost before the line 1 | most lost at rows 2500:35 300:21 2200:18 | button 17 % | nose at the touch 7 deg, 66 landings
+03:37 day_him2-m003 | 3.04 million | whole 38 of 192 (spawn 18, grid 20) | middle 113.3, 116.3 s | lost before the line 1 | most lost at rows 2500:34 1400:25 300:21 | button 17 % | nose at the touch 5 deg, 58 landings
+03:37 day_him2-4 | 3.20 million | whole 34 of 192 (spawn 19, grid 15) | middle 113.1, 116.1 s | lost before the line 1 | most lost at rows 2500:38 1400:20 300:19 | button 17 % | nose at the touch 6 deg, 63 landings
+03:37 day_him2 has driven its 4 million
+03:37 day_him2-end | 4.00 million | whole 49 of 192 (spawn 25, grid 24) | middle 114.1, 117.0 s | lost before the line 1 | most lost at rows 2500:31 1400:27 300:15 | button 16 % | nose at the touch 6 deg, 69 landings
+03:37 day_him3 begins from versions/day_him2-end: 1 million, a lost car at 1117 m; at 41667 a second over by about 03:38
+03:38 it is 03:38: the day is over
+03:38 end: the practice stops
+03:38 day_him3-1 | 0.24 million | whole 47 of 192 (spawn 22, grid 25) | middle 115.4, 118.1 s | lost before the line 1 | most lost at rows 2500:39 1400:24 2200:14 | button 16 % | nose at the touch 5 deg, 68 landings
+03:38 day_him3-2 | 0.40 million | whole 57 of 192 (spawn 29, grid 28) | middle 116.9, 119.0 s | lost before the line 1 | most lost at rows 2500:32 1400:15 2200:10 | button 16 % | nose at the touch 6 deg, 81 landings
+03:38 day_him3-3 | 0.64 million | whole 58 of 192 (spawn 28, grid 30) | middle 116.0, 119.0 s | lost before the line 1 | most lost at rows 2500:40 1400:17 300:9 | button 16 % | nose at the touch 5 deg, 78 landings
+03:38 day_him-at448000 | 2.24 million | whole 25 of 192 (spawn 12, grid 13) | middle 111.8, 114.2 s | lost before the line 1 | most lost at rows 2200:27 2500:25 1400:17 | button 18 % | nose at the touch 9 deg, 52 landings
+03:38 day_him3-4 | 0.80 million | whole 61 of 192 (spawn 30, grid 31) | middle 116.7, 118.5 s | lost before the line 1 | most lost at rows 2500:37 1400:16 300:8 | button 15 % | nose at the touch 6 deg, 82 landings
+03:38 day_him3-at880000 | 0.88 million | whole 59 of 192 (spawn 31, grid 28) | middle 116.4, 118.9 s | lost before the line 1 | most lost at rows 2500:36 1400:16 2200:9 | button 16 % | nose at the touch 6 deg, 77 landings
+03:38 the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü marks\versions\day_him-1, 52 of 192 whole laps, middle 114.1, 117.4 s (spawn, grid)
+
+03:38:51 day_him-1 day_him-2 day_him-at448000 day_him-m001 day_him-m002 day_him2-1 day_him2-2 day_him2-3 day_him2-4 day_him2-end day_him2-m001 day_him2-m002 day_him2-m003 day_him3-1 day_him3-2 day_him3-3 day_him3-4 day_him3-at880000

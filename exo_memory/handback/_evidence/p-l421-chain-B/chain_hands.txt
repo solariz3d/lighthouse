@@ -1,0 +1,36 @@
+05:24:13 It runs, by itself. Its lines: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü hands\day.log
+05:25:05 HOLDS  the first link is being judged
+05:25:08 HOLDS  cut in the middle of a judgement: nothing has changed hands
+05:28:00 HOLDS  it goes on and comes to its end
+05:28:01 HOLDS  the place changed hands 1 times in 2 links
+05:28:01 HOLDS  every holder that was is still there, each from the one before
+05:28:01 HOLDS  each link began at the holder of its time
+05:28:01 HOLDS  no seed twice
+05:28:01 HOLDS  BEST.txt names the holder
+05:28:01 its lines:
+05:24 begins from start/l2_him-2, until 05:28
+05:24 where it begins: 46 of 192 whole laps, middle 110.7, 114.3 s, button 20 %, nose at the touch 2, most lost at 300:32 3600:24 4300:15; nobody under 39.0 of 192 takes the place
+05:24 link 1 begins from start/l2_him-2, seed 1
+05:25   link1-1 | 25 of 96 whole laps, middle 109.2, 113.8 s, button 20 %, nose at the touch 2, most lost at 300:24 4900:12 3600:9
+05:25   link1-2 | 22 of 96 whole laps, middle 110.3, 113.6 s, button 20 %, nose at the touch 3, most lost at 300:20 3600:12 4900:12
+05:25 goes on
+05:25   link1-1 | 25 of 96 whole laps, middle 109.2, 113.8 s, button 20 %, nose at the touch 2, most lost at 300:24 4900:12 3600:9
+05:25   link1-2 | 22 of 96 whole laps, middle 110.3, 113.6 s, button 20 %, nose at the touch 3, most lost at 300:20 3600:12 4900:12
+05:25   link1-3 | 43 of 96 whole laps, middle 111.3, 113.8 s, button 19 %, nose at the touch 2, most lost at 3600:14 4900:8 8100:7
+05:25   link1-4 | 42 of 96 whole laps, middle 111.2, 114.3 s, button 19 %, nose at the touch 1, most lost at 3600:16 4300:11 300:6
+05:25   link1-end | 48 of 96 whole laps, middle 111.8, 114.5 s, button 18 %, nose at the touch 2, most lost at 3600:12 4300:12 300:7
+05:25   on fresh cars: l2_him-2, who holds the place | 60 of 192 whole laps, middle 110.4, 114.2 s, button 19 %, nose at the touch 2, most lost at 300:39 4300:19 8100:15
+05:25   on fresh cars: link1-3 | 74 of 192 whole laps, middle 110.8, 114.0 s, button 19 %, nose at the touch 2, most lost at 3600:26 300:20 4300:16
+05:25   on fresh cars: link1-end | 92 of 192 whole laps, middle 111.4, 113.9 s, button 18 %, nose at the touch 2, most lost at 4300:28 3600:23 300:16
+05:25 link 1: THE PLACE CHANGES HANDS, to link1-end; 0 links without a change
+05:25 link 2 begins from versions/link1-end, seed 2
+05:26 less than 8 GB free: the practice stops
+05:26 6.4 GB free, 9 are needed: waits
+05:28 it is 05:28: the day is over
+05:28 the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü hands\versions\link1-end
+05:28:01 BEST.txt:
+the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü hands\versions\link1-end
+1 links; laps and seconds are of spawn and grid
+05:25 link 1: link1-end, 92 of 192 whole laps, middle 111.4, 113.9 s, button 18 %, nose at the touch 2, most lost at 4300:28 3600:23 300:16 | before it start/l2_him-2, 60 of 192 whole laps, middle 110.4, 114.2 s, button 19 %, nose at the touch 2, most lost at 300:39 4300:19 8100:15
+Practice figures: no word about the game.
+

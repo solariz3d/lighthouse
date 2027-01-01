@@ -1,0 +1,54 @@
+from Z:/consonance/c-d1005/versions/H_calm5-end, grip own, flat out is the rest state
+a lost car costs 558 m
+places: 4 x 40 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], seed 3001000, Widths { hold: 0.13, hold_wander: 0.08, along_wander: 2.5, stick: 0.2, late: 0.05, beat: 0.06, damp: 0.15, shove: 0.35 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over, 0.5 of the tries begin with the nose 8 to 24 degrees out, in a bend into it, going out at 20 to 90 degrees a second, at 0.93 to 1.04 of the road's speed, 0.5 of the tries after a fall begin on the way to it, up to 0.5 of the speed slower, 0.03 from a stand, the pull on the stick 10 times over with the nose over 20 degrees out, 600 m for a radian the nose goes out under the whole brake, beside it both1-best, who counts within 1.5 of 42637 moments of drives, his foot only on a pedal, not copied: override, 0.6 of the tries begin at one of 2354 starts of a list
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second	teacher counts, %	miss beside him: stick	foot
+0.01	311.12	59.8	59.2	0.202	0.00	0.00	0.0000	0.143	0.080	0.116	54877	0	0.000	0.000
+0.03	311.20	77.4	70.0	0.138	0.00	0.00	0.0000	0.143	0.080	0.116	52701	0	0.000	0.000
+0.06	311.28	72.7	68.8	0.140	0.00	0.00	0.0000	0.143	0.080	0.116	54960	0	0.000	0.000
+0.08	311.36	73.0	68.5	0.112	0.00	0.00	0.0000	0.143	0.080	0.116	55634	0	0.000	0.000
+0.14	311.44	62.2	67.0	0.146	3.00	0.50	0.0054	0.266	0.080	0.116	42405	9	0.120	0.229
+0.23	311.52	40.3	72.3	0.121	3.00	0.50	0.0049	0.519	0.080	0.116	31106	9	0.089	0.246
+0.33	311.60	41.2	75.9	0.106	3.00	0.50	0.0076	0.919	0.080	0.116	26324	8	0.085	0.207
+0.41	311.68	32.8	69.9	0.123	3.00	0.50	0.0094	1.112	0.080	0.116	24404	11	0.095	0.209
+KEPT	both-1
+0.50	311.76	31.9	71.9	0.104	3.00	0.50	0.0135	0.987	0.080	0.116	22674	10	0.087	0.208
+0.59	311.84	39.8	73.3	0.115	3.00	0.50	0.0091	0.876	0.080	0.116	21381	12	0.087	0.235
+0.68	311.92	26.7	70.3	0.111	3.00	0.50	0.0123	0.518	0.080	0.116	20614	9	0.086	0.234
+0.76	312.00	41.5	70.2	0.107	3.00	0.50	0.0064	0.758	0.080	0.116	20184	10	0.089	0.128
+0.85	312.08	33.4	74.9	0.071	3.00	0.50	0.0115	0.814	0.080	0.116	19563	13	0.093	0.162
+0.95	312.16	44.5	74.9	0.079	3.00	0.50	0.0097	1.192	0.080	0.115	18981	13	0.094	0.155
+1.02	312.24	59.1	70.6	0.076	3.00	0.50	0.0082	1.058	0.080	0.115	18904	12	0.093	0.192
+1.11	312.32	56.8	69.7	0.071	3.00	0.50	0.0105	1.408	0.080	0.115	18656	11	0.093	0.164
+KEPT	both-2
+1.21	312.40	41.7	74.9	0.082	3.00	0.50	0.0152	0.505	0.080	0.115	18223	12	0.089	0.178
+1.29	312.48	34.1	73.2	0.066	3.00	0.50	0.0067	0.813	0.080	0.115	18048	10	0.090	0.221
+1.37	312.56	45.3	73.6	0.081	3.00	0.50	0.0083	1.190	0.080	0.115	18035	11	0.102	0.183
+1.45	312.64	57.3	76.3	0.072	3.00	0.50	0.0095	1.162	0.080	0.115	17884	12	0.096	0.178
+1.55	312.72	63.8	75.1	0.079	3.00	0.50	0.0077	0.504	0.080	0.115	17617	10	0.090	0.211
+1.64	312.80	44.7	74.6	0.069	3.00	0.50	0.0097	0.812	0.080	0.115	17467	12	0.095	0.194
+1.68	312.84	60.3	72.6	0.114	3.00	0.50	0.0107	0.436	0.080	0.115	17478	11	0.107	0.200
+KEPT	both-at586666
+STOPPED before its end; the same command goes on from here
+from C:/consonance-scratch/b-l421-out/hand\both-at586666, grip own, flat out is the rest state
+a lost car costs 558 m
+places: 4 x 40 cars: practice car, tracks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], seed 3001000, Widths { hold: 0.13, hold_wander: 0.08, along_wander: 2.5, stick: 0.2, late: 0.05, beat: 0.06, damp: 0.15, shove: 0.35 }, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, on springs, half of the tries with left and right changed over, 0.5 of the tries begin with the nose 8 to 24 degrees out, in a bend into it, going out at 20 to 90 degrees a second, at 0.93 to 1.04 of the road's speed, 0.5 of the tries after a fall begin on the way to it, up to 0.5 of the speed slower, 0.03 from a stand, the pull on the stick 10 times over with the nose over 20 degrees out, 600 m for a radian the nose goes out under the whole brake, beside it both1-best, who counts within 1.5 of 42637 moments of drives, his foot only on a pedal, not copied: override, 0.6 of the tries begin at one of 2354 starts of a list
+min	million	lost per 100 km	metres a second	judge's miss	pull	to flat	step	pace	chance: stick	foot	decisions a second	teacher counts, %	miss beside him: stick	foot
+0.05	312.88	55.4	60.2	0.125	3.00	0.50	0.0059	0.581	0.080	0.115	13339	31	0.119	0.177
+KEPT	both-3
+0.14	312.96	53.4	74.2	0.116	3.00	0.50	0.0070	0.936	0.080	0.115	13800	14	0.084	0.107
+0.23	313.04	71.1	73.3	0.093	3.00	0.50	0.0081	1.132	0.080	0.114	14545	12	0.101	0.206
+0.31	313.12	71.2	73.1	0.083	3.00	0.50	0.0107	1.004	0.080	0.115	15233	10	0.099	0.211
+0.39	313.20	39.9	73.1	0.079	3.00	0.50	0.0141	0.810	0.080	0.114	15568	10	0.100	0.103
+0.47	313.28	50.3	74.5	0.086	3.00	0.50	0.0103	1.079	0.080	0.114	15470	7	0.098	0.261
+0.54	313.36	49.5	75.8	0.109	3.00	0.50	0.0138	0.957	0.080	0.115	16068	12	0.096	0.220
+0.60	313.44	38.8	75.1	0.113	3.00	0.50	0.0130	0.566	0.080	0.115	16588	9	0.099	0.270
+KEPT	both-4
+0.67	313.52	32.5	76.9	0.079	3.00	0.50	0.0091	0.912	0.080	0.114	16806	9	0.105	0.178
+0.74	313.60	55.8	74.6	0.064	3.00	0.50	0.0099	1.214	0.080	0.114	17016	7	0.096	0.256
+0.80	313.68	44.6	74.8	0.079	3.00	0.50	0.0120	0.979	0.080	0.114	17421	11	0.108	0.208
+0.87	313.76	45.3	73.6	0.080	3.00	0.50	0.0104	1.184	0.080	0.114	17644	10	0.096	0.159
+0.95	313.84	44.4	75.0	0.075	3.00	0.50	0.0122	1.051	0.080	0.114	17504	13	0.090	0.155
+1.02	313.92	52.6	79.2	0.080	3.00	0.50	0.0086	1.026	0.080	0.114	17619	13	0.088	0.107
+1.09	314.00	53.3	74.2	0.099	3.00	0.50	0.0109	1.241	0.080	0.114	17681	10	0.093	0.204
+1.17	314.08	49.1	76.4	0.073	3.00	0.50	0.0098	1.101	0.080	0.114	17696	12	0.103	0.202
+KEPT	both-end

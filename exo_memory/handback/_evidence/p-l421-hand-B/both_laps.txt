@@ -1,0 +1,4 @@
+8 pieces, 6 s
+version         test  road        whole   middle   best | over 20, s a lap-time of 100 | near straights flat/brake (Thunderhead) | override % | km/h at the line, lost before it | lost at rows, by hundreds
+both-end        H     thunderhead  13/96   115.0   114.1 |  15.7 |  43/ 24 |  32 | 490, 51 | 8400:45 1600:10 8300:10 2600:6 6100:4 1500:3 2200:1 3700:1
+both-end        G     thunderhead  18/96   117.4   116.5 |  15.0 |  36/ 37 |  29 | - | 8400:12 300:11 2600:8 6100:8 2100:5 1600:4 2200:4 3700:4

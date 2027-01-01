@@ -1,0 +1,16 @@
+the lap: 8044 moments, his 24.9 %
+  bar +0.00: pressed 23.6 %, found 75 % of his, right 79 %, agree 88.9 %
+  bar -0.50: pressed 24.4 %, found 77 % of his, right 78 %, agree 88.8 %
+  bar -1.00: pressed 25.0 %, found 78 % of his, right 77 %, agree 88.7 %
+  bar -1.50: pressed 25.7 %, found 78 % of his, right 76 %, agree 88.5 %
+  bar -2.00: pressed 26.5 %, found 79 % of his, right 74 %, agree 88.0 %
+  bar -3.00: pressed 27.9 %, found 81 % of his, right 72 %, agree 87.3 %
+  bar -0.88: pressed 24.9 %, found 77 % of his, right 77 %, agree 88.8 %
+the rest: 69468 moments, his 20.2 %
+  bar +0.00: pressed 19.7 %, found 93 % of his, right 96 %, agree 97.8 %
+  bar -0.50: pressed 20.5 %, found 95 % of his, right 94 %, agree 97.7 %
+  bar -1.00: pressed 21.2 %, found 96 % of his, right 91 %, agree 97.4 %
+  bar -1.50: pressed 22.0 %, found 97 % of his, right 89 %, agree 96.9 %
+  bar -2.00: pressed 22.5 %, found 97 % of his, right 88 %, agree 96.7 %
+  bar -3.00: pressed 23.6 %, found 98 % of his, right 84 %, agree 95.9 %
+  bar -0.32: pressed 20.2 %, found 94 % of his, right 94 %, agree 97.7 %

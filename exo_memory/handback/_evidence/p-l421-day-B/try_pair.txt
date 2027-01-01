@@ -1,0 +1,4 @@
+03:34:22 with_lua holds 1.49 GB
+03:34:23 with_clock holds 0.2 GB
+03:34:35 with_clock, exit 0: 13572 decisions a second
+03:34:40 with_lua, exit 0: 10934 decisions a second

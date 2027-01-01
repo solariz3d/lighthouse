@@ -1,0 +1,9 @@
+== k_1m
+p3_all-2	bend: 5990 at 141 (135 to 148) km/h, lost 0 % of 464	jump: 5614 at 277 km/h, lost by 5800 49 %	jump: 5990 at 138 (131 to 144) km/h, lost 0 %
+p3_all-4	bend: 5990 at 148 (142 to 156) km/h, lost 0 % of 464	jump: 5614 at 279 km/h, lost by 5800 49 %	jump: 5990 at 143 (136 to 150) km/h, lost 2 %
+p4_all03-2	bend: 5990 at 149 (143 to 156) km/h, lost 0 % of 464	jump: 5614 at 277 km/h, lost by 5800 48 %	jump: 5990 at 146 (141 to 152) km/h, lost 1 %
+p4_all03-4	bend: 5990 at 165 (157 to 171) km/h, lost 0 % of 464	jump: 5614 at 285 km/h, lost by 5800 50 %	jump: 5990 at 161 (154 to 168) km/h, lost 1 %
+s2_new-2	bend: 5990 at 167 (161 to 173) km/h, lost 0 % of 464	jump: 5614 at 289 km/h, lost by 5800 52 %	jump: 5990 at 162 (156 to 170) km/h, lost 1 %
+s2_new-4	bend: 5990 at 171 (165 to 178) km/h, lost 0 % of 464	jump: 5614 at 280 km/h, lost by 5800 47 %	jump: 5990 at 170 (163 to 176) km/h, lost 1 %
+s3_new-2	bend: 5990 at 151 (146 to 158) km/h, lost 0 % of 464	jump: 5614 at 282 km/h, lost by 5800 50 %	jump: 5990 at 148 (142 to 154) km/h, lost 1 %
+s3_new-4	bend: 5990 at 156 (151 to 163) km/h, lost 0 % of 464	jump: 5614 at 286 km/h, lost by 5800 50 %	jump: 5990 at 154 (148 to 161) km/h, lost 0 %

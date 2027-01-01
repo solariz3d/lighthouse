@@ -1,0 +1,8 @@
+// node list.js <times>: Charlie's starts and, <times> over, every 5th written moment of each slide that was struck and held, with the 2.5 s before it -> begins_runup.txt
+const fs=require('fs'),C='C:/consonance-scratch/c-l421-out/',S='C:/consonance-scratch/b-l421-out/slide/',times=+process.argv[2];const rd=f=>fs.readFileSync(f,'utf8').split(/\r?\n/).filter(l=>l&&l[0]!=='#'),row=l=>+l.split('\t')[1]
+const add=[];for(const n of['ways_th_o','ways_g']){const old=new Set(rd(C+n+'.txt')),all=rd(S+n+'.txt');let i=0,slides=0;while(i<all.length){if(old.has(all[i])){i++;continue}
+  let b=i,e=i;while(e+1<all.length&&!old.has(all[e+1])&&Math.abs(row(all[e+1])-row(all[e]))<12)e++
+  let a=b;while(a>0&&b-a<70&&old.has(all[a-1])&&row(all[a])-row(all[a-1])>=0&&row(all[a])-row(all[a-1])<12)a--
+  if(e-b>=8&&!(n==="ways_th_o"&&Math.round(row(all[b]))===4945)){slides++;console.log(n,'rows',row(all[a]).toFixed(0),'(run-up)',row(all[b]).toFixed(0),'to',row(all[e]).toFixed(0),'moments',e-a+1);for(let k=a;k<=e;k+=5)add.push(all[k].split('\t').slice(0,8).join('\t'))}i=e+1}}
+const long=fs.readFileSync(C+'begins_long.txt','utf8').replace(/\n*$/,'\n'),n=rd(C+'begins_long.txt').length;let t=long+'# from the slides he held and the run-up to each, '+times+' times\n';for(let k=0;k<times;k++)t+=add.join('\n')+'\n'
+fs.writeFileSync('begins_runup.txt',t);const s=add.length*times;console.log(add.length,'places,',s,'of',n+s,'starts; of all tries',(0.6*s/(n+s)*100).toFixed(1)+' %; in rows 5400-6020 of Thunderhead',(0.6*times*add.filter(l=>/^thunder/.test(l)&&row(l)>=5400&&row(l)<6020).length/(n+s)*100).toFixed(1)+' %')

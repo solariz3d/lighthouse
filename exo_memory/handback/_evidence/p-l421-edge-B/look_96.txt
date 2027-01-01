@@ -1,0 +1,23 @@
+02:35:23
+6 jobs of 96 cars, road 9393 m
+6 jobs of 96 cars, road 9393 m
+
+real	0m5.760s
+user	0m0.000s
+sys	0m0.015s
+out      H_grid.tsv     96 cars, lost 33: {"450":4,"500":1,"2100":2,"2150":1,"2200":4,"2250":1,"2700":1,"3700":11,"3750":3,"5400":3,"5450":1,"5500":1}
+out      H_spawn.tsv    96 cars, lost 31: {"8300":12,"8350":1,"8400":2,"8650":4,"8700":10,"8750":2}
+out      K_grid.tsv     96 cars, lost 37: {"1400":1,"2200":4,"2250":1,"2700":4,"2750":3,"3700":12,"3750":1,"5400":3,"5500":8}
+out      K_spawn.tsv    96 cars, lost 18: {"8300":1,"8400":4,"8450":1,"8650":3,"8700":6,"8750":3}
+out      copy_spawn.tsv 96 cars, lost 7: {"8400":1,"8450":3,"8700":3}
+out      none_spawn.tsv 96 cars, lost 34: {"8300":20,"8400":2,"8650":4,"8700":5,"8750":3}
+noends/out H_grid.tsv     96 cars, lost 23: {"450":1,"1400":1,"2100":2,"2150":1,"2200":4,"2700":1,"3700":8,"5400":3,"5500":2}
+noends/out H_spawn.tsv    96 cars, lost 17: {"8300":9,"8400":2,"8650":5,"8700":1}
+noends/out K_grid.tsv     96 cars, lost 29: {"2200":3,"2700":4,"2750":3,"3700":10,"4950":1,"5400":5,"5500":3}
+noends/out K_spawn.tsv    96 cars, lost 11: {"8400":3,"8450":1,"8650":4,"8700":3}
+noends/out copy_spawn.tsv 96 cars, lost 5: {"8400":1,"8450":3,"8700":1}
+noends/out none_spawn.tsv 96 cars, lost 21: {"8300":14,"8400":2,"8650":4,"8700":1}
+heavy-run: refused: L421 edge is "check it" and has had its 2 runs ("B edge: build practise and the exam", "B edge: 2 x 192 x 6 short cars, in a gap between games").
+Hand on what you have. If you saw a fault, name it and run once more: --run --bug "<what was seen>". A run for another open piece of yours says so first: --cmd "<lap> <what>".
+
+[exited with code 6]

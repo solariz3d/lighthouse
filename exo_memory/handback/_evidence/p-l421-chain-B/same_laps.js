@@ -1,0 +1,4 @@
+const fs=require('fs'),{spawnSync}=require('child_process'),D=__dirname.replace(/\\/g,'/')+'/ein anderer Ort ü figures';const s=JSON.parse(fs.readFileSync(D+'/settings.json'))
+const c=JSON.parse(fs.readFileSync('C:/consonance-scratch/c-l421-out/pair/n/s0.35/judge/n_big1-2.json')),q=k=>Object.entries(c).find(([n])=>n.startsWith(k+' thunder'))[1],of=k=>q(k).flatMap(q=>q.times).map(x=>x.toFixed(2)).sort(),cars=q('H').reduce((a,x)=>a+x.cars,0)
+const r=spawnSync(D+'/exe/laps.exe',['roads_kn.txt','page.txt',s.from,'--starts','starts.txt','--cars',String(cars),'--threads','3','--seed','91000','--spread','0.35','--hold','0.13:0.08'],{cwd:D,encoding:'utf8',windowsHide:true});if(r.status)throw new Error(r.stderr)
+r.stdout.trim().split('\n').forEach((l,i)=>{const a=JSON.parse(l).times.map(x=>x.toFixed(2)).sort(),b=of('HG'[i]);console.log(`${'HG'[i]}: ${a.length} and ${b.length} whole of ${cars}, ${a.join()===b.join()?'every time the same to 0.01 s':'NOT the same'}`)})

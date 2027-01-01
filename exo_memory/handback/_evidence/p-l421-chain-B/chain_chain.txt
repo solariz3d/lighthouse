@@ -1,0 +1,46 @@
+05:15:25 the one command, exit 0: It runs, by itself. Its lines: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü chain\day.log
+05:17:09 HOLDS  the first link is past two fifths
+05:17:12 HOLDS  in the middle of link 1: the watcher is killed and nothing of it runs on
+05:17:12 HOLDS  the startup file lies there
+05:17:13 HOLDS  it goes on by the startup file, the holder the same
+05:19:44 HOLDS  link 1 comes to its end
+05:19:44 link 1 was driven from: from start/n_big1-2 | from versions\link1-2
+05:19:44 HOLDS  after the break it went on from its own last version, not from the start
+05:20:15 HOLDS  link 2 has a first version
+05:20:18 HOLDS  PAUSE: no practice runs
+05:23:28 HOLDS  link 2 is being judged
+05:23:28 HOLDS  link 2 comes to its end
+05:23:28 HOLDS  link 2 began at the holder
+05:23:30 HOLDS  END ends it
+05:23:34 HOLDS  nothing runs, the startup folder is empty
+05:23:34 HOLDS  BEST.txt names the holder
+05:23:34 its lines:
+05:15 begins from start/n_big1-2, until 05:39
+05:15 where it begins: 738 of 768 whole laps, middle 116.0, 118.8 s, button 13 %, nose at the touch 4, most lost at 1600:11 4800:4 2500:3; nobody under 177.5 of 192 takes the place
+05:15 link 1 begins from start/n_big1-2, seed 1
+05:17 goes on
+05:19   link1-1 | 164 of 192 whole laps, middle 115.2, 118.2 s, button 14 %, nose at the touch 7, most lost at 6800:7 4300:5 8100:4
+05:19   link1-2 | 143 of 192 whole laps, middle 115.7, 118.8 s, button 14 %, nose at the touch 8, most lost at 8300:16 8200:9 8100:5
+05:19   link1-3 | 152 of 192 whole laps, middle 115.9, 118.6 s, button 14 %, nose at the touch 9, most lost at 8300:15 1600:7 8200:6
+05:19   link1-4 | 153 of 192 whole laps, middle 115.2, 118.0 s, button 15 %, nose at the touch 6, most lost at 8200:10 8300:8 8100:5
+05:19   link1-end | 161 of 192 whole laps, middle 115.0, 117.9 s, button 15 %, nose at the touch 6, most lost at 8200:12 1600:5 8300:4
+05:19 link 1: no better one; 1 links without a change
+05:19 link 2 begins from start/n_big1-2, seed 2
+05:20 a file PAUSE lies here: the practice stops
+05:22   link2-1 | 176 of 192 whole laps, middle 115.7, 118.7 s, button 14 %, nose at the touch 3, most lost at 8200:5 2500:4 8100:4
+05:23   link2-2 | 186 of 192 whole laps, middle 116.1, 119.2 s, button 13 %, nose at the touch 3, most lost at 2500:3 4300:1 7500:1
+05:23   link2-3 | 182 of 192 whole laps, middle 116.5, 119.5 s, button 13 %, nose at the touch 6, most lost at 4300:6 1600:2 2500:1
+05:23   link2-4 | 181 of 192 whole laps, middle 115.9, 118.9 s, button 13 %, nose at the touch 5, most lost at 2500:4 1600:2 2200:2
+05:23   link2-end | 158 of 192 whole laps, middle 115.0, 118.0 s, button 14 %, nose at the touch 3, most lost at 2500:17 2200:5 7600:3
+05:23 link 2: no better one; 2 links without a change
+05:23 link 3 begins from start/n_big1-2, seed 3
+05:23 a file END lies here
+05:23 end: the practice stops
+05:23 the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü chain\start\n_big1-2, where it began: no link brought a better one
+05:23:34 BEST.txt:
+the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü chain\start\n_big1-2, where it began: no link brought a better one
+2 links; laps and seconds are of spawn and grid
+Practice figures: no word about the game.
+
+05:23:34 day.err: 
+05:23:34 versions: link1-1 link1-2 link1-3 link1-4 link1-end link2-1 link2-2 link2-3 link2-4 link2-at226666 link2-end link3-at013333

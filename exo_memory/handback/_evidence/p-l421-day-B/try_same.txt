@@ -1,0 +1,5 @@
+03:30:51 exit 0, 75 s
+03:30:51 weights.txt: with the Lua coach, laptop's paths 6fa5f60f59cdba08, with the clock, strange folder 6fa5f60f59cdba08: THE SAME
+03:30:51 learner.txt: with the Lua coach, laptop's paths bde40ffdfb7766a3, with the clock, strange folder bde40ffdfb7766a3: THE SAME
+03:30:51 lua.log: 15006 decisions a second
+03:30:51 clock.log: 13648 decisions a second

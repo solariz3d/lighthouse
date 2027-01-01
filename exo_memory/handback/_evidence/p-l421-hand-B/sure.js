@@ -1,0 +1,4 @@
+// sure.js: rows 8300..8400, near him: how the copy's foot is shared out, and which way it pushes the pupil's foot; then his own foot there, from the recordings
+const fs=require('fs');const K=[['brake under -.3',x=>x<-.3],['-.3 to .2',x=>x>=-.3&&x<.2],['.2 to .9',x=>x>=.2&&x<.9],['.9 and more',x=>x>=.9]]
+for(const v of ['H_calm5-end','long_none-1','t_3-end','long_him-1','long_him-3','both1-best']){const L=fs.readFileSync(`out/${v}.tsv`,'utf8').trim().split('\n'),h=L[0].split('\t'),i=Object.fromEntries(h.map((x,k)=>[x,k]))
+ const b=L.slice(1).map(l=>l.split('\t')).filter(r=>+r[i.on]>=8300&&+r[i.on]<8400&&+r[i.far]<=1.5);console.log(v.padEnd(14),b.length,K.map(([n,f])=>{const q=b.filter(r=>f(+r[i.tfoot]));return `${n}: ${(q.length/b.length*100).toFixed(0)}%, pushes ${(q.reduce((a,r)=>a+(+r[i.tfoot])-Math.min(1,+r[i.wishfoot]),0)/b.length).toFixed(3)}`}).join(' | '))}

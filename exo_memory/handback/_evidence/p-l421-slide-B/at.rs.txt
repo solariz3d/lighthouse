@@ -1,0 +1,22 @@
+// at <roads> <page> <list of starts> <version folder> ..: a practised version put down, memory empty, where he came from, at 1.0 and 0.9 of his pace, each in 8 cars drawn from the whole spread. One thread a version.
+// bend: put down at 5,700-5,860, driven to 6,200; jump: put down at 5,400-5,540, driven to 6,200 too. Speed where it passes 5,614 and 5,990; lost before 5,800 and after it.
+use drives::*; use join::{Begin, Real, Starts}; use lesson::{text, All}; use net::brain::Trace; use net::learn::plain_press; use net::weights::Grip; use net::world::{Went, World}; use place::{Truth, Widths};
+fn mid(v: &mut Vec<f32>, q: f32) -> f32 { v.sort_by(f32::total_cmp); if v.is_empty() { f32::NAN } else { v[((v.len() - 1) as f32 * q) as usize] } }
+fn main() { let a: Vec<String> = std::env::args().skip(1).collect(); let all = All::read(&a[0], &a[1], Grip::Own).unwrap(); let t = all.track("thunderhead_raceway__no_dogbowls").unwrap();
+ let list = join::begins(&text(&a[2]).unwrap(), |r| if r.starts_with("thunder") { Ok(t) } else { Ok(usize::MAX) }).unwrap(); let (ro, sp) = (Truth::index("row").unwrap(), Truth::index("speed").unwrap());
+ let pick = |lo: f64, hi: f64| -> Vec<Begin> { let p: Vec<&Begin> = list.iter().filter(|b| b.start.track == t && b.start.row >= lo && b.start.row < hi).collect(); let step = (p.len() / 24).max(1); p.iter().step_by(step).flat_map(|b| [1.0, 0.9].map(|f| { let mut b = **b; b.start.speed *= f; b })).collect() };
+ let sets = [("bend", pick(5700.0, 5860.0)), ("jump", pick(5400.0, 5540.0))];
+ let one = |v: &String| { let d = Driver::read(v, &all.page).unwrap(); let n = d.brain.sizes.ins; let mut said = String::new();
+  for (name, set) in &sets { let cars: Vec<&Begin> = set.iter().flat_map(|b| std::iter::repeat_n(b, 8)).collect(); let c = cars.len();
+   let mut w = Real::new(all.ground, &[t], c, 77_000, Widths::SPREAD, Starts { room: 0.5, slow: 0.5, fast: 0.9 }, None).unwrap(); for (i, b) in cars.iter().enumerate() { w.lay_turning(i, b); }
+   let (mut h, mut o, mut tr) = (vec![0f32; c * d.brain.sizes.mem], vec![0f32; c * d.brain.sizes.outs], Trace::default()); let (mut p, mut went, mut x) = (vec![[0f32; 5]; c], vec![Went::default(); c], vec![0f32; c * n]);
+   let mut over = vec![false; c]; let mut last: Vec<f32> = cars.iter().map(|b| b.start.row as f32).collect(); let (mut v1, mut v2, mut lost) = (vec![], vec![], [0usize; 2]);
+   for _ in 0..1250 { for (i, x) in x.chunks_exact_mut(n).enumerate() { w.page(i, x); x.iter_mut().zip(&d.hands.fed).filter(|(_, f)| !**f).for_each(|(v, _)| *v = 0.0); }
+    d.brain.step(&x, &mut h, &mut o, &mut tr); for (p, o) in p.iter_mut().zip(o.chunks_exact(d.brain.sizes.outs)) { *p = plain_press(o, &d.hands.presses); } w.step(&p, &mut went);
+    for i in 0..c { if over[i] { continue; } if went[i].ended != 0 { over[i] = true; lost[(last[i] >= 5800.0) as usize] += 1; continue; } let z = w.truth(i); let r = z[ro];
+     if last[i] < 5614.0 && r >= 5614.0 { v1.push(z[sp] * 3.6); } if last[i] < 5990.0 && r >= 5990.0 { v2.push(z[sp] * 3.6); } last[i] = r; if r >= 6200.0 { over[i] = true; } }
+    if over.iter().all(|o| *o) { break; } }
+   let pc = |k: usize| k as f64 / c as f64 * 100.0; if *name == "jump" { said += &format!("\tjump: 5614 at {:.0} km/h, lost by 5800 {:.0} %", mid(&mut v1, 0.5), pc(lost[0])); }
+   said += &format!("\t{name}: 5990 at {:.0} ({:.0} to {:.0}) km/h, lost {:.0} %", mid(&mut v2, 0.5), mid(&mut v2, 0.25), mid(&mut v2, 0.75), pc(lost[1])); if *name == "bend" { said += &format!(" of {c}"); } }
+  format!("{}{said}", v.rsplit('/').next().unwrap()) };
+ std::thread::scope(|s| { let all: Vec<_> = a[3..].chunks(a[3..].len().div_ceil(6)).map(|vs| s.spawn(move || vs.iter().map(one).collect::<Vec<_>>())).collect(); for h in all { for l in h.join().unwrap() { println!("{l}"); } } }); }

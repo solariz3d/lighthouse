@@ -1,0 +1,10 @@
+05:11:21 BROKEN laps at spread 0.35, H: 176 whole, Charlie's exam 88; every time the same
+05:11:21 BROKEN laps at spread 0.35, G: 176 whole, Charlie's exam 88; every time the same
+05:12:50 none: exit 0
+05:12:51 same: exit 0
+05:12:51 full: exit 0
+05:12:51 HOLDS  three practices of a million run through
+05:12:52 HOLDS  the button at the pull's own 0.3 gives the same weights as not asked: 4559f58a0cbfb2d7, 4559f58a0cbfb2d7
+05:12:52 HOLDS  at 1 it gives others: 823110016aa60b45
+05:12:52 none: exit 0
+05:12:52 a practice that is over, asked again: exit 0, versions 15 and 15

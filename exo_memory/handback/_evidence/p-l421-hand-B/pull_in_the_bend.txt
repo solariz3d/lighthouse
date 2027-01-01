@@ -1,0 +1,6 @@
+H_calm5-end    1837 brake under -.3: 4%, pushes -0.001 | -.3 to .2: 73%, pushes 0.130 | .2 to .9: 23%, pushes 0.066 | .9 and more: 0%, pushes 0.000
+long_none-1    1821 brake under -.3: 3%, pushes -0.000 | -.3 to .2: 76%, pushes 0.145 | .2 to .9: 21%, pushes 0.046 | .9 and more: 0%, pushes 0.000
+t_3-end        1610 brake under -.3: 1%, pushes 0.000 | -.3 to .2: 52%, pushes 0.103 | .2 to .9: 46%, pushes 0.173 | .9 and more: 1%, pushes 0.007
+long_him-1     1937 brake under -.3: 0%, pushes -0.000 | -.3 to .2: 61%, pushes 0.108 | .2 to .9: 38%, pushes 0.143 | .9 and more: 1%, pushes 0.005
+long_him-3     1520 brake under -.3: 0%, pushes -0.000 | -.3 to .2: 30%, pushes 0.016 | .2 to .9: 64%, pushes 0.205 | .9 and more: 5%, pushes 0.028
+both1-best     388 brake under -.3: 15%, pushes 0.000 | -.3 to .2: 5%, pushes 0.000 | .2 to .9: 13%, pushes 0.000 | .9 and more: 67%, pushes 0.000

@@ -1,0 +1,56 @@
+// scratch: mix <roads, one road> <page> <jobs> <folder>: one network steers, another works everything else; who, changes at given rows. Every network named in a job
+// sees the road from the start of the try and keeps its own memory, steering or not. The same cars (seeds) for every job.
+// a job: name|start row,d,speed,nose|who@row;who@row;..|from which row the trace is kept|end row.   who: version, or stickversion+footversion, or stick+foot+override (jacks and gear go with the foot). Rows that are not ahead lie a lap on.
+// Optional sixth field: x0.95@8250 = at that row the car is put down where it is, this much slower or quicker (as a car that arrived so), its memory kept
+use lesson::*;
+use net::brain::{Brain, Trace};
+use net::learn::{plain_press, side_by_side};
+use net::weights::{File, PRESSES};
+use net::world::{Went, World};
+use place::{Start, Truth};
+use std::fmt::Write;
+type Who = (String, Brain, Vec<bool>, [bool; 5]);
+struct Job { name: String, start: [f64; 4], legs: Vec<(usize, usize, f64, usize)>, keep: f64, end: f64, slow: Option<(f64, f64)> }
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect(); let env = |k: &str, d: usize| std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d);
+    let (threads, quarters, c) = (env("T", 4), env("Q", 4), env("N", 24));
+    let home = |v: &str| ["C:/consonance-scratch/b-l421-out/hand/", "C:/consonance-scratch/c-l421-out/versions/", "C:/consonance-scratch/b-l421-out/versions/", "Z:/consonance/c-d1005/versions/", "Z:/consonance/c-d1004/versions/"].iter().map(|h| format!("{h}{v}")).find(|p| std::path::Path::new(&format!("{p}/weights.txt")).exists()).unwrap_or_else(|| panic!("no version {v}"));
+    let mut all = All::read(&a[0], &a[1], grip_of(&home("H_calm5-end")).unwrap()).unwrap(); all.widths = place::Widths::SPREAD; let n = all.ground.world.tracks[0].road.n as f64;
+    let mut who: Vec<Who> = vec![]; let mut jobs: Vec<Job> = vec![];
+    for l in std::fs::read_to_string(&a[2]).unwrap().lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
+        let f: Vec<&str> = l.split('|').collect(); let s: Vec<f64> = f[1].split(',').map(|x| x.parse().unwrap()).collect(); let ahead = |r: f64, than: f64| if r < than { r + n } else { r };
+        let mut find = |v: &str| -> usize { if let Some(i) = who.iter().position(|w| w.0 == v) { return i; } let t = text(&format!("{}/weights.txt", home(v))).unwrap(); assert!(grip_of(&home(v)).unwrap() == grip_of(&home("H_calm5-end")).unwrap(), "{v} feels another grip");
+            let w = File::read(&t, &all.page).unwrap(); who.push((v.into(), w.brain(), all.page.iter().map(|i| w.groups.contains(&i.group)).collect(), PRESSES.map(|p| w.presses.iter().any(|q| q == p)))); who.len() - 1 };
+        let mut last = s[0]; let legs: Vec<_> = f[2].split(';').map(|g| { let (w, r) = g.split_once('@').unwrap(); let p: Vec<&str> = w.split('+').collect(); let (x, y, o) = (p[0], *p.get(1).unwrap_or(&p[0]), *p.get(2).unwrap_or(p.get(1).unwrap_or(&p[0]))); last = ahead(r.parse().unwrap(), last); (find(x), find(y), last, find(o)) }).collect();
+        let slow = f.get(5).filter(|x| !x.is_empty()).map(|x| { let (k, r) = x[1..].split_once('@').unwrap(); (k.parse().unwrap(), ahead(r.parse().unwrap(), s[0])) });
+        jobs.push(Job { name: f[0].into(), start: [s[0], s[1], s[2], s[3]], legs, keep: ahead(f[3].parse().unwrap(), s[0]), end: ahead(f[4].parse().unwrap(), last), slow });
+    }
+    let coach = { let t = text(&format!("{}/weights.txt", home("both1-best"))).unwrap(); let w = File::read(&t, &all.page).unwrap(); who.push(("teacher".into(), w.brain(), all.page.iter().map(|i| w.groups.contains(&i.group)).collect(), PRESSES.map(|p| w.presses.iter().any(|q| q == p)))); who.len() - 1 };
+    let ways = join::beside::Ways::new(&join::begins(&text("C:/consonance-scratch/c-l421-out/ways_th.txt").unwrap(), |_| Ok(0)).unwrap());
+    let ix = ["row", "d", "speed", "nose", "way", "stick", "foot", "override_on", "need_here", "left", "right", "x", "z", "turn_yaw", "turn_way", "weight_now", "fwd_x", "fwd_z", "push_across"].map(|n| Truth::index(n).unwrap());
+    let got = side_by_side(jobs.len() * quarters, threads, |at| {
+        let (j, q) = (&jobs[at / quarters], at % quarters); let mut w = all.real(&[0], c, 91_000 + q as u64 * 100, None, true).unwrap();
+        for i in 0..c { w.lay(i, Start { track: 0, row: j.start[0] as _, d: j.start[1] as _, speed: j.start[2] as _, way: 0.0, nose: j.start[3] as _ }); }
+        let mut used: Vec<usize> = j.legs.iter().flat_map(|l| [l.0, l.1, l.3]).chain([coach]).collect(); used.sort(); used.dedup(); let mut mind: Vec<_> = used.iter().map(|u| (vec![0f32; c * who[*u].1.sizes.mem], vec![0f32; c * 7], Trace::default())).collect();
+        let (mut press, mut went) = (vec![[0f32; 5]; c], vec![Went::default(); c]); let (mut on, mut was, mut done, mut slowed) = (vec![j.start[0]; c], vec![j.start[0]; c], vec![false; c], vec![false; c]); let mut s = String::new();
+        for k in 0..(400.0f64 / 0.012) as usize {
+            for (u, m) in used.iter().zip(&mut mind) { let (_, b, fed, _) = &who[*u]; let ni = b.sizes.ins; let mut x = vec![0f32; c * ni]; for (i, x) in x.chunks_exact_mut(ni).enumerate() { w.page(i, x); x.iter_mut().zip(fed).filter(|(_, f)| !**f).for_each(|(v, _)| *v = 0.0); } b.step(&x, &mut m.0, &mut m.1, &mut m.2); }
+            for i in 0..c { let l = j.legs.iter().rev().find(|l| on[i] >= l.2).unwrap_or(&j.legs[0]); let of = |u: usize| { let p = used.iter().position(|x| *x == u).unwrap(); plain_press(&mind[p].1[i * 7..i * 7 + 7], &who[u].3) }; let (x, y, o) = (of(l.0), of(l.1), of(l.3)); press[i] = [x[0], y[1], o[2], y[3], y[4]]; }
+            let wish: Vec<f32> = press.iter().map(|p| p[0]).collect();
+            let beside: Vec<([f32; 5], f32, f32)> = (0..c).map(|i| { let p = used.iter().position(|x| *x == coach).unwrap(); let z = w.truth(i); let g = |n: &str| z[Truth::index(n).unwrap()];
+                let b = join::Begin { start: Start { track: 0, row: g("row") as _, d: g("d"), speed: g("speed"), way: g("way"), nose: g("nose") }, rate: g("turn_yaw") - g("turn_way"), stick: g("stick") };
+                (plain_press(&mind[p].1[i * 7..i * 7 + 7], &who[coach].3), if on[i] >= j.keep { ways.far(&b) } else { 99.0 }, press[i][1]) }).collect(); w.step(&press, &mut went);
+            for i in 0..c { if done[i] { continue; }
+                let z = w.truth(i); let r = z[ix[0]] as f64; let mut d = r - was[i]; if d < -n / 2.0 { d += n } if d > n / 2.0 { d -= n } was[i] = r; on[i] += d; let over = went[i].ended != 0 || on[i] >= j.end;
+                if on[i] >= j.keep && (k % 2 == 0 || over) || went[i].ended != 0 { write!(s, "{}\t{}\t{:.3}\t{:.1}", j.name, q * c + i, k as f64 * 0.012, on[i]).unwrap(); for x in &ix[1..] { write!(s, "\t{:.3}", z[*x]).unwrap(); } writeln!(s, "\t{:.3}\t{:.3}\t{:.3}\t{:.3}\t{:.2}\t{}", wish[i], beside[i].2, beside[i].0[0], beside[i].0[1], beside[i].1.min(99.0), if over { went[i].ended as i32 } else { -1 }).unwrap(); }
+                if over { done[i] = true; }
+            }
+            if let Some((by, r)) = j.slow { for i in 0..c { if !done[i] && !slowed[i] && on[i] >= r { slowed[i] = true; let z = w.truth(i).to_vec(); let g = |n: &str| z[Truth::index(n).unwrap()]; let b = join::Begin { start: Start { track: 0, row: g("row") as _, d: g("d"), speed: g("speed") * by as f32, way: g("way"), nose: g("nose") }, rate: g("turn_yaw") - g("turn_way"), stick: g("stick") }; w.lay_turning(i, &b); } } }
+            if done.iter().all(|x| *x) { break; }
+        }
+        s
+    });
+    let head = format!("job\tcar\tt\ton\t{}\twish\twishfoot\ttstick\ttfoot\tfar\tended", ["d", "speed", "nose", "way", "stick", "foot", "override", "need", "left", "right", "x", "z", "turn_yaw", "turn_way", "weight", "fwd_x", "fwd_z", "push"].join("\t"));
+    for (j, parts) in jobs.iter().zip(got.chunks(quarters)) { std::fs::write(format!("{}/{}.tsv", a[3], j.name), format!("{head}\n{}", parts.concat())).unwrap(); }
+    println!("{} jobs of {} cars, road {} m", jobs.len(), quarters * c, n);
+}

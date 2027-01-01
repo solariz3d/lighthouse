@@ -1,0 +1,12 @@
+// struck <roads> <page> <road id> <folder>: seconds of each recording that teach, seconds struck for held slides and for true losses; every slide past 74 degrees with its time, row and nose
+use drives::*; use lesson::{text, All}; use net::weights::Grip;
+fn main() { let a: Vec<String> = std::env::args().skip(1).collect(); let all = All::read(&a[0], &a[1], Grip::Own).unwrap(); let t = all.track(&a[2]).unwrap(); let mut sum = [0f64; 4];
+ for f in recordings(&a[3]).unwrap() { let (mut n, mut old, mut lost) = (0, 0, 0); let mut list = vec![];
+  for d in drive(all.ground, t, &text(&f).unwrap(), LATE).unwrap() { n += d.len(); let ok = |m: &Moment| !m.air; let mut was = vec![false; d.len()];
+   for i in 0..d.len() { if d[i].nose.abs() > 1.3 { was[i.saturating_sub(125)..=i].fill(true); } }
+   for (m, w) in d.iter().zip(&was) { if *w && ok(m) { if m.counts { old += 1 } else { lost += 1 } } }
+   let mut i = 0; while i < d.len() { if d[i].nose.abs() <= 1.3 { i += 1; continue; } let b = i; let mut most = 0f32; while i < d.len() && d[i].nose.abs() > 1.3 { most = most.max(d[i].nose.abs()); i += 1; }
+    list.push(format!("   {:.1} s row {:.0}: nose {:.0} for {:.2} s, {:.0} km/h there, {}", d[b].t, d[b].row, most.to_degrees(), (i - b) as f64 * DECISION, d[b].speed * 3.6, if d[b].counts { "HELD" } else { "lost" })); } }
+  let s = |k: usize| k as f64 * DECISION; for (x, k) in sum.iter_mut().zip([n, old, lost, 0]) { *x += s(k); }
+  println!("{}\t{:.0} s\theld {:.1}\tlost {:.1}", f.rsplit('/').next().unwrap(), s(n), s(old), s(lost)); for l in list { println!("{l}"); } }
+ println!("ALL\t{:.0} s\theld {:.1}\tlost {:.1}", sum[0], sum[1], sum[2]); }

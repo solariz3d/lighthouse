@@ -1,0 +1,35 @@
+05:15:24 exit 0
+05:12 begins from start/l2_him-2, until 05:16
+05:13 where it begins: 171 of 768 whole laps, middle 110.6, 114.3 s, button 20 %, nose at the touch 2, most lost at 300:147 3600:88 4300:70; nobody under 35.8 of 192 takes the place
+05:13 link 1 begins from start/l2_him-2, seed 1
+05:13   link1-1 | 25 of 96 whole laps, middle 109.2, 113.8 s, button 20 %, nose at the touch 2, most lost at 300:24 4900:12 3600:9
+05:13   link1-2 | 22 of 96 whole laps, middle 110.3, 113.6 s, button 20 %, nose at the touch 3, most lost at 300:20 3600:12 4900:12
+05:13   link1-3 | 43 of 96 whole laps, middle 111.3, 113.8 s, button 19 %, nose at the touch 2, most lost at 3600:14 4900:8 8100:7
+05:13   link1-4 | 42 of 96 whole laps, middle 111.2, 114.3 s, button 19 %, nose at the touch 1, most lost at 3600:16 4300:11 300:6
+05:14   link1-end | 48 of 96 whole laps, middle 111.8, 114.5 s, button 18 %, nose at the touch 2, most lost at 3600:12 4300:12 300:7
+05:14   on fresh cars: l2_him-2, who holds the place | 60 of 192 whole laps, middle 110.4, 114.2 s, button 19 %, nose at the touch 2, most lost at 300:39 4300:19 8100:15
+05:14   on fresh cars: link1-3 | 74 of 192 whole laps, middle 110.8, 114.0 s, button 19 %, nose at the touch 2, most lost at 3600:26 300:20 4300:16
+05:14   on fresh cars: link1-4 | 97 of 192 whole laps, middle 111.1, 114.4 s, button 19 %, nose at the touch 2, most lost at 4300:20 300:17 3600:16
+05:14 link 1: no better one; 1 links without a change
+05:14 link 2 begins from start/l2_him-2, seed 2
+05:14   link2-1 | 36 of 96 whole laps, middle 111.3, 115.5 s, button 19 %, nose at the touch 5, most lost at 4900:17 300:15 8100:9
+05:14   link2-2 | 37 of 96 whole laps, middle 111.7, 115.6 s, button 18 %, nose at the touch 8, most lost at 4900:14 8100:12 300:11
+05:14   link2-3 | 44 of 96 whole laps, middle 113.2, 116.6 s, button 17 %, nose at the touch 5, most lost at 7500:14 8100:9 300:6
+05:15   link2-4 | 41 of 96 whole laps, middle 112.6, 116.2 s, button 17 %, nose at the touch 4, most lost at 7500:11 8100:10 300:8
+05:15   link2-end | 43 of 96 whole laps, middle 112.6, 116.3 s, button 17 %, nose at the touch 3, most lost at 7500:16 4900:9 8100:6
+05:15   on fresh cars: l2_him-2, who holds the place | 47 of 192 whole laps, middle 110.1, 114.3 s, button 19 %, nose at the touch 2, most lost at 300:47 3600:19 4900:15
+05:15   on fresh cars: link2-1 | 65 of 192 whole laps, middle 111.1, 115.1 s, button 19 %, nose at the touch 5, most lost at 300:37 4900:20 8100:19
+05:15   on fresh cars: link2-2 | 81 of 192 whole laps, middle 111.2, 115.6 s, button 18 %, nose at the touch 8, most lost at 300:27 4900:19 7500:15
+05:15 link 2: no better one; 2 links without a change
+05:15 2 links brought no better one: this way does not go on
+05:15 the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü hands\start\l2_him-2, where it began: no link brought a better one
+
+05:15:24 BROKEN the place changed hands 0 times
+05:15:24 HOLDS  every holder that was is still there, each from the one before
+05:15:24 HOLDS  each link began at the holder of its time
+05:15:24 HOLDS  no seed twice
+05:15:24 BEST.txt:
+the best: C:\consonance-scratch\b-l421-out\day\ein anderer Ort ü hands\start\l2_him-2, where it began: no link brought a better one
+2 links; laps and seconds are of spawn and grid
+Practice figures: no word about the game.
+

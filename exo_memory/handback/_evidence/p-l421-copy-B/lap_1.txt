@@ -1,0 +1,14 @@
+BESIDE: 101.2 s of the recording
+who	miss: stick	foot	near straights	by the nose, degrees: moments, stick into the slide, foot (middle), brake on
+the recording	0.000	0.000	flat 78 %, brake 18 %, override 23 %	0-8: 2971, +0.00, +1.00, 19 % | 8-16: 1658, +0.22, +1.00, 11 % | 16-24: 1250, +0.32, +1.00, 9 % | 24-35: 1386, +0.52, +1.00, 2 % | 35-45: 539, +0.61, +1.00, 0 %	brake begun 17 times, by 17 of the recording's 17 within 0.6 s, +0.00 s after it in the middle
+both1-best	0.074	0.092	flat 80 %, brake 15 %, override 11 %	0-8: 2971, +0.01, +1.00, 17 % | 8-16: 1658, +0.23, +1.00, 12 % | 16-24: 1250, +0.37, +1.00, 8 % | 24-35: 1386, +0.52, +1.00, 3 % | 35-45: 539, +0.59, +1.00, 0 %	brake begun 16 times, by 15 of the recording's 17 within 0.6 s, +0.02 s after it in the middle
+both5-best	0.082	0.087	flat 80 %, brake 18 %, override 11 %	0-8: 2971, +0.01, +1.00, 19 % | 8-16: 1658, +0.23, +1.00, 13 % | 16-24: 1250, +0.37, +1.00, 12 % | 24-35: 1386, +0.52, +1.00, 3 % | 35-45: 539, +0.59, +1.00, 0 %	brake begun 18 times, by 16 of the recording's 17 within 0.6 s, +0.04 s after it in the middle
+him2-best	0.073	0.096	flat 80 %, brake 17 %, override 13 %	0-8: 2971, +0.01, +1.00, 18 % | 8-16: 1658, +0.26, +1.00, 12 % | 16-24: 1250, +0.40, +1.00, 10 % | 24-35: 1386, +0.52, +1.00, 2 % | 35-45: 539, +0.59, +1.00, 0 %	brake begun 17 times, by 16 of the recording's 17 within 0.6 s, +0.04 s after it in the middle
+ALONE in the practice car, at most 30 s
+who	from	tries	lost	before it is lost, or all the time: s (1 in 4, middle, 3 in 4)	m (middle)	near straights	nose over 20, % of the time
+both1-best	its moments	96	96	2.4, 3.9, 6.5	364	flat 72 %, brake 15 %, override 10 %	38
+both1-best	a stand	48	48	4.3, 11.4, 12.6	193	flat 44 %, brake 47 %, override 0 %	0
+both5-best	its moments	96	96	2.4, 4.3, 6.7	411	flat 71 %, brake 19 %, override 12 %	37
+both5-best	a stand	48	48	9.0, 9.1, 9.3	190	flat 45 %, brake 54 %, override 0 %	5
+him2-best	its moments	96	96	2.7, 4.1, 6.1	355	flat 72 %, brake 19 %, override 10 %	35
+him2-best	a stand	48	48	9.6, 11.3, 18.7	225	flat 51 %, brake 41 %, override 0 %	11

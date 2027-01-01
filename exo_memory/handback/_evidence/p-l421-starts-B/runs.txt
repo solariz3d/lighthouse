@@ -1,0 +1,5 @@
+04:26:31 begins: long1 C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 1 | runup1 C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 1 | long2 C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 2 | runup2 C:/consonance-scratch/b-l421-out/slide/versions/on10-best seed 2
+04:48:46 runup1 done, exit 0
+04:49:05 long2 done, exit 0
+04:49:32 long1 done, exit 0
+04:49:35 runup2 done, exit 0

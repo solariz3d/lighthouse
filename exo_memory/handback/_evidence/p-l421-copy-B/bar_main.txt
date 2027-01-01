@@ -1,0 +1,35 @@
+// bar <roads> <page> <version> <road> <recordings comma separated>: the override as the net raw asks it, beside his presses: at which bar is what found
+use drives::*;
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let all = lesson::All::read(&a[0], &a[1], net::weights::Grip::Own).unwrap();
+    let t = all.track(&a[3]).unwrap();
+    let who = Driver::read(&a[2], &all.page).unwrap();
+    for (name, span) in [("the lap", Some((18.8, 120.0))), ("the rest", None)] {
+        let mut v: Vec<(f32, bool)> = vec![];
+        for f in recordings(&a[4]).unwrap() {
+            let lap = f.contains("044329");
+            if span.is_some() && !lap { continue; }
+            let d = drive(all.ground, t, &lesson::text(&f).unwrap(), LATE).unwrap();
+            let d = without(d, |m| match span { Some((x, y)) => m.t < x || m.t > y, None => lap && m.t >= 18.8 && m.t <= 121.0 });
+            for d in &d {
+                let b = &who.brain;
+                let (mut h, mut o, mut tr) = (vec![0f32; b.sizes.mem], vec![0f32; b.sizes.outs], net::brain::Trace::default());
+                for (k, m) in d.iter().enumerate() {
+                    let x: Vec<f32> = m.page.iter().zip(&who.hands.fed).map(|(v, f)| if *f { *v } else { 0.0 }).collect();
+                    b.step(&x, &mut h, &mut o, &mut tr);
+                    if k >= BLIND && m.counts { v.push((o[2], m.press[2] > 0.0)); }
+                }
+            }
+        }
+        let (n, his) = (v.len() as f32, v.iter().filter(|x| x.1).count() as f32);
+        println!("{name}: {n} moments, his {:.1} %", his / n * 100.0);
+        v.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let matched = v[his as usize].0;
+        for bar in [0.0, -0.5, -1.0, -1.5, -2.0, -3.0, matched] {
+            let on = v.iter().filter(|x| x.0 > bar).count() as f32;
+            let both = v.iter().filter(|x| x.0 > bar && x.1).count() as f32;
+            println!("  bar {bar:+.2}: pressed {:.1} %, found {:.0} % of his, right {:.0} %, agree {:.1} %", on / n * 100.0, both / his * 100.0, both / on.max(1.0) * 100.0, (n - on - his + 2.0 * both) / n * 100.0);
+        }
+    }
+}
