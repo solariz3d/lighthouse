@@ -1,0 +1,4 @@
+// STK=<k>: the push across the way takes the stick's share (fit.cjs, the swing left out of the fit); k times it
+const fs=require('fs');const P='tree/brain/place/src/lib.rs';let s=fs.readFileSync(P,'utf8');const ed=(a,b)=>{if(s.split(a).length!==2)throw Error(s.split(a).length-1+' times: '+a.slice(0,80));s=s.replace(a,()=>b)};
+ed('if let Some(d) = down { self.across *= d.pushes; }','let stk = *STK.get_or_init(|| std::env::var("STK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.0)); if stk > 0.0 && self.weight > 0.0 { let (out, n, l) = (self.stick * s, self.nose.abs().min(1.0), self.weight / G / 10.0); let more = -0.0115 - 0.103 * out + 0.03 * n + 0.0685 * l + 0.0055 * out * l; self.across *= 1.0 + (stk * more * (n / 0.14).min(1.0) * (l / 0.3).min(1.0)).clamp(-0.15, 0.25); } if let Some(d) = down { self.across *= d.pushes; }');
+ed('static TRIAL:','static STK: std::sync::OnceLock<f32> = std::sync::OnceLock::new();\nstatic TRIAL:');fs.writeFileSync(P,s);

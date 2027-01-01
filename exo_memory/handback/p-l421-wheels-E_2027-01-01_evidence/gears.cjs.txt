@@ -1,0 +1,4 @@
+// gears.cjs <name>=<tsv> ... : engine turns per wheel turn by gear, all feet, clutch in (0.3 s after a change), wheels within 1 % of each other: middle and 5..95 %
+const fs=require('fs'),q=(a,p)=>{a.sort((x,y)=>x-y);return a[Math.floor((a.length-1)*p)]};
+for(const x of process.argv.slice(2)){const[n,p]=x.split('='),L=fs.readFileSync(p,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k);let g0=-9,t0=0;const B={};for(const r of L){const t=+r[c('t')],g=+r[c('gear')],w=[0,1,2,3].map(k=>+r[c('w'+k)]);if(g!==g0){g0=g;t0=t}const m=(w[0]+w[1]+w[2]+w[3])/4;if(g<1||t-t0<.3||m<60||Math.max(...w)-Math.min(...w)>.01*m)continue;(B[g]??=[]).push(r[c('rpm')]/m/9.5493)}
+console.log(n,Object.entries(B).map(([g,a])=>`${g}: ${q(a,.5).toFixed(3)} (${q(a,.05).toFixed(3)}..${q(a,.95).toFixed(3)}, ${a.length})`).join(' | '))}

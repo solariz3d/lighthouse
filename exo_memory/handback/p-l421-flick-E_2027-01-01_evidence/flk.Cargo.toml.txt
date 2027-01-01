@@ -1,0 +1,15 @@
+[package]
+name = "flk"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+join = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/net/join" }
+lesson = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/net/lesson" }
+net = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/net" }
+drives = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/net/drives" }
+place = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/place" }
+page = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/page" }
+coach = { path = "C:/consonance-scratch/e-l421-out/flick/src717/driver/brain/coach" }
+[workspace]
+[profile.release]
+opt-level = 3

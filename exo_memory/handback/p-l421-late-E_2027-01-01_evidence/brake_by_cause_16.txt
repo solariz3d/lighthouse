@@ -1,0 +1,20 @@
+A_one_l0   7320:  -53 ms, late in 2/16, lost 5.0 of 16 | 7380:  -43 ms, late in 0/16, lost 3.0 of 16 | 7400:  -36 ms, late in 1/16, lost 4.0 of 16 | 7440: -120 ms, late in 0/16, lost 11.0 of 16
+B_one_l12  7320:  -66 ms, late in 0/16, lost 3.0 of 16 | 7380:  -54 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 0/16, lost 4.0 of 16 | 7440:  -42 ms, late in 0/16, lost 11.0 of 16
+C_one_l0_g 7320:  -12 ms, late in 4/16, lost 16.0 of 16 | 7380:   -6 ms, late in 8/16, lost 16.0 of 16 | 7400:   -6 ms, late in 8/16, lost 16.0 of 16 | 7440: -120 ms, late in 1/16, lost 16.0 of 16
+D_one_l12_g 7320:  -12 ms, late in 4/16, lost 16.0 of 16 | 7380:   -6 ms, late in 8/16, lost 16.0 of 16 | 7400:  -12 ms, late in 7/16, lost 16.0 of 16 | 7440:  -12 ms, late in 5/16, lost 16.0 of 16
+E_wide_l0_g 7320:  -11 ms, late in 4/16, lost 16.0 of 16 | 7380:   -1 ms, late in 11/16, lost 15.8 of 16 | 7400:   -1 ms, late in 10/16, lost 16.0 of 16 | 7440: -120 ms, late in 1/16, lost 16.0 of 16
+F_wide_l0  7320:  -59 ms, late in 2/16, lost 8.8 of 16 | 7380:  -37 ms, late in 0/16, lost 8.6 of 16 | 7400:  -25 ms, late in 2/16, lost 8.6 of 16 | 7440: -120 ms, late in 0/16, lost 12.6 of 16
+f0         7320:  -66 ms, late in 0/16, lost 3.0 of 16 | 7380:  -54 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 0/16, lost 4.0 of 16
+fall       7320:    0 ms, late in 16/16, lost 16.0 of 16 | 7380:    0 ms, late in 16/16, lost 16.0 of 16 | 7400:   -1 ms, late in 16/16, lost 16.0 of 16
+falong     7320:    0 ms, late in 14/16, lost 9.0 of 16 | 7380:    0 ms, late in 13/16, lost 8.0 of 16 | 7400:   -1 ms, late in 14/16, lost 8.0 of 16
+fside      7320:  -71 ms, late in 0/16, lost 3.0 of 16 | 7380:  -54 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 0/16, lost 4.0 of 16
+fweight    7320:  -66 ms, late in 0/16, lost 4.0 of 16 | 7380:  -48 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 1/16, lost 4.0 of 16
+fyaw       7320:  -59 ms, late in 0/16, lost 12.0 of 16 | 7380:  -36 ms, late in 0/16, lost 11.0 of 16 | 7400:  -37 ms, late in 0/16, lost 11.0 of 16
+fnose      7320:  -66 ms, late in 1/16, lost 14.0 of 16 | 7380:  -60 ms, late in 0/16, lost 14.0 of 16 | 7400:  -60 ms, late in 0/16, lost 14.0 of 16
+fspeed     7320:  -66 ms, late in 0/16, lost 4.0 of 16 | 7380:  -54 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 0/16, lost 4.0 of 16
+ffoot      7320:  -66 ms, late in 0/16, lost 3.0 of 16 | 7380:  -54 ms, late in 0/16, lost 4.0 of 16 | 7400:  -49 ms, late in 0/16, lost 4.0 of 16
+fstick     7320:  -66 ms, late in 0/16, lost 5.0 of 16 | 7380:  -54 ms, late in 0/16, lost 5.0 of 16 | 7400:  -49 ms, late in 0/16, lost 7.0 of 16
+s0         7200:  -60 ms, late in 1/16, lost 7.9 of 16 | 7320:  -72 ms, late in 1/16, lost 9.0 of 16 | 7400:  -49 ms, late in 0/16, lost 9.5 of 16 | 7440:  -42 ms, late in 0/16, lost 12.9 of 16
+s1only     7200:  -47 ms, late in 2/16, lost 6.1 of 16 | 7320:  -61 ms, late in 2/16, lost 7.4 of 16 | 7400:  -37 ms, late in 0/16, lost 7.6 of 16 | 7440:  -30 ms, late in 1/16, lost 10.8 of 16
+s1         7200:  -42 ms, late in 2/16, lost 6.0 of 16 | 7320:  -61 ms, late in 2/16, lost 7.5 of 16 | 7400:  -36 ms, late in 1/16, lost 7.6 of 16 | 7440:  -24 ms, late in 2/16, lost 10.7 of 16
+s15        7200:  -42 ms, late in 3/16, lost 5.6 of 16 | 7320:  -48 ms, late in 2/16, lost 7.0 of 16 | 7400:  -25 ms, late in 1/16, lost 7.0 of 16 | 7440:  -24 ms, late in 2/16, lost 9.2 of 16

@@ -1,0 +1,24 @@
+#!/bin/bash
+# car.sh <weights.txt> <name> : a network car for Thunderhead with its order from the hotlap spawn and its start script, all in e-l421-out. Starts nothing. After D's brain_car.sh, with L's paths
+set -e
+W=$(cygpath -m "$1"); N=$2; ID=thunderhead_raceway__no_dogbowls
+S=C:/consonance-scratch; B=$S/e-l420; O=$S/e-l421-out; D=$O/car/$N; P=$S/d-to-l-1230/laptop-car-2-2026-12-30/laptop-car-2; PIT=$S/l416-base/lines/t180_pit_$ID.csv
+no() { echo "NOT BUILT: $1"; exit 1; }
+[ -f /c/Consonance/data/heavy-run.hold ] && no "a hold stands"; tasklist | grep -qi '^acs.exe' && no "the game is open"; [ -e "$D" ] && no "$D is there"
+mkdir -p $D/queue $D/runs
+node $B/driver/real/build.js $P/from/ohyeah2389_t180_mach6 $D/car/cars --name $N --setup $P/from/his_lap_1230.ini --stab -3 --file $P/from/t180_car.txt --brain "$W" --net $B/driver/brain/net/net.lua --road Z:/consonance/b-d1002/roads/t180_one_${ID}_road.txt
+node $B/driver/real/real_order.js $D/car/cars/$N --start hotlap --pit $PIT --out $D/queue/E-1-$N
+LIMIT=$(node -e "process.stdout.write(String(require('$D/queue/E-1-$N/order.json').limit_s))")
+cat > $D/go.sh <<G
+#!/bin/bash
+# one drive of $N from the hotlap spawn; ends by itself; his folders listed before and compared after. The four below are set only by the try on copies
+WORK=\${WORK:-$O/work}; RUNS=\${RUNS:-$D/runs}; STORE=\${STORE:-$O/store}; HEAVY=\${HEAVY:-C:/Consonance/lighthouse/consonance/tools/heavy-run.js}
+no() { echo "NOT STARTED: \$1"; exit 1; }
+[ -e /c/Consonance/data/heavy-run.hold ] && no "a hold stands"
+tasklist | grep -iE '^(acs|AssettoCorsa|Content Manager|acmanager)' && no "the game or its manager is open"
+[ -e \$WORK/STOP ] && no "\$WORK/STOP is there"
+[ -e \$RUNS/E-1-$N ] && no "this drive has been started before"
+mkdir -p \$WORK
+node $B/harness/tools/queue987.js $D/queue \$RUNS \$WORK --store \$STORE --until "\$(date -u -d "+$((LIMIT + 600)) seconds" +%Y-%m-%dT%H:%M:%SZ)" --heavy \$HEAVY --once
+G
+cmp "$W" $D/car/cars/$N/data/brain.txt && echo "weights in the car: the same, byte for byte"; echo "ready: $D/go.sh"

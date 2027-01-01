@@ -1,0 +1,14 @@
+name	last row	rows 1,500 to 5,190: s, near straight s, flat %, brake %, whole gas %, button %, presses, middle s
+wcb24	5792.64826	44.8	6.8	59	29	58	19	9	0.29
+oca13	7626.45035	44.4	6.8	54	30	56	20	6	1.91
+oca13h	7704.09463	44.4	6.8	54	31	54	19	6	1.67
+p2own3	7706.11925	44.9	6.8	56	29	56	15	4	1.84
+clock	2179.91136	11.1	0.0	0	0	26	0	1	0.01
+up	7681.01393	45.5	7.0	61	29	55	19	6	1.40
+
+the game's clock of our car begins anew (s of the record), the line by the record:
+clock runs "at":[18.192]
+up runs 18.584	was_ms=18933 "at":[18.593]
+oca13h runs 17.659	was_ms=19551 "at":[17.672]
+panel runs 18.173	was_ms=18675 
+panel runs2 18.179	was_ms=18462 

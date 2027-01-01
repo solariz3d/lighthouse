@@ -1,0 +1,9 @@
+brake per axle, lag 0: frames 24846
+load 3-12    onward misses: practice 12.3  wheels 13.0 bias 4.4 | across: practice 5.4  wheels 5.3 | front stands: game 0.75 wheels 0.15  rear: game 0.20 wheels 0.00
+load 12-20   onward misses: practice 11.0  wheels 13.4 bias 8.7 | across: practice 5.9  wheels 6.5 | front stands: game 0.58 wheels 0.03  rear: game 0.31 wheels 0.00
+load 20-30   onward misses: practice 5.0  wheels 13.6 bias 13.0 | across: practice 3.6  wheels 5.4 | front stands: game 0.42 wheels 0.01  rear: game 0.26 wheels 0.00
+load 30-50   onward misses: practice 4.6  wheels 17.6 bias 18.2 | across: practice 3.1  wheels 3.8 | front stands: game 0.10 wheels 0.00  rear: game 0.05 wheels 0.01
+load 50-90   onward misses: practice 5.8  wheels 19.4 bias 19.7 | across: practice 4.2  wheels 4.5 | front stands: game 0.03 wheels 0.00  rear: game 0.03 wheels 0.00
+after a quick rise of the brake (1840 steps of over .08): change of the slowing, m/s2 a frame of 12 ms, 0 to 8 frames on
+  game   -3.43 -3.23 -2.71 -1.87 -0.87 -0.06 0.52 0.76 0.80
+  wheels -2.32 -1.51 -0.98 -0.15 0.39 0.62 0.54 0.61 0.41

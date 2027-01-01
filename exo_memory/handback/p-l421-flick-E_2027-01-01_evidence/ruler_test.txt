@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: a flick gives the quickness and the stay it was made with
+ok 1 - a flick gives the quickness and the stay it was made with
+  ---
+  duration_ms: 8.292
+  type: 'test'
+  ...
+# Subtest: a tail under a quarter of the top does not make the way back slow
+ok 2 - a tail under a quarter of the top does not make the way back slow
+  ---
+  duration_ms: 9.0453
+  type: 'test'
+  ...
+# Subtest: a nose out to the right counts as one to the left does
+ok 3 - a nose out to the right counts as one to the left does
+  ---
+  duration_ms: 5.3234
+  type: 'test'
+  ...
+# Subtest: a recorder in degrees and km/h, at its own steps, reads the same
+ok 4 - a recorder in degrees and km/h, at its own steps, reads the same
+  ---
+  duration_ms: 7.6399
+  type: 'test'
+  ...
+# Subtest: the recorder's steer is turned to plus left and taken 0.08 s earlier
+ok 5 - the recorder's steer is turned to plus left and taken 0.08 s earlier
+  ---
+  duration_ms: 4.95
+  type: 'test'
+  ...
+# Subtest: a flick the table begins or ends in is left out
+ok 6 - a flick the table begins or ends in is left out
+  ---
+  duration_ms: 7.7885
+  type: 'test'
+  ...
+# Subtest: each car of a table is a drive of its own
+ok 7 - each car of a table is a drive of its own
+  ---
+  duration_ms: 5.3154
+  type: 'test'
+  ...
+# Subtest: no flick is made across a hole in the record
+ok 8 - no flick is made across a hole in the record
+  ---
+  duration_ms: 4.2363
+  type: 'test'
+  ...
+# Subtest: a drive with no flick gives none, and presses round nothing are no number
+ok 9 - a drive with no flick gives none, and presses round nothing are no number
+  ---
+  duration_ms: 5.0242
+  type: 'test'
+  ...
+# Subtest: a table without a nose is refused by name
+ok 10 - a table without a nose is refused by name
+  ---
+  duration_ms: 2.9515
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 157.1951

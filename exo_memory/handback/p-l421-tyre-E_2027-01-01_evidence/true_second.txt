@@ -1,0 +1,22 @@
+windows 1932  speed wrong after 1 s: rms 2.61 m/s, middle 1.08 , worst tenth over 3.06 | to the side rms 1.33 m, middle 0.53 , worst tenth over 1.70
+moments                            share of time | of the speed error gone if right there | of the side error
+gas, heavy (>80)                    13.8 %      29 %        32 %
+gas, between                        44.8 %      25 %        29 %
+gas, light (<20)                     5.4 %      19 %        25 %
+changing gear                        5.3 %      23 %         7 %
+brake, wheels turn, light (<30)      2.1 %      14 %         6 %
+brake, wheels turn, heavy           10.7 %       4 %        10 %
+no foot                              1.1 %       4 %         7 %
+override                            13.3 %       5 %         6 %
+a wheel stands under the brake       3.3 %       5 %         4 %
+
+seconds 3482 middle: speed 0.72 m/s nose 1.0 deg side 0.55 m
+seconds that hold..                  share of seconds | of the speed error | nose | side
+a wheel standing under the brake         10 %           14 %           19 %            8 %
+any brake                                26 %           26 %           35 %           22 %
+light wheels (under 20)                  20 %           27 %           34 %           19 %
+heavy (over 80)                          34 %           36 %           23 %           51 %
+a gear change                            48 %           56 %           44 %           38 %
+override                                 21 %           24 %            9 %           24 %
+nose past 25 deg                         35 %           44 %           69 %           50 %
+none of these                             8 %            1 %            1 %            3 %

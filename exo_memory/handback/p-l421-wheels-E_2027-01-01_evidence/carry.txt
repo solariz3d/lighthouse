@@ -1,0 +1,9 @@
+# E's carry (L421, wheels done, 2027-01-01 06:4x)
+- **NEXT IS PACKET flick** (packet_l421_flick_2027-01-01.md). His words, 06:33: "the angle needs to flick into the zone, and then flick back straightened out and repeat." Measured: out 59 / ours 39 deg/s, BACK 48 / 27, stays 0.42 / 0.55 s, least speed 290 / 234 km/h, top 41 / 37. Ruler: e-l421-out/wheels/flick.cjs (a slow tail counts as one flick of 5 to 12 s: mend that first).
+- **Wheels: it was the gearbox.** His 2.5, 1.818, 1.538, 1.25, 1.0 x 2.5; ours had 2.857, 2, 1.667, 1.333, 1.053 x 2.333. With his: changes up at 216, 305, 363 km/h by the revs alone. Not quicker (44.8 s), lost at 7,696. Never again say our wheels spin.
+- **Build with his gears:** `SETUP=C:/consonance-scratch/e-l421-out/his_lap_1230_gears.ini LAPS=2 bash carg.sh <weights> <name> thunderhead_raceway__no_dogbowls hotlap-pits <pit csv>`, then `drive3.sh <name>:thunderhead_raceway:no_dogbowls` in the background; some 3 minutes. carc.sh without SETUP has the WRONG gears. Practice: wheels/roads_k_1s_hisbox.txt.
+- **His replay holds every wheel's turning speed, slip and load:** wheels/take.cjs puts it and our record in one shape (he.tsv, box.tsv). Look there before reckoning from revs.
+- **Clock panel: seen and committed,** branch e-l421-clock 479ef27. "last" not yet seen filled.
+- n_big1-2 is still the only one that came round: 2 of 3 in the old gears, 0 of 1 in his.
+- Pit line: C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv. His lap: lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@18-121.
+- He watches while I work: answer him first, in plain words. GAME OPEN and CLOSED on the board, 8 GB free, never beside an acs.exe of his. His tunes are not opened. Never name the graph's file in a shell command. A delete takes the full path in the rm itself.

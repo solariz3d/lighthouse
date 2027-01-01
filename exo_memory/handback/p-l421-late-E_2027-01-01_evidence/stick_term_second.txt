@@ -1,0 +1,11 @@
+after 1 s: rolls | km/h mid, size; nose size; place size; turn size (deg/s)  | t0 | t1
+all swing 7,430-7,500                      9 |   7.2 8.22 3.62 1.185 19 |   6.5 8.37 3.31 0.766 17
+all swing 7,500-7,620                      8 |  -1.1 3.80 4.75 0.799 9 |  -1.1 3.57 4.13 0.845 9
+all elsewhere brake over .5              424 |  -0.2 2.61 2.60 0.603 9 |  -0.2 2.62 2.58 0.677 9
+all elsewhere brake, weight under 25      59 |   1.5 3.36 5.53 0.456 16 |   1.5 3.35 5.53 0.451 16
+all elsewhere under 240 km/h             720 |   0.2 4.26 4.64 0.670 13 |   0.3 4.29 4.73 0.719 13
+all elsewhere, no brake, over 240       2163 |   0.1 3.46 1.85 0.839 7 |   0.2 3.48 1.82 1.111 7
+new elsewhere brake over .5              138 |  -0.2 2.90 2.51 0.548 9 |  -0.2 2.91 2.49 0.630 9
+new elsewhere brake, weight under 25      19 |   1.2 3.30 5.44 0.446 15 |   1.2 3.31 5.42 0.438 15
+new elsewhere under 240 km/h             229 |   0.5 3.89 3.42 0.644 10 |   0.6 3.90 3.40 0.672 10
+new elsewhere, no brake, over 240        670 |   0.3 3.37 1.77 0.888 7 |   0.4 3.39 1.77 1.184 7

@@ -1,0 +1,6 @@
+// who stands first under the brake: rear from the record, front = 2 x the revs' mean less the rear
+const{drives,read}=require('./read.cjs');const K={1:160.4258,2:110.9022,3:91.4653};const md=v=>{v=v.slice().sort((a,b)=>a-b);return v.length?v[v.length>>1]:NaN};const X=[];
+for(const[n,,f]of drives()){for(const o of read(n,f)){if(!K[o.gear]||o.flight)continue;o.mean=o.rpm/(K[o.gear]*o.v)-1;o.front=2*o.mean-o.rear;X.push(o)}}
+console.log('frames in gear 1-3',X.length);console.log('no brake, gas 0..1: mean slip along, rear',md(X.filter(o=>o.brake<.05).map(o=>o.mean)).toFixed(3),md(X.filter(o=>o.brake<.05).map(o=>o.rear)).toFixed(3));
+console.log('brake over .9, by load (m/s2): front slip | rear slip | share standing (under -.4) front | rear | n');
+for(const[a,b]of[[0,8],[8,14],[14,20],[20,26],[26,32],[32,40],[40,50],[50,70],[70,120]]){const v=X.filter(o=>o.brake>.9&&o.load>=a&&o.load<b);if(v.length<8)continue;console.log(`${a}-${b}`.padEnd(8),md(v.map(o=>o.front)).toFixed(2),md(v.map(o=>o.rear)).toFixed(2),(v.filter(o=>o.front<-.4).length/v.length).toFixed(2),(v.filter(o=>o.rear<-.4).length/v.length).toFixed(2),v.length)}

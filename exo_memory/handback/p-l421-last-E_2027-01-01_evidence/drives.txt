@@ -1,0 +1,22 @@
+# the three drives: start, end, his folders
+== him4
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T09:21:50.777Z to 2027-01-01T09:24:49.858Z start hotlap-pits reason=in_the_air freezes [[2.7,0.54]] folders same [33mtrue[39m SPAWN OK: car 0 started in AC_PIT_0
+== ownend
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T09:24:55.666Z to 2027-01-01T09:25:57.089Z start grid reason=in_the_air freezes [] folders same [33mtrue[39m SPAWN OK: car 0 started on AC_START_1
+== him4sh
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T09:26:01.928Z to 2027-01-01T09:28:19.761Z start hotlap-pits reason=in_the_air freezes [] folders same [33mtrue[39m RUN VOID (the spawn check): car 0 started 3.14 m from the nearest pit box AC_PIT_0 (at most 3 m)
+
+# tried on copies first
+him4: GREEN, 7 s
+ownend: GREEN, 7 s
+him4sg: GREEN, 5 s
+him4sh: GREEN, 6 s
+
+# practice, l2_him-4 on Sakura from the hotlap spawn, 96 cars
+20/96 whole, middle 214.836, best 212.28, lost before the line 4, falls 9400:27 6400:24 12800:9 5000:5 8500:3 20800:3 (go.cjs, 6 s)

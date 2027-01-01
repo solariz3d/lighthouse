@@ -1,0 +1,118 @@
+diff --git a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+index 35c30cb..46ac315 100644
+--- a/driver/brain/place/src/lib.rs
++++ b/driver/brain/place/src/lib.rs
+@@ -105,10 +105,12 @@ struct Car {
+     /// what of the brake has come to the wheels, 0..1; under 0 just put down: then it is where the foot is
+     braked: f32,
+     t: f32, gained: f32, driven: bool, stood: f32, ended: Ended, sum: f32, least: f32,
++    /// g, along the body's left and its nose, over the small steps of this decision
++    pushed: [f32; 2],
+ }
+ impl Car {
+     fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, body_yaw: None, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, high: 0.0, off: 0.0, tilt: 0.0, tips: 0.0, flyer: flight::Hand::default(), leap: None, leapt: false, touched: 0.0, spring: None, body: None, shake: jacks::Shake::default(), sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
+-        gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, drove: 0.0, stands: 0.0, braked: 0.0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0 } }
++        gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, drove: 0.0, stands: 0.0, braked: 0.0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0, pushed: [0.0; 2] } }
+ 
+     fn put(&mut self, w: &World, s: &Start, widths: &Widths) {
+         let mut chance = self.chance; let t = &w.tracks[s.track]; let secret = Secret::draw(t.car.dead, widths, &mut chance); *self = Car::new(chance);
+@@ -234,18 +236,21 @@ impl Car {
+         if self.v > 15.0 { self.driven = true; } self.stood = if self.driven && self.v < 3.0 { self.stood + DT } else { 0.0 };
+         let (a, b) = r.room(self.row); if !self.flown && (self.d > b + r.half || self.d < a - r.half || self.high > GONE) { Ended::OverTheEdge } else if self.nose.cos() < 0.0 { Ended::TurnedRound } else if self.way.cos() < 0.0 { Ended::WrongWay } else if self.stood > 3.0 { Ended::Stands } else { Ended::No }
+     }
++    /// what pushes the body now, g, along its left and its nose
++    fn push(&self) -> [f32; 2] { let (sn, cn) = self.nose.sin_cos(); let (ac, on) = (self.across / G, self.onward / G); [cn * ac - sn * on, cn * on + sn * ac] }
+     /// the small step with all that hangs on it
+     fn go(&mut self, w: &World, p: &[f32; 5], widths: &Widths, springs: bool, body: Option<&BodyFigures>, hand: f32) {
+-        if self.ended != Ended::No { return; } let was = self.row; self.small(w, p, widths, springs, body, hand); self.sum += self.weight; self.least = self.least.min(self.weight); self.ended = self.lost(w);
++        if self.ended != Ended::No { return; } let was = self.row; self.small(w, p, widths, springs, body, hand); self.sum += self.weight; let p = self.push(); self.pushed[0] += p[0]; self.pushed[1] += p[1]; self.least = self.least.min(self.weight); self.ended = self.lost(w);
+         if self.ended != Ended::NoNumber { let r = &w.tracks[self.track].road; let went = (self.row.whole - was.whole) as f32 + self.row.part - was.part; self.gained += went * r.at(self.row, r.middle(self.row)).go; if self.row.whole >= r.n || self.row.whole < 0 { self.row = r.wrap(self.row); } }
+     }
+-    /// how many small steps lie in the weight's mean
++    /// how many small steps lie in the means of weight and push: the game's page feels both over a whole decision
+     fn tell(&self, w: &World, many: usize) -> Truth {
+         let t = &w.tracks[self.track]; let (r, f) = (&t.road, &w.figures); let row = self.row; let g = r.at(row, self.d); let (a, b) = r.room(row); let (fo, up, le) = r.frame(row); let mix = |x: &[f32; 3], p: f32, y: &[f32; 3], q: f32| [0, 1, 2].map(|i| x[i] * p + y[i] * q);
+-        let pos = r.world(row, self.d, g.high); let (sw, cw) = self.way.sin_cos(); let vel = mix(&fo, self.v * cw, &le, self.v * sw); let (sf, cf) = (self.way + self.nose).sin_cos(); let fwd = mix(&fo, cf, &le, sf); let (sn, cn) = self.nose.sin_cos(); let (ac, on) = (self.across / G, self.onward / G); let vel = mix(&vel, 1.0, &up, self.off);
++        let pos = r.world(row, self.d, g.high); let (sw, cw) = self.way.sin_cos(); let vel = mix(&fo, self.v * cw, &le, self.v * sw); let (sf, cf) = (self.way + self.nose).sin_cos(); let fwd = mix(&fo, cf, &le, sf); let (ac, on) = (self.across / G, self.onward / G); let vel = mix(&vel, 1.0, &up, self.off);
++        let push = if many > 0 { self.pushed.map(|p| p / many as f32) } else { self.push() };
+         let now = self.weight / G; let v = self.v; let lip = r.next_lip(row); let spring = self.spring.unwrap_or((0.0, 0.0)); let load = self.body.map_or([now / 4.0; 4], |b| b.load.map(|x| x / G)); let legs = self.body.map_or([spring.1; 4], |b| b.spring); let y = self.body.unwrap_or_default(); let under = y.road();
+         Truth { t: self.t, track: self.track as f32, row: row.f32(), d: self.d, gained: self.gained, x: pos[0], y: pos[1], z: pos[2], fwd_x: fwd[0], fwd_y: fwd[1], fwd_z: fwd[2], up_x: up[0], up_y: up[1], up_z: up[2], side_x: le[0], side_y: le[1], side_z: le[2], vel_x: vel[0], vel_y: vel[1], vel_z: vel[2],
+-            speed: v.hypot(self.off), nose: self.nose, way: self.way, turn_yaw: self.yaw, turn_way: self.turn, push_side: cn * ac - sn * on, push_along: cn * on + sn * ac, push_across: ac, push_onward: on, weight: if many > 0 { self.sum / many as f32 / G } else { now }, weight_now: now, weight_least: if many > 0 { self.least / G } else { now },
++            speed: v.hypot(self.off), nose: self.nose, way: self.way, turn_yaw: self.yaw, turn_way: self.turn, push_side: push[0], push_along: push[1], push_across: ac, push_onward: on, weight: if many > 0 { self.sum / many as f32 / G } else { now }, weight_now: now, weight_least: if many > 0 { self.least / G } else { now },
+             left: b - self.d, right: self.d - a, need_here: (v * v * g.bend - g.side) / G, press_here: (g.pressed(self.way) * v * v + g.down) / G, grip: t.friction,
+             stick: self.stick, foot: self.foot, override_on: self.over as u8 as f32, jacks: self.jacks as u8 as f32, stick_works: self.works,
+             phase: if self.flown { 2.0 } else if lip.is_some_and(|(to, _)| to < v * RUNUP) { 1.0 } else { 0.0 }, next_lip: lip.map_or(99.0, |l| (l.0 / v).min(99.0)), next_land: lip.map_or(99.0, |l| (l.1 / v).min(99.0)), jack_held: self.held, high: self.high, off_speed: self.off,
+@@ -310,7 +315,7 @@ impl<'w> Place<'w> {
+     fn run(&mut self, presses: &[[f32; 5]], many: usize) {
+         let n = self.cars.len(); assert_eq!(presses.len(), n, "one row of presses a car"); if n == 0 { return; } let (w, widths, springs, hand) = (self.world, self.widths, self.springs, self.hand); let body = self.body.then(|| w.figures.body.as_ref().expect("the figures have no body: make them anew with figures.cjs")); let keep = self.keep && many > 1; if keep { self.each.resize(n * many, Truth::default()); }
+         let part = n.div_ceil(self.threads.max(1)); let one = |cars: &mut [Car], truth: &mut [Truth], ended: &mut [Ended], presses: &[[f32; 5]], each: &mut [&mut [Truth]]| for (i, c) in cars.iter_mut().enumerate() {
+-            c.sum = 0.0; c.least = f32::INFINITY; let live = c.ended == Ended::No; for k in 0..many { c.go(w, &presses[i], &widths, springs, body, hand); if let Some(e) = each.get_mut(k) { e[i] = if c.ended == Ended::NoNumber { truth[i] } else { c.tell(w, 0) }; } } if live && c.ended != Ended::NoNumber { truth[i] = c.tell(w, if c.ended == Ended::No { many } else { 0 }); } ended[i] = c.ended; };
++            c.sum = 0.0; c.pushed = [0.0; 2]; c.least = f32::INFINITY; let live = c.ended == Ended::No; for k in 0..many { c.go(w, &presses[i], &widths, springs, body, hand); if let Some(e) = each.get_mut(k) { e[i] = if c.ended == Ended::NoNumber { truth[i] } else { c.tell(w, 0) }; } } if live && c.ended != Ended::NoNumber { truth[i] = c.tell(w, if c.ended == Ended::No { many } else { 0 }); } ended[i] = c.ended; };
+         let mut rest: Vec<&mut [Truth]> = if keep { self.each.chunks_mut(n).collect() } else { vec![] };
+         if part >= n { one(&mut self.cars, &mut self.truth, &mut self.ended, presses, &mut rest); return; }
+         std::thread::scope(|s| for (((c, t), e), p) in self.cars.chunks_mut(part).zip(self.truth.chunks_mut(part)).zip(self.ended.chunks_mut(part)).zip(presses.chunks(part)) {
+diff --git a/driver/brain/place/src/truth.rs b/driver/brain/place/src/truth.rs
+index 9333605..810e2e4 100644
+--- a/driver/brain/place/src/truth.rs
++++ b/driver/brain/place/src/truth.rs
+@@ -31,7 +31,7 @@ truth! {
+     way "rad" "yes" "its way off the road's way, + it goes to the left"
+     turn_yaw "rad/s" "yes" "how fast the nose turns, + to the left"
+     turn_way "rad/s" "yes" "how fast its way turns, + to the left"
+-    push_side "g" "near" "what tyres, air and turbine push, gravity not in it, along the body's left"
++    push_side "g" "near" "what tyres, air and turbine push, gravity not in it, along the body's left: the mean of the decision's small steps, as the game's page has it"
+     push_along "g" "near" "the same along the body's nose"
+     push_across "g" "near" "the same push to the left of its WAY"
+     push_onward "g" "near" "the same push along its WAY"
+diff --git a/driver/brain/place/tests/place.rs b/driver/brain/place/tests/place.rs
+index 80f3945..34d5025 100644
+--- a/driver/brain/place/tests/place.rs
++++ b/driver/brain/place/tests/place.rs
+@@ -49,6 +49,10 @@ fn start(row: f64) -> Start { Start { track: 0, row, d: 0.0, speed: 40.0, way: 0
+     let w = world(); let mut p = Place::new(&w, 3, 1, Widths::NONE); p.keep = true; p.threads = 2; let mut q = Place::new(&w, 1, 1, Widths::NONE); for i in 0..3 { p.put(i, &start(30.0)); } q.put(0, &start(30.0)); p.step(&[FLAT; 3]);
+     for k in 0..SMALL { q.step_small(&[FLAT]); for i in 0..3 { let (a, b) = (p.small(k)[i], q.truth()[0]); assert_eq!((a.speed, a.d, a.row, a.weight_now), (b.speed, b.d, b.row, b.weight_now)); } } let mean = (0..4).map(|k| p.small(k)[0].weight_now).sum::<f32>() / 4.0; assert!((mean - p.truth()[0].weight).abs() < 1e-5);
+ }
++#[test] fn the_push_it_tells_is_the_mean_of_the_decisions_small_steps() {
++    let w = world(); let mut p = Place::new(&w, 1, 1, Widths::NONE); p.keep = true; p.put(0, &Start { nose: 0.4, ..start(30.0) }); p.step(&[FLAT]); let t = p.truth()[0];
++    let mean = |f: fn(&Truth) -> f32| (0..SMALL).map(|k| f(&p.small(k)[0])).sum::<f32>() / SMALL as f32; assert!((t.push_along - mean(|t| t.push_along)).abs() < 1e-5 && (t.push_side - mean(|t| t.push_side)).abs() < 1e-5);
++}
+ #[test] fn a_drawn_start_is_on_the_road_and_clear_of_gaps() {
+     let w = world(); let mut c = Chance::new(3, 0); for _ in 0..300 { let s = Start::draw(&w, 0, &mut c, 0.8, 0.2, 0.4); let r = Row::new(s.row); let (a, b) = w.road(0).room(r); assert!(s.d > a && s.d < b && s.speed > 3.0 && w.road(0).flight(r).is_none()); }
+ }
+@@ -157,11 +161,12 @@ fn axled_that(has: &str) -> World {
+ const THEN: Widths = Widths { hold: 0.13, hold_wander: 0.08, ..Widths::SPREAD };
+ /// one number for all that many cars do on this road, every digit of it: drawn cars and the measured one, on one spring and on four wheels, over the gap and off a crest
+ fn all_digits(w: &World) -> u64 {
++    let told = ["push_side", "push_along"].map(|n| Truth::index(n).unwrap());      // how these two are told has changed since; what the car does has not
+     let mut h = 0xcbf2_9ce4_8422_2325u64; for body in [false, true] { let mut p = Place::new(w, 6, 7, THEN); p.body = body; for i in 0..6 { let s = [(150.0, 60.0), (190.0, 45.0), (20.0, 60.0)][i % 3]; p.put(i, &Start { speed: s.1, d: 1.0, way: 0.05, nose: 0.1, ..start(s.0) }); }
+-        for k in 0..250 { p.step(&[[(k as f32 * 0.05).sin() * 0.3, if k % 90 < 70 { 0.8 } else { -0.5 }, 1.0, -1.0, press::BY_RULE]; 6]); for t in p.truth() { for x in t.row() { h = (h ^ x.to_bits() as u64).wrapping_mul(0x0100_0000_01b3); } } } } h
++        for k in 0..250 { p.step(&[[(k as f32 * 0.05).sin() * 0.3, if k % 90 < 70 { 0.8 } else { -0.5 }, 1.0, -1.0, press::BY_RULE]; 6]); for t in p.truth() { for (i, x) in t.row().iter().enumerate() { if told.contains(&i) { continue; } h = (h ^ x.to_bits() as u64).wrapping_mul(0x0100_0000_01b3); } } } } h
+ }
+ /// The numbers were written down from the program as it was before a car could fly over a gap.
+-#[cfg(windows)] #[test] fn a_car_file_without_a_flight_goes_as_it_always_did_to_the_last_digit() { assert_eq!((all_digits(&world()), all_digits(&crest("")), all_digits(&axled())), (0x44a9_d161_a60c_a785, 0x5066_7966_e0d8_ea97, 0x955e_13c6_0e9e_b99c)); }
++#[cfg(windows)] #[test] fn a_car_file_without_a_flight_goes_as_it_always_did_to_the_last_digit() { assert_eq!((all_digits(&world()), all_digits(&crest("")), all_digits(&axled())), (0xfba9_0fe5_ee75_db4b, 0x5384_0e1d_544a_739f, 0xbbe8_a9c5_41ca_ef56)); }
+ fn flying(leap: &str) -> World { let mut w = World::new(Figures::read(&text(format!("{DIR}/figures.txt"))).unwrap()); w.add_road(Road::load(DIR, "made_up").unwrap(), CarFile::read(&text(format!("{DIR}/car.txt")).replacen("made=", &format!("leap={leap}\nmade="), 1)).unwrap(), 0.9); w }
+ /// (rad the nose went round over the gap, rad/s its body turned as it left, the least and the most weight, g, in the half second after it)
+ fn over_the_gap(leap: &str, turns: f32, body: bool) -> (f32, f32, f32, f32) {
+@@ -176,7 +181,7 @@ fn over_the_gap(leap: &str, turns: f32, body: bool) -> (f32, f32, f32, f32) {
+     for body in [false, true] { let (_, _, least, most) = over_the_gap("0,0,0,0,0,0,0,0.00002,0.5,0", 0.0, body); assert!(most > 4.0 && least == 0.0, "four wheels {body}: {least} to {most} g"); }
+ }
+ /// The number was written down from the program as it was before a car knew how it leaves leaning and how it touches.
+-#[cfg(windows)] #[test] fn a_flight_of_ten_numbers_goes_as_it_always_did_to_the_last_digit() { assert_eq!(all_digits(&flying(TEN)), 0xf4c1_dce7_a90c_be2f); }
++#[cfg(windows)] #[test] fn a_flight_of_ten_numbers_goes_as_it_always_did_to_the_last_digit() { assert_eq!(all_digits(&flying(TEN)), 0x014b_55ab_b90b_4954); }
+ const TEN: &str = "0.17,0.6,0.06,0.123,1,0.03,0.05,0.0000161,0.6,0.5";
+ /// the flight of a car that goes straight on over a lip that leans by `lean` m in each m, + the left side higher: what the road is made up to lie like there
+ fn leaning(lean: f32, tail: &str) -> place::Leap {
+diff --git a/driver/brain/place/truth.txt b/driver/brain/place/truth.txt
+index df2d3ec..50c9c96 100644
+--- a/driver/brain/place/truth.txt
++++ b/driver/brain/place/truth.txt
+@@ -50,7 +50,7 @@ CAR
+  22  way            rad        yes   its way off the road's way, + it goes to the left
+  23  turn_yaw       rad/s      yes   how fast the nose turns, + to the left
+  24  turn_way       rad/s      yes   how fast its way turns, + to the left
+- 25  push_side      g          near  what tyres, air and turbine push, gravity not in it, along the body's left
++ 25  push_side      g          near  what tyres, air and turbine push, gravity not in it, along the body's left: the mean of the decision's small steps, as the game's page has it
+  26  push_along     g          near  the same along the body's nose
+  27  push_across    g          near  the same push to the left of its WAY
+  28  push_onward    g          near  the same push along its WAY

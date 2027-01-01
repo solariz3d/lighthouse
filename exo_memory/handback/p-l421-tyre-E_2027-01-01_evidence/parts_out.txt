@@ -1,0 +1,36 @@
+## all: 1005 seconds
+  practice's table                               middle 0.51  worst tenth 1.35  rms 1.06 m
+  wheels from the files                          middle 0.33  worst tenth 1.07  rms 0.92 m
+  - its own load on each wheel (all a quarter)   middle 0.59  worst tenth 1.87  rms 1.22 m
+  - load lowers the grip (DX, DY tables)         middle 2.96  worst tenth 11.59  rms 6.41 m
+  - slip along takes from the side               middle 0.36  worst tenth 1.14  rms 0.99 m
+  - front and rear apart along                   middle 0.32  worst tenth 1.00  rms 0.90 m
+  - less past the peak                           middle 0.32  worst tenth 1.02  rms 0.90 m
+  - best slip grows with load (FLEX)             middle 1.29  worst tenth 5.69  rms 3.15 m
+  - quick sliding holds less (SPEED_SENS)        middle 0.35  worst tenth 1.24  rms 0.95 m
+  - the turbine pushes along the nose            middle 0.52  worst tenth 1.64  rms 1.14 m
+## light (mean under 30): 189 seconds
+  practice's table                               middle 0.45  worst tenth 1.76  rms 1.69 m
+  wheels from the files                          middle 0.29  worst tenth 1.86  rms 1.64 m
+  - its own load on each wheel (all a quarter)   middle 0.47  worst tenth 1.84  rms 1.65 m
+  - load lowers the grip (DX, DY tables)         middle 0.72  worst tenth 2.66  rms 2.03 m
+  - slip along takes from the side               middle 0.64  worst tenth 2.08  rms 1.88 m
+  - front and rear apart along                   middle 0.28  worst tenth 1.81  rms 1.67 m
+  - less past the peak                           middle 0.29  worst tenth 1.81  rms 1.65 m
+  - best slip grows with load (FLEX)             middle 0.50  worst tenth 1.84  rms 1.71 m
+  - quick sliding holds less (SPEED_SENS)        middle 0.31  worst tenth 1.84  rms 1.65 m
+  - the turbine pushes along the nose            middle 0.49  worst tenth 2.05  rms 1.71 m
+## brake over half: 111 seconds
+  practice's table                               middle 0.35  worst tenth 0.94  rms 0.56 m
+  wheels from the files                          middle 0.26  worst tenth 0.82  rms 0.48 m
+  - its own load on each wheel (all a quarter)   middle 0.20  worst tenth 0.74  rms 0.44 m
+  - load lowers the grip (DX, DY tables)         middle 0.33  worst tenth 8.04  rms 3.92 m
+  - slip along takes from the side               middle 0.41  worst tenth 0.87  rms 0.56 m
+  - front and rear apart along                   middle 0.22  worst tenth 0.80  rms 0.50 m
+  - less past the peak                           middle 0.25  worst tenth 0.80  rms 0.47 m
+  - best slip grows with load (FLEX)             middle 0.31  worst tenth 5.12  rms 2.46 m
+  - quick sliding holds less (SPEED_SENS)        middle 0.24  worst tenth 0.80  rms 0.46 m
+  - the turbine pushes along the nose            middle 0.26  worst tenth 0.87  rms 0.52 m
+## nose past 20 deg: 406 seconds
+  practice's table                               middle 0.66  worst tenth 1.55  rms 1.15 m
+  wheels from the files                          middle 0.39  worst tenth 1.24  rms 0.96 m

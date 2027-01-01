@@ -1,0 +1,11 @@
+// car.cjs: the game's wheel from the car's own files and the curve CSP's page links; nothing fitted
+const fs=require('fs');const D='C:/consonance-scratch/e-l418-out/drive2/car/cars/e_d418_throw08/data/';
+const lut=f=>{const t=fs.readFileSync(D+f,'utf8').split('\n').map(l=>l.split('|').map(Number)).filter(a=>a.length===2&&!isNaN(a[0])&&!isNaN(a[1]));return x=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(x<=t[i][0])return t[i-1][1]+(t[i][1]-t[i-1][1])*(x-t[i-1][0])/(t[i][0]-t[i-1][0]);return t[t.length-1][1]}};
+const DX=lut('tire_long_curve.lut'),DY=lut('tire_lat_curve.lut');
+const R=.395,I=1.2,MASS=850+.0+22,BR=5500,SHARE=.64,P0=Math.tan(9.5*Math.PI/180),P1=Math.tan(1.12*9.5*Math.PI/180),LEVEL=.7,SPEED=2,DROP=30;
+const peak=N=>Math.max(.05,P0+(N-3000)/3000*(P1-P0));
+// share of the grip for a slip x with its best at p
+const curve=(x,p)=>{if(x<=p){const u=1-x/p;return 1-u*u*u}const f=(1-LEVEL)/((x-p)*SPEED+1)+LEVEL,m=Math.tanh(DROP*(x-p)/2);return m*f+1-m};
+// one wheel: N load, a slip angle (rad), s slip along (turning/rolling - 1), v speed over ground m/s, mu road, braking -> [along the wheel, across it] in N, across against the slip
+const wheel=(N,a,s,v,mu,braking)=>{if(!(N>0))return[0,0];const ta=Math.tan(Math.max(-1.5,Math.min(1.5,a)));const ss=s,sa=ta;const x=Math.hypot(ss,sa);if(x<1e-6)return[0,0];const k=curve(x,peak(N))/(1+.002*x*v*Math.cos(a))*mu*N;return[k*DX(N)*(braking?1.06:1)*ss/x,-k*DY(N)*sa/x]};
+module.exports={DX,DY,R,I,MASS,BR,SHARE,peak,curve,wheel};

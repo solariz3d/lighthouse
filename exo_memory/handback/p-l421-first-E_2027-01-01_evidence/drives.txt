@@ -1,0 +1,31 @@
+== car/e_d421_kmore1/runs/E-1-e_d421_kmore1
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:01:07.617Z 2027-01-01T08:02:42.334Z start hotlap reason=in_the_air freezes [33m0[39m folders same [33mtrue[39m
+== car/e_d421_hcalm5/runs/E-1-e_d421_hcalm5
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:03:07.327Z 2027-01-01T08:04:20.024Z start hotlap reason=in_the_air freezes [33m0[39m folders same [33mtrue[39m
+== runs/E-2-hcalm5-grid
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:05:03.814Z 2027-01-01T08:07:22.311Z start grid reason=in_the_air freezes [33m0[39m folders same [33mtrue[39m
+== runs/E-3-kmore1-hot2
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:07:29.192Z 2027-01-01T08:08:43.479Z start hotlap reason=in_the_air freezes [33m0[39m folders same [33mtrue[39m
+== runs/E-4-hcalm5-hot2
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+2027-01-01T08:08:48.716Z 2027-01-01T08:09:57.711Z start hotlap reason=in_the_air freezes [33m0[39m folders same [33mtrue[39m
+== on copies
+in the game: car placed: true app: true race: true moved at the green: true master: true
+Documents: 135 files before; equal 135, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 156 files before; equal 156, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+after: 422 files and folders, counted here by sum and time; different: 0 
+GREEN, 7 s
+in the game: car placed: true app: true race: true moved at the green: true master: true
+Documents: 135 files before; equal 135, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 156 files before; equal 156, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+after: 422 files and folders, counted here by sum and time; different: 0 
+GREEN, 7 s

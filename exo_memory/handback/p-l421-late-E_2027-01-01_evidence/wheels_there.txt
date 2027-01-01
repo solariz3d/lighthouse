@@ -1,0 +1,10 @@
+over 9 g, stick -1..0.1          133 along the nose: game 4.28 | table less game -0.41 | wheels less game -0.14    out: game 8.16 | table -0.52 | wheels 0.23
+over 9 g, stick 0.1..0.3         192 along the nose: game 3.94 | table less game -0.30 | wheels less game -0.21    out: game 8.02 | table -0.16 | wheels 0.40
+over 9 g, stick 0.3..0.6        1981 along the nose: game 3.57 | table less game -0.11 | wheels less game -0.34    out: game 7.24 | table -0.11 | wheels 0.33
+over 9 g, stick 0.6..1.1        1433 along the nose: game 3.80 | table less game -0.05 | wheels less game -0.34    out: game 6.94 | table -0.05 | wheels 0.42
+the swing, over 9 g               93 along the nose: game 3.80 | table less game -0.37 | wheels less game -0.27    out: game 7.54 | table -0.35 | wheels 0.47
+rows 7420-7430, all weights      189 along the nose: game 3.38 | table less game 0.02 | wheels less game -0.20    out: game 4.58 | table -0.04 | wheels 0.20
+rows 7430-7435, all weights       94 along the nose: game 3.15 | table less game -0.09 | wheels less game -0.28    out: game 4.36 | table -0.16 | wheels 0.18
+rows 7435-7440, all weights      101 along the nose: game 3.20 | table less game -0.26 | wheels less game -0.40    out: game 5.14 | table -0.32 | wheels 0.01
+rows 7440-7445, all weights       92 along the nose: game 3.77 | table less game -0.22 | wheels less game 0.14    out: game 7.54 | table -0.40 | wheels 0.45
+rows 7445-7450, all weights       42 along the nose: game 3.28 | table less game -0.47 | wheels less game -0.40    out: game 7.22 | table -0.16 | wheels 0.28

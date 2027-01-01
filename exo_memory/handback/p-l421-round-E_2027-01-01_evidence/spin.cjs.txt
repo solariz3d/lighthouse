@@ -1,0 +1,8 @@
+// spin.cjs <name>=<tsv>[@t0-t1] ... : how much faster the driven wheels turn than the road, % (gears as the mod has them; 0 set by 4th gear at 300 to 400 km/h, flat), foot flat, no brake, on the ground, by gear and by button and by nose; and at the moment of each change up
+const fs=require('fs'),G={1:2.857,2:2,3:1.667,4:1.333,5:1.053},md=(a,p=.5)=>{a=[...a].sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)*p)]:NaN};
+for(const x of process.argv.slice(2)){const i=x.indexOf('='),[f,w]=x.slice(i+1).split('@'),[a,b]=(w||'0-1e9').split('-').map(Number),L=fs.readFileSync(f,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k),o=c('p_gas')>=0;
+if(!i||i<0)throw Error(x);if(process.env.COLS)console.log(h.join(' '));
+const S=L.map(r=>({t:+r[c('t')],v:+r[c(o?'v':'kmh')]*(o?3.6:1),g:+r[c('gear')],r:+r[c('rpm')],gas:+r[c(o?'p_gas':'gas')],br:+r[c(o?'p_brake':'brake')],bt:+r[c(o?'p_burner':'over')]>0,no:Math.abs(+r[c(o?'nose':'slide')]*(o?57.3:1))})).filter(s=>s.t>=a&&s.t<=b&&G[s.g]);
+const fl=S.filter(s=>s.gas>.95&&s.br<.02),K=49.3*1.333,sp=s=>(s.r/1e3*K/G[s.g]/s.v-1)*100;console.log('\n'+x.slice(0,i));
+for(const g of[1,2,3,4,5])console.log(`  gear ${g}: `+[['nose<10 no button',s=>s.no<10&&!s.bt],['nose<10 button',s=>s.no<10&&s.bt],['nose 10-25',s=>s.no>=10&&s.no<25],['nose 25+',s=>s.no>=25]].map(([n,q])=>{const z=fl.filter(s=>s.g===g&&q(s)&&s.r>6000).map(sp);return `${n} ${z.length>7?md(z).toFixed(1):'-'} (${z.length})`}).join(' | '));
+const U=[];for(let j=1;j<S.length;j++)if(S[j].g===S[j-1].g+1)U.push({g:S[j-1].g,s:sp(S[j-1])});console.log('  as it leaves the gear: '+[1,2,3,4].map(g=>`${g}: ${md(U.filter(u=>u.g===g).map(u=>u.s)).toFixed(1)}`).join('  '))}

@@ -1,0 +1,11 @@
+# E's carry (L421, the drives after practice, 2027-01-01 02:4x)
+- **Where it stands:** Thunderhead and Centrifuge, four drives, no whole lap. `long_copy-4` (begun at the copy of him) drives like him: through both bends before the line from the hotlap spawn, over the line at 478 km/h, lost at the jump's landing. `long_none-3`: the same landing from the grid; on Centrifuge thrown by the folded jacks at 1,500. Next by the graph: `packet_l421_last_2027-01-01.md`, after Charlie's `again`. At most two openings there.
+- **The jump, Thunderhead 5,190:** all leave straight; lost if they are TURNING as the road ends (9, 11, 17 degrees a second lost, 4 held). With the jacks down the car swings; the stick is not it. He lands at 425 km/h, nose 0 to 1. Alpha has it (`packet_l421_land`).
+- **Always start from the hotlap spawn with the parked car in its pit box** (`hotlap-pits`): a driver that runs off the line meets it on the grid, 6.7 m beside the line.
+- **Build, try, drive, read on L,** in `C:/consonance-scratch/e-l421-out`, whole paths always: `carx.sh <weights> <name> <track id> <hotlap-pits|grid> <pit csv>` (3 s), `node copies.cjs <full path of car/<name>> <full path of a new try folder>` (8 s, one at a time: the stand-in is called acs.exe), `drive3.sh <name>:<track>:<layout> ...` in the background (70 to 140 s each, stops if his folders differ), which calls `after.sh`.
+- **Rulers:** `as_he.cjs <from> <to> name=tsv` (foot, button, slide, turbine; his steer is degrees, 150 at full lock, the other way round), `jump.cjs`, `lip4.cjs`, `knock.cjs` (losses in whole jacks), `across.cjs`. His lap: `C:/consonance-scratch/lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@18-121`.
+- **Compare times only from a row where all are up to speed** (1,500 on): a hotlap start comes flying.
+- Centrifuge's pit line: `d-to-l-1230/laptop-car-2026-12-30/built/c80/line/t180_pit_centrifuge.csv`.
+- A test drive needs no asking (his, 1 January 02:00): one line on the board, then open. Never beside an acs.exe of his.
+- Times stand as in D1004: Thunderhead 123.900 from the grid.
+- Never name the graph's file in a shell command.

@@ -1,0 +1,11 @@
+moments 22746 of them in the swing 1868  onward miss there 0.05
+stick                  | half 0: size 0.333 -> 0.286; swing, missing 1.03, foretold 0.46 (25) w 0.065 -0.055 -0.033 | half 1: size 0.333 -> 0.281; swing, missing 1.16, foretold 0.42 (22) w 0.061 -0.043 -0.033
+stick and load         | half 0: size 0.333 -> 0.278; swing, missing 1.03, foretold 0.75 (25) w -0.009 -0.119 0.033 0.066 0.016 | half 1: size 0.333 -> 0.269; swing, missing 1.16, foretold 0.68 (22) w -0.014 -0.087 0.027 0.071 -0.005
+stick and turning      | half 0: size 0.333 -> 0.281; swing, missing 1.03, foretold 0.57 (25) w 0.065 -0.038 -0.052 -0.019 | half 1: size 0.333 -> 0.276; swing, missing 1.16, foretold 0.56 (22) w 0.061 -0.028 -0.051 -0.018
+stick, turning, load   | half 0: size 0.333 -> 0.278; swing, missing 1.03, foretold 0.74 (25) w -0.009 -0.109 0.029 -0.008 0.066 0.009 0.006 | half 1: size 0.333 -> 0.269; swing, missing 1.16, foretold 0.70 (22) w -0.011 -0.078 0.019 -0.005 0.068 -0.007 0.000
+share of the push across, game over practice, by stick and weight (swing left out)
+3-6 g        0.990 (106)    1.011 (747)   1.054 (1933)   1.035 (1644)   1.002 (1486)    0.955 (953)    0.907 (139)
+6-9 g         1.044 (15)    1.040 (132)   1.039 (1052)   1.050 (1598)   1.024 (1332)   1.002 (1650)    0.984 (619)
+9-11 g                 -     1.066 (14)    1.051 (161)    1.036 (609)    1.025 (859)    1.037 (506)    1.025 (330)
+11-15 g                -              -    1.066 (142)    1.034 (379)   1.038 (2383)   1.054 (1037)    1.014 (417)
+stick out       -1..-0.3     -0.3..-0.1      -0.1..0.1       0.1..0.3       0.3..0.5       0.5..0.7      0.7..1.01

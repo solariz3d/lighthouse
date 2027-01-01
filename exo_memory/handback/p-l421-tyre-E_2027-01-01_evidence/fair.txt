@@ -1,0 +1,16 @@
+slip of an axle from nose, stick, turning: R2 on drives not fitted: front 0.78 rear 0.71
+## all: 498 seconds on drives not fitted
+  practice's table                             middle 0.51 worst tenth 1.35
+  wheels, the game's own slips                 middle 0.37 worst tenth 1.27
+  wheels, slips across practice can know       middle 0.82 worst tenth 2.21
+  the same, loads left and right from the push middle 0.80 worst tenth 2.08
+## nose past 20: 209 seconds on drives not fitted
+  practice's table                             middle 0.66 worst tenth 1.61
+  wheels, the game's own slips                 middle 0.45 worst tenth 1.56
+  wheels, slips across practice can know       middle 0.87 worst tenth 2.27
+  the same, loads left and right from the push middle 0.86 worst tenth 2.27
+## light, under 30: 90 seconds on drives not fitted
+  practice's table                             middle 0.47 worst tenth 2.06
+  wheels, the game's own slips                 middle 0.33 worst tenth 2.08
+  wheels, slips across practice can know       middle 0.78 worst tenth 2.07
+  the same, loads left and right from the push middle 0.66 worst tenth 1.94

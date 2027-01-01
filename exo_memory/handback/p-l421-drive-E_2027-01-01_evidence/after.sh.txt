@@ -1,0 +1,10 @@
+#!/bin/bash
+# after.sh <name> <run folder> [track] [layout]: everything read off one drive, side by side: how it ended, his folders, the lap by the record, first look, the decisions as a table, six frames of the film
+N=$1; R=$2; TR=${3:-thunderhead_raceway}; LA=${4-no_dogbowls}; O=C:/consonance-scratch/e-l421-out; S=C:/consonance-scratch/e-l420; mkdir -p $O/read
+K=$(node -e "console.log(require('$S/harness/tools/roots286.js').roots().ac+'/content/tracks/$TR')")
+node $S/driver/brain/seat/seat_look.js $R 5 > $O/read/$N.look 2>&1 &
+node $S/driver/brain/seat/seat_read.js $R $O/read/$N.tsv > $O/read/$N.said 2>&1 &
+node $S/harness/tools/hotlap.js time $R/rec --track "$K" ${LA:+--layout $LA} > $O/read/$N.line 2>&1 &
+( D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $R/film.mp4); for i in 1 2 3 4 5 6; do t=$(awk "BEGIN{print $D*($i-0.5)/6}"); ffmpeg -v error -y -ss $t -i $R/film.mp4 -frames:v 1 -vf scale=640:-2 $O/read/${N}_$i.jpg; done; ffmpeg -v error -y -i $O/read/${N}_%d.jpg -vf tile=3x2 -frames:v 1 $O/read/$N.sheet.jpg; echo "film $D s" > $O/read/$N.film ) &
+wait
+node -e "const d=require('$R/done.json');delete d.cars_places;console.log(JSON.stringify(d).slice(0,1800))"; grep -hE 'SAME|DIFF|differ' $R/run.out | cut -c1-200; cat $O/read/$N.line $O/read/$N.film; head -12 $O/read/$N.look | cut -c1-330; tail -27 $O/read/$N.look; cat $O/read/$N.said | tail -3 | cut -c1-300

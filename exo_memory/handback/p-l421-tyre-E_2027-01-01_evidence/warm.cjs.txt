@@ -1,0 +1,3 @@
+const{X}=require('./force.cjs');const md=v=>{v=v.slice().sort((a,b)=>a-b);return v.length?v[v.length>>1]:NaN};const t0={};for(const o of X)t0[o.n]=Math.min(t0[o.n]??1e9,o.t);const ok=o=>Math.abs(o.nose)>.14&&o.load>30&&Math.abs(o.L)>20&&o.brake<.05;
+console.log('grip held, game over the files wheels (and over the table), by seconds from the first frame:');for(const[a,b]of[[0,3],[3,6],[6,9],[9,12],[12,16],[16,22],[22,30],[30,45],[45,70],[70,200]]){const v=X.filter(o=>ok(o)&&o.t>=a&&o.t<b);if(v.length>50)console.log(`  ${a}-${b} s`.padEnd(12),md(v.map(o=>o.across/o.L)).toFixed(3),md(v.map(o=>o.across/o.file_g)).toFixed(3),v.length)}
+console.log('first frame at, s:',Object.entries(t0).map(([n,t])=>t.toFixed(1)).join(' '));

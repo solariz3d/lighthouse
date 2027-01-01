@@ -1,0 +1,20 @@
+he [33m244[39m
+   least 0-200      12 top 49 out  76 stays 0.60 back  56
+   least 200-240    41 top 46 out  61 stays 0.55 back  44
+   least 240-280    26 top 43 out  82 stays 0.37 back  51
+   least 280-320   107 top 38 out  73 stays 0.40 back  45
+   least 320-500    57 top 35 out  83 stays 0.40 back  21
+game [33m125[39m
+   least 0-200      19 top 32 out  46 stays 0.65 back  28
+   least 200-240    39 top 39 out  56 stays 0.55 back  36
+   least 240-280    28 top 39 out  59 stays 0.52 back  41
+   least 280-320    26 top 40 out  73 stays 0.35 back  64
+   least 320-500    13 top 42 out  39 stays 0.36 back  25
+practice [33m579[39m
+   least 0-200     106 top 29 out  40 stays 0.64 back  31
+   least 200-240   178 top 36 out  48 stays 0.61 back  28
+   least 240-280   129 top 38 out  53 stays 0.49 back  29
+   least 280-320    93 top 38 out  65 stays 0.44 back  91
+   least 320-500    73 top 40 out  48 stays 0.36 back  21
+same bend and speed, game against he: 60 flicks | top 39 / 40, out 82 / 68, stays 0.41 / 0.40, back 53 / 40, least 282 / 268
+same bend and speed, practice against he: 259 flicks | top 37 / 39, out 82 / 52, stays 0.41 / 0.47, back 35 / 31, least 286 / 277

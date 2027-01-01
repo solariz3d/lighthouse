@@ -1,0 +1,5 @@
+// read.cjs: Alpha's table of a drive joined to the raw record by time
+const fs=require('fs');const A='C:/consonance-scratch/a-l421-out/fast/';
+const P=p=>{const L=fs.readFileSync(p,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift();return[L,c=>h.indexOf(c)]};
+exports.drives=()=>fs.readFileSync(A+'drives.txt','utf8').trim().split('\n').map(l=>l.split(' '));
+exports.read=(n,f)=>{const[D,c]=P(f);const M=new Map(D.map(r=>[(+r[c('t')]).toFixed(3),r]));const[Q,q]=P(A+`rd/${n}.tsv`);const o=[];for(const r of Q){const g=M.get((+r[q('t')]).toFixed(3));if(!g)continue;const x={};for(const k of['t','row','v','nose','yaw','turn','way','load','across','onward','file_g','along_g','stick','gas','brake','burner','turbine','flight','slope'])x[k]=+r[q(k)];x.N=[0,1,2,3].map(i=>+g[c('load'+i)]);x.a=[0,1,2,3].map(i=>+g[c('slip'+i)]);x.rf=+g[c('rod_front')];x.rr=+g[c('rod_rear')];x.gear=+g[c('gear')];x.rpm=+g[c('rpm')];x.rear=+g[c('along')];o.push(x)}return o};

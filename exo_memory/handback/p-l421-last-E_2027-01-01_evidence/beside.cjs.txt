@@ -1,0 +1,8 @@
+// beside.cjs <from> <to> <step> <name>=<tsv>[@t0-t1] ... : drives side by side by place on Thunderhead's line: km/h, nose (+ one way for all), metres across, foot (br = brake, O = button), stick
+const LOCK=150,fs=require('fs'),[,,A,B,ST,...F]=process.argv,P=fs.readFileSync('Z:/consonance/b-d1002/roads/line/t180_profile_thunderhead_raceway__no_dogbowls.csv','utf8').split(/\r?\n/).filter(l=>/^\d/.test(l)).map(l=>l.split(',').slice(1,4).map(Number)),n=P.length
+const D=F.map(x=>{const i=x.indexOf('='),[f,w]=x.slice(i+1).split('@'),[t0,t1]=(w||'0-1e9').split('-').map(Number),T=fs.readFileSync(f,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=T.shift(),c=k=>h.indexOf(k),o=c('p_gas')>=0,S=new Map;let p0=null
+ for(const l of T){const t=+l[c('t')];if(t<t0||t>t1)continue;const p=['x','y','z'].map(k=>+l[c(k)]);let b=1e9,k0=0;const lo=p0===null?0:p0-8,hi=p0===null?n:p0+60;for(let k=lo;k<hi;k++){const q=P[((k%n)+n)%n],d=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);if(d<b){b=d;k0=k}}if(p0===null&&b>25)continue;p0=k0
+  const r=((k0%n)+n)%n,a=P[(r+n-3)%n],e=P[(r+3)%n],q=P[r],m=Math.hypot(e[0]-a[0],e[2]-a[2]),d=((p[2]-q[2])*(e[0]-a[0])-(p[0]-q[0])*(e[2]-a[2]))/m
+  if(r>=+A&&r<=+B){const k=Math.floor((r-A)/ST)*ST+ +A;if(!S.has(k))S.set(k,{t,v:+l[c(o?'v':'kmh')]*(o?3.6:1),nose:+l[c(o?'nose':'slide')]*(o?57.3:1),d:-d,g:+l[c(o?'p_gas':'gas')],b:+l[c(o?'p_brake':'brake')],o:+l[c(o?'p_burner':'over')]>0,s:o?+l[c('p_stick')]:-l[c('steer')]/LOCK})}}
+ return{name:x.slice(0,i),S}})
+console.log('row\t'+D.map(d=>d.name).join('\t'));for(let k=+A;k<=+B;k+=+ST)console.log(k+'\t'+D.map(({S})=>{const s=S.get(k);return s?`${s.v.toFixed(0)} ${s.nose.toFixed(0)} ${s.d.toFixed(1)} ${s.b>.05?'br'+s.b.toFixed(1):s.g.toFixed(1)}${s.o?'O':''} ${s.s.toFixed(2)}`:'-'}).join('\t'))

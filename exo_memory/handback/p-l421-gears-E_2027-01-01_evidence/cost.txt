@@ -1,0 +1,16 @@
+rows 300 7300
+he: 73.5 s, brake 8.6; engine seconds lost by low revs 3.5, by the foot 4.9, out of gear without brake 0.0
+big2: 85.5 s, brake 14.9; engine seconds lost by low revs 5.9, by the foot 9.7, out of gear without brake 4.8
+big2g: 85.4 s, brake 14.5; engine seconds lost by low revs 5.7, by the foot 10.1, out of gear without brake 4.8
+own3: 84.8 s, brake 13.4; engine seconds lost by low revs 4.8, by the foot 10.5, out of gear without brake 4.3
+big2r: 85.2 s, brake 14.2; engine seconds lost by low revs 4.3, by the foot 10.2, out of gear without brake 4.7
+rows 1500 5190
+he: 39.8 s, brake 5.8; engine seconds lost by low revs 1.6, by the foot 1.8, out of gear without brake 0.0
+big2: 44.9 s, brake 8.0; engine seconds lost by low revs 2.9, by the foot 4.2, out of gear without brake 2.8
+big2g: 44.7 s, brake 7.6; engine seconds lost by low revs 2.7, by the foot 4.4, out of gear without brake 2.8
+own3: 44.7 s, brake 7.5; engine seconds lost by low revs 2.6, by the foot 4.5, out of gear without brake 2.8
+big2r: 44.5 s, brake 7.4; engine seconds lost by low revs 1.9, by the foot 4.8, out of gear without brake 2.7
+good2: 85.4 s, brake 14.1; engine seconds lost by low revs 4.5, by the foot 10.2, out of gear without brake 4.4
+held2: 89.8 s, brake 13.1; engine seconds lost by low revs 6.4, by the foot 11.9, out of gear without brake 4.8
+redline2: 88.2 s, brake 14.7; engine seconds lost by low revs 4.0, by the foot 10.1, out of gear without brake 4.0
+again: 86.6 s, brake 12.0; engine seconds lost by low revs 6.0, by the foot 11.6, out of gear without brake 4.9

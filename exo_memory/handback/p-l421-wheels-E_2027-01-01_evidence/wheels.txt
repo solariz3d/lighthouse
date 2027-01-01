@@ -1,0 +1,113 @@
+big2r   nose 0-5    cells 15  ours minus his, %: lead 0.19 (-0.1..1.2) slip front 0.24 rear 0.24
+big2r   nose 5-10   cells 14  ours minus his, %: lead -0.04 (-2.0..1.0) slip front 0.06 rear -0.24
+big2r   nose 10-20  cells 13  ours minus his, %: lead 0.05 (-0.2..0.7) slip front 0.62 rear 0.05
+big2r   nose 20-30  cells 9   ours minus his, %: lead 0.19 (-0.5..0.7) slip front 0.61 rear 0.52
+big2r   nose 30-45  cells 8   ours minus his, %: lead 0.45 (-2.9..3.9) slip front 2.71 rear 1.65
+oca13h  nose 0-5    cells 15  ours minus his, %: lead 0.19 (-0.2..1.3) slip front 0.23 rear 0.21
+oca13h  nose 5-10   cells 14  ours minus his, %: lead -0.08 (-1.7..0.8) slip front 0.05 rear -0.24
+oca13h  nose 10-20  cells 13  ours minus his, %: lead 0.04 (-0.2..0.3) slip front 0.66 rear -0.08
+oca13h  nose 20-30  cells 9   ours minus his, %: lead 0.35 (-0.1..0.8) slip front 1.39 rear 0.43
+oca13h  nose 30-45  cells 8   ours minus his, %: lead -0.26 (-3.9..4.5) slip front 1.45 rear 1.84
+up      nose 0-5    cells 15  ours minus his, %: lead 0.11 (-0.8..1.1) slip front 0.14 rear 0.11
+up      nose 5-10   cells 14  ours minus his, %: lead -0.15 (-3.0..0.4) slip front -0.14 rear -0.34
+up      nose 10-20  cells 12  ours minus his, %: lead -0.16 (-1.5..0.2) slip front 0.45 rear -0.20
+up      nose 20-30  cells 7   ours minus his, %: lead -0.09 (-2.1..1.1) slip front 1.10 rear 0.22
+up      nose 30-45  cells 6   ours minus his, %: lead 0.86 (-1.3..3.3) slip front -0.78 rear 0.38
+box     nose 0-5    cells 15  ours minus his, %: lead 0.12 (-0.1..0.7) slip front 0.15 rear 0.14
+box     nose 5-10   cells 14  ours minus his, %: lead -0.02 (-0.9..1.0) slip front 0.11 rear -0.14
+box     nose 10-20  cells 13  ours minus his, %: lead -0.00 (-0.3..0.6) slip front 0.62 rear -0.12
+box     nose 20-30  cells 9   ours minus his, %: lead 0.27 (-0.5..1.0) slip front 1.05 rear 0.38
+box     nose 30-45  cells 9   ours minus his, %: lead 3.47 (-0.7..30.0) slip front 1.32 rear 0.73
+
+gear 1 nose nose 0-10
+   he          53 n | rpm/wheel 6.271 | lead % 2.0 (1.9..2.4) | slip F 3.88 R 3.69 | km/h 166
+   big2r      603 n | rpm/wheel 6.688 | lead % 2.3 (0.4..3.3) | slip F 4.25 R 4.10 | km/h 174
+   box        755 n | rpm/wheel 6.271 | lead % 2.0 (1.0..2.4) | slip F 3.95 R 3.70 | km/h 182
+gear 1 nose 10-25
+   he          14 n | rpm/wheel 6.240 | lead % -0.3 (-2.1..0.5) | slip F 0.56 R 0.43 | km/h 216
+   big2r      566 n | rpm/wheel 6.689 | lead % 3.0 (1.7..4.1) | slip F 5.75 R 4.05 | km/h 177
+   box        569 n | rpm/wheel 6.272 | lead % 2.7 (1.1..3.7) | slip F 5.35 R 3.80 | km/h 164
+gear 1 nose 25+
+   he          71 n | rpm/wheel 6.256 | lead % 1.7 (0.6..4.0) | slip F 6.74 R 3.82 | km/h 201
+   big2r       34 n | rpm/wheel 6.655 | lead % 3.6 (2.2..7.8) | slip F 7.95 R 4.60 | km/h 186
+   box         79 n | rpm/wheel 6.232 | lead % 4.0 (1.6..11.8) | slip F 7.40 R 2.35 | km/h 194
+gear 2 nose nose 0-10
+   he         275 n | rpm/wheel 4.553 | lead % -1.2 (-1.6..-0.7) | slip F 1.42 R 1.41 | km/h 276
+   big2r     2549 n | rpm/wheel 4.674 | lead % -0.8 (-1.3..-0.0) | slip F 1.75 R 1.70 | km/h 258
+   box       2220 n | rpm/wheel 4.553 | lead % -0.8 (-1.3..-0.2) | slip F 1.70 R 1.65 | km/h 263
+gear 2 nose 10-25
+   he         228 n | rpm/wheel 4.552 | lead % -0.6 (-1.1..0.0) | slip F 2.05 R 1.48 | km/h 265
+   big2r     2168 n | rpm/wheel 4.671 | lead % -0.1 (-0.7..0.7) | slip F 3.50 R 1.70 | km/h 254
+   box       1849 n | rpm/wheel 4.549 | lead % -0.3 (-1.0..0.4) | slip F 3.45 R 1.45 | km/h 260
+gear 2 nose 25+
+   he         438 n | rpm/wheel 4.548 | lead % 0.7 (-0.8..2.2) | slip F 5.83 R 4.00 | km/h 243
+   big2r      754 n | rpm/wheel 4.666 | lead % 1.4 (-0.5..3.7) | slip F 7.45 R 3.65 | km/h 242
+   box        743 n | rpm/wheel 4.547 | lead % 1.6 (-0.4..5.1) | slip F 7.20 R 2.95 | km/h 235
+gear 3 nose nose 0-10
+   he         532 n | rpm/wheel 3.849 | lead % -2.2 (-2.5..-1.7) | slip F 1.11 R 1.06 | km/h 340
+   big2r     2697 n | rpm/wheel 3.894 | lead % -1.9 (-2.3..-1.5) | slip F 1.25 R 1.15 | km/h 326
+   box       1670 n | rpm/wheel 3.850 | lead % -2.1 (-2.4..-1.8) | slip F 1.10 R 1.00 | km/h 336
+gear 3 nose 10-25
+   he         507 n | rpm/wheel 3.849 | lead % -1.6 (-2.1..-1.0) | slip F 1.68 R 0.94 | km/h 319
+   big2r     1404 n | rpm/wheel 3.893 | lead % -1.7 (-2.1..-0.7) | slip F 1.95 R 1.55 | km/h 321
+   box        975 n | rpm/wheel 3.849 | lead % -1.9 (-2.3..-1.5) | slip F 1.70 R 1.15 | km/h 325
+gear 3 nose 25+
+   he         545 n | rpm/wheel 3.845 | lead % -1.9 (-2.3..-1.2) | slip F 3.26 R 0.86 | km/h 315
+   big2r      451 n | rpm/wheel 3.889 | lead % -1.6 (-2.4..-0.3) | slip F 4.55 R 1.70 | km/h 312
+   box        328 n | rpm/wheel 3.844 | lead % -1.4 (-2.1..-0.6) | slip F 4.95 R 1.75 | km/h 303
+gear 4 nose nose 0-10
+   he         730 n | rpm/wheel 3.128 | lead % -3.0 (-3.4..-2.5) | slip F 0.71 R 0.69 | km/h 413
+   big2r     2622 n | rpm/wheel 3.112 | lead % -2.9 (-3.3..-2.6) | slip F 0.90 R 0.80 | km/h 399
+   box       1874 n | rpm/wheel 3.127 | lead % -2.8 (-3.3..-2.6) | slip F 0.85 R 0.75 | km/h 399
+gear 4 nose 10-25
+   he         512 n | rpm/wheel 3.127 | lead % -3.0 (-3.3..-2.7) | slip F 1.23 R 0.59 | km/h 403
+   big2r      945 n | rpm/wheel 3.112 | lead % -3.1 (-3.5..-2.5) | slip F 1.20 R 0.35 | km/h 399
+   box        863 n | rpm/wheel 3.127 | lead % -3.1 (-3.6..-2.5) | slip F 1.20 R 0.25 | km/h 403
+gear 4 nose 25+
+   he         212 n | rpm/wheel 3.124 | lead % -3.0 (-3.7..-2.2) | slip F 2.20 R 0.57 | km/h 370
+   big2r       96 n | rpm/wheel 3.108 | lead % -3.0 (-3.4..-1.8) | slip F 4.40 R 0.90 | km/h 364
+   box        101 n | rpm/wheel 3.123 | lead % -2.7 (-3.3..-1.9) | slip F 4.90 R 0.95 | km/h 364
+gear 5 nose nose 0-10
+   he         124 n | rpm/wheel 2.502 | lead % -3.9 (-4.1..-3.8) | slip F 0.65 R 0.65 | km/h 481
+   big2r      343 n | rpm/wheel 2.458 | lead % -3.7 (-3.8..-3.7) | slip F 0.70 R 0.70 | km/h 464
+   box        191 n | rpm/wheel 2.501 | lead % -3.7 (-3.8..-3.6) | slip F 0.70 R 0.70 | km/h 463
+gear 5 nose 10-25
+   he         326 n | rpm/wheel 2.501 | lead % -4.0 (-4.3..-3.8) | slip F 0.78 R -0.02 | km/h 475
+gear 5 nose 25+
+--- by speed, nose under 10
+120-160 km/h
+   he          21 n | rpm/wheel 6.273 | lead % 2.0 (1.9..2.4) | slip F 3.48 R 3.42 | km/h 140
+   big2r      143 n | rpm/wheel 6.693 | lead % 3.1 (2.6..3.6) | slip F 4.70 R 4.60 | km/h 140
+   box        153 n | rpm/wheel 6.275 | lead % 2.7 (2.3..2.9) | slip F 4.35 R 4.10 | km/h 141
+160-200 km/h
+   he          23 n | rpm/wheel 6.271 | lead % 2.0 (1.8..2.2) | slip F 4.03 R 3.74 | km/h 180
+   big2r      302 n | rpm/wheel 6.684 | lead % 2.1 (1.4..2.4) | slip F 4.15 R 3.90 | km/h 180
+   box        402 n | rpm/wheel 6.270 | lead % 1.9 (1.3..2.3) | slip F 3.85 R 3.65 | km/h 181
+200-240 km/h
+   he          32 n | rpm/wheel 4.558 | lead % 0.3 (-0.4..1.1) | slip F 2.40 R 2.35 | km/h 230
+   big2r      815 n | rpm/wheel 4.678 | lead % -0.1 (-0.8..0.9) | slip F 2.05 R 2.10 | km/h 223
+   box        610 n | rpm/wheel 4.558 | lead % 0.1 (-0.4..1.5) | slip F 2.50 R 2.40 | km/h 227
+240-280 km/h
+   he         138 n | rpm/wheel 4.554 | lead % -1.0 (-1.2..-0.6) | slip F 1.55 R 1.56 | km/h 263
+   big2r     1243 n | rpm/wheel 4.674 | lead % -0.8 (-1.1..-0.3) | slip F 1.75 R 1.65 | km/h 260
+   box       1104 n | rpm/wheel 4.553 | lead % -0.8 (-1.0..-0.3) | slip F 1.75 R 1.70 | km/h 258
+280-320 km/h
+   he         224 n | rpm/wheel 4.539 | lead % -1.6 (-1.8..-1.3) | slip F 1.29 R 1.25 | km/h 300
+   big2r     1728 n | rpm/wheel 3.902 | lead % -1.5 (-1.8..-1.2) | slip F 1.45 R 1.35 | km/h 300
+   box       1037 n | rpm/wheel 4.551 | lead % -1.4 (-1.8..-1.1) | slip F 1.40 R 1.20 | km/h 298
+320-360 km/h
+   he         380 n | rpm/wheel 3.849 | lead % -2.2 (-2.5..-1.8) | slip F 1.06 R 1.01 | km/h 344
+   big2r     1579 n | rpm/wheel 3.894 | lead % -2.1 (-2.3..-1.8) | slip F 1.15 R 1.10 | km/h 338
+   box       1225 n | rpm/wheel 3.850 | lead % -2.2 (-2.4..-1.9) | slip F 1.10 R 1.00 | km/h 339
+360-400 km/h
+   he         283 n | rpm/wheel 3.130 | lead % -2.8 (-3.1..-2.5) | slip F 0.78 R 0.74 | km/h 378
+   big2r     1336 n | rpm/wheel 3.113 | lead % -2.7 (-2.9..-2.5) | slip F 0.95 R 0.85 | km/h 380
+   box       1046 n | rpm/wheel 3.128 | lead % -2.7 (-2.9..-2.5) | slip F 0.95 R 0.85 | km/h 381
+400-440 km/h
+   he         405 n | rpm/wheel 3.127 | lead % -3.1 (-3.4..-2.6) | slip F 0.69 R 0.69 | km/h 419
+   big2r      995 n | rpm/wheel 3.112 | lead % -3.1 (-3.3..-2.8) | slip F 0.85 R 0.80 | km/h 418
+   box        765 n | rpm/wheel 3.127 | lead % -3.0 (-3.3..-2.7) | slip F 0.75 R 0.65 | km/h 418
+440-480 km/h
+   he         142 n | rpm/wheel 3.125 | lead % -3.7 (-3.8..-3.5) | slip F 0.66 R 0.66 | km/h 451
+   big2r      621 n | rpm/wheel 3.052 | lead % -3.6 (-3.8..-3.5) | slip F 0.70 R 0.70 | km/h 455
+   box        349 n | rpm/wheel 3.075 | lead % -3.6 (-3.8..-3.5) | slip F 0.75 R 0.70 | km/h 453
