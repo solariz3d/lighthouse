@@ -1,0 +1,11 @@
+#!/bin/bash
+# rowl.sh <log> <what:road number> ... : drives cars e_d903_<what> one after another, each read, a short report of each into <log>; stops when a drive did not start or his folders differ
+cd Z:/consonance/e-d1003; L=$1; shift; : > $L
+for x in "$@"; do w=${x%:*}; r=${x#*:}; N=e_d903_$w; ROAD=$r bash drive.sh $N > run_$w.txt 2>&1
+ J=Z:/consonance/b-d1002/car/$N/runs/C-1-$N/done.json
+ lap=$( [ -f $J ] && tr -d '\n ' < $J | grep -oE 'lap=[0-9]+;ms=[0-9]+' | tr '\n' ' '); col=$( [ -f $J ] && tr -d '\n ' < $J | grep -oE '"collisions":[0-9]+' | tail -1)
+ end=$(tail -1 drives/$N.tsv | awk -F'\t' '{printf "last: %.1f s row %.0f, %.0f km/h, nose %.0f", $2,$3,$8*3.6,$9*57.3}')
+ lost=$(grep -E "^$N.*Lost" run_$w.txt | tr '\t' ' ' | tail -1 | cut -c1-90); same=$(grep -oE 'freezes [0-9]+; his folders [a-zA-Z ]+' run_$w.txt | head -1)
+ echo "$(date +%T) $w: ${lap:-NO LAP} | $end | $col | ${same:-FOLDERS NOT TOLD} | $lost" >> $L
+ grep -q 'his folders the same' run_$w.txt && ! grep -qiE 'NOT STARTED|REFUSED|NO RUN FOLDER' run_$w.txt || { echo "$(date +%T) STOPPED at $w" >> $L; exit 1; }
+done; echo "$(date +%T) ROW OVER" >> $L

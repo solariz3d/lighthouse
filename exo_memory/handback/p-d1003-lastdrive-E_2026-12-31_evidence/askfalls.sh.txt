@@ -1,0 +1,7 @@
+#!/bin/bash
+# askfalls.sh <what:version:road index:row,row,..> ... : each fall put down in both practice cars (b30 and t9), the version at the wheel with the drive's own memory, 64 cars a row; four at a time, low priority, nothing while the game is open
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }; tasklist | grep -qi '^acs.exe' && { echo "the game is open"; exit 1; }
+D=Z:/consonance/c-d1003; E=Z:/consonance/e-d1003; P=C:/consonance-scratch/c-l420/driver/brain/page/page.txt; mkdir -p $E/ask/falls
+for x in "$@"; do IFS=: read -r w v r rows <<<"$x"; for k in b30 t9; do nice -n 19 $D/exe4/lost.exe $D/air/$k.txt $P $D/versions/$v $r $E/drives/e_d903_$w.tsv 3 ${rows//,/ } > $E/ask/falls/${w}_$k.txt 2>&1 &
+ while [ $(jobs -rp | wc -l) -ge 4 ]; do wait -n; done; done; done; wait
+for x in "$@"; do w=${x%%:*}; for k in b30 t9; do echo "== $w in $k"; grep -E '^row|rror|panic' $E/ask/falls/${w}_$k.txt | cut -c1-170; done; done

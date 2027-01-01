@@ -1,0 +1,24 @@
+== pchth_b30
+row 4560 340 km/h | game: widest nose 67 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+row 4640 352 km/h | game: widest nose 106 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+row 4680 320 km/h | game: widest nose 126 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 4700 292 km/h | game: widest nose 138 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 4720 265 km/h | game: widest nose 138 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+== pchth_t9
+row 4560 340 km/h | game: widest nose 67 | practice lost 0/64, widest nose: middle 27, 1 in 10 over 29
+row 4640 352 km/h | game: widest nose 106 | practice lost 0/64, widest nose: middle 26, 1 in 10 over 28
+row 4680 320 km/h | game: widest nose 126 | practice lost 0/64, widest nose: middle 28, 1 in 10 over 29
+row 4700 292 km/h | game: widest nose 138 | practice lost 0/64, widest nose: middle 29, 1 in 10 over 31
+row 4720 265 km/h | game: widest nose 138 | practice lost 0/64, widest nose: middle 30, 1 in 10 over 32
+== ufarcenb_b30
+row 1300 440 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+row 1400 440 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 17
+row 1440 439 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 16
+row 1480 434 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 18
+row 1520 457 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 15
+== ufarcenb_t9
+row 1300 440 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 28
+row 1400 440 km/h | game: widest nose 9 | practice lost 2/64, widest nose: middle 17, 1 in 10 over 26
+row 1440 439 km/h | game: widest nose 9 | practice lost 2/64, widest nose: middle 18, 1 in 10 over 28
+row 1480 434 km/h | game: widest nose 9 | practice lost 4/64, widest nose: middle 16, 1 in 10 over 32
+row 1520 457 km/h | game: widest nose 9 | practice lost 0/64, widest nose: middle 15, 1 in 10 over 24

@@ -1,0 +1,4 @@
+// rows.js <drive.tsv> <row> ... : the drive as it passes each row: time, speed, nose in degrees (+ left), stick, foot; every time it passes (turns of the road or laps)
+const fs=require('fs'),[f,...rows]=process.argv.slice(2);const L=fs.readFileSync(f,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t'));const h=L.shift(),i=n=>{const k=h.indexOf(n);if(k<0)throw Error('no column '+n);return k};
+const [T,R,V,N,S,F,D]=['t','row','v','nose','stick','foot','d'].map(i);
+for(const r of rows.map(Number))for(let k=1;k<L.length;k++){const a=+L[k-1][R],b=+L[k][R];if(a<r&&b>=r&&b-a<50){const c=L[k];console.log(`row ${r}: ${(+c[T]).toFixed(1)} s, ${(c[V]*3.6).toFixed(0)} km/h, nose ${(c[N]*180/Math.PI).toFixed(0)}, stick ${(+c[S]).toFixed(2)}, foot ${(+c[F]).toFixed(2)}, across ${(+c[D]).toFixed(1)}`)}}

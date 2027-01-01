@@ -1,0 +1,4 @@
+// par.js <a.tsv> <b.tsv> <s from> <s to> <every>: two drives side by side by the clock
+const fs=require('fs'),[a,b,f,t,e]=process.argv.slice(2);const rd=p=>{const L=fs.readFileSync(p,'utf8').split(/\r?\n/,9000).map(l=>l.split('\t')),h=L.shift();return L.filter(l=>l.length>20).map(l=>Object.fromEntries(['t','row','d','h','v','nose','stick','foot','override','gear'].map(k=>[k,+l[h.indexOf(k)]])))};
+const A=rd(a),B=rd(b),at=(L,s)=>L.find(x=>x.t>=s);const w=x=>x?`${x.row.toFixed(0).padStart(6)} ${(x.v*3.6).toFixed(1).padStart(6)} d${x.d.toFixed(2).padStart(7)} h${x.h.toFixed(2).padStart(6)} nose${(x.nose*57.3).toFixed(1).padStart(6)} st${x.stick.toFixed(2).padStart(6)} ft${x.foot.toFixed(2).padStart(6)} g${x.gear}`:'-';
+for(let s=+f;s<=+t;s+=+e)console.log(s.toFixed(1).padStart(5),w(at(A,s)),'|',w(at(B,s)))

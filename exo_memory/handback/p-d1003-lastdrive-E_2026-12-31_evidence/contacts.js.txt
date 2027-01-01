@@ -1,0 +1,12 @@
+// contacts.js <car name> [gap s]: the frames of a drive in which the game says the car touches something, joined into touches, each with its row, speed, height and nose
+const fs=require('fs'),[n,g]=process.argv.slice(2),gap=+(g||.4),R=`Z:/consonance/b-d1002/car/${n}/runs/C-1-${n}/rec/`;
+const q=fs.readFileSync(`Z:/consonance/e-d1003/drives/${n}.tsv`,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t'));const H=q.shift(),c=k=>H.indexOf(k);
+let lap0,cols,hits=[],frames=0,E={};
+for(const f of fs.readdirSync(R).filter(f=>/^rec_\d+\.tsv$/.test(f)).sort())for(const l of fs.readFileSync(R+f,'utf8').split(/\r?\n/)){const a=l.split('\t');
+ if(a[0]=='H'&&a[1]=='cols_S')cols=a[2].split(',');
+ if(a[0]=='E'&&a[2]=='1'){E[a[3]]=(E[a[3]]||0)+1;if(a[3]=='lap'){const m=/ms=(\d+)/.exec(l);if(m&&lap0===undefined)lap0=+a[1]-m[1]/1000}}
+ if(a[0]=='A'&&a[2]=='1'){frames++;const v=+a[1+cols.indexOf('coll')];if(v>0)hits.push([+a[1],v,+a[1+cols.indexOf('kmh')]])}}
+const T=[];for(const h of hits){const l=T[T.length-1];if(l&&h[0]-l.b<gap){l.b=h[0];l.n++;l.v=Math.max(l.v,h[1]);l.k2=h[2]}else T.push({a:h[0],b:h[0],n:1,v:h[1],k:h[2],k2:h[2]})}
+// the drive's clock begins where the lap does: the time of the lap event less the lap's own time; without a whole lap OFF=<s> must be given
+const z=process.env.OFF?+process.env.OFF:lap0;if(z===undefined)throw Error('no whole lap: give OFF=');let j=0;console.log(`${n}: ${frames} frames, ${hits.length} with a touch, ${T.length} touches; events ${JSON.stringify(E)}`);
+for(const t of T){const s=t.a-z;while(j<q.length-1&&+q[j][c('t')]<s)j++;const r=q[j];t.row=+r[c('row')];console.log(`${t.a.toFixed(1)} s for ${(t.b-t.a).toFixed(2)} s, ${t.n} frames, most ${t.v.toFixed(3)}, ${t.k.toFixed(0)} > ${t.k2.toFixed(0)} km/h | drive: row ${t.row.toFixed(0)}, ${(r[c('v')]*3.6).toFixed(0)} km/h, height ${(+r[c('h')]).toFixed(2)}, across ${(+r[c('d')]).toFixed(1)}, nose ${(r[c('nose')]*57.3).toFixed(0)}`)}

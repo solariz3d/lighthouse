@@ -1,0 +1,84 @@
+# the spin rows of Thunderhead
+== ufar
+row 3084: 40.7 s, 348 km/h, nose -6, stick -0.17, foot 0.59, across 4.2
+row 3104: 40.9 s, 351 km/h, nose -15, stick -0.20, foot 0.26, across 3.4
+row 3124: 41.1 s, 347 km/h, nose -25, stick 0.05, foot -0.35, across 2.0
+row 3144: 41.3 s, 332 km/h, nose -30, stick 0.24, foot 0.34, across 1.4
+== ufarb
+row 3084: 40.7 s, 348 km/h, nose -5, stick -0.17, foot 0.60, across 4.2
+row 3104: 40.9 s, 351 km/h, nose -15, stick -0.20, foot 0.24, across 3.4
+row 3124: 41.1 s, 347 km/h, nose -25, stick 0.04, foot -0.29, across 2.0
+row 3144: 41.3 s, 332 km/h, nose -30, stick 0.24, foot 0.35, across 1.4
+== pchth
+row 3084: 39.8 s, 348 km/h, nose -5, stick -0.16, foot 0.50, across 4.1
+row 3104: 40.0 s, 350 km/h, nose -14, stick -0.19, foot 0.41, across 3.0
+row 3124: 40.2 s, 349 km/h, nose -24, stick 0.10, foot -0.25, across 1.3
+row 3144: 40.4 s, 337 km/h, nose -25, stick 0.17, foot 0.31, across 0.5
+# Thunderhead 4,732: P_cheaper-3 lost, U_far-1 held
+== pchth
+row 4640: 59.3 s, 352 km/h, nose -2, stick -0.03, foot -0.10, across -2.3
+row 4680: 59.7 s, 320 km/h, nose -4, stick -0.06, foot -0.92, across 1.2
+row 4700: 59.9 s, 292 km/h, nose -7, stick -0.09, foot -0.90, across 2.4
+row 4720: 60.2 s, 265 km/h, nose -12, stick -0.07, foot -0.68, across 2.8
+row 4740: 60.5 s, 240 km/h, nose -20, stick 0.05, foot -0.62, across 2.2
+row 4760: 60.8 s, 213 km/h, nose -30, stick 0.31, foot -0.53, across 1.2
+row 4780: 61.2 s, 186 km/h, nose -48, stick 0.66, foot -0.08, across 0.8
+row 4800: 61.6 s, 164 km/h, nose -76, stick 0.74, foot 0.64, across 0.6
+== ufar
+row 4640: 60.4 s, 327 km/h, nose -2, stick -0.02, foot -0.28, across -2.2
+row 4680: 60.9 s, 297 km/h, nose -3, stick -0.06, foot -0.81, across 1.2
+row 4700: 61.2 s, 269 km/h, nose -6, stick -0.08, foot -0.68, across 2.4
+row 4720: 61.4 s, 249 km/h, nose -9, stick -0.08, foot -0.38, across 2.6
+row 4740: 61.7 s, 230 km/h, nose -15, stick -0.01, foot -0.49, across 1.8
+row 4760: 62.1 s, 208 km/h, nose -22, stick 0.17, foot -0.33, across 0.7
+row 4780: 62.4 s, 186 km/h, nose -21, stick 0.21, foot 0.17, across 0.2
+row 4800: 62.8 s, 183 km/h, nose -6, stick -0.03, foot 0.14, across 0.2
+# Centrifuge 1,600
+== ufarcenb
+1426 447 km/h d -4.0 h 0.15 nose 3 yaw -4 load 29/31/28/27 slip 0.02/0.02/0.01/0.01 st 0.02 ft 0.90 ov -1.9 pitch 57 roll 68
+1439 438 km/h d -3.9 h 0.09 nose 1 yaw -6 load 29/28/41/33 slip 0.02/0.02/-0.01/-0.00 st 0.01 ft 0.84 ov -2.0 pitch 41 roll 25
+1452 436 km/h d -3.6 h 0.20 nose 1 yaw -19 load 28/26/17/17 slip -0.01/0.00/-0.00/0.00 st -0.08 ft 1.01 ov -0.4 pitch 19 roll -358
+1465 431 km/h d -2.9 h 0.13 nose -5 yaw 9 load 45/8/51/7 slip -0.02/-0.03/-0.03/-0.04 st -0.06 ft 0.98 ov -0.8 pitch -21 roll 64
+1478 432 km/h d -2.3 h 0.14 nose -4 yaw 1 load 13/19/28/31 slip -0.03/-0.03/-0.01/-0.01 st -0.16 ft 1.07 ov 0.7 pitch 48 roll 121
+1491 440 km/h d -1.7 h 0.16 nose -4 yaw -26 load 26/29/19/18 slip -0.03/-0.03/-0.02/-0.03 st -0.10 ft 1.06 ov 0.8 pitch 64 roll 33
+1504 448 km/h d -1.1 h 0.15 nose -5 yaw -26 load 29/27/22/16 slip -0.03/-0.03/-0.02/-0.03 st -0.13 ft 1.03 ov 1.0 pitch 31 roll 17
+1517 455 km/h d -0.6 h 0.15 nose -6 yaw -23 load 27/22/29/21 slip -0.04/-0.04/-0.02/-0.02 st -0.13 ft 1.00 ov 0.7 pitch 41 roll 21
+1529 459 km/h d -0.2 h 0.14 nose -6 yaw -27 load 31/26/29/22 slip -0.03/-0.03/-0.03/-0.03 st -0.12 ft 1.03 ov -0.6 pitch 57 roll 15
+1541 442 km/h d 0.3 h 0.12 nose -6 yaw 53 load 30/11/32/22 slip -0.05/-0.06/-0.00/-0.00 st -0.28 ft 1.09 ov 0.4 pitch 44 roll 13
+1554 422 km/h d 1.5 h 0.14 nose -5 yaw -10 load 28/15/31/22 slip -0.04/-0.04/0.00/0.01 st -0.30 ft 1.10 ov 3.2 pitch 35 roll -72
+1566 423 km/h d 3.1 h 0.21 nose -6 yaw -55 load 35/18/23/13 slip -0.04/-0.04/-0.02/-0.02 st -0.23 ft 1.09 ov 3.5 pitch 46 roll -17
+1579 402 km/h d 4.7 h 0.34 nose -7 yaw 88 load 37/15/31/23 slip -0.07/-0.07/0.00/0.00 st -0.29 ft 1.08 ov 0.7 pitch 57 roll -32
+1592 370 km/h d 6.7 h 0.89 nose -6 yaw 124 load 26/20/27/17 slip -0.08/-0.08/0.01/0.02 st -0.45 ft 1.08 ov 2.0 pitch 52 roll 15
+1604 339 km/h d 9.8 h 2.12 nose 4 yaw -2 load 31/40/18/33 slip -0.02/-0.02/0.06/0.06 st -0.47 ft 1.15 ov 3.8 pitch 65 roll -188
+== ufarcen
+1425 446 km/h d -3.9 h 0.13 nose 3 yaw -2 load 29/36/32/29 slip 0.02/0.02/0.01/0.02 st 0.01 ft 0.89 ov -2.1 pitch 44 roll 58
+1439 439 km/h d -3.9 h 0.10 nose -0 yaw 4 load 30/33/32/32 slip 0.00/0.01/0.01/0.01 st -0.03 ft 0.85 ov -2.3 pitch 24 roll 179
+1452 426 km/h d -3.5 h 0.06 nose -0 yaw 4 load 41/32/40/28 slip -0.01/-0.01/0.02/0.00 st -0.06 ft 0.83 ov -2.4 pitch 31 roll -146
+1464 428 km/h d -2.9 h 0.24 nose -1 yaw -38 load 17/13/16/11 slip -0.02/-0.02/0.01/0.02 st -0.12 ft 1.07 ov 0.2 pitch 59 roll 103
+1477 430 km/h d -2.2 h 0.09 nose -4 yaw -28 load 27/31/25/35 slip -0.03/-0.03/-0.03/-0.03 st 0.05 ft 0.98 ov -2.8 pitch 9 roll -11
+1490 412 km/h d -1.2 h 0.07 nose -10 yaw 6 load 29/28/27/30 slip -0.03/-0.04/-0.07/-0.07 st 0.01 ft 0.96 ov -2.7 pitch -13 roll 188
+1502 396 km/h d -0.0 h 0.17 nose -4 yaw 92 load 36/5/29/0 slip -0.06/-0.05/0.04/0.00 st -0.44 ft 1.17 ov 1.5 pitch 70 roll -64
+1515 377 km/h d 2.2 h 0.12 nose -7 yaw -45 load 30/22/25/13 slip -0.06/-0.06/-0.03/-0.04 st -0.35 ft 1.14 ov 2.2 pitch -33 roll 38
+1527 375 km/h d 4.9 h 0.35 nose -8 yaw -47 load 30/37/19/31 slip -0.07/-0.08/-0.02/-0.00 st -0.31 ft 1.14 ov 3.4 pitch 87 roll -284
+1540 350 km/h d 7.5 h 1.04 nose -16 yaw -152 load 30/28/31/25 slip -0.09/-0.09/-0.09/-0.11 st 0.10 ft 0.98 ov -1.6 pitch 72 roll -86
+1552 335 km/h d 9.5 h 1.97 nose -22 yaw 1 load 28/12/19/0 slip -0.13/-0.11/-0.11/0.00 st -0.18 ft 1.10 ov -0.2 pitch -40 roll -129
+1564 343 km/h d 10.2 h 2.36 nose -18 yaw 35 load 23/8/30/12 slip -0.10/-0.09/-0.08/-0.07 st 0.07 ft 1.06 ov 2.8 pitch -22 roll -52
+1577 354 km/h d 9.9 h 2.23 nose -9 yaw 47 load 15/8/23/10 slip -0.04/-0.04/-0.05/-0.06 st 0.13 ft 1.09 ov 3.6 pitch 27 roll -30
+1590 366 km/h d 8.8 h 1.72 nose -1 yaw 36 load 14/15/20/13 slip -0.00/0.00/-0.01/-0.01 st 0.10 ft 1.07 ov 3.0 pitch 39 roll 19
+1602 378 km/h d 7.5 h 1.27 nose 2 yaw 25 load 13/13/11/11 slip 0.02/0.01/0.01/0.02 st 0.04 ft 1.08 ov 3.5 pitch 19 roll 24
+== pchcen
+1426 435 km/h d -4.0 h 0.14 nose 1 yaw -13 load 38/24/42/29 slip 0.00/0.00/-0.00/-0.00 st -0.03 ft 1.00 ov -1.8 pitch 68 roll 173
+1439 429 km/h d -3.8 h 0.10 nose 0 yaw -5 load 48/39/40/16 slip 0.00/0.00/-0.01/-0.00 st -0.05 ft 0.86 ov -2.8 pitch 43 roll 43
+1452 422 km/h d -3.3 h 0.19 nose -3 yaw -116 load 15/19/30/24 slip -0.02/-0.02/-0.03/-0.03 st 0.09 ft 0.89 ov -1.3 pitch 136 roll -76
+1465 416 km/h d -2.8 h 0.10 nose -6 yaw 30 load 56/9/57/4 slip -0.02/-0.05/-0.03/-0.03 st -0.20 ft 1.06 ov -1.3 pitch 50 roll 103
+1477 409 km/h d -2.2 h 0.07 nose -5 yaw -3 load 22/37/25/31 slip -0.05/-0.04/-0.01/-0.00 st -0.16 ft 1.04 ov -0.3 pitch 28 roll 265
+1489 403 km/h d -1.4 h 0.19 nose -4 yaw -13 load 15/22/18/17 slip -0.04/-0.05/-0.01/-0.01 st -0.32 ft 1.15 ov -0.0 pitch 31 roll -138
+1501 410 km/h d -0.5 h 0.17 nose -7 yaw -44 load 30/14/31/7 slip -0.05/-0.04/-0.03/-0.04 st -0.13 ft 1.05 ov -0.2 pitch 27 roll -43
+1514 416 km/h d 0.3 h 0.16 nose -7 yaw -25 load 29/16/31/13 slip -0.05/-0.05/-0.03/-0.03 st -0.16 ft 1.06 ov 0.1 pitch 27 roll 58
+1526 422 km/h d 0.9 h 0.16 nose -8 yaw -26 load 27/21/26/18 slip -0.05/-0.05/-0.04/-0.04 st -0.12 ft 1.03 ov 0.2 pitch 35 roll 58
+1539 429 km/h d 1.3 h 0.15 nose -7 yaw -16 load 30/25/24/21 slip -0.05/-0.05/-0.03/-0.03 st -0.12 ft 1.02 ov -0.0 pitch 39 roll 12
+1552 436 km/h d 1.5 h 0.18 nose -7 yaw -11 load 28/23/20/18 slip -0.04/-0.04/-0.03/-0.03 st -0.07 ft 1.00 ov 0.8 pitch 27 roll -21
+1565 445 km/h d 1.7 h 0.18 nose -5 yaw -2 load 28/21/22/20 slip -0.03/-0.03/-0.02/-0.02 st -0.04 ft 0.93 ov 0.8 pitch 28 roll -34
+1579 453 km/h d 1.7 h 0.20 nose -4 yaw -4 load 27/21/18/16 slip -0.02/-0.02/-0.02/-0.02 st -0.03 ft 0.94 ov 0.9 pitch 30 roll -29
+1591 462 km/h d 1.8 h 0.20 nose -3 yaw -0 load 27/22/21/20 slip -0.02/-0.02/-0.02/-0.02 st -0.02 ft 0.98 ov 0.8 pitch 22 roll -26
+1603 470 km/h d 1.8 h 0.21 nose -2 yaw 2 load 24/20/20/20 slip -0.01/-0.01/-0.01/-0.01 st -0.00 ft 1.02 ov 0.7 pitch 20 roll -28

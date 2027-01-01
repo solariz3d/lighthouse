@@ -1,0 +1,74 @@
+# touches, node contacts.js
+e_d903_ufarcen: 243405 frames, 503 with a touch, 21 touches; events {"tyres":328,"film":33,"stall":1,"stall_end":1,"collision":509,"lap":1}
+30.9 s for 0.15 s, 22 frames, most 0.028, 438 > 426 km/h | drive: row 1434, 438 km/h, height 0.06, across -3.9, nose 0
+34.2 s for 0.24 s, 15 frames, most 0.009, 482 > 487 km/h | drive: row 1819, 483 km/h, height 0.42, across 5.7, nose 4
+53.5 s for 0.33 s, 9 frames, most 0.014, 407 > 413 km/h | drive: row 4420, 406 km/h, height -0.20, across -2.8, nose -2
+54.5 s for 0.12 s, 21 frames, most 0.010, 417 > 417 km/h | drive: row 4537, 417 km/h, height -0.32, across 1.5, nose -3
+66.3 s for 0.01 s, 4 frames, most 0.015, 463 > 462 km/h | drive: row 6233, 462 km/h, height 0.52, across -5.6, nose 43
+76.5 s for 0.35 s, 46 frames, most 0.005, 422 > 414 km/h | drive: row 7477, 422 km/h, height 0.29, across 5.1, nose -19
+79.3 s for 0.32 s, 42 frames, most 0.006, 388 > 380 km/h | drive: row 7776, 388 km/h, height 0.19, across 4.9, nose -19
+80.1 s for 0.22 s, 43 frames, most 0.008, 376 > 374 km/h | drive: row 7855, 376 km/h, height 0.35, across 5.9, nose -20
+80.8 s for 0.02 s, 4 frames, most 0.004, 373 > 373 km/h | drive: row 7924, 373 km/h, height 0.08, across 4.0, nose -18
+109.7 s for 0.09 s, 18 frames, most 0.041, 432 > 432 km/h | drive: row 10845, 432 km/h, height -0.16, across 2.8, nose -6
+116.3 s for 0.26 s, 40 frames, most 0.019, 393 > 383 km/h | drive: row 11654, 393 km/h, height -0.06, across -3.5, nose 16
+121.3 s for 0.12 s, 38 frames, most 0.015, 411 > 398 km/h | drive: row 12236, 409 km/h, height 0.42, across 6.1, nose 2
+129.3 s for 0.22 s, 35 frames, most 0.009, 385 > 349 km/h | drive: row 13108, 383 km/h, height -0.02, across 4.0, nose -13
+133.6 s for 0.36 s, 65 frames, most 0.022, 450 > 404 km/h | drive: row 13590, 450 km/h, height -0.00, across 4.1, nose -0
+148.4 s for 0.01 s, 4 frames, most 0.006, 330 > 330 km/h | drive: row 15088, 330 km/h, height 0.09, across 3.7, nose -22
+263.4 s for 0.34 s, 16 frames, most 0.027, 397 > 388 km/h | drive: row 29137, 396 km/h, height 0.11, across 3.9, nose -17
+266.4 s for 0.26 s, 10 frames, most 0.008, 305 > 291 km/h | drive: row 29415, 302 km/h, height 0.71, across 8.3, nose -23
+276.1 s for 0.16 s, 25 frames, most 0.034, 443 > 443 km/h | drive: row 30197, 442 km/h, height 0.08, across 3.9, nose -21
+303.9 s for 0.34 s, 18 frames, most 0.043, 438 > 429 km/h | drive: row 33529, 438 km/h, height 0.23, across 4.6, nose -21
+305.4 s for 0.55 s, 22 frames, most 0.014, 439 > 409 km/h | drive: row 33713, 439 km/h, height 0.36, across 5.2, nose -20
+307.7 s for 0.02 s, 6 frames, most 0.003, 367 > 366 km/h | drive: row 33952, 367 km/h, height 0.10, across 4.0, nose -24
+e_d903_ufarcenb: 23119 frames, 72 with a touch, 2 touches; events {"tyres":35,"film":4,"stall":1,"stall_end":1,"collision":57,"takeoff":1}
+30.9 s for 0.28 s, 31 frames, most 0.045, 438 > 431 km/h | drive: row 1429, 446 km/h, height 0.17, across -4.0, nose 2
+34.4 s for 0.12 s, 41 frames, most 0.270, 378 > 138 km/h | drive: row 20236, 377 km/h, height 7.45, across -10.6, nose 30
+e_d903_pchcen: 240419 frames, 635 with a touch, 20 touches; events {"tyres":322,"film":33,"stall":1,"stall_end":1,"collision":641,"lap":1}
+29.0 s for 1.31 s, 78 frames, most 0.026, 440 > 405 km/h | drive: row 1328, 439 km/h, height -0.10, across -2.6, nose 4
+32.7 s for 0.19 s, 23 frames, most 0.014, 520 > 516 km/h | drive: row 1793, 519 km/h, height 0.40, across 5.5, nose 4
+50.3 s for 0.03 s, 10 frames, most 0.018, 560 > 557 km/h | drive: row 4163, 558 km/h, height 0.34, across 5.1, nose 6
+53.3 s for 0.23 s, 50 frames, most 0.012, 431 > 431 km/h | drive: row 4535, 431 km/h, height -0.32, across 0.0, nose -3
+60.1 s for 0.23 s, 15 frames, most 0.007, 543 > 542 km/h | drive: row 5506, 543 km/h, height 0.08, across -3.9, nose -6
+77.1 s for 0.03 s, 8 frames, most 0.008, 394 > 393 km/h | drive: row 7703, 394 km/h, height 0.39, across 5.9, nose -18
+77.7 s for 1.17 s, 175 frames, most 0.028, 394 > 376 km/h | drive: row 7764, 394 km/h, height 0.27, across 5.2, nose -18
+79.3 s for 0.03 s, 9 frames, most 0.009, 377 > 377 km/h | drive: row 7923, 377 km/h, height 0.11, across 4.3, nose -18
+114.3 s for 0.35 s, 46 frames, most 0.038, 403 > 385 km/h | drive: row 11647, 402 km/h, height 0.02, across -3.8, nose 15
+119.3 s for 0.13 s, 39 frames, most 0.014, 416 > 408 km/h | drive: row 12241, 414 km/h, height 0.10, across 5.2, nose 2
+122.4 s for 0.05 s, 6 frames, most 0.006, 416 > 413 km/h | drive: row 12580, 415 km/h, height -0.25, across 0.2, nose -3
+127.2 s for 0.28 s, 51 frames, most 0.016, 388 > 344 km/h | drive: row 13108, 387 km/h, height 0.00, across 4.2, nose -11
+131.7 s for 0.19 s, 26 frames, most 0.014, 423 > 403 km/h | drive: row 13622, 422 km/h, height -0.34, across 0.4, nose -0
+236.3 s for 0.03 s, 10 frames, most 0.019, 455 > 454 km/h | drive: row 26734, 455 km/h, height 0.11, across 3.9, nose -11
+238.9 s for 0.04 s, 6 frames, most 0.003, 424 > 424 km/h | drive: row 27035, 424 km/h, height 0.35, across 5.5, nose -14
+258.2 s for 0.46 s, 30 frames, most 0.009, 400 > 389 km/h | drive: row 29134, 400 km/h, height 0.19, across 4.5, nose -19
+261.2 s for 0.21 s, 11 frames, most 0.006, 302 > 293 km/h | drive: row 29419, 301 km/h, height 0.37, across 7.8, nose -18
+270.9 s for 0.13 s, 25 frames, most 0.013, 444 > 443 km/h | drive: row 30196, 444 km/h, height 0.08, across 3.8, nose -21
+298.6 s for 0.12 s, 8 frames, most 0.020, 437 > 434 km/h | drive: row 33547, 437 km/h, height 0.08, across 3.9, nose -21
+300.0 s for 0.13 s, 9 frames, most 0.014, 440 > 431 km/h | drive: row 33714, 439 km/h, height 0.35, across 5.2, nose -20
+e_d903_pchcenb: 241597 frames, 708 with a touch, 24 touches; events {"tyres":322,"film":33,"stall":1,"stall_end":1,"collision":692,"lap":1}
+29.1 s for 1.03 s, 57 frames, most 0.018, 439 > 425 km/h | drive: row 1332, 439 km/h, height -0.10, across -2.7, nose 5
+32.6 s for 0.16 s, 25 frames, most 0.028, 517 > 499 km/h | drive: row 1798, 516 km/h, height 0.28, across 5.1, nose 5
+50.3 s for 0.03 s, 10 frames, most 0.019, 561 > 558 km/h | drive: row 4161, 560 km/h, height 0.32, across 5.0, nose 6
+52.4 s for 0.00 s, 1 frames, most 0.012, 413 > 413 km/h | drive: row 4433, 413 km/h, height -0.26, across -2.3, nose -1
+53.3 s for 0.20 s, 35 frames, most 0.012, 429 > 430 km/h | drive: row 4536, 429 km/h, height -0.29, across 0.2, nose -3
+60.1 s for 0.23 s, 8 frames, most 0.005, 543 > 543 km/h | drive: row 5508, 543 km/h, height 0.11, across -4.0, nose -6
+75.2 s for 0.02 s, 6 frames, most 0.003, 423 > 422 km/h | drive: row 7497, 423 km/h, height 0.27, across 5.1, nose -20
+77.1 s for 0.03 s, 10 frames, most 0.011, 395 > 393 km/h | drive: row 7703, 394 km/h, height 0.39, across 5.9, nose -18
+77.7 s for 1.17 s, 194 frames, most 0.023, 394 > 375 km/h | drive: row 7764, 394 km/h, height 0.27, across 5.2, nose -18
+79.3 s for 0.02 s, 5 frames, most 0.015, 376 > 376 km/h | drive: row 7924, 376 km/h, height 0.11, across 4.3, nose -18
+114.3 s for 0.37 s, 63 frames, most 0.018, 403 > 384 km/h | drive: row 11647, 403 km/h, height 0.02, across -3.8, nose 15
+119.3 s for 0.14 s, 34 frames, most 0.024, 415 > 408 km/h | drive: row 12241, 415 km/h, height 0.11, across 5.2, nose 2
+122.4 s for 0.04 s, 4 frames, most 0.005, 419 > 415 km/h | drive: row 12575, 418 km/h, height -0.26, across 0.4, nose -2
+127.2 s for 0.25 s, 45 frames, most 0.013, 387 > 345 km/h | drive: row 13109, 385 km/h, height -0.04, across 4.2, nose -11
+131.5 s for 0.47 s, 89 frames, most 0.021, 460 > 404 km/h | drive: row 13588, 459 km/h, height -0.08, across 2.9, nose -2
+236.3 s for 0.02 s, 7 frames, most 0.027, 456 > 455 km/h | drive: row 26732, 456 km/h, height 0.13, across 4.1, nose -11
+236.8 s for 0.17 s, 6 frames, most 0.004, 449 > 445 km/h | drive: row 26788, 449 km/h, height 0.18, across 4.0, nose -16
+238.9 s for 0.02 s, 8 frames, most 0.004, 424 > 424 km/h | drive: row 27034, 424 km/h, height 0.35, across 5.5, nose -14
+258.2 s for 0.46 s, 25 frames, most 0.013, 400 > 388 km/h | drive: row 29136, 399 km/h, height 0.16, across 4.3, nose -19
+261.4 s for 0.01 s, 6 frames, most 0.006, 294 > 293 km/h | drive: row 29434, 293 km/h, height 0.11, across 6.0, nose -8
+270.9 s for 0.13 s, 32 frames, most 0.010, 444 > 443 km/h | drive: row 30197, 444 km/h, height 0.07, across 3.9, nose -20
+298.6 s for 0.21 s, 27 frames, most 0.036, 438 > 433 km/h | drive: row 33544, 438 km/h, height 0.11, across 3.9, nose -21
+300.0 s for 0.14 s, 10 frames, most 0.013, 440 > 430 km/h | drive: row 33713, 440 km/h, height 0.36, across 5.2, nose -20
+300.6 s for 0.00 s, 1 frames, most 0.002, 412 > 412 km/h | drive: row 33777, 412 km/h, height 0.08, across 3.7, nose -18
+e_d903_ufareag: 91846 frames, 31 with a touch, 1 touches; events {"tyres":128,"film":13,"stall":1,"stall_end":1,"takeoff":4,"landing":4,"collision":31,"lap":1}
+27.4 s for 0.10 s, 31 frames, most 0.290, 373 > 358 km/h | drive: row 914, 371 km/h, height 1.11, across -7.7, nose 12
