@@ -1,4 +1,4 @@
-# A's carry (written 2026-12-31 22:1x, D, D1005 bank handed on)
+# A's carry (written 2026-12-31 22:2x, D, D1005 spawn handed on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; L420: `git show efae2dbb4:`.
 
@@ -16,6 +16,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
+- **D1005 spawn, handed on:** `…/p-d1005-spawn-A_2026-12-31.md`; `a-d1005` e7717c5, `harness/tools/hotlap.js`, `real_order.js --start hotlap`; `Z:/consonance/a-d1005/hotlap` (`go.sh` is Echo's drive of K_more-1, runs from `a-l420`: keep that checkout). OPEN: nothing of it seen in the game; Sakura's `hotlap-pits` least of all. Trial of a drive on copies: `Z:/consonance/a-d1005/copies_hotlap.cjs`.
 - **D1005 bank, handed on:** `…/p-d1005-bank-A_2026-12-31.md`; `Z:/consonance/a-d1005`: `bank.exe` (the game's motion laid on the road file; rolls with one thing held), `sides` with `PUT`/`HOLD`/`EDGE` (the network at the wheel), `moments.tsv`, `car/roads_V2.txt` the rule. Bravo builds it. OPEN: practice still forgives 8,745; the bounce and the road's edge are missing; `b30`'s 5 % unexplained; the push is to be learnt anew once `seat_rows.js` is mended (track names, the leaning car), and then without the rule.
 - **D1004 pair, handed on:** `…/p-d1004-pair-A_2026-12-31.md`; `a-d1004` 66d2163 `driver/real/t180_beside.lua`; `Z:/consonance/a-d1004` (`pairs.sh` practice, `build2.sh`, `drive.sh`, `meets.js`); film `runs/B-2-clean-aggressive`. OPEN: two Clean now run in line (19 s abreast, was 82); top behind fast not driven with the last rule; Dirty waits for a measure of a touch.
 - **D1003 two:** `…/p-d1003-two-A_2026-12-31.md`; film D-1, two Clean abreast.

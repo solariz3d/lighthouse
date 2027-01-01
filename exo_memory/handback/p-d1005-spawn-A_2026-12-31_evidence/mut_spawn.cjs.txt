@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');const S='C:/consonance-scratch/a-l420/harness/tools',W='Z:/consonance/a-d1005/mut_tools';
+const M=[['C0 none',null,null],
+['track without the place let through',"if (!at) reasons.push(","if (!at) void ("],
+['any start counts as grid',"const onGrid = (start) => start === 'grid' || start === 'hotlap'","const onGrid = (start) => start !== 'hotlap-pits'"],
+['hotlap by itself, unasked',"fromHotlap = (start) => start === 'hotlap' || start === 'hotlap-pits'","fromHotlap = (start) => true"],
+['two cars let through',"if (cars !== 2) reasons.push(","if (cars !== 2) void ("],
+['a move elsewhere let through',"if (facts.hotlapOffM > PLACE_M || ","if ("],
+['height not looked at'," || Math.abs(to[1] - at[1]) > OVER_ROAD_M)",")"],
+['no move let through',"to.length !== 6 || !to.every(Number.isFinite)","false"]];
+const {spawn}=require('child_process'),T='C:/consonance-scratch/a-l420/';
+const one=([n,a,b],i)=>new Promise(ok=>{const R='Z:/consonance/a-d1005/mut_tools/'+i,W=R+'/harness/tools';fs.mkdirSync(W,{recursive:true});fs.cpSync(T+'driver/tools',R+'/driver/tools',{recursive:true});
+ for(const f of fs.readdirSync(S))if(/\.(js|ps1|lua)$/.test(f))fs.copyFileSync(S+'/'+f,W+'/'+f);
+ if(a){let t=fs.readFileSync(W+'/gate286.js','utf8');if(t.split(a).length!==2)throw new Error('anchor '+n);fs.writeFileSync(W+'/gate286.js',t.replace(a,()=>b))}
+ const env={...process.env};delete env.NODE_TEST_CONTEXT;const p=spawn('node',['--test','--test-concurrency=1','--test-reporter=tap','hotlapstart.test.js','gridstart.test.js'],{cwd:W,env});let o='';p.stdout.on('data',d=>o+=d);
+ p.on('close',c=>{const bad=[...o.matchAll(/^not ok \d+ - (.*)$/gm)].map(m=>m[1].slice(0,70));console.log(n,'->',c===0?'all pass':'CAUGHT by '+bad.length+': '+bad[0]);ok()})});
+(async()=>{const q=M.map((m,i)=>[m,i]);const go=async()=>{while(q.length){const [m,i]=q.shift();await one(m,i)}};await Promise.all([go(),go()]);fs.rmSync('Z:/consonance/a-d1005/mut_tools',{recursive:true,force:true})})();

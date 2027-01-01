@@ -1,0 +1,17 @@
+copies made in 3 s
+2027-01-01T04:17:32.266Z queue open until 2027-01-01T04:31:21.000Z
+2027-01-01T04:17:32.319Z A-1-e_d903_kmore1-hotlap: begins
+2027-01-01T04:17:36.836Z A-1-e_d903_kmore1-hotlap: the priority was not raised: A system error occurred: uv_os_setpriority returned ESRCH (no such process)
+2027-01-01T04:17:37.552Z A-1-e_d903_kmore1-hotlap: undefined end undefined; freezes -; his folders the same; 5 s
+2027-01-01T04:17:37.552Z one run was asked for: the queue ends
+
+in the game: car placed: true app: true race: true moved at the green: true start: START=grid MOVE_CAR1=455.689 35.540 -3.501 -1.000 0.000 -0.000 spawn: SPAWN_SET=START master: true
+gate: {"sessions":["SESSION_0:START"],"playerBox":1,"start":"hotlap","track":{"root":"Z:\\consonance\\a-d1005\\try_hotlap\\ac\\content\\tracks\\thunderhead_raceway","layout":"no_dogbowls"},"hotlapOffM":0,"gridPlaces":48,"lines":"scratch"}
+Documents: 879 files before; equal 879, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 201 files before; equal 201, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+after: 1936 files and folders, counted here by sum and time; different: 0 
+GREEN, 11 s
+
+real	0m10.800s
+user	0m0.000s
+sys	0m0.046s

@@ -1,0 +1,4 @@
+K_more-1 from the grid, timed by hotlap.js; the game's own: 123.900 and 124.064 from the lights
+kmore1 {"by":"the record, from line to line; the game's own clock runs from the lights","at":[13.002,135.797],"kmh":[65.1,478],"laps_s":[122.794]}
+kmore1g {"by":"the record, from line to line; the game's own clock runs from the lights","at":[13.876,136.126],"kmh":[113.2,479.9],"laps_s":[122.25]}
+the game: started 11.885, lap 135.786 | started 12.051, lap 136.112

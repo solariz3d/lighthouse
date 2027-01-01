@@ -1,0 +1,13 @@
+// the road under each hotlap place: by the game's own physics meshes (a name that begins with a number), and by our line with its up
+const {readKn5}=require('C:/consonance-scratch/a-l420/harness/tools/kn5read286.js'),fs=require('fs'),path=require('path');
+const R='G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/',D='Z:/consonance/b-d1002/roads/line/';
+for(const [t,l] of [['thunderhead_raceway','no_dogbowls'],['eagleton','eagleton'],['centrifuge',''],['sakura_speedway','']]){const id=l?t+'__'+l:t;
+ const ini=path.join(R,t,l?`models_${l}.ini`:'models.ini'),ks=fs.existsSync(ini)?[...fs.readFileSync(ini,'latin1').matchAll(/^\s*FILE\s*=\s*(\S.*?)\s*$/gm)].map(m=>m[1]):fs.readdirSync(R+t).filter(f=>/\.kn5$/.test(f));
+ const models=ks.map(k=>readKn5(path.join(R,t,k)));const h=models.flatMap(m=>m.dummies).find(d=>d.name==='AC_HOTLAP_START_0'),[x,,z]=h.pos,hits=[];
+ for(const m of models)for(const e of m.meshes){const p=e.pos,q=e.idx;for(let i=0;i<q.length;i+=3){const a=q[i]*3,b=q[i+1]*3,c=q[i+2]*3;const x1=p[a]-x,z1=p[a+2]-z,x2=p[b]-x,z2=p[b+2]-z,x3=p[c]-x,z3=p[c+2]-z;
+  const A=x2*z3-x3*z2,B=x3*z1-x1*z3,C=x1*z2-x2*z1;if(!((A>=0&&B>=0&&C>=0)||(A<=0&&B<=0&&C<=0)))continue;const s=A+B+C;if(!s)continue;
+  const y=(A*p[a+1]+B*p[b+1]+C*p[c+1])/s;const u=[p[b]-p[a],p[b+1]-p[a+1],p[b+2]-p[a+2]],v=[p[c]-p[a],p[c+1]-p[a+1],p[c+2]-p[a+2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],L=Math.hypot(...n);
+  hits.push([(y-h.pos[1]).toFixed(2),e.name,(Math.acos(Math.abs(n[1]/L))*180/Math.PI).toFixed(1)+'deg'].join(' '));}}
+ const rows=f=>fs.readFileSync(D+f+id+'.csv','utf8').split(/\r?\n/).filter(x=>/^[\d-]/.test(x)).map(x=>x.split(',').map(Number)),P=rows('t180_profile_'),U=rows('t180_up_');
+ let b=[1e9,0];P.forEach((p,r)=>{const m=Math.hypot(...[0,1,2].map(i=>p[i+1]-h.pos[i]));if(m<b[0])b=[m,r]});const p=P[b[1]],u=U.find(c=>c[0]===b[1]+1)||U[b[1]];
+ console.log(id,'| marker',h.pos.map(v=>v.toFixed(2)).join(' '),'| by the line',(p[2]-(u[1]*(x-p[1])+u[3]*(z-p[3]))/u[2]-h.pos[1]).toFixed(2),'tilt',(Math.acos(u[2])*180/Math.PI).toFixed(1),'|',hits.join(' ; '));}

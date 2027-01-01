@@ -1,0 +1,26 @@
+{
+ "start": "hotlap",
+ "cars": [
+  {
+   "folder": "Z:/consonance/b-d1002/car/e_d903_kmore1/car/cars/e_d903_kmore1",
+   "count": 1
+  }
+ ],
+ "car_sha_list": "Z:/consonance/b-d1002/car/e_d903_kmore1/car/cars/e_d903_kmore1.sha",
+ "track": "thunderhead_raceway",
+ "layout": "no_dogbowls",
+ "profile_csv": "Z:/consonance/b-d1002/car/e_d903_kmore1/car/cars/e_d903_kmore1/data/t180_profile_thunderhead_raceway__no_dogbowls.csv",
+ "pit_csv": "C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv",
+ "laps": 3,
+ "limit_s": 229,
+ "stall_s": 25,
+ "film": 10,
+ "film_s": 249,
+ "run_ini": {
+  "MOVE_CAR1": "455.689 35.540 -3.501 -1.000 0.000 -0.000",
+  "END_AT": "-392.060 2.842 -21.619 -0.709 0.009 0.705",
+  "END_AFTER_M": "9840",
+  "END_OFF_S": "2.5",
+  "END_ROW": "9693"
+ }
+}

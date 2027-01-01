@@ -1,0 +1,4 @@
+# the hotlap spawn of each track, from a stand (1 m/s, practice's own STANDS): road, row, m from the middle, m/s, way, nose, rate, stick
+thunderhead_raceway__no_dogbowls	8151.9	5.28	1	0	0.0128	0	0
+eagleton__eagleton	7985.1	-2.08	1	0	-0.0557	0	0
+centrifuge	34695.2	-3.51	1	0	0.0369	0	0
