@@ -1,0 +1,24 @@
+== k_1b lrule1
+nose 4.4 (0.2..9.0) | lost at rows 5425.6 (5425.6..5425.6), their nose at the touch 26.4 (26.4..26.4)
+nose 4.7 (1.1..9.7) | lost at rows none, their nose at the touch none
+nose 7.7 (1.6..12.0) | lost at rows none, their nose at the touch none
+== k_1b kmore1
+nose 13.5 (9.1..20.0) | lost at rows 5538.6 (5437.3..5548.5), their nose at the touch 22.1 (16.4..24.5)
+nose 9.4 (3.7..12.5) | lost at rows none, their nose at the touch none
+nose 7.9 (2.8..14.7) | lost at rows 5540.3 (5531.7..5547.2), their nose at the touch 15.4 (12.7..16.6)
+== k_1b mmore2
+nose 14.1 (6.7..20.8) | lost at rows 5545.2 (5444.0..5550.4), their nose at the touch 18.3 (15.1..25.9)
+nose 18.3 (11.6..21.8) | lost at rows 5444.7 (5436.0..5553.8), their nose at the touch 21.4 (17.7..22.6)
+nose 7.4 (2.7..15.9) | lost at rows 5544.9 (5532.5..5546.7), their nose at the touch 16.3 (13.1..16.8)
+== t_9b lrule1
+nose 2.7 (-0.8..6.3) | lost at rows none, their nose at the touch none
+nose 5.8 (2.7..10.1) | lost at rows none, their nose at the touch none
+nose 3.0 (-1.5..6.9) | lost at rows none, their nose at the touch none
+== t_9b kmore1
+nose 11.0 (4.4..18.1) | lost at rows 5547.3 (5544.7..5547.3), their nose at the touch 15.8 (15.5..15.8)
+nose 10.5 (4.0..14.6) | lost at rows none, their nose at the touch none
+nose 10.5 (3.8..15.5) | lost at rows 5546.8 (5539.2..5550.2), their nose at the touch 15.5 (13.3..15.7)
+== t_9b mmore2
+nose 18.5 (5.8..22.3) | lost at rows 5542.8 (5542.8..5542.8), their nose at the touch 20.0 (20.0..20.0)
+nose 20.0 (13.2..22.5) | lost at rows 5552.5 (5552.5..5552.5), their nose at the touch 18.0 (18.0..18.0)
+nose 10.5 (4.7..16.0) | lost at rows 5552.4 (5543.8..5553.4), their nose at the touch 14.5 (12.1..16.0)

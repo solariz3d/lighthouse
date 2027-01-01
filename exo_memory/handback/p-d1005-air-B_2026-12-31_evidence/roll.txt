@@ -1,0 +1,18 @@
+16 flights
+yaw, all
+   the change itself 8.73
+   left 2.60  roll_v [1.222]
+   left 4.04  pitch_roll [-2.658]
+   left 8.62  turb_nose [-4.477]
+   left 8.94  pitch_turb [-0.488]
+   left 1.29  roll_v + pitch_v [ 1.235 -0.142]
+   left 1.40  roll_v + pitch_rpm [ 1.244 -0.172]
+   left 2.12  roll_v + pitch_turb [ 1.179 -0.305]
+   left 2.17  roll_v + pitch_roll [ 0.891 -0.946]
+   left 0.68  roll_v + pitch_roll + pitch_v [ 1.001 -0.663 -0.123]
+   left 0.73  roll_v + pitch_rpm + pitch_roll [ 0.995 -0.15  -0.702]
+   left 1.18  roll_v + pitch_rpm + turb_nose [ 1.21  -0.172 -0.906]
+   left 1.22  roll_v + pitch_v + turb_nose [ 1.212 -0.139 -0.602]
+   left 0.66  roll_v + pitch_rpm + pitch_roll + turb_nose [ 1.002 -0.152 -0.641 -0.395]
+   left 0.67  roll_v + pitch_rpm + pitch_roll + nose_v2 [ 0.986 -0.161 -0.663 -0.082]
+   left 0.69  roll_v + pitch_rpm + pitch_roll + yaw_v [ 0.98  -0.171 -0.696 -0.05 ]

@@ -1,0 +1,3 @@
+#!/bin/bash
+# cars.sh <tail> <nine numbers of the leap> : k_1 and t_9 with that flight over a gap -> car/k_1<tail>_*.txt, roads_k_1<tail>.txt, the same for t_9
+cd /z/consonance/b-d1005; for c in k_1:../b-d1004/car:roads_k_1.txt t_9:../b-d1003/car:roads_t_9_air.txt; do IFS=: read n d r <<<"$c"; for m in 0.82 1; do f=$d/${n}_$m.txt; [ -f $f ] || { echo "no $f"; exit 1; }; sed "0,/^made=/s//leap=$2\nmade=/" $f > car/$n$1_$m.txt; grep -c '^leap=' car/$n$1_$m.txt >/dev/null || echo "no row in $n"; done; sed -E "s#\|[^|]*/${n}_([0-9.]+)\.txt#|Z:/consonance/b-d1005/car/$n$1_\1.txt#" $r > roads_$n$1.txt; done

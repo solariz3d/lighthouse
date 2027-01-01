@@ -1,0 +1,13 @@
+// scratch: jumpway <roads> <track no> <drive.tsv> <s before the lip> <s> : the practice car put down that long before the gap with the recorded presses, step by step beside the game
+use coach::{record::{self, nose_rate}, roads::Order};
+use place::Ended;
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect(); let o = Order::read(&a[0]).unwrap(); let tr: usize = a[1].parse().unwrap(); let r = &o.world.tracks[tr].road; let lip = r.lips[0].0 as f64;
+    let s = record::read(&a[2]).unwrap(); let before: f32 = a[3].parse().unwrap(); let secs: f32 = a[4].parse().unwrap();
+    let Some(at) = (1..s.len()).find(|&i| s[i].row >= lip && s[i - 1].row < lip) else { println!("no lip driven"); return }; let i = (0..at).rev().find(|&i| s[at].t - s[i].t >= before).unwrap();
+    let left = 0.0; let mut p = place::Place::new(&o.world, 1, 1, place::Widths::NONE); p.body = std::env::var("FOUR").is_ok(); p.hand = f32::INFINITY; p.put(0, &place::Start { track: tr, row: s[i].row, d: s[i].d, speed: s[i].v, way: s[i].way, nose: s[i].nose }); p.swing(0, nose_rate(&s, i), s[i].stick);
+    println!("put {left:.2}\n     t     row   d_game d     v_game v    nose_game nose  yaw_game yaw   way_game way  weight"); let mut j = i; let t0 = s[i].t;
+    for m in 0..(secs / 0.012) as usize { let t = t0 + m as f32 * 0.012; while j + 1 < s.len() && s[j + 1].t <= t { j += 1; } let z = s[j]; let y = p.truth()[0]; let e = p.ended()[0];
+        if m % 5 == 0 || e != Ended::No { println!("{:6.2} {:7.1} {:7.1}  {:5.2} {:5.2}  {:4.0} {:4.0}  {:5.1} {:5.1}  {:6.1} {:6.1}  {:5.1} {:5.1}  {:5.2} {:5.2} {}", t - s[at].t, z.row, y.row, z.d, y.d, z.v * 3.6, y.speed * 3.6, z.nose.to_degrees(), y.nose.to_degrees(), z.yaw.to_degrees(), y.turn_yaw.to_degrees(), z.way.to_degrees(), y.way.to_degrees(), y.weight, y.high, e.words()); }
+        if e != Ended::No { break; } p.step(&[z.given()]); }
+}

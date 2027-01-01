@@ -1,0 +1,1 @@
+347:    pub fn scratch_drop(&mut self, i: usize, s: &Start, high: f32, sinks: f32, turns: f32) { self.place.put(i, s); self.place.drop(i, high, sinks, turns); self.begin(i, *s); }

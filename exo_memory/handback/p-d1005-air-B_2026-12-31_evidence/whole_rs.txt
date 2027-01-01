@@ -1,0 +1,46 @@
+// scratch: lost <roads> <page> <version> <track no> <drive.tsv> <s> <row> [<row>..] : 64 drawn practice cars put down as the real one was at each row, the version at the wheel, its memory filled by the recorded pages: how many are lost within s, how far the nose went, and the game beside
+use coach::record;
+use join::{turn_round, Begin};
+use lesson::*;
+use net::brain::Trace;
+use net::learn::plain_press;
+use net::weights::{File, PRESSES};
+use net::world::{Went, World};
+use place::{Start, Truth};
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let all = All::read(&a[0], &a[1], grip_of(&a[2]).unwrap()).unwrap();
+    let f = File::read(&text(&format!("{}/weights.txt", a[2])).unwrap(), &all.page).unwrap(); let b = f.brain(); let ni = b.sizes.ins;
+    let fed: Vec<bool> = all.page.iter().map(|i| f.groups.contains(&i.group)).collect(); let own = PRESSES.map(|p| f.presses.iter().any(|q| q == p));
+    let track: usize = a[3].parse().unwrap(); let s = record::read(&a[4]).unwrap();
+    let t = std::fs::read_to_string(&a[4]).unwrap(); let mut l = t.lines(); let head: Vec<&str> = l.next().unwrap().split("\t").collect(); let first = head.iter().position(|c| *c == "grip_road").unwrap() + 1;
+    let at: Vec<Option<usize>> = all.page.iter().zip(&fed).map(|(p, f)| { let k = head[first..].iter().position(|h| *h == p.name).map(|k| k + first); assert!(!f || k.is_some(), "{} is fed and not in the record", p.name); k }).collect();
+    let pages: Vec<Vec<f32>> = l.map(|l| { let w: Vec<&str> = l.split("\t").collect(); at.iter().map(|k| k.map_or(0.0, |k| w.get(k).and_then(|v| v.parse::<f32>().ok()).unwrap_or(0.0) / (4049.0 / 3.0))).collect() }).collect();
+    let mask = |x: &mut [f32]| x.iter_mut().zip(&fed).filter(|(_, f)| !**f).for_each(|(v, _)| *v = 0.0);
+    let (mut h, mut hm, mut o, mut tr) = (vec![0f32; b.sizes.mem], vec![0f32; b.sizes.mem], vec![0f32; 7], Trace::default());
+    let mut keep = vec![]; let (mut miss, mut n) = ([0f64; 4], 0.0); let (mut r, mut le) = ((0.0, 0.0, 0), (0.0, 0.0, 0));
+    for (i, p) in pages.iter().enumerate() {
+        let mut x = p.clone(); mask(&mut x); let mut y = x.clone(); turn_round(&mut y); mask(&mut y);
+        b.step(&x, &mut h, &mut o, &mut tr); let u = plain_press(&o, &own)[0]; b.step(&y, &mut hm, &mut o, &mut tr); let m = -plain_press(&o, &own)[0]; keep.push(h.clone());
+        if s[i].t > 3.0 && s[i].phase == 1.0 { n += 1.0; miss[0] += (u - s[i].stick).abs() as f64; miss[1] += (u - m).abs() as f64; miss[2] += (u - m) as f64; if u < -0.1 { r.0 += u as f64; r.1 += m as f64; r.2 += 1 } if u > 0.1 { le.0 += u as f64; le.1 += m as f64; le.2 += 1 } }
+    }
+    println!("{} over {n} moments: its stick here against the stick it asked for in the game {:.3}; against itself with the sides changed {:.3} (signed {:+.3})", f.name, miss[0] / n, miss[1] / n, miss[2] / n);
+    println!("  where it steers right: {:.3}, the mirrored one {:.3} ({} moments); left: {:.3}, {:.3} ({})", r.0 / r.2 as f64, r.1 / r.2 as f64, r.2, le.0 / le.2 as f64, le.1 / le.2 as f64, le.2);
+    let ix = ["row", "d", "nose", "speed", "way", "stick"].map(|k| Truth::index(k).unwrap());
+    let secs: f32 = a[5].parse().unwrap(); for row in &a[6..] {
+        let row: f64 = row.parse().unwrap(); let Some(i) = (1..s.len() - 1).find(|&i| s[i].t > 3.0 && s[i].row >= row && s[i - 1].row < row) else { println!("row {row}: not driven"); continue };
+        let z = s[i]; let c = 64; let mut w = all.real(&[track], c, 5, None, true).unwrap();
+        for k in 0..c { w.lay_turning(k, &Begin { start: Start { track, row: z.row, d: z.d, speed: z.v, way: z.way, nose: z.nose }, rate: record::nose_rate(&s, i), stick: z.p_stick }); }
+        let mut h: Vec<f32> = (0..c).flat_map(|_| keep[i].clone()).collect(); let (mut o, mut press, mut went) = (vec![0f32; c * 7], vec![[0f32; 5]; c], vec![Went::default(); c]);
+        let steps = (secs / 0.012) as usize; let (mut gone, mut wide) = (vec![0u8; c], vec![0f32; c]);
+        let mut touch = vec![[f32::NAN; 5]; c]; let mut fell = vec![f32::NAN; c]; let ph = Truth::index("phase").unwrap(); let hi = Truth::index("high").unwrap(); let yw = Truth::index("turn_yaw").unwrap(); let mut lip = vec![[f32::NAN; 4]; c]; let mut air = vec![false; c]; for m in 0..steps { let mut x = vec![0f32; c * ni]; for (k, x) in x.chunks_exact_mut(ni).enumerate() { w.page(k, x); mask(x); } b.step(&x, &mut h, &mut o, &mut tr); for (p, o) in press.iter_mut().zip(o.chunks_exact(7)) { *p = plain_press(o, &own); } w.step(&press, &mut went);
+            if m % 3 == 2 && m < 72 && std::env::var("PATH_SAID").is_ok() { let y = |k: usize| { let mut q: Vec<f32> = (0..c).map(|j| w.truth(j)[k]).collect(); q.sort_by(f32::total_cmp); q[32] }; let tt = z.t + (m + 1) as f32 * 0.012; let q = s[i..].iter().find(|q| q.t >= tt).unwrap(); let mut ps: Vec<f32> = press.iter().map(|p| p[0]).collect(); ps.sort_by(f32::total_cmp);
+                println!("  {:.2} row {:.0} {:.0} | asked stick {:5.2} {:5.2} ({:.2}..{:.2}) | stick {:5.2} {:5.2} | yaw {:5.1} {:5.1} | nose {:5.1} {:5.1} | d {:.2} {:.2} | foot {:.2} {:.2}", tt - z.t, q.row, y(ix[0]), q.p_stick, ps[32], ps[6], ps[57], q.stick, y(ix[5]), q.yaw.to_degrees(), y(yw).to_degrees(), q.nose.to_degrees(), y(ix[2]).to_degrees(), q.d, y(ix[1]), q.foot, y(Truth::index("foot").unwrap())); }
+            for k in 0..c { let y = w.truth(k); if gone[k] == 0 { if y[ph] == 2.0 && !air[k] { air[k] = true; lip[k] = [y[ix[3]] * 3.6, y[ix[2]].to_degrees(), y[yw].to_degrees(), y[ix[1]]]; } if air[k] && y[ph] != 2.0 && y[hi] <= 0.0 && touch[k][0].is_nan() { touch[k] = [y[ix[2]].to_degrees(), y[ix[1]], y[ix[4]].to_degrees(), y[ix[0]], y[yw].to_degrees()]; } if went[k].ended != 0 { fell[k] = y[ix[0]]; } } }
+            for k in 0..c { if gone[k] == 0 { gone[k] = went[k].ended; wide[k] = wide[k].max(w.truth(k)[ix[2]].abs().to_degrees()); } } }
+        wide.sort_by(f32::total_cmp); let mut g = 0f32; for m in 0..steps { if let Some(q) = s.get(i + m) { if q.phase == 1.0 { g = g.max(q.nose.abs().to_degrees()); } } }
+        let say = |v: Vec<f32>| { let mut v: Vec<f32> = v.into_iter().filter(|x| !x.is_nan()).collect(); v.sort_by(f32::total_cmp); if v.is_empty() { "none".into() } else { let g = |p: f32| v[((v.len() - 1) as f32 * p) as usize]; format!("{:.1} ({:.1}..{:.1})", g(0.5), g(0.1), g(0.9)) } };
+        println!("  at the lip: km/h {}, nose {}, yaw {}, d {} | at the touch: nose {}, d {}, way {}, row {} | lost at rows {}, their nose at the touch {}", say(lip.iter().map(|x| x[0]).collect()), say(lip.iter().map(|x| x[1]).collect()), say(lip.iter().map(|x| x[2]).collect()), say(lip.iter().map(|x| x[3]).collect()), say(touch.iter().map(|x| x[0]).collect()), say(touch.iter().map(|x| x[1]).collect()), say(touch.iter().map(|x| x[2]).collect()), say(touch.iter().map(|x| x[3]).collect()), say(fell.clone()), say((0..c).map(|k| if fell[k].is_nan() { f32::NAN } else { touch[k][0] }).collect()));
+        println!("row {row:.0} {:.0} km/h | game: widest nose {g:.0} | practice lost {}/64, widest nose: middle {:.0}, 1 in 10 over {:.0}", z.v * 3.6, gone.iter().filter(|x| **x != 0).count(), wide[32], wide[57]);
+    }
+}
