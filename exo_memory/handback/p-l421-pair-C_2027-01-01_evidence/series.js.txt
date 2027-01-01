@@ -1,0 +1,13 @@
+// node series.js <HH:MM>: runs the pairs of queue.txt one after the other (a line: <a>=<options> <b>=<options>), each through pair.js. A line may be added while it runs.
+// Begins no pair that cannot end by the hour (11 minutes). A file END here, or an empty list for 6 minutes, ends it. Exit 1 if a pair failed.
+const fs=require('fs'),{spawnSync}=require('child_process'),B=__dirname+'/',Q=B+'queue.txt'
+const m=/^(\d\d):(\d\d)$/.exec(process.argv[2]||'');if(!m)throw new Error('the hour, HH:MM')
+const over=new Date();over.setHours(+m[1],+m[2],0,0);const say=s=>{const t=new Date().toTimeString().slice(0,8)+' SERIES '+s;console.log(t);fs.appendFileSync(B+'pair.txt',t+'\n')}
+let i=0,idle=0,bad=0
+for(;;){const l=fs.readFileSync(Q,'utf8').split(/\r?\n/).filter(x=>x.trim()&&!x.startsWith('#'))
+ if(fs.existsSync(B+'END')){say('ended by hand');break}
+ if(Date.now()+11*60e3>over){say('no room for another pair, '+(l.length-i)+' left');break}
+ if(i>=l.length){if(++idle>72){say('nothing more on the list');break}Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,5000);continue}
+ idle=0;const pair=l[i++].trim().split(/\s+/);if(pair.length!==2){say('not a pair: '+pair.join(' '));bad=1;continue}
+ say('pair '+pair.map(x=>x.split('=')[0]).join(', '));const r=spawnSync(process.execPath,[B+'pair.js','15',...pair],{stdio:'inherit',windowsHide:true});if(r.status!==0){say('FAILED, exit '+r.status);bad=1}}
+process.exitCode=bad

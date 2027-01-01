@@ -1,0 +1,47 @@
+diff --git a/driver/brain/net/lesson/src/bin/practise.rs b/driver/brain/net/lesson/src/bin/practise.rs
+index cd78986..d4ac7f7 100644
+--- a/driver/brain/net/lesson/src/bin/practise.rs
++++ b/driver/brain/net/lesson/src/bin/practise.rs
+@@ -27,6 +27,7 @@
+ //! --pedal 1: his foot is copied only while it is braking or flat. Where he coasts he slows by his slide; a pupil that is given the coasting without the slide forgets its braking before a tight bend.
+ //! --button ways: the override is not asked of him but read off the nearest of --ways, where it is written down. A copy holds an override by the push it feels from it, and beside a pupil who does not
+ //! press it says the same: leave it off.
++//! --pull_button: how hard the override alone is pulled to his, all the way; the stick and the foot go by --pull as before. At the strength that lets a driver gain whole laps his button fades.
+ //! The coach goes on saying where the pull to flat counts.
+ //! --blind: so many decisions at the head of every piece and every try are not copied, the memory still being empty: 42, half a second, unless said. A car put down in a slide has left it by then:
+ //! with fewer the slide itself is taught, by a teacher who remembers as little.
+@@ -67,7 +68,7 @@ fn practise() -> Result<End, String> {
+     if a.len() < 4 || a.len() % 2 != 0 {
+         return Err("practise <roads.txt> <page.txt> <folder for versions> <run's name> --from <version> [--option value ...]".into());
+     }
+-    let known = ["from", "feed", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "again", "slower", "stand", "far", "brake", "calm", "teacher", "ways", "near", "leave", "pedal", "button", "deep", "blind", "stick_chance", "spread", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "every", "aside"];
++    let known = ["from", "feed", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "pull_button", "again", "slower", "stand", "far", "brake", "calm", "teacher", "ways", "near", "leave", "pedal", "button", "deep", "blind", "stick_chance", "spread", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "every", "aside"];
+     if let Some(o) = a[4..].iter().step_by(2).find(|o| !o.strip_prefix("--").is_some_and(|o| known.contains(&o))) {
+         return Err(format!("{o}: not known"));
+     }
+@@ -81,6 +82,10 @@ fn practise() -> Result<End, String> {
+         return Err("--judge under 1 and --chance over 0 are wanted".into());
+     }
+     let foot_fade = said("foot_fade").map(|_| num("foot_fade", 0.0)).transpose()?;
++    let pull_button = said("pull_button").map(|_| num("pull_button", 0.0)).transpose()?;
++    if pull_button.is_some() && said("teacher").is_none() {
++        return Err("--pull_button goes with --teacher".into());
++    }
+     if said("begins").is_none() && said("begins_share").is_some() {
+         return Err("--begins_share goes with --begins".into());
+     }
+@@ -268,6 +273,14 @@ fn practise() -> Result<End, String> {
+                 }
+                 _ => lesson,
+             };
++            let lesson = match pull_button {
++                Some(p) if !still => {
++                    let mut copy = lesson.copy;
++                    copy[2] = p;
++                    Lesson { copy, ..lesson }
++                }
++                _ => lesson,
++            };
+             let r = l.round(&lesson)?;
+             let min = t0.elapsed().as_secs_f32() / 60.0;
+             let (now, gone) = (clock.now(l.decisions), clock.gone(l.decisions));

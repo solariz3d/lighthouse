@@ -1,0 +1,14 @@
+# 3: the roads, second seed
+p3_all=pull,0.3,floor,0.3,stick_chance,0.02,seed,2 p3_two=pull,0.3,floor,0.3,stick_chance,0.02,seed,2,roads,C:/consonance-scratch/c-l421-out/pair/roads_two.txt,begins,C:/consonance-scratch/c-l421-out/pair/begins_two.txt
+# 4: the button, third seed: all of him at 0.3, or his button, jacks and gears at 1 with stick and foot left to practice
+p4_all03=pull,0.3,floor,0.3,stick_chance,0.02,seed,3 p4_button=pull,1,floor,1,leave,stick;foot,stick_chance,0.02,seed,3
+# 5: the button again, fourth seed
+p5_all03=pull,0.3,floor,0.3,stick_chance,0.02,seed,4 p5_button=pull,1,floor,1,leave,stick;foot,stick_chance,0.02,seed,4
+# 6 and 7: all of him at 0.3 and his button alone at 1; each beside the run of the same seed without it (p2_own, p3_all, p4_all03, p5_all03)
+p6_both1=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,seed,1 p6_both2=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,seed,2
+# in k_1n from here. 7: the day as it would go, its bigger batch
+n_big1=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,places,16,cars,20,batch,16,seed,1 n_big2=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,places,16,cars,20,batch,16,seed,2
+# 8: the small batch beside it
+n_small1=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,seed,1 n_small2=pull,0.3,floor,0.3,pull_button,1,stick_chance,0.02,seed,2
+# 9: practice cars a third as unlike each other (Alpha, WALL L421), old list; beside the side of Bravo with the old list (same start, teacher, seeds, spread 1)
+n_narrow1=from,C:/consonance-scratch/c-l421-out/versions/p2_own-3,pull,0.3,floor,0.3,stick_chance,0.02,teacher,C:/consonance-scratch/b-l421-out/slide/versions/on10-best,ways,C:/consonance-scratch/b-l421-out/slide/ways_th_o.txt;C:/consonance-scratch/b-l421-out/slide/ways_g.txt,spread,0.35,seed,1 n_narrow2=from,C:/consonance-scratch/c-l421-out/versions/p2_own-3,pull,0.3,floor,0.3,stick_chance,0.02,teacher,C:/consonance-scratch/b-l421-out/slide/versions/on10-best,ways,C:/consonance-scratch/b-l421-out/slide/ways_th_o.txt;C:/consonance-scratch/b-l421-out/slide/ways_g.txt,spread,0.35,seed,2

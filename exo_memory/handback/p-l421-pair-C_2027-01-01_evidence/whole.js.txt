@@ -1,0 +1,8 @@
+// node whole.js <run>..: a run by all its kept versions (1 2 3 4 end): whole laps as of 192 at each, and the means of laps, middle laps, button, nose at the touch, time over 20 degrees
+const fs=require('fs'),J=process.env.CAR==='f'?'C:/consonance-scratch/c-l421-out/pair/n/fresh/judge/':process.env.CAR==='n'?'C:/consonance-scratch/c-l421-out/pair/n/judge/':'C:/consonance-scratch/c-l421-out/again_l/judge/',mid=a=>a.length?[...a].sort((x,y)=>x-y)[a.length>>1]:NaN,mean=a=>{a=a.filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN}
+console.log('run          W at 1 2 3 4 end       mean  F    | spawn s  grid s | button spawn grid | touch | over 20')
+for(const r of process.argv.slice(2)){const at=[],o=[]
+ for(const k of['1','2','3','4','end']){const f=`${J}${r}-${k}.json`;if(!fs.existsSync(f)){at.push('-');continue}const b=JSON.parse(fs.readFileSync(f)),q=x=>b[Object.keys(b).find(n=>n.startsWith(x+' thunder'))],h=q('H'),g=q('G');if(!h||!g){at.push('-');continue}
+  const S=(p,i)=>p.reduce((x,c)=>x+c.s[i],0),T=p=>p.flatMap(c=>c.times),all=[...h,...g],C=all.reduce((x,c)=>x+c.cars,0),W=T(all).length/C*192,F=W+all.flatMap(c=>c.falls).filter(x=>x>=4000&&x<8100).length/C*192
+  at.push(W.toFixed(0));o.push([W,F,mid(T(h)),mid(T(g)),S(h,2)/S(h,0)*100,S(g,2)/S(g,0)*100,mid(all.flatMap(c=>c.touch||[])),S(all,3)/S(all,0)*100])}
+ const m=i=>mean(o.map(x=>x[i]));console.log(`${r.padEnd(12)} ${at.map(x=>x.padStart(4)).join('')}   ${m(0).toFixed(0).padStart(4)}  ${m(1).toFixed(0).padStart(3)}  | ${m(2).toFixed(1)}  ${m(3).toFixed(1)} | ${m(4).toFixed(0)}  ${m(5).toFixed(0)} | ${m(6).toFixed(0)} | ${m(7).toFixed(0)}`)}

@@ -1,0 +1,2 @@
+const fs=require('fs'),D='C:/consonance-scratch/c-l421-out/';let s=fs.readFileSync(D+'laps2/src/main.rs','utf8');const a='if std::env::var("WIDE").is_ok() { all.widths = place::Widths::SPREAD; }';if(s.split(a).length!==2)throw new Error('WIDE: not once')
+s=s.replace(a,'if let Ok(w) = std::env::var("WIDE") { all.widths = place::Widths::SPREAD.share(w.parse().expect("WIDE: a share")); }');fs.writeFileSync(D+'pair/laps4/src/main.rs',s);console.log(fs.readFileSync(D+'pair/laps4/Cargo.toml','utf8'))
