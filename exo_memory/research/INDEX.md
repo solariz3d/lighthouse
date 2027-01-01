@@ -56,6 +56,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `hearing_a_voice_in_a_mix_2026-11-27.md`: Hearing a voice inside a full mix: what has been published, and what it would mean for Listen (the Third Place on L, 2026-11-27)
 - `heavy_footsteps_low_bass_read_2026-11-13.md`: How heavy footsteps are built, and how low bass is heard and located: the read for L199's heavy stomp
 - `his_replays_2027-01-01/`: His driving in the older Mach 6 beside today's, bend by bend: what stays whatever the car, and how it could be taught (`8.md` the plan, `7.md` the doubter first; then the throw, the line, the foot, the mistakes) (2027-01-01, L)
+- `practice_itself_2027-01-01/`: Why our network drives 123.9 s where he drives 101.2, looked for in the practice itself: `9.md` the plan, `8.md` the doubter first; then how much, the learner, the pay, the throw, practice beside game, the speed, how others did it (2027-01-01, L)
 - `how_real_roads_meet_2026-12-25.md`: How real roads meet (librarian, L, 2026-12-25 05:50)
 - `other_ways_roads_meet_2026-12-25.md`: Other ways real roads meet, for our other places (librarian, L, 2026-12-25 06:34)
 - `where_a_road_belongs_2026-12-25.md`: Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:37)
