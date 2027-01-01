@@ -25,6 +25,21 @@ Branch `a-l421-wheels`, e374e4f. `k_1t` stays the car to practise in.
 
 ## FILL: the practised drivers and the landing
 
+## Files git does not hold
+The driver repository's private page `l-to-d-private-2027-01-01`. Unpacked again on L and the same; **not tried on D.** All unpack in `C:/consonance-scratch`.
+| file | what | bytes | sha256, first 16 |
+|---|---|---|---|
+| `HOW.md`, `SUMS.sha256` | begin here | | |
+| `l421-versions.tar.zst` | six versions and the teacher | 16,126,532 | ee849ca4540e399b |
+| `l421-cars-and-lists.tar.zst` | k_1t, k_1s, k_1q, the lists, his gearbox | 688,135 | d0c9a6db31784108 |
+| `l421-practice.tar.zst` | the practice program with Alpha's car | 2,479,890 | 683aa4c354a453e3 |
+| `l421-chain.tar.zst` | Bravo's chain, rebuilt with Alpha's car | 17,589,532 | 84a6caae182d0606 |
+| `l421-drives.tar.zst` | nineteen drives, read | 4,411,154 | 578fe1f81c7b7697 |
+| `l421-wheels.tar.zst` | the four wheels and the tyre work, tools and readings; `bash WHEELS-check.sh` has to end with ALL RIGHT | 232,688,129 | e3e37996406dc4e6 |
+| `l421-quick18.tar.zst` | the best of the last 18 practices | FILL | FILL |
+
+Every run of `roll_real4.exe` needs `MASS=872` before it: without it the tool takes the car for 850 kg and says nothing. Not tried: building the wheel tools again from the pack.
+
 ## First on D, in this order
 1. **Check that it arrived.** The private parcel `l-to-d-private-2027-01-01` on the driver repository, its `HOW.md` first; then `node C:/consonance-scratch/c-l421-out/learn/judge_one.js`, which has to end with THE SAME (36 + 35 of 192, 113.952 and 117.396 s).
 2. **`home`: the newly practised drivers in the game.** `loop/packet_l421_home_2027-01-01.md` stands as written, except for the seats, paths and bases, which are L's. Charlie's order is on `p-l421-quick-C`. Two timed laps each, hotlap spawn, his gearbox (`his_lap_1230_gears.ini`, never `his_lap_1230.ini`), the clock panel on. He is told in a line, not asked: his standing word, 02:00.
