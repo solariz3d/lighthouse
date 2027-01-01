@@ -18,6 +18,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `assetto_whole_world_and_deeper_mod_2026-12-26.md`: The whole world in Assetto, and how deep a mod of ours can go: cheap copies by the patch's trees, blockers, a script, an app, a DLL (web and his installed patch, 2026-12-26)
 - `authority_between_agents_2026-12-22.md`: Rank between agents: when one model is told another is above it, does it trust it over its own read? (librarian, L, 2026-12-22)
 - `builder_ci_cloud_shards_2026-12-03.md`: The builder's CI in the cloud: today's reds, where the time goes, and a sharded run
+- `far_shadows_in_assetto_2027-01-01.md`: Why far canyons' shadows come and go in Assetto, and what can cure it
 - `canyon_skylines_2026-12-23.md`: Why real canyon skylines are uneven over flat beds, how to build that in our 12 km height field, and how to measure it
 - `real_canyon_walls_2027-01-01.md`: What real canyon walls do, and ten tells of a fake one
 - `car_paint_layout_v013_2026-12-27.md`: How the paint lies on each T-180 and proto, measured on the v0.13 cars (librarian, D, 2026-12-27)
