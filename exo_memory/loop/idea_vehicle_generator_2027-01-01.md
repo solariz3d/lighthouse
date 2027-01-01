@@ -1,4 +1,5 @@
 # A Blender tool that makes cars, for the vehicles standing about in our maps (librarian, L, 2027-01-01 02:3x). HUB and ASSETTO; on the list, nothing begun
+**DROPPED by him, 02:27: "nvm forget it lol". Not to be raised again.**
 HIS, 02:26: "https://x.com/Atomic0111/status/2138578067476066733 check this out i seen, i wonder if we could use this tool for designing vehcile props within our maps we make for assetto and the hubs"
 Opened: the post, twelve frames of its film, the shop page (https://atomic1111.gumroad.com/l/vehicle-generator, 1 January). Not bought, not tried.
 - **What:** a Blender add-on, 1.3.1. One slider from supercar to off-road; coupe, sedan, hatch, wagon, crossover between; 200 settings, random ones, save your own. No trucks, buses, vans or wrecks listed.
