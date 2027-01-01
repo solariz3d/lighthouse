@@ -1,0 +1,128 @@
+{
+  "use_when": "You judge two pictures by eye and want figures: a colour off, an outline beside a photograph, a drawing beside the build, what moved, a photograph's camera.",
+  "words": [
+    "measure pictures, a ruler for pictures, OpenCV",
+    "paler, darker, colour off, brightness by area, hub against Assetto",
+    "silhouette, outline against a photograph, proportions, overlap, IoU",
+    "heat map of the worst spots",
+    "his drawing laid over the build, pen lines with nothing near",
+    "line up two pictures from a camera that shifted",
+    "match the camera of a photograph"
+  ],
+  "inputs": {
+    "way": {
+      "what": "areas: light and colour, area by area. outline: the shape of one thing against the reference's. lines: a drawing over what is built. changed: before and after with the camera's shift taken out. camera: where a photograph was taken from",
+      "values": [
+        "areas",
+        "outline",
+        "lines",
+        "changed",
+        "camera"
+      ],
+      "required": true
+    },
+    "first": {
+      "what": "the reference: the hub's picture, the photograph, the drawing, or before",
+      "required": true
+    },
+    "second": {
+      "what": "ours: the game's picture, the model's, the built map, or after; not for camera"
+    },
+    "line-up": {
+      "what": "how the first is laid on the second. no: they are of one camera. size (outline): one size and place, never a stretch. itself (lines, changed): by the marks they share. points: by the pairs given. Nothing: size for outline, itself for changed, else no"
+    },
+    "part": {
+      "what": "only this part of both pictures, x,y,w,h in shares; where a view moves under menus that stand still, give the view alone. Places are then told inside the part",
+      "like": "0.1,0.05,0.8,0.8"
+    },
+    "points": {
+      "what": "for line-up points: four or more pairs, a spot in the first and the same in the second, in shares of each picture",
+      "like": "0.1,0.1>0.12,0.1;0.9,0.1>0.88,0.11;0.9,0.9>0.9,0.92;0.1,0.9>0.1,0.9"
+    },
+    "areas": {
+      "what": "for areas: the parts to compare, by name, in shares of the picture; nothing: 84 squares, the eight furthest off are told",
+      "like": "rock=0.1,0.3,0.2,0.1;sand=0.4,0.7,0.3,0.2"
+    },
+    "first-box": {
+      "what": "for outline: a box round the thing, x,y,w,h in shares, when the picture has neither a see-through nor a plain ground (a photograph)"
+    },
+    "second-box": {
+      "what": "the same for the second"
+    },
+    "first-colour": {
+      "what": "for lines: the pen's colour, as #ff8800; nothing: whatever is not the ground"
+    },
+    "second-colour": {
+      "what": "for lines: the colour the built roads have in the second"
+    },
+    "near": {
+      "what": "for lines: how many dots off still counts as built",
+      "default": "12"
+    },
+    "spots": {
+      "what": "for camera: six or more spots of the model, x,y,z with y up, and where the photograph shows each, in shares",
+      "like": "0,0,0>0.31,0.72;4.6,0,0>0.8,0.7"
+    },
+    "name": {
+      "what": "the name of the sheet and the figures; nothing: the way"
+    }
+  },
+  "out": "The figures in the log and as json, and one jpg: both pictures and where they are off. A figure says how far off, never whether it looks good: that stays with the eye. A camera that moved far past near things cannot be taken out, for near and far shift by different amounts. Areas need the same place, hour and weather; outline needs the same side of the thing, so find the photograph's camera first.",
+  "reset": "Nothing is left in the station; the pictures it reads are never written.",
+  "variations": [
+    {
+      "id": "light-by-area",
+      "what": "named parts of two pictures, by light and colour",
+      "set": {
+        "way": "areas",
+        "first": "hub.png",
+        "second": "game.png",
+        "areas": "rock=0.1,0.3,0.2,0.1;sand=0.4,0.7,0.3,0.2"
+      },
+      "job": "p-d976-world-A_2026-12-27.md"
+    },
+    {
+      "id": "shape-against-photo",
+      "what": "a model's outline against the thing in a photograph",
+      "set": {
+        "way": "outline",
+        "first": "photo.jpg",
+        "first-box": "0.1,0.2,0.8,0.6",
+        "second": "model.png"
+      },
+      "job": "p-d971-dents-P_2026-12-27.md"
+    },
+    {
+      "id": "drawing-over-build",
+      "what": "pen lines over the built map: which have nothing near",
+      "set": {
+        "way": "lines",
+        "first": "drawing.png",
+        "first-colour": "#ff0000",
+        "second": "map.png",
+        "second-colour": "#ffffff"
+      },
+      "job": "p-l412-land-A_2026-12-28.md"
+    },
+    {
+      "id": "changed-but-the-camera-moved",
+      "what": "before and after from a camera that shifted a little",
+      "set": {
+        "way": "changed",
+        "first": "before.png",
+        "second": "after.png"
+      },
+      "job": "p-d521-bank-ramp-O_2026-10-28.md"
+    },
+    {
+      "id": "camera-of-a-photo",
+      "what": "the camera that took a photograph, from spots of the model",
+      "set": {
+        "way": "camera",
+        "first": "photo.jpg",
+        "spots": "0,0,0>0.31,0.72;4.6,0,0>0.8,0.7;4.6,1.4,0>0.8,0.5;0,1.4,0>0.3,0.5;0,0,1.8>0.2,0.8;4.6,0,1.8>0.75,0.82"
+      },
+      "job": "p-d971-dents-P_2026-12-27.md"
+    }
+  ]
+}

@@ -347,6 +347,8 @@ his process list or his disk is ours to clean, and he should never be the one to
     Why: twice in one night. The junctions came from manuals, and no real one was looked at (`exo_memory/research/how_real_roads_meet_2026-12-25.md`).
     The two bridges came from search summaries, though the order said "One look at real ones before drawing"
     (`exo_memory/loop/change_l406_rim_south_2026-12-25.md`); one sags 16 m in its middle, which one photograph would have shown.
+    Where the eye says "paler", "too tall" or "about there", take a figure: `node consonance/benches/bench.js show measure-pictures`
+    (light by area, outline against a photograph, his drawing over the build, what changed). It says how far off, never whether it is good.
     Falsifier: he again names a thing as wrong that a photograph beside it would have shown.
 
 14. The joints first, for anything built out of parts. Before the shape is drawn, the builder writes down where its parts meet and what
