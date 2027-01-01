@@ -1,5 +1,7 @@
 # One scale under every theme: what graphic design says about sizes, and the scale drawn from it (2027-01-01)
 
+**JUDGED BY HIM, 04:16, and turned down:** "it made me realize we had it right in the beginning, except the top right where it says rescan, in the new one that formatting is better". The sources below are as read; the scale I drew from them lost to the first sizing when he saw the two side by side. Do not build it, and do not bring it back for the other themes. Kept: the last key in the bar matches the tabs and stands 16 from the edge.
+
 His, 04:04: "wide lettering and then its close, we just need to unslopify the sizing with real design philosophy of graphic design, we may have some research on hand, but should do new research too". His, 04:05: "what we learn could also affect all themes if we learn how to do it right".
 
 Ours, opened again: `clean_ui_design_sources_2026-11-26.md` (one scale, one factor per look), `ui_unslop_guide_2026-10-27.md` (spacing first; same kind of gap, same size), `ai_slop_ui_survey_2026-10-29.md` (the tell: most sizes within 15% of each other).

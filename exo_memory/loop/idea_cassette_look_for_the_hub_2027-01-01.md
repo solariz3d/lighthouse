@@ -32,3 +32,11 @@
 **Done:** one scale under every theme, `research/one_scale_for_every_theme_2027-01-01.md`. Shown before and after on the same artifact: new theme (Drive, Content), his Hub theme (Drive), and the cassette with its grid. Styles: `C:/consonance-scratch/lib-euro-0101/app/themes/scale.css`, over the others; dressed by `lib-euro-0101-work/scale.js`, photographed by `n.sh <name>`; the list row is 32 in `content/page.js`.
 **For the build, in this order:** the scale first, for every look (it is the floor the rest stands on), then the cassette, then the new theme.
 **Open:** his eye on the sizes, and the theme's name.
+
+## His answer, 04:16
+**HIS:** "it made me realize we had it right in the beginning, except the top right where it says rescan, in the new one that formatting is better"
+
+**Decided:** the FIRST sizing stays, everywhere, in the themes there are too; the one scale is out. Kept from it: Rescan matches the tabs (28 high, same letters) and stands 16 from the edge. I read "right in the beginning" as the cassette too; said so to him.
+**Done:** `themes/corner.css` over `nova-type.css`; `scale.css` is not loaded; the list row is back to 28. Shown on the same artifact.
+**For the build, now:** the corner, the cassette, the new theme. In the app the window's own buttons stand right of Rescan: there the 16 is the gap to them, not to the edge.
+**Open:** the theme's name; his word to build.
