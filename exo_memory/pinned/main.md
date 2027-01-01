@@ -28,34 +28,34 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 2027-01-01 12:3x: on D
+## State, 2027-01-01 15:4x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- L421: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600. Practised ones come round more often, no quicker; 7 of 8 falls at the Bus Stop.
-- **OPEN, HUB: D1007, the canyon walls** (`loop/map_canyon_walls_2027-01-01.md`): B `land`, C `paint`, then C `look`. No release, hub build or Assetto map before his look. Its order carries the shadow cure: `loop/result_far_shadows_2027-01-01.md`.
-- **OPEN, ASSETTO: graph_D1008** (orders say `LAP: D1002`): `car` A (practice loses at the Bus Stop as the game does), `teach` E (his line, his button), then `drive` E in the game. Landing: `packet_d1008_landing_2027-01-01.md`; Echo's room change (`e-red-awake`) goes with the first landing. Then: two drivers that see each other.
-- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause (three wrong in a night). Say "I think" until a second reading stands.
+- Driver on Thunderhead: home 4 laps of 4, best 113.92 (he 101.2). Build with `FIRST_NOSE=15`. Practised on, lost at the Bus Stop 2 of 2: no practice car knows that edge.
+- **OPEN, ASSETTO: graph_D1011** (orders say `LAP: D1002`): `edge` A (practice car, edge in second), `bend` E (the real car put down before the Bus Stop again and again; his way), `pace` C (seed 102's 2 s without its two falls), then `drive` E. Landing: `packet_d1011_landing_2027-01-01.md`. After it: two drivers that see each other (Bravo is free).
+- **WAITS FOR HIS LOOK, HUB: D1007, the canyon walls** (`Z:/consonance/c-d1007/page/1_better.jpg`, `2_still_wrong.jpg`; branch c-d1007-ribs f843cf18, not pushed). Better in every group; the librarian would land it. No third round, no landing before his word.
+- D1010 landed: hub 071a49bc installed 14:50 (cards, Night Tape); T-180 main 257f670a. Leftovers, the hold hook, the faster map: the list in the one-inquiry rule.
+- tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
+- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
-- L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 record branches: never pushed.
-- Never merge a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
+- Never pushed: L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 records. Never merged: a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Harmonia is pane R on D, Q on L.
-- T-180: D990 landed (main 8f322f8c); bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
-- No map into his game before one picture from the game is looked at.
-- **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The first public package of the map waits for his word.
+- T-180: bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
+- **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The map goes public at his word.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
 - **A written, checked world goes into his game at once when it is closed (LIB does it); his drive is the trial.** Opponents never in our world (his).
 - `app/home/intro/**` is LIB's.
 - **A red on form twice rings nobody**, and a pane waiting for his go stops whole: look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on** (loop/change_light_work_while_he_drives_2026-12-26.md).
-- **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which. Table: loop/hub_and_assetto_2026-12-26.md.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. 5c7e0c68, d306fc84, bd640809 and c7be659a (his hub now) are on it: private page only.
+- **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which.
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. On it, private page only: 5c7e0c68, d306fc84, bd640809, c7be659a, 34f0a745, de99335e (his hub now, `his-d1010-NEVER-PUSH`).
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
-- **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
+- **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`.
 - HOLD for his yes: O D939, A D940, C D942.
 - HELD until D940's world is written: Assetto's general light, `loop/map_assetto_general_light_2026-12-26.md`.
-- **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Orders: the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
+- **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Research goes in READ FIRST. A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
-- Assetto as good-looking as the hub (his 11:00). C: over 60 GB.
+- Assetto as good-looking as the hub (his 11:00).
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).
