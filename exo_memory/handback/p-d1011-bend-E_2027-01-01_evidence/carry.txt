@@ -1,0 +1,9 @@
+# E's carry (D1011, bend handed on, 2027-01-01 17:3x)
+- **The Bus Stop his way is found, in the game:** the gas held at 0.35 from the end of the brake until the nose has been out and is back (GAS_THROUGH=0.35 in the seat): lost 0 of 15, the parent from the same starts 6 of 15 (on a lap's tyres 17 of 35 in all), nose 23 for 46 at row 2,080, 0.16 s quicker from 1,900 to 2,440. 0.6: 1 of 15. Flat: the nose stands at 34, but 15 of 15 off the edge at 2,105: he comes in 8 m out, ours from the middle.
+- **Parent and 101 are equally good there: 11 of 20 each.** My D1008 word that practice made it worse stood on two drives. Two drives say nothing.
+- **The bench:** plan.sh <folder> <starts> <seed> <name:brain:keep ..> with ROW=10; build.sh <folder> e_d906_<name> <limit s>; open.sh <folder> <name>. 28 s a pass. Stop between two passes: touch <plan>/bench.txt.stop. Lap against bench: 0 of 7 beside 17 of 35 (p 0.02): compare only inside one opening.
+- Put down at row 10 (level, straight), never at 1,785 (wheels stand, 20 km/h slower, nobody falls). setCarPosition makes the tyres 0 C: warm them after it, each wheel its own.
+- bench_keep counts from BEND_ROW on. GAS_THROUGH in the car's settings counts EVERYWHERE and was not driven on a whole lap: it bites where the net presses less, rows 1,415, 1,972, 4,713, 4,882; at 1,415 and 4,713 it wants the brake again right after.
+- Packet `drive` comes when Alpha's and Charlie's pages are in: first the parent with GAS_THROUGH=0.35, whole laps.
+- Hold guard at the head of EVERY shell command: test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }
+- He watches: answer him first, plainly.
