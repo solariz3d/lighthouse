@@ -60,6 +60,7 @@ His, 2026-12-21 02:05 L: "just make sure moving forward, all research done gets 
 - `his_replays_2027-01-01/`: His driving in the older Mach 6 beside today's, bend by bend: what stays whatever the car, and how it could be taught (`8.md` the plan, `7.md` the doubter first; then the throw, the line, the foot, the mistakes) (2027-01-01, L)
 - `one_scale_for_every_theme_2027-01-01.md`: One scale under every theme: what graphic design says about sizes, and the scale drawn from it (2027-01-01)
 - `practice_itself_2027-01-01/`: Why our network drives 123.9 s where he drives 101.2, looked for in the practice itself: `9.md` the plan, `8.md` the doubter first; then how much, the learner, the pay, the throw, practice beside game, the speed, how others did it (2027-01-01, L)
+- `speed_up_2027-01-01/`: What slows the project most, eight researchers and a reader after them: `0_what_to_do_first.md` first, it corrects three of the others; then frames in Assetto, canyon walls, the far shadow, honest practice, two drivers, where laps lose time, what is really open, the hub's weight (2027-01-01, D)
 - `how_real_roads_meet_2026-12-25.md`: How real roads meet (librarian, L, 2026-12-25 05:50)
 - `other_ways_roads_meet_2026-12-25.md`: Other ways real roads meet, for our other places (librarian, L, 2026-12-25 06:34)
 - `where_a_road_belongs_2026-12-25.md`: Where a road or a junction has to be to work (librarian, L, 2026-12-25 06:37)
