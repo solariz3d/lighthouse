@@ -1198,7 +1198,7 @@ pub fn extend_row(lap: &str, old: &str, new: &str, added: &[String], at: u64) ->
 }
 
 /// The new file against the registered one, by the schema alone: Ok(the added node ids, in the new file's order), or why it is not
-/// an extension. Nothing registered may change; only nodes, and edges into them, are added.
+/// an extension. Nothing registered may change; only nodes, and edges into them, are added, and paths to a node's `allow` (`widened`).
 pub fn extension_problem(old: &Schema, new: &Schema) -> Result<Vec<String>, String> {
     if new.lap != old.lap {
         return Err(format!("the file says lap {}, the registered graph lap {}", new.lap, old.lap));
@@ -1212,7 +1212,7 @@ pub fn extension_problem(old: &Schema, new: &Schema) -> Result<Vec<String>, Stri
     for o in &old.nodes {
         match new.nodes.iter().find(|n| n.id == o.id) {
             None => return Err(format!("node {} is gone: an extension only adds", o.id)),
-            Some(n) if n != o => return Err(format!("node {} changed: a registered node cannot be changed, only added to", o.id)),
+            Some(n) if n != o && !grows(o, n) => return Err(format!("node {} changed: a registered node cannot be changed; only paths may be added to its allow", o.id)),
             Some(_) => {}
         }
     }
@@ -1224,8 +1224,8 @@ pub fn extension_problem(old: &Schema, new: &Schema) -> Result<Vec<String>, Stri
         }
     }
     let added: Vec<String> = new.nodes.iter().filter(|n| !old.nodes.iter().any(|o| o.id == n.id)).map(|n| n.id.clone()).collect();
-    if added.is_empty() {
-        return Err("it adds no node: an extension adds at least one".to_string());
+    if added.is_empty() && widened(old, new).is_empty() {
+        return Err("it adds no node, and no path to a node's allow: an extension adds at least one".to_string());
     }
     for e in new.edges.iter().filter(|e| !old.edges.iter().any(|o| o.from == e.from && o.to == e.to)) {
         if !added.contains(&e.to) {
@@ -1238,6 +1238,18 @@ pub fn extension_problem(old: &Schema, new: &Schema) -> Result<Vec<String>, Stri
     Ok(added)
 }
 
+/// Is `new` the node `old` with paths added to its allow-list, and nothing else touched?
+fn grows(old: &crate::graph_register::Node, new: &crate::graph_register::Node) -> bool {
+    let same = crate::graph_register::Node { allow: old.allow.clone(), ..new.clone() } == *old;
+    same && new.allow.len() > old.allow.len() && old.allow.iter().all(|p| new.allow.contains(p))
+}
+
+/// The registered nodes whose allow-list the new file adds to. Why it may: a list that missed a path is the chair's to mend, and the
+/// pane that met it is awake with its red given back (`red_return`); a new node for it would cost a new packet.
+pub fn widened(old: &Schema, new: &Schema) -> Vec<String> {
+    old.nodes.iter().filter(|o| new.nodes.iter().any(|n| n.id == o.id && grows(o, n))).map(|o| o.id.clone()).collect()
+}
+
 /// The extension against the ledger, under the locks: None, or why not now. `flying`: this lap's nodes being handed on now.
 pub fn extension_ledger_problem(old: &Schema, new: &Schema, ledger: &str, lap: &str, old_digest: &str, flying: &[String]) -> Option<String> {
     if !flying.is_empty() {
@@ -1247,6 +1259,11 @@ pub fn extension_ledger_problem(old: &Schema, new: &Schema, ledger: &str, lap: &
         return Some(format!("the pass's one ring went out already ({END_TO}, or MAIN): a late node cannot join a pass that is rung"));
     }
     let reds = red_records(ledger, lap, old_digest);
+    for id in widened(old, new) {
+        if already_green(ledger, lap, &id, old_digest) || reds.contains_key(&id) {
+            return Some(format!("node {id} changed: it was handed on already, so its allow-list is no longer read and cannot be added to"));
+        }
+    }
     for e in new.edges.iter().filter(|e| !old.edges.iter().any(|o| o.from == e.from && o.to == e.to)) {
         if !old.nodes.iter().any(|n| n.id == e.from) {
             continue;
@@ -1307,6 +1324,7 @@ pub fn extend_at(root: Option<&Path>, rel: &str, data: &Path, now: u64, git: &mu
     if let Some(why) = extension_ledger_problem(&old, &new, &ledger, &lap, reg.digest.trim(), &flying) {
         return Err(why);
     }
+    let wider = widened(&old, &new);
     append_row(&ledger_path, &extend_row(&lap, reg.digest.trim(), &blob, &added, now)).map_err(|e| format!("the ledger's extension row could not be written ({e}); nothing is extended"))?;
     let row = serde_json::json!({ "lap": lap, "path": rel, "digest": blob, "at": now, "by": "chair", "extends": reg.digest.trim() });
     append_row(&data.join(REGISTRY), &row).map_err(|e| {
@@ -1314,11 +1332,13 @@ pub fn extend_at(root: Option<&Path>, rel: &str, data: &Path, now: u64, git: &mu
     })?;
     drop(claims);
     Ok(format!(
-        "register_graph (extend): {lap} {rel} extended, git-blob {} → {blob}: {} node(s) added ({}); every green, red and delivery under the \
+        "register_graph (extend): {lap} {rel} extended, git-blob {} → {blob}: {} node(s) added ({}), {} allow-list(s) added to ({}); every green, red and delivery under the \
          registered file is carried forward; hand_on refuses it if the file changes",
         reg.digest.trim(),
         added.len(),
-        added.join(", ")
+        added.join(", "),
+        wider.len(),
+        wider.join(", ")
     ))
 }
 
@@ -1467,19 +1487,46 @@ pub(crate) fn handback_bar(handback: &str, text: &str) -> Option<String> {
     ))
 }
 
-/// D751 (C), lever 1: A FORM-ONLY RED GOES BACK TO THE PANE. Before its reply `hand_on` runs every out-edge's gates but `tests`
-/// (`quick_gate`; tests can take 45 min and run on the thread as before). When there is a red and every red is a form red
-/// (graph_gates.rs, "A FORM RED"), the reply is the refusal, naming each line to fix: no row is written, nothing goes down the graph,
-/// the pane stays awake and hands on again. Any other red beside a form red takes the red route, as before. A node is handed back at
-/// most `FORM_RETURNS` times per registration; past that a form red takes the red route too, so a pane that cannot fix it still
-/// reaches Harmonia. The count lives in memory, so an app restart starts it again.
-pub(crate) const FORM_RETURNS: u32 = 2;
+/// A RED IS NOT HANDED ON. When a gate is red the hand-back goes back to its pane, naming each red: no row is written, nothing goes
+/// down the graph, the pass is not told, and the pane stays awake with its thread, mends it and hands on again, as often as it takes.
+/// It becomes a red, and the pass goes on without it, only when the pane says it cannot mend it: a verdict line that says RED or HOLD
+/// (`graph_gates::says_cannot`), whatever gates the edge lists. Why: a red used to end the node at once and start its pane fresh, so a
+/// two-path fix cost a new node and a new packet, and the one who knew the work was gone. Every gate but `tests` runs before the reply
+/// (`quick_gate`; tests can take 45 min), and its red is the reply; a tests red is told to the pane from the thread (`give_back`).
+/// Not returned, because no pane can mend it: an edge with no gates or no end, and a packet that could not be delivered.
+pub(crate) fn red_return(lap: &str, from: &str, results: &[GateResult], cannot: bool) -> Option<String> {
+    let reds: Vec<&GateResult> = results.iter().filter(|r| !r.ok).collect();
+    if reds.is_empty() || cannot {
+        return None;
+    }
+    let mut names: Vec<&str> = reds.iter().map(|r| r.name.as_str()).collect();
+    names.dedup();
+    let mut each: Vec<String> = reds.iter().map(|r| format!("- {}: {}", r.name, r.out)).collect();
+    each.dedup();
+    Some(format!(
+        "returned to you (red: {}): lap {lap} {from} was not handed on. Nothing was recorded, nothing went down the graph, and you stay \
+         awake. Mend each line below, then hand_on again with the same path:\n{}\nIf one is not yours to mend (the graph's list, another \
+         seat's file), raise_pull at M and hand on once it is settled. If it cannot be mended, write `VERDICT: RED` in the hand-back \
+         with the reason and hand on: then it is recorded as a red and the pass goes on without it.",
+        names.join(", "),
+        each.join("\n")
+    ))
+}
+
+/// Does the hand-back itself say it cannot pass? A file that cannot be read says nothing, so its red goes back to the pane.
+fn cannot_mend(root: Option<&Path>, handback: &str) -> bool {
+    let path = match root {
+        Some(r) if !Path::new(handback).is_absolute() => r.join(handback),
+        _ => PathBuf::from(handback),
+    };
+    std::fs::read_to_string(path).is_ok_and(|t| crate::graph_gates::says_cannot(&t))
+}
 
 /// How many times a node whose tests never started is asked to hand on again, per registration; past that it takes the red route, whose
-/// record says the tests did not run and why. Counted beside the form returns, under a key of its own.
+/// record says the tests did not run and why. The count lives in memory, so an app restart starts it again.
 const NOT_RUN_ASKS: u32 = 3;
 
-static FORM_RETURNED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
+static ASKED: Mutex<Option<std::collections::HashMap<String, u32>>> = Mutex::new(None);
 
 /// The gates hand_on runs before its reply: every gate but `tests`, which the thread runs. Of `tests` only its form fault is asked
 /// here (a file never added to git, a BASE: line missing); anything else counts as passed until the thread runs it.
@@ -1493,30 +1540,13 @@ pub(crate) fn quick_gate(name: &str, ctx: &GateCtx) -> GateResult {
     run_gate(name, ctx)
 }
 
-/// The refusal to hand back, when there is a red, every red is a form red, and the node has been handed back fewer than
-/// `FORM_RETURNS` times (`returned`). None: the hand_on goes on as before (green, or the red route).
-pub(crate) fn form_return(lap: &str, from: &str, results: &[GateResult], returned: u32) -> Option<String> {
-    let reds: Vec<&GateResult> = results.iter().filter(|r| !r.ok).collect();
-    if reds.is_empty() || returned >= FORM_RETURNS || !reds.iter().all(|r| crate::graph_gates::is_form(r.ok, &r.out)) {
-        return None;
-    }
-    let each: Vec<String> = reds.iter().map(|r| format!("- {}: {}", r.name, r.out)).collect();
-    Some(format!(
-        "returned to you (form only, {} of {FORM_RETURNS}): lap {lap} {from}'s hand-back is red only on its form, so nothing was recorded \
-         and nothing went down the graph. Fix each as its line says (the work itself stands), then hand_on again:\n{}\nPast {FORM_RETURNS} \
-         returns a form red takes the red route.",
-        returned + 1,
-        each.join("\n")
-    ))
-}
-
-fn form_returned(key: &str) -> u32 {
-    let g = FORM_RETURNED.lock().unwrap_or_else(|p| p.into_inner());
+fn asked(key: &str) -> u32 {
+    let g = ASKED.lock().unwrap_or_else(|p| p.into_inner());
     g.as_ref().and_then(|m| m.get(key).copied()).unwrap_or(0)
 }
 
-fn count_form_return(key: &str) {
-    let mut g = FORM_RETURNED.lock().unwrap_or_else(|p| p.into_inner());
+fn count_ask(key: &str) {
+    let mut g = ASKED.lock().unwrap_or_else(|p| p.into_inner());
     *g.get_or_insert_with(Default::default).entry(key.to_string()).or_insert(0) += 1;
 }
 
@@ -1607,7 +1637,7 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
         return out;
     }
-    // D751 lever 1: a form-only red goes back to this pane now, with no record (`form_return`)
+    // a red goes back to this pane now, with no record, unless its hand-back says it cannot be mended (`red_return`)
     let mut quick: Vec<GateResult> = Vec::new();
     if let Some(why) = crate::guarded(|| quick = run_each(&p, handback, &quick_gate).into_iter().flat_map(|(_, _, r)| r).collect()) {
         unclaim(&key);
@@ -1615,11 +1645,9 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         crate::chair_audit(app, format!("hand_on {letter} REFUSED — {out}"));
         return out;
     }
-    let fkey = format!("{key}/{}", p.reg.digest);
-    if let Some(out) = form_return(&lap, &p.from, &quick, form_returned(&fkey)) {
-        count_form_return(&fkey);
+    if let Some(out) = red_return(&lap, &p.from, &quick, cannot_mend(root.as_deref(), handback)) {
         unclaim(&key);
-        crate::chair_audit(app, format!("hand_on {letter} RETURNED (form only) — {}", out.lines().next().unwrap_or_default()));
+        crate::chair_audit(app, format!("hand_on {letter} RETURNED — {key}: {}", out.lines().next().unwrap_or_default()));
         return out;
     }
     let to = match &p.ready {
@@ -1632,18 +1660,19 @@ pub(crate) fn hand_on_exec(app: &tauri::AppHandle, from: Option<&str>, handback:
         format!(
             "accepted: lap {lap} {}→{to}. This node is a sink (no edge out): the graph's land gates run now. On green this session \
              starts fresh (its transcript is set aside), and once every node not downstream of a red is in the app rings {END_TO} (the \
-             lander) once with every node's hand-back; until then the board says which nodes are left. On red the pass goes on without \
-             this node: its record goes to {END_TO} in that ring, not to land. Only {END_TO} not awake rings MAIN, red, with the \
-             reason. The outcome goes to the board. Nothing more is owed from you.",
+             lander) once with every node's hand-back; until then the board says which nodes are left. A red comes back \
+             to you to mend, and you stay awake; only a hand-back that says RED or HOLD goes on as a red, for {END_TO}'s record and not to land. Only {END_TO} not awake rings MAIN, red, with the \
+             reason. The outcome goes to the board. Nothing more is owed from you unless it comes back.",
             p.from
         )
     } else {
         crate::chair_audit(app, format!("hand_on {letter}: lap {lap} {}→{to} accepted; gates running", p.from));
         format!(
             "accepted: lap {lap} {}→{to}. Every out-edge's gates run now; when all are green each next pane gets its packet (a node \
-             joining several edges gets it when its last one is green) and this session starts fresh; on any red nothing is \
-             delivered from this node and the pass goes on without it: its record (the gate output) goes to {END_TO} in the pass's \
-             one ring, not to land. The outcome goes to the board. Nothing more is owed from you on this node.",
+             joining several edges gets it when its last one is green) and this session starts fresh. On any red nothing is \
+             delivered: it comes back to you to mend, and you stay awake; only a hand-back that says RED or HOLD goes on as a red, its \
+             record to {END_TO} in the pass's one ring, not to land. The outcome goes to the board. Nothing more is owed from you on \
+             this node unless it comes back.",
             p.from
         )
     };
@@ -1918,21 +1947,33 @@ fn again_words(handback: &str, key: &str, why: &str) -> String {
 
 /// The tests never started: no row is written, nothing goes down the graph, the pane keeps its thread and is told to hand on again.
 fn ask_again(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, why: &str) {
-    use tauri::Manager;
     let key = format!("{}/{}", p.reg.lap, p.from);
-    let told = match crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)) {
-        Some((pane, _)) => {
-            let text = again_words(handback, &key, why);
-            app.state::<crate::Inbox>().push(&pane, crate::with_send_stamp(&text, chrono::Utc::now()), format!("hand on again: {key}"), std::time::Instant::now());
-            "its pane is told to hand on again"
-        }
-        None => "no pane has that letter, so nobody is told but this row",
-    };
+    let told = tell_pane(app, letter, &again_words(handback, &key, why), format!("hand on again: {key}"));
     crate::chair_audit(app, format!("hand_on {letter}: {key} NOT RUN — {why}; no red is recorded; {told}"));
 }
 
-/// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); any red → `red` (the pass goes on without this node)
-/// and nothing is delivered from it. Then a sink joins at Harmonia (`land_sink`); any other node delivers each edge (`fan_out`)
+/// A red found on the thread (the tests), after the reply said "accepted": the same return, told to the pane (`red_return`).
+fn give_back(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, words: &str) {
+    let key = format!("{}/{}", p.reg.lap, p.from);
+    let text = format!("[delivery, from the app — not the keeper] Your hand_on of {handback} ({key}) came back. {words}");
+    let told = tell_pane(app, letter, &text, format!("returned: {key}"));
+    crate::chair_audit(app, format!("hand_on {letter} RETURNED — {key}: {}; {told}", words.lines().next().unwrap_or_default()));
+}
+
+/// Into the pane's queue, by its letter. What was done, for the board.
+fn tell_pane(app: &tauri::AppHandle, letter: &str, text: &str, label: String) -> &'static str {
+    use tauri::Manager;
+    match crate::read_letters().into_iter().find(|(_, l)| l.eq_ignore_ascii_case(letter)) {
+        Some((pane, _)) => {
+            app.state::<crate::Inbox>().push(&pane, crate::with_send_stamp(text, chrono::Utc::now()), label, std::time::Instant::now());
+            "its pane is told to hand on again"
+        }
+        None => "no pane has that letter, so nobody is told but this row",
+    }
+}
+
+/// Steps 2-4, on the thread. Every edge's gates first (a sink's land gates); a red goes back to the pane (`give_back`), or, when its
+/// hand-back says it cannot be mended, → `red` (the pass goes on without this node); nothing is delivered from it either way. Then a sink joins at Harmonia (`land_sink`); any other node delivers each edge (`fan_out`)
 /// and retires once, or goes `red` naming every edge that was not delivered. D735: a green node in a pass that already has a red
 /// may be the last one in, so it asks the pass (`settle`) before it retires.
 fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, root: Option<&Path>) {
@@ -1941,9 +1982,15 @@ fn finish(app: &tauri::AppHandle, letter: &str, handback: &str, p: &Prepared, ro
     let results: Vec<GateResult> = runs.iter().flat_map(|(_, _, r)| r.clone()).collect();
     let red_edge = runs.iter().find(|(_, ok, _)| !ok).map(|(e, _, _)| e);
     let asks = format!("{lap}/{}/{}/not run", p.from, p.reg.digest);
-    if let Some(why) = not_run_again(&runs, form_returned(&asks)).filter(|_| red_edge.is_some()) {
-        count_form_return(&asks);
+    if let Some(why) = not_run_again(&runs, asked(&asks)).filter(|_| red_edge.is_some()) {
+        count_ask(&asks);
         ask_again(app, letter, handback, p, &why);
+        return;
+    }
+    // tests that never started, asked for often enough, are not the pane's to mend: they go on as a red below
+    let cannot = cannot_mend(root, handback) || (red_edge.is_some() && only_not_run(&runs));
+    if let Some(words) = red_return(lap, &p.from, &results, cannot) {
+        give_back(app, letter, handback, p, &words);
         return;
     }
     if runs.is_empty() || red_edge.is_some() {
@@ -3857,6 +3904,39 @@ mod tests {
         x.refused("node n1 changed");
     }
 
+    const N1: &str = r#""handback":"exo_memory/handback/h1.md","allow":[]"#;
+    const N1_WIDER: &str = r#""handback":"exo_memory/handback/h1.md","allow":["consonance/x.rs"]"#;
+
+    /// The list missed a path, and the node is not handed on: the path is added, no node is, and what was green stays green.
+    #[test]
+    fn a_path_is_added_to_the_list_of_a_node_not_yet_handed_on() {
+        let x = Ext::new("D993");
+        x.row(edge_row("D993", "n2", Some("n3"), &[], true, 20, &x.d1));
+        let now = std::fs::read_to_string(x.repo.join(x.rel())).unwrap();
+        assert!(now.contains(N1), "the probe's node: {now}");
+        x.write(&now.replacen(N1, N1_WIDER, 1));
+        let said = x.extend().expect("refused");
+        assert!(said.contains("1 allow-list(s) added to (n1)"), "{said}");
+        assert!(already_green(&x.ledger(), "D993", "n2", &x.d2()) && !already_green(&x.ledger(), "D993", "n1", &x.d2()));
+    }
+
+    #[test]
+    fn a_path_taken_off_or_swapped_on_a_node_s_list_is_refused() {
+        let n = |allow: &[&str]| crate::graph_register::Node { id: "n1".into(), pane: "E".into(), packet: "p".into(), handback: "h".into(), allow: ids(allow), tests: vec![] };
+        assert!(grows(&n(&["a"]), &n(&["a", "b"])), "control: added");
+        assert!(!grows(&n(&["a", "b"]), &n(&["a"])) && !grows(&n(&["a"]), &n(&["b", "c"])) && !grows(&n(&["a"]), &n(&["a"])));
+        assert!(!grows(&n(&["a"]), &crate::graph_register::Node { pane: "B".into(), ..n(&["a", "b"]) }), "another pane beside it");
+    }
+
+    #[test]
+    fn a_node_already_red_cannot_have_its_list_added_to() {
+        let x = Ext::new("D994");
+        x.row(red_row("D994", "n1", None, "1 of 1 gates red", &[], 20, &x.d1, "h1.md"));
+        let now = std::fs::read_to_string(x.repo.join(x.rel())).unwrap();
+        x.write(&now.replacen(N1, N1_WIDER, 1));
+        x.refused("node n1 changed");
+    }
+
     #[test]
     fn p_changing_a_node_that_is_running_is_refused() {
         // n2 delivered (its root marker), not handed on: running. Its packet path changes.
@@ -4029,7 +4109,7 @@ mod tests {
         x.refused("\"land_gates\" changed");
     }
 
-    // ── D751 lever 1: a form-only red goes back to the pane ──────────────────────────────────────────────────────────────────────
+    // ── a red goes back to its pane, until the pane says it cannot mend it ──────────────────────────────────────────────────────────────────────
 
     #[test]
     fn a_red_that_is_only_a_run_that_never_started_is_told_from_every_other() {
@@ -4070,36 +4150,48 @@ mod tests {
         format!("{}{why}", crate::graph_gates::FORM)
     }
 
+    /// The morning this came from: one red of six, two files off the node's list, and the pane was started fresh with the fix in hand.
     #[test]
-    fn a_form_only_red_is_returned_to_the_pane_naming_what_to_fix() {
-        let results = [gr(true, "scope", "3 changed path(s)"), gr(false, "verdict", &form_out("h1.md carries no VERDICT: line"))];
-        let out = form_return("D900", "n1", &results, 0).expect("a form-only red goes back to the pane");
-        assert!(out.starts_with("returned to you (form only, 1 of 2)"), "{out}");
-        assert!(out.contains("- verdict: ") && out.contains("carries no VERDICT: line"), "names the line to fix: {out}");
-        assert!(!out.contains("scope"), "a green gate is not listed: {out}");
+    fn a_red_is_returned_to_its_pane_naming_what_to_mend() {
+        let scope = "2 of 23 changed path(s) outside node n1's allow-list: CHANGELOG.md, a.lua";
+        let out = red_return("D900", "n1", &[gr(true, "map", "no source file created"), gr(false, "scope", scope)], false).expect("a red goes back to the pane");
+        assert!(out.starts_with("returned to you (red: scope)") && out.contains(&format!("- scope: {scope}")), "{out}");
+        assert!(!out.contains("- map"), "a green gate is not listed: {out}");
+        assert!(out.contains("hand_on again") && out.contains("raise_pull") && out.contains("`VERDICT: RED`"), "what to do next: {out}");
     }
 
     #[test]
-    fn a_form_red_beside_a_real_red_takes_the_red_route() {
-        let form = gr(false, "verdict", &form_out("no VERDICT: line"));
-        for real in [gr(false, "scope", "1 of 3 changed path(s) outside node n1's allow-list"), gr(false, "verdict", "h1.md says VERDICT: HOLD at line 3"),
-                     gr(false, "private", "the hand-back names a path into the private folder")] {
-            assert_eq!(form_return("D900", "n1", &[form.clone(), real.clone()], 0), None, "{real:?}");
+    fn every_kind_of_red_is_returned() {
+        for red in [gr(false, "verdict", &form_out("no VERDICT: line")), gr(false, "scope", "outside"), gr(false, "private", "names a private path"),
+                    gr(false, "tests", "exit 1"), gr(false, "digest", "changed"), gr(false, "lap", "closed"), gr(false, "map", "no row")] {
+            assert!(red_return("D900", "n1", &[red.clone()], false).is_some(), "{red:?}");
         }
     }
 
     #[test]
-    fn a_node_is_returned_at_most_form_returns_times_then_takes_the_red_route() {
-        let results = [gr(false, "map", &form_out("names no BASE: line"))];
-        assert!(form_return("D900", "n1", &results, FORM_RETURNS - 1).is_some_and(|o| o.contains(&format!("{FORM_RETURNS} of {FORM_RETURNS}"))));
-        assert_eq!(form_return("D900", "n1", &results, FORM_RETURNS), None, "past the bound the red route takes it");
-        assert_eq!(FORM_RETURNS, 2);
+    fn a_red_the_pane_says_it_cannot_mend_goes_on_as_a_red() {
+        let results = [gr(false, "scope", "outside"), gr(false, "verdict", "h1.md says VERDICT: RED at line 1")];
+        assert_eq!(red_return("D900", "n1", &results, true), None);
+    }
+
+    #[test]
+    fn the_hand_back_says_it_cannot_be_mended_by_its_verdict_line_alone() {
+        let d = std::env::temp_dir().join(format!("consonance_cannot_mend_{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let hb = d.join("h1.md");
+        for (text, cannot) in [("VERDICT: RED\nBRIEF: held\n", true), ("# h\r\nVERDICT: HOLD\r\n", true), ("VERDICT: GREEN\nthe gate was RED before\n", false), ("no verdict, RED\n", false), ("", false)] {
+            std::fs::write(&hb, text).unwrap();
+            assert_eq!(cannot_mend(None, &hb.display().to_string()), cannot, "{text:?}");
+            assert_eq!(cannot_mend(Some(&d), "h1.md"), cannot, "repo-relative: {text:?}");
+        }
+        assert!(!cannot_mend(Some(&d), "absent.md"), "a file that is not there says nothing");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]
     fn a_green_hand_back_is_not_returned() {
-        assert_eq!(form_return("D900", "n1", &[gr(true, "verdict", "VERDICT: GREEN at line 3")], 0), None);
-        assert_eq!(form_return("D900", "n1", &[], 0), None, "no gate ran (no edge): the thread decides, as before");
+        assert_eq!(red_return("D900", "n1", &[gr(true, "verdict", "VERDICT: GREEN at line 3")], false), None);
+        assert_eq!(red_return("D900", "n1", &[], false), None, "no gate ran (no edge): the thread decides, as before");
     }
 
     #[test]
@@ -4140,26 +4232,35 @@ mod tests {
         assert!(r.ok, "the control: nothing left out: {r:?}");
         std::fs::write(d.join("new.js"), "1").unwrap();
         let r = quick_gate("tests", &ctx);
-        let back = form_return("D900", "n2", &[r.clone()], 0).unwrap_or_else(|| panic!("not returned: {r:?}"));
+        let back = red_return("D900", "n2", &[r.clone()], false).unwrap_or_else(|| panic!("not returned: {r:?}"));
         assert!(back.contains("new.js") && back.contains("Add and commit each"), "{back}");
-        assert_eq!(form_return("D900", "n2", &[r], FORM_RETURNS), None, "twice at most");
         let _ = std::fs::remove_dir_all(&d);
     }
 
-    /// The wiring, read from the source as this module's other `hand_on_exec` checks are (it takes an AppHandle): the form check runs
-    /// after the claim, returns before the thread, releases the claim, and writes no row (it neither calls `red` nor spawns).
+    /// The wiring, read from the source as this module's other `hand_on_exec` checks are (it takes an AppHandle): the return comes
+    /// after the claim and before the thread, releases the claim, and neither writes a row nor starts the pane fresh.
     #[test]
-    fn hand_on_returns_a_form_red_before_its_thread_and_releases_the_claim() {
+    fn hand_on_returns_a_red_before_its_thread_and_releases_the_claim() {
         let g = src("src/graph.rs");
         let x = body(&g, "\npub(crate) fn hand_on_exec(");
         let at = x.find("run_each(&p, handback, &quick_gate)").expect("hand_on runs the quick gates");
         assert!(x.find("if !claim(&key)").unwrap() < at, "after the claim");
         assert!(at < x.find("std::thread::spawn(move ||").unwrap(), "before the thread");
         let ret = &x[at..x.find("let to = match &p.ready").unwrap()];
-        assert!(ret.contains("unclaim(&key);") && ret.contains("count_form_return(&fkey);") && ret.contains("return out;"), "{ret}");
-        // The bound is read under the key it is written under: read under `key`, the count is always 0 and the bound never bites.
-        assert!(ret.contains("form_returned(&fkey)"), "the form-return count is not read under the key it is written under: {ret}");
-        assert!(!ret.contains("red(") && !ret.contains("chair_audit(app, crate::graph_delivery_row"), "no record: {ret}");
+        assert!(ret.contains("red_return(&lap, &p.from, &quick, cannot_mend(root.as_deref(), handback))"), "{ret}");
+        assert!(ret.contains("unclaim(&key);") && ret.contains("return out;"), "{ret}");
+        assert!(!ret.contains(" red(") && !ret.contains("fresh_after_ring") && !ret.contains("append_row"), "no record, no fresh start: {ret}");
+    }
+
+    /// The tests run on the thread, after the reply: their red goes back to the pane too, before the red route, with no fresh start.
+    #[test]
+    fn a_red_found_on_the_thread_is_given_back_before_the_red_route() {
+        let g = src("src/graph.rs");
+        let f = body(&g, "\nfn finish(");
+        let back = f.find("give_back(app, letter, handback, p, &words);").expect("the thread gives a red back");
+        assert!(f.find("not_run_again(").unwrap() < back && back < f.find("red(app, letter, handback, p, red_edge,").unwrap(), "{f}");
+        let b = body(&g, "\nfn give_back(");
+        assert!(!b.contains("fresh_after_ring") && !b.contains("append_row") && !b.contains("settle("), "{b}");
     }
 
     // ── L395 M4: the hand-back size bar ──────────────────────────────────────────────────────────────────────────────────────
