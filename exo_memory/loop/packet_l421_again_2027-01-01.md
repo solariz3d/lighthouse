@@ -1,0 +1,39 @@
+# Packet L421, the long practice again, with what was missing put in: pane C: ASSETTO
+
+LAP: L421 — the second long practice, with his hand as well as his foot (graph L421, added 02:10)
+INQUIRY: a driver for the real T-180, on any track, that is one thing and gets better by practising; small finds go on its list
+TIER: check it — seen at once: yes; cheap to undo: yes
+SPLIT: Charlie this; Alpha and Bravo are done; Echo drives what is named for the game; Harmonia lands once at the end; Oscar and Papa rest
+
+## His words
+- 1 January, 01:08, of his older drives: "but the philsophy of it is still intact"
+- 31 December, 21:37: "you do know they need to be a lot faster right ahah"
+- 31 December, 12:18: "make them INSANE"
+
+READ FIRST:
+- your own `C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l421-practise-C_2027-01-01.md`: how the first one ended, `long_none` above all
+- `C:/consonance-scratch/b-l405-rec/exo_memory/handback/p-l421-hand-B_2027-01-01.md`: the options to practise with
+- `C:/consonance-scratch/a-l405-rec/exo_memory/handback/p-l421-bend-A_2027-01-01.md`: what loses the car in the tight bend
+- `exo_memory/loop/map_l421_his_foot_needs_his_hand_2027-01-01.md`
+- research: `exo_memory/research/his_replays_2027-01-01/8.md`, section 3, and `7.md` · `exo_memory/research/t180_one_brain_2026-12-31/6.md`, sections 1 and 3
+
+## What must come out
+1. **One long practice from `H_calm5-end`, with Bravo's options,** on the starts and roads that the first practice showed to be sound. If `long_none` lost its cars too, mend that first, and say what it was.
+2. **Beside it, one run that differs in one thing only.** Yours to choose, and say why: Bravo's second way, or his older drives on five more roads as places for the pull (`C:/consonance-scratch/lib-swarm4-0101/8/today/`, the command is in `8.md`, section 3). The older drives only if his hand came through in Bravo's short try: without it they press harder where it hurts.
+3. **A look at every fifth,** in this order: whole laps of 96 from the hotlap spawn, the stick at 24 to 35 degrees beside his 0.52, flat on the near straights beside his 78 %, the time. A run that brings home fewer than half of what `H_calm5-end` does at two fifths is stopped.
+4. **The versions for the game,** at most three, each with its tracks, what you expect, and where it is most likely to fall. Sakura stays out of every lesson; look once how each does there.
+
+**Wrong if** the stick follows him and whole laps still do not come back: then the practice car or the page is next, and not another teacher. Say so and name nothing for the game that does not come home in practice.
+
+## How to work
+In `C:/consonance-scratch/c-l420`, branch `c-l421`, and `C:/consonance-scratch/c-l405-rec`, branch `c-l421-rec`. The program is built from Bravo's tree `C:/consonance-scratch/b-l420`, branch `b-l421`; you write no code in `driver/brain/net/`. Runs in `C:/consonance-scratch/c-l421-out`.
+Up to 20 of 32 threads for both together, at least 8 GB free, low priority, in one call under `C:/Consonance/lighthouse/consonance/tools/heavy-run.js`; they step aside while any `acs.exe` is open and take up again after. The length and the hour you expect go on the board when they start.
+Commit by named paths, push nothing. In the driver's repository: no lap id, no room path, no word of his; no weights. You may refuse or change any of this: say why, with what you saw.
+
+## Hand-back
+`exo_memory/handback/p-l421-again-C_2027-01-01.md`, headed ASSETTO, first block at most 15 lines: `VERDICT:` first (GREEN: the branch can be merged and the question is answered), what the hand changed, the versions for the game with paths, tracks and what you expect of each, or why there are none; both BASE lines; `## MAP.md lines for Harmonia`, only for files new since 9ad37f6.
+
+BASE: C:/consonance-scratch/c-l420 9ad37f6ec61b8518056d91929e20d5e18e518228
+BASE: C:/consonance-scratch/c-l405-rec ae42ac069376eaca6a6e3a22523662c00e614874
+SOURCES: C:/Consonance/lighthouse/exo_memory/loop/map_l421_his_foot_needs_his_hand_2027-01-01.md · C:/Consonance/lighthouse/exo_memory/research/his_replays_2027-01-01/8.md · C:/consonance-scratch/c-l405-rec/exo_memory/handback/p-l421-pull-C_2027-01-01.md
+NEXT: C hand_on exo_memory/handback/p-l421-again-C_2027-01-01.md when the versions for the game are named, or it is plain that there are none
