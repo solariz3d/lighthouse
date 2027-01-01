@@ -84,7 +84,7 @@ Every lap runs as a graph that ends at Harmonia. Example and whys: `brief/BUILDI
   - A sink has no out-edge.
   - Harmonia is rung once per pass, when every node that is not red, or below a red, is in.
   - Refused at registration: a cycle, a node no root reaches, no sink, a lap that is not open.
-- **Form reds** (the verdict or BASE line, the wrong path, a short MAP.md section) go back to the pane, twice per node. After that, they take the red route.
+- **A red goes back to its pane,** which mends it. A path its list missed: add it, `extend: true`. Only a hand-back that says RED or HOLD takes the red route.
 - **Traps that cost a replan:**
   - A builder's BASE is its own worktree at the base sha, never the room's checkout.
   - Before registering, check each sink against each land gate. No sink gets `tests`.

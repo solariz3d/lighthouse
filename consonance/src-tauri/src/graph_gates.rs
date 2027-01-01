@@ -40,7 +40,7 @@
 // that changed nothing is given an edge without them.
 //
 // D751 (C), A FORM RED: a red the pane can fix in its own hand-back, or with one `git add` and a commit, without touching its work. Its out starts with `FORM`, so
-// `hand_on` (graph.rs `form_return`) can hand it straight back to the pane instead of down the red route. Form: no VERDICT: line, a
+// its reader knows the work itself stands. Every red goes back to the pane now (graph.rs `red_return`), form or not. Form: no VERDICT: line, a
 // near-miss verdict line, or several (unless any of them says HOLD or RED: that is the pane's own hold, the red route); no BRIEF:
 // line, or one in neither form, beside a verdict that does not hold; no BASE: line, or an unparsable one; hand_on given a path
 // other than the node's hand-back; the MAP.md section for Harmonia missing or short of a file; a file never added to git. Everything else stays a plain red:
@@ -770,6 +770,11 @@ fn verdict_line(text: &str, hb: &str) -> Result<String, String> {
             many.iter().map(|(n, _)| n.to_string()).collect::<Vec<_>>().join(", ")
         ))),
     }
+}
+
+/// The hand-back's own word that it cannot pass: a verdict line, in any dress, that says HOLD or RED. `hand_on` records a red only then.
+pub fn says_cannot(text: &str) -> bool {
+    text.lines().filter(|l| verdict_shaped(l)).any(says_hold)
 }
 
 /// D751: the line names HOLD or RED as a word, in any case (`**Verdict:** hold`, `VERDICT: GREEN (RED on x)`).
