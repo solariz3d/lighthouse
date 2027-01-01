@@ -7,9 +7,10 @@
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, first block 15 lines at most, or the packet's number. MAP.md, CHANGELOG.md in the graph's `allow`: its rows go in the BRANCH (L414 red). Every path, evidence too, must fit `allow` (`.rs` goes as `.txt`, L420 red). Say "handed on" only after a green.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested". Whole pictures: T-180 `test/same.js`; `NODE_OPTIONS=--max-old-space-size=1500` before a test run.
 
-**D1007 newest: `p-d1007-land-B`: the canyon walls (`b-d1007-land` in `C:/consonance-scratch/b-d988`; `tools/land/faces.cjs`, `holdAll` in `hub-land.cjs`). Bake and every check: `Z:/consonance/b-d1007/bake.sh <name>`. Owed: the walls under `the rim loop, north`.**
-**D1006: `p-d1006-seam-B`: nothing between seat and practice costs; the button not pressed costs 1.5 s. Trial copy of practice with switches: `Z:/consonance/b-d1006` (`patch.js`, `weigh.js`, `turb.js`). `b-d1006` = its base.
-Before: `p-l421-chain-B` (`b-l421` db255ce, `net/day.js`; NEXT `packet_l421_send`, only if "CLIMB L421:" says it climbs), `-starts-B` (starts in his slides FAILED), `-slide-B`, `-day-B`, `-edge-B`, `-hand-B`, `-copy-B`.**
+**D1010 newest: `p-d1010-water-B`: `b-d1010-water` 9b2b2937. Owed: the soft coming-in (`b-d1010-veil`; the fade must read the live depth). `p-d1010-theme-B`: dd8cab4f; owed: what its glass costs. Song 8: `b-song8`.**
+**D1007: `p-d1007-land-B`: the canyon walls (`b-d1007-land`; `tools/land/faces.cjs`, `holdAll` in `hub-land.cjs`). Bake and every check: `Z:/consonance/b-d1007/bake.sh <name>`. Owed: the walls under `the rim loop, north`.**
+**D1006: `p-d1006-seam-B`: nothing between seat and practice costs; the button not pressed costs 1.5 s. Trial copy of practice: `Z:/consonance/b-d1006`.
+Before: `p-l421-chain-B` (NEXT `packet_l421_send`, only if "CLIMB L421:" climbs), `-starts-B` (starts in his slides FAILED), `-slide-B`, `-day-B`, `-edge-B`, `-hand-B`, `-copy-B`.**
 **Before: `p-d1002-dials-B` (owed: habits from a seed).**
 **D1002 seat (ASSETTO): `handback/p-d1002-seat-B_2026-12-31.md`.** t180-ai-driver `b-d1002` 3f463cd. Any weights to a car on D: `Z:/consonance/b-d1002/brain_car.sh`; the seat on four recordings: `check4.sh`; a drive read: `seat_look.js`. Not driven yet.
 
@@ -33,6 +34,6 @@ Before: `p-l421-chain-B` (`b-l421` db255ce, `net/day.js`; NEXT `packet_l421_send
 - `p-l406-own-environments-B`, `p-l406-pieces-B`: `environment_add`, `environment_write` have never run in the real app: that first.
 - `p-l406-crossings-B`: waits for his yes on places 3, 6, 9, 10.
 - Sounds: `p-l406-starts-B`, `-heard-B`, `p-d827-engines-B`.
-- `p-d830-depth-B`: owed, the hub's frame time before and after, when the chair rings.
+- `p-d830-depth-B`: owed, the hub's frame time.
 
 **NEXT: wait for the graph's order.**
