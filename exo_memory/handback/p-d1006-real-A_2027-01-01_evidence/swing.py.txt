@@ -1,0 +1,15 @@
+import numpy as np,sys
+def tsv(f):
+    h=open(f).readline().rstrip('\n').split('\t'); a=np.genfromtxt(f,skip_header=1,delimiter='\t',invalid_raise=False); return {k:a[:,i] for i,k in reversed(list(enumerate(h)))}
+D=[l.split() for l in open('Z:/consonance/a-d1006/w/fast/drives.txt')]; raw={n:tsv(f) for n,_,f in D}
+print('held to the game: push along the nose, g, game / practice (foot, brake), middle of the drives')
+for c in sys.argv[1:]:
+    o=[]
+    for a,b in [(7380,7405),(7405,7425),(7425,7435),(7435,7442),(7442,7450),(7450,7465)]:
+        G=[];P=[];F=[];T=[]
+        for n,_,f in D:
+            q=tsv(f'Z:/consonance/a-d1006/w/real/f/{c}/{n}.tsv'); R=raw[n]; z=(q['row']>=a)&(q['row']<b)
+            if z.sum()<1: continue
+            tb=np.interp(q['t'],R['t'],R['turbine']); th=(5733*tb+6000*q['burner'])/872; G.append(np.mean(q['on'][z])/9.81); P.append(np.mean((q['on_p']+th)[z])/9.81); F.append(np.mean((q['gas']-q['brake'])[z])); T.append(np.mean((q['turns']-q['dy'])[z]*np.sign(q['nose'][z])))
+        o.append(f'{a}-{b}: {np.median(G):.2f}/{np.median(P):.2f} foot {np.median(F):+.1f} turn {np.median(T):+.1f}')
+    print(c,' | '.join(o))

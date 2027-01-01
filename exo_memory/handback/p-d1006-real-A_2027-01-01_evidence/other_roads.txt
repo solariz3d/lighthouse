@@ -1,0 +1,10 @@
+# k_1t beside H1 (printed as: wheels)
+sak 1 s 78 k_1t speed 3.50 km/h nose 1.42 place 0.704 m | wheels speed 4.07 km/h nose 1.52 place 0.680 m
+sak 2 s 75 k_1t speed 4.98 km/h nose 1.96 place 2.248 m | wheels speed 5.64 km/h nose 2.25 place 2.332 m
+cen 1 s 25 k_1t speed 2.78 km/h nose 0.75 place 0.723 m | wheels speed 2.90 km/h nose 0.80 place 0.729 m
+cen 2 s 23 k_1t speed 4.60 km/h nose 1.63 place 2.113 m | wheels speed 4.47 km/h nose 1.56 place 2.003 m
+# k_1t beside W2s (printed as: wheels)
+sak 1 s 78 k_1t speed 3.50 km/h nose 1.42 place 0.704 m | wheels speed 3.84 km/h nose 1.85 place 0.674 m
+sak 2 s 74 k_1t speed 4.92 km/h nose 1.54 place 2.135 m | wheels speed 5.94 km/h nose 2.44 place 2.301 m
+cen 1 s 25 k_1t speed 2.78 km/h nose 0.75 place 0.723 m | wheels speed 3.38 km/h nose 0.75 place 0.577 m
+cen 2 s 23 k_1t speed 4.60 km/h nose 1.63 place 2.113 m | wheels speed 6.07 km/h nose 1.35 place 1.688 m

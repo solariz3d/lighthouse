@@ -1,0 +1,7 @@
+# caln.sh, 120 cars a drive, 7 s: H1n = k_1w (half and half), HCn = the same without its row locks
+laid at  drives  the game lost | practice expects (log odds):            H1n           HCn         k_1tn
+2000        16         1       |                            0.9 (-6.5)    0.9 (-6.5)    0.7 (-6.3)
+4150        15         0       |                            2.2 (-2.6)    2.2 (-2.6)    0.3 (-0.3)
+7200        15        12       |                           6.9 (-10.3)   5.9 (-12.1)   6.8 (-10.6)
+7440        15        12       |                           12.7 (-4.9)   10.8 (-5.4)   11.8 (-4.5)
+all                                                              -24.2         -26.5         -21.7

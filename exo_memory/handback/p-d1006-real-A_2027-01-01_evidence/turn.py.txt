@@ -1,0 +1,25 @@
+import numpy as np,glob
+A=np.load('Z:/consonance/a-d1006/A.npy').astype(float)
+def tsv(f):
+    h=open(f).readline().rstrip('\n').split('\t'); a=np.genfromtxt(f,skip_header=1,delimiter='\t',invalid_raise=False); return {k:a[:,i] for i,k in reversed(list(enumerate(h)))}
+for d in ['as42a','big2a']:
+    R=tsv(f'Z:/consonance/e-d1006/read/e_d906_{d}.tsv'); t=R['t']
+    a=np.vstack([np.genfromtxt(f,skip_header=1,delimiter='\t',invalid_raise=False) for f in sorted(glob.glob(f'Z:/consonance/e-d1006/car/e_d906_{d}/runs/*/rec/forces_*.tsv'))]); a=a[~np.isnan(a).any(1)]; a=a[np.argsort(a[:,0],kind='stable')]
+    # means of the forces between two record moments
+    cs=np.vstack([np.zeros(30),np.cumsum(a,0)]); lo=np.searchsorted(a[:,0],t[:-2]); hi=np.searchsorted(a[:,0],t[2:]); n=hi-lo; ok=(n>=4)&(t[2:]-t[:-2]<.05); M=np.full((len(n),30),np.nan); M[ok]=(cs[hi[ok]]-cs[lo[ok]])/n[ok][:,None]
+    g=lambda k:R[k][1:-1]; dt=t[2:]-t[:-2]; dy=(R['yaw'][2:]-R['yaw'][:-2])/dt; fx,fy,mz,N=[M[:,2+j:30:7] for j in range(4)]; fx=-fx
+    rod=np.stack([g('rod_front'),g('rod_front'),g('rod_rear'),g('rod_rear')],1); A4=np.array([1.715,1.715,-1.715,-1.715]); B4=np.array([.9,-.9,.9,-.9])
+    best=None
+    for sr in (1,-1):
+        for sf in (1,-1):
+            c,s=np.cos(sr*rod),np.sin(sr*rod); L=sf*fy; on=fx*c-L*s; left=fx*s+L*c; mom=(A4*left-B4*on).sum(1); mm=mz.sum(1); w=ok&(g('v')>30)&np.isfinite(dy)&(np.abs(dy)<40)&np.isfinite(mom)&(R['load0'][1:-1]>0)
+            X=np.c_[mom[w],mm[w]]; co,*_=np.linalg.lstsq(X,dy[w],rcond=None); r=dy[w]-X@co; z=(sr,sf,1/co[0],co[1]/co[0],r.std(),dy[w].std(),w,on,left,mom,mm)
+            if best is None or r.std()<best[4]: best=z
+    sr,sf,I,k,rs,ds,w,on,left,mom,mm=best; print(f'{d}: rods {sr:+d} fy {sf:+d}: turning weight {I:.0f} kg m2, mz counts {k:+.2f} times; left over {rs:.2f} of {ds:.2f} rad/s2, n {w.sum()}')
+    for nm,K in [('no mz',0),('mz once',k/abs(k)),('mz twice',2*k/abs(k))]:
+        q=mom+K*mm; I2=(q[w]@q[w])/(q[w]@dy[w]); print(f'   {nm}: weight {I2:.0f}, left over {(dy[w]-q[w]/I2).std():.2f}')
+    nose=g('nose'); 
+    for a0,b0 in [(0,.14),(.14,.35),(.35,.8),(.8,2)]:
+        q=w&(np.abs(nose)>=a0)&(np.abs(nose)<b0); K=k/abs(k); print(f'   nose {a0}-{b0} n {q.sum()}: turning rms {dy[q].std():.1f}, left over with mz once {(dy[q]-(mom+K*mm)[q]/I).std():.2f}, none {(dy[q]-mom[q]/I).std():.2f}; middle toward home {np.median(((mom+K*mm)[q]/I-dy[q])*np.sign(nose[q])):+.2f}')
+    th=5733*g('turbine')+6000*g('burner'); cn,sn=np.cos(g('nose')),np.sin(g('nose'))
+    print('   push along the nose from the wheels + turbine, m/s2 of 872 kg: middle',np.round(np.nanmedian((on.sum(1)+th)[w]/872),2))

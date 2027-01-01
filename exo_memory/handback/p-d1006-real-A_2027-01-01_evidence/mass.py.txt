@@ -1,0 +1,9 @@
+import numpy as np
+LAG={'as42a':.038,'big2a':.045}; src=open('Z:/consonance/a-d1006/join.py').read().split('# loads and speed')[0]; C=[]
+for k,d in enumerate(LAG):
+    exec(src.replace("d='as42a'",f"d='{d}'").replace("print('record","0 and print('record")); P=tsv(f'Z:/consonance/a-d1006/w/real/g/T1_{d}.tsv'); tt=P['t']; m=mean(tt+LAG[d]-.006,tt+LAG[d]+.006); rf,rr,tb=[np.interp(tt,t,R[q]) for q in ('rod_front','rod_rear','turbine')]; rod=np.stack([rf,rf,rr,rr],1); fx,fy,N=-m[:,2::7][:,:4],m[:,3::7][:,:4],m[:,5::7][:,:4]; c,s=np.cos(rod),np.sin(rod)
+    C.append(np.c_[P['left'],(fx*s+fy*c).sum(1),P['on'],(fx*c-fy*s).sum(1),P['nose'],P['v'],N.sum(1),tb,P['burner'],P['gas'],P['brake'],P['t0'],np.interp(tt,t,R['roll'])])
+A=np.vstack(C); A=A[np.isfinite(A).all(1)]; L,l,O,o,no,v,W,tb,bu,gas,br,t0,roll=A.T; ok=(v>30)&(W>6000)&(np.abs(L)<100)&(np.abs(O)<60); b=np.abs(no)
+def lm(X,y,z): co=np.linalg.lstsq(np.stack(X,1)[z],y[z],rcond=None)[0]; return co.round(3),((y-np.stack(X,1)@co)[z].std()).round(0)
+for nm,z in [('nose<4',b<.07),('4-10',(b>=.07)&(b<.17)),('10-20',(b>=.17)&(b<.35)),('20-34',(b>=.35)&(b<.6)),('34+',b>=.6)]: print(nm,'kg by the side push',lm([L],l,ok&z),'with nose v2',lm([L,no*v*v],l,ok&z),'with load x roll',lm([L,W*roll],l,ok&z))
+z=ok&(b<.1)&(br>.5)&(tb<.5); print('kg along, braking straight: wheels+turbine = m a + k v2',lm([O,v*v],o+5733*tb,z)); z=ok&(b<.1)&(gas>.9)&(bu<.05); print('on the gas',lm([O,v*v],o+5733*tb,z)); z=ok&(b<.1)&(bu<.05); print('both',lm([O,v*v],o+5733*tb,z)); print('both, turbine free',lm([O,v*v,-5733*tb],o,z))

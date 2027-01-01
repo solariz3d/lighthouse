@@ -1,0 +1,10 @@
+# the push no wheel gives along the nose, by speed: turbine open, no burner; and burner on
+import numpy as np
+LAG={'as42a':.038,'big2a':.045,'as42b':.044,'as42c':.030,'as43a':.040,'as43b':.028,'big2b':.050}; src=open('Z:/consonance/a-d1006/join.py').read().split('# loads and speed')[0]; C=[]
+for d in LAG:
+    exec(src.replace("d='as42a'",f"d='{d}'").replace("print('record","0 and print('record")); P=tsv(f'Z:/consonance/a-d1006/w/real/g/T7x_{d}.tsv'); tt=P['t']; m=mean(tt+LAG[d]-.006,tt+LAG[d]+.006); rf,rr,tb=[np.interp(tt,t,R[q]) for q in ('rod_front','rod_rear','turbine')]; rod=np.stack([rf,rf,rr,rr],1); fx,fy=-m[:,2::7][:,:4],m[:,3::7][:,:4]
+    C.append(np.c_[P['on']*872-(fx*np.cos(rod)-fy*np.sin(rod)).sum(1),tb,P['burner'],P['nose'],P['v'],P['gas'],P['load']])
+A=np.vstack(C); A=A[np.isfinite(A).all(1)]; F,tb,bu,no,v,gas,W=A.T; b=np.abs(no); F=F.clip(-40000,40000)
+for nm,z in [('turbine .35-.45, no burner',(tb>.35)&(tb<.45)&(bu<.02)),('turbine over .95, burner over .95',(tb>.95)&(bu>.95)),('turbine under .1',(tb<.1)&(bu<.02)&(gas<.1))]:
+    for nn,zz in [('nose under 8',b<.14),('nose 15-40',(b>.26)&(b<.7))]:
+        print(f'{nm}, {nn}:',' | '.join(f'{lo}-{hi}: {np.median(F[q]):.0f} N ({q.sum()})' for lo,hi in [(100,200),(200,260),(260,320),(320,380),(380,440),(440,520)] if (q:=z&zz&(v*3.6>=lo)&(v*3.6<hi)).sum()>40))

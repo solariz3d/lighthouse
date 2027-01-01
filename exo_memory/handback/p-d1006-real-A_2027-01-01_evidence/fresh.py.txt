@@ -1,0 +1,16 @@
+# the law fitted on as42a and big2a, on drives it never saw; clock offset and what mz counts for, drive by drive
+import numpy as np,glob,sys,io,contextlib
+from multiprocessing import Pool
+def one(d):
+    src=open('Z:/consonance/a-d1006/join.py').read().split('# loads and speed')[0]; G={}
+    with contextlib.redirect_stdout(io.StringIO()): exec(src.replace("d='as42a'",f"d='{d}'"),G)
+    R,t,ft,a,mean=G['R'],G['t'],G['ft'],G['a'],G['mean']; k=R['load0']; w=(t>8)&np.isfinite(k)&(k>0); L=np.arange(0,120,1); c=[np.corrcoef(np.interp(t[w]+x/1000,ft,a[:,5]),k[w])[0,1] for x in L]; lag=L[int(np.argmax(c))]/1000
+    fs=open('Z:/consonance/a-d1006/tyre6.py').read().split('S0=P0.copy()')[0].replace("A=np.load('Z:/consonance/a-d1006/A.npy').astype(float)","A=AA").replace('b_=rng','0 and rng'); W=[np.c_[a[:,2+7*i:9+7*i],np.full(len(a),i),a[:,1]/3.6,a[:,0],np.zeros(len(a))] for i in range(4)]; AA=np.vstack(W); AA=AA[(AA[:,3]>800)&(AA[:,8]>25)]; H={'AA':AA}
+    fs=fs.replace('a=rng.choice(i0,40000,False)','a=i0')
+    with contextlib.redirect_stdout(io.StringIO()): exec(fs,H)
+    Q=np.load('Z:/consonance/a-d1006/Q.npy'); i=np.where(H['ok'])[0]; r=H['miss'](Q,i); o=H['P0'].copy(); o[[0,1,9]]=[1,1,.87]; o[10]=22; r0=H['miss'](o,i)
+    dt=t[2:]-t[:-2]; dy=(R['yaw'][2:]-R['yaw'][:-2])/dt; m=mean(t[:-2]+lag,t[2:]+lag); fx,fy,mz,N=[m[:,2+j::7][:,:4] for j in range(4)]; g=lambda k:R[k][1:-1]; rod=np.stack([g('rod_front')]*2+[g('rod_rear')]*2,1); cc,s=np.cos(rod),np.sin(rod); A4=np.array([1.715,1.715,-1.715,-1.715]); B4=np.array([.9,-.9,.9,-.9]); mom=(A4*(-fx*s+fy*cc)-B4*(-fx*cc-fy*s)).sum(1)/1632; z=(dt<.04)&(g('v')>30)&np.isfinite(dy)&(np.abs(dy)<30)&np.isfinite(mom)&(N.min(1)>150); q=mz.sum(1)/1632; kz=(q[z]@(dy-mom)[z])/(q[z]@q[z])
+    return f'{d:6} clock {lag*1000:.0f} ms ({max(c):.4f}) | push across N rms, middle: files {r0[1]:.0f} {r0[3]:.0f} -> law {r[1]:.0f} {r[3]:.0f} | along {r0[0]:.0f} {r0[2]:.0f} -> {r[0]:.0f} {r[2]:.0f} | mz counts {kz:.2f}, turning left over {(dy-mom-kz*q)[z].std():.2f} of {dy[z].std():.2f} (mz once {(dy-mom-q)[z].std():.2f})'
+if __name__=='__main__':
+    with Pool(4) as p:
+        for r in p.imap(one,['as42a','big2a','as42b','as42c','as43a','as43b','big2b']): print(r,flush=True)

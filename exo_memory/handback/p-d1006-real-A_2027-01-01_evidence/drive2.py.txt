@@ -1,0 +1,21 @@
+import numpy as np
+src=open('Z:/consonance/a-d1006/join.py').read().split('# loads and speed')[0]; LAG={'as42a':.038,'big2a':.044}
+D='C:/consonance-scratch/e-l418-out/drive2/car/cars/e_d418_throw08/data/'; pw=np.array([[float(x) for x in l.split(';')[0].split('|')] for l in open(D+'power.lut') if '|' in l]).T
+md=lambda x:np.median(x) if len(x)>15 else np.nan
+for d in LAG:
+    exec(src.replace("d='as42a'",f"d='{d}'").replace("print('record","0 and print('record")); g=lambda k:R[k][1:-1]; m=mean(t[:-2]+LAG[d],t[2:]+LAG[d]); e0,e1=at(t[:-2]+LAG[d]),at(t[2:]+LAG[d])
+    fx=-m[:,2::7][:,:4]; N=m[:,5::7][:,:4]; sr=m[:,7::7][:,:4]; sp=m[:,8::7][:,:4]; al=(e1[:,8::7][:,:4]-e0[:,8::7][:,:4])/dt[:,None]; arm=.395+5.7e-5*np.abs(sp)-N/270000
+    T=fx*arm; rpm=g('rpm'); wv=sp.mean(1); ratio=rpm*np.pi/30/wv; fl=fx.copy(); gas,br,bu=g('p_gas'),g('p_brake'),g('burner'); tq=np.interp(rpm,*pw); drag=N*(12+.00078*g('v')[:,None]**2)*1e-3*arm
+    ok=good&(N.min(1)>400)&(ratio>2)&(ratio<9)&np.isfinite(ratio)&(np.abs(al).max(1)<150); roll=(np.abs(sr)<.12).all(1)
+    heavy=lambda i:1.2*al[:,i]
+    need=T+1.2*al+drag; tot=need.sum(1)+.285*ratio**2*al.mean(1)
+    print('##',d)
+    for nm,z in [('gas flat',(gas>.95)&(br<.02)&(bu<.02)),('override flat',(gas>.95)&(bu>.9))]:
+        z=z&ok&(rpm>6000); k=(tot/(ratio*tq))
+        print(f'{nm}: engine over power.lut by revs',' '.join(f'{a}:{md(k[z&(rpm>=a)&(rpm<a+600)]):.3f}({(z&(rpm>=a)&(rpm<a+600)).sum()})' for a in (6000,6600,7200,7800,8400,8800)),'| front share',round(md((need[:,0]+need[:,1])[z]/need.sum(1)[z]),3),'| turbine',md(g('turbine')[z]).round(2))
+    z=ok&roll&(br>.97)&(gas<.02); held=-(need); print(f'brake whole, all rolling n {z.sum()}: N m on a front wheel {md(held[z][:,:2].mean(1)):.0f} (files 3520), a rear {md(held[z][:,2:].mean(1)):.0f} (1980); sum with the engine slowing {-md(tot[z]):.0f} (11000; drag by COAST_REF would add {md((rpm/70*ratio)[z]):.0f})')
+    for a,b in [(3,5),(5,9),(9,14),(14,25)]:
+        q=z&(N.mean(1)>=a*1e3)&(N.mean(1)<b*1e3); print(f'   load {a}-{b} kN n {q.sum()}: front {md(held[q][:,:2].mean(1)):.0f} rear {md(held[q][:,2:].mean(1)):.0f} sum {-md(tot[q]):.0f}')
+    off=ok&(gas<.02)&(br<.02)&roll; print(f'foot off n {off.sum()}: engine and box hold {-md(tot[off]):.0f} N m at the wheels; COAST_REF says {md((rpm/70*ratio)[off]):.0f}; turbine {md(g("turbine")[off]):.2f}')
+    for a,b in [(.1,.4),(.4,.7),(.7,.95)]:
+        q=ok&(br<.02)&(gas>a)&(gas<b)&(bu<.02); print(f'   part gas {a}-{b}: pull over gas x lut x ratio {md((tot/(ratio*tq*gas))[q]):.2f} n {q.sum()}')

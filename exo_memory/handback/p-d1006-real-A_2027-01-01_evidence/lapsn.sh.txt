@@ -1,0 +1,3 @@
+# lapsn.sh <exe> <cars> <seed> <name=night list=box list>..: whole laps from the hotlap spawn, each driver in the gears it drove with -> lapsn/
+PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; N=C:/consonance-scratch/c-l421-out/versions; X=$1; C=$2; S=$3; shift 3
+for z in "$@"; do IFS== read -r c L B <<< "$z"; for v in n_big1-2 o_ca1-3 p2_own-3; do echo "./$X laps $L $PG $N/$v $C $S H 8900 2000 7200 7340 8000 > lapsn/${c}__night__${v}.tsv 2>&1"; done; for v in q1_as1_42-end q1_as1_43-end n_big1-2; do echo "./$X laps $B $PG $N/$v $C $S H 8900 2000 7200 7340 8000 > lapsn/${c}__morning__${v}.tsv 2>&1"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'
