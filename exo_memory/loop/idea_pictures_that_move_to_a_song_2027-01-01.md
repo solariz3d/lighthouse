@@ -5,5 +5,5 @@ Opened: the post, twelve frames of the artist's own 20 s film (rooms of a house,
 - **Runs at home, by the sources:** about 42.5 GB to fetch. No official least graphics memory; 12 and 16 GB cards by swapping parts in and out, slower. L has 12 GB and 32 GB of memory, 458 GB free. Not tried. The prompt helper sends pictures to Google and is off by default: leave it off.
 - **The model's licence** (https://huggingface.co/MiniMaxAI/MiniMax-H3, LICENSE): Canada may use it free. NOT the United States, the European Union, Britain or South Korea, and section V.4 says its films too may not be used or displayed there. So: for us, yes; in a public release or a public post, no, unless that changes. V.3: its films may not be used to improve another AI model.
 - **Ours so far:** the film "What I Can See Coming" (`third_place/what_i_can_see_coming_narration_2026-11-28.md`) and the plan `third_place/what_arrives_2026-11-28/`, both drawn by code.
-**First piece when he says:** four to eight stills of our own hub, dusk to dawn, and one song he picks, as one loop, on D.
-**Wrong if** the first loop no longer looks like our place: then it is somebody else's dream with our pictures in it.
+**What it is for: open.** HIS, 02:50: "i didnt think the hub would be good, but i know we will find a use for it". The hub loop was my idea and is out; do not plan one until a use turns up.
+**Wrong if** the first loop does not feel like ours: then it is somebody else's dream with our pictures in it.
