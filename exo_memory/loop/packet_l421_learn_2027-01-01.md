@@ -24,6 +24,8 @@ Your ten links were all practised with the old gears. n_big1-2 has never practis
 
 **Added 05:52, Echo's find:** practice pushes the same in every gear, so the hold at the redline can only cost there. Both held drives (0.2 and 0.08 s) were lost in the swing, 10 km/h quicker into it. Alpha puts the push by gear and revs into the car now: "REVS L421:" on the board, by about 06:30. So begin with the half that needs no hold, in `k_1p`; the half with the hold (Echo's dc59436, branch e-l421-hold) is practised in Alpha's new car, and if that does not come, it is named as waiting for it and not judged.
 
+**Added 06:32, Echo on the board at 06:29:** our car has had another gearbox than his all along (1st 6.7 % shorter, 2nd 2.6 %, 3rd 1 %). The 12 runs that were going by then finish as the answer to practised against not practised, and the page says they drove the old box. Nothing longer is begun in it. When Echo names the right box: n_big1-2 and o_ca1-3 judged in it as they are, then the same short practice in it with the change up by the revs alone. Whether the hold is still needed is asked again only there. If the right box is not out when your 12 are read, hand on without it and name it as the next piece.
+
 ## What must come out
 1. **n_big1-2 as it is, judged in the new car three ways:** the old gears, Echo's change down (58a1a4f), and that with the hold at the redline as he holds it (0.15 s). Laps and seconds on fresh starts.
 2. **From n_big1-2 and from o_ca1-3, as your own last line says (short pairs, no chain), practice with the change down, and practice with the change down and the hold:** the same lengths, the same seeds, two seeds each at least, your best settings. Each judged in the gears it learned with.
