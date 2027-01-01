@@ -1,0 +1,24 @@
+// node home.cjs <folder>   adds --home 1 to the practice program in learn/<folder>/src: flat is also wanted while a nose that is out comes back, on every road alike. Without the option nothing changes.
+const fs = require('fs'), B = `C:/consonance-scratch/c-l421-out/learn/${process.argv[2]}/src/driver/brain/net/`
+const edit = (f, pairs) => { const raw = fs.readFileSync(B + f, 'utf8'), crlf = raw.includes('\r\n'); let s = raw.replace(/\r\n/g, '\n'); for (const [a, b] of pairs) { const n = s.split(a).length - 1; if (n !== 1) throw new Error(f + ': ' + n + ' times: ' + a.slice(0, 80)); s = s.replace(a, () => b) } fs.writeFileSync(B + f, crlf ? s.replace(/\n/g, '\r\n') : s) }
+edit('join/src/lib.rs', [
+  ['    pub deep: f32,\n}', `    pub deep: f32,
+    /// flat is wanted too while a nose that is out comes back, the foot on the gas: the pull to flat counts there as well, on every road alike
+    pub home: bool,
+}
+
+/// rad and rad/s: from here on a nose is out, and comes back
+const OUT: f32 = 0.17;
+const BACK: f32 = 0.2;
+/// A nose that is out and comes back, with the foot on the gas. \`nose\` rad off the way, \`out\` rad/s it turns against the way, both + to the left.
+pub fn comes_back(nose: f32, out: f32, foot: f32) -> bool {
+    nose.abs() > OUT && out * nose.signum() < -BACK && foot > 0.2
+}`],
+  ['self.to_flat[i] = o.counts && (self.harder.calm == 0.0 || calm(self.harder.calm, t.need_here, t.nose, pupil[i][1]));',
+   'self.to_flat[i] = o.counts && (self.harder.calm == 0.0 || calm(self.harder.calm, t.need_here, t.nose, pupil[i][1])) || self.harder.home && comes_back(t.nose, t.turn_yaw - t.turn_way, pupil[i][1]);'],
+])
+edit('lesson/src/bin/practise.rs', [
+  ['"calm", "teacher"', '"calm", "home", "teacher"'],
+  ['deep: num("deep", 0.0)? };', 'deep: num("deep", 0.0)?, home: num("home", 0.0)? > 0.0 };'],
+  ['    if !(harder.brake >= 0.0) {', '    if harder.home && to_flat == 0.0 {\n        return Err("--home goes with --to_flat".into());\n    }\n    if !(harder.brake >= 0.0) {'],
+])
