@@ -8,7 +8,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - While his game runs: the light-work rule below, no frame-time figure, and never close it. G: is read-only. Worktrees under C:\consonance-scratch; on D all else to Z:/consonance/<letter>-<lap>.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
-- This carry stays under 9,500 B: the hook cuts the rest. History goes to this file's git history.
+- This carry stays under 9,500 B.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (two reds on L403). `dir/` matches nothing.
@@ -24,7 +24,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **An allow list holds** what a writer touches in the hub (`kit/pack.js`, L412), the area's own tests, `hub/roads_joins.js`, `ring/ranks.js`, the bench a piece may widen, every file type asked for, any config. **`verdict` goes in land_gates.** Extra nodes go in BEFORE the last sink hands on; a second pass is a node with its own hand-back name, and the landing takes branch tips (L413). A branch with main merged in goes red on scope: join main in a local commit.
 - An inject cuts a busy pane's turn. After a graph delivery, none until the pane has written a row.
 - **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). His builder or hub open: only a timing and an install over it wait, and on L what its memory leaves no room for.
-- Never tell him what is in his game without looking in the folder.
+- Look in the folder before saying what is in his game.
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
@@ -32,8 +32,8 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 12-31 21:5x, D
 - **lighthouse main is PUSHED FROM NEITHER MACHINE** until the librarian says: private lines wait in it. Bundle: private page `l-to-d-private-2026-12-31c`.
 - **ASSETTO, his 04:34: ONE network with a memory drives the real Mach 6, any track, better by practising.** Plan: `loop/map_l420_one_brain_the_plan_2026-12-31.md`, `exo_memory/research/t180_one_brain_2026-12-31/9.md`. Code: private driver repo, branch `one-brain`; tag real-driver-1; `main` 2a1e4bb and `d992-ai-car` bfb1493 do not move.
-- **D1002 is open on D** (his order 12:37 not met; 21:37 "a lot faster"). D1004 landed (driver `one-brain` 0f7ddd9). **NOW graph_D1005.json** (`LAP: D1002 — … (graph D1005)`; `loop/map_the_turbine_2026-12-31.md`, corrected by `loop/find_button_or_foot_2026-12-31.md`): foot C, air B, floor E, bank A -> car B -> practise C -> drive E. **He is home: Echo raises "READY TO DRIVE" to me; he is told before I say yes, never while he plays.**
-- **The network in the game, from a stand:** Thunderhead 123.900 (older driver 128.4, his 101.2 flying), Centrifuge 298.014 (298.4), Eagleton 106.130; Sakura, never taught, all but 47 m. The joined driver and the Centrifuge levels with mended feet: never driven. At a wake: each owing pane's last row.
+- **D1002 is open on D** (his order 12:37 not met; 21:37 "a lot faster"). D1004 landed (driver `one-brain` 0f7ddd9). **NOW graph_D1005.json** (`LAP: D1002 — … (graph D1005)`; `loop/map_the_turbine_2026-12-31.md`, corrected by `loop/find_button_or_foot_2026-12-31.md`): in: air, floor, bank, car, spawn. Out: foot C -> practise C -> drive E. **Beside it (his 22:36, `loop/map_he_is_the_teacher_2026-12-31.md`): him B (copy of his drives; board "COPY D1005:"), older A ("OLDER", "RECORDER"); practise = coach beside copy.** **He is home: Echo raises "READY TO DRIVE" to me; he is told before I say yes, never while he plays.**
+- **The network in the game, from a stand:** Thunderhead 123.900 (older driver 128.4, his 101.2 flying), Centrifuge 298.014 (298.4), Eagleton 106.130; Sakura, never taught, all but 47 m. At a wake: each owing pane's last row.
 - Never merge a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets; orders only through the Write tool. Harmonia is pane R on D, Q on L.
