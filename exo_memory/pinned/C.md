@@ -9,11 +9,11 @@
 - Tests are run by Harmonia; a "prove it" piece runs its own.
 - Pictures of real places stay in scratch. On D: pictures and evidence to `Z:/consonance/c-<lap>`.
 
-**NOW: D1004 `pace` handed on** (`p-d1004-pace-C_2026-12-31`): `K_more-1` for Thunderhead (123.9 s in the game), `L_free-3` for Centrifuge (298.0), `M_more-3` Eagleton and `M_dear-2` Sakura not driven yet; Echo drives (`lastdrive`). Nothing runs. All in `Z:/consonance/c-d1004`: `versions/`, lists `air/k1.txt,air/t9.txt`, build `exe1`, `judge.js <version>` (CAR=k1), `places.js` (the game's places), `runs3.js`. Practice put into a game drive: `exe1/sides.exe`.
+**NOW: D1005 `foot` on HOLD, stopped 23:06 at his word; the room goes to L.** Page `p-d1005-foot-C_2026-12-31`, its `FOR L:` lists what git does not hold. Owed: `practise` (mine, packet_d1005_practise), then Echo's `drive`. Best: `Z:/consonance/c-d1005/versions/H_calm5-end` (Thunderhead, k_1: 120.7 s, 66 of 96, foot flat 37 %), not driven. In the game: `K_more-1` Thunderhead 123.9 s, `L_free-3` Centrifuge 298.0 (2 of 3).
 
-**What works:** Bravo's k_1 and t_9 half and half, `--spread 1 --again .5 --slower .5 --stand .03 --far 30 --brake 600 --lost 558`, pull 0. More practice buys pace with laps. Not: a dearer fall for steadiness, the mean of versions. **Missing in practice:** the nose turning over a gap (5,461), a bank's ride out (8,745).
+**The recipe:** from K_more-1, k_1 and t_9 half and half, `--feed OWN --calm 2 --to_flat .5 --fade .001 --spread 1 --again .5 --slower .5 --stand .03 --far 30 --brake 600 --lost 558`, pull 0 (`runs3.js`, `exe3`). Measure: `foot.js <version>` (N, SEED, ROADS=1), `places.js`. Not: JET, the pull everywhere, a dearer fall, the mean of versions. More practice buys pace with laps. **Missing in practice:** nose turning over a gap, a bank's ride out, the floor (Bravo mends).
 
-Driver repository `c-d1004` 5c2c64a in `C:/consonance-scratch/c-l420`, records `c-d1004-rec`. `begins.txt` and the lap's rows never in a repository.
+Driver repository `c-d1005` 6210397 in `C:/consonance-scratch/c-l420`, records `c-d1005-rec`. `begins.txt` and the lap's rows never in a repository.
 
 **L420 `brain`**: `driver/brain/net/` (README first), its learner. Plan: `research/t180_one_brain_2026-12-31/9.md`. L419 `wantbrain`: its first page.
 

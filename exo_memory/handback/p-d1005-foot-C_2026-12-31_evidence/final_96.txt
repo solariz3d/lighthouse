@@ -1,0 +1,28 @@
+H_calm5-end
+  k1 flat 37 %, brake 36 % | button: 32.2 presses a 100 s, 0.72 s each | turbine 0.37 | thunderhea 66/96 120.7 s, best 119.1
+  t9 flat 35 %, brake 35 % | button: 31.4 presses a 100 s, 0.73 s each | turbine 0.37 | thunderhea 43/96 120.9 s, best 120.0
+H_calm2-end
+  k1 flat 22 %, brake 36 % | button: 29.2 presses a 100 s, 0.69 s each | turbine 0.35 | thunderhea 73/96 123.0 s, best 121.5
+  t9 flat 23 %, brake 34 % | button: 31.8 presses a 100 s, 0.64 s each | turbine 0.35 | thunderhea 59/96 123.4 s, best 121.8
+H_calm5-4
+  k1 flat 31 %, brake 36 % | button: 32.0 presses a 100 s, 0.72 s each | turbine 0.37 | thunderhea 71/96 121.6 s, best 120.2
+  t9 flat 31 %, brake 36 % | button: 32.3 presses a 100 s, 0.70 s each | turbine 0.37 | thunderhea 53/96 121.9 s, best 120.8
+H_calm5-3
+  k1 flat 29 %, brake 36 % | button: 31.2 presses a 100 s, 0.71 s each | turbine 0.36 | thunderhea 69/96 122.1 s, best 120.6
+  t9 flat 29 %, brake 35 % | button: 31.3 presses a 100 s, 0.70 s each | turbine 0.36 | thunderhea 53/96 122.3 s, best 121.2
+H_calm2-4
+  k1 flat 21 %, brake 36 % | button: 32.8 presses a 100 s, 0.64 s each | turbine 0.35 | thunderhea 73/96 123.1 s, best 121.3
+  t9 flat 21 %, brake 34 % | button: 34.0 presses a 100 s, 0.62 s each | turbine 0.35 | thunderhea 61/96 123.6 s, best 122.0
+F_own-end
+  k1 flat 18 %, brake 34 % | button: 33.8 presses a 100 s, 0.66 s each | turbine 0.36 | thunderhea 51/96 119.3 s, best 117.5
+  t9 flat 18 %, brake 33 % | button: 34.5 presses a 100 s, 0.64 s each | turbine 0.36 | thunderhea 37/96 119.8 s, best 118.8
+F_own-4
+  k1 flat 18 %, brake 34 % | button: 33.0 presses a 100 s, 0.66 s each | turbine 0.36 | thunderhea 57/96 120.2 s, best 118.8
+  t9 flat 18 %, brake 32 % | button: 34.7 presses a 100 s, 0.62 s each | turbine 0.36 | thunderhea 42/96 120.6 s, best 119.7
+H_calm5-end     | first bend 225 km/h, nose 22 | 3104 nose -16 | 4700 282 km/h, 4740 nose -18 | lip 346 km/h | laps undefined undefined s
+H_calm2-end     | first bend 224 km/h, nose 22 | 3104 nose -12 | 4700 272 km/h, 4740 nose -15 | lip 324 km/h | laps undefined undefined s
+H_calm5-4       | first bend 221 km/h, nose 22 | 3104 nose -15 | 4700 283 km/h, 4740 nose -18 | lip 341 km/h | laps undefined undefined s
+H_calm5-3       | first bend 221 km/h, nose 21 | 3104 nose -13 | 4700 280 km/h, 4740 nose -17 | lip 331 km/h | laps undefined undefined s
+H_calm2-4       | first bend 221 km/h, nose 20 | 3104 nose -12 | 4700 273 km/h, 4740 nose -15 | lip 322 km/h | laps undefined undefined s
+F_own-end       | first bend 226 km/h, nose 24 | 3104 nose -12 | 4700 286 km/h, 4740 nose -17 | lip 337 km/h | laps undefined undefined s
+F_own-4         | first bend 224 km/h, nose 22 | 3104 nose -12 | 4700 282 km/h, 4740 nose -17 | lip 335 km/h | laps undefined undefined s
