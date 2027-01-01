@@ -1,0 +1,30 @@
+sums against our record: turbine middle 0.002 95 % 0.006 burner 0.000 0.000
+big2r_again     s  33.2 asked 0.131 pressed 0.131 | turbine 0.477 burner 0.134 | push m/s2 turbine 3.40 burner 0.57
+copy4p          s  20.2 asked 0.039 pressed 0.039 | turbine 0.418 burner 0.033 | push m/s2 turbine 2.92 burner 0.14
+e_d421_big2     s  22.2 asked 0.197 pressed 0.197 | turbine 0.519 burner 0.204 | push m/s2 turbine 3.72 burner 0.86
+e_d421_big2g    s  18.4 asked 0.237 pressed 0.237 | turbine 0.544 burner 0.246 | push m/s2 turbine 3.90 burner 1.03
+e_d421_big2r    s  33.6 asked 0.129 pressed 0.129 | turbine 0.476 burner 0.133 | push m/s2 turbine 3.39 burner 0.56
+e_d421_big2s    s  27.0 asked 0.161 pressed 0.161 | turbine 0.496 burner 0.166 | push m/s2 turbine 3.54 burner 0.70
+e_d421_box      s  23.4 asked 0.188 pressed 0.188 | turbine 0.513 burner 0.195 | push m/s2 turbine 3.67 burner 0.82
+e_d421_clock    s   8.8 asked 0.000 pressed 0.000 | turbine 0.396 burner 0.000 | push m/s2 turbine 2.75 burner 0.00
+e_d421_copy4    s   7.1 asked 0.000 pressed 0.000 | turbine 0.396 burner 0.000 | push m/s2 turbine 2.76 burner 0.00
+e_d421_good2    s  22.8 asked 0.195 pressed 0.195 | turbine 0.517 burner 0.201 | push m/s2 turbine 3.70 burner 0.84
+e_d421_held2    s  24.3 asked 0.181 pressed 0.181 | turbine 0.507 burner 0.185 | push m/s2 turbine 3.62 burner 0.78
+e_d421_him4     s  23.1 asked 0.186 pressed 0.186 | turbine 0.509 burner 0.187 | push m/s2 turbine 3.64 burner 0.79
+e_d421_him4sh   s  36.8 asked 0.000 pressed 0.000 | turbine 0.396 burner 0.000 | push m/s2 turbine 2.78 burner 0.00
+e_d421_himend   s  23.6 asked 0.198 pressed 0.198 | turbine 0.517 burner 0.201 | push m/s2 turbine 3.70 burner 0.85
+e_d421_none3    s   9.1 asked 0.769 pressed 0.769 | turbine 0.854 burner 0.711 | push m/s2 turbine 6.30 burner 3.03
+e_d421_none3c   s  10.4 asked 0.712 pressed 0.712 | turbine 0.831 burner 0.700 | push m/s2 turbine 6.19 burner 2.97
+e_d421_oca13    s  24.0 asked 0.203 pressed 0.203 | turbine 0.520 burner 0.206 | push m/s2 turbine 3.72 burner 0.87
+e_d421_oca13h   s  23.6 asked 0.180 pressed 0.180 | turbine 0.507 burner 0.183 | push m/s2 turbine 3.62 burner 0.77
+e_d421_own3     s  23.0 asked 0.195 pressed 0.195 | turbine 0.516 burner 0.199 | push m/s2 turbine 3.69 burner 0.84
+e_d421_own3g    s  18.4 asked 0.229 pressed 0.229 | turbine 0.535 burner 0.231 | push m/s2 turbine 3.83 burner 0.98
+e_d421_p2own3   s  23.4 asked 0.159 pressed 0.159 | turbine 0.494 burner 0.162 | push m/s2 turbine 3.52 burner 0.68
+e_d421_redline2 s  26.2 asked 0.167 pressed 0.167 | turbine 0.499 burner 0.171 | push m/s2 turbine 3.55 burner 0.72
+e_d421_up       s  26.4 asked 0.153 pressed 0.153 | turbine 0.490 burner 0.156 | push m/s2 turbine 3.48 burner 0.66
+e_d421_wcb24    s  18.3 asked 0.247 pressed 0.247 | turbine 0.547 burner 0.251 | push m/s2 turbine 3.94 burner 1.06
+hcalm5-grid     s   8.7 asked 0.740 pressed 0.740 | turbine 0.832 burner 0.656 | push m/s2 turbine 6.13 burner 2.79
+kmore1-hot2     s   1.1 asked 0.852 pressed 0.852 | turbine 0.895 burner 0.711 | push m/s2 turbine 6.54 burner 3.02
+kmore1          s   1.1 asked 0.842 pressed 0.842 | turbine 0.885 burner 0.698 | push m/s2 turbine 6.47 burner 2.98
+t3test          s   0.1 asked 1.000 pressed 1.000 | turbine 0.998 burner 0.982 | push m/s2 turbine 7.49 burner 4.21
+HE, 101.2 lap   s  30.7 asked 0.411 pressed 0.411 | turbine 0.650 burner 0.418 | push m/s2 turbine 4.77 burner 1.77

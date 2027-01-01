@@ -1,0 +1,6 @@
+// each stand before a change down that the rule of today would have made at once: where, how long, and what stood in the way
+const {tsv,D}=require('./turb.js');const B0=[2.857,2,1.667,1.333,1.053,.87].map(x=>x*2.333),B1=[2.5,1.818,1.538,1.25,1,.87].map(x=>x*2.5),L=9200,rv=(v,g,B)=>v/(.395+.057*(v/.395)*1e-3)*30/Math.PI*B[g-1];
+for(const f of process.argv.slice(2)){const r=tsv(D+f+'.tsv').filter(x=>x.t>0&&x.v>5),B=/_box/.test(f)?B1:B0;const lips=[];for(let i=1;i<r.length;i++)if(r[i].phase===3&&r[i-1].phase===2)lips.push(r[i].t);let s=0,air=9,w=null;const out=[];
+for(let i=0;i<r.length-1;i++){const p=r[i],dt=Math.min(.05,r[i+1].t-p.t);s=p.gear<1?0:s+dt;air=p.load0+p.load1+p.load2+p.load3<=0?0:air+dt;const b=p.p_brake>.05,g=p.gear;const on=g>1&&s>=.25&&p.rpm*B[g-2]/B[g-1]<L*(b?.95:.85)&&rv(p.v,g-1,B)<L*1.04&&p.p_gear>=g;
+if(on){w??={row:p.row|0,g,kmh:p.v*3.6|0,s:0,brake:0,phase:{},air:0,lip:0,rpm:p.rpm|0};w.s+=dt;w.brake+=b*dt;w.phase[p.phase]=1;w.air+=(air<.12)*dt;w.lip+=lips.some(t=>t>p.t&&t-p.t<4)*dt}else if(w){if(w.s>.2)out.push(`row ${w.row} gear ${w.g} ${w.kmh} km/h ${w.rpm} rpm: ${w.s.toFixed(2)} s, braking ${w.brake.toFixed(2)}, no wheel down ${w.air.toFixed(2)}, lip near ${w.lip.toFixed(2)}, phases ${Object.keys(w.phase)}`);w=null}}
+console.log(f+'\n  '+out.join('\n  '))}

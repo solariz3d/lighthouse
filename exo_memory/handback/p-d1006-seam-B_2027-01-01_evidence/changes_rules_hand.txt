@@ -1,0 +1,14 @@
+ours changes 54 neutral s 0.203 | gain m/s2 by 0.07 s from 0.2 before: 10 10 8 5 6 6 13 12 15 15 15 15
+he   changes 12 neutral s 0.252 | gain m/s2 by 0.07 s from 0.2 before: 11 8 7 6 6 5 12 11 13 15 16 16
+big2r_again    {"T":135.19,"cos":0.09,"hop":3.33,"lip":0,"brakerevs":1.14,"brake":19.03,"turbine_short":0}
+e_d421_big2r   {"T":133.9,"cos":0.1,"hop":2.83,"lip":0,"brakerevs":0.99,"brake":21.29,"turbine_short":0}
+e_d421_big2s   {"T":123.1,"cos":0.05,"hop":5.02,"lip":0,"brakerevs":0.4,"brake":19.51,"turbine_short":0}
+e_d421_box     {"T":113.16,"cos":0.1,"hop":5.06,"lip":0,"brakerevs":1.17,"brake":17.74,"turbine_short":0}
+e_d421_oca13h  {"T":113.16,"cos":0.04,"hop":5.12,"lip":0,"brakerevs":1.02,"brake":18.12,"turbine_short":0}
+e_d421_p2own3  {"T":112.3,"cos":0.05,"hop":4.74,"lip":0,"brakerevs":0.96,"brake":16.59,"turbine_short":0}
+e_d421_up      {"T":116.62,"cos":0.01,"hop":5.18,"lip":0,"brakerevs":0.56,"brake":19.21,"turbine_short":0}
+he: 50 90 99 99.9 % 0.20 2.16 3.07 3.29 over 3.1 a second: 0.68 % of 958 s
+he, moves of over 0.6 stick in 0.2 s: 480 rows, rate middle 3.04 most 3.11
+big2r_again on the ground waits for its hand 5.2 s of 130 middle gap 0.06
+e_d421_box on the ground waits for its hand 4.1 s of 106 middle gap 0.05
+e_d421_oca13h on the ground waits for its hand 3.8 s of 107 middle gap 0.06

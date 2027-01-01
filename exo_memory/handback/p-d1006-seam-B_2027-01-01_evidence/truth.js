@@ -1,0 +1,13 @@
+// the game's own gain of speed, m/s2 along the way without the slope, beside what practice's file says for the same row; button on (settled 0.2 s) and off, foot flat. ours only: his recording has no weight
+const fs=require('fs'),J=require('./jet.js'),{tsv,D}=require('./turb.js');const src=fs.readFileSync('pays.js','utf8').split("console.log('km/h")[0];const{f,P,at,had,S}=new Function('require',src+';return{f,P,at,had,S}')(require);
+const oldB=[2.857,2,1.667,1.333,1.053,.87].map(x=>x*2.333),hisB=[2.5,1.818,1.538,1.25,1,.87].map(x=>x*2.5),R=J.R;
+const pull=rpm=>{let i=0;while(i<P[0].length-2&&rpm>P[0][i+1])i++;const u=Math.min(1,Math.max(0,(rpm-P[0][i])/(P[0][i+1]-P[0][i])));return P[1][i]+(P[1][i+1]-P[1][i])*u};
+const cell={};let n=0;const files=fs.readdirSync(D).filter(x=>x.endsWith('.tsv'));
+for(const file of files){const r=tsv(D+file).filter(x=>x.t>0),B=/_box/.test(file)?hisB:oldB;
+ for(let i=20;i<r.length-6;i++){const p=r[i];if(p.phase!==1||p.v<35||p.gear<1||p.p_gas<.97||p.p_brake>0)continue;let ok=true;for(let k=-18;k<=5;k++){const q=r[i+k];if(q.gear!==p.gear||q.p_brake>0||q.p_gas<.97||(k>=-17&&(q.p_burner>0)!==(p.p_burner>0))||q.load0+q.load1+q.load2+q.load3<850*9.81*.5){ok=false;break}}if(!ok)continue;
+  const a=r[i-5],b=r[i+5],dt=b.t-a.t;if(!(dt>.1&&dt<.15))continue;const slope=(b.y-a.y)/((a.v+b.v)/2*dt);const got=(b.v-a.v)/dt+9.81*slope;
+  let w=0;for(let k=-5;k<=5;k++)w+=(r[i+k].load0+r[i+k].load1+r[i+k].load2+r[i+k].load3)/850/11;const v=p.v,air=(+f.down)*v+(+f.more)*v*v,g=(w-air)/9.81,nose=Math.abs(p.nose);if(nose>50*R)continue;
+  const on=p.p_burner>0,foot=on?3:2,turns=B[p.gear-1]/(.395+.057*(v/.395)*1e-3);const said=at(foot,nose,Math.max(0,g),v)+(pull(p.rpm)*turns*Math.cos(nose)-had(P[on?6:5],nose,v))*Math.min(1,w/15);
+  const key=[nose<5*R?'0-5':nose<12*R?'5-12':nose<20*R?'12-20':nose<30*R?'20-30':'30-50',v*3.6<250?'<250':v*3.6<350?'250-350':'>350'].join(' ');const c=(cell[key]??={on:[],off:[]})[on?'on':'off'];c.push([got-said,got,g,file]);}}
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};console.log('nose, km/h | button on: rows, drives, gained, game minus practice | off: the same | game minus practice, on less off');
+for(const k of Object.keys(cell).sort((a,b)=>parseInt(a)-parseInt(b))){const c=cell[k],q=a=>a.length<30?`${a.length} few`:`${a.length} ${new Set(a.map(x=>x[3])).size} ${med(a.map(x=>x[1])).toFixed(1)} ${med(a.map(x=>x[0])).toFixed(1)} (${med(a.map(x=>x[2])).toFixed(1)} g)`;console.log(k.padEnd(14),'|',q(c.on),'|',q(c.off),'|',c.on.length>29&&c.off.length>29?(med(c.on.map(x=>x[0]))-med(c.off.map(x=>x[0]))).toFixed(1):'-')}

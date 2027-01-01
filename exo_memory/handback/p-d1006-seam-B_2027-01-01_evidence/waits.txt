@@ -1,0 +1,37 @@
+e_d421_oca13
+  
+e_d421_good2
+  row 5516 gear 4 357 km/h 6949 rpm: 0.20 s, braking 0.20, no wheel down 0.00, lip near 0.00, phases 4
+  row 7388 gear 3 255 km/h 6516 rpm: 0.38 s, braking 0.00, no wheel down 0.00, lip near 0.00, phases 1
+  row 7578 gear 2 213 km/h 5801 rpm: 0.26 s, braking 0.04, no wheel down 0.26, lip near 0.00, phases 1
+  row 7601 gear 2 210 km/h 5473 rpm: 0.28 s, braking 0.00, no wheel down 0.28, lip near 0.00, phases 3
+e_d421_him4sh
+  row 20120 gear 3 298 km/h 7251 rpm: 0.47 s, braking 0.37, no wheel down 0.00, lip near 0.00, phases 1
+  row 486 gear 5 450 km/h 6892 rpm: 0.32 s, braking 0.32, no wheel down 0.00, lip near 0.00, phases 1
+  row 627 gear 4 328 km/h 6216 rpm: 1.87 s, braking 0.19, no wheel down 0.00, lip near 0.00, phases 1
+  row 1527 gear 5 442 km/h 6766 rpm: 0.20 s, braking 0.20, no wheel down 0.00, lip near 0.00, phases 1
+  row 1834 gear 3 268 km/h 6529 rpm: 0.92 s, braking 0.50, no wheel down 0.00, lip near 0.00, phases 1
+  row 2647 gear 5 452 km/h 6895 rpm: 0.43 s, braking 0.43, no wheel down 0.00, lip near 0.00, phases 1
+  row 4558 gear 5 451 km/h 6887 rpm: 0.29 s, braking 0.29, no wheel down 0.00, lip near 0.00, phases 1
+e_d421_box
+  row 7471 gear 2 233 km/h 4447 rpm: 0.26 s, braking 0.26, no wheel down 0.00, lip near 0.00, phases 1
+e_d421_big2r
+  row 7387 gear 3 255 km/h 6506 rpm: 0.42 s, braking 0.00, no wheel down 0.00, lip near 0.00, phases 1
+big2r_again
+  
+e_d421_own3
+  row 86 gear 5 459 km/h 6898 rpm: 0.37 s, braking 0.37, no wheel down 0.00, lip near 0.00, phases 1
+  row 179 gear 4 358 km/h 6868 rpm: 0.26 s, braking 0.26, no wheel down 0.00, lip near 0.00, phases 1
+  row 335 gear 3 287 km/h 7261 rpm: 0.86 s, braking 0.56, no wheel down 0.00, lip near 0.00, phases 1
+  row 1621 gear 4 358 km/h 6965 rpm: 0.73 s, braking 0.47, no wheel down 0.00, lip near 0.00, phases 1
+  row 1939 gear 3 293 km/h 7271 rpm: 0.40 s, braking 0.40, no wheel down 0.00, lip near 0.00, phases 1
+  row 2746 gear 4 364 km/h 6978 rpm: 0.34 s, braking 0.34, no wheel down 0.00, lip near 0.00, phases 1
+  row 3269 gear 4 372 km/h 6956 rpm: 0.53 s, braking 0.53, no wheel down 0.00, lip near 0.00, phases 1
+  row 3383 gear 2 213 km/h 3381 rpm: 0.36 s, braking 0.36, no wheel down 0.00, lip near 0.00, phases 1
+  row 4466 gear 4 371 km/h 6982 rpm: 0.24 s, braking 0.24, no wheel down 0.00, lip near 0.00, phases 1
+  row 4676 gear 4 359 km/h 6977 rpm: 0.32 s, braking 0.32, no wheel down 0.00, lip near 0.00, phases 1
+  row 4839 gear 2 205 km/h 6022 rpm: 0.20 s, braking 0.20, no wheel down 0.00, lip near 0.00, phases 1
+  row 5496 gear 4 368 km/h 6887 rpm: 0.37 s, braking 0.37, no wheel down 0.00, lip near 0.00, phases 1,4
+  row 5939 gear 2 218 km/h 4891 rpm: 0.34 s, braking 0.34, no wheel down 0.00, lip near 0.00, phases 1
+  row 6384 gear 3 296 km/h 7230 rpm: 0.24 s, braking 0.24, no wheel down 0.00, lip near 0.00, phases 1
+  row 6983 gear 4 373 km/h 6977 rpm: 0.38 s, braking 0.38, no wheel down 0.00, lip near 0.00, phases 1

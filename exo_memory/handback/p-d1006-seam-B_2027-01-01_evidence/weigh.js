@@ -1,0 +1,6 @@
+// every rule by itself, the same cars: whole laps and the middle time. One program at a time, 4 threads; stops at END or the hold; waits for the game
+const {spawnSync,execSync}=require('child_process'),fs=require('fs');const V='C:/consonance-scratch/c-l421-out/versions/',PG='C:/consonance-scratch/b-l420/driver/brain/page/page.txt';
+const sets=['','button','least','cosn,hop,brev,mean,spool','mean','cosn','hop','brev','spool'];const jobs=[];for(const[v,c]of[['n_big1-2',384],['o_ca1-3',192]])for(const r of sets)jobs.push([v,c,r]);
+for(const[v,c,r]of jobs){if(fs.existsSync('END')||fs.existsSync('C:/Consonance/data/heavy-run.hold')){console.log('stopped');break}
+ const p=spawnSync('./trial.exe',['th.txt',PG,V+v,'--starts','spawn.txt','--cars',String(c),'--threads','4','--seed','512000','--spread','0.35','--hold','0.13:0.08'],{env:{...process.env,RULES:r,BUTTON:'button.txt'},windowsHide:true});if(p.status!==0){fs.appendFileSync('weigh.txt',JSON.stringify({v,r,bad:String(p.stderr)})+'\n');continue}
+ const[l,k]=String(p.stdout).trim().split('\n');const o=JSON.parse(l);const t=o.times;fs.appendFileSync('weigh.txt',JSON.stringify({v,r:r||'practice as it is',cars:c,whole:t.length,mid:+t[t.length>>1].toFixed(2),best:+t[0].toFixed(2),q1:+t[t.length>>2].toFixed(2),button:o.button,count:k,falls:o.falls})+'\n')}
