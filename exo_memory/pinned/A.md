@@ -15,7 +15,7 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - **A cause that fits every picture is still a reading.** Ask it where it did nothing (D998), and a rule on a drive it was not fitted on. Same digits twice: the switch is off.
 - **`setup.ini` defaults are rows counted from 0,** and the game picks an AI car's final drive and wing: pin them, log what is driven.
 - Nothing waits for his game but a frame-time figure and an install (his, 12-26). His game's times count only with its window in front.
-- Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
+- Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc.
 
 ## Live threads (`…` is `exo_memory/handback`)
 - **D1008 car, handed on:** `…/p-d1008-car-A_2027-01-01.md`, its part 7 is the order to go on by; `a-d1008` 31d7bc1. Car `k_1x`, list `Z:/consonance/a-d1008/practise`. Tools in `Z:/consonance/a-d1008/w/fast`: `step4.sh` (all judging in one run, about 5 min) with `pick.cjs`, `stop.cjs` (a slide by gear over every drive), `read1b.cjs`, `read3.cjs` (short rolls by gear, by row). OPEN: last night's drivers in second are lost too often (5.6 of 16, the game 1); far out on the gas the car is 4 to 5 km/h too slow.
