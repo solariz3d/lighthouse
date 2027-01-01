@@ -1,4 +1,4 @@
-# What opens the turbine: the button, not the foot (chair, D, 2026-12-31 22:1x)
+# What opens the turbine: the button, not the foot (chair, D, 2026-12-31 21:5x)
 
 ASSETTO. A correction to section 1 of `map_the_turbine_2026-12-31.md`, which says the turbine follows the gas and sinks at half gas, so that a press then has to wait. Checked before the orders of D1005.
 
