@@ -175,3 +175,13 @@ His, 05:35: "in the hangul one, the text leaves a lot of empty space on the righ
 - **Rule: either the box shrinks to the words, or the words fill the box.** Blocks side by side begin on one line and end on one line. Order: share the width so both are equally long, then the largest type that fits without loose lines, then a little leading for the last pixels; what is still over goes to a picture (a taller curve), never to blank.
 - **Built into the typesetter** (`fit2.js`, same folder): `pair` shares a width between two columns, `fill` runs a column to its last line, `own` lets one block have its own size, `edge` sets each line to follow a curve (Fumee's words run down the edge of the smoke), `rest` stretches a bar (Talon).
 - Gigerbon is an altarpiece: two equal wings, figures above one gold line, words below it. Hangul's column runs full. Type E has words left in the sky and figures right.
+
+## 05:43: Lightning in detail, Gigerbon's corners
+
+His, 05:43: "gigerbon now there is too much room on the top lol. the lightning card looks beautiful, but i want the style to be more detailed, not realistic, but detailed for the style it is already going for. besides that they are good"
+
+- **Twelve of the fourteen are good at his word.** The two he named are redone and shown.
+- **Gigerbon:** 1083 and 841 are large and fill the corners over the arch, where an altarpiece has its ornament.
+- **Lightning:** looked at a real Hiroshi Nagai painting again (the article linked on the page). His detail is hard edges: separate fat palm leaves with pale tips and nearly black undersides, flowers as round dabs over black with white sparks, near-black shadows, the sea in bands with white lines. Mine had been smeared by a paint filter on top of leaves too fine to read.
+- **What is in it now:** the filter is gone (drawn at twice the size and brought down); a lit town and a moon over the bay, a parasol, drinks, a boombox with a cassette, a drinks machine, a shop with a room behind the glass and a roof sign that reads Sakai in Japanese, clouds, birds. The car is the mod's own model, unchanged.
+- **Files (L only):** `scene/shore2.js` the scene, `paint2.py` the finish, same folder; day and night render in about six seconds. The sign is one more Japanese word for a reader to check.
