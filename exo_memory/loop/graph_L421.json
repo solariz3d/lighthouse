@@ -4962,18 +4962,6 @@
     "map",
     "verdict"
    ]
-  },
-  {
-   "from": "brink",
-   "to": "revs",
-   "gates": [
-    "lap",
-    "digest",
-    "private",
-    "scope",
-    "map",
-    "verdict"
-   ]
   }
  ],
  "land_gates": [
