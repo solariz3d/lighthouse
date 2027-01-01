@@ -1,0 +1,9 @@
+#!/bin/bash
+# near3.sh <folder>/<th|sak|cen>/<name> ... : each built level alone in practice, in b30 and in q_4, 12 starts, and where it came near a fall. J at a time, one thread each
+E=Z:/consonance/e-d1004; ASKX=${ASK:-Z:/consonance/e-d1003/target2/release/ask.exe}; C=Z:/consonance/b-d1002
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo "a hold stands"; exit 1; }; tasklist | grep -qi '^acs.exe' && { echo "the game is open"; exit 1; }
+f() { case $1 in th) id=thunderhead_raceway__no_dogbowls; g=0.82;; sak) id=sakura_speedway; g=1;; cen) id=centrifuge; g=1;; esac; }
+for x in "$@"; do IFS=/ read -r w k n <<<"$x"; f $k; for c in ${CARS:-b30 q4}; do case $c in b30) car=$C/carfile/files/b30_$g.txt;; q4) car=$C/spin/files/q_4_$g.txt;; t9) car=Z:/consonance/c-d1003/air/t9.txt;; esac; o=$E/ask/${w}_${k}_${n}_$c
+ printf 'figures|Z:/consonance/a-d1002/figures_tyres.txt\n%s|Z:/consonance/a-d1002/ground/road|%s|%s|%s\n' $id $car $E/$x/cars/e_d904_${k}_$n/data $g > $o.ask
+ nice -n 19 timeout 170 $ASKX $o.ask alone ${STARTS:-12} --near ${NEAR:-27,1.5} --threads 1 > $o.txt 2>&1 & while [ $(jobs -rp | wc -l) -ge ${J:-2} ]; do sleep 0.2; done; done; done; wait
+for x in "$@"; do IFS=/ read -r w k n <<<"$x"; for c in ${CARS:-b30 q4}; do echo "== $k $n $c"; grep -vE "^alone|of work" $E/ask/${w}_${k}_${n}_$c.txt | cut -c1-${WIDE:-420}; done; done

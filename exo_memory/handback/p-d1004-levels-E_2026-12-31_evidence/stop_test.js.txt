@@ -1,0 +1,24 @@
+'use strict';
+// node --test driver/real/levels/stop_test.js: when the whole brake of a thrown car lets go and when it may come back. No car's files, no track: the feet alone, driven by hand.
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
+const REAL = path.join(__dirname, '..').replace(/\\/g, '/');
+/** brake after each stretch. 50 m/s is asked up to row 150 and 30 from there. stretches: [s, m/s, row, degrees of the nose at its start, and at its end] */
+function brakes(stretches) {
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'stop-')), 'run.lua');
+  fs.writeFileSync(f, `package.path = '${REAL}/?.lua;' .. package.path
+local d = { ['engine.ini'] = 'LIMITER=9000', ['drivetrain.ini'] = 'COUNT=5\\nFINAL=2\\nGEAR_1=3\\nGEAR_2=2\\nGEAR_3=1.6\\nGEAR_4=1.3\\nGEAR_5=1', ['brakes.ini'] = 'MAX_TORQUE=3000', ['car.ini'] = 'TOTALMASS=850',
+  ['tyres.ini'] = 'RADIUS=0.35', ['power.lut'] = '0|100\\n9000|300', set = { THROW = 1, STOP_NOSE = 10 } }
+local feet, said = require('t180_feet').new(d), {}
+local w = { thrown = false, nose = 0, speed = function(row) return row < 150 and 50 or 30 end }
+for _, p in ipairs({ ${stretches.map((p) => `{ ${p.join(', ')} }`).join(', ')} }) do
+  local n, o = math.floor(p[1] / 0.003 + 0.5), {}
+  for i = 1, n do feet:update({ dt = 0.003, t = 0, v = p[2], row = p[3], slide = (p[4] + (p[5] - p[4]) * i / n) / 57.2958, ground = 4, rpm = 6000, gear = 3, load = { [0] = 6000, 6000, 6000, 6000 } }, w, o) end
+  said[#said + 1] = string.format('%.2f', o.brake or -1)
+end
+return table.concat(said, ' ')`);
+  const o = execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, '../../../harness/tools/luarun.ps1'), f], { encoding: 'utf8' }).trim();
+  fs.rmSync(path.dirname(f), { recursive: true }); const b = o.split(' ').map(Number); assert.ok(b.length === stretches.length && b.every(Number.isFinite), o.slice(0, 400)); return b;
+}
+
+test('a stop is over once the car is well under the speed asked where it is', () => { assert.deepStrictEqual(brakes([[0.3, 60, 90, 0, 0], [0.3, 45, 100, 0, 0]]), [1, 0]); });
+test('a stop let go for the nose waits until the nose has calmed, and then goes on', () => { assert.deepStrictEqual(brakes([[0.3, 60, 90, 0, 0], [0.3, 55, 90, 15, 15], [0.1, 55, 90, 15, 5], [0.4, 55, 90, 5, 5]]), [1, 0, 0, 1]); });

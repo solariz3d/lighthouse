@@ -1,0 +1,396 @@
+#### m: a stop given up for the nose is over. mC: the stop ends well under the speed asked. mBC: that, and the brake waits for a calm nose (the one taken)
+#### mBC
+== th top b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 126.1 s
+    close in rows 1700: nose 28 at 302 km/h, 3.1 m to an edge at 300 km/h
+    close in rows 2100: nose 16 at 206 km/h, 1.3 m to an edge at 164 km/h
+    close in rows 4400: nose 40 at 405 km/h, 3.1 m to an edge at 399 km/h
+    close in rows 6000: nose 10 at 153 km/h, 0.8 m to an edge at 184 km/h
+    close in rows 7000: nose 28 at 350 km/h, 4.1 m to an edge at 358 km/h
+    close in rows 7100: nose 29 at 328 km/h, 1.7 m to an edge at 331 km/h
+    close in rows 7200: nose 28 at 321 km/h, 2.2 m to an edge at 321 km/h
+    close in rows 7300: nose 29 at 236 km/h, 3.8 m to an edge at 261 km/h
+    close in rows 7400: nose 29 at 231 km/h, 3.0 m to an edge at 159 km/h
+    close in rows 8700: nose 28 at 336 km/h, 2.0 m to an edge at 337 km/h
+== th fast b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 132.8 s
+    close in rows 2100: nose 15 at 211 km/h, -0.6 m to an edge at 189 km/h
+    close in rows 2800: nose 29 at 233 km/h, 5.3 m to an edge at 226 km/h
+    close in rows 2900: nose 27 at 226 km/h, 4.4 m to an edge at 234 km/h
+    close in rows 4300: nose 28 at 418 km/h, 3.8 m to an edge at 418 km/h
+    close in rows 4400: nose 44 at 395 km/h, 2.3 m to an edge at 395 km/h
+    close in rows 7300: nose 31 at 217 km/h, 5.8 m to an edge at 241 km/h
+    close in rows 7400: nose 31 at 214 km/h, 3.2 m to an edge at 156 km/h
+== th amateur b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 140.5 s
+    close in rows 4300: nose 29 at 374 km/h, 3.5 m to an edge at 414 km/h
+    close in rows 4400: nose 47 at 347 km/h, 2.5 m to an edge at 350 km/h
+    close in rows 4500: nose 27 at 287 km/h, 3.2 m to an edge at 292 km/h
+    close in rows 7300: nose 32 at 219 km/h, 6.3 m to an edge at 250 km/h
+    close in rows 7400: nose 30 at 213 km/h, 3.2 m to an edge at 158 km/h
+== th easy b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 153.8 s
+== th top q4
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 125.6 s
+    near row 1800: 1, over the edge, 268 km/h, -10.7 m to the left, nose 72
+    close in rows 1600: nose 29 at 353 km/h, 3.1 m to an edge at 406 km/h
+    close in rows 1700: nose 29 at 352 km/h, 2.8 m to an edge at 310 km/h
+    close in rows 4300: nose 29 at 432 km/h, 4.3 m to an edge at 432 km/h
+    close in rows 4400: nose 30 at 429 km/h, 3.7 m to an edge at 378 km/h
+    close in rows 4900: nose 12 at 138 km/h, 1.5 m to an edge at 142 km/h
+    close in rows 6000: nose 10 at 151 km/h, 0.9 m to an edge at 184 km/h
+    close in rows 7300: nose 30 at 251 km/h, 3.6 m to an edge at 275 km/h
+    close in rows 7400: nose 28 at 245 km/h, 4.8 m to an edge at 232 km/h
+== th amateur q4
+thunderhead_raceway__no_dogbowls   lost 0.2 times a lap, whole 10 of 12, about 140.2 s
+    near row 1600: 1, turned round, 303 km/h, -2.9 m to the left, nose 90
+    near row 4500: 1, over the edge, 336 km/h, -12.1 m to the left, nose 51
+    close in rows 4200: nose 57 at 408 km/h, 3.9 m to an edge at 408 km/h
+    close in rows 4300: nose 63 at 396 km/h, 3.1 m to an edge at 398 km/h
+    close in rows 7300: nose 27 at 225 km/h, 6.4 m to an edge at 250 km/h
+== cen top b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 302.1 s
+    close in rows 600: nose 35 at 338 km/h, 3.1 m to an edge at 350 km/h
+    close in rows 2100: nose 23 at 329 km/h, -0.2 m to an edge at 331 km/h
+    close in rows 2200: nose 19 at 332 km/h, -0.2 m to an edge at 332 km/h
+    close in rows 29600: nose 10 at 189 km/h, 1.5 m to an edge at 194 km/h
+    close in rows 33000: nose 27 at 345 km/h, 3.9 m to an edge at 318 km/h
+== cen fast b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 311.9 s
+    close in rows 2100: nose 21 at 311 km/h, 1.2 m to an edge at 317 km/h
+    close in rows 2200: nose 16 at 319 km/h, 1.2 m to an edge at 319 km/h
+    close in rows 18400: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 18700: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 33900: nose 28 at 326 km/h, 5.2 m to an edge at 325 km/h
+== cen amateur b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 354.0 s
+    close in rows 2500: nose 1 at 413 km/h, 1.3 m to an edge at 456 km/h
+    close in rows 2600: nose 7 at 478 km/h, 1.1 m to an edge at 470 km/h
+    close in rows 11600: nose 32 at 347 km/h, 6.8 m to an edge at 289 km/h
+    close in rows 17600: nose 7 at 547 km/h, 0.9 m to an edge at 547 km/h
+    close in rows 17700: nose 6 at 547 km/h, 0.4 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.4 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 18200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19500: nose 9 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 13 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 21400: nose 2 at 501 km/h, 1.5 m to an edge at 524 km/h
+    close in rows 21500: nose 8 at 522 km/h, 1.3 m to an edge at 526 km/h
+== cen easy b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 378.8 s
+    close in rows 2500: nose 1 at 443 km/h, 1.3 m to an edge at 443 km/h
+    close in rows 2600: nose 7 at 470 km/h, 1.0 m to an edge at 461 km/h
+    close in rows 5500: nose 13 at 373 km/h, 0.4 m to an edge at 382 km/h
+    close in rows 16200: nose 7 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 16300: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16400: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16500: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16900: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17000: nose 7 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17100: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17200: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17300: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17500: nose 7 at 547 km/h, 1.0 m to an edge at 547 km/h
+    close in rows 17600: nose 7 at 547 km/h, 0.3 m to an edge at 547 km/h
+    close in rows 17700: nose 7 at 547 km/h, 0.0 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.3 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18200: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19500: nose 10 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 15 at 545 km/h, -0.1 m to an edge at 547 km/h
+    close in rows 22100: nose 4 at 293 km/h, 1.4 m to an edge at 364 km/h
+    close in rows 22200: nose 10 at 348 km/h, 1.3 m to an edge at 368 km/h
+    close in rows 30800: nose 3 at 495 km/h, 1.4 m to an edge at 492 km/h
+    close in rows 30900: nose 9 at 490 km/h, 1.5 m to an edge at 496 km/h
+    close in rows 31100: nose 28 at 453 km/h, 7.1 m to an edge at 450 km/h
+#### mC
+== th top b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 127.0 s
+    close in rows 4400: nose 40 at 403 km/h, 3.5 m to an edge at 397 km/h
+    close in rows 4500: nose 24 at 374 km/h, 1.4 m to an edge at 371 km/h
+    close in rows 6000: nose 10 at 153 km/h, 0.9 m to an edge at 184 km/h
+    close in rows 7000: nose 28 at 349 km/h, 4.1 m to an edge at 358 km/h
+    close in rows 7100: nose 29 at 328 km/h, 1.7 m to an edge at 330 km/h
+    close in rows 7200: nose 28 at 321 km/h, 2.1 m to an edge at 321 km/h
+    close in rows 7300: nose 29 at 235 km/h, 3.8 m to an edge at 261 km/h
+    close in rows 7400: nose 29 at 232 km/h, 3.4 m to an edge at 156 km/h
+== th fast b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 133.9 s
+    close in rows 4300: nose 28 at 418 km/h, 3.7 m to an edge at 418 km/h
+    close in rows 4400: nose 44 at 393 km/h, 2.3 m to an edge at 394 km/h
+    close in rows 7300: nose 31 at 217 km/h, 5.8 m to an edge at 241 km/h
+    close in rows 7400: nose 31 at 214 km/h, 3.4 m to an edge at 154 km/h
+== th amateur b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 141.2 s
+    close in rows 4400: nose 42 at 330 km/h, 3.9 m to an edge at 336 km/h
+    close in rows 4500: nose 29 at 279 km/h, 2.7 m to an edge at 281 km/h
+    close in rows 7300: nose 32 at 219 km/h, 6.3 m to an edge at 250 km/h
+    close in rows 7400: nose 30 at 213 km/h, 3.2 m to an edge at 155 km/h
+== th easy b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 154.2 s
+== th top q4
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 126.3 s
+    near row 1800: 1, turned round, 249 km/h, -5.0 m to the left, nose 90
+    close in rows 4300: nose 28 at 434 km/h, 4.3 m to an edge at 434 km/h
+    close in rows 4400: nose 29 at 430 km/h, 3.7 m to an edge at 379 km/h
+    close in rows 4900: nose 11 at 138 km/h, 1.5 m to an edge at 142 km/h
+    close in rows 6000: nose 10 at 151 km/h, 0.9 m to an edge at 184 km/h
+    close in rows 7300: nose 30 at 251 km/h, 3.6 m to an edge at 275 km/h
+    close in rows 7400: nose 28 at 245 km/h, 4.8 m to an edge at 231 km/h
+== th amateur q4
+thunderhead_raceway__no_dogbowls   lost 0.3 times a lap, whole 9 of 12, about 141.0 s
+    near row 1600: 1, turned round, 294 km/h, -3.5 m to the left, nose 90
+    near row 4500: 2, over the edge, 336 km/h, -12.1 m to the left, nose 51
+    near row 4600: 1, over the edge, 292 km/h, -12.3 m to the left, nose 6
+    close in rows 4200: nose 59 at 408 km/h, 3.6 m to an edge at 408 km/h
+    close in rows 4300: nose 65 at 396 km/h, 3.4 m to an edge at 399 km/h
+    close in rows 7300: nose 27 at 224 km/h, 6.4 m to an edge at 250 km/h
+== cen top b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 302.2 s
+    close in rows 600: nose 28 at 340 km/h, 3.5 m to an edge at 352 km/h
+    close in rows 2100: nose 23 at 330 km/h, -0.2 m to an edge at 332 km/h
+    close in rows 2200: nose 19 at 332 km/h, -0.1 m to an edge at 332 km/h
+    close in rows 6600: nose 27 at 479 km/h, 6.7 m to an edge at 468 km/h
+    close in rows 29600: nose 10 at 189 km/h, 1.5 m to an edge at 194 km/h
+== cen fast b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 311.8 s
+    close in rows 2100: nose 20 at 312 km/h, 1.2 m to an edge at 317 km/h
+    close in rows 2200: nose 16 at 319 km/h, 1.3 m to an edge at 319 km/h
+    close in rows 18700: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 33900: nose 28 at 325 km/h, 5.3 m to an edge at 324 km/h
+== cen amateur b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 355.0 s
+    close in rows 2500: nose 1 at 413 km/h, 1.3 m to an edge at 456 km/h
+    close in rows 2600: nose 7 at 478 km/h, 1.1 m to an edge at 469 km/h
+    close in rows 11600: nose 32 at 347 km/h, 7.1 m to an edge at 280 km/h
+    close in rows 17600: nose 7 at 547 km/h, 0.9 m to an edge at 547 km/h
+    close in rows 17700: nose 6 at 547 km/h, 0.4 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.4 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19500: nose 9 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 13 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 21400: nose 2 at 501 km/h, 1.4 m to an edge at 525 km/h
+    close in rows 21500: nose 8 at 523 km/h, 1.3 m to an edge at 526 km/h
+    close in rows 22200: nose 15 at 355 km/h, 1.5 m to an edge at 394 km/h
+== cen easy b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 379.5 s
+    close in rows 2500: nose 1 at 443 km/h, 1.3 m to an edge at 443 km/h
+    close in rows 2600: nose 7 at 471 km/h, 1.0 m to an edge at 461 km/h
+    close in rows 5500: nose 13 at 373 km/h, 0.4 m to an edge at 382 km/h
+    close in rows 16200: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16300: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 16400: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16500: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16600: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16900: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17000: nose 7 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17100: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17200: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17300: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17500: nose 7 at 547 km/h, 1.0 m to an edge at 547 km/h
+    close in rows 17600: nose 7 at 547 km/h, 0.3 m to an edge at 547 km/h
+    close in rows 17700: nose 7 at 547 km/h, 0.0 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.3 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18200: nose 6 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19500: nose 10 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 15 at 544 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 22100: nose 4 at 293 km/h, 1.3 m to an edge at 363 km/h
+    close in rows 22200: nose 10 at 348 km/h, 1.3 m to an edge at 368 km/h
+    close in rows 30800: nose 3 at 496 km/h, 1.4 m to an edge at 492 km/h
+    close in rows 30900: nose 9 at 490 km/h, 1.5 m to an edge at 497 km/h
+#### m
+== th top b30
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 126.9 s
+    near row 1700: 1, over the edge, 332 km/h, -9.2 m to the left, nose 12
+    close in rows 4400: nose 40 at 401 km/h, 3.2 m to an edge at 397 km/h
+    close in rows 4500: nose 25 at 373 km/h, 1.2 m to an edge at 370 km/h
+    close in rows 6000: nose 10 at 153 km/h, 0.8 m to an edge at 184 km/h
+    close in rows 7000: nose 28 at 350 km/h, 4.1 m to an edge at 358 km/h
+    close in rows 7100: nose 29 at 327 km/h, 1.7 m to an edge at 330 km/h
+    close in rows 7200: nose 28 at 321 km/h, 2.1 m to an edge at 321 km/h
+    close in rows 7300: nose 30 at 245 km/h, 3.5 m to an edge at 274 km/h
+    close in rows 7400: nose 35 at 235 km/h, 2.7 m to an edge at 158 km/h
+    close in rows 8700: nose 29 at 337 km/h, 1.6 m to an edge at 337 km/h
+== th top q4
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 126.9 s
+    close in rows 4300: nose 29 at 433 km/h, 4.4 m to an edge at 433 km/h
+    close in rows 4400: nose 29 at 430 km/h, 3.7 m to an edge at 378 km/h
+    close in rows 4900: nose 11 at 138 km/h, 1.5 m to an edge at 146 km/h
+    close in rows 6000: nose 10 at 151 km/h, 0.9 m to an edge at 184 km/h
+    close in rows 7300: nose 30 at 251 km/h, 3.5 m to an edge at 275 km/h
+    close in rows 7400: nose 28 at 245 km/h, 4.8 m to an edge at 232 km/h
+== th fast b30
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 134.2 s
+    near row 1800: 1, over the edge, 242 km/h, -10.7 m to the left, nose 28
+    close in rows 4300: nose 28 at 417 km/h, 3.7 m to an edge at 417 km/h
+    close in rows 4400: nose 45 at 394 km/h, 2.4 m to an edge at 395 km/h
+    close in rows 4500: nose 30 at 361 km/h, 1.3 m to an edge at 363 km/h
+    close in rows 7300: nose 31 at 217 km/h, 5.8 m to an edge at 241 km/h
+    close in rows 7400: nose 31 at 214 km/h, 3.4 m to an edge at 154 km/h
+== th fast q4
+coach:70: a car is 62 m from the line of its track: is it the right built car?
+== th amateur b30
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 141.3 s
+    near row 1700: 1, over the edge, 308 km/h, -9.2 m to the left, nose 12
+    close in rows 4300: nose 28 at 349 km/h, 3.6 m to an edge at 414 km/h
+    close in rows 4400: nose 42 at 329 km/h, 3.8 m to an edge at 334 km/h
+    close in rows 4500: nose 28 at 284 km/h, 1.5 m to an edge at 285 km/h
+    close in rows 7300: nose 32 at 219 km/h, 6.3 m to an edge at 250 km/h
+    close in rows 7400: nose 30 at 213 km/h, 3.2 m to an edge at 155 km/h
+== th amateur q4
+thunderhead_raceway__no_dogbowls   lost 0.1 times a lap, whole 11 of 12, about 141.0 s
+    near row 1800: 1, turned round, 249 km/h, 2.2 m to the left, nose 90
+    close in rows 4200: nose 56 at 409 km/h, 3.9 m to an edge at 409 km/h
+    close in rows 4300: nose 64 at 401 km/h, 3.8 m to an edge at 400 km/h
+    close in rows 7300: nose 28 at 227 km/h, 6.4 m to an edge at 245 km/h
+== th easy b30
+thunderhead_raceway__no_dogbowls   lost 0.0 times a lap, whole 12 of 12, about 154.7 s
+== th easy q4
+coach:70: a car is 106 m from the line of its track: is it the right built car?
+== cen top b30
+centrifuge                         lost 0.4 times a lap, whole 7 of 12, about 301.5 s
+    near row 9200: 5, over the edge, 397 km/h, 13.0 m to the left, nose -21
+    close in rows 600: nose 28 at 342 km/h, 3.6 m to an edge at 352 km/h
+    close in rows 2100: nose 22 at 348 km/h, 0.3 m to an edge at 330 km/h
+    close in rows 2200: nose 18 at 331 km/h, 0.3 m to an edge at 331 km/h
+    close in rows 6600: nose 28 at 479 km/h, 6.8 m to an edge at 470 km/h
+    close in rows 29600: nose 10 at 189 km/h, 1.5 m to an edge at 194 km/h
+    close in rows 33000: nose 27 at 345 km/h, 4.0 m to an edge at 330 km/h
+== cen fast b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 312.4 s
+    close in rows 2100: nose 21 at 325 km/h, 1.2 m to an edge at 317 km/h
+    close in rows 2200: nose 16 at 318 km/h, 1.3 m to an edge at 318 km/h
+    close in rows 6600: nose 30 at 473 km/h, 7.9 m to an edge at 454 km/h
+    close in rows 18700: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 33900: nose 28 at 328 km/h, 5.3 m to an edge at 326 km/h
+== cen amateur b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 355.6 s
+    close in rows 2500: nose 1 at 411 km/h, 1.3 m to an edge at 455 km/h
+    close in rows 2600: nose 7 at 477 km/h, 1.1 m to an edge at 468 km/h
+    close in rows 11600: nose 32 at 347 km/h, 6.3 m to an edge at 304 km/h
+    close in rows 11700: nose 32 at 296 km/h, 6.3 m to an edge at 301 km/h
+    close in rows 17600: nose 7 at 547 km/h, 1.0 m to an edge at 547 km/h
+    close in rows 17700: nose 6 at 547 km/h, 0.4 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.4 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19500: nose 9 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 13 at 547 km/h, 0.1 m to an edge at 547 km/h
+    close in rows 21400: nose 2 at 502 km/h, 1.5 m to an edge at 528 km/h
+    close in rows 21500: nose 8 at 522 km/h, 1.3 m to an edge at 528 km/h
+    close in rows 22200: nose 15 at 356 km/h, 1.5 m to an edge at 393 km/h
+== cen easy b30
+centrifuge                         lost 0.0 times a lap, whole 12 of 12, about 380.6 s
+    close in rows 2500: nose 1 at 444 km/h, 1.3 m to an edge at 444 km/h
+    close in rows 2600: nose 7 at 471 km/h, 1.0 m to an edge at 461 km/h
+    close in rows 5500: nose 13 at 373 km/h, 0.4 m to an edge at 382 km/h
+    close in rows 16200: nose 7 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 16300: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 16400: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16500: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16600: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 16900: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17000: nose 7 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17100: nose 6 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17200: nose 6 at 547 km/h, 1.4 m to an edge at 547 km/h
+    close in rows 17300: nose 7 at 547 km/h, 1.5 m to an edge at 547 km/h
+    close in rows 17500: nose 7 at 547 km/h, 1.0 m to an edge at 547 km/h
+    close in rows 17600: nose 7 at 547 km/h, 0.3 m to an edge at 547 km/h
+    close in rows 17700: nose 7 at 547 km/h, 0.0 m to an edge at 547 km/h
+    close in rows 17800: nose 7 at 547 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 17900: nose 7 at 547 km/h, -0.3 m to an edge at 547 km/h
+    close in rows 18000: nose 7 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 18100: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18200: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18400: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18500: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18600: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 18700: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18800: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 18900: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19000: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19100: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19200: nose 7 at 547 km/h, -0.6 m to an edge at 547 km/h
+    close in rows 19300: nose 7 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19400: nose 8 at 547 km/h, -0.7 m to an edge at 547 km/h
+    close in rows 19500: nose 10 at 547 km/h, -0.5 m to an edge at 547 km/h
+    close in rows 19600: nose 15 at 544 km/h, -0.2 m to an edge at 547 km/h
+    close in rows 22100: nose 6 at 293 km/h, 1.3 m to an edge at 363 km/h
+    close in rows 22200: nose 10 at 348 km/h, 1.3 m to an edge at 368 km/h
+    close in rows 30800: nose 3 at 495 km/h, 1.4 m to an edge at 491 km/h
+    close in rows 30900: nose 9 at 491 km/h, 1.5 m to an edge at 496 km/h

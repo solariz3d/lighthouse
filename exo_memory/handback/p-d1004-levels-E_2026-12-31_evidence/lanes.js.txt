@@ -1,0 +1,7 @@
+// lanes.js <folder/track> <from> <to> <every> [run folder of the top's line in the game]: where each level's line lies: m from the top's line, room left to each edge from the level's own line (car's middle), km/h asked, load
+const fs=require('fs'),D='C:/consonance-scratch/e-l420/driver/real/',room=require('C:/consonance-scratch/e-l420/driver/race/room.js'),{ofRun}=require(D+'lap_numbers.js'),{road}=require(D+'hands_laps.js');
+const [f,a,b,e,run]=process.argv.slice(2),F=c=>{const p=f+'/'+c+'/line/';const id=fs.readdirSync(p).find(x=>/profile_/.test(x)).replace('t180_profile_','');return{l:p+'t180_profile_'+id,u:p+'t180_up_'+id,t:p+'t180_speeds_'+id}};
+const names=['top','fast','amateur','easy'].filter(n=>fs.existsSync(f+'/'+n+'/line')),T=F('top'),R=road(T.l,T.u);console.log(Object.keys(R).join(' '),'; csv:',fs.readFileSync(T.l,'utf8').split('\n')[0]);
+const P=n=>fs.readFileSync(F(n).l,'utf8').trim().split(/\r?\n/).slice(1).map(l=>l.split(',').map(Number)),V=n=>fs.readFileSync(F(n).t,'utf8').trim().split(/\r?\n/).slice(1).map(l=>+l.split(',')[1]);
+const ps=names.map(P),vs=names.map(V);const S=run?ofRun(run,R,0):null,g={};if(S)for(const s of S)g[Math.floor(s.row%R.n)]??=s;
+for(let k=+a;k<=+b;k+=+e){const t=ps[0][k],n=ps[0][(k+1)%R.n],dx=n[1]-t[1],dz=n[3]-t[3];console.log(k,names.map((m,i)=>{const q=ps[i][k],d=Math.hypot(q[1]-t[1],q[2]-t[2],q[3]-t[3])*Math.sign((q[1]-t[1])*dz-(q[3]-t[3])*dx||1);return m+' '+d.toFixed(1)+' @'+vs[i][k].toFixed(0)}).join(' | '),g[k]?'| game: off '+g[k].off.toFixed(1)+' '+(g[k].v*3.6).toFixed(0):'')}

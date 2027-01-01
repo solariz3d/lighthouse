@@ -1,0 +1,5 @@
+#!/bin/bash
+# opening 2: Charlie's two on Thunderhead, then amateur and easy on Centrifuge
+cd Z:/consonance/e-d1003; bash rowl.sh Z:/consonance/e-d1004/row_C1.log kmore1:0; echo "KMORE $(cat Z:/consonance/e-d1004/row_C1.log | tr '\n' ' ')"; grep -q 'ROW OVER' Z:/consonance/e-d1004/row_C1.log || exit 1
+bash rowl.sh Z:/consonance/e-d1004/row_C2.log lrule1:0; echo "LRULE $(cat Z:/consonance/e-d1004/row_C2.log | tr '\n' ' ')"; grep -q 'ROW OVER' Z:/consonance/e-d1004/row_C2.log || exit 1
+cd Z:/consonance/e-d1004; for n in B-1-camateur B-2-ceasy; do bash row.sh row_$n.log $n; echo "$n $(cat row_$n.log | tr '\n' ' ')"; grep -q 'ROW OVER' row_$n.log || exit 1; done; echo "ALL OVER"

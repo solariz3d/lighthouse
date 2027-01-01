@@ -1,0 +1,14 @@
+top      307.934 s | nose 33 at 559 | off its own line 3.6 m at 643 | contacts 1120 | his folders the same: true
+fast     318.235 s | nose 31 at 526 | off its own line -4.9 m at 29298 | contacts 495 | his folders the same: true
+amateur  362.323 s | nose 30 at 876 | off its own line -5.1 m at 13584 | contacts 378 | his folders the same: true
+easy     387.628 s | nose 26 at 507 | off its own line 5.3 m at 1503 | contacts 304 | his folders the same: true
+top      where the top is over 400: flat 58 %, 490 km/h; where the top is under 400: flat 51 %, 334 km/h
+fast     where the top is over 400: flat 60 %, 476 km/h; where the top is under 400: flat 47 %, 314 km/h
+amateur  where the top is over 400: flat 52 %, 426 km/h; where the top is under 400: flat 35 %, 257 km/h
+easy     where the top is over 400: flat 49 %, 402 km/h; where the top is under 400: flat 31 %, 232 km/h
+top / fast: 1.2 m apart in the middle, 9 in 10 under 3.1; over 1 m 59 %, over 2 m 20 % of the way
+top / amateur: 3.2 m apart in the middle, 9 in 10 under 5.9; over 1 m 88 %, over 2 m 78 % of the way
+top / easy: 4.7 m apart in the middle, 9 in 10 under 7.9; over 1 m 90 %, over 2 m 84 % of the way
+fast / amateur: 1.8 m apart in the middle, 9 in 10 under 3.8; over 1 m 78 %, over 2 m 44 % of the way
+fast / easy: 3.3 m apart in the middle, 9 in 10 under 6.0; over 1 m 87 %, over 2 m 72 % of the way
+amateur / easy: 1.1 m apart in the middle, 9 in 10 under 3.7; over 1 m 53 %, over 2 m 21 % of the way

@@ -1,0 +1,4 @@
+// fallsx.js <th|cen|sak> <run> <level folder> <from> <to> <every m>: a drive row by row on the car's own line
+const D='C:/consonance-scratch/e-l420/driver/real/',{ofRun}=require(D+'lap_numbers.js'),{road}=require(D+'hands_laps.js'),id={th:'thunderhead_raceway__no_dogbowls',cen:'centrifuge',sak:'sakura_speedway'};
+const [k,run,car,a,b,e]=process.argv.slice(2),L=car+'/line/t180_',R=road(L+`profile_${id[k]}.csv`,L+`up_${id[k]}.csv`),W=require('fs').readFileSync(L+`speeds_${id[k]}.csv`,'utf8').trim().split('\n').slice(1).map(l=>+l.split(',')[1]);
+const S=ofRun(run,R,0),base=S[0].row>R.n/2?1:0;let n=+a;console.log('row t km/h asked off nose gas brake light');for(const s of S){const r=s.row-base*R.n;if(r>=n&&r<=+b){console.log([r.toFixed(0),s.t.toFixed(2),(s.v*3.6).toFixed(0),W[Math.floor(r+R.n)%R.n].toFixed(0),s.off.toFixed(2),s.slide.toFixed(0),s.gas.toFixed(2),s.brake.toFixed(2),s.light?'light':''].join(' '));n=r+ +e}}
