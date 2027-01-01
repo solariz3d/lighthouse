@@ -1,0 +1,8 @@
+#!/bin/bash
+# pairs.sh <tag> <n pairs> <character:level,character:level> ... : first in front on the left, as the grid has it; two runs at a time
+while tasklist | grep -qi "^acs\.exe"; do sleep 3; done; cd Z:/consonance/a-d1004; tag=$1; export N=$2 R1=9386 D1=-0.9 R2=9380 D2=-6.4; shift 2
+export SETS; export BESIDE_LUA=C:/consonance-scratch/a-l420/driver/real/t180_beside.lua; P=C:/consonance-scratch/c-l420/driver/brain/page/page.txt
+d(){ case $1 in fast) echo five/fast2;; amateur) echo four/amateur;; top) echo six/top5;; m*) echo ../a-d1004/lev/one/th/$1;; esac; }
+i=0; for p in "$@"; do a=${p%,*}; b=${p#*,}; la=${a#*:}; lb=${b#*:}; o=out/${tag}_${p//[:,]/_}; { head -1 Z:/consonance/a-d1003/two/roads_fast.txt; for l in $la $lb; do c=$(ls -d Z:/consonance/e-d1003/$(d $l)/cars/*/data); grep ^thunder Z:/consonance/a-d1003/two/roads_fast.txt | sed "s#Z:/consonance/e-d1003/five/fast2/cars/e_d903_fast2/data#$c#"; done; } > $o.roads
+ PAIR=${a%:*},${b%:*} ROOM=Z:/consonance/a-d1004/room_$la.csv ROOM2=Z:/consonance/a-d1004/room_$lb.csv OUT=$o.way nice -n 19 timeout 100 exe/pair.exe $o.roads $P > $o.txt 2>&1 & i=$((i+1)); [ $((i%2)) = 0 ] && wait; done; wait
+for p in "$@"; do f=out/${tag}_${p//[:,]/_}.txt; awk -F'\t' -v N=$p '/^[0-9]/{n++; if($2~/LOST/)l++;else{f+=$2;a++} if($3~/LOST/)l++;else{g+=$3;b++} s+=$4;t+=$5;c+=$6;d+=$7;m+=$9;q+=$10;if($9>1)mm++} /rror|panic/{print} END{if(n)printf "%-34s lost %d of %d | beside %.0f s, over each other %.1f s (%.1f m) | met %.1f times, more than once in %d of %d, lead changed %.1f | %.1f and %.1f s\n",N,l,2*n,s/n,t/n,d/n,m/n,mm,n,q/n,a?f/a:0,b?g/b:0}' $f; done
