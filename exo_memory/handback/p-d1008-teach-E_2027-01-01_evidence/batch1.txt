@@ -1,0 +1,26 @@
+heavy-run: waiting on 12fb81f6 pid 9796 (hub with his eighth song, b-song8, since 2027-01-01T18:38:02.713Z) — it holds this tree. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere
+heavy-run: waiting on 12fb81f6 pid 9796 (hub with his eighth song, b-song8, since 2027-01-01T18:38:02.713Z) — it holds this tree. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere
+heavy-run: waiting on 12fb81f6 pid 9796 (hub with his eighth song, b-song8, since 2027-01-01T18:38:02.713Z) — it holds this tree. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere
+heavy-run: waiting on 12fb81f6 pid 9796 (hub with his eighth song, b-song8, since 2027-01-01T18:38:02.713Z) — it holds this tree. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere
+heavy-run: waiting on 12fb81f6 pid 9796 (hub with his eighth song, b-song8, since 2027-01-01T18:38:02.713Z) — it holds this tree. This run does not say which checkout it works on: with --on <checkout> (or --on none) it need not wait for runs elsewhere
+heavy-run: capped to 8 of 16 logical CPUs, spread (affinity 21845); every child inherits it
+plain exit 0
+line30 exit 0
+pedals exit 0
+line100 exit 0
+OUT	plain-end	thunderh	94/96	113.5	before 2.3	in 2.3	off the line 0.35	button of flat 0.17	of all 0.13	at 250 0.00 2000 0.00 7600 0.01 8750 0.00
+OUT	plain-end	thunderh	93/96	117.1	before 2.3	in 2.6	off the line 0.33	button of flat 0.19	of all 0.14	at 250 0.19 2000 0.00 7600 0.01 8750 0.00
+OUT	plain-end	centrifu	0/48	NaN	before 3.2	in 1.6	off the line 0.45	button of flat 0.10	of all 0.09	at 250 0.00 2000 0.00 7600 0.61 8750 0.00
+OUT	plain-end	sakura_s	0/48	NaN	before 3.4	in 0.3	off the line 0.42	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	line30-end	thunderh	83/96	113.0	before 2.5	in 2.4	off the line 0.34	button of flat 0.17	of all 0.14	at 250 0.00 2000 0.00 7600 0.06 8750 0.00
+OUT	line30-end	thunderh	83/96	116.7	before 2.4	in 2.7	off the line 0.32	button of flat 0.20	of all 0.15	at 250 0.28 2000 0.00 7600 0.07 8750 0.00
+OUT	line30-end	centrifu	0/48	NaN	before 2.8	in 1.8	off the line 0.43	button of flat 0.10	of all 0.09	at 250 0.00 2000 0.00 7600 0.59 8750 0.00
+OUT	line30-end	sakura_s	0/48	NaN	before 3.3	in 0.9	off the line 0.37	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	line100-end	thunderh	85/96	112.3	before 2.4	in 2.5	off the line 0.33	button of flat 0.18	of all 0.14	at 250 0.00 2000 0.00 7600 0.05 8750 0.00
+OUT	line100-end	thunderh	84/96	116.0	before 2.3	in 2.8	off the line 0.32	button of flat 0.21	of all 0.16	at 250 0.27 2000 0.00 7600 0.05 8750 0.00
+OUT	line100-end	centrifu	0/48	NaN	before 3.3	in 2.0	off the line 0.42	button of flat 0.11	of all 0.11	at 250 0.00 2000 0.00 7600 0.72 8750 0.00
+OUT	line100-end	sakura_s	0/48	NaN	before 3.3	in 0.7	off the line 0.39	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+OUT	pedals-end	thunderh	12/96	112.6	before 2.3	in 2.3	off the line 0.35	button of flat 0.33	of all 0.24	at 250 0.00 2000 0.00 7600 0.76 8750 0.00
+OUT	pedals-end	thunderh	8/96	116.1	before 2.2	in 2.6	off the line 0.33	button of flat 0.37	of all 0.26	at 250 0.28 2000 0.00 7600 0.75 8750 0.00
+OUT	pedals-end	centrifu	0/48	NaN	before 3.2	in 1.7	off the line 0.43	button of flat 0.16	of all 0.17	at 250 0.00 2000 0.00 7600 0.75 8750 0.00
+OUT	pedals-end	sakura_s	0/48	NaN	before 3.4	in 0.7	off the line 0.37	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00

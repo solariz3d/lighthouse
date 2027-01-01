@@ -1,0 +1,15 @@
+row	lg_a1			lg_a2			lg_b1			lg_b2			PRAC_a			PRAC_b
+1900	 -0.3 343 g3 gas0.8 br0.0  nose  33	 -0.3 343 g3 gas0.8 br0.0  nose  33	 -0.4 343 g3 gas0.8 br0.0  nose  33	 -0.4 343 g3 gas0.8 br0.0  nose  33	 -0.7 342 g3 gas0.8 br0.0  nose  33	 -0.6 343 g3 gas0.8 br0.0  nose  33
+1920	  2.5 330 g3 gas0.0 br1.0  nose  27	  2.5 330 g3 gas0.0 br1.0  nose  27	  2.5 328 g3 gas0.0 br1.0  nose  27	  2.4 328 g3 gas0.0 br1.0  nose  27	  1.9 328 g3 gas0.0 br1.0  nose  27	  2.1 329 g3 gas0.0 br1.0  nose  26
+1940	  4.2 285 g0 gas0.0 br1.0  nose  10	  4.1 284 g0 gas0.0 br1.0  nose  10	  4.1 284 g0 gas0.0 br1.0  nose  10	  4.0 285 g0 gas0.0 br1.0  nose  10	  3.4 284 g0 gas0.0 br1.0  nose  10	  3.5 286 g0 gas0.0 br1.0  nose  10
+1960	  3.0 269 g2 gas0.0 br0.1  nose   7	  3.0 270 g2 gas0.0 br0.2  nose   7	  3.0 269 g2 gas0.0 br0.1  nose   7	  2.8 269 g2 gas0.0 br0.0  nose   7	  2.1 269 g2 gas0.0 br0.5  nose   7	  2.2 269 g2 gas0.0 br0.7  nose   7
+1980	  0.8 248 g2 gas0.6 br0.0  nose   3	  0.8 247 g2 gas0.7 br0.0  nose   3	  0.8 247 g2 gas0.6 br0.0  nose   3	  0.7 248 g2 gas0.6 br0.0  nose   3	 -0.2 242 g2 gas0.6 br0.0  nose   4	 -0.2 242 g2 gas0.6 br0.0  nose   5
+2000	  0.2 247 g2 gas0.0 br0.1  nose -16	  0.2 247 g2 gas0.0 br0.0  nose -17	  0.2 247 g2 gas0.0 br0.0  nose -16	  0.2 247 g2 gas0.0 br0.0  nose -16	 -0.7 243 g2 gas0.0 br0.0  nose -15	 -0.7 243 g2 gas0.0 br0.0  nose -15
+2020	  1.6 231 g2 gas0.0 br0.3  nose -29	  1.6 231 g2 gas0.0 br0.3  nose -31	  1.8 231 g2 gas0.0 br0.2  nose -31	  1.7 231 g2 gas0.0 br0.2  nose -31	  0.7 230 g2 gas0.1 br0.0  nose -35	  0.5 232 g2 gas0.1 br0.0  nose -34
+2040	  4.3 216 g2 gas0.1 br0.0  nose -43	  4.4 218 g2 gas0.3 br0.0  nose -47	  4.5 217 g2 gas0.3 br0.0  nose -47	  4.5 217 g2 gas0.3 br0.0  nose -45	  3.2 220 g2 gas0.2 br0.0  nose -47	  3.2 221 g2 gas0.2 br0.0  nose -47
+2060	  6.5 213 g2 gas0.9 br0.0  nose -47	  6.4 217 g2 gas1.0 br0.0  nose -55	  6.5 216 g2 gas1.0 br0.0  nose -53	  6.6 214 g2 gas1.0 br0.0  nose -49	  5.5 220 g2 gas1.0 br0.0  nose -57	  5.5 220 g2 gas1.0 br0.0  nose -57
+2080	  6.9 220 g2 gas0.9 br0.0  nose -41	  6.9 225 g2 gas1.0 br0.0  nose -57	  7.0 224 g2 gas1.0 br0.0  nose -52	  7.1 222 g2 gas1.0 br0.0  nose -46	  6.1 228 g2 gas1.0 br0.0  nose -59	  6.2 227 g2 gas1.0 br0.0  nose -60
+2100	  6.0 232 g2 gas1.0 br0.0  nose -34	  6.0 234 g2 gas1.0 br0.0  nose -56	  6.1 235 g2 gas1.0 br0.0  nose -46	  6.2 233 g2 gas1.0 br0.0  nose -39	  5.5 236 g2 gas1.0 br0.0  nose -63	  5.6 234 g2 gas1.0 br0.0  nose -66
+2120	  4.3 244 g2 gas1.0 br0.0  nose -28	  4.6 242 g2 gas1.0 br0.0  nose -53	  4.6 245 g2 gas1.0 br0.0  nose -36	  4.6 245 g2 gas1.0 br0.0  nose -30	  4.5 238 g2 gas1.0 br0.0  nose -69	  4.7 233 g2 gas1.0 br0.0  nose -77
+2140	  2.8 256 g2 gas0.8 br0.0  nose -10	  2.9 249 g2 gas0.9 br0.0  nose -40	  3.0 253 g2 gas0.6 br0.0  nose -15	  3.0 256 g2 gas0.8 br0.0  nose -11	  3.6 233 g2 gas1.0 br0.0  nose -76	  4.0 223 g2 gas0.9 br0.0  nose -88
+2160	  3.2 270 g2 gas1.0 br0.0  nose   9	  1.2 245 g2 gas0.9 br0.0  nose   2	  2.9 267 g2 gas1.0 br0.0  nose  12	  3.2 270 g2 gas1.0 br0.0  nose  10	  2.4 219 g2 gas0.7 br0.0  nose -79	  3.2 201 g2 gas0.3 br0.0  nose -99

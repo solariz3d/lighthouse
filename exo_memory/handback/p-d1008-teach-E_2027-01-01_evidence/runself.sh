@@ -1,0 +1,5 @@
+#!/bin/bash
+# run.sh <name> <threads> <seed> [--option value ..]: one short practice in k_1w from q1_as1_43-end, the options of the last practice and what is added
+P0=C:/consonance-scratch/c-l421-out/versions/q1_as1_43-end; cd Z:/consonance/e-d1008; N=$1; T=$2; S=$3; shift 3; O=C:/consonance-scratch/c-l421-out; export MASS=872
+target/release/practise.exe Z:/consonance/a-d1006/practise/roads_k_1w_hisbox.txt C:/consonance-scratch/e-l420/driver/brain/page/page.txt versions $N --from $P0 \
+ --teacher $P0 --ways everywhere --stick_chance 0.02 --kept sakura_speedway --springs 1 --grip own --places 16 --cars 20 --batch 16 --threads $T --millions ${M:-6} --judge 0.05 --chance 1 --lost 558 --pull ${PULL:-3} --floor ${PULL:-3} --pull_button ${PB:-10} --fade 0.001 --flat 1 --to_flat 0 --calm 2 --slides 0.5 --swing 1 --spread 1 --again 0.5 --slower 0.5 --stand 0.03 --brake 600 --begins $O/begins_long.txt --begins_share 0.6 --feed OWN --blind 8 --aside acs.exe --seed $S --stop Z:/consonance/e-d1008/STOP "$@" > out/run_$N.log 2>&1; echo "$N exit $?"

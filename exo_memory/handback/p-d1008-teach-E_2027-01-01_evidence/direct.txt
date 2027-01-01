@@ -1,0 +1,26 @@
+none	q1_as1_43-end	thunderh	23/24	113.8	before 2.4	in 2.3	off the line 0.31	button of flat 0.18	of all 0.13	at 250 0.00 2000 0.00 7600 0.04 8750 0.00
+none	q1_as1_43-end	thunderh	23/24	117.4	before 2.4	in 2.5	off the line 0.29	button of flat 0.20	of all 0.14	at 250 0.27 2000 0.00 7600 0.02 8750 0.00
+none	q1_as1_43-end	centrifu	0/24	NaN	before 2.9	in 1.8	off the line 0.38	button of flat 0.09	of all 0.08	at 250 0.00 2000 0.00 7600 0.53 8750 0.00
+none	q1_as1_43-end	sakura_s	0/24	NaN	before 3.3	in 0.6	off the line 0.35	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+h05	q1_as1_43-end	thunderh	24/24	114.1	before 2.4	in 2.4	off the line 0.30	button of flat 0.18	of all 0.13	at 250 0.00 2000 0.00 7600 0.05 8750 0.00
+h05	q1_as1_43-end	thunderh	24/24	117.6	before 2.3	in 2.7	off the line 0.29	button of flat 0.20	of all 0.14	at 250 0.26 2000 0.00 7600 0.07 8750 0.00
+h05	q1_as1_43-end	centrifu	1/24	302.1	before 2.8	in 2.4	off the line 0.35	button of flat 0.10	of all 0.09	at 250 0.00 2000 0.00 7600 0.44 8750 0.00
+h05	q1_as1_43-end	sakura_s	0/24	NaN	before 3.6	in 0.9	off the line 0.33	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+h10	q1_as1_43-end	thunderh	21/24	114.3	before 2.4	in 2.6	off the line 0.29	button of flat 0.18	of all 0.13	at 250 0.00 2000 0.00 7600 0.12 8750 0.00
+h10	q1_as1_43-end	thunderh	24/24	117.9	before 2.3	in 2.8	off the line 0.29	button of flat 0.20	of all 0.14	at 250 0.22 2000 0.00 7600 0.12 8750 0.00
+h10	q1_as1_43-end	centrifu	3/24	303.7	before 3.0	in 3.3	off the line 0.31	button of flat 0.19	of all 0.15	at 250 0.00 2000 0.00 7600 0.41 8750 0.00
+h10	q1_as1_43-end	sakura_s	0/24	NaN	before 3.6	in 0.9	off the line 0.32	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+h15	q1_as1_43-end	thunderh	23/24	114.0	before 2.5	in 2.9	off the line 0.28	button of flat 0.18	of all 0.13	at 250 0.03 2000 0.00 7600 0.12 8750 0.00
+h15	q1_as1_43-end	thunderh	23/24	117.7	before 2.3	in 3.0	off the line 0.28	button of flat 0.20	of all 0.15	at 250 0.20 2000 0.00 7600 0.12 8750 0.00
+h15	q1_as1_43-end	centrifu	0/24	NaN	before 2.8	in 3.6	off the line 0.29	button of flat 0.19	of all 0.15	at 250 0.00 2000 0.00 7600 0.41 8750 0.00
+h15	q1_as1_43-end	sakura_s	0/24	NaN	before 3.5	in 1.1	off the line 0.30	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+ped	q1_as1_43-end	thunderh	24/24	113.3	before 2.4	in 2.3	off the line 0.32	button of flat 0.28	of all 0.15	at 250 0.00 2000 0.00 7600 0.67 8750 0.00
+ped	q1_as1_43-end	thunderh	24/24	117.0	before 2.3	in 2.6	off the line 0.31	button of flat 0.32	of all 0.17	at 250 0.00 2000 0.00 7600 0.67 8750 0.00
+ped	q1_as1_43-end	centrifu	0/24	NaN	before 2.9	in 1.8	off the line 0.38	button of flat 0.09	of all 0.08	at 250 0.00 2000 0.00 7600 0.53 8750 0.00
+ped	q1_as1_43-end	sakura_s	0/24	NaN	before 3.3	in 0.6	off the line 0.35	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+button+brake+lifts	q1_as1_43-end	thunderh	24/24	115.1	before 2.3	in 2.3	off the line 0.31	button of flat 0.27	of all 0.16	at 250 0.00 2000 0.00 7600 0.70 8750 0.00
+button+brake+lifts	q1_as1_43-end	thunderh	24/24	118.5	before 2.2	in 2.4	off the line 0.31	button of flat 0.31	of all 0.17	at 250 0.00 2000 0.00 7600 0.70 8750 0.00
+button+brake+lifts	q1_as1_43-end	centrifu	0/24	NaN	before 2.9	in 1.8	off the line 0.38	button of flat 0.09	of all 0.08	at 250 0.00 2000 0.00 7600 0.53 8750 0.00
+button+brake+lifts	q1_as1_43-end	sakura_s	0/24	NaN	before 3.3	in 0.6	off the line 0.35	button of flat 0.00	of all 0.00	at 250 0.00 2000 0.00 7600 0.00 8750 0.00
+button+brake, read off the screen, file not kept: 24/24 115.6 and 24/24 118.6
+he, flat with the nose under 20 degrees, button: 0.309 (26 recordings of 12-30)
