@@ -8,7 +8,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - While his game runs: the light-work rule below, no frame-time figure, and never close it. G: is read-only. Worktrees under C:\consonance-scratch; on D all else to Z:/consonance/<letter>-<lap>.
 - Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
-- This carry stays under 9,500 B.
+- This carry: under 9,500 B.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (two reds on L403). `dir/` matches nothing.
@@ -29,11 +29,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 2027-01-01 07:5x: L STOPPED on his 07:25 ("write the handoffs to D and push and commit all"), the work goes to D
+## State, 2027-01-01 11:4x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- L421 in three lines: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600 whenever it comes fast. Practice's car was not the game's car (gearbox, standing wheels, bounce); put right. Whether practice now pays in the game is NOT driven.
-- **First on D: judge n_big1-2 (did the parcel arrive), then `home` (the practised ones in the game), then finish `real` (four wheels; judge by push_along, rows 7,435-7,450).** Bravo's `seam` is unread: does the turbine get all it asks for?
-- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause: I told him three wrong ones in a night (clock, wheelspin, "ahead for the first time"). Say "I think" until a second reading stands.
+- L421: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600. Practice's car put right; whether practice pays in the game is NOT driven.
+- **OPEN, HUB: D1007, the canyon walls** (`loop/map_canyon_walls_2027-01-01.md`): B `land`, C `paint`, then C `look`. No release, hub build or Assetto map before his look. Its order carries the shadow cure: `loop/result_far_shadows_2027-01-01.md`.
+- **OPEN, ASSETTO: graph_D1006** (orders say `LAP: D1002`): `real` A runs; `home2` E waits for HIS word to Echo, do not ring; `seam` green. Landing: `packet_d1006_landing_2027-01-01.md`. Then, after the canyons, practice for pace (Bus Stop his way, his lines, more turbine, two drivers).
+- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause (three wrong in a night). Say "I think" until a second reading stands.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 record branches: never pushed.
 - Never merge a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
@@ -52,7 +53,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`. Only the heavy-run.js in a-d809-shade-rec knows it.
 - HOLD for his yes: O D939, A D940, C D942.
-- **HELD until D940's world is written:** the general light in Assetto (his 16:52), `loop/map_assetto_general_light_2026-12-26.md`.
+- HELD until D940's world is written: Assetto's general light, `loop/map_assetto_general_light_2026-12-26.md`.
 - **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Orders: the Write tool, whose gates check the form (LAP: D765 — … (graph Dn); TIER yes/no bare; research in READ FIRST). A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
 - Assetto as good-looking as the hub (his 11:00). C: over 60 GB.
