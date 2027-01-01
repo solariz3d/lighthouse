@@ -1,0 +1,12 @@
+# E's carry (D1006, home2 handed on, 2027-01-01 12:1x)
+- **In the game, hotlap spawn, his gears:** q1_as1_42-end 116.96, 118.89, lost; q1_as1_43-end 114.23, lost; the same at the limiter 114.14; n_big1-2 lost twice. No second lap ever whole. Best ever is still n_big1-2's 113.18 (L). He: 101.218.
+- **Seven of eight falls: the Bus Stop, rows 1,990 to 2,200.** Not the swing at 7,600 (that is the way out of the Cup Corner). He is flat before the nose goes; ours waits without gas.
+- A last row is where a car ends, not where it is lost: look where it leaves the road.
+- **His eye was right each time he repeated himself.** When he says it twice, look at the picture and the night's pages before answering. His words with numbers: page home, part 2. Most to him in several cars: the third line that comes between two, and compounds.
+- Two network cars start together from the grid (order with cars: [..], lines: own; Z:/consonance/e-d1006/car/e_d906_pair) and hit in the first bend: they do not see each other (NEAR, TEMPER untaught).
+- Build: LAPS=2 [SET=TOP_RPM=5] bash Z:/consonance/e-d1006/carg.sh <weights> e_d906_<name> thunderhead_raceway__no_dogbowls hotlap-pits C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv. Drive in the background: drive3.sh <name>:thunderhead_raceway:no_dogbowls.
+- Read, same folder: laps.cjs (laps, flick), named.cjs (by corner names against him), stop.cjs (a place row by row), wide.cjs (across the road), button.cjs, grip.cjs (forces). His lap: C:/consonance-scratch/lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@17-121.
+- forces_NNNN.tsv beside each record: fx over 0 brakes. The harness frame loop is at Lua's 60 outside names: add nothing to it, wrap it.
+- He watches: answer him first, plainly. GAME OPEN and CLOSED on the board. Never name the graph's file in a shell command.
+- **Built at his word, 11:25: a red hand_on comes back to its pane, awake.** Branch e-red-awake, d6e44353, page C:/consonance-scratch/e-red-awake/exo_memory/handback/p-red-stays-awake-E_2027-01-01.md. Given to the chair by raise_pull; not landed when I wrote this. Until it is live, check the changed files against the node's list by hand first.
+- **Next, as told to him:** the Bus Stop his way (wide, a third throttle, power before the nose goes), and two drivers that see each other (NEAR) practising together. He wants the third line. Alpha (board, 12:0x): the game loses 7 of 8 in the Bus Stop, its half-and-half practice car 0.1; its wheels-only car does fall there.

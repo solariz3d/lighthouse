@@ -1,0 +1,17 @@
+// grip.cjs <drive> ... : in a slide, where the push round the bend comes from: the tyres (their own forces, recorded) or the engine and turbine along the nose. By how far the foot is down.
+// path frame: the tyres' force turned by each wheel's own angle and the nose; checked against what the car really does (turn rate of the path x speed)
+const fs=require('fs'),M=970,cells={},chk=[];
+for(const d of process.argv.slice(2)){const L=fs.readFileSync(`read/e_d906_${d}.tsv`,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift(),c=Object.fromEntries([...new Set(h)].map(k=>[k,h.indexOf(k)])),R=`car/e_d906_${d}/runs/E-1-e_d906_${d}/rec/`,F=[];
+ for(const f of fs.readdirSync(R).filter(x=>/^forces/.test(x)).sort()){const q=fs.readFileSync(R+f,'utf8').trim().split('\n');q.shift();for(const l of q)F.push(l.split('\t').map(Number))}
+ // the two clocks: the log's t runs from the script's start, the record's from the load. Lined up by the speed
+ const kv=L.map(l=>[+l[c.t],l[c.v]*3.6]);let best=[1e9,0];const at=(t)=>{let a=0,b=F.length-1;while(b-a>1){const m=(a+b)>>1;F[m][0]<t?a=m:b=m}return F[b]};for(let s=-3;s<=3;s+=0.01){let e=0,n=0;for(let i=2000;i<kv.length-300;i+=37){const g=at(kv[i][0]+s);if(g){e+=Math.min(20,Math.abs(g[1]-kv[i][1]));n++}}if(n&&e/n<best[0])best=[e/n,s]}
+ const S=best[1];console.error(d,'clock shift',S.toFixed(2),'mean miss km/h',best[0].toFixed(2));
+ for(let i=5;i<L.length-5;i++){const l=L[i],v=+l[c.v],nose=+l[c.nose];if(v*3.6<220||v*3.6>320||Math.abs(nose)<24/57.3||Math.abs(nose)>38/57.3||+l[c.p_brake]>0.05)continue;const f=at(+l[c.t]+S);if(!f||Math.abs(f[0]-l[c.t]-S)>.01)continue;
+  const load=f[5]+f[12]+f[19]+f[26];if(load<20000)continue;const rf=+l[c.rod_front],rr=+l[c.rod_rear],g=Math.sign(nose);
+  let X=0,Y=0;for(let k=0;k<4;k++){const fx=-f[2+7*k],fy=f[3+7*k],a=k<2?rf:rr;X+=fx*Math.cos(a)-fy*Math.sin(a);Y+=fx*Math.sin(a)+fy*Math.cos(a)}
+  const p=+l[c.p_gas],b=+l[c.p_burner]>0?4:p<.4?0:p<.7?1:p<.95?2:3,sp=v*3.6<270?0:1;const jet=5733*(+l[c.turbine])+6000*(+l[c.burner]||0);
+  (cells[sp+''+b]=cells[sp+''+b]||[]).push({X,Y:Y*g,inY:(Y*g*Math.cos(nose)),fxIn:X*Math.sin(Math.abs(nose)),jet:jet*Math.sin(Math.abs(nose)),load,n:Math.abs(nose)*57.3,sl:[0,1,2,3].map(k=>Math.abs(f[6+7*k])).reduce((a,b)=>a+b)/4,use:0})}}
+const m=(a,k)=>{const z=a.map(k).sort((x,y)=>x-y);return z[z.length>>1]};
+let pos=0,all=0;for(const k in cells)for(const s of cells[k]){all++;if(s.inY>0)pos++}console.log("tyres push to the side the nose points:",(100*pos/all).toFixed(0)+"% of",all);
+console.log('km/h\tfoot\tn\tnose\tload kN\ttyres across kN per 100 kN\ttyres along, its share inward\tturbine inward\tslip deg');
+for(const k of Object.keys(cells).sort()){const a=cells[k];console.log([k[0]==='0'?'220-270':'270-320',['<.4','.4-.7','.7-.95','flat','button'][k[1]],a.length,m(a,s=>s.n).toFixed(0),(m(a,s=>s.load)/1e3).toFixed(0),(m(a,s=>s.inY/s.load)*100).toFixed(1),(m(a,s=>s.fxIn/s.load)*100).toFixed(1),(m(a,s=>s.jet/s.load)*100).toFixed(1),m(a,s=>s.sl).toFixed(1),"ALL "+(m(a,s=>(s.inY+s.fxIn+s.jet)/s.load)*100).toFixed(1)].join('\t'))}
