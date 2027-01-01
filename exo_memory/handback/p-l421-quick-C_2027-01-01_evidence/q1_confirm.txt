@@ -1,0 +1,8 @@
+96 pieces, 31 s
+version         test  road        whole   middle   best | over 20, s a lap-time of 100 | near straights flat/brake (Thunderhead) | override % | km/h at the line, lost before it | lost at rows, by hundreds
+q1_as1_42-end   H     thunderhead 372/384   113.6   111.1 |  28.4 |  73/ 16 |  14 | 465, 0 | 7600:6 7500:2 8300:2 6800:1 8400:1 | jump: 384 touch, nose 3, 1 in 4 over 5, lost 0
+q1_as1_42-end   G     thunderhead 374/384   117.3   114.9 |  29.2 |  68/ 20 |  16 | - | 6800:3 7600:3 8300:3 5600:1 | jump: 384 touch, nose 3, 1 in 4 over 5, lost 0
+q1_as1_43-end   H     thunderhead 330/384   113.8   111.2 |  29.3 |  75/ 16 |  13 | 463, 0 | 7600:34 5600:7 5700:3 7500:3 8100:3 6800:2 2500:1 8200:1 | jump: 383 touch, nose 3, 1 in 4 over 5, lost 0
+q1_as1_43-end   G     thunderhead 322/384   117.1   114.6 |  30.0 |  68/ 20 |  15 | - | 7600:32 5600:11 7500:5 8100:5 5700:3 6800:2 8200:2 8300:2 | jump: 384 touch, nose 3, 1 in 4 over 5, lost 0
+n_big1-2        H     thunderhead 134/384   113.9   112.3 |  28.1 |  69/ 20 |  14 | 470, 0 | 7500:163 8300:31 8200:13 7600:12 8100:10 6800:6 7400:5 8400:5 | jump: 380 touch, nose 2, 1 in 4 over 4, lost 0
+n_big1-2        G     thunderhead 129/384   117.1   115.4 |  29.5 |  60/ 26 |  16 | - | 7500:179 8300:26 7600:11 8100:11 8200:9 6800:7 7400:6 8400:4 | jump: 382 touch, nose 3, 1 in 4 over 4, lost 0

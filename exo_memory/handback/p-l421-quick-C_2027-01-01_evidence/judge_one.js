@@ -1,0 +1,9 @@
+// node judge_one.js [version]   192 cars of one version (n_big1-2) in Alpha's car k_1t with the keeper's gearbox on Thunderhead, 96 from the spawn and 96 from the grid: whole laps and the middle time.
+// For n_big1-2 the laptop's own answer stands below; the same program, files and seed give the same cars to the last digit. First it looks whether the files it leans on are the laptop's.
+const fs=require('fs'),os=require('os'),crypto=require('crypto'),{execFileSync}=require('child_process'),L='C:/consonance-scratch/c-l421-out/learn/',v=process.argv[2]||'n_big1-2'
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f,'latin1').replace(/\r\n/g,'\n')).digest('hex').slice(0,16),LAPTOP=JSON.parse(fs.readFileSync(L+'judge_one.json','utf8'))
+if(process.env.MAKE)for(const f of Object.keys(LAPTOP.files))LAPTOP.files[f]=sha(f)
+for(const[f,h]of Object.entries(LAPTOP.files)){const now=fs.existsSync(f)?sha(f):'not there';console.log((now===h?'same  ':'OTHER ')+f+(now===h?'':'  '+now+' for '+h))}
+const into='one/'+v+'_'+Date.now();execFileSync(process.execPath,[L+'exam_l.js',v],{env:{...process.env,EXE:L+'tcar/exe/laps5.exe',LIST:L+'roads_k_1t_hisbox.txt',GEARS:'down',SEED0:'15000000',INTO:into,SHARE:'0.35',ONLY:'H:thunder,G:thunder',QUARTERS:'4',JOBS:String(process.env.JOBS||Math.min(14,os.cpus().length-4))},windowsHide:true})
+const b=JSON.parse(fs.readFileSync(`${L}judged/${into}/judge/${v}.json`)),mid=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]},t=k=>b[Object.keys(b).find(n=>n.startsWith(k+' '))].flatMap(q=>q.times),s=`${t('H').length} + ${t('G').length} of 96 + 96, ${mid(t('H')).toFixed(3)} s from the spawn, ${mid(t('G')).toFixed(3)} s from the grid`
+console.log(`${v}: ${s}`);if(v==='n_big1-2'){if(process.env.MAKE){LAPTOP.says=s;fs.writeFileSync(L+'judge_one.json',JSON.stringify(LAPTOP,null,1))}else{console.log(`laptop:   ${LAPTOP.says}\n${s===LAPTOP.says?'THE SAME':'NOT THE SAME'}`);process.exitCode=s===LAPTOP.says?0:1}}
