@@ -33,6 +33,7 @@ READ FIRST:
 ## How to work
 Go on in `C:/consonance-scratch/c-l420`, branch `c-l421`, and `C:/consonance-scratch/c-l405-rec`, branch `c-l421-rec`. Runs in `C:/consonance-scratch/c-l421-out`.
 Up to 20 of 32 threads for all runs together, low priority, at least 8 GB free, in one call under `C:/Consonance/lighthouse/consonance/tools/heavy-run.js`; they step aside while any `acs.exe` is open and take up again after. Put the length and the hour you expect on the board when they start, and a first look at the half way: if one teacher throws the car by then, stop that run and say so.
+**The chair's word on the count (01:40):** heavy-run booked two short tries of your pull piece under this one, before this one was out to you, so this piece has had no run yet. Start the long practice once, all three runs in one call (`bash C:/consonance-scratch/c-l421-out/long.sh`), with `--bug "two tries of the pull piece were booked under practise; this is its first run, by the chair's word"`. That is the third run the tool allows, and it says truly why. Do not switch the rule off and do not go round it. If the call ends badly it is not counted, and goes again the same way; if anything else is refused, raise it to MAIN.
 Commit by named paths, push nothing. In the driver's repository: no lap id, no room path, no word of his; no weights.
 You may refuse or change any of this: say why, with what you saw.
 
