@@ -1,0 +1,18 @@
+kept out 102 s, the rest 909 s
+push along on the page, flat and straight: speed m/s, without, with the override 0.5 s on:  30: 0.35 0.00  40: 0.39 0.00  50: 0.36 0.00  60: 0.31 0.45  70: 0.31 0.46  80: 0.22 0.31  90: 0.22 0.42  100: 0.20 0.30  110: 0.21 0.37  120: 0.16 0.34  130: 0.17 0.00  140: 0.16 0.00
+== kept-out lap
+both1-best, as recorded            pressed 23.3 % (he 24.7)  found  75 %  right  79 %  presses  17, middle 1.02 s  his beginnings 14, met within 0.3 s 10, middle delay -0.24 s
+both1-best, without its push       pressed  9.4 % (he 24.7)  found  25 %  right  65 %  presses  22, middle 0.25 s  his beginnings 14, met within 0.3 s 8, middle delay -0.29 s
+l2_him-4, as recorded              pressed 18.1 % (he 24.7)  found  66 %  right  90 %  presses  13, middle 0.13 s  his beginnings 14, met within 0.3 s 9, middle delay -0.23 s
+l2_him-4, without its push         pressed  9.0 % (he 24.7)  found  30 %  right  82 %  presses  15, middle 0.24 s  his beginnings 14, met within 0.3 s 7, middle delay -0.23 s
+his nearest 1 moments              pressed 22.0 % (he 24.7)  found  73 %  right  82 %  presses  23, middle 0.40 s  his beginnings 14, met within 0.3 s 9, middle delay -0.14 s
+   nobody near at 2103 moments (counted as no press)
+his nearest 5 moments              pressed 21.8 % (he 24.7)  found  73 %  right  82 %  presses  26, middle 0.36 s  his beginnings 14, met within 0.3 s 9, middle delay -0.14 s
+   nobody near at 2103 moments (counted as no press)
+his nearest 15 moments             pressed 21.7 % (he 24.7)  found  73 %  right  83 %  presses  24, middle 0.47 s  his beginnings 14, met within 0.3 s 9, middle delay -0.14 s
+   nobody near at 2103 moments (counted as no press)
+== the rest
+both1-best, as recorded            pressed 19.7 % (he 20.2)  found  93 %  right  96 %  presses  92, middle 1.56 s  his beginnings 68, met within 0.3 s 61, middle delay +0.01 s
+both1-best, without its push       pressed  5.6 % (he 20.2)  found  23 %  right  82 %  presses 108, middle 0.17 s  his beginnings 68, met within 0.3 s 33, middle delay -0.06 s
+l2_him-4, as recorded              pressed 18.4 % (he 20.2)  found  86 %  right  94 %  presses 131, middle 0.25 s  his beginnings 68, met within 0.3 s 58, middle delay +0.08 s
+l2_him-4, without its push         pressed  8.0 % (he 20.2)  found  35 %  right  87 %  presses 141, middle 0.14 s  his beginnings 68, met within 0.3 s 25, middle delay -0.06 s

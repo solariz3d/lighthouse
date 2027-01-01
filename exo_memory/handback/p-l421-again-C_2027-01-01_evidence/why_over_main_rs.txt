@@ -1,0 +1,115 @@
+// scratch: why_over <roads> <page> <folder of recordings> <road id> <kept-out part of a name>:<from>:<to> <version>..
+// Why does a copy press the override beside his lap and not when it drives alone?
+// 1 the page as recorded; 2 the same page with the push that the override itself makes taken away; 3 what his own nearest other moment says, no network at all.
+use drives::*;
+use join::beside::{NEAR, STEP};
+use lesson::{text, All};
+use net::weights::Grip;
+
+const PUSH: usize = 5; // push_along on the page
+const SPEED: usize = 0;
+
+// of his pressed moments found, %; of its presses right, %; pressed, %; middle length s; how many; of his beginnings (off 0.3 s before): begun within 0.3 s, and the middle delay
+fn say(name: &str, his: &[Vec<(bool, bool)>], it: &[Vec<bool>]) {
+    let (mut n, mut h, mut p, mut both) = (0f64, 0f64, 0f64, 0f64);
+    let (mut long, mut starts, mut caught, mut late) = (vec![], 0, 0, vec![]);
+    for (a, b) in his.iter().zip(it) {
+        for (x, y) in a.iter().zip(b).skip(BLIND).filter(|(x, _)| x.1) {
+            n += 1.0;
+            h += x.0 as u8 as f64;
+            p += *y as u8 as f64;
+            both += (x.0 && *y) as u8 as f64;
+        }
+        let mut k = 0;
+        while k < b.len() {
+            if b[k] {
+                let f = k;
+                while k < b.len() && b[k] { k += 1; }
+                long.push((k - f) as f64 * DECISION);
+            }
+            k += 1;
+        }
+        for k in BLIND.max(25)..a.len() {
+            if a[k].0 && (k - 25..k).all(|j| !a[j].0) {
+                starts += 1;
+                // where is it on for the first time from 0.3 s before to 0.6 s after
+                if let Some(j) = (k - 25..(k + 50).min(b.len())).find(|j| b[*j]) {
+                    late.push((j as f64 - k as f64) * DECISION);
+                    caught += (j <= k + 25) as usize;
+                }
+            }
+        }
+    }
+    let m = |v: &mut Vec<f64>| { v.sort_by(f64::total_cmp); v.get(v.len() / 2).copied().unwrap_or(f64::NAN) };
+    println!("{name:<34} pressed {:>4.1} % (he {:.1})  found {:>3.0} %  right {:>3.0} %  presses {:>3}, middle {:.2} s  his beginnings {starts}, met within 0.3 s {caught}, middle delay {:+.2} s", p / n * 100.0, h / n * 100.0, both / h * 100.0, both / p.max(1.0) * 100.0, long.len(), m(&mut long), m(&mut late));
+}
+
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect();
+    let all = All::read(&a[0], &a[1], Grip::Own).unwrap();
+    let track = (0..all.folders.len()).find(|t| all.id(*t) == a[3]).expect("no such road");
+    let out: Vec<&str> = a[4].split(':').collect();
+    let (from, to): (f64, f64) = (out[1].parse().unwrap(), out[2].parse().unwrap());
+    let (mut kept, mut rest) = (vec![], vec![]);
+    for f in recordings(&a[2]).unwrap() {
+        let d = drive(all.ground, track, &text(&f).unwrap(), LATE).unwrap();
+        if f.contains(out[0]) {
+            kept.extend(without(d.clone(), |m| m.t < from || m.t > to));
+            rest.extend(without(d, |m| m.t >= from && m.t <= to));
+        } else {
+            rest.extend(d);
+        }
+    }
+    println!("kept out {:.0} s, the rest {:.0} s", kept.iter().map(Vec::len).sum::<usize>() as f64 * DECISION, rest.iter().map(Vec::len).sum::<usize>() as f64 * DECISION);
+    // his push along with a flat foot and no override for 0.5 s, by speed in steps of 10 m/s
+    let off = |d: &Vec<Moment>, k: usize, s: usize| (k.saturating_sub(s)..=k).all(|j| d[j].press[2] <= 0.0);
+    let mut table = vec![(0f64, 0f64); 20];
+    for d in &rest {
+        for k in 0..d.len() {
+            if d[k].counts && d[k].press[1] > 0.95 && d[k].nose.abs() < 0.14 && off(d, k, 42) {
+                let b = &mut table[((d[k].speed / 10.0) as usize).min(19)];
+                b.0 += d[k].page[PUSH] as f64;
+                b.1 += 1.0;
+            }
+        }
+    }
+    let plain = |v: f32| { let b = ((v / 10.0) as i64).clamp(0, 19); (0..20).flat_map(|r| [b - r, b + r]).filter(|b| (0..20).contains(b)).map(|b| table[b as usize]).find(|t| t.1 >= 20.0).map_or(0.0, |t| (t.0 / t.1) as f32) };
+    print!("push along on the page, flat and straight: speed m/s, without, with the override 0.5 s on:");
+    for b in 3..15 {
+        let (mut s, mut n) = (0f64, 0f64);
+        for d in &rest { for k in 42..d.len() { if d[k].counts && d[k].press[1] > 0.95 && d[k].nose.abs() < 0.14 && (d[k].speed / 10.0) as usize == b && (k - 42..=k).all(|j| d[j].press[2] > 0.0) { s += d[k].page[PUSH] as f64; n += 1.0; } } }
+        print!("  {}: {:.2} {:.2}", b * 10, table[b].0 / table[b].1.max(1.0), s / n.max(1.0));
+    }
+    println!();
+    let boxes = { let mut b: Vec<Vec<(usize, usize)>> = vec![]; for (i, d) in rest.iter().enumerate() { for (k, m) in d.iter().enumerate().filter(|(_, m)| m.counts) { let r = (m.row / 4.0) as usize; if b.len() <= r { b.resize(r + 1, vec![]); } b[r].push((i, k)); } } b };
+    for (name, set) in [("kept-out lap", &kept), ("the rest", &rest)] {
+        println!("== {name}");
+        let his: Vec<Vec<(bool, bool)>> = set.iter().map(|d| d.iter().map(|m| (m.press[2] > 0.0, m.counts)).collect()).collect();
+        for v in &a[5..] {
+            let short = v.rsplit(['/', '\\']).next().unwrap();
+            let who = Driver::read(v, &all.page).unwrap();
+            say(&format!("{short}, as recorded"), &his, &set.iter().map(|d| who.along(d).0.iter().map(|p| p[2] > 0.0).collect()).collect::<Vec<_>>());
+            let bare: Vec<Vec<Moment>> = set.iter().map(|d| (0..d.len()).map(|k| { let mut m = d[k]; if !off(d, k, 12) && m.press[1] > 0.5 { m.page[PUSH] = m.page[PUSH].min(plain(m.speed)); } m }).collect()).collect();
+            say(&format!("{short}, without its push"), &his, &bare.iter().map(|d| who.along(d).0.iter().map(|p| p[2] > 0.0).collect()).collect::<Vec<_>>());
+            let _ = SPEED;
+        }
+        if name == "kept-out lap" {
+            for many in [1usize, 5, 15] {
+                let mut none = 0;
+                let it: Vec<Vec<bool>> = set.iter().map(|d| d.iter().map(|m| {
+                    let b = (m.row / 4.0) as usize;
+                    let mut near: Vec<(f32, bool)> = (b.saturating_sub(2)..(b + 3).min(boxes.len())).flat_map(|r| &boxes[r]).map(|(i, k)| &rest[*i][*k]).filter(|w| (w.row - m.row).abs() <= 8.0).map(|w| {
+                        let q = [w.d - m.d, w.speed - m.speed, w.way - m.way, w.nose - m.nose, w.rate - m.rate];
+                        ((0..5).map(|j| (q[j] / STEP[j]).powi(2)).sum::<f32>().sqrt(), w.press[2] > 0.0)
+                    }).filter(|w| w.0 <= NEAR).collect();
+                    if near.is_empty() { none += 1; return false; }
+                    near.sort_by(|a, b| a.0.total_cmp(&b.0));
+                    near.truncate(many);
+                    near.iter().filter(|w| w.1).count() * 2 > near.len()
+                }).collect()).collect();
+                say(&format!("his nearest {many} moments"), &his, &it);
+                println!("   nobody near at {none} moments (counted as no press)");
+            }
+        }
+    }
+}

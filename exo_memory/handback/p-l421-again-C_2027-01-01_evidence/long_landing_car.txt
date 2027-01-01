@@ -1,0 +1,36 @@
+02:57:11 begins: 60 million, l2_him, l2_own
+02:57:15 EXAM l2_him-1, exit 0
+l2_him-1        H     thunderhead   1/96   107.8   107.8 |  27.3 |  82/  5 |  18 | 463, 1 | 300:42 4500:13 1400:10 1600:7 1500:4 2100:4 3600:3 2200:2 | jump: 2 touch, nose 4, 1 in 4 over 4, lost 0
+l2_him-1        G     thunderhead   0/96       -       - |  30.8 |  63/ 24 |  35 | - | 1400:29 4500:13 400:10 1600:6 1200:4 2200:4 4900:4 1100:3 | jump: 2 touch, nose 24, 1 in 4 over 24, lost 0
+02:57:21 EXAM l2_him-2, exit 0
+l2_him-2        H     thunderhead   2/96   112.5   110.6 |  28.7 |  77/  9 |  18 | 459, 0 | 300:32 1600:9 4500:9 2100:5 2500:5 5600:5 3600:4 1400:3 | jump: 10 touch, nose 11, 1 in 4 over 14, lost 0
+l2_him-2        G     thunderhead   2/96   115.7   114.3 |  31.6 |  57/ 27 |  29 | - | 1400:12 1600:8 2200:8 2500:7 4500:7 1200:6 4900:6 2100:5 | jump: 10 touch, nose 6, 1 in 4 over 7, lost 0
+02:57:30 EXAM l2_own-1, exit 0
+l2_own-1        H     thunderhead  55/96   119.0   117.6 |   6.7 |  43/ 30 |  28 | 517, 27 | 8300:14 8700:8 8400:6 3300:3 400:2 3700:2 5500:2 8600:2 | jump: 60 touch, nose 16, 1 in 4 over 21, lost 2
+l2_own-1        G     thunderhead  68/96   121.8   120.3 |   7.5 |  38/ 38 |  27 | - | 400:6 3700:6 3300:3 5400:3 8700:3 5500:2 6500:2 3500:1 | jump: 80 touch, nose 14, 1 in 4 over 22, lost 5
+02:57:38 EXAM l2_own-2, exit 0
+l2_own-2        H     thunderhead  38/96   119.2   117.9 |   6.3 |  43/ 30 |  29 | 521, 29 | 5500:19 8300:19 400:5 8400:5 8700:4 8600:3 3700:2 8800:1 | jump: 60 touch, nose 14, 1 in 4 over 23, lost 19
+l2_own-2        G     thunderhead  59/96   122.0   120.4 |   6.9 |  38/ 38 |  27 | - | 5500:19 400:7 3700:4 500:1 2200:1 3200:1 4500:1 7300:1 | jump: 81 touch, nose 12, 1 in 4 over 21, lost 19
+02:58:26 under 8 GB (7.9): stops and goes on
+03:02:31 EXAM l2_own-3, exit 0
+l2_own-3        H     thunderhead  53/96   118.4   116.6 |   6.9 |  47/ 30 |  28 | 525, 31 | 8300:23 8700:4 8400:3 8600:3 3700:2 5500:2 300:1 400:1 | jump: 59 touch, nose 10, 1 in 4 over 15, lost 2
+l2_own-3        G     thunderhead  69/96   121.3   119.6 |   8.0 |  42/ 37 |  26 | - | 400:6 3700:4 5500:3 3600:2 7500:2 8700:2 300:1 500:1 | jump: 80 touch, nose 12, 1 in 4 over 19, lost 4
+03:03:25 EXAM l2_him-3, exit 0
+l2_him-3        H     thunderhead   8/96   113.9   112.2 |  27.3 |  79/ 11 |  16 | 460, 0 | 2500:15 300:14 2200:9 1600:8 2100:5 7600:5 4800:3 1400:2 | jump: 24 touch, nose 23, 1 in 4 over 31, lost 2
+l2_him-3        G     thunderhead   5/96   116.4   114.7 |  29.4 |  59/ 25 |  24 | - | 2200:13 2500:12 400:8 1400:7 1600:6 3700:4 6800:4 4500:3 | jump: 25 touch, nose 15, 1 in 4 over 25, lost 2
+03:07:51 EXAM l2_own-4, exit 0
+l2_own-4        H     thunderhead  53/96   117.9   116.3 |   8.0 |  50/ 29 |  27 | 523, 27 | 8300:22 5500:4 8700:3 3500:2 3700:2 5400:2 8400:2 500:1 | jump: 63 touch, nose 17, 1 in 4 over 26, lost 6
+l2_own-4        G     thunderhead  62/96   120.5   118.6 |   9.2 |  45/ 36 |  26 | - | 400:8 3700:4 7500:4 5500:3 300:2 2200:2 2900:2 4500:2 | jump: 74 touch, nose 14, 1 in 4 over 24, lost 4
+03:09:21 EXAM l2_him-4, exit 0
+l2_him-4        H     thunderhead  26/96   114.9   112.6 |  26.1 |  78/ 13 |  13 | 460, 0 | 2500:15 2200:13 300:6 4800:5 1400:3 6200:3 6800:3 1500:2 | jump: 42 touch, nose 8, 1 in 4 over 10, lost 0
+l2_him-4        G     thunderhead  26/96   117.2   114.7 |  27.7 |  67/ 20 |  17 | - | 2500:16 2200:9 400:7 4800:7 8100:4 300:3 1600:3 1400:2 | jump: 42 touch, nose 7, 1 in 4 over 12, lost 1
+03:10:04 under 8 GB (7.8): stops and goes on
+03:13:54 l2_own done, exit 0
+03:14:00 EXAM l2_own-end, exit 0
+l2_own-end      H     thunderhead  57/96   117.6   115.9 |   8.9 |  53/ 29 |  27 | 518, 22 | 8300:17 4500:4 8400:3 8700:3 3500:2 5500:2 400:1 2100:1 | jump: 63 touch, nose 15, 1 in 4 over 23, lost 2
+l2_own-end      G     thunderhead  62/96   119.9   117.8 |  10.6 |  47/ 35 |  26 | - | 400:8 300:3 3700:3 7500:3 500:2 2200:2 4500:2 8700:2 | jump: 73 touch, nose 13, 1 in 4 over 19, lost 1
+03:15:43 l2_him done, exit 0
+03:15:48 EXAM l2_him-end, exit 0
+l2_him-end      H     thunderhead  31/96   116.3   112.2 |  28.3 |  77/ 14 |  12 | 459, 0 | 2500:13 2200:12 300:8 7600:5 4800:4 8100:4 6800:3 2100:2 | jump: 51 touch, nose 7, 1 in 4 over 11, lost 0
+l2_him-end      G     thunderhead  30/96   119.3   116.4 |  31.0 |  67/ 21 |  15 | - | 2500:23 2200:8 400:7 6800:6 300:3 8100:3 4800:2 7400:2 | jump: 47 touch, nose 7, 1 in 4 over 11, lost 0
+03:15:49 over: l2_him done, l2_own done
