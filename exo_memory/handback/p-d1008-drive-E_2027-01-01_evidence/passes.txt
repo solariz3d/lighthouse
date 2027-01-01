@@ -1,0 +1,9 @@
+gr43a lap 1: Bus Stop gears [2, 3], nose 56, through | Bridge: brake over 0.7 from 5466, 396 km/h at 5,540, LOST | last row 5791 at 86.0 s
+gr43b lap 1: Bus Stop gears [2, 3], nose 57, through | Bridge: brake over 0.7 from 5449, 305 km/h at 5,540, through | last row 9393 at 133.0 s
+gr43b lap 2: Bus Stop gears [2, 3], nose 55, through | Bridge: brake over 0.7 from 5464, 389 km/h at 5,540, LOST | last row 993 at 200.9 s
+lg43a lap 1: Bus Stop gears [2, 3], nose 48, through | Bridge: brake over 0.7 from 5443, 302 km/h at 5,540, through | last row 9393 at 132.9 s
+lg43a lap 2: Bus Stop gears [2, 3], nose 58, through | Bridge: brake over 0.7 from 5448, 305 km/h at 5,540, through | last row 9392 at 247.2 s
+lg43b lap 1: Bus Stop gears [2, 3], nose 56, through | Bridge: brake over 0.7 from 5451, 323 km/h at 5,540, through | last row 9393 at 132.7 s
+lg43b lap 2: Bus Stop gears [2, 3], nose 51, through | Bridge: brake over 0.7 from 5443, 314 km/h at 5,540, through | last row 9392 at 246.6 s
+jw101a lap 1: Bus Stop gears [2, 3], nose 180, LOST |  | last row 6561 at 44.9 s
+jw101b lap 1: Bus Stop gears [2, 3], nose 128, LOST |  | last row 2214 at 45.3 s

@@ -1,0 +1,115 @@
+diff --git a/driver/brain/net/join/src/lib.rs b/driver/brain/net/join/src/lib.rs
+index 7f6cd66..7f4db2a 100644
+--- a/driver/brain/net/join/src/lib.rs
++++ b/driver/brain/net/join/src/lib.rs
+@@ -71,6 +71,9 @@ pub struct Harder {
+     pub slower: f32,
+     /// from a stand, anywhere
+     pub stand: f32,
++    /// the gas pedal knows flat and off only: flat from this share on, off under it; the brake stays as it is pressed. 0: the pedal goes where it is pressed.
++    /// The car in the game has the same as SNAP
++    pub snap: f32,
+     /// rad: with the nose further out the car counts as lost, though it may still come home; 0: only the road and the car end a try.
+     /// For as long as the practice car catches slides that the real one does not
+     pub far: f32,
+@@ -97,6 +100,10 @@ pub fn calm(side: f32, need: f32, nose: f32, foot: f32) -> bool {
+ /// s, one decision
+ const DECISION: f32 = 0.012;
+ 
++/// The foot on a gas pedal that knows flat and off only: see Harder::snap.
++pub fn snapped(snap: f32, foot: f32) -> f32 {
++    if snap > 0.0 && foot > 0.0 { (foot >= snap) as u8 as f32 } else { foot }
++}
+ /// What one decision under the brake costs, metres: `nose` rad off the way, `out` rad/s it turns against the way, both + to the left; `foot` -1 the whole brake .. 1 flat.
+ pub fn braked(price: f32, nose: f32, out: f32, foot: f32) -> f32 {
+     if nose.abs() < STRAIGHT {
+@@ -284,6 +291,9 @@ impl Real {
+         if by.deep > 0.0 {
+             self.told += &format!(", the pull on the stick {} times over with the nose over {:.0} degrees out", by.deep, DEEP.to_degrees());
+         }
++        if by.snap > 0.0 {
++            self.told += &format!(", the gas flat from {} on and off under it", by.snap);
++        }
+         if by.brake > 0.0 {
+             self.told += &format!(", {} m for a radian the nose goes out under the whole brake", by.brake);
+         }
+@@ -496,6 +506,8 @@ impl World for Real {
+         if self.harder.deep > 0.0 && self.place.truth()[i].nose.abs() > DEEP { self.harder.deep } else { 1.0 }
+     }
+     fn step(&mut self, presses: &[Press], out: &mut [Went]) {
++        let pressed: Vec<Press>;
++        let presses = if self.harder.snap > 0.0 { pressed = presses.iter().map(|p| { let mut p = *p; p[1] = snapped(self.harder.snap, p[1]); p }).collect(); &pressed[..] } else { presses };
+         if self.both_ways {
+             let p: Vec<Press> = presses.iter().zip(&self.turned).map(|(p, t)| over(*p, *t)).collect();
+             self.place.step(&p);
+diff --git a/driver/brain/net/lesson/src/bin/practise.rs b/driver/brain/net/lesson/src/bin/practise.rs
+index 239c03d..5f2a298 100644
+--- a/driver/brain/net/lesson/src/bin/practise.rs
++++ b/driver/brain/net/lesson/src/bin/practise.rs
+@@ -20,7 +20,7 @@
+ //! the car came the last time. --stand: this share of the tries begins
+ //! from a stand. --far: with the nose this many degrees out a try is lost, for as long as the
+ //! practice car catches slides that the real one does not. --brake: so many metres are taken off for every radian the nose goes
+-//! further out under the whole brake. --calm 2: the pull to flat counts only where the road asks for less than 2 g to the side, the nose is in
++//! further out under the whole brake. --snap 0.5: the gas is flat from half the pedal on and off under it, as a player's foot is. --calm 2: the pull to flat counts only where the road asks for less than 2 g to the side, the nose is in
+ //! and the foot is on the gas already. All 0 unless said.
+ //! --teacher <version>: this saved driver is copied in the coach's place, by the same --pull, --floor, --fade and --foot_fade. It feels what it was taught to feel, has a memory of its own beside
+ //! every car and never touches the wheel. It counts only near the places, paces and slides of --ways <file,..> (written by `ways`, one start a line as for --begins), within --near (join::beside::NEAR);
+@@ -30,6 +30,7 @@
+ //! press it says the same: leave it off.
+ //! --pull_button: how hard the override alone is pulled to his, all the way; the stick and the foot go by --pull as before. At the strength that lets a driver gain whole laps his button fades.
+ //! The coach goes on saying where the pull to flat counts.
++//! --ways everywhere: he counts wherever the car is. For a driver's own former self as its teacher: then what is taught anew changes, and the rest of it stays as it was.
+ //! --blind: so many decisions at the head of every piece and every try are not copied, the memory still being empty: 42, half a second, unless said. A car put down in a slide has left it by then:
+ //! with fewer the slide itself is taught, by a teacher who remembers as little.
+ //! --stick_chance: the stick's chance is never under this (0.018, where it came to rest in every run so far). Under it neither pay nor teacher moves the stick: the pay pulls at it as one over
+@@ -69,7 +70,7 @@ fn practise() -> Result<End, String> {
+     if a.len() < 4 || a.len() % 2 != 0 {
+         return Err("practise <roads.txt> <page.txt> <folder for versions> <run's name> --from <version> [--option value ...]".into());
+     }
+-    let known = ["from", "feed", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "pull_button", "again", "slower", "stand", "far", "brake", "calm", "teacher", "ways", "near", "leave", "pedal", "button", "deep", "blind", "stick_chance", "spread", "hold", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "every", "aside"];
++    let known = ["from", "feed", "kept", "minutes", "threads", "places", "cars", "batch", "passes", "seed", "springs", "both_ways", "slides", "slide_from", "slide_to", "swing", "begins", "begins_share", "foot_fade", "pull_button", "again", "slower", "stand", "far", "brake", "calm", "snap", "teacher", "ways", "near", "leave", "pedal", "button", "deep", "blind", "stick_chance", "spread", "hold", "judge", "pull", "fade", "rate", "chance", "lost", "stop", "floor", "flat", "to_flat", "grip", "millions", "every", "aside"];
+     if let Some(o) = a[4..].iter().step_by(2).find(|o| !o.strip_prefix("--").is_some_and(|o| known.contains(&o))) {
+         return Err(format!("{o}: not known"));
+     }
+@@ -122,7 +123,10 @@ fn practise() -> Result<End, String> {
+         println!("{run} is over already");
+         return Ok(End::Over);
+     }
+-    let harder = join::Harder { again: num("again", 0.0)?, slower: num("slower", 0.0)?, stand: num("stand", 0.0)?, far: num("far", 0.0)?.to_radians(), brake: num("brake", 0.0)?, calm: num("calm", 0.0)?, deep: num("deep", 0.0)? };
++    let harder = join::Harder { again: num("again", 0.0)?, slower: num("slower", 0.0)?, stand: num("stand", 0.0)?, snap: num("snap", 0.0)?, far: num("far", 0.0)?.to_radians(), brake: num("brake", 0.0)?, calm: num("calm", 0.0)?, deep: num("deep", 0.0)? };
++    if !(0.0..1.0).contains(&harder.snap) {
++        return Err("--snap 0 to under 1 is wanted, of the gas pedal".into());
++    }
+     if !(harder.calm >= 0.0) {
+         return Err("--calm 0 or more is wanted, g to the side".into());
+     }
+@@ -170,7 +174,7 @@ fn practise() -> Result<End, String> {
+         (None, None) if ["near", "leave", "pedal", "button"].iter().all(|k| said(k).is_none()) => None,
+         (Some(v), Some(w)) => {
+             let mut ways = Vec::new();
+-            for f in w.split(',') {
++            for f in w.split(',').filter(|f| *f != "everywhere") {
+                 ways.extend(join::begins(&text(f)?, |id| all.track(id)).map_err(|e| format!("{f}: {e}"))?);
+             }
+             if let Some(b) = ways.iter().find(|b| Some(b.start.track) == kept) {
+diff --git a/driver/brain/seat/t180_brain.lua b/driver/brain/seat/t180_brain.lua
+index 9826d47..011dc7e 100644
+--- a/driver/brain/seat/t180_brain.lua
++++ b/driver/brain/seat/t180_brain.lua
+@@ -58,6 +58,7 @@ function M.new(set)
+   local all = setmetatable({}, { __index = function(t, name) local v = file(name) rawset(t, name, v or false) return v end })
+   local self = setmetatable({ set = set, page = page, net = net, q = {}, x = {}, T = {}, last = {}, nan = {}, tell = taught ~= 'own' and (taught or 1) or nil }, M)
+   FEET = require('t180_feet') self.feet = FEET.new({ files = all, set = { HOLD = 1, TOP_RPM = set.TOP_RPM, FIRST_NOSE = set.FIRST_NOSE } })     -- every gear to its top, as a player holds it
++  self.snap = tonumber(set.SNAP)                                            -- of the gas pedal; for a brain practised with the same --snap. nil: the pedal goes where it is pressed
+   self.mass, self.limiter = self.feet.mass, self.feet.limiter
+   self.air = not net.presses.jacks and require('t180_air').new({ line = need('t180_profile_' .. id .. '.csv'), up = file('t180_up_' .. id .. '.csv'), set = set, stab = stabilizer(set), jet = require('car_config').turbojet, log = log, file = file, car = all,
+     ray = function(x, y, z, len) return physics.raycastTrack(vec3(x, y, z), vec3(0, -1, 0), len) end }) or nil
+@@ -183,6 +184,7 @@ end
+ function M:press(s, o)
+   self.stick = self.stick + clamp(self.wish - self.stick, -M.HAND * s.dt, M.HAND * s.dt)
+   o.stick, o.gas, o.brake, o.clutch = -self.stick, max(0, self.foot), max(0, -self.foot), 1
++  if self.snap and o.gas > 0 then o.gas = o.gas >= self.snap and 1 or 0 end      -- a gas pedal that knows flat and off only
+   -- also for a brain that is told the heats: practice makes no heat yet, so it has never learnt to let go for it
+   if self.hot then self.hot = not (s.heatFrame < M.HOT.frameAgain and s.heatCore < M.HOT.coreAgain) else self.hot = s.heatFrame > M.HOT.frame or s.heatCore > M.HOT.core end
+   o.burner = self.over and not self.hot
