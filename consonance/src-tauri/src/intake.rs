@@ -6968,7 +6968,8 @@ mod librarian_tests {
     #[test]
     fn the_intake_states_what_the_seat_must_not_do() {
         let i = librarian_intake().expect("intake must resolve");
-        assert!(i.contains("does not directly build"), "the intake must carry the corrected frame: the seat works, it does not directly build (keeper, ccd74fd)");
+        // AMENDED: "does not directly build" left the brief in 68bee681c, when the seat was given the small things to build; what it still must not do is this line
+        assert!(i.contains("A big build is not written here"), "the intake must carry the corrected frame: the seat plans, a big build is written by a pane (68bee681c)");
         // one sentence carries the rule (write it down in the turn it forms, as append-only entries): both on the same line, so neither phrase alone passes
         assert!(
             i.lines().any(|l| l.contains("in the turn it forms") && l.contains("append-only")),
