@@ -1,0 +1,5 @@
+# judge.sh <suffix> <cars>: the guards of rule.txt, older drives without the gear rule, his moments; and the nine
+cd /z/consonance/a-d1011/w/fast; X=$1; N=$2; export MASS=872 LEAD=12 EACH=1; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; ALL="k_1w X0n XAn R50n V12n V0n"; mkdir -p cal calh n4 his bend bend0
+unset ROLLS; bash step2.sh $X $N $ALL
+for c in $ALL; do for s in 83 166 225; do echo "ROWS=1960,2140 LONG=$s ./hisg_$X.exe ../real/roads_${c}_box.txt $PG lapfile thunderhead_raceway__no_dogbowls his/${c}_$s.beg his/${c}_$s.tsv > his/${c}_$s.out"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'
+bash nine.sh $X 120 "1900 2000 2020" X0 XA R50 V12 V0; LEAD=0 OUT=bend0 bash nine.sh $X 120 "2009 2016" X0 XA R50 V12 V0; echo DONE

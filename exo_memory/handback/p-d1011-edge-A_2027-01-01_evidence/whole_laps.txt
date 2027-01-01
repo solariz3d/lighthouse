@@ -1,0 +1,28 @@
+== whole laps from two starts, 96 cars each, seed 91000
+W0    joinw101-end     home 95/96 mid 113.4 bus 0 bridge 0 other 1  ||  home 92/96 mid 117.0 bus 0 bridge 0 other 4
+W0    q1_as1_43-end    home 96/96 mid 113.8 bus 0 bridge 0 other 0  ||  home 95/96 mid 117.4 bus 0 bridge 0 other 1
+X0    joinw101-end     home 29/96 mid 113.4 bus 57 bridge 0 other 10  ||  home 37/96 mid 117.0 bus 57 bridge 0 other 2
+X0    q1_as1_43-end    home 40/96 mid 113.7 bus 56 bridge 0 other 0  ||  home 40/96 mid 117.2 bus 56 bridge 0 other 0
+XA    joinw101-end     home 22/96 mid 113.3 bus 71 bridge 0 other 3  ||  home 27/96 mid 117.0 bus 68 bridge 0 other 1
+XA    q1_as1_43-end    home 36/96 mid 113.7 bus 59 bridge 0 other 1  ||  home 43/96 mid 117.2 bus 53 bridge 0 other 0
+R50   joinw101-end     home 5/96 mid 113.5 bus 34 bridge 0 other 57  ||  home 9/96 mid 117.2 bus 53 bridge 0 other 34
+R50   q1_as1_43-end    home 2/96 mid 113.6 bus 29 bridge 0 other 65  ||  home 5/96 mid 117.0 bus 44 bridge 0 other 47
+V12   joinw101-end     home 6/96 mid 113.4 bus 12 bridge 0 other 78  ||  home 3/96 mid 116.8 bus 61 bridge 0 other 32
+V12   q1_as1_43-end    home 3/96 mid 113.7 bus 9 bridge 0 other 84  ||  home 7/96 mid 116.8 bus 54 bridge 0 other 35
+V0    joinw101-end     home 0/96 mid - bus 22 bridge 0 other 74  ||  home 3/96 mid 115.8 bus 69 bridge 0 other 24
+V0    q1_as1_43-end    home 1/96 mid 113.2 bus 17 bridge 0 other 78  ||  home 9/96 mid 116.7 bus 78 bridge 0 other 9
+== seed 92000
+X0    joinw101-end     home 32/96 mid 113.4 bus 59 bridge 0 other 5  ||  home 41/96 mid 117.0 bus 52 bridge 0 other 3
+X0    q1_as1_43-end    home 37/96 mid 113.8 bus 57 bridge 0 other 2  ||  home 39/96 mid 117.3 bus 55 bridge 0 other 2
+XA    joinw101-end     home 30/96 mid 113.4 bus 61 bridge 0 other 5  ||  home 33/96 mid 116.9 bus 60 bridge 0 other 3
+XA    q1_as1_43-end    home 31/96 mid 113.6 bus 65 bridge 0 other 0  ||  home 49/96 mid 117.2 bus 47 bridge 0 other 0
+== seed 93000
+X0    joinw101-end     home 44/96 mid 113.5 bus 44 bridge 0 other 8  ||  home 44/96 mid 117.0 bus 47 bridge 0 other 5
+X0    q1_as1_43-end    home 45/96 mid 113.7 bus 47 bridge 0 other 4  ||  home 46/96 mid 117.3 bus 49 bridge 0 other 1
+XA    joinw101-end     home 35/96 mid 113.5 bus 56 bridge 0 other 5  ||  home 37/96 mid 117.0 bus 57 bridge 0 other 2
+XA    q1_as1_43-end    home 43/96 mid 113.6 bus 51 bridge 0 other 2  ||  home 47/96 mid 117.2 bus 48 bridge 0 other 1
+== seed 94000
+X0    joinw101-end     home 45/96 mid 113.3 bus 45 bridge 0 other 6  ||  home 45/96 mid 116.8 bus 46 bridge 0 other 5
+X0    q1_as1_43-end    home 38/96 mid 113.7 bus 56 bridge 0 other 2  ||  home 47/96 mid 117.3 bus 47 bridge 0 other 2
+XA    joinw101-end     home 29/96 mid 113.2 bus 61 bridge 0 other 6  ||  home 38/96 mid 117.0 bus 56 bridge 0 other 2
+XA    q1_as1_43-end    home 35/96 mid 113.6 bus 60 bridge 0 other 1  ||  home 45/96 mid 117.3 bus 50 bridge 0 other 1

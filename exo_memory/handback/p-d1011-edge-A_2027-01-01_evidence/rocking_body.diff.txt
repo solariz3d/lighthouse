@@ -1,0 +1,192 @@
+diff --git a/driver/brain/place/src/body.rs b/driver/brain/place/src/body.rs
+index bd3130a..0d7f97f 100644
+--- a/driver/brain/place/src/body.rs
++++ b/driver/brain/place/src/body.rs
+@@ -18,8 +18,8 @@ impl BodyFigures {
+     /// what the springs are pressed by beforehand at this speed, N: the car's script does it
+     fn before(&self, v: f32) -> f32 { let l = &self.lift; let i = l.iter().rposition(|p| p.0 <= v).unwrap_or(0).min(l.len() - 2); let (a, b) = (l[i], l[i + 1]); a.1 + (b.1 - a.1) * ((v - a.0) / (b.0 - a.0)).clamp(0.0, 1.0) }
+     /// spring, both stops and damper of one wheel; it only presses
+-    #[inline] fn leg(&self, x: f32, u: f32, before: f32) -> f32 {
+-        let s = before + self.spring * x + self.stops.iter().map(|(from, k)| k * (x - from).max(0.0)).sum::<f32>(); let q = u.abs(); let d = if u > 0.0 { self.bump } else { self.rebound } * q.min(self.knee) + self.fast * (q - self.knee).max(0.0); (s + d * u.signum()).max(0.0)
++    #[inline] fn leg(&self, x: f32, u: f32, before: f32, damps: f32) -> f32 {
++        let s = before + self.spring * x + self.stops.iter().map(|(from, k)| k * (x - from).max(0.0)).sum::<f32>(); let q = u.abs(); let d = if u > 0.0 { self.bump } else { self.rebound } * q.min(self.knee) + self.fast * (q - self.knee).max(0.0); (s + damps * d * u.signum()).max(0.0)
+     }
+     /// m it goes down into its springs under so much, and N/m of them there
+     fn sunk(&self, leg: f32, before: f32) -> (f32, f32) {
+@@ -71,16 +71,16 @@ impl Body {
+     pub fn high(&self, f: &BodyFigures, v: f32) -> f32 { (f.radius + f.over + f.grows * (v / f.radius) * 1e-3 - self.down).max(0.1) }
+     /// at rest under this press of the road, m/s2
+     pub fn rest(f: &BodyFigures, asked: f32, air: f32, v: f32) -> Body {
+-        let mut b = Body::default(); let whole = (asked + air).max(0.0) * f.mass / 4.0; let leg = (whole - f.hub * asked).max(0.0); let before = f.before(v); let (mut lo, mut hi) = (0.0f32, 1.0f32); for _ in 0..24 { let m = (lo + hi) / 2.0; if f.leg(m, 0.0, before) < leg { lo = m; } else { hi = m; } }
++        let mut b = Body::default(); let whole = (asked + air).max(0.0) * f.mass / 4.0; let leg = (whole - f.hub * asked).max(0.0); let before = f.before(v); let (mut lo, mut hi) = (0.0f32, 1.0f32); for _ in 0..24 { let m = (lo + hi) / 2.0; if f.leg(m, 0.0, before, 1.0) < leg { lo = m; } else { hi = m; } }
+         b.wheel = [-whole / f.tyre; 4]; b.down = lo + whole / f.tyre; b.load = [whole / f.mass; 4]; b
+     }
+     /// off the road and coming down on it at `sinks` m/s: springs and tyres hang free
+     pub fn falling(f: &BodyFigures, sinks: f32, air: f32, v: f32) -> Body { let mut b = Body::rest(f, -air, air, v); b.sinks = sinks; b.goes = [-sinks; 4]; b }
+-    /// 3 ms. asked: how the road presses the car, m/s2, air not in it, under 0 where it falls away; along, left: all that pushes the car in its own directions; thrust: how much of it is the turbine's
+-    pub fn step(&mut self, f: &BodyFigures, g: &At, asked: f32, air: f32, v: f32, way: f32, nose: f32, along: f32, left: f32, thrust: f32) {
++    /// 3 ms. damps: how many times the files' own its dampers hold; asked: how the road presses the car, m/s2, air not in it, under 0 where it falls away; along, left: all that pushes the car in its own directions; thrust: how much of it is the turbine's
++    pub fn step(&mut self, f: &BodyFigures, g: &At, asked: f32, air: f32, v: f32, way: f32, nose: f32, along: f32, left: f32, thrust: f32, damps: f32) {
+         let turns = Body::turns(g, v, way, nose); let was = self.road.unwrap_or(turns); self.road = Some(turns); let before = f.before(v); let high = self.high(f, v); let tips = f.tips(along, left, thrust, high); let mut x = [0f32; 4];
+         for i in 0..4 { let (a, b) = f.place(i); x[i] = self.wheel[i] - (-self.down + self.nose_up * a + self.left_up * b); self.spring[i] = self.goes[i] + self.sinks - self.nose_turns * a - self.left_turns * b; }
+-        let (mut up, mut fore, mut port) = (0.0, 0.0, 0.0); for i in 0..4 { let (a, b) = f.place(i); let leg = (f.leg(x[i], self.spring[i], before) + f.bar * (x[i] - x[i ^ 1])).max(0.0);
++        let (mut up, mut fore, mut port) = (0.0, 0.0, 0.0); for i in 0..4 { let (a, b) = f.place(i); let leg = (f.leg(x[i], self.spring[i], before, damps) + f.bar * (x[i] - x[i ^ 1])).max(0.0);
+             let tyre = if self.wheel[i] < 0.0 { (-self.wheel[i] * f.tyre - self.goes[i] * f.tyre_damp).max(0.0) } else { 0.0 }; self.load[i] = tyre / f.mass; up += leg; fore += leg * a; port += leg * b; self.goes[i] += ((tyre - leg) / f.hub - asked) * DT; }
+         let body = f.mass - 4.0 * f.hub; self.sinks += (asked + (air * f.mass - up) / body) * DT; let lean = high * self.weight() * f.mass; self.nose_turns += (fore + f.mass * tips.0 + lean * self.nose_up) / f.pitch * DT - (turns.0 - was.0); self.left_turns += (port + f.mass * tips.1 + lean * self.left_up) / f.roll * DT - (turns.1 - was.1);
+         self.down += self.sinks * DT; self.nose_up += self.nose_turns * DT; self.left_up += self.left_turns * DT; for i in 0..4 { self.wheel[i] += self.goes[i] * DT; }
+@@ -88,6 +88,8 @@ impl Body {
+     /// how fast the road's slope turned under it in the last step: (along the nose, along the left)
+     pub fn road(&self) -> (f32, f32) { self.road.unwrap_or_default() }
+     pub fn weight(&self) -> f32 { self.load.iter().sum() }
++    /// the same weight as it lies on a body at rest, but between front and rear as this body rocks: from side to side a body at rest says it better. No wheel pulls
++    pub fn lays(&self, rest: [f32; 4]) -> [f32; 4] { let fore = |w: &[f32; 4]| w[0] + w[1] - w[2] - w[3]; let (weight, more) = (rest.iter().sum::<f32>(), (fore(&self.load) - fore(&rest)) / 4.0); let w = [rest[0] + more, rest[1] + more, rest[2] - more, rest[3] - more].map(|x| x.max(0.0)); let s: f32 = w.iter().sum(); if s > 0.0 { w.map(|x| x * weight / s) } else { [0.0; 4] } }
+ }
+ 
+ /// What four wheels with unlike loads hold: each by the car file at its own weight, against the same car with its weight at rest. The file was learnt from drives, so
+diff --git a/driver/brain/place/src/car.rs b/driver/brain/place/src/car.rs
+index eab9402..f7809d6 100644
+--- a/driver/brain/place/src/car.rs
++++ b/driver/brain/place/src/car.rs
+@@ -23,7 +23,9 @@ pub struct CarFile { nose: Axis, load: Axis, speed: Axis, t: Vec<[[f32; 6]; 4]>,
+     pub wheels: Option<Wheels>, /// those wheels say only what pushes the car along its nose; side and nose stay with the tables
+     pub only_along: bool, /// past what noses they say side and nose too, where the file has it: the tables were learnt where the car does not stay, and know nothing of what lies farther out
+     pub past: Option<Past>, /// rad: its box takes no first gear while the nose is farther out than this, where the file has it
+-    pub first_nose: Option<f32>, turn: Vec<[[f32; 4]; 4]> }
++    pub first_nose: Option<f32>, /// its wheels go on turning, braking and steering while they hang over the road, where the file has it: without it they stay as they left the road
++    pub hang: bool, /// the body rocks on its four springs and says how the weight lies on those wheels, its dampers so many times the car's files', where the file has it: without it the weight lies as on a body at rest
++    pub rocks: Option<f32>, turn: Vec<[[f32; 4]; 4]> }
+ /// What it holds: m/s2 across (towards the side the nose is out to) and along, rad/s the whole stick turns the nose out and home, the stick at which it keeps, how sure 0..1
+ #[derive(Clone, Copy, Debug, Default)] pub struct Hold { pub across: f32, pub along: f32, pub out: f32, pub home: f32, pub keep: f32, pub sure: f32 }
+ 
+@@ -109,7 +111,7 @@ impl CarFile {
+             let Some(c) = KEYS.iter().position(|x| *x == k) else { continue }; let v = numbers(rest)?; if v.len() != 4 * sz { return Err(format!("the car's {k} is cut short")); } for (i, x) in v.iter().enumerate() { t[i % sz][i / sz][c] = *x; } seen[c] = true; }
+         if let Some(c) = seen.iter().position(|s| !s) { return Err(format!("the car has no {}", KEYS[c])); }
+         if two && (axles.is_none() || told != 15) { return Err("a car of the second kind without its axles or their tables".into()); }
+-        let pulls = o.get("pulls").map(|l| Pulls::read(l, speed.n)).transpose()?; let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0), axles, leaps: o.get("leap").map(|l| Leaps::read(l)).transpose()?, jacks: o.get("jacks").map(|l| Jacks::read(l)).transpose()?, warm: o.get("warm").map(|l| Warm::read(l)).transpose()?, locks: o.get("locks").map(|l| Locks::read(l)).transpose()?, fades: o.get("fades").map(|l| Fades::read(l)).transpose()?, pedal: if o.contains_key("pedal") { let x = f("pedal")?; if !(x > 0.0) { return Err("pedal wants a number over 0: whole brakes a second".into()); } Some(x) } else { None }, pulls, wheels: o.get("wheels").map(|l| Wheels::read(l)).transpose()?, only_along: match o.get("wheels_give").map(|x| x.trim()) { None => false, Some("along") if o.contains_key("wheels") => true, Some(x) => return Err(format!("wheels_give knows only along, in a file with a row of wheels: {x}")) }, past: match o.get("wheels_past") { None => None, Some(l) if two && o.contains_key("wheels_give") => Some(Past::read(l)?), Some(_) => return Err("wheels_past is for a car of the second kind with wheels_give=along: without it the wheels say everything already".into()) }, first_nose: if o.contains_key("first_nose") { let x = f("first_nose")?; if !(x > 0.0) { return Err("first_nose wants a number over 0: degrees".into()); } Some(x.to_radians()) } else { None }, turn })
++        let pulls = o.get("pulls").map(|l| Pulls::read(l, speed.n)).transpose()?; let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0), axles, leaps: o.get("leap").map(|l| Leaps::read(l)).transpose()?, jacks: o.get("jacks").map(|l| Jacks::read(l)).transpose()?, warm: o.get("warm").map(|l| Warm::read(l)).transpose()?, locks: o.get("locks").map(|l| Locks::read(l)).transpose()?, fades: o.get("fades").map(|l| Fades::read(l)).transpose()?, pedal: if o.contains_key("pedal") { let x = f("pedal")?; if !(x > 0.0) { return Err("pedal wants a number over 0: whole brakes a second".into()); } Some(x) } else { None }, pulls, wheels: o.get("wheels").map(|l| Wheels::read(l)).transpose()?, only_along: match o.get("wheels_give").map(|x| x.trim()) { None => false, Some("along") if o.contains_key("wheels") => true, Some(x) => return Err(format!("wheels_give knows only along, in a file with a row of wheels: {x}")) }, rocks: match o.get("wheels_rock") { None => None, Some(_) if two && o.contains_key("wheels_give") => { let x = f("wheels_rock")?; if !(x > 0.0) { return Err("wheels_rock wants a number over 0: how many times the files' own its dampers hold".into()); } Some(x) } Some(_) => return Err("wheels_rock is for a car of the second kind with wheels_give=along".into()) }, hang: match o.get("wheels_hang").map(|x| x.trim()) { None => false, Some("on") if two && o.contains_key("wheels_give") => true, Some(x) => return Err(format!("wheels_hang knows only on, in a car of the second kind with wheels_give=along: {x}")) }, past: match o.get("wheels_past") { None => None, Some(l) if two && o.contains_key("wheels_give") => Some(Past::read(l)?), Some(_) => return Err("wheels_past is for a car of the second kind with wheels_give=along: without it the wheels say everything already".into()) }, first_nose: if o.contains_key("first_nose") { let x = f("first_nose")?; if !(x > 0.0) { return Err("first_nose wants a number over 0: degrees".into()); } Some(x.to_radians()) } else { None }, turn })
+     }
+     /// the air on the car, m/s2
+     #[inline] pub fn air(&self, v: f32) -> f32 { self.down * v + self.more * v * v }
+diff --git a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+index 5517f07..a0ee989 100644
+--- a/driver/brain/place/src/lib.rs
++++ b/driver/brain/place/src/lib.rs
+@@ -91,6 +91,8 @@ fn corner(nose: f32, d: f32, across: f32, (right, left): (f32, f32)) -> f32 {
+     let far = WHEEL.0 * nose.sin().abs() + WHEEL.1 * nose.cos().abs(); let past = if across > 0.0 { right - (d - far) } else { d + far - left }; if past <= 0.0 { return 1.0; }
+     for w in PAST.windows(2) { if past < w[1].0 { return w[0].1 + (w[1].1 - w[0].1) * (past - w[0].0) / (w[1].0 - w[0].0); } } PAST[4].1
+ }
++/// what goes over from the front wheels to the rear ones takes this share of its part of the push to the side with it, for a heavier tyre holds less for its weight: so the tyres of the car's files have it at 0 to 24 degrees of nose, and so nine passes of one bend in the game turned
++const ROCKS: f32 = 0.65;
+ /// s in which the body leans over to a push, as far as its springs tell its wheels of it: chosen, a quarter of a swing of it from side to side
+ const LEANS: f32 = 0.03;
+ /// The state of one car.
+@@ -107,13 +109,15 @@ struct Car {
+     /// how far its wheels stand still, 0 rolling to 1
+     stands: f32,
+     /// its four wheels, for a car file that knows them; and m/s2 that push the body forward and left, as its springs feel it
+-    turning: Turning, leans: (f32, f32), stood_high: f32, stood_warps: f32,
++    turning: Turning, leans: (f32, f32), stood_high: f32, stood_warps: f32, /// the body that says how the weight lies on them, for a car file whose body rocks
++    rock: Option<Body>, /// rad/s2 it turns the car by, where the tables say the turning: they know only a body at rest
++    rocked: f32,
+     /// what of the brake has come to the wheels, 0..1; under 0 just put down: then it is where the foot is
+     braked: f32,
+     t: f32, gained: f32, driven: bool, stood: f32, ended: Ended, sum: f32, least: f32,
+ }
+ impl Car {
+-    fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, body_yaw: None, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, high: 0.0, off: 0.0, tilt: 0.0, tips: 0.0, flyer: flight::Hand::default(), leap: None, leapt: false, touched: 0.0, spring: None, body: None, shake: jacks::Shake::default(), sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
++    fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, body_yaw: None, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, high: 0.0, off: 0.0, tilt: 0.0, tips: 0.0, flyer: flight::Hand::default(), leap: None, leapt: false, touched: 0.0, spring: None, body: None, rock: None, rocked: 0.0, shake: jacks::Shake::default(), sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
+         gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, drove: 0.0, stands: 0.0, turning: Turning::default(), leans: (0.0, 0.0), stood_high: 0.4, stood_warps: 0.0, braked: 0.0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0 } }
+ 
+     fn put(&mut self, w: &World, s: &Start, widths: &Widths) {
+@@ -148,7 +152,7 @@ impl Car {
+         if self.tick % SMALL == 0 { self.wander(widths, DT * SMALL as f32, file.under); } self.tick += 1;
+         if let (true, Some(leaps)) = (self.flown, &file.leaps) { self.leaps(road, file, leaps, v, widths); return; }
+         if self.flown {        // over a gap it is carried straight on: this car file knows of no flight
+-            self.body = None; self.high = 0.0; self.off = 0.0; self.flyer = flight::Hand::default(); self.going = 0.0; self.rate *= 1.0 - DT; self.body_yaw = Some(self.rate); self.across = 0.0; self.onward = 0.0; self.weight = 0.0; self.road_press = 0.0; self.yaw = 0.0; self.turn = 0.0; self.row = self.row.plus(self.v * self.way.cos() * DT); self.d += self.v * self.way.sin() * DT; return;
++            self.body = None; self.rock = None; self.high = 0.0; self.off = 0.0; self.flyer = flight::Hand::default(); self.going = 0.0; self.rate *= 1.0 - DT; self.body_yaw = Some(self.rate); self.across = 0.0; self.onward = 0.0; self.weight = 0.0; self.road_press = 0.0; self.yaw = 0.0; self.turn = 0.0; self.row = self.row.plus(self.v * self.way.cos() * DT); self.d += self.v * self.way.sin() * DT; return;
+         }
+         let asked = g.pressed(self.way) * v * v + g.down; self.road_press = asked; let air = file.air(v); let mut on = asked;
+         // in the air: what gravity and the road's own turning away leave is said against the road, which turns under the car by `falls`
+@@ -161,7 +165,7 @@ impl Car {
+         // it leaves a road that falls away faster than gravity and the air press the car after it, and comes down on it again; what is told is `high` and `off`
+         if let (Some(b), true) = (body, self.high <= 0.0) {   // the body on its four wheels, by the car's own files; it is told what pushed the car a moment ago
+             let (sn, cn) = self.nose.sin_cos(); let (along, left) = (cn * self.onward + sn * self.across, cn * self.across - sn * self.onward);
+-            let y = self.body.get_or_insert_with(|| Body::rest(b, asked, air, v)); y.step(b, &g, asked, air, v, self.way, self.nose, along, left, b.thrust(self.turbine, self.burner, self.nose)); on = y.weight() - air; if on <= -air && asked + air < 0.0 { self.high = 1e-6; }
++            let y = self.body.get_or_insert_with(|| Body::rest(b, asked, air, v)); y.step(b, &g, asked, air, v, self.way, self.nose, along, left, b.thrust(self.turbine, self.burner, self.nose), 1.0); on = y.weight() - air; if on <= -air && asked + air < 0.0 { self.high = 1e-6; }
+         } else if springs && body.is_none() {           // the road presses the body, the body presses the wheels, and wheels cannot pull at the road
+             let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; let (z, u) = self.spring.unwrap_or((asked / (w0 * w0), 0.0)); let bare = -air / (w0 * w0);      // here the last of the air's press has gone out of the springs, and past it the wheels are off the road
+             let damp = self.secret.damp * file.fades.map_or(1.0, |x| x.damp(v, w0 * w0 * z + air) / draw::DAMP); on = if z > bare { (w0 * w0 * z + 2.0 * damp * w0 * u).max(-air) } else { lifts }; let u = u + (asked - on) * DT; let z = z + u * DT; self.spring = Some((z, u)); self.high = (bare - z).max(0.0); self.off = -u; if was > 0.0 && self.high <= 0.0 { self.spring = Some((z, u * if self.leapt { 1.0 } else { KEPT })); }
+@@ -170,9 +174,10 @@ impl Car {
+         }
+         if self.high > 0.0 && was <= 0.0 { if let Some(b) = self.body { (self.tilt, self.tips) = (b.nose_up, b.nose_turns + falls); } self.body = None; }       // it leaves as it lay on the road, turning as it did
+         else if self.high <= 0.0 && f.wings.is_some() { let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; self.tips -= (w0 * w0 * self.tilt + 2.0 * self.secret.damp * w0 * (self.tips - falls)) * DT; self.tilt += (self.tips - falls) * DT; }     // on the road its springs turn it the way the road lies, no quicker than they bring its weight to rest
+-        if self.leapt && was > 0.0 && self.high <= 0.0 { self.leapt = false; self.touched = file.leaps.and_then(|l| l.down).map_or(0.0, |d| d.lasts); if let Some(b) = body { self.body = Some(Body::falling(b, (-came).max(0.0), air, v)); } }      // over a gap it comes down on springs that hang free
++        if self.leapt && was > 0.0 && self.high <= 0.0 { self.leapt = false; self.touched = file.leaps.and_then(|l| l.down).map_or(0.0, |d| d.lasts); if let Some(b) = body { self.body = Some(Body::falling(b, (-came).max(0.0), air, v)); } if let (Some(_), Some(b)) = (file.rocks, f.body.as_ref()) { self.rock = Some(Body::falling(b, (-came).max(0.0), air, v)); } }      // over a gap it comes down on springs that hang free
+         if self.high <= 0.0 { if was > 0.0 { self.v = (self.v - FLOOR * (-came - SOFT).max(0.0)).max(1.0); } self.off = 0.0; }
+         let press = if self.high > 0.0 { 0.0 } else { (on + air).max(0.0) };
++        if let (Some(damps), Some(b)) = (file.rocks, f.body.as_ref()) { let (sn, cn) = self.nose.sin_cos(); let (along, left) = (cn * self.onward + sn * self.across, cn * self.across - sn * self.onward); let thrust = b.thrust(self.turbine, self.burner, self.nose); self.rock.get_or_insert_with(|| Body::rest(b, asked, air, v)).step(b, &g, asked, air, v, self.way, self.nose, along, left, thrust, damps); }
+         self.weight = press; let s = if self.nose < 0.0 { -1.0 } else { 1.0 };
+         if let (Some(wh), false) = (&file.wheels, file.only_along) { self.wheeled(w, wh, &g, if pulls { gas } else { 0.0 }, brake, pulls, flies); } else {
+         let gas = if pulls { gas } else { 0.0 }; let rest_foot = (1.0 - brake) * (1.0 - self.burner); let feet = [brake, rest_foot * (1.0 - gas), rest_foot * gas, self.burner * (1.0 - brake)]; let mut h = file.hold(self.nose, on, v, &feet);
+@@ -189,14 +194,14 @@ impl Car {
+         if file.axles.is_none() { self.rate += (want - self.rate) * (DT / lag).min(1.0) + wheels.turns * DT; } self.shove -= self.shove / 0.1 * DT;
+         self.across = s * h.across * rolls * wheels.across * self.secret.hold * (1.0 + self.hold_now) * file.warm.map_or(1.0, |w| w.share(self.drove + self.t)); self.onward = if let Some(x) = flies { x } else { h.along + wheels.along } + if self.weight > 1.0 { self.along_now } else { 0.0 }; let mut past = (0.0, 0.0); if let (Some(wh), None, true) = (&file.wheels, flies, self.weight > 1.0) {      // along the nose the wheels say it, to its side the table as far as it knows
+             let (p, on, side) = self.stands_on(w, wh, &g, gas, brake, pulls); let (sn, cn) = self.nose.sin_cos(); let left = cn * self.across - sn * (self.onward - self.along_now); past = (file.past.map_or(0.0, |x| x.share(self.nose, self.weight)), p.turns); let left = if past.0 > 0.0 { left + (side - left) * past.0 } else { left }; self.across = on * sn + left * cn; self.onward = on * cn - left * sn + self.along_now;
+-        }
++        } else if let (Some(wh), true, true) = (&file.wheels, file.hang, self.weight <= 1.0) { self.stands_on(w, wh, &g, gas, brake, pulls); }       // they hang: nothing to push at, but the brake slows them and their steering lets go, and so they come down
+         let down = if self.touched > 0.0 { self.touched -= DT; file.leaps.and_then(|l| l.down) } else { None }; if let Some(d) = down { self.across *= d.pushes; } if let Some(ends) = road.end(self.row) { self.across *= corner(self.nose, self.d, self.across, ends); } self.turn = (self.across + g.side) / v;
+         if let (Some(axles), true) = (&file.axles, self.high <= 0.0) {      // the body keeps its turning, whatever the way does; stick, nose and wheels can only push at it
+             let yaw = self.body_yaw.unwrap_or(self.rate + self.turn); let share = ((v - SLOW.0) / (SLOW.1 - SLOW.0)).clamp(0.0, 1.0);
+             let (sn, cn) = self.nose.sin_cos(); let now = axles::Now { warp: g.warped(self.way + self.nose), across: (cn * self.across - sn * self.onward) / G, nose: self.nose, yaw, way: self.turn, v, load: self.weight / G, stick: self.works * self.secret.stick, gas, brake, burner: self.burner, friction: tr.friction };
+             let fast = if share > 0.0 { axles.turns(&now, file.turning(self.nose, on, v, &feet), f.tyres.as_ref()) } else { 0.0 }; let slow = if share < 1.0 { (want + self.turn - yaw) / lag } else { 0.0 };
+             let firm = match &file.leaps { Some(l) if l.firmer > 0.0 && road.next_lip(self.row).is_some_and(|(to, _)| to < v * l.before) => 1.0 + l.firmer, _ => 1.0 };
+-            let yaw = yaw + down.map_or(0.0, |d| -d.swings * self.across * DT) + firm * if past.0 > 0.0 { let by = share * fast * rolls + (1.0 - share) * slow + wheels.turns; by + (past.1 - by) * past.0 } else { share * fast * rolls + (1.0 - share) * slow + wheels.turns } * DT; self.body_yaw = Some(yaw); self.rate = yaw - self.turn;
++            let yaw = yaw + down.map_or(0.0, |d| -d.swings * self.across * DT) + firm * if past.0 > 0.0 { let by = share * fast * rolls + (1.0 - share) * slow + wheels.turns + self.rocked; by + (past.1 - by) * past.0 } else { share * fast * rolls + (1.0 - share) * slow + wheels.turns + self.rocked } * DT; self.body_yaw = Some(yaw); self.rate = yaw - self.turn;
+         } }
+         if self.high > 0.0 { self.rate = self.yaw - self.turn; self.body_yaw = Some(self.yaw); }      // in the air the body goes on turning as it did when it left, while its way goes straight on
+         let nose = self.rate + if self.weight > 0.0 { self.shove } else { 0.0 }; self.nose += nose * DT; self.going += (nose * s - self.going) * DT / gears::EVENED; self.yaw = nose + self.turn; self.way += (self.turn - g.bend * v * self.way.cos()) * DT;
+@@ -209,10 +214,10 @@ impl Car {
+         let tr = &w.tracks[self.track]; let (file, f) = (&tr.car, &w.figures); let (b, tyres) = (f.body.as_ref().expect("looked at as the road was added"), f.tyres.as_ref().expect("looked at as the road was added")); let v = self.v.max(3.0); let air = file.air(v);
+         let thrust = b.thrust(self.turbine, self.burner, self.nose) + b.core(self.turbine) * wh.rams(v); if self.tick % SMALL == 0 { self.stood_high = b.stands(self.weight, self.weight - air, self.leans.0, self.leans.1, thrust, v).high; self.stood_warps = b.warped(self.weight, self.weight - air, v); }
+         let mut load = match &self.body { Some(y) => y.load, None => { let (on, left) = wh.leans(self.leans.0, self.leans.1, self.nose, self.stood_high); b.at_rest(self.weight, on, left, thrust, self.stood_high) } };
+-        if self.body.is_none() { let c = self.stood_warps * g.warped(self.way + self.nose); let c = c.clamp(-load[0].min(load[3]), load[1].min(load[2])); load = [load[0] + c, load[1] - c, load[2] - c, load[3] + c]; }        // a wheel cannot pull: no more goes over than its neighbours have
+-        let friction = tr.friction * self.secret.hold * (1.0 + self.hold_now) * file.warm.map_or(1.0, |x| x.share(self.drove + self.t));
++        let mut went = 0.0; if self.body.is_none() { let c = self.stood_warps * g.warped(self.way + self.nose); let c = c.clamp(-load[0].min(load[3]), load[1].min(load[2])); load = [load[0] + c, load[1] - c, load[2] - c, load[3] + c]; }        // a wheel cannot pull: no more goes over than its neighbours have
++        if let (None, Some(y)) = (&self.body, &self.rock) { let fore = |w: &[f32; 4]| w[0] + w[1] - w[2] - w[3]; let rest = fore(&load); load = y.lays(load); went = fore(&load) - rest; } if self.weight <= 1.0 { load = [0.0; 4]; } let friction = tr.friction * self.secret.hold * (1.0 + self.hold_now) * file.warm.map_or(1.0, |x| x.share(self.drove + self.t));
+         let now = wheels::Now { v, nose: self.nose, yaw: self.body_yaw.unwrap_or(self.rate + self.turn), stick: self.works * self.secret.stick, up: wheels::up(self.weight, air, g.down), load: wheels::newtons(load, wh.mass()), gas, brake, ratio: if drives { f.ratios[self.gear as usize - 1] } else { 0.0 }, rpm: self.rpm, radius: f.wheel(v), friction, road: tr.friction };
+-        let p = self.turning.step(wh, tyres, b, &now); let (on, left) = ((p.on + thrust * f.mass) / wh.mass(), p.left / wh.mass()); let k = DT / LEANS; self.leans.0 += (on - self.leans.0) * k; self.leans.1 += (left - self.leans.1) * k; (p, on, left)
++        let p = self.turning.step(wh, tyres, b, &now); let (on, left) = ((p.on + thrust * f.mass) / wh.mass(), p.left / wh.mass()); self.rocked = if self.weight > 1.0 { ROCKS * went * left / self.weight * wh.lever(b.base) } else { 0.0 }; let k = DT / LEANS; self.leans.0 += (on - self.leans.0) * k; self.leans.1 += (left - self.leans.1) * k; (p, on, left)
+     }
+     /// the whole car moved by its wheels for 3 ms
+     fn wheeled(&mut self, w: &World, wh: &Wheels, g: &At, gas: f32, brake: f32, drives: bool, flies: Option<f32>) {
+@@ -227,7 +232,7 @@ impl Car {
+             // the copies differ here as far as they do elsewhere: the measured car has no draw
+             let k = (widths.shove / Widths::SPREAD.shove).min(1.0); let by = if k > 0.0 { [self.chance.bell() * k, self.chance.bell() * k, self.chance.both() * k] } else { [0.0; 3] }; let land = road.flight(self.row).map_or(0, |l| l.1);
+             let l = leaps.leave(road, self.row, land, self.d, v, self.way, by).unwrap_or(Leap { from: self.row.f64(), rows: (land - self.row.whole).rem_euclid(road.n).max(1) as f32, d: [self.d; 2], way: [self.way; 2], ..Leap::default() });
+-            self.yaw = self.body_yaw.unwrap_or(self.rate) + l.kick; self.leap = Some(l); self.body = None; self.spring = None; self.shove = 0.0;
++            self.yaw = self.body_yaw.unwrap_or(self.rate) + l.kick; self.leap = Some(l); self.body = None; self.rock = None; self.spring = None; self.shove = 0.0;
+         }
+         let l = self.leap.unwrap(); if let Some(d) = leaps.down { self.v += d.gains * DT; } self.high = 0.0; self.off = 0.0; self.flyer = flight::Hand::default(); self.going = 0.0; self.across = 0.0; self.onward = 0.0; self.weight = 0.0; self.road_press = 0.0; self.turn = 0.0;
+         self.yaw += l.grows * DT; self.rate = self.yaw; self.body_yaw = Some(self.yaw); self.nose += self.yaw * DT; self.row = self.row.plus(v * self.way.cos() * DT); let (d, way, there) = l.at(self.row, road.n); self.d = d; self.way = way;
+@@ -237,7 +242,7 @@ impl Car {
+     }
+     /// it is off the road and coming down on it out of a flight of `t` s: the springs hang free and the hand has the car
+     fn comes(&mut self, high: f32, sinks: f32, air: f32, t: f32) {
+-        self.high = high.max(1e-6); self.off = -sinks; self.leapt = true; self.stands = 0.0; self.body = None; let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; self.spring = Some((-air / (w0 * w0) - self.high, sinks)); self.flyer.from_gap(t, self.rpm, self.v);
++        self.high = high.max(1e-6); self.off = -sinks; self.leapt = true; self.stands = 0.0; self.body = None; self.rock = None; let w0 = 2.0 * std::f32::consts::PI / self.secret.beat; self.spring = Some((-air / (w0 * w0) - self.high, sinks)); self.flyer.from_gap(t, self.rpm, self.v);
+     }
+     /// 3 ms of the folded jacks: `g`, `asked`, `air`, `v` as the step began
+     fn jacked(&mut self, jacks: &Jacks, f: &BodyFigures, g: &At, asked: f32, air: f32, v: f32, thrust: f32, widths: &Widths) {
+diff --git a/driver/brain/place/src/wheels.rs b/driver/brain/place/src/wheels.rs
+index 80ec932..edddd56 100644
+--- a/driver/brain/place/src/wheels.rs
++++ b/driver/brain/place/src/wheels.rs
+@@ -69,6 +69,8 @@ impl Wheels {
+             brakes: (b[0], b[1]), bites: b[2], spin: h[0], engine: h[1], front: h[2], lock: (h[3], h[4], h[5]), drag: (d[0], d[1], d[2]), behind: [m[0], m[1], m[2], m[3], m[4], m[5]], counts: (m[6], m[7]), mass: m[8], turns: m[9], pull: p[7].iter().copied().zip(p[8].iter().copied()).collect(), coast: p[9][0], boost: (p[9][1], p[9][2]), tips: (p[10][0], p[10][1]), feels: (p[10][2], p[10][3]), rams: (p[11][0], p[11][1]) })
+     }
+     pub fn mass(&self) -> f32 { self.mass }
++    /// rad/s2 the car turns by for a push of 1 m/s2 of its whole mass, so many m from its middle
++    #[inline] pub fn lever(&self, far: f32) -> f32 { far * self.mass / self.turns }
+     /// share of the turbine's push that its speed adds
+     #[inline] pub fn rams(&self, v: f32) -> f32 { self.rams.0 * (v * 3.6 / SOUND).min(1.0).powf(self.rams.1) }
+     /// g to the side the body feels for a push of so much, with so many g on its wheels
