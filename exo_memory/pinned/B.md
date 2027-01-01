@@ -7,7 +7,7 @@
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, first block 15 lines at most, or the packet's number. MAP.md, CHANGELOG.md in the graph's `allow`: its rows go in the BRANCH (L414 red). Every path, evidence too, must fit `allow` (`.rs` goes as `.txt`, L420 red). Say "handed on" only after a green.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested". Whole pictures: T-180 `test/same.js`; `NODE_OPTIONS=--max-old-space-size=1500` before a test run.
 
-**D1010 newest (HUB): `p-d1010-theme-B`: T-180 `b-d1010-theme` dd8cab4f. Owed: what its glass costs a frame (no tool here sees panels). Pictures: `Z:/consonance/b-d1010/look.sh`. His 8th song: `C:/consonance-scratch/b-song8`, never pushed. Then the water, `packet_d1010_water`.**
+**D1010 newest (HUB): `p-d1010-water-B`: `b-d1010-water` 9b2b2937. Owed: the soft coming-in (`b-d1010-veil`; the fade must read the live depth). `p-d1010-theme-B`: dd8cab4f; owed: what its glass costs. Song 8: `C:/consonance-scratch/b-song8`, never pushed.**
 **D1006: `p-d1006-seam-B`: nothing between seat and practice costs; the button not pressed costs 1.5 s. Trial copy of practice: `Z:/consonance/b-d1006`.
 Before: `p-l421-chain-B` (NEXT `packet_l421_send`, only if "CLIMB L421:" climbs), `-starts-B` (starts in his slides FAILED), `-slide-B`, `-day-B`, `-edge-B`, `-hand-B`, `-copy-B`.**
 **Before: `p-d1002-dials-B` (owed: habits from a seed).**
