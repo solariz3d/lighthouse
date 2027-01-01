@@ -83,7 +83,7 @@ How it moves. The C.I.B.’s Apache block makes more power than any other piston
 
 How it moves. One Bernoulli convergenator does two jobs. It pushes the car straight from the tail, and it packs air into the V8. So there is no generator and no transponder: just an engine, a straight-line shift with six gears, and a mechanical drive to all four wheels. The V8 makes 1065 Nm from 7,200 rpm and 1168 bhp at 8,250, and it is strong long before that, so you can leave it a gear high. Turn the car across the road with your foot down and the thrust builds with the angle. Steering servos and jump jacks run on plant oils.
 
-**gigerbon.** Prince Kabala's own car, as he will tell you. Gemstones, jewels and diamonds bring the build to over 22 million dollars. The tyres are his own mix, by special exemption from the WRL. His team says the manganese ammonium pyrophosphate in them is purely for looks, and it is a lovely violet. Rivals say it is also suspiciously sticky. He says slipstreaming is for the weak.
+**gigerbon.** Prince Kabala's own car. The Type E is the one he sells, and this is the one he keeps. Gemstones, jewels and diamonds bring the build to over 22 million dollars. The tyres are his own mix, by special exemption from the WRL. His team says the manganese ammonium pyrophosphate in them is purely for looks, and it is a lovely violet. Rivals say it is also suspiciously sticky. He says slipstreaming is for the weak.
 
 How it moves. The Uniron V10 from the customer car, tuned for a better propellant than that car can use. Torque steps from 696 Nm at 7,400 rpm to 817 at 7,600, then peaks at 841, so stay above the step. Its jet and the Type E’s push harder than any other single jet here, and they spool quickly. Beryllium plating protects the blade tips. The afterburner is slow to light, so ask early. Core-lightened titanium-osmium longerons save weight. Six gears, all four wheels driven.
 
@@ -166,3 +166,12 @@ His, 05:26: "i think we took too many creative liberties for the propulsion of s
 - **Files (L only):** `C:/consonance-scratch/lib-euro-0101-work/`: `whole.js` the fourteen cards, `words13.py` the engine texts, `modsrc13/` the source read, `all.sh` draws it.
 
 Open: his eye; the theme's name; his go to build.
+
+## 05:35: words that know their space
+
+His, 05:35: "in the hangul one, the text leaves a lot of empty space on the right, id like to some how fill it. same for gigerbon. I love all the designs, and some of them the text is good, like the type f, demo, tbh not much of them, the text needs to be aware of space and being balanced with it"
+
+- **Why Type F and Demo worked:** their boxes hug the words. Everywhere else I had drawn a space and let the words stop where they ran out.
+- **Rule: either the box shrinks to the words, or the words fill the box.** Blocks side by side begin on one line and end on one line. Order: share the width so both are equally long, then the largest type that fits without loose lines, then a little leading for the last pixels; what is still over goes to a picture (a taller curve), never to blank.
+- **Built into the typesetter** (`fit2.js`, same folder): `pair` shares a width between two columns, `fill` runs a column to its last line, `own` lets one block have its own size, `edge` sets each line to follow a curve (Fumee's words run down the edge of the smoke), `rest` stretches a bar (Talon).
+- Gigerbon is an altarpiece: two equal wings, figures above one gold line, words below it. Hangul's column runs full. Type E has words left in the sky and figures right.
