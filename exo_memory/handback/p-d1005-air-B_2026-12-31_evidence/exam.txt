@@ -1,0 +1,17 @@
+touch
+             game              k_1             k_1b              t_9             t_9b
+  lrule1     LOST               64               64               64               64
+  kmore1     held                3                3                0                0
+  kmore1g    held               12               12                0                0
+  mmore2     held                0                0                0                0
+  ufar       held                0                0                0                0
+  ufarb      held                0                0                0                0
+  ufarsak    held                0                0                0                0
+  ufarsakb   held                0                0                0                0
+jump
+             game              k_1             k_1b              t_9             t_9b
+  lrule1     LOST          0 0 0 0          1 0 0 0          0 0 0 0          0 0 0 0
+  kmore1     held          0 0 0 0         11 0 9 0          0 0 0 0          3 0 7 0
+  mmore2     held          0 0 0 0        10 19 6 0          0 0 0 0          2 1 5 0
+  ufar       held          0 0 0 0          0 0 0 0          0 0 0 0          0 0 0 0
+  ufarsak    held            0 0 0            0 0 0            0 0 0            0 0 0

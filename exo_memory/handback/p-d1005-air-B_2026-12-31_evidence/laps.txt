@@ -1,0 +1,24 @@
+K_more-1     thunderh k_1   round 24/24 122.2 s | lost at 
+K_more-1     thunderh k_1b  round 22/24 122.3 s | lost at 2 at 5540-5549
+K_more-1     thunderh t_9   round 24/24 123.1 s | lost at 
+K_more-1     thunderh t_9b  round 23/24 123.1 s | lost at 1 at 5535
+L_rule-1     thunderh k_1   round 24/24 120.2 s | lost at 
+L_rule-1     thunderh k_1b  round 23/24 120.2 s | lost at 1 at 5444
+L_rule-1     thunderh t_9   round 24/24 120.9 s | lost at 
+L_rule-1     thunderh t_9b  round 24/24 121.0 s | lost at 
+M_more-2     thunderh k_1   round 24/24 121.8 s | lost at 
+M_more-2     thunderh k_1b  round 23/24 121.9 s | lost at 1 at 5537
+M_more-2     thunderh t_9   round 24/24 122.7 s | lost at 
+M_more-2     thunderh t_9b  round 24/24 122.8 s | lost at 
+U_far-1      thunderh k_1   round 24/24 125.3 s | lost at 
+U_far-1      thunderh k_1b  round 24/24 125.3 s | lost at 
+U_far-1      thunderh t_9   round 24/24 126.3 s | lost at 
+U_far-1      thunderh t_9b  round 24/24 126.3 s | lost at 
+K_more-1     sakura_s k_1   round 14/24 208.1 s | lost at 10 at 4079-4112
+K_more-1     sakura_s k_1b  round 14/24 208.2 s | lost at 10 at 4079-4112
+K_more-1     sakura_s t_9   round 16/24 208.2 s | lost at 8 at 4077-4111
+K_more-1     sakura_s t_9b  round 16/24 208.3 s | lost at 8 at 4077-4111
+U_far-1      sakura_s k_1   round 23/24 211.8 s | lost at 1 at 4076
+U_far-1      sakura_s k_1b  round 23/24 211.9 s | lost at 1 at 4076
+U_far-1      sakura_s t_9   round 23/24 211.8 s | lost at 1 at 4075
+U_far-1      sakura_s t_9b  round 23/24 211.9 s | lost at 1 at 4075
