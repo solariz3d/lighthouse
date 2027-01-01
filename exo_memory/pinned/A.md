@@ -1,4 +1,4 @@
-# A's carry (written 2027-01-01 07:4x, L, L421 real handed on; the work goes to D)
+# A's carry (written 2027-01-01 12:1x, D, D1006 real handed on)
 
 Open the file before trusting a line here. A copy in main may be older than the one in my -rec folder: compare the first lines. Older threads: `git show c3a4df5db:exo_memory/pinned/A.md`, `git show 041e296a4:exo_memory/pinned/A.md`; L420: `git show efae2dbb4:`; D1002 to D1005 in full, and L408 (bfc91eaad: do not merge): `git show ae42ac069:`; L421 swing, land: `git show e4b1017e0:`; push, fall, same: `git show 3de506d48:`; wall, road: `git show 3badca48e:`; snap in full: `git show c55abf56f:`; revs, brink, snap: `git show e4dede5ca:`.
 
@@ -18,8 +18,8 @@ Open the file before trusting a line here. A copy in main may be older than the 
 - Verdict line bare. Copy figures from the output. No bare `cat >`. Node text with `${` or a backtick: the Edit tool, not a heredoc. The shell cuts long output: Read the file.
 
 ## Live threads (`…` is `exo_memory/handback`)
-- **L421 real, handed on, UNFINISHED:** `…/p-l421-real-A_2027-01-01.md`, its part 3 is the list to go on by; branch `a-l421-wheels` e374e4f (`wheels.rs`, car file row `wheels`), out of the merge; `a-l421-out/real`: `mk_wheels.cjs`, `build.sh`, `forces.sh` with `fsum.cjs` and `onsum.cjs` (held to the game's state, what the wheels do: ask this before any roll), `sign.cjs`. `k_1t` stays the car. OPEN: front wheels stand too seldom when light; nose home too far on the gas; `fades` to fit anew.
-- **L421 fast, handed on:** `…/p-l421-fast-A_2027-01-01.md`; c40d053 (`a-l421`), list `a-l421-out/roads_k_1t.txt` (`locks`, `pedal`, `fades`); `a-l421-out/fast` (keep: the cars are in it): `cal.sh` with `cal.cjs`, `many_net.sh` with `bias.cjs` (`LOOKS`, `WHEN`), `laps.sh` with `order.cjs`, `ns.sh` with `near.cjs`, `swap.sh`, `hooks.cjs` with `mk.sh`, `hr.sh`. OPEN: from 7,200 to 7,440 half is missing, the network brakes 0.05 s sooner in practice, by `push_along`; the weight comes on later in the game there; Centrifuge's nose 0.4 degrees worse; Echo's next drive is the first none of it has seen.
+- **D1006 real, handed on:** `…/p-d1006-real-A_2027-01-01.md`, its part 5 is the order to go on by; `a-d1006` 564240a. Car `k_1w`, list `Z:/consonance/a-d1006/practise`. Tools in `Z:/consonance/a-d1006/w`: `real/forces.sh` with `onsum.cjs` (held to the game), `fast/caln.sh` with `cal2.cjs` (falls, 120 cars), `calh.sh` with `calh2.cjs` (his gears), `push.sh`, `lapsn.sh`, `ns.sh`, `lightb.cjs`. OPEN: light brake 8.5 km/h fast (row `locks`); row 2,000; `fades`; Echo's mean of four.
+- **L421 fast and real:** `…/p-l421-fast-A_2027-01-01.md`, `…/p-l421-real-A_2027-01-01.md`; the older carry: `git show bafc42c96:exo_memory/pinned/A.md`.
 - **One branch per node:** the gate counts all since the graph's base and takes no other base.
 - **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes on the line, the bridges, the notch's ends. `a-l406-nextbake` 565c4911 not without a bake.
 

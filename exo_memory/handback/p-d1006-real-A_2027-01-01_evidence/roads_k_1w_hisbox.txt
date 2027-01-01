@@ -1,0 +1,14 @@
+figures|C:/consonance-scratch/e-l421-out/wheels/figures_air_hisbox.txt
+thunderhead_raceway__no_dogbowls|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_0.82.txt|C:/consonance-scratch/e-l418-out/drive2/car/cars/e_d418_throw08/data|0.82
+centrifuge|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/e-l420-out/c80/cars/e_d420_centrifuge_08/data|1
+eagleton__eagleton|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/eagleton__eagleton/data|1
+eagleton__eagleton_short|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/eagleton__eagleton_short/data|1
+serpents_spiral|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/serpents_spiral/data|1
+t180b_laniakea|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/t180b_laniakea/data|1
+ohyeah2389_t180testtrack|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/ohyeah2389_t180testtrack/data|1
+coast|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/coast/data|1
+ohyeah2389_nordic|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/ohyeah2389_nordic/data|1
+t180b_test_track_100|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l420-out/roads/roads_for_desktop/t180b_test_track_100/data|1
+G|Z:/consonance/a-d1005/older/roads/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/a-l421-out/g_car/data|1
+# the kept road: in no lesson. practise and exam want --kept sakura_speedway
+sakura_speedway|Z:/consonance/a-d1003/road|Z:/consonance/a-d1006/practise/k_1w_1.txt|C:/consonance-scratch/e-l420-out/s80/cars/e_d420_sakura_08/data|1

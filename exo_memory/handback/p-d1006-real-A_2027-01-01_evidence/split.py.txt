@@ -1,0 +1,11 @@
+import numpy as np,sys
+S=open('Z:/consonance/a-d1006/wheelby2.py').read().split("print('outward rad/s2")[0]; sys.argv=['x','T7x']; exec(S)
+w=ok&(L>12); g4,p4=g['N'],p['N']; roll=lambda a:(a[:,0]+a[:,2]-a[:,1]-a[:,3]); pit=lambda a:(a[:,0]+a[:,1]-a[:,2]-a[:,3]); cro=lambda a:(a[:,0]+a[:,3]-a[:,1]-a[:,2]); lf,on=P['left']*872,P['on']*872; W=L*872
+dr=np.concatenate([np.full(len(b[0]['t']),i) for i,b in enumerate(B)]); tr,te=w&(dr<2),w&(dr>=2); full=(g4.min(1)>100)&(p4.min(1)>100)
+def reg(nm,y,X,ks,c=True):
+    a=tr&full if c else tr; b=te&full if c else te; M=np.stack(X,1); co=np.linalg.lstsq(M[a],y[a],rcond=None)[0]; print(f'{nm:34}',' '.join(f'{k} {x:.4g}' for k,x in zip(ks,co)),f'| left over on the other five {(y-M@co)[b].std():.0f} of {y[b].std():.0f} N')
+reg('left-right: practice as is',roll(g4),[roll(p4)],['x']); reg('by the side push',roll(g4),[lf],['per N']); reg('practice\'s own by it',roll(p4),[lf],['per N']); reg('side push and load x push',roll(g4),[lf,lf*W/1e5],['per N','more at 100 kN']); reg('side push, along x nose',roll(g4),[lf,W*P['nose']],['per N','W nose'])
+sn_=np.abs(lf*np.sin(P['nose'])); d=pit(g4)-pit(p4)
+reg('front less rear, missing: |side sin nose|',d,[sn_],['k']); reg('  |side|',d,[np.abs(lf)],['k']); reg('  W nose^2',d,[W*P['nose']**2],['k']); reg('  W |nose|',d,[W*np.abs(P['nose'])],['k']); reg('  on',d,[on],['k']); reg('  |side sin nose|, on, W',d,[sn_,on,W],['k','on','W'])
+c=cro(g4)-cro(p4); reg('cross, missing',c,[lf*on/W,lf,P['nose']*W],['lf on/W','lf','W nose'])
+for a,b in [(0,.1),(.1,.25),(.25,.45),(.45,.7),(.7,1.1)]: z=w&full&(nose>=a)&(nose<b); print(f'nose {np.degrees(a):.0f}-{np.degrees(b):.0f} n {z.sum()}: front less rear missing {np.median(d[z]):+.0f} N of load {np.median(W[z]):.0f}; left-right slope game {(roll(g4)[z]@lf[z])/(lf[z]@lf[z]):.3f} practice {(roll(p4)[z]@lf[z])/(lf[z]@lf[z]):.3f}')

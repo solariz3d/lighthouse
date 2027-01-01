@@ -1,0 +1,2 @@
+(the row `wheels` is left out here: it holds figures of the car author's own files. It stands in Z:/consonance/a-d1006/practise/k_1w_1.txt and k_1w_0.82.txt)
+wheels_give=along

@@ -1,0 +1,11 @@
+import numpy as np
+N,q,qy,b,fy,mz,sr,sa,v,wh,dr=np.load('R7.npy').astype(float).T; x=N/1e4; rng=np.random.default_rng(2); tr=np.where(dr<2)[0]; te=np.where(dr>=2)[0]; tr=rng.choice(tr,60000,False)
+def law(P,i): c,e,s,p,f,g=P; return c*x[i]**e*np.exp(-(np.minimum(q[i],6)/s)**p)+f*x[i]**g
+def res(P,i): return np.clip((law(P,i)*-fy[i]-mz[i])/(N[i]*.05),-3,3)
+P=np.array([.0765,1.38,.97,2.9,.0065,2.75]); lam=1e-3; r=res(P,tr)
+for _ in range(60):
+    J=np.stack([(res(P+np.eye(6)[k]*P[k]*1e-3,tr)-r)/(P[k]*1e-3) for k in range(6)],1); H=J.T@J; d=-np.linalg.solve(H+lam*np.diag(np.diag(H)),J.T@r); Q=P+d; r2=res(Q,tr)
+    if r2@r2<r@r and (Q>0).all(): P,r,lam=Q,r2,lam/3
+    else: lam*=4
+print('reach: at 10 kN, by load to, falls at, as, floor at 10 kN, by load to',P.round(4)); o=.0774*x**1.5*np.exp(-q**2.3)
+for n,l in (('before',o[te]),('now',law(P,te))): e=l*-fy[te]-mz[te]; print(n,'on the five drives not fitted on: N m rms',e.std().round(1),'middle',np.median(np.abs(e)).round(1),'of',mz[te].std().round(1))
