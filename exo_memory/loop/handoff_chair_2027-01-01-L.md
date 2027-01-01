@@ -23,7 +23,13 @@ Branch `a-l421-wheels`, e374e4f. `k_1t` stays the car to practise in.
 - Known now, not fitted: how far each wheel is turned (from the car's own open script, to 0.5 degrees); that brake and engine pull at the pressed-flat radius; the load on each wheel. Read off the drives: a wheel pushes half its length behind its middle.
 - **Corrects the tyre page:** there is no sign of a drag that grows with slip; that was the flat tyre.
 
-## FILL: the practised drivers and the landing
+## The last practice (`p-l421-quick-C`): it gets better, in practice, by coming home and not by pace
+In `k_1t` with his gears, Thunderhead, whole laps as of 192: `n_big1-2` 64, one short practice later `lb_d0_32-end` 141, one more `q1_as1_42-end` 184, all about 115.5 s. Two steps, both up.
+- **How:** it comes to the swing slower (255 km/h at 7,300, before 274; he 337) and brakes before it. Nobody brakes whole as he does.
+- **The pace is there and costs cars:** flat while the nose comes back is 0.5 to 2 s quicker and loses 25 to 32 more of 192, in all six runs.
+- **Against it:** on Centrifuge it got worse, 14 of 96 to 1. Chosen by Thunderhead alone; choose by both from now on. And the practice car may still be too kind in the swing, the very place it learnt.
+
+The landing: `handback/`, Harmonia's page of L421; the driver's code is on `one-brain`.
 
 ## Files git does not hold
 The driver repository's private page `l-to-d-private-2027-01-01`. Unpacked again on L and the same; **not tried on D.** All unpack in `C:/consonance-scratch`.
@@ -36,16 +42,16 @@ The driver repository's private page `l-to-d-private-2027-01-01`. Unpacked again
 | `l421-chain.tar.zst` | Bravo's chain, rebuilt with Alpha's car | 17,589,532 | 84a6caae182d0606 |
 | `l421-drives.tar.zst` | nineteen drives, read | 4,411,154 | 578fe1f81c7b7697 |
 | `l421-wheels.tar.zst` | the four wheels and the tyre work, tools and readings; `bash WHEELS-check.sh` has to end with ALL RIGHT | 232,688,129 | e3e37996406dc4e6 |
-| `l421-quick18.tar.zst` | the best of the last 18 practices | FILL | FILL |
+| `l421-quick18.tar.zst` | nine of the last 18 practices, the order below among them | 21,310,768 | 91fb42a57066efcd |
 
 Every run of `roll_real4.exe` needs `MASS=872` before it: without it the tool takes the car for 850 kg and says nothing. Not tried: building the wheel tools again from the pack.
 
 ## First on D, in this order
 1. **Check that it arrived.** The private parcel `l-to-d-private-2027-01-01` on the driver repository, its `HOW.md` first; then `node C:/consonance-scratch/c-l421-out/learn/judge_one.js`, which has to end with THE SAME (36 + 35 of 192, 113.952 and 117.396 s).
-2. **`home`: the newly practised drivers in the game.** `loop/packet_l421_home_2027-01-01.md` stands as written, except for the seats, paths and bases, which are L's. Charlie's order is on `p-l421-quick-C`. Two timed laps each, hotlap spawn, his gearbox (`his_lap_1230_gears.ini`, never `his_lap_1230.ini`), the clock panel on. He is told in a line, not asked: his standing word, 02:00.
+2. **`home`: the newly practised drivers in the game.** `loop/packet_l421_home_2027-01-01.md` stands as written, except for the seats, paths and bases, which are L's. **Charlie's order: `q1_as1_42-end` three drives, `q1_as1_43-end` two, `n_big1-2` two;** if there is time `q1_ho1_42-end`, 1.8 s quicker and half as sure. Charlie expects two of three round at about 113 s. Two timed laps each, hotlap spawn, his gearbox (`his_lap_1230_gears.ini`, never `his_lap_1230.ini`), the clock panel on. He is told in a line, not asked: his standing word, 02:00.
    **Wrong if** the practised version does no better in the game than `n_big1-2`, in laps and in seconds: then practice still does not carry over, and that line goes first.
 3. **Finish the four wheels,** in Alpha's order (its page, part 3): the front wheels stand too seldom on the brake when light; the nose comes home too far on the gas; the bounce fitted again with this car; and if that is not done in a day's work, the push along from the wheels and nose and side from the tables. Judge by `push_along` at rows 7,435 to 7,450, then the 17 drives from 7,200, then all other places. Add the body's lean to what the car is told. In the next opening of the game, write down `fx`, `fy` and `mz` of each wheel.
-4. **Practise in the car that stands then.** Practise with the wide draw, judge with the narrow one. Never compare counts from two practice cars.
+4. **Practise again only when that push is right, for pace:** `--home 1` from `q1_as1_42-end`, which has laps to spare. Practise with the wide draw, judge with the narrow one. Never compare counts from two practice cars.
 5. **The flick.** Ours throws the nose out nearly as fast as he does but brings it back at 29 degrees a second where he has 48, and is 54 km/h slower at the least speed. With the foot flat on the way back it is 1.2 to 1.5 s quicker in 44 and lost 92 times of 96: it has to be learnt, not ordered.
 
 ## His words that steer it
