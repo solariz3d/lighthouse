@@ -1,0 +1,10 @@
+220-270 km/h, foot 1 under .4    n   398  on the wheels 59 kN  inward g for each 100 kN 14.5  nose 30  revs 6838
+220-270 km/h, foot 2 .4-.7       n   880  on the wheels 59 kN  inward g for each 100 kN 15.5  nose 33  revs 7095
+220-270 km/h, foot 3 .7-.95      n  1474  on the wheels 56 kN  inward g for each 100 kN 16.1  nose 32  revs 7744
+220-270 km/h, foot 4 flat        n  2607  on the wheels 55 kN  inward g for each 100 kN 16.6  nose 29  revs 7753
+220-270 km/h, foot 5 override    n   248  on the wheels 83 kN  inward g for each 100 kN 16.1  nose 29  revs 8176
+270-320 km/h, foot 1 under .4    n   639  on the wheels 69 kN  inward g for each 100 kN 13.5  nose 29  revs 7198
+270-320 km/h, foot 2 .4-.7       n  1002  on the wheels 67 kN  inward g for each 100 kN 13.7  nose 29  revs 7945
+270-320 km/h, foot 3 .7-.95      n   970  on the wheels 70 kN  inward g for each 100 kN 13.2  nose 30  revs 7918
+270-320 km/h, foot 4 flat        n  2120  on the wheels 55 kN  inward g for each 100 kN 15.8  nose 30  revs 8078
+270-320 km/h, foot 5 override    n   622  on the wheels 60 kN  inward g for each 100 kN 17.8  nose 32  revs 8892

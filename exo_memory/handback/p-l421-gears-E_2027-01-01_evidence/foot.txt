@@ -1,0 +1,12 @@
+he: part gas 5.3 of 73.4 s | near straights 57% | nose under 8 20%, 8-20 21%, 20-33 39%, over 21% | there he flat 0%, he brakes 19%, he part 81% | gas 0-.3 88%, .3-.7 10%, over 2%
+   most, where he is flat: 
+big2: part gas 22.7 of 85.5 s | near straights 16% | nose under 8 24%, 8-20 31%, 20-33 27%, over 19% | there he flat 66%, he brakes 20%, he part 13% | gas 0-.3 19%, .3-.7 36%, over 45%
+   most, where he is flat: 3600: 1.2 s  3400: 1.2 s  4800: 0.9 s  6600: 0.9 s  5800: 0.8 s  4400: 0.8 s  1400: 0.8 s  1200: 0.7 s  6400: 0.7 s
+big2g: part gas 23.3 of 85.4 s | near straights 16% | nose under 8 22%, 8-20 31%, 20-33 28%, over 19% | there he flat 66%, he brakes 21%, he part 13% | gas 0-.3 20%, .3-.7 36%, over 44%
+   most, where he is flat: 3600: 1.2 s  3400: 1.2 s  4800: 1.1 s  6600: 0.9 s  4400: 0.9 s  5800: 0.9 s  1400: 0.8 s  1200: 0.7 s  6400: 0.7 s
+own3: part gas 26.9 of 84.8 s | near straights 13% | nose under 8 19%, 8-20 34%, 20-33 30%, over 16% | there he flat 70%, he brakes 17%, he part 13% | gas 0-.3 13%, .3-.7 38%, over 49%
+   most, where he is flat: 3600: 1.5 s  1000: 1.4 s  4800: 1.3 s  3400: 1.1 s  7000: 1.0 s  6600: 1.0 s  5800: 0.9 s  4400: 0.8 s  1200: 0.8 s
+him4: part gas 23.0 of 85.4 s | near straights 16% | nose under 8 22%, 8-20 29%, 20-33 32%, over 17% | there he flat 64%, he brakes 23%, he part 13% | gas 0-.3 16%, .3-.7 40%, over 44%
+   most, where he is flat: 3400: 1.1 s  4800: 1.0 s  3600: 0.8 s  4400: 0.8 s  5800: 0.8 s  1200: 0.8 s  1400: 0.8 s  6600: 0.7 s  4600: 0.7 s
+kmore1: part gas 43.7 of 92.2 s | near straights 17% | nose under 8 31%, 8-20 52%, 20-33 16%, over 0% | there he flat 67%, he brakes 20%, he part 13% | gas 0-.3 35%, .3-.7 43%, over 22%
+   most, where he is flat: 3600: 2.7 s  2200: 2.0 s  3400: 1.9 s  2000: 1.7 s  7000: 1.7 s  4400: 1.6 s  3000: 1.4 s  2400: 1.3 s  5000: 1.3 s

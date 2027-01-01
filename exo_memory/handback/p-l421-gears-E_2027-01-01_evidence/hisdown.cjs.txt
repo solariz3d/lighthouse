@@ -1,0 +1,17 @@
+// hisdown.cjs <tsv>[@t0-t1] ... : when does a driver change down? For every stretch in a gear over 1st: what the LOWER gear would turn (share of the limiter, by the revs shown and by the road), and how soon he changes once he is there. Brake on / foot on / neither kept apart.
+const fs=require('fs'),LIM=9200,G=[0,2.857,2,1.667,1.333,1.053,.87],md=(a,q=.5)=>a.length?[...a].sort((x,y)=>x-y)[Math.floor(a.length*q)]:NaN
+const ex={},rows=[];let ups=0,downs=0,K={};const all=[]
+for(const x of process.argv.slice(2)){const[f,w]=x.split('@'),[a,b]=(w||'0-1e9').split('-').map(Number),L=fs.readFileSync(f,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k),o=c('p_gas')>=0
+ const S=L.map(r=>({t:+r[c('t')],r:+r[c('row')],v:+r[c(o?'v':'kmh')]*(o?3.6:1),g:+r[c('gear')],n:+r[c('rpm')],gas:+r[c(o?'p_gas':'gas')],br:+r[c(o?'p_brake':'brake')],no:Math.abs(+r[c(o?'nose':'slide')]*(o?57.3:1))||0,pg:o?NaN:+r[c('press_g')]})).filter(s=>s.t>=a&&s.t<=b&&s.v>60&&s.g>0);all.push(S)
+ for(const s of S)if(s.gas>.9&&s.n>4000&&s.n<8900&&s.no<10)(K[s.g]=K[s.g]||[]).push(s.v/s.n)}
+const per={};for(const g in K)if(K[g].length>20)per[g]=md(K[g]);console.log('km/h per 1000 rpm',Object.entries(per).map(([g,k])=>g+': '+(k*1e3).toFixed(1)).join(' '))
+const R=(a,b)=>per[a]&&per[b]?per[b]/per[a]:G[a]/G[b]
+const kind=s=>s.br>.05?'brake':s.gas>.05?'gas':'none',hz={brake:{},gas:{},none:{}}
+for(const S of all){let since=9,can=null;for(let j=1;j<S.length;j++){const p=S[j-1],q=S[j],dt=q.t-p.t;if(dt>.5){since=9;can=null;continue}
+ const kn=kind(p),low=p.g>1?p.n*R(p.g-1,p.g)/LIM:9,road=p.g>1&&per[p.g]?p.v*Math.cos(p.no/57.3)/per[p.g]*R(p.g-1,p.g)/LIM:NaN
+ const bin=Math.min(1.2,Math.max(.5,Math.round(low*25)/25)).toFixed(2);if(p.g>1&&since>.25){const z=hz[kn][bin]=hz[kn][bin]||[0,0];z[0]+=dt;if(q.g<p.g)z[1]++}
+ if(low<.94&&can===null)can=p.t;if(low>=.94)can=null
+ if(q.g!==p.g){if(q.g<p.g){downs++;rows.push({kn,low,road,late:can===null?-1:p.t-can,since,step:p.g-q.g,g:p.g,n:p.n,pg:p.pg,no:p.no})}else ups++;since=0;can=null}else since+=dt}}
+console.log(`changes up ${ups}, down ${downs}`)
+for(const k of['brake','gas','none']){const R=rows.filter(r=>r.kn===k);if(!R.length)continue;const q=(f)=>[.1,.25,.5,.75,.9].map(p=>md(R.map(f).filter(v=>!isNaN(v)),p).toFixed(2)).join(' ');console.log(`${k}: ${R.length} down; lower gear would turn, share of limiter, by revs ${q(r=>r.low)}; by road ${q(r=>r.road)}; s after it fits under .94: ${q(r=>r.late)}; s since the change before ${q(r=>r.since)}; more than one gear ${R.filter(r=>r.step>1).length}`)}
+console.log('chance a second of changing down by what the lower gear would turn (s there, changes, per s):');for(const k in hz)console.log(k+'\n  '+Object.entries(hz[k]).sort((a,b)=>b[0]-a[0]).filter(([,z])=>z[0]>.3).map(([b,z])=>`${b}: ${z[0].toFixed(1)}s ${z[1]} ${(z[1]/z[0]).toFixed(1)}`).join(' | '))

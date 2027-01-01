@@ -1,0 +1,16 @@
+big2 end reason=in_the_air; freezes 0; his folders the same; 172 s
+":[473],"laps_s":[]}
+big2g end reason=in_the_air; freezes 0; his folders the same; 147 s
+":[47.7],"laps_s":[]}
+big2r end_at; freezes 0; his folders the same; 191 s
+28],"kmh":[476.3,476.2],"laps_s":[113.183]}
+big2s end reason=in_the_air; freezes 0; his folders the same; 176 s
+":[474.9],"laps_s":[]}
+redline2 end reason=in_the_air; freezes 0; his folders the same; 161 s
+":[461.4],"laps_s":[]}
+held2 end reason=in_the_air; freezes 0; his folders the same; 168 s
+":[466.2],"laps_s":[]}
+good2 end reason=in_the_air; freezes 0; his folders the same; 163 s
+":[471.4],"laps_s":[]}
+again end_at; freezes 0; his folders the same; 181 s
+55],"kmh":[474.8,477.5],"laps_s":[114.388]}

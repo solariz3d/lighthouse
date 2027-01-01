@@ -1,0 +1,30 @@
+he_all: 129 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.02 0.08 0.15 0.21 0.25; over 9170 0.00 0.08 0.15; gains meanwhile 7.8 m/s2
+   1>2 x23: held 0.06 s, at 215 km/h (211-220)
+   2>3 x36: held 0.15 s, at 307 km/h (302-308)
+   3>4 x52: held 0.17 s, at 368 km/h (365-372)
+   4>5 x18: held 0.21 s, at 455 km/h (450-458)
+big2r: 30 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.00 0.01 0.02 0.05 0.11; over 9170 0.00 0.00 0.00; gains meanwhile 8.5 m/s2
+   1>2 x7: held 0.00 s, at 202 km/h (192-210)
+   2>3 x12: held 0.02 s, at 296 km/h (293-297)
+   3>4 x9: held 0.02 s, at 359 km/h (356-360)
+   4>5 x2: held 0.07 s, at 454 km/h (454-454)
+again: 30 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.00 0.01 0.02 0.04 0.07; over 9170 0.00 0.00 0.00; gains meanwhile 8.3 m/s2
+   1>2 x7: held 0.00 s, at 202 km/h (197-202)
+   2>3 x12: held 0.01 s, at 296 km/h (295-297)
+   3>4 x9: held 0.02 s, at 359 km/h (356-359)
+   4>5 x2: held 0.08 s, at 454 km/h (454-454)
+sharp: 30 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.01 0.02 0.05 0.10 0.25; over 9170 0.00 0.01 0.01; gains meanwhile 10.6 m/s2
+   1>2 x8: held 0.02 s, at 203 km/h (196-214)
+   2>3 x12: held 0.05 s, at 297 km/h (291-298)
+   3>4 x9: held 0.08 s, at 361 km/h (354-361)
+   4>5 x1: held 0.14 s, at 456 km/h (456-456)
+hold02: 19 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.22 0.23 0.26 0.34 0.37; over 9170 0.20 0.20 0.26; gains meanwhile 5.7 m/s2
+   1>2 x7: held 0.30 s, at 205 km/h (203-213)
+   2>3 x6: held 0.24 s, at 302 km/h (300-307)
+   3>4 x5: held 0.29 s, at 363 km/h (359-365)
+   4>5 x1: held 0.36 s, at 458 km/h (458-458)
+hold008: 21 changes up at the top; s since it came over 9100: 10/25/50/75/90 % 0.10 0.12 0.14 0.19 0.24; over 9170 0.08 0.08 0.11; gains meanwhile 7.7 m/s2
+   1>2 x7: held 0.10 s, at 205 km/h (203-208)
+   2>3 x7: held 0.13 s, at 299 km/h (298-303)
+   3>4 x6: held 0.17 s, at 362 km/h (360-364)
+   4>5 x1: held 0.24 s, at 457 km/h (457-457)

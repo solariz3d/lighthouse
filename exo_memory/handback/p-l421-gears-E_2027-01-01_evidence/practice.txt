@@ -1,0 +1,15 @@
+practice, the cold-tyre car k_1o, same cars and seeds within a block. now: the rule as it was; late: changing down at 0.82 as the game's car did; his: the new rule as it stood then
+block 1 and 2: his = the rule on e-l421. block 3: sooner down, up at 9,190. block 4: the same, held 0.2 s. block 5: e-l421 and held 0.08 s
+n_big1-2 thunderhead now                        1500-5190 45.28 s, to 7300 75.06 s, under 7000 revs 19.1% | whole 253/384  middle 115.86  best 112.93  override 12.8%  lost 2200:28 1600:25 5600:19 2500:12 7600:12 8200:8 8300:5
+n_big1-2 thunderhead his                        1500-5190 45.29 s, to 7300 75.08 s, under 7000 revs 16.4% | whole 258/384  middle 115.99  best 112.08  override 12.7%  lost 2200:26 7600:24 1600:23 5600:12 2500:11 4800:9 7500:4
+n_big1-2 thunderhead late                       1500-5190 45.49 s, to 7300 75.18 s, under 7000 revs 28.0% | whole 267/384  middle 116.18  best 113.57  override 12.7%  lost 2200:24 1600:21 5600:16 2500:12 7600:11 8300:7 8200:6
+47 s
+n_big1-2 thunderhead now                        1500-5190 45.30 s, to 7300 74.94 s, under 7000 revs 19.1% | whole 368/576  middle 115.86  best 113.00  override 12.9%  lost 1600:34 5600:29 2200:27 2500:24 7600:21 8300:10 8100:9
+n_big1-2 thunderhead his                        1500-5190 45.28 s, to 7300 74.96 s, under 7000 revs 16.1% | whole 359/576  middle 115.94  best 112.93  override 13.0%  lost 5600:34 7600:32 2200:31 1600:29 2500:24 8100:10 4800:8
+53 s
+n_big1-2 thunderhead his                        1500-5190 45.23 s, to 7300 75.02 s, under 7000 revs 14.3% | whole 505/768  middle 115.99  best 112.61  override 12.7%  lost 2200:49 1600:45 7600:36 5600:31 2500:24 8100:12 8200:12
+26 s
+n_big1-2 thunderhead his                        1500-5190 45.19 s, to 7300 75.02 s, under 7000 revs 13.2% | whole 511/768  middle 116.02  best 112.50  override 12.7%  lost 1600:47 2200:45 7600:44 5600:38 2500:14 8300:11 4800:9
+19 s
+n_big1-2 thunderhead his                        1500-5190 45.26 s, to 7300 75.06 s, under 7000 revs 15.6% | whole 506/768  middle 115.97  best 112.69  override 12.7%  lost 2200:50 1600:45 5600:34 7600:34 2500:22 8300:17 8100:13
+30 s
