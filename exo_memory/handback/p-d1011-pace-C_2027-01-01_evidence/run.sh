@@ -1,0 +1,4 @@
+#!/bin/bash
+# run.sh <name> <threads> <seed> <exe folder> <from> <teacher> [--option value ..]: one short practice in k_1w with the gear rule. The same line again goes on from where it stopped
+cd Z:/consonance/c-d1011; N=$1 T=$2 S=$3 X=$4 F=$5 H=$6; shift 6; export MASS=872
+$X/practise.exe Z:/consonance/c-d1011/roads/w.txt C:/consonance-scratch/c-l420/driver/brain/page/page.txt versions $N --from $F --teacher $H --ways everywhere --stick_chance 0.02 --kept sakura_speedway --springs 1 --grip own --places 16 --cars 20 --batch 16 --threads $T --millions ${M:-5} --judge 0.05 --chance 1 --lost 558 --pull ${PULL:-3} --floor ${PULL:-3} --pull_button 10 --fade 0.001 --flat 1 --to_flat 0 --calm 2 --slides 0.5 --swing 1 --spread 1 --again 0.5 --slower 0.5 --stand 0.03 --brake 600 --begins begins_long.txt --begins_share 0.6 --feed OWN --blind 8 --aside acs.exe --seed $S --stop Z:/consonance/c-d1011/STOP "$@" >> out/run_$N.log 2>&1; X=$?; echo "$N exit $X $(date +%T)"; exit $X

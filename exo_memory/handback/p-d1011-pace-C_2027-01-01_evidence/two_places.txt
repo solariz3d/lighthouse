@@ -1,0 +1,29 @@
+t_parent.tsv           4400 through  192 | in 475.0/479.9/484.3 | 100 m on 358.9/366.1/374.8 | nose 40.8/43.4/46.2 | room 0.7/1.5/2.4 
+t_parent.tsv           4400 FELL       0 | in NaN/NaN/NaN | 100 m on NaN/NaN/NaN | nose NaN/NaN/NaN | room NaN/NaN/NaN | at NaN/NaN/NaN ended  room L/R NaN/NaN
+t_parent.tsv           7400 through  191 | in 209.0/227.7/247.8 | 100 m on 184.1/193.7/201.7 | nose 28.2/32.7/36.2 | room 1.9/2.5/3.0 
+t_parent.tsv           7400 FELL       0 | in NaN/NaN/NaN | 100 m on NaN/NaN/NaN | nose NaN/NaN/NaN | room NaN/NaN/NaN | at NaN/NaN/NaN ended  room L/R NaN/NaN
+t_joinw102-end.tsv     4400 through  130 | in 483.5/486.4/489.5 | 100 m on 381.4/386.6/392.4 | nose 40.3/41.9/43.9 | room -0.6/0.2/1.0 
+t_joinw102-end.tsv     4400 FELL      58 | in 487.8/491.0/493.5 | 100 m on 393.2/395.4/400.0 | nose 38.0/39.5/40.7 | room -1.0/-1.0/-1.0 | at 4538.4/4547.6/4556.4 ended 1 room L/R 22.2/-1.0
+t_joinw102-end.tsv     7400 through   66 | in 205.0/217.3/249.4 | 100 m on 195.3/202.8/208.0 | nose 30.8/35.4/41.3 | room 1.5/2.3/2.9 
+t_joinw102-end.tsv     7400 FELL      64 | in 198.2/203.9/212.0 | 100 m on 201.5/205.3/226.4 | nose 44.3/45.1/45.8 | room -1.1/-1.0/-1.0 | at 7601.8/7611.4/7619.4 ended 1 room L/R -1.0/16.9
+== 4400-4750
+e_d906_as42a               through in 440, 100 m on 332 km/h, nose 45, room 3.4
+e_d906_as42b               through in 439, 100 m on 331 km/h, nose 45, room 3.2
+e_d906_as43a               through in 441, 100 m on 324 km/h, nose 46, room 3.8
+e_d906_as43a               through in 443, 100 m on 327 km/h, nose 46, room 3.8
+e_d906_gr43a               through in 440, 100 m on 327 km/h, nose 45, room 3.8
+e_d906_gr43b               through in 440, 100 m on 324 km/h, nose 45, room 3.9
+e_d906_gr43b               through in 441, 100 m on 327 km/h, nose 46, room 3.9
+e_d906_lg43a               through in 443, 100 m on 321 km/h, nose 45, room 4.2
+e_d906_lg43a               through in 444, 100 m on 322 km/h, nose 46, room 4.3
+e_d906_lg43b               through in 444, 100 m on 319 km/h, nose 45, room 4.5
+e_d906_lg43b               through in 443, 100 m on 321 km/h, nose 45, room 4.5
+== 7400-7750
+e_d906_as42a               through in 198, 100 m on 195 km/h, nose 40, room 1.4
+e_d906_as42b               through in 203, 100 m on 193 km/h, nose 44, room 2.2
+e_d906_as43a               through in 214, 100 m on 194 km/h, nose 32, room 2.1
+e_d906_gr43b               through in 209, 100 m on 198 km/h, nose 36, room 1.9
+e_d906_lg43a               through in 209, 100 m on 198 km/h, nose 36, room 2.0
+e_d906_lg43a               through in 209, 100 m on 198 km/h, nose 36, room 2.0
+e_d906_lg43b               through in 209, 100 m on 199 km/h, nose 36, room 1.8
+e_d906_lg43b               through in 209, 100 m on 194 km/h, nose 35, room 1.9

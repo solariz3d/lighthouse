@@ -1,0 +1,50 @@
+--- B212-3
+f_B212-3               thunde  93/96 med 112.4 best 111.4  fell 4500:3
+f_B212-3               thunde  95/96 med 115.9 best 115.3  fell 4500:1
+fn_B212-3              thunde  47/48 med 115.3 best 114.6  fell 4500:1
+fn_B212-3              thunde  48/48 med 114.4 best 113.7  fell 
+fn_B212-3              thunde  47/48 med 113.4 best 112.9  fell 7500:1
+fn_B212-3              thunde  48/48 med 114.2 best 113.5  fell 
+fc_B212-3.tsv            mean 16159 m | by start 9766 16735 17967 21642 21598 16338 15334 9892
+fx_B212-3              thunde  30/96 med 112.7 best 112.4  fell 2000:66
+fx_B212-3              thunde  36/96 med 116.3 best 115.6  fell 2000:59 4500:1
+--- A201-2
+f_A201-2               thunde  88/96 med 112.6 best 111.7  fell 2000:1 4500:5 7500:2
+f_A201-2               thunde  89/96 med 116.3 best 115.5  fell 2000:1 4500:4 7500:2
+fn_A201-2              thunde  45/48 med 115.5 best 114.8  fell 4500:3
+fn_A201-2              thunde  47/48 med 114.6 best 113.9  fell 7500:1
+fn_A201-2              thunde  45/48 med 113.6 best 112.6  fell 4500:2 7500:1
+fn_A201-2              thunde  41/48 med 114.4 best 113.7  fell 2000:1 4500:3 7500:3
+fc_A201-2.tsv            mean 8586 m | by start 7488 3860 2193 5790 14958 11919 14021 8459
+fx_A201-2              thunde  42/96 med 112.7 best 112.0  fell 2000:51 4500:2 7500:1
+fx_A201-2              thunde  51/96 med 116.4 best 115.7  fell 2000:43 4500:1 7500:1
+--- B211-end
+f_B211-end             thunde  86/96 med 112.9 best 112.1  fell 4500:9 7500:1
+f_B211-end             thunde  93/96 med 116.5 best 115.7  fell 4500:3
+fn_B211-end            thunde  44/48 med 115.8 best 115.1  fell 4500:2 7500:2
+fn_B211-end            thunde  48/48 med 114.8 best 113.9  fell 
+fn_B211-end            thunde  45/48 med 113.8 best 113.2  fell 4500:2 7500:1
+fn_B211-end            thunde  45/48 med 114.3 best 113.6  fell 4500:3
+fc_B211-end.tsv          mean 15246 m | by start 7787 9588 24313 23782 19355 14630 12615 9898
+fx_B211-end            thunde  18/96 med 113.1 best 112.5  fell 2000:78
+fx_B211-end            thunde  19/96 med 116.6 best 115.9  fell 2000:76 7500:1
+--- parent
+f_parent               thunde  96/96 med 113.8 best 112.9  fell 
+f_parent               thunde  95/96 med 117.4 best 116.6  fell 4500:1
+fn_parent              thunde  47/48 med 116.6 best 115.9  fell 7500:1
+fn_parent              thunde  48/48 med 115.8 best 115.1  fell 
+fn_parent              thunde  48/48 med 114.7 best 113.7  fell 
+fn_parent              thunde  48/48 med 115.5 best 114.5  fell 
+fc_parent.tsv            mean 10604 m | by start 10269 5589 6197 5750 20825 14276 9688 12239
+fx_parent              thunde  33/96 med 113.7 best 112.8  fell 2000:63
+fx_parent              thunde  39/96 med 117.2 best 116.6  fell 2000:56 7500:1
+--- joinw102-end
+f_joinw102-end         thunde  26/96 med 111.6 best 111.2  fell 2000:2 4500:28 7500:40
+f_joinw102-end         thunde  39/96 med 115.3 best 114.9  fell 2000:1 4500:26 7500:30
+fn_joinw102-end        thunde  17/48 med 114.6 best 114.0  fell 4500:15 7500:16
+fn_joinw102-end        thunde  24/48 med 113.6 best 113.1  fell 2000:1 7500:23
+fn_joinw102-end        thunde  17/48 med 112.5 best 111.8  fell 2000:1 4500:9 7500:21
+fn_joinw102-end        thunde  20/48 med 113.4 best 112.6  fell 2000:1 4500:13 7500:14
+fc_joinw102-end.tsv      mean 9473 m | by start 6531 2949 1749 7042 19468 14895 13885 9268
+fx_joinw102-end        thunde  22/96 med 111.9 best 111.1  fell 2000:52 4500:8 7500:14
+fx_joinw102-end        thunde  21/96 med 115.6 best 114.7  fell 2000:47 4500:9 7500:19
