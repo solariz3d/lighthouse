@@ -4,6 +4,7 @@ HIS, 02:34: "https://x.com/Aly12138/status/2138296553404309850 i know ur busy bu
 **What we have** (opened): `benches/world/map-stills/same.js` compares two checkouts of the hub pixel for pixel, same camera and clock, and names the worst spot; `pictures/side-by-side` lays pictures together; `world/clean-joints` finds parts that run through each other, from the shapes themselves, which beats a heat map for that.
 **What we do not have:** outline against a photograph; hub against Assetto by number.
 **Tried** (`ruler.py` in scratch, numpy and Pillow): d521's before and after at 2560 x 1440: 9.0 % of the picture changed, boxed, 0.8 s; d611's banding pair: 0.1 %, two spots, 0.4 s.
+**What the trial showed:** in the d521 pair the view itself had shifted a little, so the whole grid and both road edges lit up beside the one real change (the amber warning gone). Without the same camera to the pixel the map is mostly noise.
 **Where it would serve, best first:**
 1. Hub beside Assetto, same place, camera and hour: colour and brightness by area. "Our ground close by is paler than the hub's" (`handback/p-d976-world-A_2026-12-27.md`:12) and "Our rock is paler than the hub's at noon, as before" (`p-d979-walls-light-O_2026-12-27.md`:8) were both told by eye.
 2. A model beside its photograph: outline only. The camera must first be matched to the photograph; that is the hard part and where OpenCV earns its place.
