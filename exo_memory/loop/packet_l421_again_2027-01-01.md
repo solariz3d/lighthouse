@@ -26,7 +26,7 @@ READ FIRST:
 **Wrong if** the stick follows him and whole laps still do not come back: then the practice car or the page is next, and not another teacher. Say so and name nothing for the game that does not come home in practice.
 
 ## How to work
-In `C:/consonance-scratch/c-l420`, branch `c-l421`, and `C:/consonance-scratch/c-l405-rec`, branch `c-l421-rec`. The program is built from Bravo's tree `C:/consonance-scratch/b-l420`, branch `b-l421`; you write no code in `driver/brain/net/`. Runs in `C:/consonance-scratch/c-l421-out`.
+In `C:/consonance-scratch/c-l420`, branch `c-l421`, and `C:/consonance-scratch/c-l405-rec`, branch `c-l421-rec`. The program is built from Bravo's tree `C:/consonance-scratch/b-l420`, branch `b-l421`; the learner is Bravo's and stays as it was built. Runs in `C:/consonance-scratch/c-l421-out`.
 Up to 20 of 32 threads for both together, at least 8 GB free, low priority, in one call under `C:/Consonance/lighthouse/consonance/tools/heavy-run.js`; they step aside while any `acs.exe` is open and take up again after. The length and the hour you expect go on the board when they start.
 Commit by named paths, push nothing. In the driver's repository: no lap id, no room path, no word of his; no weights. You may refuse or change any of this: say why, with what you saw.
 
