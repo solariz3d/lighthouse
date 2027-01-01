@@ -3,7 +3,7 @@
 LAP: L421 — practice in the car as it now is, with his changes down and his upshift at the redline (graph L421, added 05:50)
 INQUIRY: a driver for the real T-180, on any track, that is one thing and gets better by practising; small finds go on its list
 TIER: prove it (stored data) — seen at once: no; cheap to undo: no
-SPLIT: Charlie this; Echo drives the versions in the game; Bravo reads the game's seat against practice's; Alpha is done with the car; Harmonia lands once at the end; Oscar and Papa rest
+SPLIT: Charlie this; Echo drives the versions in the game; Bravo reads the game's seat against practice's; Alpha gives the car its push by gear and revs; Harmonia lands once at the end; Oscar and Papa rest
 
 The stored data is his: rows of his drives are in the lessons, read only.
 
@@ -21,12 +21,14 @@ READ FIRST:
 ## Why
 Your ten links were all practised with the old gears. n_big1-2 has never practised with the change down that brought it round, nor with an upshift held at the redline. The hold cost laps the first time it was put on (practice 511 of 768 for 621 of 960). That says what the hold does to a driver that never met it; it does not say what it does to one that has practised with it. He asked for it three times.
 
+**Added 05:52, Echo's find:** practice pushes the same in every gear, so the hold at the redline can only cost there. Both held drives (0.2 and 0.08 s) were lost in the swing, 10 km/h quicker into it. Alpha puts the push by gear and revs into the car now: "REVS L421:" on the board, by about 06:30. So begin with the half that needs no hold, in `k_1p`; the half with the hold (Echo's dc59436, branch e-l421-hold) is practised in Alpha's new car, and if that does not come, it is named as waiting for it and not judged.
+
 ## What must come out
 1. **n_big1-2 as it is, judged in the new car three ways:** the old gears, Echo's change down (58a1a4f), and that with the hold at the redline as he holds it (0.15 s). Laps and seconds on fresh starts.
 2. **From n_big1-2, practice with the change down, and practice with the change down and the hold:** the same lengths, the same seeds, two seeds each at least, your best settings. Each judged in the gears it learned with.
 3. **Does practice win back what the hold costs, and does it end up quicker than without?** One line, with the spread between seeds beside the gain.
 4. **The one or two versions worth a drive, as files Echo can take,** each with the gear rule it must drive with.
-5. **"LEARN L421:" on the board by about 06:40.**
+5. **"LEARN L421:" on the board the half without the hold by about 06:30, the other half an hour after Alpha's car is out.**
 
 **Wrong if** the versions that practised with the hold are still behind those without it, in laps and in seconds, by more than two like runs differ: then the redline hold is not pace for this driver yet, and he is told so.
 
