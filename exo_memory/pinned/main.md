@@ -29,10 +29,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 2027-01-01 07:5x: L STOPPED on his 07:25 ("write the handoffs to D and push and commit all"), the work goes to D
+## State, 2027-01-01 10:1x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
 - L421 in three lines: best 113.18 s on Thunderhead (he 101.2), lost in the swing at 7,600 whenever it comes fast. Practice's car was not the game's car (gearbox, standing wheels, bounce); put right. Whether practice now pays in the game is NOT driven.
-- **First on D: judge n_big1-2 (did the parcel arrive), then `home` (the practised ones in the game), then finish `real` (four wheels; judge by push_along, rows 7,435-7,450).** Bravo's `seam` is unread: does the turbine get all it asks for?
+- **OPEN: graph_D1006** (orders say `LAP: D1002 — … (graph D1006)`), three sinks: `home` E (seven drives in the game), `real` A (four wheels), `seam` B. **Then C practises for pace, chosen by TWO roads, only if `home` says practice carries over and `real` has the push right:** a new ROOT by extend before the last of the three is in.
 - Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause: I told him three wrong ones in a night (clock, wheelspin, "ahead for the first time"). Say "I think" until a second reading stands.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 record branches: never pushed.
