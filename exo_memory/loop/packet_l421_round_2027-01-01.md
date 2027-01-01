@@ -11,6 +11,7 @@ The stored data is his: his game's folders are the same after every drive.
 - 31 December, 21:37: "you do know they need to be a lot faster right ahah"
 - 1 January, 05:28, to you: "it is a lot better for reving higher, but still needs to like, just about hit redline before upshifting, and then properly rev matching to downshift fast in hard braking, could look up revmatching"
 - 1 January, 02:00: "yes if u need to use assetto u can always open it withput askign"
+- 05:33, 05:37 and 05:38, to you: "watching it now, still is afraid to get close to red line, it should only upshift right before it does" · "in the one right now is still upshifting way too early" · "you should let it do two laps next time"
 
 READ FIRST:
 - your own `C:/consonance-scratch/e-l405-rec/exo_memory/handback/p-l421-gears-E_2027-01-01.md`: which gear rule stands
@@ -18,12 +19,12 @@ READ FIRST:
 - research: `exo_memory/research/practice_itself_2027-01-01/9.md`
 
 ## Why
-n_big1-2 was lost twice at 7,380 to 7,560 with the old change down and came round in 113.18 s with the new one. Every other version was driven with the old one, so what the game said of them no longer holds. Practice puts o_ca1-3 0.9 s ahead of n_big1-2 at the same laps. Whether practice's order is the game's order is what decides whether picking in practice is worth anything.
+n_big1-2 was lost twice at 7,380 to 7,560 with the old change down and came round twice of two with the new one, 113.18 and 114.39 s. Every other version was driven with the old one, so what the game said of them no longer holds. Practice puts o_ca1-3 0.9 s ahead of n_big1-2 at the same laps. Whether practice's order is the game's order is what decides whether picking in practice is worth anything.
 
 ## What must come out
 1. **Before the first drive, on the board: practice's order** of the versions you will drive, with its seconds and laps.
-2. **One drive each, Thunderhead, hotlap spawn, the gear rule that stands and nothing else new:** o_ca1-3; the quickest version of Charlie's narrow chains, if he names one; p2_own-3. n_big1-2's own drives of tonight stand beside them.
-3. **The best of them once more.** Six drives at most, in one opening.
+2. **One drive of two timed laps each, as he asked, Thunderhead, hotlap spawn, the gear rule that stands and nothing else new:** o_ca1-3; the quickest version of Charlie's narrow chains, if he names one; p2_own-3. n_big1-2's own drives of tonight stand beside them.
+3. **The best of them once more.** Six drives at most, in one opening. If the upshift at the redline has earned its place by then, it is in all of them; if not, say on the board what it cost, so that he hears why.
 4. **For each: round or not, line to line, where it was lost, rows 1,500 to 5,190, and how near the edge at 7,580.** Beside his 101.2.
 5. **Was practice's order the game's order?** One line, yes or no, with the numbers.
 6. **"ROUND L421:" on the board** as soon as the last drive is read, by about 06:35.
