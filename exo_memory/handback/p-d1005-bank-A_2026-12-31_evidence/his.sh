@@ -1,0 +1,3 @@
+# bash his.sh <name> : Bravo's exam on the kept lap, in car/roads_<name>.txt
+cd Z:/consonance/a-d1005; nice -n 15 ../b-d1004/exe/hislap2.exe Z:/consonance/a-d1005/car/roads_$1.txt Z:/consonance/c-d1002/hislap/tab/2026-12-30_044329_thunderhead_raceway.tab C:/consonance-scratch/lib-s125/his_1230/2026-12-30_044329_thunderhead_raceway.tsv 18.8 119 his/lap_$1.tsv > his/$1.log 2>&1; (cd ../b-d1002/carfile; node lap_look.js Z:/consonance/a-d1005/his/lap_$1.tsv) | tail -n +2 > his/$1.txt
+mkdir -p rolls_$1; grep thund drives.txt | while read n t; do nice -n 15 ./bank.exe rolls car/roads_$1.txt $t ../e-d1003/drives/e_d903_$n.tsv 1.2 > rolls_$1/$n.new; done

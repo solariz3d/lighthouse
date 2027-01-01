@@ -1,0 +1,5 @@
+const fs=require('fs'),F='tree/driver/brain/place/src/lib.rs';let s=fs.readFileSync(F,'utf8');const r=(a,b)=>{if(s.split(a).length!==2)throw Error('not once: '+a.slice(0,60));s=s.replace(a,()=>b)};
+// EDGE="from,kept,braked": within `from` m of the end of its room on the outside of its push, the push keeps that share and the way is braked so, m/s2; comes in evenly over `from`..0
+r('if let Some(x) = self.force.across { self.across = x; }','if let Some(q) = edge() { let (a, b) = road.room(self.row); let left = if self.across > 0.0 { self.d - a } else { b - self.d }; let z = ((q[0] - left) / q[0]).clamp(0.0, 1.0); if self.weight > 0.0 && z > 0.0 { self.across *= 1.0 - z * (1.0 - q[1]); self.onward -= z * q[2]; } } if let Some(x) = self.force.across { self.across = x; }');
+r('struct Held {','fn edge() -> Option<&\'static Vec<f32>> { static E: std::sync::OnceLock<Option<Vec<f32>>> = std::sync::OnceLock::new(); E.get_or_init(|| std::env::var("EDGE").ok().map(|x| x.split(\',\').map(|y| y.parse().unwrap()).collect())).as_ref() }\nstruct Held {');
+fs.writeFileSync(F,s);

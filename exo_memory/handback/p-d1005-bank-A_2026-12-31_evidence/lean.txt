@@ -1,0 +1,16 @@
+== pchth excess of the turning push by yaw, towards the inside: 20..50 +0.19 (103) 50..80 +1.02 (59) 80..110 +1.97 (39) 110..180 +2.66 (39)
+   road flatter than 0.3 n 211: go together 0.89, excess = 0.90 x lean x press; size before 1.90, left over 0.88; lean outward in the middle +0.027
+   road flatter than 0.6 n 197: go together 0.88, excess = 0.90 x lean x press; size before 1.89, left over 0.88; lean outward in the middle +0.027
+   road flatter than 0.8 n 99: go together 0.52, excess = 0.83 x lean x press; size before 1.30, left over 1.08; lean outward in the middle +0.022
+== ufar excess of the turning push by yaw, towards the inside: 20..50 +0.22 (303) 50..80 +1.00 (104) 80..110 +2.20 (56) 110..180 +2.76 (36)
+   road flatter than 0.3 n 407: go together 0.74, excess = 0.72 x lean x press; size before 1.58, left over 1.05; lean outward in the middle +0.025
+   road flatter than 0.6 n 391: go together 0.87, excess = 0.90 x lean x press; size before 1.57, left over 0.77; lean outward in the middle +0.025
+   road flatter than 0.8 n 249: go together 0.56, excess = 0.80 x lean x press; size before 1.00, left over 0.83; lean outward in the middle +0.017
+== pchcen excess of the turning push by yaw, towards the inside: 20..50 +0.16 (214) 50..80 +0.44 (306) 80..110 +1.10 (291) 110..180 +4.08 (447)
+   road flatter than 0.3 n 1020: go together 0.89, excess = 0.85 x lean x press; size before 3.19, left over 1.41; lean outward in the middle +0.034
+   road flatter than 0.6 n 839: go together 0.92, excess = 0.88 x lean x press; size before 2.91, left over 1.13; lean outward in the middle +0.033
+   road flatter than 0.8 n 445: go together 0.85, excess = 0.84 x lean x press; size before 1.65, left over 0.88; lean outward in the middle +0.024
+== ufarsak excess of the turning push by yaw, towards the inside: 20..50 +0.11 (287) 50..80 +0.60 (270) 80..110 +1.76 (145) 110..180 +2.98 (150)
+   road flatter than 0.3 n 763: go together 0.87, excess = 0.79 x lean x press; size before 1.98, left over 0.98; lean outward in the middle +0.024
+   road flatter than 0.6 n 704: go together 0.91, excess = 0.86 x lean x press; size before 1.89, left over 0.77; lean outward in the middle +0.024
+   road flatter than 0.8 n 453: go together 0.84, excess = 0.81 x lean x press; size before 1.26, left over 0.68; lean outward in the middle +0.018

@@ -1,0 +1,8 @@
+centr turning left n 223 at 44 places | k_1 +1.40, half of them +1.04 to +1.85 | with the rule +0.48, half +0.18 to +0.74
+centr turning right n 435 at 79 places | k_1 +1.00, half of them +0.64 to +1.48 | with the rule +0.26, half -0.02 to +0.62
+eagle turning left n 8 at 1 places | k_1 +1.10, half of them +1.01 to +1.22 | with the rule -0.38, half -0.67 to -0.06
+eagle turning right n 26 at 6 places | k_1 +1.72, half of them +1.17 to +1.87 | with the rule +0.32, half -0.04 to +0.51
+sakur turning left n 42 at 14 places | k_1 +1.64, half of them +1.14 to +2.28 | with the rule -0.15, half -0.50 to +0.32
+sakur turning right n 90 at 25 places | k_1 +1.40, half of them +0.92 to +1.76 | with the rule -0.30, half -0.71 to +0.28
+thund turning left n 25 at 6 places | k_1 +1.51, half of them +1.27 to +3.01 | with the rule +0.24, half -0.04 to +2.36
+thund turning right n 105 at 11 places | k_1 +2.35, half of them +1.84 to +2.89 | with the rule +0.75, half +0.56 to +1.21
