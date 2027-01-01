@@ -1,0 +1,346 @@
+[
+ {
+  "set": "worst",
+  "wall": "w060",
+  "pic": "w060-mid",
+  "g": 1,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon1/noon_w060-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w106",
+  "pic": "w106-mid",
+  "g": 1,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon1/noon_w106-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w012",
+  "pic": "w012-mid",
+  "g": 2,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w012-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w254",
+  "pic": "w254-mid",
+  "g": 2,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w254-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w305",
+  "pic": "w305-mid",
+  "g": 4,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon4/noon_w305-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w017",
+  "pic": "w017-mid",
+  "g": 5,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w017-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w289",
+  "pic": "w289-mid",
+  "g": 7,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon7/noon_w289-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w290",
+  "pic": "w290-mid",
+  "g": 7,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon7/noon_w290-mid.jpg"
+ },
+ {
+  "set": "worst",
+  "wall": "w124",
+  "pic": "w124-mid",
+  "g": 8,
+  "was": 10,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w124-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w222",
+  "pic": "w222-mid",
+  "g": 6,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon6/noon_w222-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w214",
+  "pic": "w214-mid",
+  "g": 3,
+  "was": 8,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w214-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w116",
+  "pic": "w116-mid",
+  "g": 6,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon6/noon_w116-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w080",
+  "pic": "w080-mid",
+  "g": 7,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon7/noon_w080-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w152",
+  "pic": "w152-mid",
+  "g": 3,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w152-mid.jpg"
+ },
+ {
+  "set": "ribbed",
+  "wall": "w098",
+  "pic": "w098-mid",
+  "g": 6,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon6/noon_w098-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w089",
+  "pic": "w089-mid",
+  "g": 1,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon1/noon_w089-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w198",
+  "pic": "w198-mid",
+  "g": 3,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w198-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w280",
+  "pic": "w280-mid",
+  "g": 4,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon4/noon_w280-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w149",
+  "pic": "w149-mid",
+  "g": 2,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w149-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w150",
+  "pic": "w150-mid",
+  "g": 2,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w150-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w157",
+  "pic": "w157-mid",
+  "g": 6,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon6/noon_w157-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w283",
+  "pic": "w283-mid",
+  "g": 7,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon7/noon_w283-mid.jpg"
+ },
+ {
+  "set": "good",
+  "wall": "w046",
+  "pic": "w046-mid",
+  "g": 5,
+  "was": 1,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w046-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w016",
+  "pic": "w016-mid",
+  "g": 5,
+  "was": 3,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w016-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w032",
+  "pic": "w032-mid",
+  "g": 5,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w032-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w047",
+  "pic": "w047-mid",
+  "g": 5,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w047-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w063",
+  "pic": "w063-mid",
+  "g": 3,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w063-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w075",
+  "pic": "w075-mid",
+  "g": 5,
+  "was": 5,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon5/noon_w075-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w090",
+  "pic": "w090-mid",
+  "g": 3,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w090-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w105",
+  "pic": "w105-mid",
+  "g": 8,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w105-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w122",
+  "pic": "w122-far",
+  "g": 8,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w122-far.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w137",
+  "pic": "w137-mid",
+  "g": 6,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon6/noon_w137-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w153",
+  "pic": "w153-mid",
+  "g": 3,
+  "was": 7,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w153-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w167",
+  "pic": "w167-mid",
+  "g": 8,
+  "was": 6,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w167-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w179",
+  "pic": "w179-mid",
+  "g": 3,
+  "was": 2,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon3/noon_w179-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w191",
+  "pic": "w191-mid",
+  "g": 2,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w191-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w204",
+  "pic": "w204-far",
+  "g": 8,
+  "was": 3,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w204-far.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w217",
+  "pic": "w217-mid",
+  "g": 4,
+  "was": 3,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon4/noon_w217-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w230",
+  "pic": "w230-mid",
+  "g": 8,
+  "was": 5,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon8/noon_w230-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w242",
+  "pic": "w242-mid",
+  "g": 4,
+  "was": 5,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon4/noon_w242-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w255",
+  "pic": "w255-mid",
+  "g": 2,
+  "was": 9,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon2/noon_w255-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w267",
+  "pic": "w267-mid",
+  "g": 7,
+  "was": 2,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon7/noon_w267-mid.jpg"
+ },
+ {
+  "set": "drawn",
+  "wall": "w281",
+  "pic": "w281-mid",
+  "g": 4,
+  "was": 4,
+  "before": "Z:/consonance/lib-tour-0101/hub/noon4/noon_w281-mid.jpg"
+ }
+]

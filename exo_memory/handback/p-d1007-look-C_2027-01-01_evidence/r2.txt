@@ -1,0 +1,90 @@
+p01|3|0|0|0|6|Flat-topped central butte on a broken rubble apron, vertical folds and fairly regular stripes.
+p02|7|0|0|0|2,5,6,8|Tall sheer wall with rounded pillar heads, wavy beds and streaks everywhere.
+p03|8|0|0|0|1,2,3,5,7,8|Smooth curving curtain of wall with sagging beds, meeting the sand on a clean line.
+p04|4|0|0|0|4,8|Stepped butte with a notched top and many similar vertical streak bands.
+p05|7|0|1|0|2,5,6,8|Sheer walls with wavy equal stripes behind a smeared, stretched foreground slope.
+p06|7|0|0|0|2,4,5,7|Bulging rounded buttresses with melted tops and beds that sag around them.
+p07|3|0|0|0|4,8|Long wall with blocky columns, ledges and rubble feet behind the plant.
+p08|5|1|0|0|4|Stepped mountain whose upper tiers are rows of similar vertical pleats.
+p09|8|0|0|0|2,3,5,6,9|Single smooth undulating sheet with equal wavy stripes and no ledge or crack.
+p10|2|0|0|0|4|Central butte with an apron, slanting cracks and a clear flat top.
+p11|4|0|0|0|4,8|Broken-topped wall with rounded turrets, ledges and streaks all over.
+p12|7|1|0|0|4,8|Mesa covered in evenly spaced rounded vertical folds, tier upon tier.
+p13|3|0|0|0|8|Jagged rim, uneven slots and a few small ledges.
+p14|5|0|0|0|2,5,8|Curved amphitheatre of sheer wall with busy bending stripes and little benching.
+p15|5|0|0|0|2,5,8|Long sheer wall with rounded bastions, a clean foot and streaks everywhere.
+p16|6|1|0|0|4,8,10|Stacked rounded columns of similar width streaked top to bottom.
+p17|3|0|0|0|2,8|Receding wall with an irregular rim, thin benches and rubble at the foot.
+p18|7|1|0|0|4,7,8|Stepped massif made of repeated rounded pleats with soft tops.
+p19|4|0|0|0|4,8|Clustered fluted pillars with some benches and rubbly feet.
+p20|4|0|0|0|4,8|Columns and recesses with ledges, uneven but heavily grooved.
+p21|6|0|1|0|1,2,6|Isolated simple buttes with flat tops seen past a blurred, smeared foreground.
+p22|2|0|0|0|8|Layered apron below a sheer face, with a second wall benched and jointed.
+p23|6|0|1|0|2,8|A huge smooth smeared slope cuts in front of a ledged cliff.
+p24|3|0|0|0|4|Stepped, jointed wall with a broad rubble apron and notched rim.
+p25|6|0|0|0|2,5,6,7|Rounded bulging face with bending equal stripes, two thin spikes to the right.
+p26|2|0|0|0|4|Butte and distant walls with aprons, ledges and varied crisp tops.
+p27|3|0|0|0|8|Stepped butte with irregular buttresses and several benches.
+p28|8|0|0|0|1,2,3,7,10|The middle-right wall is a flat, featureless slab with a smooth cut-out rim.
+p29|3|0|0|0|8|Tiered cliff with benches and a varied rim above a road.
+p30|3|0|0|0|8|Blocky stepped cliff with ledges, uneven corners and sand at its foot.
+p31|4|0|0|0|6,8|Long straight wall with two benches, level rim and repetitive dark streaks.
+p32|5|0|0|0|4,7,10|Low mesa with a melted domed rim and similar rounded buttresses.
+p33|6|0|0|0|2,5,8|Sheer wall with zigzag wavy beds and hatched streaks everywhere.
+p34|6|1|0|0|4,8|Slanting face grooved with many parallel narrow flutes.
+p35|3|0|0|0|1,8|Varied columns, slots and two spires, meeting the sand fairly cleanly.
+p36|2|0|0|0|8|Varied towers, benches and aprons, with large and small forms.
+p37|3|0|0|0|8|Butte with ledges, a pinnacle, uneven buttresses and a broken top.
+p38|9|0|0|0|2,3,5,6,7,8|A single smooth block with wavy uniform stripes and a finely sawtoothed rim.
+p39|3|0|0|0|8|Stepped butte with benches, pale scars and a crisp broken top.
+p40|5|0|0|0|4,7,8|Tiered wall of rounded, soft-topped columns of fairly similar size.
+p41|3|0|0|0|1,6|Banded wall with joints, benches and rubble behind dunes.
+p42|4|0|0|0|5,8|Block-like cliff with two thin ledges and dense wavy streaks.
+p43|3|0|0|0|8|Tiered mesa with a level bench, uneven pillars and a small tower.
+p44|4|0|0|0|4,8|Cliff with rounded tapering pillars and spires above a long bench.
+p45|8|0|0|0|1,2,3,5,6,8|Huge continuous sheet with rippled beds, a clean foot and uniform streaking.
+p46|1|0|0|0|8|Sharply jointed, ledged cliff with a road bench, pinnacles and varied rim.
+p47|5|0|0|0|2,8|Long sheer escarpment with repetitive streaked face, thin ledges and rubble foot in haze.
+p48|1|0|0|0|8|Crisp broken cliff with many ledges, blocks and sizes of form.
+p49|4|0|0|0|4,8|Wall of similar upright columns with some ledges behind a sand rise.
+p50|7|0|0|0|2,5,8,9|Flat sheer wall with wavy stripes, streaked all over, little relief in the middle.
+p51|3|0|0|0|4|Large rounded buttresses with uneven slots, a stepped top and a sandy apron.
+p52|2|0|0|0|8|Varied buttes and walls with benches, spires and talus cones.
+p53|8|0|0|0|2,3,5,7,8|Smooth swooping wall with a rounded melted rim and wavy beds.
+p54|3|0|0|0|8|Uneven buttresses, slots and a broken rim, with fine detail.
+p55|5|0|1|0|2,7|Flat-topped, fairly plain canyon walls behind a blurred, smeared foreground.
+p56|5|0|0|0|6,8|Long sheer wall with columns, level benches and regular stripes behind the plant.
+p57|3|0|0|0|8|Apron below one cliff and a jointed pale wall with slanting cracks behind.
+p58|6|1|0|0|4,8|Wall lined with a series of similar rounded pillars.
+p59|5|0|0|0|2,8|Sheer cliff with scalloped top, streaks everywhere and small rubble at the foot.
+p60|6|1|0|0|4,7,8|Tiers of regularly repeated rounded ribs.
+p61|4|0|0|0|6,8|Long level wall with two benches, a sharp V notch and uniform streaks.
+p62|4|0|0|0|2,8|Streaked cliffs above a large, oddly smooth-planed rocky slope.
+p63|8|0|0|0|2,3,5,6,10|Two smooth curved slabs with swirled stripes and fine ruled lines.
+p64|4|0|0|0|4,7,10|Low mesa with rounded melted top and similar buttresses.
+p65|5|0|0|0|5,6,8|Sheer wall with wavy stripes and streaks, broken by uneven flutes.
+p66|6|1|0|0|4,7,8|Butte of evenly repeated rounded folds, with one cylindrical pillar on top.
+p67|5|1|1|0|4,6|Stacked tiers of similar rounded drums, behind a smeared band with a ruler-straight edge.
+p68|4|0|0|0|2,8|Streaked cliffs with a level top behind a large smooth-planed slope.
+p69|7|0|0|0|2,3,5,6,8|Broad sheer block with uniform wavy stripes and hatching.
+p70|9|0|0|0|2,3,5,6,8,10|Continuous curved curtain with the same rippled stripes from floor to rim.
+p71|3|0|0|0|8|Irregular turrets, ledges and a deep narrow notch.
+p72|7|0|0|0|2,3,5,6,7|Smooth folded wall with bending beds and a soft sawtoothed rim.
+p73|2|0|0|0|8|Massive cliff with benches, joints, buttresses and rubble apron.
+p74|2|0|0|0|8|Stepped cliff with ledges, uneven buttresses and talus.
+p75|7|0|0|0|1,2,3,5,6|Flat faces with few folds and equal wavy stripes all the way up.
+p76|4|0|0|0|2,8|High narrow canyon of sheer streaked walls with some ledges and rubble.
+p77|4|0|0|0|4,6|Terraced massif of repeated blocky drums with sandy caps.
+p78|3|0|0|0|8|Irregular jointed buttresses and steps with a crisp rim.
+p79|3|0|0|0|6|Central butte on a rubble apron with cracks and a flat top.
+p80|3|0|0|0|8|Stepped butte with benches, pale scars and varied towers.
+p81|7|0|0|0|2,3,5,6|Curtain-like wall of a few smooth folds with rippled uniform beds.
+p82|3|0|0|0|8|Benched mesa with joints, a broken rim and rubble foot.
+p83|4|0|1|0|8|Benched, streaked mesa with a stretched, smeared rock block in the near left.
+p84|5|0|0|0|1,2,8|Long level-topped wall of plain streaked face, with a fluted tower at right.
+p85|3|0|0|0|8|Uneven buttresses, a round tower, ledges and a varied rim.
+p86|3|0|0|0|4,8|Stepped cliff with rounded columns, benches and a pale rocky foot.
+
+**Worst:** one continuous smooth or folded sheet; wavy, equal stripes from bottom to top; streaks everywhere; few cracks or benches; soft or sawtoothed rims; often a clean foot. Repeated rounded ribs come next.
+
+**Best:** benches, sharp jointed blocks, uneven slots and towers, broken rims, rubble aprons and several sizes of form.
