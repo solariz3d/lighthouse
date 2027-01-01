@@ -10,6 +10,7 @@ The stored data is his: his game's folders are the same after every drive.
 ## His words
 - 1 January, 05:07, to you, watching your drives: "hey keeper here, its like the car is upshifting and coasting above its power band at all times"
 - and about 05:08: "crashed at the same spot too"
+- **05:28, to you, after the first drive with his way of changing down:** "it is a lot better for reving higher, but still needs to like, just about hit redline before upshifting, and then properly rev matching to downshift fast in hard braking, could look up revmatching" (this widens the piece: both belong to it, one more drive in the game is yours for them)
 - 31 December, 21:38: "it still seems like not reving of turbining overriding enough in the straights"
 
 READ FIRST:
