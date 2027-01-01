@@ -1,0 +1,9 @@
+#!/bin/bash
+# race_read.sh <name without e_d421_> ... : every ruler over these drives, he, K_more-1 and l2_him-4 beside them, all at once; one file race_<ruler>.txt each
+cd /c/consonance-scratch/e-l421-out
+HE="he=C:/consonance-scratch/lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@18-121"; K="kmore1=Z:/consonance/e-d1003/drives/e_d903_kmore1.tsv"; H4="him4=read/e_d421_him4.tsv"
+M=(); for n in "$@"; do [ -s read/e_d421_$n.tsv ] && M+=("$n=read/e_d421_$n.tsv"); done
+for w in "1500 5190" "300 5190" "1500 7300"; do node as_he.cjs $w "$HE" "$K" "$H4" "${M[@]}" > race_as_${w/ /_}.txt 2>&1 & done
+node turb.cjs "$K" "$H4" "${M[@]}" > race_turb.txt 2>&1 &
+node jump.cjs "$K" "$H4" "${M[@]}" > race_jump.txt 2>&1 &
+wait; for f in race_as_1500_5190 race_as_300_5190 race_as_1500_7300 race_turb race_jump; do echo "== $f"; cat $f.txt; done

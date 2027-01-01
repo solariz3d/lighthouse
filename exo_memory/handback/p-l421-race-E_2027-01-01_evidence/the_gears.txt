@@ -1,0 +1,219 @@
+
+he: 73.5 s; gears 1: 4%  2: 21%  3: 32%  4: 34%  5: 9%
+  revs middle 8090; under 5000 0%, 5-7000 6%, 7-8500 65%, 8500-9100 24%, over 9100 4%
+  foot off both 6%, part gas 4%, flat 81%, brake 12%; flat and over 9100: 4%
+  km/h per 1000 rpm: 1: 23.7  2: 33.1  3: 39.6  4: 49.2  5: 62.3
+  changes up 15, revs there middle 9114; down 15, 6917
+  by speed, gear most used: 150-200 km/h: 1 at 8471 | 200-250 km/h: 2 at 7241 | 250-300 km/h: 2 at 7958 | 300-350 km/h: 3 at 8124 | 350-400 km/h: 4 at 7918 | 400-500 km/h: 4 at 8398
+
+kmore1: 92.2 s; gears 0: 6%  1: 11%  2: 38%  3: 24%  4: 22%
+  revs middle 7613; under 5000 0%, 5-7000 27%, 7-8500 58%, 8500-9100 12%, over 9100 2%
+  foot off both 5%, part gas 53%, flat 20%, brake 22%; flat and over 9100: 1%
+  km/h per 1000 rpm: 0: 33.3  1: 22.4  2: 32.4  3: 39.2  4: 49.4
+  changes up 27, revs there middle 9034; down 27, 9107
+  by speed, gear most used: 150-200 km/h: 1 at 7191 | 200-250 km/h: 2 at 6926 | 250-300 km/h: 2 at 7795 | 300-350 km/h: 3 at 8147 | 350-400 km/h: 4 at 7680 | 400-500 km/h: 4 at 8396
+
+him4: 85.4 s; gears 0: 8%  1: 7%  2: 34%  3: 22%  4: 25%  5: 4%
+  revs middle 7741; under 5000 4%, 5-7000 21%, 7-8500 51%, 8500-9100 20%, over 9100 3%
+  foot off both 1%, part gas 30%, flat 53%, brake 16%; flat and over 9100: 3%
+  km/h per 1000 rpm: 0: 38.9  1: 21.8  2: 32.0  3: 39.0  4: 49.5  5: 63.3
+  changes up 33, revs there middle 9069; down 33, 9132
+  by speed, gear most used: 150-200 km/h: 1 at 7521 | 200-250 km/h: 2 at 7057 | 250-300 km/h: 2 at 8139 | 300-350 km/h: 3 at 8022 | 350-400 km/h: 4 at 7596 | 400-500 km/h: 4 at 8304
+
+big2: 85.5 s; gears 0: 8%  1: 8%  2: 32%  3: 21%  4: 27%  5: 4%
+  revs middle 7722; under 5000 5%, 5-7000 23%, 7-8500 49%, 8500-9100 20%, over 9100 4%
+  foot off both 1%, part gas 30%, flat 51%, brake 17%; flat and over 9100: 3%
+  km/h per 1000 rpm: 0: 37.9  1: 21.6  2: 32.1  3: 39.0  4: 49.5  5: 63.4
+  changes up 34, revs there middle 9064; down 35, 6693
+  by speed, gear most used: 150-200 km/h: 1 at 7450 | 200-250 km/h: 2 at 7045 | 250-300 km/h: 2 at 8096 | 300-350 km/h: 3 at 8032 | 350-400 km/h: 4 at 7583 | 400-500 km/h: 4 at 8399
+
+big2g: 85.4 s; gears 0: 8%  1: 7%  2: 32%  3: 22%  4: 27%  5: 4%
+  revs middle 7731; under 5000 4%, 5-7000 24%, 7-8500 50%, 8500-9100 19%, over 9100 4%
+  foot off both 1%, part gas 31%, flat 51%, brake 17%; flat and over 9100: 3%
+  km/h per 1000 rpm: 0: 37.7  1: 21.8  2: 32.1  3: 39.0  4: 49.5  5: 63.4
+  changes up 34, revs there middle 9066; down 35, 6678
+  by speed, gear most used: 150-200 km/h: 1 at 7418 | 200-250 km/h: 2 at 7078 | 250-300 km/h: 2 at 8044 | 300-350 km/h: 3 at 8025 | 350-400 km/h: 4 at 7613 | 400-500 km/h: 4 at 8309
+
+own3: 84.8 s; gears 0: 8%  1: 6%  2: 33%  3: 21%  4: 31%
+  revs middle 7855; under 5000 3%, 5-7000 19%, 7-8500 51%, 8500-9100 23%, over 9100 3%
+  foot off both 1%, part gas 34%, flat 49%, brake 16%; flat and over 9100: 3%
+  km/h per 1000 rpm: 0: 35.0  1: 21.9  2: 32.1  3: 39.1  4: 49.5
+  changes up 32, revs there middle 9061; down 32, 9003
+  by speed, gear most used: 150-200 km/h: 1 at 7438 | 200-250 km/h: 2 at 7100 | 250-300 km/h: 2 at 8130 | 300-350 km/h: 3 at 8040 | 350-400 km/h: 4 at 7635 | 400-500 km/h: 4 at 8595
+
+himend: 86.5 s; gears 0: 8%  1: 6%  2: 38%  3: 20%  4: 27%
+  revs middle 7880; under 5000 4%, 5-7000 19%, 7-8500 54%, 8500-9100 20%, over 9100 3%
+  foot off both 1%, part gas 32%, flat 51%, brake 17%; flat and over 9100: 2%
+  km/h per 1000 rpm: 0: 38.8  1: 21.7  2: 32.0  3: 39.1  4: 49.5
+  changes up 33, revs there middle 9057; down 33, 6634
+  by speed, gear most used: 150-200 km/h: 1 at 7164 | 200-250 km/h: 2 at 7006 | 250-300 km/h: 2 at 8283 | 300-350 km/h: 3 at 8067 | 350-400 km/h: 4 at 7836 | 400-500 km/h: 4 at 8380
+
+own3g: 84.9 s; gears 0: 8%  1: 6%  2: 31%  3: 24%  4: 31%
+  revs middle 7841; under 5000 3%, 5-7000 20%, 7-8500 50%, 8500-9100 23%, over 9100 4%
+  foot off both 1%, part gas 34%, flat 50%, brake 16%; flat and over 9100: 3%
+  km/h per 1000 rpm: 0: 34.1  1: 21.9  2: 32.1  3: 39.0  4: 49.5
+  changes up 34, revs there middle 9103; down 34, 9103
+  by speed, gear most used: 150-200 km/h: 1 at 7476 | 200-250 km/h: 2 at 7057 | 250-300 km/h: 2 at 7999 | 300-350 km/h: 3 at 8050 | 350-400 km/h: 4 at 7608 | 400-500 km/h: 4 at 8540
+
+engine, share of its best power at full boost for the revs: 5000: 43%  6000: 59%  7000: 78%  7500: 88%  8000: 95%  8500: 100%  9000: 98%  9200: 100%  best at 9200
+he | 73 s | over 8500: 28% | there without full gas or brake: 1% | under 7000: 6% | there without brake: 4% | not flat, no brake, all revs: 7%
+kmore1 | 92 s | over 8500: 15% | there without full gas or brake: 9% | under 7000: 27% | there without brake: 15% | not flat, no brake, all revs: 58%
+him4 | 85 s | over 8500: 24% | there without full gas or brake: 6% | under 7000: 25% | there without brake: 13% | not flat, no brake, all revs: 30%
+big2 | 86 s | over 8500: 23% | there without full gas or brake: 7% | under 7000: 28% | there without brake: 15% | not flat, no brake, all revs: 31%
+big2g | 85 s | over 8500: 23% | there without full gas or brake: 7% | under 7000: 28% | there without brake: 15% | not flat, no brake, all revs: 32%
+own3 | 85 s | over 8500: 27% | there without full gas or brake: 10% | under 7000: 22% | there without brake: 11% | not flat, no brake, all revs: 35%
+himend | 86 s | over 8500: 23% | there without full gas or brake: 7% | under 7000: 23% | there without brake: 10% | not flat, no brake, all revs: 33%
+own3g | 85 s | over 8500: 27% | there without full gas or brake: 10% | under 7000: 23% | there without brake: 12% | not flat, no brake, all revs: 35%
+
+
+new_2026-12-30_044329_thunderhead.tsv
+  row 1570 5>4: could at 7050 revs, did 0.00 s later at 7050, brake 1.00, lightest between -
+  row 1924 4>3: could at 6664 revs, did 2.21 s later at 6671, brake 1.00, lightest between -
+  row 2007 3>2: could at 6736 revs, did 0.95 s later at 4109, brake 1.00, lightest between -
+  row 2865 4>3: could at 6820 revs, did 0.00 s later at 6820, brake 1.00, lightest between -
+  row 3359 4>3: could at 6732 revs, did 0.09 s later at 7035, brake 1.00, lightest between -
+  row 3402 3>2: could at 7142 revs, did 0.42 s later at 7761, brake 1.00, lightest between -
+  row 3468 2>1: could at 5989 revs, did 0.10 s later at 4282, brake 1.00, lightest between -
+  row 4263 5>4: could at 7247 revs, did 0.00 s later at 7247, brake 0.00, lightest between -
+  row 4813 4>3: could at 7330 revs, did 0.00 s later at 7330, brake 1.00, lightest between -
+  row 4847 3>2: could at 7182 revs, did 0.02 s later at 6917, brake 1.00, lightest between -
+  row 4978 2>1: could at 6386 revs, did 0.00 s later at 6386, brake 1.00, lightest between -
+  row 5621 5>4: could at 6750 revs, did 0.02 s later at 6730, brake 1.00, lightest between -
+  row 5689 4>3: could at 6731 revs, did 0.59 s later at 7075, brake 1.00, lightest between -
+  row 6103 3>2: could at 7133 revs, did 4.85 s later at 6623, brake 1.00, lightest between -
+  row 7272 4>3: could at 7240 revs, did 0.00 s later at 7240, brake 1.00, lightest between -
+  middle: 0.02 s after it could, at 6917 revs
+
+e_d903_kmore1.tsv
+  row 1666 4>3: could at 6896 revs, did 0.55 s later at 5074, brake 0.57, lightest between 5 kN
+  row 1897 3>2: could at 6623 revs, did 2.74 s later at 6705, brake 0.30, lightest between 7 kN
+  row 2763 4>3: could at 6902 revs, did 0.50 s later at 6372, brake 0.82, lightest between 21 kN
+  row 2805 3>2: could at 7186 revs, did 0.20 s later at 6763, brake 0.70, lightest between 14 kN
+  row 3303 3>2: could at 7173 revs, did 0.46 s later at 6615, brake 0.64, lightest between 11 kN
+  row 3387 2>1: could at 6009 revs, did 0.44 s later at 5477, brake 0.33, lightest between 11 kN
+  row 4688 4>3: could at 6914 revs, did 1.70 s later at 5509, brake 0.76, lightest between 20 kN
+  row 4721 3>2: could at 6365 revs, did 0.25 s later at 6128, brake 0.29, lightest between 24 kN
+  row 4829 2>1: could at 6045 revs, did 1.10 s later at 5576, brake 0.00, lightest between 21 kN
+  row 5551 3>2: could at 7180 revs, did 0.25 s later at 6637, brake 0.81, lightest between 20 kN
+  row 5983 2>1: could at 6054 revs, did 5.29 s later at 5169, brake 0.49, lightest between 7 kN
+  row 6192 2>1: could at 6038 revs, did 0.53 s later at 5484, brake 0.34, lightest between 16 kN
+  row 7177 4>3: could at 6907 revs, did 0.80 s later at 6406, brake 0.00, lightest between 66 kN
+  middle: 0.53 s after it could, at 6128 revs
+
+e_d421_him4.tsv
+  row 1648 5>4: could at 6816 revs, did 0.97 s later at 4999, brake 0.93, lightest between 44 kN
+  row 1692 4>3: could at 5885 revs, did 0.31 s later at 6246, brake 0.00, lightest between 10 kN
+  row 1965 3>2: could at 7203 revs, did 0.32 s later at 2261, brake 1.00, lightest between 2 kN
+  row 2779 4>3: could at 6880 revs, did 0.35 s later at 6137, brake 1.00, lightest between 23 kN
+  row 2841 3>2: could at 7096 revs, did 0.59 s later at 6666, brake 0.00, lightest between 41 kN
+  row 3338 4>3: could at 6902 revs, did 0.53 s later at 5611, brake 1.00, lightest between 17 kN
+  row 3372 3>2: could at 6724 revs, did 0.24 s later at 4198, brake 1.00, lightest between 11 kN
+  row 3408 2>1: could at 4203 revs, did 0.38 s later at 3235, brake 0.93, lightest between 8 kN
+  row 4708 4>3: could at 6904 revs, did 2.54 s later at 6309, brake 0.57, lightest between 23 kN
+  row 4809 3>2: could at 7157 revs, did 0.30 s later at 6673, brake 0.61, lightest between 38 kN
+  row 4856 2>1: could at 5890 revs, did 0.42 s later at 4581, brake 1.00, lightest between 14 kN
+  row 5567 4>3: could at 6848 revs, did 1.03 s later at 5237, brake 1.00, lightest between 5 kN
+  row 5601 3>2: could at 5986 revs, did 0.31 s later at 5814, brake 0.00, lightest between 11 kN
+  row 5952 2>1: could at 6054 revs, did 0.58 s later at 2740, brake 1.00, lightest between 18 kN
+  row 6405 3>2: could at 7186 revs, did 0.19 s later at 6532, brake 1.00, lightest between 23 kN
+  row 7019 4>3: could at 6890 revs, did 0.35 s later at 6254, brake 1.00, lightest between 22 kN
+  middle: 0.38 s after it could, at 5814 revs
+
+e_d421_big2.tsv
+  row 396 3>2: could at 7152 revs, did 1.34 s later at 5717, brake 0.00, lightest between 22 kN
+  row 1646 5>4: could at 6824 revs, did 2.10 s later at 5023, brake 1.00, lightest between 52 kN
+  row 1691 4>3: could at 5946 revs, did 0.31 s later at 6168, brake 0.00, lightest between 20 kN
+  row 1952 3>2: could at 7191 revs, did 0.20 s later at 4916, brake 0.61, lightest between 5 kN
+  row 2788 4>3: could at 6846 revs, did 0.44 s later at 5969, brake 1.00, lightest between 32 kN
+  row 2835 3>2: could at 6826 revs, did 0.44 s later at 6671, brake 0.00, lightest between 30 kN
+  row 3315 4>3: could at 6897 revs, did 0.30 s later at 6030, brake 1.00, lightest between 12 kN
+  row 3353 3>2: could at 7079 revs, did 0.23 s later at 6394, brake 1.00, lightest between 12 kN
+  row 3406 2>1: could at 6026 revs, did 0.63 s later at 2487, brake 0.98, lightest between 3 kN
+  row 4707 4>3: could at 6897 revs, did 2.57 s later at 6173, brake 0.78, lightest between 23 kN
+  row 4791 3>2: could at 7197 revs, did 0.11 s later at 6635, brake 0.49, lightest between 51 kN
+  row 4848 2>1: could at 6009 revs, did 0.36 s later at 4564, brake 0.93, lightest between 11 kN
+  row 5575 4>3: could at 6833 revs, did 0.80 s later at 5298, brake 1.00, lightest between 9 kN
+  row 5611 3>2: could at 6440 revs, did 0.31 s later at 6266, brake 0.00, lightest between 22 kN
+  row 5946 2>1: could at 6011 revs, did 0.55 s later at 2755, brake 1.00, lightest between 14 kN
+  row 6404 3>2: could at 7178 revs, did 0.19 s later at 6448, brake 1.00, lightest between 24 kN
+  row 7024 4>3: could at 6865 revs, did 0.47 s later at 6098, brake 1.00, lightest between 23 kN
+  middle: 0.44 s after it could, at 6030 revs
+
+e_d421_big2g.tsv
+  row 400 3>2: could at 7176 revs, did 0.84 s later at 5798, brake 0.00, lightest between 25 kN
+  row 1644 5>4: could at 6824 revs, did 2.09 s later at 5016, brake 1.00, lightest between 45 kN
+  row 1689 4>3: could at 5846 revs, did 0.31 s later at 6179, brake 0.00, lightest between 14 kN
+  row 1953 3>2: could at 7183 revs, did 0.20 s later at 5099, brake 0.52, lightest between 4 kN
+  row 2788 4>3: could at 6848 revs, did 0.44 s later at 6008, brake 1.00, lightest between 33 kN
+  row 2840 3>2: could at 6972 revs, did 0.48 s later at 6661, brake 0.00, lightest between 33 kN
+  row 3315 4>3: could at 6890 revs, did 0.44 s later at 6006, brake 1.00, lightest between 11 kN
+  row 3352 3>2: could at 7015 revs, did 0.23 s later at 6280, brake 1.00, lightest between 12 kN
+  row 3405 2>1: could at 5989 revs, did 0.50 s later at 2383, brake 0.92, lightest between 3 kN
+  row 4707 4>3: could at 6899 revs, did 2.57 s later at 6169, brake 0.75, lightest between 23 kN
+  row 4796 3>2: could at 7195 revs, did 0.18 s later at 6632, brake 0.35, lightest between 51 kN
+  row 4854 2>1: could at 6054 revs, did 0.42 s later at 4797, brake 0.89, lightest between 12 kN
+  row 5574 4>3: could at 6787 revs, did 0.82 s later at 5395, brake 1.00, lightest between 8 kN
+  row 5610 3>2: could at 6324 revs, did 0.31 s later at 6361, brake 0.00, lightest between 27 kN
+  row 5948 2>1: could at 6038 revs, did 0.56 s later at 2755, brake 1.00, lightest between 15 kN
+  row 6404 3>2: could at 7178 revs, did 0.19 s later at 6450, brake 1.00, lightest between 24 kN
+  row 7024 4>3: could at 6887 revs, did 0.47 s later at 6106, brake 1.00, lightest between 23 kN
+  middle: 0.44 s after it could, at 6008 revs
+
+e_d421_own3.tsv
+  row 395 3>2: could at 7113 revs, did 0.83 s later at 5800, brake 0.00, lightest between 30 kN
+  row 1685 4>3: could at 6894 revs, did 0.70 s later at 6183, brake 0.00, lightest between 10 kN
+  row 1970 3>2: could at 7152 revs, did 0.36 s later at 2699, brake 0.95, lightest between 1 kN
+  row 2778 4>3: could at 6865 revs, did 0.31 s later at 6244, brake 1.00, lightest between 25 kN
+  row 2850 3>2: could at 7101 revs, did 0.75 s later at 6686, brake 0.00, lightest between 33 kN
+  row 3319 4>3: could at 6904 revs, did 0.50 s later at 5720, brake 1.00, lightest between 20 kN
+  row 3354 3>2: could at 6892 revs, did 0.24 s later at 6137, brake 1.00, lightest between 16 kN
+  row 3403 2>1: could at 6048 revs, did 0.59 s later at 2274, brake 1.00, lightest between 7 kN
+  row 4744 4>3: could at 6901 revs, did 2.99 s later at 6423, brake 0.00, lightest between 19 kN
+  row 4799 3>2: could at 7188 revs, did 0.13 s later at 6647, brake 0.90, lightest between 54 kN
+  row 4850 2>1: could at 6031 revs, did 0.36 s later at 5059, brake 0.88, lightest between 13 kN
+  row 5531 4>3: could at 6812 revs, did 0.61 s later at 5878, brake 1.00, lightest between 6 kN
+  row 5571 3>2: could at 6991 revs, did 0.26 s later at 6477, brake 1.00, lightest between 32 kN
+  row 5958 2>1: could at 6023 revs, did 0.47 s later at 3744, brake 1.00, lightest between 19 kN
+  row 6402 3>2: could at 7190 revs, did 0.20 s later at 6380, brake 1.00, lightest between 23 kN
+  row 7020 4>3: could at 6904 revs, did 0.36 s later at 6367, brake 1.00, lightest between 26 kN
+  middle: 0.47 s after it could, at 6183 revs
+
+e_d421_himend.tsv
+  row 355 3>2: could at 7013 revs, did 0.72 s later at 4997, brake 1.00, lightest between 21 kN
+  row 1664 4>3: could at 6884 revs, did 0.44 s later at 4970, brake 0.40, lightest between 7 kN
+  row 1965 3>2: could at 6953 revs, did 3.33 s later at 2284, brake 0.95, lightest between 1 kN
+  row 2774 4>3: could at 6867 revs, did 0.34 s later at 5982, brake 1.00, lightest between 23 kN
+  row 2810 3>2: could at 7081 revs, did 0.24 s later at 6054, brake 0.92, lightest between 30 kN
+  row 3323 4>3: could at 6892 revs, did 0.55 s later at 5421, brake 1.00, lightest between 15 kN
+  row 3358 3>2: could at 6508 revs, did 0.24 s later at 5764, brake 1.00, lightest between 11 kN
+  row 3405 2>1: could at 5559 revs, did 0.54 s later at 2009, brake 0.96, lightest between 5 kN
+  row 4504 4>3: could at 6906 revs, did 0.24 s later at 6402, brake 0.36, lightest between 95 kN
+  row 4793 3>2: could at 7203 revs, did 0.16 s later at 6634, brake 0.37, lightest between 54 kN
+  row 4858 2>1: could at 5883 revs, did 0.48 s later at 3526, brake 0.93, lightest between 11 kN
+  row 5572 4>3: could at 6814 revs, did 0.82 s later at 5208, brake 1.00, lightest between 13 kN
+  row 5606 3>2: could at 5938 revs, did 0.31 s later at 5982, brake 0.00, lightest between 16 kN
+  row 5952 2>1: could at 5996 revs, did 0.43 s later at 3274, brake 1.00, lightest between 17 kN
+  row 6403 3>2: could at 7186 revs, did 0.19 s later at 6331, brake 1.00, lightest between 21 kN
+  row 7018 4>3: could at 6879 revs, did 0.38 s later at 6225, brake 1.00, lightest between 21 kN
+  row 7055 3>2: could at 7171 revs, did 0.23 s later at 6499, brake 0.35, lightest between 31 kN
+  middle: 0.38 s after it could, at 5764 revs
+
+e_d421_own3g.tsv
+  row 400 3>2: could at 7191 revs, did 0.80 s later at 5967, brake 0.00, lightest between 26 kN
+  row 1668 4>3: could at 6896 revs, did 0.71 s later at 6084, brake 0.00, lightest between 10 kN
+  row 1971 3>2: could at 7163 revs, did 0.37 s later at 2890, brake 0.75, lightest between 1 kN
+  row 2779 4>3: could at 6858 revs, did 0.32 s later at 6241, brake 1.00, lightest between 24 kN
+  row 2851 3>2: could at 7135 revs, did 0.74 s later at 6669, brake 0.00, lightest between 33 kN
+  row 3323 4>3: could at 6882 revs, did 0.38 s later at 5926, brake 1.00, lightest between 23 kN
+  row 3359 3>2: could at 6797 revs, did 0.25 s later at 5793, brake 1.00, lightest between 14 kN
+  row 3405 2>1: could at 6047 revs, did 0.55 s later at 2961, brake 0.87, lightest between 8 kN
+  row 4744 4>3: could at 6911 revs, did 3.01 s later at 6426, brake 0.00, lightest between 20 kN
+  row 4801 3>2: could at 7125 revs, did 0.05 s later at 6635, brake 0.95, lightest between 50 kN
+  row 4852 2>1: could at 6050 revs, did 0.38 s later at 5387, brake 0.83, lightest between 13 kN
+  row 5563 4>3: could at 6862 revs, did 0.43 s later at 5991, brake 1.00, lightest between 14 kN
+  row 5626 3>2: could at 7207 revs, did 0.59 s later at 6676, brake 0.00, lightest between 26 kN
+  row 5831 3>2: could at 7074 revs, did 0.73 s later at 6654, brake 0.00, lightest between 33 kN
+  row 5949 2>1: could at 6033 revs, did 0.60 s later at 2635, brake 1.00, lightest between 19 kN
+  row 6402 3>2: could at 7190 revs, did 0.20 s later at 6394, brake 1.00, lightest between 23 kN
+  row 7020 4>3: could at 6904 revs, did 0.36 s later at 6360, brake 1.00, lightest between 26 kN
+  middle: 0.43 s after it could, at 6084 revs

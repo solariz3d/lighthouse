@@ -1,0 +1,35 @@
+=== e_d421_big2 04:55:01
+2027-01-01T10:57:56.075Z E-1-e_d421_big2: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 172 s
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+{"by":"the record, from line to line; the game's own clock runs from the lights","at":[28.874],"kmh":[473],"laps_s":[]}
+9432 decisions, 113.2 s, 0 lost; a decision 0.232 ms in the middle, 0.519 at 99 in 100, 1.43 at most
+=== e_d421_big2g 04:57:59
+2027-01-01T11:00:29.270Z E-1-e_d421_big2g: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 147 s
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+{"by":"the record, from line to line; the game's own clock runs from the lights","at":[13.494],"kmh":[47.7],"laps_s":[]}
+8244 decisions, 98.9 s, 0 lost; a decision 0.221 ms in the middle, 0.527 at 99 in 100, 10.89 at most
+=== e_d421_own3 05:00:42
+2027-01-01T11:03:18.406Z E-1-e_d421_own3: {"0":0,"1":0} end reason=in_the_air; freezes 1; his folders the same; 154 s
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+{"by":"the record, from line to line; the game's own clock runs from the lights","at":[29.923],"kmh":[469.9],"laps_s":[]}
+9324 decisions, 111.9 s, 0 lost; a decision 0.210 ms in the middle, 0.490 at 99 in 100, 1.67 at most
+=== e_d421_himend 05:03:20
+2027-01-01T11:05:57.485Z E-1-e_d421_himend: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 155 s
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+{"by":"the record, from line to line; the game's own clock runs from the lights","at":[29.744],"kmh":[469],"laps_s":[]}
+9468 decisions, 113.6 s, 0 lost; a decision 0.210 ms in the middle, 0.471 at 99 in 100, 1.33 at most
+=== e_d421_own3g 05:05:59
+2027-01-01T11:08:21.634Z E-1-e_d421_own3g: {"0":0,"1":0} end reason=in_the_air; freezes 0; his folders the same; 141 s
+Documents: 359 files before; equal 359, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+AC: 49986 files before; equal 49986, differ 0, time only 0, missing 0, added 0; folders added 0, missing 0 -> SAME
+{"by":"the record, from line to line; the game's own clock runs from the lights","at":[14.844],"kmh":[47.6],"laps_s":[]}
+8208 decisions, 98.5 s, 0 lost; a decision 0.218 ms in the middle, 0.524 at 99 in 100, 2.13 at most
+copies big2: 2 SAME, GREEN, 8 s
+copies big2g: 2 SAME, GREEN, 7 s
+copies own3: 2 SAME, GREEN, 8 s
+copies himend: 2 SAME, GREEN, 7 s
+copies own3g: 2 SAME, GREEN, 7 s

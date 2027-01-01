@@ -1,0 +1,12 @@
+// gears.cjs <from row> <to row> <name>=<tsv>[@t0-t1] ... : gears and revs between two rows. Each drive: share of time per gear, revs, over the shift-up rev, foot off both; revs at each change; km/h per 1000 rpm per gear (read off the drive)
+const fs=require('fs'),[,,A,B,...F]=process.argv,md=a=>a.length?[...a].sort((x,y)=>x-y)[a.length>>1]:NaN
+for(const x of F){const i=x.indexOf('='),[f,w]=x.slice(i+1).split('@'),[a,b]=(w||'0-1e9').split('-').map(Number),L=fs.readFileSync(f,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t')),h=L.shift(),c=k=>h.indexOf(k),o=c('p_gas')>=0
+ const S=L.map(r=>({t:+r[c('t')],r:+r[c('row')],v:+r[c(o?'v':'kmh')]*(o?3.6:1),g:+r[c('gear')],n:+r[c('rpm')],gas:+r[c(o?'p_gas':'gas')],br:+r[c(o?'p_brake':'brake')],ov:+r[c(o?'p_burner':'over')]>0})).filter(s=>s.t>=a&&s.t<=b&&s.r>=A&&s.r<=B&&s.v>60)
+ if(S.length<9){console.log(x.slice(0,i)+': not there');continue}
+ for(let j=0;j+1<S.length;j++)S[j].dt=Math.min(.1,S[j+1].t-S[j].t);S.pop();const T=S.reduce((z,s)=>z+s.dt,0),pc=q=>(100*S.reduce((z,s)=>z+(q(s)?s.dt:0),0)/T).toFixed(0),gs=[...new Set(S.map(s=>s.g))].sort()
+ console.log(`\n${x.slice(0,i)}: ${T.toFixed(1)} s; gears ${gs.map(g=>g+': '+pc(s=>s.g===g)+'%').join('  ')}`)
+ console.log(`  revs middle ${md(S.map(s=>s.n)).toFixed(0)}; under 5000 ${pc(s=>s.n<5000)}%, 5-7000 ${pc(s=>s.n>=5000&&s.n<7000)}%, 7-8500 ${pc(s=>s.n>=7000&&s.n<8500)}%, 8500-9100 ${pc(s=>s.n>=8500&&s.n<9100)}%, over 9100 ${pc(s=>s.n>=9100)}%`)
+ console.log(`  foot off both ${pc(s=>s.gas<.05&&s.br<.05)}%, part gas ${pc(s=>s.gas>=.05&&s.gas<.95)}%, flat ${pc(s=>s.gas>=.95)}%, brake ${pc(s=>s.br>=.05)}%; flat and over 9100: ${pc(s=>s.gas>=.95&&s.n>9100)}%`)
+ console.log('  km/h per 1000 rpm: '+gs.map(g=>g+': '+md(S.filter(s=>s.g===g&&s.n>3000).map(s=>s.v/s.n*1000)).toFixed(1)).join('  '))
+ const up=[],dn=[];for(let j=1;j<S.length;j++)if(S[j].g!==S[j-1].g&&S[j].dt<.1)(S[j].g>S[j-1].g?up:dn).push(S[j-1]);console.log(`  changes up ${up.length}, revs there middle ${md(up.map(s=>s.n)).toFixed(0)}; down ${dn.length}, ${md(dn.map(s=>s.n)).toFixed(0)}`)
+ console.log('  by speed, gear most used: '+[[150,200],[200,250],[250,300],[300,350],[350,400],[400,500]].map(([p,q])=>{const Z=S.filter(s=>s.v>=p&&s.v<q);if(!Z.length)return'';const m={};for(const s of Z)m[s.g]=(m[s.g]||0)+s.dt;const k=Object.entries(m).sort((a,b)=>b[1]-a[1])[0][0];return`${p}-${q} km/h: ${k} at ${md(Z.map(s=>s.n)).toFixed(0)}`}).join(' | '))}
