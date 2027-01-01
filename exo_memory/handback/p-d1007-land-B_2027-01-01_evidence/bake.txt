@@ -1,0 +1,9 @@
+17.3 s  the shape: 3073 x 3073, 53 side canyons
+27.4 s  the rain: 1600000 drops, 416283 on the south's rock
+34.9 s  the blades: 358085 points came down by over 1 m, the most by 378 m
+37.0 s  what is held, as it was
+231.6 s  the tiles: 1578: 5 at 20 m, 35 at 10 m, 151 at 5 m, 631 at 2.5 m, 756 at 1.25 m; 435 with colour
+232.9 s  the edges of the last cuts: 48963 points came down by over 1 m, the most by 45 m
+249.6 s  the open sky
+250.1 s  no tar under the ground
+251.2 s  Z:\consonance\b-d1007\b9.bin: 37.90 MB, 67.61 MB opened
