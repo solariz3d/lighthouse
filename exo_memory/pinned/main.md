@@ -29,10 +29,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 12-31 21:5x, D
-- **lighthouse main is PUSHED FROM NEITHER MACHINE** until the librarian says: private lines wait in it. Bundle: private page `l-to-d-private-2026-12-31c`.
+## State, 12-31 23:1x: D STOPPED on his 23:06, the work goes to L
+- lighthouse main is pushed again by Harmonia (the old hold is over). Handoff to L: `loop/handoff_lighthouse_2026-12-31-D.md`; files git does not hold: driver repo, private release `d-to-l-private-2026-12-31` (check it is there).
 - **ASSETTO, his 04:34: ONE network with a memory drives the real Mach 6, any track, better by practising.** Plan: `loop/map_l420_one_brain_the_plan_2026-12-31.md`, `exo_memory/research/t180_one_brain_2026-12-31/9.md`. Code: private driver repo, branch `one-brain`; tag real-driver-1; `main` 2a1e4bb and `d992-ai-car` bfb1493 do not move.
-- **D1002 is open on D** (his order 12:37 not met; 21:37 "a lot faster"). D1004 landed (driver `one-brain` 0f7ddd9). **NOW graph_D1005.json** (`LAP: D1002 — … (graph D1005)`; `loop/map_the_turbine_2026-12-31.md`, corrected by `loop/find_button_or_foot_2026-12-31.md`): in: air, floor, bank, car, spawn. Out: foot C -> practise C -> drive E. **Beside it (his 22:36, `loop/map_he_is_the_teacher_2026-12-31.md`): him B (copy of his drives; board "COPY D1005:"), older A ("OLDER", "RECORDER"); practise = coach beside copy.** **He is home: Echo raises "READY TO DRIVE" to me; he is told before I say yes, never while he plays.**
+- **D1005 is stopped, not finished** (`graph_D1005.json`, `loop/map_the_turbine_2026-12-31.md`, `loop/map_he_is_the_teacher_2026-12-31.md`). In, green: air, floor, bank, car, spawn, him, older. `foot` (C) was told to come in on HOLD. **OWED by name: practise (C), drive (E).** Next: ONE copy of him from both tracks (a few lines in `net/drives`, B), then practise beside that copy, then the game. His recorder is on; 0 of 75 older replays teach. He is told before the game opens, never while he plays.
 - **The network in the game, from a stand:** Thunderhead 123.900 (older driver 128.4, his 101.2 flying), Centrifuge 298.014 (298.4), Eagleton 106.130; Sakura, never taught, all but 47 m. At a wake: each owing pane's last row.
 - Never merge a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
