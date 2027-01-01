@@ -1,0 +1,46 @@
+83 steps, old then k1: 1727 put-downs in both (1748, 1758); lost 160 then 151; newly lost 12, newly kept 21
+83 steps, old then k3: 1725 put-downs in both (1748, 1754); lost 158 then 159; newly lost 15, newly kept 14
+83 steps, old then k4: 1725 put-downs in both (1748, 1754); lost 158 then 157; newly lost 12, newly kept 13
+hh_old83.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 0
+hh_old83.tsv 5,885 to 5,960: 18 lost 0
+hh_old83.tsv slide 7,200 to 7,300: 12 lost 0
+hh_old83.tsv brake 7,300 to 7,340: 5 lost 0
+hh_old83.tsv 7,340 to 7,420: 13 lost 0
+hh_k183.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 0
+hh_k183.tsv 5,885 to 5,960: 18 lost 5
+hh_k183.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k183.tsv brake 7,300 to 7,340: 5 lost 0
+hh_k183.tsv 7,340 to 7,420: 13 lost 0
+hh_k383.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 0
+hh_k383.tsv 5,885 to 5,960: 18 lost 4
+hh_k383.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k383.tsv brake 7,300 to 7,340: 5 lost 0
+hh_k383.tsv 7,340 to 7,420: 13 lost 0
+hh_k483.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 0
+hh_k483.tsv 5,885 to 5,960: 18 lost 1
+hh_k483.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k483.tsv brake 7,300 to 7,340: 5 lost 0
+hh_k483.tsv 7,340 to 7,420: 13 lost 0
+166 steps, old then k1: 1727 put-downs in both (1748, 1758); lost 567 then 550; newly lost 36, newly kept 53
+166 steps, old then k3: 1725 put-downs in both (1748, 1754); lost 566 then 545; newly lost 21, newly kept 42
+166 steps, old then k4: 1725 put-downs in both (1748, 1754); lost 566 then 544; newly lost 19, newly kept 41
+hh_old166.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 4
+hh_old166.tsv 5,885 to 5,960: 18 lost 8
+hh_old166.tsv slide 7,200 to 7,300: 12 lost 0
+hh_old166.tsv brake 7,300 to 7,340: 5 lost 1
+hh_old166.tsv 7,340 to 7,420: 13 lost 11
+hh_k1166.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 6
+hh_k1166.tsv 5,885 to 5,960: 18 lost 10
+hh_k1166.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k1166.tsv brake 7,300 to 7,340: 5 lost 1
+hh_k1166.tsv 7,340 to 7,420: 13 lost 7
+hh_k3166.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 5
+hh_k3166.tsv 5,885 to 5,960: 18 lost 10
+hh_k3166.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k3166.tsv brake 7,300 to 7,340: 5 lost 1
+hh_k3166.tsv 7,340 to 7,420: 13 lost 7
+hh_k4166.tsv bend 5,990: put down 5,840 to 5,885: 12 lost 4
+hh_k4166.tsv 5,885 to 5,960: 18 lost 9
+hh_k4166.tsv slide 7,200 to 7,300: 12 lost 0
+hh_k4166.tsv brake 7,300 to 7,340: 5 lost 1
+hh_k4166.tsv 7,340 to 7,420: 13 lost 7

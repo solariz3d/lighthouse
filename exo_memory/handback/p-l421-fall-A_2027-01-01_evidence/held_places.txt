@@ -1,0 +1,9 @@
+him_a old 39 of 1280
+him_a k1 42 of 1280
+him_a k4 40 of 1280
+him_b old 74 of 1216
+him_b k1 75 of 1216
+him_b k4 77 of 1216
+K_a old 8 of 1600
+K_a k1 8 of 1600
+K_a k4 8 of 1600

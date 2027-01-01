@@ -1,0 +1,5 @@
+H_calm5-end over 5211 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.090 (signed +0.001)
+  where it steers right: -0.264, the mirrored one -0.254 (1852 moments); left: 0.247, 0.260 (1293)
+at [5410.0, 5412.0, 5413.0, 5414.0] row 5372 370 km/h | game: widest nose 0 | practice lost 64/64, widest nose: middle 19, 1 in 10 over 19
+   after 1 s: km/h game 366 practice NaN | d game 12.8 practice NaN
+   after 2 s: km/h game 371 practice NaN | d game 13.4 practice NaN

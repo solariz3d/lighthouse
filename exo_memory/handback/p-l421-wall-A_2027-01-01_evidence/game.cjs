@@ -1,0 +1,7 @@
+// each pass of 2,100..2,700 in the game's logs: at marks: km/h, nose, d, foot/over, load
+const fs=require('fs');const M=[2000,2100,2150,2200,2230,2260,2300,2350,2400,2450,2500,2530,2560,2600,2700];
+for(const f of process.argv.slice(2)){const L=fs.readFileSync(f,'utf8').split('\n');const h=L[0].trim().split('\t'),c=n=>h.indexOf(n);const I=['t','row','d','v','nose','p_stick','foot','override','p_gas','p_brake','p_burner','load0','load1','load2','load3','left','right'].map(c);
+const s=L.slice(1).filter(x=>x).map(l=>{const q=l.split('\t');return I.map(k=>k<0?NaN:+q[k])});let pass=[];const out=[];let cur=null;
+for(let i=1;i<s.length;i++){const r=s[i][1];if(r>1990&&r<2720&&s[i][3]>5){if(!cur||r<cur[cur.length-1][1]-60||s[i][0]-cur[cur.length-1][0]>1){if(cur)out.push(cur);cur=[]}cur.push(s[i])}}if(cur)out.push(cur);
+for(const p of out){if(p[0][1]>2110)continue;console.log('#',f.split(/[\\/]/).pop(),'t',p[0][0].toFixed(0),'to row',p[p.length-1][1].toFixed(0),'in',(p[p.length-1][0]-p[0][0]).toFixed(2),'s');
+const g=(k,fn)=>M.map(m=>{const q=p.find(x=>x[1]>=m);return (q?fn(q):'-').padStart(5)}).join('');console.log(' row  '+M.map(m=>String(m).padStart(5)).join(''));console.log(' km/h '+g(0,q=>(q[3]*3.6).toFixed(0)));console.log(' nose '+g(0,q=>(q[4]*57.3).toFixed(0)));console.log(' d    '+g(0,q=>q[2].toFixed(1)));console.log(' foot '+g(0,q=>(q[8]-q[9]).toFixed(1)));console.log(' over '+g(0,q=>q[10].toFixed(0)));console.log(' stick'+g(0,q=>q[5].toFixed(1)))}}

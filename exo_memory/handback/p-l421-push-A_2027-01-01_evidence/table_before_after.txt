@@ -1,0 +1,72 @@
+## look_l.tsv 2199
+nose 8-10 need 2-5 320-500 | flat   20 -0.15 g aside -0.2 m, lost 0 | override    9 -0.43 g aside -0.5 m, lost 1
+nose 8-10 need 5-8 320-500 | flat    3    -   aside - m, lost 0 | override   62 -0.76 g aside -1.0 m, lost 11
+nose 10-20 need 2-5 200-320 | flat  137 +0.19 g aside 0.3 m, lost 1 | override   16 -0.26 g aside -1.4 m, lost 0
+nose 10-20 need 2-5 320-500 | flat  120 -0.15 g aside -0.3 m, lost 0 | override   43 -0.28 g aside -0.1 m, lost 0
+nose 10-20 need 5-8 200-320 | flat   36 -0.06 g aside -0.8 m, lost 0 | override   23 -0.59 g aside -1.4 m, lost 1
+nose 10-20 need 5-8 320-500 | flat   97 +0.08 g aside 0.1 m, lost 1 | override  303 -0.65 g aside -1.2 m, lost 35
+nose 10-20 need 8-14 200-320 | flat   14 +0.06 g aside -0.4 m, lost 0 | override   17 -0.12 g aside -1.6 m, lost 4
+nose 10-20 need 8-14 320-500 | flat   66 +0.00 g aside -0.1 m, lost 0 | override  168 -0.53 g aside -0.7 m, lost 27
+nose 20-35 need 2-5 200-320 | flat  110 +0.00 g aside -0.6 m, lost 0 | override   12 -0.06 g aside -0.4 m, lost 0
+nose 20-35 need 5-8 200-320 | flat  107 -0.19 g aside -1.8 m, lost 2 | override   41 -0.44 g aside -2.6 m, lost 3
+nose 20-35 need 5-8 320-500 | flat   71 +0.07 g aside -0.2 m, lost 1 | override   12 -0.42 g aside -1.1 m, lost 2
+nose 20-35 need 8-14 200-320 | flat   88 -0.13 g aside -0.9 m, lost 6 | override   51 -0.38 g aside -1.8 m, lost 20
+nose 20-35 need 8-14 320-500 | flat   68 +0.00 g aside -0.6 m, lost 3 | override   17 -0.24 g aside -1.4 m, lost 4
+nose 35-60 need 5-8 200-320 | flat   33 -0.13 g aside -1.2 m, lost 2 | override   14 -0.22 g aside -1.5 m, lost 1
+nose 35-60 need 8-14 200-320 | flat   10 -0.26 g aside -1.5 m, lost 1 | override   10 -0.26 g aside -1.5 m, lost 2
+- by place, nose 10-35, over 300 km/h, need 5 on
+  250 | flat   46 -0.13 g aside -1.8 m, lost 0 | override   76 -0.46 g aside -1.2 m, lost 6 | other   14 +0.26 g aside 1.0 m, lost 0
+  500 | flat    5    -   aside - m, lost 0 | override  245 -0.56 g aside -1.2 m, lost 31 | other    0    -   aside - m, lost 0
+  750 | flat    4    -   aside - m, lost 1 | override   73 -0.97 g aside -1.1 m, lost 13 | other    0    -   aside - m, lost 0
+ 1000 | flat   20 -0.28 g aside -0.4 m, lost 0 | override   75 -0.79 g aside -0.9 m, lost 12 | other    0    -   aside - m, lost 0
+ 1250 | flat   11 -0.52 g aside 0.6 m, lost 2 | override   42 -0.63 g aside -0.3 m, lost 18 | other    6    -   aside - m, lost 0
+ 1500 | flat   12 +0.27 g aside -2.5 m, lost 0 | override    0    -   aside - m, lost 0 | other   16 +0.31 g aside -0.2 m, lost 0
+ 1750 | flat    5    -   aside - m, lost 1 | override    0    -   aside - m, lost 0 | other   10 +0.20 g aside -1.1 m, lost 0
+ 2250 | flat   28 -0.46 g aside -1.1 m, lost 0 | override   36 -0.20 g aside -1.5 m, lost 6 | other    0    -   aside - m, lost 0
+ 2500 | flat   56 +0.00 g aside -0.1 m, lost 0 | override    5    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 2750 | flat   16 +0.00 g aside -0.2 m, lost 0 | override   23 -0.58 g aside -1.9 m, lost 12 | other    5    -   aside - m, lost 0
+ 3000 | flat   30 -0.08 g aside -1.2 m, lost 0 | override    0    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 3750 | flat    0    -   aside - m, lost 0 | override   29 -0.08 g aside -0.0 m, lost 5 | other    0    -   aside - m, lost 0
+ 4000 | flat   13 +0.19 g aside 1.8 m, lost 0 | override    1    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 4250 | flat   18 -0.08 g aside 0.0 m, lost 1 | override    0    -   aside - m, lost 0 | other    4    -   aside - m, lost 0
+ 4500 | flat   16 -0.08 g aside -0.8 m, lost 1 | override    0    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+ 4750 | flat    4    -   aside - m, lost 0 | override    0    -   aside - m, lost 0 | other   13 -0.72 g aside -0.7 m, lost 0
+ 7000 | flat    7    -   aside - m, lost 1 | override    0    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+ 8500 | flat   69 +0.26 g aside 0.8 m, lost 0 | override    0    -   aside - m, lost 0 | other    3    -   aside - m, lost 0
+ 8750 | flat   44 +0.13 g aside -0.2 m, lost 0 | override    5    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+## look_n.tsv 2381
+nose 8-10 need 2-5 320-500 | flat   20 -0.15 g aside -0.2 m, lost 0 | override    9 -0.22 g aside -0.5 m, lost 1
+nose 8-10 need 5-8 320-500 | flat    3    -   aside - m, lost 0 | override   71 +0.18 g aside 0.6 m, lost 0
+nose 10-20 need 2-5 200-320 | flat  134 +0.19 g aside 0.4 m, lost 1 | override   17 -0.16 g aside -0.6 m, lost 0
+nose 10-20 need 2-5 320-500 | flat  121 -0.15 g aside -0.3 m, lost 0 | override   43 +0.00 g aside 0.6 m, lost 0
+nose 10-20 need 5-8 200-320 | flat   37 -0.06 g aside -0.9 m, lost 1 | override   23 -0.21 g aside 0.1 m, lost 0
+nose 10-20 need 5-8 320-500 | flat   99 +0.08 g aside 0.3 m, lost 2 | override  339 +0.00 g aside 0.3 m, lost 2
+nose 10-20 need 8-14 200-320 | flat   14 +0.00 g aside -0.6 m, lost 0 | override   17 -0.06 g aside -1.9 m, lost 3
+nose 10-20 need 8-14 320-500 | flat   67 +0.00 g aside 0.1 m, lost 0 | override  203 +0.00 g aside 0.4 m, lost 2
+nose 20-35 need 2-5 200-320 | flat  121 +0.06 g aside -0.4 m, lost 0 | override   16 +0.00 g aside 0.2 m, lost 0
+nose 20-35 need 5-8 200-320 | flat  120 -0.21 g aside -1.3 m, lost 3 | override   38 -0.20 g aside -1.7 m, lost 0
+nose 20-35 need 5-8 320-500 | flat   80 +0.00 g aside -0.2 m, lost 1 | override   14 -0.15 g aside -0.5 m, lost 0
+nose 20-35 need 8-14 200-320 | flat  103 -0.13 g aside -0.8 m, lost 4 | override   48 -0.07 g aside -1.5 m, lost 8
+nose 20-35 need 8-14 320-500 | flat   74 +0.00 g aside -0.3 m, lost 2 | override   16 +0.08 g aside -0.4 m, lost 0
+nose 35-60 need 5-8 200-320 | flat   36 -0.13 g aside -1.1 m, lost 2 | override   13 -0.13 g aside -1.6 m, lost 0
+nose 35-60 need 8-14 200-320 | flat   13 -0.19 g aside -1.2 m, lost 1 | override    9 -0.06 g aside -0.5 m, lost 0
+- by place, nose 10-35, over 300 km/h, need 5 on
+  250 | flat   56 -0.06 g aside -1.3 m, lost 0 | override   73 +0.00 g aside 0.1 m, lost 1 | other   10 +0.06 g aside 1.1 m, lost 0
+  500 | flat    5    -   aside - m, lost 0 | override  253 +0.00 g aside 0.2 m, lost 0 | other    0    -   aside - m, lost 0
+  750 | flat    5    -   aside - m, lost 2 | override  103 +0.00 g aside 0.5 m, lost 1 | other    0    -   aside - m, lost 0
+ 1000 | flat   22 -0.29 g aside 0.4 m, lost 0 | override  103 +0.00 g aside 0.5 m, lost 0 | other    0    -   aside - m, lost 0
+ 1250 | flat   11 -0.52 g aside 1.0 m, lost 1 | override   56 -0.10 g aside 0.9 m, lost 5 | other    6    -   aside - m, lost 0
+ 1500 | flat   13 +0.44 g aside -2.1 m, lost 0 | override    0    -   aside - m, lost 0 | other   12 +0.36 g aside -1.3 m, lost 0
+ 1750 | flat    6    -   aside - m, lost 1 | override    0    -   aside - m, lost 0 | other   10 +0.26 g aside -0.9 m, lost 0
+ 2250 | flat   35 -0.15 g aside -0.4 m, lost 0 | override   39 -0.13 g aside -1.2 m, lost 2 | other    0    -   aside - m, lost 0
+ 2500 | flat   56 +0.00 g aside -0.1 m, lost 0 | override    5    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 2750 | flat   19 -0.13 g aside -0.0 m, lost 0 | override   19 -0.20 g aside -1.1 m, lost 4 | other    6    -   aside - m, lost 0
+ 3000 | flat   31 -0.08 g aside -1.2 m, lost 0 | override    0    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 3750 | flat    0    -   aside - m, lost 0 | override   27 +0.00 g aside 0.3 m, lost 3 | other    0    -   aside - m, lost 0
+ 4000 | flat   13 +0.19 g aside 3.1 m, lost 0 | override    2    -   aside - m, lost 0 | other    0    -   aside - m, lost 0
+ 4250 | flat   15 +0.09 g aside 0.5 m, lost 0 | override    0    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+ 4500 | flat   19 -0.23 g aside -1.6 m, lost 1 | override    0    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+ 4750 | flat    5    -   aside - m, lost 0 | override    0    -   aside - m, lost 0 | other   12 -0.78 g aside -0.7 m, lost 0
+ 7000 | flat    6    -   aside - m, lost 1 | override    0    -   aside - m, lost 0 | other    5    -   aside - m, lost 0
+ 8500 | flat   72 +0.22 g aside 0.7 m, lost 1 | override    0    -   aside - m, lost 0 | other    3    -   aside - m, lost 0
+ 8750 | flat   51 +0.21 g aside -0.2 m, lost 0 | override    5    -   aside - m, lost 0 | other    4    -   aside - m, lost 0

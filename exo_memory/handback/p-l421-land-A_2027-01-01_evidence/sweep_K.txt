@@ -1,0 +1,41 @@
+K_more-1 over 9922 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.092 (signed +0.017)
+  where it steers right: -0.263, the mirrored one -0.243 (2723 moments); left: 0.234, 0.242 (2241)
+nose -16: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 16
+   after 1 s: km/h game 340 practice 352 | d game 5.1 practice 0.7
+   after 2 s: km/h game 260 practice 257 | d game 7.3 practice 6.0
+nose -12: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 12
+   after 1 s: km/h game 340 practice 352 | d game 5.1 practice 1.3
+   after 2 s: km/h game 260 practice 258 | d game 7.3 practice 6.3
+nose -8: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 8, 1 in 10 over 8
+   after 1 s: km/h game 340 practice 352 | d game 5.1 practice 1.9
+   after 2 s: km/h game 260 practice 258 | d game 7.3 practice 6.6
+nose -4: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 6
+   after 1 s: km/h game 340 practice 351 | d game 5.1 practice 2.6
+   after 2 s: km/h game 260 practice 259 | d game 7.3 practice 6.8
+nose 0: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 6
+   after 1 s: km/h game 340 practice 350 | d game 5.1 practice 3.1
+   after 2 s: km/h game 260 practice 258 | d game 7.3 practice 6.9
+nose 4: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 5, 1 in 10 over 6
+   after 1 s: km/h game 340 practice 349 | d game 5.1 practice 3.4
+   after 2 s: km/h game 260 practice 257 | d game 7.3 practice 6.9
+nose 8: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 8, 1 in 10 over 8
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 4.1
+   after 2 s: km/h game 260 practice 259 | d game 7.3 practice 6.9
+nose 12: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 12, 1 in 10 over 12
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 4.6
+   after 2 s: km/h game 260 practice 260 | d game 7.3 practice 7.0
+nose 14: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 14, 1 in 10 over 14
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 4.8
+   after 2 s: km/h game 260 practice 261 | d game 7.3 practice 7.1
+nose 16: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 16
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 5.0
+   after 2 s: km/h game 260 practice 262 | d game 7.3 practice 7.2
+nose 18: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 18
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 5.2
+   after 2 s: km/h game 260 practice 262 | d game 7.3 practice 7.2
+nose 20: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 5.4
+   after 2 s: km/h game 260 practice 263 | d game 7.3 practice 7.3
+nose 24: at [] row 5379 344 km/h | game: widest nose 6 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+   after 1 s: km/h game 340 practice 347 | d game 5.1 practice 5.6
+   after 2 s: km/h game 260 practice 264 | d game 7.3 practice 7.4

@@ -1,0 +1,111 @@
+load 100-130 nose 5-8 | his over   0 -                                    | our over   2 -                                    | his flat   6 gap -0.27 he 5.9 tab 5.9 load 109 348 | our flat   0 -                                   
+load 100-130 nose 8-11 | his over   5 gap -0.85 he 5.5 tab 4.6 load 126 346 | our over   0 -                                    | his flat   2 -                                    | our flat   8 gap -0.34 he 5.3 tab 4.9 load 105 360
+load 100-130 nose 11-14 | his over   4 gap -0.11 he 4.1 tab 4.1 load 110 382 | our over  16 gap -0.25 he 6.1 tab 5.8 load 107 361 | his flat   2 -                                    | our flat  33 gap -0.15 he 6.1 tab 5.9 load 113 362
+load 100-130 nose 14-17 | his over   5 gap 0.07 he 4.9 tab 5.2 load 114 385 | our over  14 gap -0.12 he 7.2 tab 7.1 load 120 358 | his flat  10 gap 0.40 he 6.6 tab 7.0 load 116 403 | our flat  83 gap 0.07 he 6.8 tab 6.9 load 112 398
+load 100-130 nose 17-20 | his over   1 -                                    | our over  10 gap -0.08 he 7.9 tab 7.8 load 125 429 | his flat   8 gap 0.28 he 7.2 tab 7.5 load 113 418 | our flat  31 gap 0.05 he 7.5 tab 7.6 load 117 407
+load 100-130 nose 20-23 | his over   1 -                                    | our over   1 -                                    | his flat   9 gap 0.08 he 8.0 tab 8.1 load 117 372 | our flat   1 -                                   
+load 100-130 nose 23-26 | his over   1 -                                    | our over   0 -                                    | his flat  17 gap 0.02 he 8.0 tab 7.9 load 119 371 | our flat   0 -                                   
+load 100-130 nose 26-29 | his over   0 -                                    | our over   0 -                                    | his flat  11 gap -0.49 he 8.6 tab 8.2 load 112 372 | our flat   0 -                                   
+load 100-130 nose 29-32 | his over   0 -                                    | our over   0 -                                    | his flat   6 gap 0.31 he 8.4 tab 8.5 load 114 344 | our flat   0 -                                   
+load 130-155 nose 8-11 | his over  61 gap -0.66 he 6.1 tab 5.6 load 142 362 | our over   0 -                                    | his flat   6 gap 0.46 he 6.7 tab 7.3 load 134 353 | our flat   0 -                                   
+load 130-155 nose 11-14 | his over 107 gap -0.58 he 6.9 tab 6.3 load 142 377 | our over   9 gap -0.22 he 6.6 tab 6.4 load 134 382 | his flat   8 gap 0.24 he 7.2 tab 7.8 load 140 376 | our flat   4 gap 0.39 he 6.5 tab 7.0 load 133 370
+load 130-155 nose 14-17 | his over  68 gap -0.45 he 8.0 tab 7.6 load 145 387 | our over  16 gap -0.05 he 7.9 tab 7.8 load 139 420 | his flat  12 gap 0.28 he 7.6 tab 8.2 load 139 359 | our flat   1 -                                   
+load 130-155 nose 17-20 | his over  22 gap -0.45 he 8.5 tab 8.3 load 149 386 | our over  38 gap 0.20 he 8.6 tab 8.8 load 141 450 | his flat  17 gap -0.04 he 8.2 tab 8.5 load 140 378 | our flat   6 gap 0.40 he 8.5 tab 8.9 load 148 452
+load 130-155 nose 20-23 | his over   4 gap -0.89 he 8.9 tab 8.5 load 146 384 | our over   5 gap 0.13 he 9.1 tab 9.5 load 144 454 | his flat   3 -                                    | our flat   3 -                                   
+load 130-155 nose 23-26 | his over   0 -                                    | our over   1 -                                    | his flat   8 gap 0.01 he 9.1 tab 9.1 load 136 391 | our flat   0 -                                   
+load 155-200 nose 8-11 | his over  49 gap -0.94 he 6.1 tab 5.2 load 165 437 | our over   0 -                                    | his flat   3 -                                    | our flat   0 -                                   
+load 155-200 nose 11-14 | his over  73 gap -0.95 he 7.7 tab 6.7 load 164 455 | our over   0 -                                    | his flat   7 gap -0.71 he 7.8 tab 7.2 load 168 465 | our flat   0 -                                   
+load 155-200 nose 14-17 | his over  67 gap -0.77 he 8.2 tab 7.6 load 166 476 | our over   5 gap -0.22 he 8.2 tab 7.8 load 164 407 | his flat  11 gap -0.85 he 8.5 tab 7.6 load 175 500 | our flat   0 -                                   
+load 155-200 nose 17-20 | his over  17 gap -0.90 he 8.9 tab 8.4 load 168 487 | our over   1 -                                    | his flat   6 gap -0.57 he 8.8 tab 8.0 load 167 466 | our flat   0 -                                   
+load 155-200 nose 26-29 | his over   0 -                                    | our over   0 -                                    | his flat   5 gap -0.62 he 10.0 tab 9.9 load 166 400 | our flat   0 -                                   
+450 | his 15 gap -0.75 nose 10 346 load 140/0 | ours -
+525 | his 92 gap -0.76 nose 11 365 load 141/0 | ours -
+600 | his 83 gap -0.45 nose 15 383 load 147/0 | ours 7 gap -0.12 nose 17 345 load 118/119
+675 | his 74 gap -0.66 nose 13 408 load 148/0 | ours 18 gap -0.18 nose 14 359 load 113/113
+750 | his 48 gap -0.94 nose 10 431 load 166/0 | ours 17 gap -0.29 nose 14 393 load 141/137
+825 | his 14 gap -0.90 nose 13 449 load 159/0 | ours 14 gap -0.01 nose 16 414 load 139/137
+900 | his 38 gap -0.93 nose 12 459 load 161/0 | ours 12 gap -0.02 nose 17 434 load 134/130
+975 | his 20 gap -0.84 nose 14 477 load 173/0 | ours 11 gap 0.20 nose 19 446 load 146/143
+1050 | his 16 gap -0.80 nose 16 483 load 159/0 | ours 9 gap 0.20 nose 19 450 load 132/129
+1125 | his 27 gap -0.86 nose 16 481 load 172/0 | ours 9 gap 0.09 nose 20 454 load 142/136
+1200 | his 26 gap -0.57 nose 15 485 load 156/0 | ours 12 gap -0.04 nose 18 458 load 134/134
+1275 | his 20 gap -0.59 nose 14 499 load 163/0 | ours 4 gap 0.32 nose 19 466 load 137/138
+1350 | his 9 gap -1.12 nose 17 519 load 196/0 | ours -
+1425 | his 3 gap -1.09 nose 16 532 load 207/0 | ours -
+- 280-340 km/h: load | his flat | his over | our flat | our over
+  40-60    |  59  0.12 |  10 -0.05 |  11 -0.01 |  21  0.16
+  60-80    |  82  0.06 |  27 -0.21 |  11 -0.18 |  17 -0.08
+  80-100   |  23  0.04 |  37 -0.54 |  26 -0.18 |  15 -0.21
+  100-120  |  16 -0.10 |  19 -0.54 |  37  0.04 |  18 -0.32
+  120-140  |   7  0.02 |  72 -0.56 |   0    - |   0    -
+  140-160  |   3    - |  21 -0.59 |   0    - |   0    -
+- 340-400 km/h: load | his flat | his over | our flat | our over
+  40-60    |  17 -0.04 |   8  0.04 |   7 -0.12 |  20  0.10
+  60-80    | 127 -0.14 |  21 -0.06 |   3    - |  28 -0.03
+  80-100   |  30 -0.16 |  12 -0.06 |   8 -0.19 |   6 -0.38
+  100-120  |  15 -0.08 |  12 -0.09 |  77 -0.03 |  20 -0.25
+  120-140  |  30  0.44 |  74 -0.40 |  16  0.22 |  19 -0.22
+  140-160  |  10  0.24 | 130 -0.64 |   1    - |   4    -
+  160-180  |   1    - |   5 -0.85 |   0    - |   0    -
+- 400-460 km/h: load | his flat | his over | our flat | our over
+  40-60    |  24 -0.16 |   0    - |   0    - |   5  0.17
+  60-80    |  31  0.19 |   0    - |   3    - |   0    -
+  80-100   |  16  0.23 |   0    - |   6 -0.07 |   1    -
+  100-120  |  14 -0.02 |   0    - |  51  0.07 |   2    -
+  120-140  |   8  0.29 |  17 -0.38 |  15  0.11 |  24  0.04
+  140-160  |  10 -0.07 |  66 -0.58 |   4    - |  34  0.08
+  160-180  |   5 -0.01 |  56 -0.94 |   0    - |   3    -
+  180-200  |   2    - |   7 -0.83 |   0    - |   0    -
+- 460-540 km/h: load | his flat | his over | our flat | our over
+  120-140  |   4    - |   4    - |   2    - |   9  0.14
+  140-160  |   2    - |  35 -0.60 |   4    - |   1    -
+  160-180  |  15 -0.57 |  65 -0.91 |   0    - |   0    -
+  180-200  |   4    - |  20 -0.86 |   0    - |   0    -
+his override, looks of 9 decisions since the button: 0:  36 -0.86 | 1:  40 -0.63 | 2:  44 -0.69 | 3:  74 -0.40 | 5: 105 -0.47 | 8:  97 -0.54 | 12: 142 -0.58 | 20: 181 -0.62
+his flat, since it went up: 0:  51  0.27 | 1:  66  0.26 | 2:  41  0.09 | 3:  52  0.01 | 5:  72 -0.10 | 8: 240 -0.10
+## HIS
+nose 5-10 flat   88 gap -0.04 [-0.19 0.24] need 3.6 nose 7 361km/h load 67 across 3.2 tab 3.1 tabflat 3.1 burn 0.00 dkmh -0.6 dd96 0.2 lost 1
+nose 5-10 over   89 gap -0.66 [-0.88 -0.23] need 6.1 nose 9 369km/h load 137 across 5.0 tab 5.0 tabflat 5.0 burn 1.00 dkmh -0.7 dd96 -0.9 lost 12
+nose 10-20 flat  335 gap -0.05 [-0.24 0.28] need 5.6 nose 15 378km/h load 73 across 5.2 tab 5.1 tabflat 5.1 burn 0.00 dkmh -1.0 dd96 0.0 lost 3
+nose 10-20 over  573 gap -0.59 [-0.92 -0.28] need 7.3 nose 14 389km/h load 146 across 6.4 tab 6.4 tabflat 6.7 burn 1.00 dkmh -0.3 dd96 -1.2 lost 82
+nose 20-35 flat  277 gap -0.02 [-0.26 0.23] need 7.7 nose 26 334km/h load 97 across 7.2 tab 7.1 tabflat 7.1 burn 0.00 dkmh -1.4 dd96 -0.6 lost 4
+nose 20-35 over   91 gap -0.36 [-0.64 -0.12] need 8.1 nose 24 314km/h load 122 across 8.3 tab 8.3 tabflat 8.1 burn 1.00 dkmh -0.3 dd96 -1.6 lost 24
+  row 250 flat   55 gap -0.10 [-0.22 0.10] need 6.5 nose 28 313km/h load 59 across 5.5 tab 5.4 tabflat 5.4 burn 0.00 dkmh -1.5 dd96 -1.7 lost 0
+  row 250 over   86 gap -0.47 [-0.70 -0.25] need 5.9 nose 19 319km/h load 133 across 7.4 tab 7.4 tabflat 7.6 burn 1.00 dkmh 0.0 dd96 -1.2 lost 7
+  row 500 flat    5 -                  
+  row 500 over  291 gap -0.58 [-0.88 -0.31] need 6.8 nose 13 374km/h load 142 across 6.4 tab 6.3 tabflat 6.7 burn 1.00 dkmh -0.4 dd96 -1.3 lost 32
+  row 750 flat    5 -                  
+  row 750 over  104 gap -0.94 [-1.18 -0.57] need 7.0 nose 11 446km/h load 164 across 5.5 tab 5.6 tabflat 5.8 burn 1.00 dkmh -0.8 dd96 -1.2 lost 24
+  row 1000 flat   20 gap -0.25 [-0.76 0.02] need 8.2 nose 15 465km/h load 162 across 8.0 tab 8.0 tabflat 8.0 burn 0.00 dkmh -0.5 dd96 -0.4 lost 0
+  row 1000 over   75 gap -0.77 [-1.03 -0.49] need 8.3 nose 15 481km/h load 166 across 7.7 tab 7.6 tabflat 7.7 burn 1.00 dkmh 0.2 dd96 -1.0 lost 12
+  row 1250 flat   11 gap -0.50 [-1.58 -0.17] need 8.2 nose 16 504km/h load 175 across 7.4 tab 7.3 tabflat 7.3 burn 0.00 dkmh -0.9 dd96 0.6 lost 2
+  row 1250 over   42 gap -0.59 [-1.16 -0.45] need 8.5 nose 15 503km/h load 163 across 7.5 tab 7.5 tabflat 7.6 burn 1.00 dkmh 0.1 dd96 -1.0 lost 18
+  row 2250 flat   42 gap -0.18 [-0.51 0.02] need 7.3 nose 25 371km/h load 96 across 7.3 tab 7.3 tabflat 7.2 burn 0.00 dkmh -1.7 dd96 -0.6 lost 0
+  row 2250 over   56 gap -0.32 [-0.63 -0.03] need 5.2 nose 16 324km/h load 92 across 5.0 tab 5.0 tabflat 4.6 burn 1.00 dkmh -0.6 dd96 -1.1 lost 7
+  row 2500 flat   94 gap -0.03 [-0.16 0.07] need 5.1 nose 15 391km/h load 61 across 4.4 tab 4.3 tabflat 4.3 burn 0.00 dkmh -1.5 dd96 -0.0 lost 0
+  row 2500 over    5 -                  
+  row 2750 flat   17 gap -0.03 [-0.15 0.11] need 8.5 nose 26 322km/h load 126 across 9.0 tab 9.0 tabflat 9.0 burn 0.00 dkmh -0.2 dd96 -0.1 lost 0
+  row 2750 over   26 gap -0.59 [-0.74 -0.42] need 5.2 nose 17 321km/h load 95 across 5.4 tab 5.4 tabflat 5.2 burn 1.00 dkmh -0.9 dd96 -2.5 lost 12
+  row 3750 flat    0 -                  
+  row 3750 over   48 gap -0.09 [-0.33 0.07] need 8.8 nose 13 377km/h load 87 across 5.0 tab 5.0 tabflat 4.5 burn 1.00 dkmh -1.2 dd96 -0.1 lost 5
+## OURS
+nose 5-10 flat   10 gap -0.09 [-0.20 0.11] need 4.0 nose 7 382km/h load 41/39 across 2.2/2.2 tab 2.2 tabflat 2.2 burn 0.00 dkmh -0.7 dd96 -0.0 lost 0
+nose 5-10 over   38 gap -0.04 [-0.30 0.13] need 3.5 nose 8 354km/h load 55/54 across 3.0/3.2 tab 3.0 tabflat 2.7 burn 1.00 dkmh -1.2 dd96 -0.6 lost 1
+nose 10-20 flat  244 gap 0.03 [-0.13 0.17] need 6.5 nose 15 385km/h load 111/111 across 6.6/6.8 tab 6.6 tabflat 6.6 burn 0.00 dkmh -1.4 dd96 1.4 lost 0
+nose 10-20 over  179 gap -0.04 [-0.20 0.11] need 7.4 nose 15 372km/h load 118/119 across 6.6/7.1 tab 6.6 tabflat 6.7 burn 1.00 dkmh -0.1 dd96 -0.1 lost 0
+nose 20-35 flat   33 gap 0.11 [-0.04 0.36] need 4.6 nose 26 328km/h load 63/62 across 5.7/5.8 tab 5.6 tabflat 5.6 burn 0.00 dkmh -1.5 dd96 0.8 lost 0
+nose 20-35 over    9 gap 0.04 [-0.18 0.13] need 8.7 nose 22 454km/h load 136/133 across 9.4/9.6 tab 9.4 tabflat 9.4 burn 1.00 dkmh 0.8 dd96 -0.6 lost 0
+  row 500 flat   49 gap 0.00 [-0.11 0.12] need 6.0 nose 15 329km/h load 107/108 across 6.3/6.4 tab 6.3 tabflat 6.3 burn 0.00 dkmh -1.5 dd96 1.2 lost 0
+  row 500 over   41 gap -0.18 [-0.41 -0.06] need 6.5 nose 14 345km/h load 112/113 across 6.3/6.7 tab 6.3 tabflat 6.2 burn 1.00 dkmh 0.0 dd96 -0.3 lost 0
+  row 750 flat   63 gap -0.04 [-0.25 0.17] need 6.2 nose 14 373km/h load 113/114 across 6.4/6.6 tab 6.4 tabflat 6.4 burn 0.00 dkmh -1.3 dd96 1.3 lost 0
+  row 750 over   47 gap -0.08 [-0.29 0.08] need 8.1 nose 16 414km/h load 139/135 across 7.8/8.5 tab 7.8 tabflat 8.1 burn 1.00 dkmh -0.5 dd96 -0.2 lost 0
+  row 1000 flat   69 gap 0.05 [-0.07 0.17] need 6.9 nose 16 401km/h load 115/116 across 7.1/7.2 tab 7.1 tabflat 7.1 burn 0.00 dkmh -1.4 dd96 1.5 lost 0
+  row 1000 over   33 gap 0.10 [0.04 0.36] need 8.6 nose 19 452km/h load 143/137 across 8.8/9.2 tab 8.8 tabflat 8.8 burn 1.00 dkmh 0.5 dd96 0.2 lost 0
+  row 1250 flat   41 gap 0.14 [0.04 0.29] need 7.3 nose 17 421km/h load 115/115 across 7.3/7.4 tab 7.2 tabflat 7.2 burn 0.00 dkmh -1.2 dd96 1.8 lost 0
+  row 1250 over    8 gap 0.00 [-0.05 0.32] need 8.6 nose 18 465km/h load 131/133 across 8.6/9.2 tab 8.6 tabflat 8.7 burn 0.81 dkmh 0.3 dd96 2.0 lost 0
+  row 2250 flat    3 -                  
+  row 2250 over    7 gap -0.16 [-0.28 -0.16] need 4.1 nose 10 312km/h load 68/64 across 3.3/3.3 tab 3.3 tabflat 3.2 burn 1.00 dkmh -0.9 dd96 -0.3 lost 0
+  row 2500 flat   12 gap -0.04 [-0.13 0.11] need 4.4 nose 15 359km/h load 54/54 across 4.4/4.5 tab 4.4 tabflat 4.2 burn 0.00 dkmh -1.0 dd96 0.3 lost 0
+  row 2500 over   29 gap 0.02 [-0.12 0.13] need 3.8 nose 13 338km/h load 62/61 across 4.5/4.6 tab 4.5 tabflat 4.1 burn 1.00 dkmh -0.2 dd96 -0.5 lost 0
+  row 3750 flat    0 -                  
+  row 3750 over   36 gap -0.03 [-0.26 0.10] need 5.3 nose 10 361km/h load 55/54 across 3.7/3.8 tab 3.7 tabflat 3.2 burn 1.00 dkmh -0.1 dd96 -0.4 lost 0

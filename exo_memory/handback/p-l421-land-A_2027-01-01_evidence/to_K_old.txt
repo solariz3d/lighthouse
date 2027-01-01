@@ -1,0 +1,5 @@
+K_more-1 over 9922 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.092 (signed +0.017)
+  where it steers right: -0.263, the mirrored one -0.243 (2723 moments); left: 0.234, 0.242 (2241)
+at [5538.0, 5540.0, 5542.0, 5547.0, 5550.0, 5553.0] row 5379 344 km/h | game: widest nose 6 | practice lost 6/64, widest nose: middle 14, 1 in 10 over 14
+   after 1 s: km/h game 340 practice 348 | d game 5.1 practice 6.7
+   after 2 s: km/h game 260 practice 264 | d game 7.3 practice 7.7

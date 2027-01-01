@@ -1,0 +1,12 @@
+const fs=require('fs');let f='hook/src/main.rs',s=fs.readFileSync(f,'utf8');const r=(a,b)=>{if(s.split(a).length!==2)throw Error('not once '+a.slice(0,90));s=s.replace(a,()=>b)};
+r('thread_local! { static SAW',`/// bank noses <list> <track> <drive.tsv> <s> : put down every 0.25 s and given the game's presses so long: the nose then, game and practice, and the pushes the tables say at the game's own nose and load
+fn noses(a: &[String]) {
+    let w = world(&a[0], &a[1]); let tr = &w.w.tracks[0]; let (r, c) = (&tr.road, &tr.car); let dr = drive(&a[2], r, w.w.figures.mass); let long: f64 = a[3].parse().unwrap(); let n = r.n as f64; let mut last = -1.0;
+    println!("row\\tkmh\\tnose0\\tnose\\tnose_p\\tload\\tstick\\tfoot\\tyaw\\tyaw_p\\tv_p\\tacross\\tacross_f\\tonward\\tonward_f\\tover\\td\\td_p\\trate");
+    for i in 0..dr.len() { let o = &dr[i]; if !o.ok || o.v < 40.0 || o.t - last < 0.25 { continue; } last = o.t; let m = (long / 0.012) as usize; if i + m + 6 >= dr.len() || !dr[i..=i + m + 5].iter().all(|x| x.ok && x.load.iter().sum::<f32>() > 2.0) { continue; }
+        if (0..=m + 20).step_by(8).any(|k| dr.get(i + k).map_or(true, |x| r.flight(Row::new(x.row.rem_euclid(n))).is_some())) { continue; }
+        let x = one(&w, &dr, i, long, |_, _, _| {}); let e = &dr[i + m]; if x.len() <= m { continue; } let y = x[m]; let sg = if e.nose < 0.0 { -1.0 } else { 1.0 }; let mut z = [0f32; 9]; for k in i..i + m { let q = &dr[k]; let g = r.at(Row::new(q.row.rem_euclid(n)), q.d); let l: f32 = q.load.iter().sum(); let h = c.hold(q.nose, l - c.air(q.v), q.v, &feet(q)); let kk = if q.nose < 0.0 { -1.0 } else { 1.0 }; for (z, v) in z.iter_mut().zip([l, q.stick * sg, q.gas - q.brake, (q.turn * q.v - g.side) * sg, kk * h.across * sg, q.on - g.along, h.along, q.burner, 0.0]) { *z += v / m as f32; } } let b = (dr[i + m + 4].nose - dr[i + m - 4].nose) / (dr[i + m + 4].t - dr[i + m - 4].t) as f32 * sg;
+        println!("{:.0}\\t{}", o.row.rem_euclid(n), [e.v * 3.6, (o.nose * sg).to_degrees(), (e.nose * sg).to_degrees(), (y.1 * sg).to_degrees(), z[0], z[1], z[2], e.yaw * sg, 0.0, y.2 * 3.6, z[3], z[4], z[5], z[6], z[7], e.d, y.0, b.to_degrees()].map(|q| format!("{q:.3}")).join("\\t")); }
+}
+thread_local! { static SAW`);
+r('"roll" => roll(&a[1..]),','"roll" => roll(&a[1..]), "noses" => noses(&a[1..]),');fs.writeFileSync(f,s);

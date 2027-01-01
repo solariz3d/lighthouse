@@ -1,0 +1,4 @@
+const fs=require('fs');const p='thr/src/main.rs';let s=fs.readFileSync(p,'utf8');const rep=(a,b)=>{if(s.split(a).length!==2)throw Error('anchor '+a.slice(0,50));s=s.replace(a,b)};
+rep('const ID: &str = "thunderhead_raceway__no_dogbowls";\n','');rep('fn main() {\n','fn main() {\n    let id = std::env::var("ROAD").unwrap_or("thunderhead_raceway__no_dogbowls".into());\n');rep('all.track(ID)','all.track(&id)');
+rep('load_g\\tacross_g\\ttable_g\\n','load_g\\tacross_g\\ttable_g\\tnose_m\\tpress_m\\tv_m\\n');rep('let mut row = [0.0f32; 7];','let mut row = [0.0f32; 7]; let mut mm = [0.0f32; 3];');rep('c[3] += y.burner;','c[3] += y.burner; mm[0] += y.nose.abs() / 20.0; mm[1] += (y.weight * 9.81 - air) / 20.0; mm[2] += y.speed / 20.0;');
+rep('\\t{:.1}\\t{:.1}\\t{:.1}", zz.row','\\t{:.1}\\t{:.1}\\t{:.1}\\t{:.4}\\t{:.2}\\t{:.2}", zz.row');rep('c[8], c[9], c[10]);','c[8], c[9], c[10], mm[0], mm[1], mm[2]);');fs.writeFileSync(p,s);

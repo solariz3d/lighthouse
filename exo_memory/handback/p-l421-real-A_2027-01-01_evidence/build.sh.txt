@@ -1,0 +1,2 @@
+# build.sh <suffix>: repository code + hooks + the force reader -> ../fast/{roll,wall,hisg}_<suffix>.exe; fails loudly
+set -e; cd C:/consonance-scratch/a-l421-out/fast; rm -f roll_$1.exe; node hooks_w.cjs; cd ../real; node hook_forces.cjs; cd ../fast; bash mk.sh $1 | grep -E "^error" -A6 || true; test -s roll_$1.exe; echo built $1

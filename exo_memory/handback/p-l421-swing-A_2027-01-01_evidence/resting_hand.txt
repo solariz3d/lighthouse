@@ -1,0 +1,24 @@
+## rest from 0 s
+H_calm5-end: lost before 28, at the jump 9, on 59 | lip: across +3.8 turning -2.4 (-5.1 to -0.6) swing 13 | touch nose off 6 (3 to 10) 
+K_more-1: lost before 26, at the jump 5, on 65 | lip: across +3.3 turning +1.0 (-0.7 to +3.1) swing 23 | touch nose off 4 (2 to 11) 
+long_none-3: lost before 22, at the jump 1, on 73 | lip: across +2.2 turning -8.7 (-10.7 to -4.4) swing 16 | touch nose off 13 (7 to 19) 
+l2_own-4: lost before 22, at the jump 4, on 70 | lip: across +2.2 turning -8.5 (-12.3 to -5.5) swing 19 | touch nose off 14 (8 to 23) 
+l2_him-4: lost before 54, at the jump 1, on 41 | lip: across -2.4 turning +3.2 (-0.5 to +5.2) swing 15 | touch nose off 7 (4 to 12) 
+## rest from 0.3 s
+H_calm5-end: lost before 28, at the jump 17, on 51 | lip: across +3.8 turning -1.3 (-3.9 to +0.4) swing 12 | touch nose off 4 (2 to 8) 
+K_more-1: lost before 26, at the jump 13, on 57 | lip: across +3.3 turning -2.1 (-3.7 to +0.3) swing 21 | touch nose off 5 (2 to 8) 
+long_none-3: lost before 22, at the jump 7, on 67 | lip: across +2.2 turning -0.6 (-3.1 to +0.8) swing 12 | touch nose off 4 (2 to 7) 
+l2_own-4: lost before 22, at the jump 30, on 44 | lip: across +2.2 turning -1.6 (-3.8 to +1.1) swing 13 | touch nose off 5 (3 to 9) 
+l2_him-4: lost before 54, at the jump 0, on 42 | lip: across -2.5 turning +0.1 (-2.3 to +2.2) swing 9 | touch nose off 4 (2 to 7) 
+## rest from 0.6 s
+H_calm5-end: lost before 28, at the jump 68, on 0 | lip: across NaN turning NaN (NaN to NaN) swing undefined | touch nose off NaN (NaN to NaN) 
+K_more-1: lost before 26, at the jump 53, on 17 | lip: across +3.1 turning -2.0 (-3.0 to +0.7) swing 7 | touch nose off 5 (4 to 8) 
+long_none-3: lost before 22, at the jump 28, on 46 | lip: across +2.4 turning -0.8 (-3.2 to +0.7) swing 6 | touch nose off 4 (2 to 7) 
+l2_own-4: lost before 22, at the jump 36, on 38 | lip: across +2.2 turning -1.6 (-3.3 to +1.0) swing 5 | touch nose off 5 (3 to 8) 
+l2_him-4: lost before 54, at the jump 1, on 41 | lip: across -2.1 turning -0.1 (-2.3 to +2.3) swing 2 | touch nose off 4 (2 to 6) 
+## rest from 0 s, weight evened
+H_calm5-end: lost before 29, at the jump 13, on 54 | lip: across +3.8 turning -0.5 (-2.7 to +1.4) swing 14 | touch nose off 5 (2 to 7) 
+K_more-1: lost before 28, at the jump 7, on 61 | lip: across +3.5 turning -1.6 (-5.2 to +0.8) swing 21 | touch nose off 7 (3 to 10) 
+long_none-3: lost before 22, at the jump 0, on 74 | lip: across +1.7 turning -9.3 (-12.5 to -5.6) swing 18 | touch nose off 14 (8 to 20) 
+l2_own-4: lost before 21, at the jump 3, on 72 | lip: across +1.9 turning -9.9 (-13.3 to -7.0) swing 23 | touch nose off 17 (12 to 23) 
+l2_him-4: lost before 60, at the jump 0, on 36 | lip: across -2.1 turning +2.1 (+0.2 to +4.7) swing 16 | touch nose off 5 (3 to 10) 

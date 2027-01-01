@@ -1,0 +1,10 @@
+drive      the game         full     mine    third
+him4_H     7400-7700        2/48     3/48    12/48
+own_G      300-600          7/48     0/48     0/48
+none3_G    5300-5600        1/48     0/48     0/48
+copy4_H    5300-5600        0/48     2/48     0/48
+H_G        5300-5600        3/48     7/48     1/48
+K_G        through         21/48    31/48    46/48
+H_H        8200-8500       15/48     2/48     0/48
+K_H        8600-8900        8/48     4/48     0/48
+log of the odds, higher is better full -19.3  mine -22.5  third -27.8

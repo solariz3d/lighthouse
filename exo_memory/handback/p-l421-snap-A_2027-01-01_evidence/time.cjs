@@ -1,0 +1,5 @@
+// time.cjs <folder>: the game's push across over the file's, by seconds since the record began; per drive; load over 30, nose 10 on
+const fs=require('fs');const D=process.argv[2];const Q=(v,p)=>{v=v.slice().sort((a,b)=>a-b);return v.length?v[Math.round((v.length-1)*p)]:NaN};const B=[0,4,6,8,10,12,14,16,18,20,25,30,40,60,200];
+console.log('drive'.padEnd(8),B.slice(1).map((b,i)=>`${B[i]}-${b}`.padStart(9)).join(''));const all=B.slice(1).map(()=>[]);
+for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.tsv'))){const L=fs.readFileSync(D+'/'+f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift();const c=B.slice(1).map(()=>[]);for(const r of L){const o=Object.fromEntries(h.map((k,i)=>[k,+r[i]]));if(Math.abs(o.across_f)<15||o.nose<10||o.load<30)continue;const i=B.findIndex((b,i)=>o.t>=b&&o.t<B[i+1]);if(i>=0){c[i].push(o.across/o.across_f);all[i].push(o.across/o.across_f)}}console.log(f.slice(0,-4).padEnd(8),c.map(v=>(v.length>3?`${Q(v,.5).toFixed(2)}(${v.length})`:'-').padStart(9)).join(''))}
+console.log('all'.padEnd(8),all.map(v=>(v.length>3?`${Q(v,.5).toFixed(2)}(${v.length})`:'-').padStart(9)).join(''));

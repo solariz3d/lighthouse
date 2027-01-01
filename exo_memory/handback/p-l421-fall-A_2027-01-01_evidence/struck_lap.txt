@@ -1,0 +1,5 @@
+2026-12-30_044329_thunderhead_raceway.tsv row 5997: nose to 81 for 0.43 s, 328 km/h in, least 203 in the 2 s after, then Some((-0.79428416, 270.87106, 6140.949551275607)) | 161 moments struck | HELD
+2026-12-30_044329_thunderhead_raceway.tsv row 5614: nose to 79 for 0.29 s, 432 km/h in, least 252 in the 2 s after, then Some((-43.664425, 284.94174, 5778.390290845986)) | 149 moments struck | HELD
+2026-12-30_044329_thunderhead_raceway.tsv row 5991: nose to 84 for 0.46 s, 311 km/h in, least 227 in the 2 s after, then Some((-0.2510161, 288.04895, 6155.827442900621)) | 163 moments struck | HELD
+2026-12-30_044329_thunderhead_raceway.tsv row 4996: nose to 91 for 1.09 s, 340 km/h in, least 346 in the 2 s after, then None | 216 moments struck | lost or stopped
+16526 moments; struck 689, of which he held 473 (5.7 s)

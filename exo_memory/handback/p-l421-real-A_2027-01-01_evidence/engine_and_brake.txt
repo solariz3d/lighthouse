@@ -1,0 +1,25 @@
+engine, times power.lut: by load | plain radius; loaded; loaded with the plain rolling drag
+no override, straight    12-25     1129 2.08 1.99 2.05
+no override, straight    25-45     4829 2.11 1.97 2.07
+no override, straight    45-65     1344 2.10 1.89 2.07
+no override, straight    65-85      534 2.09 1.80 2.04
+no override, straight    85-130      55 2.11 1.71 1.96
+no override, nose 6-20   12-25      859 2.03 1.92 1.96
+no override, nose 6-20   25-45     3153 2.02 1.86 1.93
+no override, nose 6-20   45-65     1378 2.09 1.84 1.99
+no override, nose 6-20   65-85      717 2.11 1.78 2.01
+no override, nose 6-20   85-130     598 2.13 1.73 2.00
+override                 12-25      551 2.10 2.00 2.06
+override                 25-45     1756 2.13 1.97 2.08
+override                 45-65     1261 2.17 1.92 2.11
+override                 65-85      578 2.15 1.83 2.07
+override                 85-130     490 2.15 1.75 2.04
+brake: N m the road takes at the loaded radius (files: 11000, engine held back beside it)
+25-45    1297 wheels 10646  less the plain drag 10455  engine by COAST_REF 430  revs fall, N m of engine and wheels 938
+45-65    640 wheels 10874  less the plain drag 10588  engine by COAST_REF 412  revs fall, N m of engine and wheels 750
+65-85    174 wheels 11011  less the plain drag 10623  engine by COAST_REF 407  revs fall, N m of engine and wheels 719
+85-130   92 wheels 10861  less the plain drag 10371  engine by COAST_REF 414  revs fall, N m of engine and wheels 745
+engine with what the wheels and itself take to speed up: times power.lut
+no override, straight    12-25: 2.24  25-45: 2.25  45-65: 2.23  65-85: 2.22  85-130: 2.14  by revs 6000-7000: 2.24  7000-8000: 2.24  8000-8600: 2.24  8600-9000: 2.25
+no override, nose 6-20   12-25: 2.19  25-45: 2.15  45-65: 2.14  65-85: 2.15  85-130: 2.10  by revs 6000-7000: 2.10  7000-8000: 2.14  8000-8600: 2.16  8600-9000: 2.18
+override                 12-25: 2.39  25-45: 2.39  45-65: 2.39  65-85: 2.36  85-130: 2.31  by revs   7000-8000: 2.32  8000-8600: 2.37  8600-9000: 2.43

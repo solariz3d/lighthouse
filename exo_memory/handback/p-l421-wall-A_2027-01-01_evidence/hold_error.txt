@@ -1,0 +1,26 @@
+h 2026-12-30_043231                          n  169 mean 0.994 sd 0.058
+h 2026-12-30_043546                          n   71 mean 1.003 sd 0.082
+h 2026-12-30_042633                          n   33 mean 0.982 sd 0.071
+h 2026-12-30_043735                          n  130 mean 0.998 sd 0.061
+h 2026-12-30_042845                          n  112 mean 0.982 sd 0.059
+h 2026-12-30_043910                          n  169 mean 0.996 sd 0.056
+h 2026-12-30_042949                          n   77 mean 1.020 sd 0.055
+h 2026-12-30_043506                          n   31 mean 1.006 sd 0.050
+h 2026-12-30_043620                          n   80 mean 1.010 sd 0.054
+h 2026-12-30_044056                          n  164 mean 0.999 sd 0.058
+h 2026-12-30_043030                          n  181 mean 0.993 sd 0.056
+h 2026-12-30_043153                          n   53 mean 1.030 sd 0.058
+h 2026-12-30_043658                          n   78 mean 1.005 sd 0.048
+h 2026-12-30_044329                          n  402 mean 0.985 sd 0.061
+h 2026-12-30_043346                          n  163 mean 0.996 sd 0.076
+o o_hgrid.tsv                                n  226 mean 1.008 sd 0.050
+o o_him4.tsv                                 n  290 mean 0.998 sd 0.049
+o o_k.tsv                                    n  336 mean 1.022 sd 0.046
+o o_none3.tsv                                n  229 mean 0.999 sd 0.053
+o o_t3.tsv                                   n  175 mean 1.014 sd 0.087
+x x_him4sh.tsv                               n  169 mean 0.980 sd 0.047
+x x_none3c.tsv                               n   81 mean 1.033 sd 0.051
+between drives h [33m15[39m mean 1.000 sd 0.013 widest 0.982 1.030
+between drives o [33m5[39m mean 1.008 sd 0.009 widest 0.998 1.022
+between drives x [33m2[39m mean 1.006 sd 0.026 widest 0.980 1.033
+within a drive: sd 0.058 | that lasts, sd by seconds apart: 4257 at 0.24: 0.022  3737 at 0.48: 0.017  4157 at 0.72: 0.018  3466 at 0.96: 0.016  3365 at 1.20: 0.009  3692 at 1.44: 0.012  3558 at 1.68: 0.010  3350 at 1.92: 0.013  3364 at 2.16: 0.011  3102 at 2.40: 0.009

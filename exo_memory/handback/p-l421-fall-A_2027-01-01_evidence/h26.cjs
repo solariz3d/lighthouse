@@ -1,0 +1,4 @@
+// h26.cjs <tsv>..: his put-downs at the two bends, by his recording: held / lost in practice
+const fs=require('fs');for(const f of process.argv.slice(2)){const L=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift(),T=L.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));
+for(const[n,a,b]of[['bend 5,990: put down 5,840 to 5,885',5840,5885],['5,885 to 5,960',5885,5960],['slide 7,200 to 7,300',7200,7300],['brake 7,300 to 7,340',7300,7340],['7,340 to 7,420',7340,7420]]){const q=T.filter(o=>+o.row>=a&&+o.row<b);const by={};for(const o of q){const k=o.file.slice(5,17);(by[k]??=[0,0,[]]);by[k][0]++;by[k][1]+=+o.lost?1:0;by[k][2].push(+o.kmh)}
+console.log(f,n+':',q.length,'lost',q.filter(o=>+o.lost).length,'|',Object.entries(by).map(([k,[c,l,v]])=>`${k} ${l}/${c} ${Math.round(Math.min(...v))}-${Math.round(Math.max(...v))}`).join(' · '))}}

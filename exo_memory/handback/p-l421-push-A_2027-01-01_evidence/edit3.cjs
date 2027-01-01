@@ -1,0 +1,4 @@
+// laps also says, for every stretch between two marks a car drives whole: SEC car from seconds override-share whole-gas-share
+const fs=require('fs');const p='sec/src/main.rs';let s=fs.readFileSync(p,'utf8');const rep=(a,b)=>{if(s.split(a).length!==2)throw Error('anchor '+a.slice(0,60));s=s.replace(a,()=>b)};
+rep('let (mut over, mut was, mut round) =','let mut sec: Vec<Option<(f32, usize, f32, f32, f32)>> = vec![None; c]; let (mut over, mut was, mut round) =');
+rep('if round[i] { for k in &marks {','if let Some(q) = &mut sec[i] { q.2 += (press[i][2] > 0.0) as u8 as f32; q.3 += (press[i][1] > 0.9) as u8 as f32; q.4 += 1.0; } if round[i] { for k in &marks { if was[i] < *k && r >= *k && r - was[i] < 50.0 { if let Some(q) = sec[i] { println!("SEC\\t{i}\\t{:.0}\\t{:.2}\\t{:.3}\\t{:.3}", q.0, (m - q.1) as f32 * 0.012, q.2 / q.4, q.3 / q.4); } sec[i] = Some((*k, m, 0.0, 0.0, 0.0)); } } for k in &marks {');fs.writeFileSync(p,s);

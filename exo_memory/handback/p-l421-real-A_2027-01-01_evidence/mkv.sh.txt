@@ -1,0 +1,10 @@
+mkv () 
+{ 
+    n=$1;
+    shift;
+    for m in 0.82 1;
+    do
+        node mk_wheels.cjs car/${n}_$m.txt ../fast/car/k_1t_$m.txt warm=0.87,22,1 "$@";
+    done;
+    sed "s#/W1_#/${n}_#" roads_W1.txt > roads_$n.txt
+}

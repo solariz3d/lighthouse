@@ -1,0 +1,8 @@
+1.0 s lapfile whole lap | k_1s lost 157 of 1676, km/h 4.1, m 0.99 | k_1t lost 147 of 1666, km/h 4.5, m 0.95
+1.0 s lapfile rows 7,000 to 7,700 | k_1s lost 10 of 100, km/h 4.1, m 0.75 | k_1t lost 10 of 99, km/h 3.8, m 0.67
+1.0 s land_lap26 whole lap | k_1s lost 427 of 8412, km/h 4.0, m 0.98 | k_1t lost 426 of 8391, km/h 4.2, m 0.95
+1.0 s land_lap26 rows 7,000 to 7,700 | k_1s lost 10 of 100, km/h 4.1, m 0.75 | k_1t lost 10 of 99, km/h 3.8, m 0.67
+2.0 s lapfile whole lap | k_1s lost 475 of 1676, km/h 6.4, m 1.60 | k_1t lost 471 of 1666, km/h 6.6, m 1.46
+2.0 s lapfile rows 7,000 to 7,700 | k_1s lost 29 of 100, km/h 6.6, m 1.69 | k_1t lost 28 of 99, km/h 6.6, m 1.44
+2.0 s land_lap26 whole lap | k_1s lost 1630 of 8324, km/h 5.0, m 1.82 | k_1t lost 1693 of 8305, km/h 5.3, m 1.80
+2.0 s land_lap26 rows 7,000 to 7,700 | k_1s lost 29 of 100, km/h 6.6, m 1.69 | k_1t lost 28 of 99, km/h 6.6, m 1.44

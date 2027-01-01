@@ -1,0 +1,2 @@
+# puts.sh <exe> <four numbers>..: each landing put down at the touch in the game's own state: d, way, nose, yaw after .12 .23 .34 .45 .56 s, game|practice
+. ./d.sh; EX=$1; shift; for s in $@; do bash car.sh s_$s $s >/dev/null; echo "## $s"; for x in H:5373 N:5374 K:5374 T:5380; do f=D_${x%:*}; echo -n "${x%:*}  "; DROP=0.5 ./$EX.exe jump roads_s_$s.txt $T ${!f} 0.9 0.11 ${x#*:} | awk -F'\t' 'NR>3&&$2>0&&n<5{n++;printf "d %s w %s n %s y %s L %s || ",$3,$4,$5,$6,$9} /over the edge/{printf "%s",$0} END{print ""}'; done; done

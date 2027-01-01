@@ -1,0 +1,21 @@
+held/k_1n_him4.txt 15 of 1280
+held/w0_him4.txt 15 of 1280
+held/w1_him4.txt 7 of 1280
+held/k_1n_K.txt 0 of 1600
+held/w0_K.txt 0 of 1600
+held/w1_K.txt 0 of 1600
+held/k_1n_none3.txt 0 of 896
+held/w0_none3.txt 0 of 896
+held/w1_none3.txt 0 of 896
+held/k_1n_Hg.txt 0 of 896
+held/w0_Hg.txt 0 of 896
+held/w1_Hg.txt 1 of 896
+held/k_1n_copy4.txt 0 of 896
+held/w0_copy4.txt 0 of 896
+held/w1_copy4.txt 0 of 896
+held/h_k_1n_166.out nose over 35              163    106     29   -2|all                      1654    504    651   -2|
+held/h_k_1n_83.out nose over 35              164     49     54   -1|all                      1712    143   1033   -1|
+held/h_w0_166.out nose over 35              163    106     29   -2|all                      1654    504    651   -2|
+held/h_w0_83.out nose over 35              164     49     54   -1|all                      1712    143   1033   -1|
+held/h_w1_166.out nose over 35              167    104     34   -2|all                      1655    481    681   -2|
+held/h_w1_83.out nose over 35              168     47     58   -1|all                      1712    135   1039   -1|

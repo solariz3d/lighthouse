@@ -1,0 +1,33 @@
+row 8328 right: practice -10.49 true -10.49 | left 10.63 10.67
+row 8430 right: practice -8.88 true -11.34 | left 9.79 9.82
+row 8442 right: practice -8.71 true -11.27 | left 9.65 9.90
+row 8690 right: practice -10.58 true -10.60 | left 10.53 10.58
+row 8703 right: practice -10.58 true -10.58 | left 10.29 10.61
+row 8718 right: practice -10.60 true -10.60 | left 10.11 10.55
+row 4604 right: practice -10.28 true -12.44 | left 11.52 11.73
+row 190 right: practice -8.38 true -11.72 | left 9.49 12.42
+  hcalm5.read            row 8327-3529 worst corner -28.06 nose 22 263 km/h 2.46 s LOST
+  hcalm5-hot2.read       row 8327-3528 worst corner -26.19 nose 20 265 km/h 2.46 s LOST
+  kmore1.read            row 8686-8054 worst corner -40.04 nose -11 323 km/h 1.62 s LOST
+  kmore1.read            row 8054-8054 worst corner -20.47 nose -59 327 km/h 0.36 s LOST
+  kmore1-hot2.read       row 8687-8054 worst corner -40.28 nose -13 323 km/h 1.61 s LOST
+  kmore1-hot2.read       row 8054-8054 worst corner -20.67 nose -58 327 km/h 0.36 s LOST
+  hcalm5-grid.read       row 5409-5585 worst corner -7.81 nose 9 369 km/h 1.82 s LOST
+  e_d903_kmore1.read     row 8703-8750 worst corner -0.47 nose 16 319 km/h 0.56 s HELD
+  e_d420_l0grid.read     row 4557-4595 worst corner -0.32 nose 25 369 km/h 0.38 s HELD
+  e_d420_l0grid2.read    row 4554-4662 worst corner -6.47 nose 25 353 km/h 1.10 s LOST
+  b_d420_l0end.read      row 196-227 worst corner -0.58 nose -0 267 km/h 0.42 s HELD
+  b_d420_l0end.read      row 4548-4790 worst corner -33.99 nose -37 371 km/h 2.22 s LOST
+  e_d420_t3g1.read       row 4442-2066 worst corner -51.08 nose 45 160 km/h 2.34 s LOST
+  e_d420_t3grid.read     row 5529-5565 worst corner -2.69 nose -6 269 km/h 0.46 s LOST
+  e_d420_t3grid3.read    row 4348-4367 worst corner -3.89 nose 2 373 km/h 0.19 s LOST
+corner to the true end, m	moments	drives+places	push, game/file	load	height over the file
+-3..-1	47	7	0.41	47	0.54
+-1..-0.6	40	8	0.55	36	0.54
+-0.6..-0.3	47	9	0.68	43	0.46
+-0.3..0	56	10	0.81	64	0.39
+0..0.3	61	11	0.96	103	0.30
+0.3..0.6	150	17	1.03	49	0.38
+0.6..1	184	29	1.01	42	0.41
+1..2	813	57	1.05	54	0.38
+2..20	27568	618	1.01	66	0.35

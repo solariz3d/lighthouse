@@ -1,0 +1,1 @@
+l2_him-4 at 7440 the game 269 km/h nose -29 | from 7200: lost 4/64, 249 km/h | from 7320: lost 14/64, 248 km/h | from 7340: lost 16/64, 246 km/h | from 7360: lost 18/64, 245 km/h | from 7380: lost 24/64, 248 km/h | from 7400: lost 31/64, 255 km/h | from 7440: lost 30/64, NaN km/h | from 7480: lost 49/64, NaN km/h |

@@ -1,0 +1,176 @@
+== mixtures, spawn (sp<row of the change>_, 0 = from the spawn), flying (fl = long_him-3 from row 7600, fH = H_calm5-end to row 8200)
+job                                cars through   km/h at 8200 8250 8300 8350 8400 8450  most nose(signed) foot>.95% 8300-8450 stick | lost: middle row, how
+fH8200_H                            75/81    319  294  258  219  213  222  nose   21  flat   2  stick  0.14 | lost 8454 {"1":6}
+fH8200_Hstick_him3foot               7/81    319  333  337  321  302  278  nose   30  flat   0  stick  0.33 | lost 8439 {"1":74}
+fH8200_copy                          0/81    319  338  346  344  326  335  nose   46  flat  49  stick  0.77 | lost 8439 {"1":81}
+fH8200_copystick_Hfoot              42/81    319  296  275  245  221  186  nose   32  flat   0  stick  0.27 | lost 8542 {"1":39}
+fH8200_copystick_him3foot            3/81    319  333  334  315  300  274  nose   49  flat   3  stick  0.65 | lost 8452 {"1":78}
+fH8200_him3                          9/81    319  333  337  318  298  280  nose   32  flat   0  stick  0.33 | lost 8437 {"1":72}
+fH8200_him3stick_Hfoot              70/81    319  294  254  221  215  229  nose   23  flat   4  stick  0.13 | lost 8448 {"1":11}
+fl8200_H                            76/81    329  290  253  220  211  215  nose   20  flat   1  stick  0.14 | lost 8454 {"1":5}
+fl8200_Hstick_him3foot              21/81    330  339  339  318  287  266  nose   29  flat   0  stick  0.30 | lost 8442 {"1":60}
+fl8200_copy                          0/81    330  348  354  351  330  331  nose   44  flat  50  stick  0.77 | lost 8441 {"1":81}
+fl8200_copystick_Hfoot              34/81    329  293  269  237  217  180  nose   32  flat   0  stick  0.25 | lost 8535 {"1":47}
+fl8200_copystick_him3foot            8/81    330  338  336  313  297  262  nose   49  flat   0  stick  0.65 | lost 8455 {"1":73}
+fl8200_him3                         22/81    330  339  339  313  273  266  nose   31  flat   0  stick  0.29 | lost 8442 {"1":59}
+fl8200_him3stick_Hfoot              74/81    329  290  251  221  212  221  nose   21  flat   2  stick  0.14 | lost 8447 {"1":7}
+fl8280_H                            46/81    330  339  324  278  248  254  nose   32  flat   0  stick  0.21 | lost 8449 {"1":35}
+fl8280_Hstick_him3foot              22/81    330  339  339  316  280  266  nose   29  flat   0  stick  0.29 | lost 8442 {"1":59}
+fl8280_copy                          0/81    330  339  345  346  322  330  nose   42  flat  50  stick  0.77 | lost 8438 {"1":81}
+fl8280_copystick_Hfoot              61/81    330  339  324  278  248  236  nose   38  flat   0  stick  0.43 | lost 8465 {"1":20}
+fl8280_copystick_him3foot           19/81    330  339  339  314  290  265  nose   43  flat   0  stick  0.63 | lost 8457 {"1":62}
+fl8280_him3                         22/81    330  339  339  313  273  266  nose   31  flat   0  stick  0.29 | lost 8442 {"1":59}
+fl8280_him3stick_Hfoot              48/81    330  339  324  278  245  252  nose   34  flat   1  stick  0.20 | lost 8447 {"1":33}
+r2c48_H                              0/0     NaN  NaN  NaN  NaN  NaN  NaN  nose  NaN  flat NaN  stick   NaN | lost - {}
+r2c48_Hstick_coachfoot               0/0     NaN  NaN  NaN  NaN  NaN  NaN  nose  NaN  flat NaN  stick   NaN | lost - {}
+r2c48_coach3                         0/0     NaN  NaN  NaN  NaN  NaN  NaN  nose  NaN  flat NaN  stick   NaN | lost - {}
+r2c48_coachstick_Hfoot               0/0     NaN  NaN  NaN  NaN  NaN  NaN  nose  NaN  flat NaN  stick   NaN | lost - {}
+r2cgr_H                              0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":95,"1":1}
+r2cgr_Hstick_coachfoot               0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 167 {"0":25,"1":71}
+r2cgr_coach3                         0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 150 {"1":96}
+r2cgr_coachstick_Hfoot               0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":50,"1":46}
+r2csp_H                             85/96    179  244  266  241  216  231  nose   21  flat   4  stick  0.14 | lost 8334 {"1":11}
+r2csp_Hstick_coachfoot              85/96    127  207  241  239  208  196  nose   19  flat   0  stick  0.10 | lost 8325 {"1":11}
+r2csp_coach3                        68/96    128  207  241  240  212  201  nose   18  flat   0  stick  0.08 | lost 8321 {"1":28}
+r2csp_coachstick_Hfoot              58/96    178  243  267  239  215  235  nose   19  flat   3  stick  0.11 | lost 8324 {"1":38}
+r2fl_BHL                            34/81    329  293  269  237  217  180  nose   32  flat   0  stick  0.25 | lost 8535 {"1":47}
+r2fl_BLH                             8/81    330  338  336  313  297  264  nose   49  flat   0  stick  0.65 | lost 8455 {"1":73}
+r2fl_Hfrom8240                      61/81    330  330  306  264  232  235  nose   26  flat   0  stick  0.17 | lost 8456 {"1":20}
+r2fl_Hfrom8260                      47/81    330  339  317  271  241  250  nose   31  flat   0  stick  0.18 | lost 8455 {"1":34}
+r2fl_Hfrom8300                      52/81    330  339  339  290  247  252  nose   36  flat   1  stick  0.22 | lost 8444 {"1":29}
+r2fl_Hfrom8320                      52/81    330  339  339  292  246  252  nose   38  flat   1  stick  0.23 | lost 8444 {"1":29}
+r2fl_Hfrom8340                      57/81    330  339  339  303  237  248  nose   31  flat   4  stick  0.23 | lost 8441 {"1":24}
+r2fl_Hfrom8360                      58/81    330  339  339  313  241  246  nose   31  flat   6  stick  0.25 | lost 8432 {"1":23}
+r2fl_LHL                            74/81    329  290  251  221  212  221  nose   21  flat   2  stick  0.14 | lost 8447 {"1":7}
+r2fl_LLH                            22/81    330  339  339  313  273  266  nose   31  flat   0  stick  0.29 | lost 8442 {"1":59}
+r2sp_BHL                            47/96    177  244  267  248  224  197  nose   33  flat   0  stick  0.19 | lost 8579 {"1":49}
+r2sp_BLH                            44/96    177  244  269  249  240  227  nose   37  flat   0  stick  0.22 | lost 8479 {"1":52}
+r2sp_H_x0.8                         64/96    177  244  268  246  231  242  nose   23  flat  18  stick  0.14 | lost 8447 {"1":32}
+r2sp_H_x0.85                        83/96    177  244  268  236  218  232  nose   22  flat   8  stick  0.12 | lost 8437 {"1":13}
+r2sp_H_x0.9                         81/96    177  244  268  234  214  235  nose   21  flat   7  stick  0.11 | lost 8436 {"1":15}
+r2sp_H_x0.95                        80/96    177  244  268  242  218  234  nose   22  flat   7  stick  0.13 | lost 8436 {"1":16}
+r2sp_H_x1.0                         73/96    177  244  273  253  223  236  nose   23  flat   6  stick  0.14 | lost 8437 {"1":23}
+r2sp_Hfrom8320                      69/96    177  244  275  262  228  242  nose   22  flat   5  stick  0.14 | lost 8334 {"1":27}
+r2sp_Hfrom8340                      66/96    177  244  275  263  229  243  nose   22  flat   6  stick  0.14 | lost 8439 {"1":30}
+r2sp_Hfrom8360                      61/96    177  244  275  265  235  249  nose   23  flat   7  stick  0.15 | lost 8441 {"1":35}
+r2sp_Hfrom8380                      49/96    177  244  275  265  244  256  nose   26  flat   6  stick  0.18 | lost 8439 {"1":47}
+r2sp_Hfrom8400                      35/96    177  244  275  265  264  265  nose   28  flat   2  stick  0.17 | lost 8439 {"1":61}
+r2sp_LHL                            77/96    177  244  269  247  218  234  nose   21  flat   9  stick  0.14 | lost 8331 {"1":19}
+r2sp_LLH                            28/96    177  244  273  260  258  266  nose   26  flat   6  stick  0.16 | lost 8438 {"1":68}
+r2sp_copy_x0.8                      36/96    177  244  272  225  237  242  nose   39  flat  47  stick  0.14 | lost 8479 {"1":60}
+r2sp_copy_x0.85                     27/96    177  244  272  234  239  245  nose   39  flat  48  stick  0.14 | lost 8477 {"1":69}
+r2sp_copy_x0.9                      26/96    177  244  272  241  247  254  nose   42  flat  52  stick  0.17 | lost 8473 {"1":70}
+r2sp_copy_x0.95                     19/96    177  244  272  255  260  264  nose   44  flat  51  stick  0.26 | lost 8467 {"1":77}
+r2sp_copy_x1.0                      14/96    177  244  277  271  274  276  nose   45  flat  52  stick  0.30 | lost 8463 {"1":82}
+r2sp_copystick_x0.8                 26/96    177  244  272  243  255  248  nose   40  flat  17  stick  0.15 | lost 8472 {"1":70}
+r2sp_copystick_x0.85                62/96    177  244  272  237  239  227  nose   41  flat   8  stick  0.21 | lost 8482 {"1":34}
+r2sp_copystick_x0.9                 63/96    177  244  272  239  237  224  nose   40  flat   0  stick  0.21 | lost 8480 {"1":33}
+r2sp_copystick_x0.95                38/96    177  244  272  250  248  238  nose   40  flat   0  stick  0.20 | lost 8472 {"1":58}
+r2sp_copystick_x1.0                 15/96    177  244  275  260  257  251  nose   37  flat   0  stick  0.21 | lost 8472 {"1":81}
+r2sp_him3_x0.8                      31/96    177  244  272  243  253  263  nose   28  flat  24  stick  0.13 | lost 8435 {"1":65}
+r2sp_him3_x0.85                     55/96    177  244  272  235  233  246  nose   24  flat  15  stick  0.12 | lost 8435 {"1":41}
+r2sp_him3_x0.9                      63/96    177  244  272  235  226  243  nose   24  flat   9  stick  0.12 | lost 8433 {"1":33}
+r2sp_him3_x0.95                     41/96    177  244  272  249  243  253  nose   26  flat   8  stick  0.14 | lost 8436 {"1":55}
+r2sp_him3_x1.0                      19/96    177  244  275  263  263  274  nose   27  flat   2  stick  0.15 | lost 8436 {"1":77}
+r3fl_long_coach-1                   81/81    319  286  246  205  193  208  nose   19  flat   0  stick  0.10 | lost - {}
+r3fl_long_coach-2                   80/81    319  276  241  204  181  204  nose   20  flat   0  stick  0.10 | lost 8445 {"1":1}
+r3fl_long_copy-1                     1/81    319  336  348  351  327  314  nose   47  flat  46  stick  0.60 | lost 8437 {"1":80}
+r3fl_long_him-1                     53/81    319  305  284  256  234  245  nose   24  flat   3  stick  0.15 | lost 8452 {"1":28}
+r3fl_long_him-2                     10/81    319  323  322  300  281  273  nose   30  flat   0  stick  0.25 | lost 8443 {"1":71}
+r3fl_long_none-1                    72/81    319  289  250  220  209  223  nose   20  flat   1  stick  0.13 | lost 8449 {"1":9}
+r3fl_long_none-at236666             75/81    319  285  245  217  207  217  nose   20  flat   0  stick  0.12 | lost 8448 {"1":6}
+r3fl_q_3-end                        72/81    319  296  262  223  219  232  nose   22  flat   2  stick  0.14 | lost 8449 {"1":9}
+r3fl_q_none-end                     75/81    319  295  257  219  214  221  nose   21  flat   2  stick  0.14 | lost 8452 {"1":6}
+r3fl_t_3-end                        55/81    319  304  286  257  241  246  nose   26  flat   2  stick  0.17 | lost 8452 {"1":26}
+r3gr_long_coach-1                    0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 172 {"0":17,"1":79}
+r3gr_long_coach-2                    0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 159 {"1":96}
+r3gr_long_copy-1                     0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 501 {"0":88,"1":8}
+r3gr_long_him-1                      0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":93,"1":3}
+r3gr_long_him-2                      0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":82,"1":14}
+r3gr_long_none-1                     0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":96}
+r3gr_long_none-at236666              0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 501 {"0":96}
+r3gr_q_3-end                         0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 501 {"0":94,"1":2}
+r3gr_q_none-end                      0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":93,"1":3}
+r3gr_t_3-end                         0/96     11   11   11   11   11   11  nose  NaN  flat NaN  stick   NaN | lost 500 {"0":94,"1":2}
+r3sp_H_copyoverride                 58/96    141  196  223  254  251  257  nose   27  flat  21  stick  0.19 | lost 8443 {"1":38}
+r3sp_copystick_him3foot_copyoverride  17/96    143  197  225  251  262  248  nose   44  flat  17  stick  0.23 | lost 8454 {"1":79}
+r3sp_him3_copyoverride              31/96    142  197  225  258  273  275  nose   29  flat  21  stick  0.14 | lost 8433 {"1":65}
+r3sp_him3stick_copyfoot             32/93    141  196  225  251  257  268  nose   28  flat  70  stick  0.09 | lost 8429 {"1":60,"4":1}
+r3sp_long_coach-1                   90/96    109  198  236  238  214  213  nose   19  flat   0  stick  0.12 | lost 8430 {"1":6}
+r3sp_long_coach-2                   72/96    110  185  226  231  202  196  nose   16  flat   0  stick  0.07 | lost 8323 {"1":24}
+r3sp_long_copy-1                    92/96    139  192  218  245  216  232  nose   32  flat  44  stick  0.21 | lost 8460 {"1":4}
+r3sp_long_him-1                     44/96    179  244  269  259  236  256  nose   24  flat  14  stick  0.15 | lost 8447 {"1":52}
+r3sp_long_him-2                     24/96    178  244  273  264  251  266  nose   25  flat  12  stick  0.14 | lost 8441 {"1":72}
+r3sp_long_none-1                    80/96    179  244  266  239  216  234  nose   22  flat   4  stick  0.13 | lost 8325 {"1":16}
+r3sp_long_none-at236666             81/96    178  244  263  233  210  229  nose   21  flat   2  stick  0.12 | lost 8326 {"1":15}
+r3sp_q_3-end                        60/96    173  241  265  254  230  248  nose   23  flat   6  stick  0.14 | lost 8446 {"1":36}
+r3sp_q_none-end                     84/96    179  245  269  251  223  234  nose   22  flat   4  stick  0.15 | lost 8341 {"1":12}
+r3sp_t_3-end                        47/96    179  244  270  265  240  254  nose   24  flat   8  stick  0.16 | lost 8448 {"1":49}
+r4_Hfoot_copy1stick                 87/96    179  245  265  243  233  203  nose   40  flat   0  stick  0.13 | lost 8343 {"1":9}
+r4_copy1foot_Hstick                 65/96    140  193  221  247  224  249  nose   22  flat  38  stick  0.12 | lost 8441 {"1":31}
+r4own_copy1                          0/0     NaN  NaN  NaN  NaN  NaN  NaN  nose  NaN  flat NaN  stick   NaN | lost - {}
+r4own_him1                          53/73    321  304  280  251  233  243  nose   23  flat   3  stick  0.15 | lost 8456 {"1":20}
+r4own_none1                         75/82    319  289  253  220  209  222  nose   21  flat   1  stick  0.13 | lost 8451 {"1":7}
+sp0_H                               85/96    179  244  266  241  216  231  nose   21  flat   4  stick  0.14 | lost 8334 {"1":11}
+sp0_Hstick_him3foot                 21/96    179  244  275  267  265  269  nose   26  flat   0  stick  0.17 | lost 8448 {"1":75}
+sp0_copy                            10/93    144  201  225  253  235  244  nose   45  flat  71  stick  0.17 | lost 8241 {"1":83}
+sp0_copystick_Hfoot                 42/96    178  244  267  245  221  198  nose   32  flat   0  stick  0.19 | lost 8581 {"1":54}
+sp0_copystick_him3foot              42/96    178  244  270  251  243  227  nose   38  flat   0  stick  0.23 | lost 8480 {"1":54}
+sp0_him3                            24/96    177  244  275  265  264  273  nose   26  flat   2  stick  0.16 | lost 8438 {"1":72}
+sp0_him3stick_Hfoot                 78/96    177  244  267  241  215  236  nose   21  flat   9  stick  0.13 | lost 8332 {"1":18}
+sp8200_H                            84/96    177  244  267  242  217  233  nose   21  flat   6  stick  0.14 | lost 8330 {"1":12}
+sp8200_Hstick_him3foot              21/96    177  244  275  267  265  269  nose   26  flat   1  stick  0.17 | lost 8448 {"1":75}
+sp8200_copy                         46/96    177  207  242  261  242  251  nose   49  flat  67  stick  0.26 | lost 8473 {"1":50}
+sp8200_copystick_Hfoot              43/96    177  244  267  247  223  198  nose   33  flat   0  stick  0.19 | lost 8583 {"1":53}
+sp8200_copystick_him3foot           42/96    177  244  270  251  242  227  nose   38  flat   0  stick  0.22 | lost 8481 {"1":54}
+sp8200_him3                         24/96    177  244  275  265  264  273  nose   26  flat   2  stick  0.16 | lost 8438 {"1":72}
+sp8200_him3stick_Hfoot              78/96    177  244  267  241  215  236  nose   21  flat   9  stick  0.13 | lost 8332 {"1":18}
+sp8250_H                            82/96    177  244  267  242  217  233  nose   21  flat   6  stick  0.14 | lost 8328 {"1":14}
+sp8250_Hstick_him3foot              23/96    177  244  275  265  263  269  nose   25  flat   1  stick  0.17 | lost 8446 {"1":73}
+sp8250_copy                         33/96    177  244  272  286  279  269  nose   48  flat  68  stick  0.15 | lost 8418 {"1":63}
+sp8250_copystick_Hfoot              67/96    177  244  267  243  220  206  nose   34  flat   0  stick  0.21 | lost 8412 {"1":29}
+sp8250_copystick_him3foot           31/96    177  244  273  258  253  242  nose   37  flat   0  stick  0.22 | lost 8472 {"1":65}
+sp8250_him3                         24/96    177  244  275  265  264  273  nose   26  flat   2  stick  0.16 | lost 8438 {"1":72}
+sp8250_him3stick_Hfoot              78/96    177  244  267  241  215  236  nose   21  flat   9  stick  0.13 | lost 8332 {"1":18}
+sp8300_H                            72/96    177  244  275  256  225  240  nose   22  flat   6  stick  0.14 | lost 8330 {"1":24}
+sp8300_Hstick_him3foot              22/96    177  244  275  266  263  270  nose   25  flat   1  stick  0.17 | lost 8447 {"1":74}
+sp8300_copy                         29/96    177  244  275  287  284  277  nose   50  flat  65  stick  0.32 | lost 8447 {"1":67}
+sp8300_copystick_Hfoot              57/96    177  244  275  251  232  207  nose   39  flat   0  stick  0.21 | lost 8393 {"1":39}
+sp8300_copystick_him3foot            9/96    177  244  275  265  263  254  nose   38  flat   0  stick  0.21 | lost 8470 {"1":87}
+sp8300_him3                         24/96    177  244  275  265  264  273  nose   26  flat   2  stick  0.16 | lost 8438 {"1":72}
+sp8300_him3stick_Hfoot              71/96    177  244  275  256  224  242  nose   23  flat   9  stick  0.15 | lost 8330 {"1":25}
+
+== from the grid, goal row 500
+r2cgr_coach3                 0/96 {"140/1R":96}
+r2cgr_coachstick_Hfoot       50/96 {"160/1R":32,"140/1R":14}
+r2cgr_H                      95/96 {"460/1L":1}
+r2cgr_Hstick_coachfoot       25/96 {"160/1R":64,"140/1R":7}
+r3gr_long_coach-1            17/96 {"160/1R":76,"180/1R":3}
+r3gr_long_coach-2            0/96 {"140/1R":66,"160/1R":30}
+r3gr_long_copy-1             88/96 {"440/1L":2,"480/1L":1,"460/1L":5}
+r3gr_long_him-1              93/96 {"460/1L":1,"340/1R":1,"440/1L":1}
+r3gr_long_him-2              82/96 {"460/1L":5,"340/1R":4,"440/1L":3,"320/1R":2}
+r3gr_long_none-1             96/96 {}
+r3gr_long_none-at236666      96/96 {}
+r3gr_q_3-end                 94/96 {"460/1L":2}
+r3gr_q_none-end              93/96 {"460/1L":2,"440/1L":1}
+r3gr_t_3-end                 94/96 {"460/1L":1,"440/1L":1}
+
+== rows 4600 to 5050
+r2c48_coach3                 78/86 {"4840/2R":1,"4840/1R":3,"4880/1L":2,"4880/2L":1,"4880/2R":1}
+r2c48_coachstick_Hfoot       82/86 {"4840/1R":2,"4880/1L":1,"4860/2L":1}
+r2c48_H                      84/86 {"4920/1L":1,"4840/1R":1}
+r2c48_Hstick_coachfoot       86/86 {}
+
+== own approach from a stand at row 6000, goal 8100
+r4own_copy1                  0/96 {"6240/1R":56,"6260/1R":21,"6520/1R":10,"6540/1R":2,"6280/1R":1,"6500/1R":3,"6220/1R":1,"7880/1R":1,"7540/1R":1}
+r4own_him1                   73/96 {"6500/1R":2,"7560/1R":13,"7140/1L":1,"7540/1R":6,"6800/1L":1}
+r4own_none1                  82/96 {"6520/1R":2,"7140/1L":1,"7560/1R":8,"7540/1R":2,"6820/1L":1}
+
+== brake between rows 8290 and 8400
+sp0_H                cars 87 hardest brake -0.37 s over half 0.00 s at all 1.22
+sp0_him3             cars 82 hardest brake -0.24 s over half 0.00 s at all 0.26
+r3sp_long_him-1      cars 86 hardest brake -0.35 s over half 0.00 s at all 0.74
+r3sp_long_none-1     cars 82 hardest brake -0.39 s over half 0.00 s at all 1.25
+r3sp_long_copy-1     cars 96 hardest brake -1.00 s over half 0.29 s at all 0.41
+sp0_copy             cars 15 hardest brake -1.00 s over half 0.24 s at all 0.34

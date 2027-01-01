@@ -1,0 +1,120 @@
+## rows 250-460
+copy4p                            36 0.96 1.01 1.02 | m/s2 0.3 | nose 29 load 57 km/h 236 foot 0.98 works 0.43
+hgrid                             44 0.90 0.93 0.96 | m/s2 -3.3 | nose 20 load 57 km/h 241 foot 0.50 works 0.24
+him4                              44 0.94 0.99 1.03 | m/s2 -0.2 | nose 22 load 50 km/h 259 foot 0.98 works 0.23
+k                                 50 0.88 0.91 0.94 | m/s2 -3.9 | nose 19 load 49 km/h 234 foot 0.43 works 0.20
+l0                                46 0.93 0.99 1.03 | m/s2 -0.5 | nose 16 load 53 km/h 222 foot 0.72 works 0.11
+l0g                               47 0.86 0.97 1.02 | m/s2 -1.1 | nose 13 load 48 km/h 223 foot 0.68 works 0.14
+l0g2                              47 0.86 0.97 1.02 | m/s2 -1.2 | nose 14 load 46 km/h 223 foot 0.68 works 0.14
+l1                                48 0.78 0.94 0.99 | m/s2 -2.7 | nose 19 load 54 km/h 218 foot 0.70 works 0.18
+none3                             46 0.89 0.91 0.95 | m/s2 -3.9 | nose 22 load 58 km/h 245 foot 0.49 works 0.28
+none3c                            32 0.93 0.97 1.00 | m/s2 -1.4 | nose 17 load 101 km/h 382 foot -0.20 works 0.22
+own                               42 0.85 0.89 0.92 | m/s2 -5.6 | nose 24 load 60 km/h 262 foot 0.25 works 0.35
+p53                               48 0.86 0.97 0.99 | m/s2 -1.3 | nose 13 load 46 km/h 216 foot 0.46 works 0.09
+t3                                47 0.87 0.95 0.99 | m/s2 -2.3 | nose 18 load 49 km/h 223 foot 0.63 works 0.11
+t3b                               47 0.85 0.96 0.99 | m/s2 -1.9 | nose 19 load 51 km/h 223 foot 0.70 works 0.11
+t3c                               47 0.87 0.95 0.99 | m/s2 -2.2 | nose 18 load 49 km/h 223 foot 0.63 works 0.11
+## whole drives, nose 15 on, load over 50
+copy4                             51 0.91 0.92 0.97 | m/s2 -5.7 | nose 28 load 89 km/h 333 foot 1.00 works 0.61
+copy4p                           425 0.99 1.02 1.05 | m/s2 1.4 | nose 24 load 83 km/h 324 foot 0.98 works 0.39
+hgrid                            240 0.97 1.00 1.02 | m/s2 -0.3 | nose 18 load 97 km/h 329 foot 0.61 works 0.35
+him4                             548 0.99 1.02 1.06 | m/s2 1.4 | nose 25 load 81 km/h 296 foot 0.93 works 0.49
+him4sh                           295 1.00 1.02 1.08 | m/s2 1.8 | nose 24 load 97 km/h 357 foot 0.93 works 0.46
+k                                417 0.95 0.98 1.01 | m/s2 -1.4 | nose 18 load 86 km/h 309 foot 0.53 works 0.31
+khot                              15 0.87 0.91 0.93 | m/s2 -5.8 | nose 19 load 74 km/h 201 foot 0.57 works 0.35
+l0                               221 0.96 0.99 1.03 | m/s2 -0.6 | nose 19 load 110 km/h 387 foot 0.98 works 0.43
+l0g                              228 0.95 0.99 1.03 | m/s2 -0.8 | nose 19 load 112 km/h 382 foot 0.96 works 0.44
+l0g2                             221 0.95 0.99 1.02 | m/s2 -0.7 | nose 19 load 112 km/h 386 foot 0.99 works 0.44
+l1                               149 0.96 0.98 1.00 | m/s2 -1.9 | nose 18 load 128 km/h 424 foot 1.00 works 0.44
+none3                            230 0.94 1.00 1.03 | m/s2 -0.3 | nose 18 load 85 km/h 316 foot 0.51 works 0.33
+none3c                            93 0.92 0.97 1.01 | m/s2 -2.0 | nose 18 load 104 km/h 387 foot 0.64 works 0.31
+own                               27 0.84 0.88 0.90 | m/s2 -7.4 | nose 25 load 71 km/h 252 foot 0.04 works 0.39
+p53                              179 0.97 0.99 1.02 | m/s2 -0.8 | nose 19 load 124 km/h 415 foot 1.00 works 0.48
+t3                               254 0.96 0.99 1.02 | m/s2 -0.8 | nose 18 load 110 km/h 373 foot 0.89 works 0.41
+t3b                              229 0.96 0.99 1.03 | m/s2 -1.0 | nose 18 load 107 km/h 356 foot 1.00 works 0.39
+t3c                              221 0.96 0.99 1.02 | m/s2 -0.8 | nose 18 load 110 km/h 365 foot 1.00 works 0.41
+nose 8-15 load 30-60 km/h 150-230   624 0.96 1.02 1.07 | m/s2 0.7 | nose 12 load 41 km/h 195 foot 0.45 works 0.13
+nose 8-15 load 30-60 km/h 230-280   324 0.90 1.01 1.10 | m/s2 0.3 | nose 12 load 46 km/h 250 foot 0.32 works 0.09
+nose 8-15 load 30-60 km/h 280-350   200 0.93 1.03 1.09 | m/s2 0.9 | nose 12 load 47 km/h 319 foot 0.87 works 0.10
+nose 8-15 load 30-60 km/h 350-520   161 0.83 1.01 1.09 | m/s2 0.3 | nose 11 load 49 km/h 374 foot 1.00 works 0.07
+nose 8-15 load 60-80 km/h 150-230    84 1.00 1.03 1.07 | m/s2 1.3 | nose 11 load 66 km/h 208 foot 0.69 works 0.17
+nose 8-15 load 60-80 km/h 230-280   183 0.94 1.03 1.10 | m/s2 1.4 | nose 12 load 70 km/h 256 foot 0.74 works 0.16
+nose 8-15 load 60-80 km/h 280-350   143 0.96 1.01 1.05 | m/s2 0.2 | nose 12 load 68 km/h 311 foot 0.88 works 0.09
+nose 8-15 load 60-80 km/h 350-520   114 0.97 1.03 1.13 | m/s2 1.3 | nose 11 load 69 km/h 363 foot 1.00 works 0.07
+nose 8-15 load 80-100 km/h 150-230    12 1.01 1.02 1.04 | m/s2 1.3 | nose 13 load 90 km/h 218 foot 0.78 works 0.27
+nose 8-15 load 80-100 km/h 230-280   129 0.94 1.02 1.09 | m/s2 0.7 | nose 11 load 89 km/h 260 foot 0.84 works 0.22
+nose 8-15 load 80-100 km/h 280-350   229 0.97 1.02 1.05 | m/s2 1.0 | nose 11 load 93 km/h 300 foot 0.93 works 0.23
+nose 8-15 load 80-100 km/h 350-520    52 1.00 1.02 1.04 | m/s2 1.2 | nose 13 load 93 km/h 376 foot 1.00 works 0.18
+nose 8-15 load 100-130 km/h 150-230     6 0.96 0.99 1.00 | m/s2 -0.7 | nose 14 load 115 km/h 228 foot 0.99 works 0.45
+nose 8-15 load 100-130 km/h 230-280    77 0.94 1.01 1.03 | m/s2 0.4 | nose 12 load 115 km/h 255 foot 0.99 works 0.34
+nose 8-15 load 100-130 km/h 280-350   219 0.95 0.97 1.02 | m/s2 -1.7 | nose 12 load 108 km/h 319 foot 1.00 works 0.27
+nose 8-15 load 100-130 km/h 350-520   307 0.96 0.98 1.01 | m/s2 -1.4 | nose 13 load 115 km/h 382 foot 1.00 works 0.29
+nose 8-15 load 130-200 km/h 230-280     8 0.98 1.00 1.01 | m/s2 0.2 | nose 14 load 140 km/h 265 foot 0.73 works 0.44
+nose 8-15 load 130-200 km/h 280-350    27 0.93 1.01 1.05 | m/s2 0.6 | nose 11 load 140 km/h 317 foot 0.15 works 0.22
+nose 8-15 load 130-200 km/h 350-520   195 0.94 0.96 0.98 | m/s2 -2.7 | nose 13 load 142 km/h 408 foot 1.00 works 0.35
+nose 15-20 load 30-60 km/h 150-230   379 0.99 1.02 1.06 | m/s2 0.9 | nose 17 load 44 km/h 207 foot 0.27 works 0.14
+nose 15-20 load 30-60 km/h 230-280   184 0.94 1.01 1.06 | m/s2 0.6 | nose 17 load 51 km/h 251 foot 0.62 works 0.18
+nose 15-20 load 30-60 km/h 280-350    79 0.93 1.01 1.11 | m/s2 0.4 | nose 17 load 49 km/h 311 foot 0.39 works 0.21
+nose 15-20 load 30-60 km/h 350-520    59 0.94 1.00 1.10 | m/s2 -0.1 | nose 17 load 45 km/h 382 foot 0.76 works 0.03
+nose 15-20 load 60-80 km/h 150-230    57 0.94 1.01 1.04 | m/s2 0.7 | nose 17 load 64 km/h 214 foot 0.49 works 0.24
+nose 15-20 load 60-80 km/h 230-280   178 0.93 1.01 1.04 | m/s2 0.7 | nose 18 load 70 km/h 249 foot 0.63 works 0.24
+nose 15-20 load 60-80 km/h 280-350    47 0.99 1.03 1.05 | m/s2 1.6 | nose 18 load 71 km/h 308 foot 0.16 works 0.15
+nose 15-20 load 60-80 km/h 350-520    28 0.98 1.03 1.06 | m/s2 1.8 | nose 18 load 71 km/h 382 foot 0.86 works 0.14
+nose 15-20 load 80-100 km/h 150-230    28 0.95 1.05 1.11 | m/s2 3.3 | nose 17 load 94 km/h 222 foot 1.00 works 0.39
+nose 15-20 load 80-100 km/h 230-280   117 1.01 1.03 1.04 | m/s2 1.8 | nose 18 load 86 km/h 256 foot 0.93 works 0.41
+nose 15-20 load 80-100 km/h 280-350   108 0.99 1.02 1.04 | m/s2 1.3 | nose 17 load 91 km/h 313 foot 0.90 works 0.30
+nose 15-20 load 80-100 km/h 350-520   113 0.99 1.01 1.03 | m/s2 0.6 | nose 18 load 90 km/h 377 foot 0.81 works 0.30
+nose 15-20 load 100-130 km/h 150-230     7 1.03 1.03 1.07 | m/s2 2.1 | nose 16 load 115 km/h 219 foot 0.31 works 0.36
+nose 15-20 load 100-130 km/h 230-280    30 0.93 0.99 1.01 | m/s2 -0.5 | nose 17 load 117 km/h 256 foot 0.70 works 0.52
+nose 15-20 load 100-130 km/h 280-350   122 0.96 0.99 1.01 | m/s2 -1.0 | nose 16 load 109 km/h 332 foot 0.98 works 0.41
+nose 15-20 load 100-130 km/h 350-520   393 0.96 0.98 1.00 | m/s2 -1.2 | nose 17 load 116 km/h 405 foot 1.00 works 0.37
+nose 15-20 load 130-200 km/h 230-280     6 0.97 0.97 0.99 | m/s2 -2.1 | nose 17 load 137 km/h 273 foot 0.66 works 0.52
+nose 15-20 load 130-200 km/h 350-520   587 0.97 0.98 1.00 | m/s2 -1.3 | nose 18 load 145 km/h 451 foot 1.00 works 0.49
+nose 20-25 load 30-60 km/h 150-230   139 0.96 1.02 1.07 | m/s2 0.7 | nose 22 load 44 km/h 215 foot 0.52 works 0.13
+nose 20-25 load 30-60 km/h 230-280    96 0.93 1.02 1.07 | m/s2 1.0 | nose 22 load 52 km/h 265 foot 0.67 works 0.22
+nose 20-25 load 30-60 km/h 280-350    56 0.97 1.03 1.09 | m/s2 1.4 | nose 22 load 49 km/h 312 foot 0.21 works 0.14
+nose 20-25 load 30-60 km/h 350-520    41 0.72 0.87 1.06 | m/s2 -5.6 | nose 22 load 46 km/h 374 foot -0.19 works -0.03
+nose 20-25 load 60-80 km/h 150-230    21 0.88 0.96 1.07 | m/s2 -1.9 | nose 22 load 64 km/h 213 foot 0.40 works 0.26
+nose 20-25 load 60-80 km/h 230-280    82 0.98 1.02 1.04 | m/s2 1.1 | nose 21 load 69 km/h 247 foot 0.77 works 0.33
+nose 20-25 load 60-80 km/h 280-350    57 0.98 1.01 1.05 | m/s2 0.9 | nose 22 load 71 km/h 326 foot 0.21 works 0.11
+nose 20-25 load 60-80 km/h 350-520    29 0.91 0.95 1.01 | m/s2 -3.5 | nose 22 load 72 km/h 366 foot 0.37 works 0.27
+nose 20-25 load 80-100 km/h 150-230     8 0.91 0.96 1.05 | m/s2 -2.7 | nose 22 load 88 km/h 218 foot 0.99 works 0.42
+nose 20-25 load 80-100 km/h 230-280    93 1.00 1.02 1.04 | m/s2 1.1 | nose 21 load 88 km/h 256 foot 0.52 works 0.48
+nose 20-25 load 80-100 km/h 280-350    49 0.95 0.99 1.01 | m/s2 -0.7 | nose 21 load 87 km/h 310 foot 0.56 works 0.38
+nose 20-25 load 80-100 km/h 350-520    38 0.99 1.02 1.11 | m/s2 1.1 | nose 22 load 86 km/h 390 foot 0.58 works 0.28
+nose 20-25 load 100-130 km/h 230-280    11 1.01 1.01 1.06 | m/s2 0.9 | nose 24 load 105 km/h 266 foot 0.17 works 0.56
+nose 20-25 load 100-130 km/h 280-350    44 0.92 0.95 0.98 | m/s2 -3.6 | nose 23 load 109 km/h 326 foot 0.39 works 0.51
+nose 20-25 load 100-130 km/h 350-520    85 0.94 0.96 0.98 | m/s2 -3.5 | nose 22 load 115 km/h 424 foot 0.80 works 0.48
+nose 20-25 load 130-200 km/h 350-520   123 0.96 0.99 1.01 | m/s2 -1.0 | nose 21 load 141 km/h 454 foot 0.97 works 0.57
+nose 25-30 load 30-60 km/h 150-230    39 0.97 1.03 1.06 | m/s2 1.3 | nose 27 load 45 km/h 211 foot 0.76 works 0.24
+nose 25-30 load 30-60 km/h 230-280    34 0.98 1.05 1.10 | m/s2 2.3 | nose 28 load 50 km/h 259 foot 0.97 works 0.21
+nose 25-30 load 30-60 km/h 280-350    28 0.88 1.04 1.13 | m/s2 1.7 | nose 28 load 50 km/h 315 foot 0.57 works 0.10
+nose 25-30 load 30-60 km/h 350-520    22 0.62 0.82 0.97 | m/s2 -7.8 | nose 28 load 49 km/h 383 foot 0.07 works -0.17
+nose 25-30 load 60-80 km/h 150-230    13 1.05 1.07 1.10 | m/s2 4.3 | nose 28 load 69 km/h 213 foot 0.92 works 0.46
+nose 25-30 load 60-80 km/h 230-280    26 0.98 1.03 1.06 | m/s2 2.1 | nose 28 load 71 km/h 271 foot 0.99 works 0.39
+nose 25-30 load 60-80 km/h 280-350    53 0.96 1.00 1.03 | m/s2 -0.0 | nose 28 load 71 km/h 317 foot 0.65 works 0.23
+nose 25-30 load 60-80 km/h 350-520    19 0.93 0.97 1.03 | m/s2 -2.3 | nose 28 load 74 km/h 364 foot 0.61 works 0.32
+nose 25-30 load 80-100 km/h 150-230    10 0.92 1.15 1.16 | m/s2 10.0 | nose 27 load 89 km/h 210 foot 0.97 works 0.64
+nose 25-30 load 80-100 km/h 230-280    23 1.04 1.04 1.07 | m/s2 3.1 | nose 27 load 84 km/h 251 foot 0.99 works 0.71
+nose 25-30 load 80-100 km/h 280-350    56 0.90 0.93 0.99 | m/s2 -5.3 | nose 28 load 89 km/h 326 foot 0.77 works 0.67
+nose 25-30 load 80-100 km/h 350-520    12 0.95 0.98 1.00 | m/s2 -1.5 | nose 26 load 85 km/h 366 foot 0.79 works 0.41
+nose 25-30 load 100-130 km/h 280-350    41 0.92 0.96 0.99 | m/s2 -3.4 | nose 27 load 106 km/h 326 foot 0.37 works 0.69
+nose 25-30 load 100-130 km/h 350-520     6 0.87 0.92 1.04 | m/s2 -7.2 | nose 28 load 114 km/h 365 foot 0.86 works 0.72
+nose 25-30 load 130-200 km/h 350-520    13 0.93 0.94 0.96 | m/s2 -5.6 | nose 26 load 141 km/h 369 foot 0.01 works 0.71
+nose 30-40 load 30-60 km/h 150-230    37 0.98 1.01 1.09 | m/s2 0.6 | nose 36 load 51 km/h 214 foot 0.96 works 0.48
+nose 30-40 load 30-60 km/h 230-280    41 0.92 0.97 1.06 | m/s2 -1.4 | nose 32 load 52 km/h 245 foot 0.99 works 0.09
+nose 30-40 load 30-60 km/h 280-350    18 0.99 1.13 1.15 | m/s2 6.0 | nose 32 load 47 km/h 311 foot 1.00 works 0.31
+nose 30-40 load 60-80 km/h 150-230    33 1.02 1.05 1.10 | m/s2 2.9 | nose 35 load 67 km/h 216 foot 0.88 works 0.56
+nose 30-40 load 60-80 km/h 230-280    33 1.02 1.04 1.08 | m/s2 2.7 | nose 34 load 69 km/h 251 foot 0.77 works 0.68
+nose 30-40 load 60-80 km/h 280-350    30 0.99 1.01 1.05 | m/s2 0.3 | nose 32 load 66 km/h 300 foot 1.00 works 0.52
+nose 30-40 load 60-80 km/h 350-520     7 0.67 1.03 1.09 | m/s2 1.4 | nose 32 load 66 km/h 368 foot 0.20 works -0.01
+nose 30-40 load 80-100 km/h 230-280    17 1.03 1.06 1.08 | m/s2 4.1 | nose 35 load 83 km/h 261 foot 0.60 works 0.81
+nose 30-40 load 80-100 km/h 280-350    18 0.92 0.95 1.02 | m/s2 -3.9 | nose 35 load 90 km/h 316 foot 1.00 works 0.67
+nose 30-40 load 80-100 km/h 350-520     6 1.01 1.02 1.03 | m/s2 2.1 | nose 36 load 93 km/h 403 foot 0.12 works 0.41
+nose 30-40 load 100-130 km/h 280-350     9 0.95 0.96 1.01 | m/s2 -3.5 | nose 31 load 119 km/h 336 foot 0.71 works 0.78
+nose 30-40 load 130-200 km/h 350-520     7 0.99 1.02 1.05 | m/s2 2.2 | nose 34 load 139 km/h 411 foot -0.05 works 0.92
+nose 40-90 load 30-60 km/h 150-230    17 1.08 1.10 1.15 | m/s2 4.3 | nose 47 load 39 km/h 216 foot 1.00 works -0.25
+nose 40-90 load 30-60 km/h 230-280     8 1.08 1.11 1.15 | m/s2 5.0 | nose 43 load 56 km/h 252 foot 0.77 works 0.69
+nose 40-90 load 30-60 km/h 280-350     6 1.12 1.17 1.19 | m/s2 8.7 | nose 51 load 55 km/h 313 foot 1.00 works 0.66
+nose 40-90 load 60-80 km/h 230-280    12 1.13 1.16 1.16 | m/s2 8.9 | nose 44 load 73 km/h 250 foot 0.80 works 0.73
+nose 40-90 load 60-80 km/h 280-350    19 1.11 1.13 1.16 | m/s2 7.6 | nose 47 load 66 km/h 308 foot 0.92 works 0.63

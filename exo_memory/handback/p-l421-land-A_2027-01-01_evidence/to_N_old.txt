@@ -1,0 +1,5 @@
+long_none-3 over 5210 moments: its stick here against the stick it asked for in the game 0.000; against itself with the sides changed 0.099 (signed -0.028)
+  where it steers right: -0.260, the mirrored one -0.229 (1900 moments); left: 0.251, 0.281 (1295)
+at [5417.0, 5420.0, 5422.0, 5423.0] row 5373 376 km/h | game: widest nose 0 | practice lost 64/64, widest nose: middle 19, 1 in 10 over 19
+   after 1 s: km/h game 369 practice NaN | d game 12.5 practice NaN
+   after 2 s: km/h game 373 practice NaN | d game 12.6 practice NaN

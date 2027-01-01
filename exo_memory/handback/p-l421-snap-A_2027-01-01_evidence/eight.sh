@@ -1,0 +1,4 @@
+# eight.sh <seed> <list>..: the eight drives the game judged, 48 cars each, 5 side by side -> laps/<list>s<seed>_<drive>.tsv
+PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; N=C:/consonance-scratch/c-l421-out/versions; W=C:/consonance-scratch/a-l421-out; S=$1; shift
+v() { case $1 in him4) echo $N/l2_him-4;; K) echo Z:/consonance/c-d1004/versions/K_more-1;; H) echo Z:/consonance/c-d1005/versions/H_calm5-end;; none3) echo $N/long_none-3;; copy4) echo $N/long_copy-4;; own) echo $N/l2_own-end;; esac; }
+for c in "$@"; do L=$W/snap/roads_$c.txt; [ $c = k_1n ] && L=$W/roads_k_1n.txt; for x in him4:H own:G none3:G copy4:H H:G K:G H:H K:H; do q=(${x//:/ }); echo "./snap.exe laps $L $PG $(v ${q[0]}) 48 $S ${q[1]} 8900 > laps/${c}s${S}_${q[0]}_${q[1]}.tsv 2>&1"; done; done | xargs -P5 -d '\n' -I{} nice -n 15 bash -c '{}'

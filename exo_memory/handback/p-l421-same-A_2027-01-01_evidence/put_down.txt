@@ -1,0 +1,108 @@
+== kn_Hspawn_0.txt
+row 8270 258 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 17
+row 8290 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8310 268 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 25
+row 8320 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 25
+row 8326 264 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+== kn_Hspawn_1.txt
+row 8270 258 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 16, 1 in 10 over 17
+row 8290 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8310 268 km/h | game: widest nose 28 | practice lost 64/64, widest nose: middle 25, 1 in 10 over 26
+row 8320 266 km/h | game: widest nose 28 | practice lost 7/64, widest nose: middle 24, 1 in 10 over 25
+row 8326 264 km/h | game: widest nose 28 | practice lost 31/64, widest nose: middle 22, 1 in 10 over 24
+== kn_Hspawn_w3e2+1.txt
+row 8270 258 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 17, 1 in 10 over 17
+row 8290 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8300 267 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8310 268 km/h | game: widest nose 28 | practice lost 64/64, widest nose: middle 26, 1 in 10 over 26
+row 8320 266 km/h | game: widest nose 28 | practice lost 14/64, widest nose: middle 23, 1 in 10 over 25
+row 8326 264 km/h | game: widest nose 28 | practice lost 24/64, widest nose: middle 22, 1 in 10 over 24
+== kn_Hspawn_w5e2+1.txt
+row 8270 258 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 17, 1 in 10 over 18
+row 8290 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8300 267 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8310 268 km/h | game: widest nose 28 | practice lost 64/64, widest nose: middle 25, 1 in 10 over 26
+row 8320 266 km/h | game: widest nose 28 | practice lost 1/64, widest nose: middle 24, 1 in 10 over 25
+row 8326 264 km/h | game: widest nose 28 | practice lost 18/64, widest nose: middle 23, 1 in 10 over 25
+== kn_Hspawn_w8+1.txt
+row 8270 258 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+row 8290 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8300 267 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8310 268 km/h | game: widest nose 28 | practice lost 64/64, widest nose: middle 25, 1 in 10 over 25
+row 8320 266 km/h | game: widest nose 28 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 26
+row 8326 264 km/h | game: widest nose 28 | practice lost 13/64, widest nose: middle 23, 1 in 10 over 24
+== kn_Klap_0.txt
+row 8290 255 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+row 8320 236 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8430 197 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8640 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8660 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8690 318 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+== kn_Klap_1.txt
+row 8290 255 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 18, 1 in 10 over 19
+row 8320 236 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8430 197 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8640 315 km/h | game: widest nose 19 | practice lost 1/64, widest nose: middle 23, 1 in 10 over 23
+row 8660 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8690 318 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+== kn_Klap_w3e2+1.txt
+row 8290 255 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 19, 1 in 10 over 20
+row 8320 236 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 22
+row 8430 197 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8640 315 km/h | game: widest nose 19 | practice lost 5/64, widest nose: middle 23, 1 in 10 over 24
+row 8660 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 24, 1 in 10 over 24
+row 8690 318 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+== kn_Klap_w5e2+1.txt
+row 8290 255 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+row 8320 236 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 22
+row 8430 197 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8640 315 km/h | game: widest nose 19 | practice lost 5/64, widest nose: middle 23, 1 in 10 over 24
+row 8660 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8690 318 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+== kn_Klap_w8+1.txt
+row 8290 255 km/h | game: widest nose 20 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 20
+row 8320 236 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 22
+row 8430 197 km/h | game: widest nose 22 | practice lost 0/64, widest nose: middle 21, 1 in 10 over 21
+row 8640 315 km/h | game: widest nose 19 | practice lost 1/64, widest nose: middle 23, 1 in 10 over 23
+row 8660 315 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 24
+row 8690 318 km/h | game: widest nose 19 | practice lost 0/64, widest nose: middle 20, 1 in 10 over 21
+== kn_Kspawn_0.txt
+row 8290 258 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 22
+row 8640 319 km/h | game: widest nose 14 | practice lost 6/64, widest nose: middle 22, 1 in 10 over 23
+row 8660 318 km/h | game: widest nose 13 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8680 318 km/h | game: widest nose 11 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+== kn_Kspawn_1.txt
+row 8290 258 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 22
+row 8640 319 km/h | game: widest nose 14 | practice lost 21/64, widest nose: middle 22, 1 in 10 over 23
+row 8660 318 km/h | game: widest nose 13 | practice lost 18/64, widest nose: middle 22, 1 in 10 over 24
+row 8680 318 km/h | game: widest nose 11 | practice lost 5/64, widest nose: middle 21, 1 in 10 over 24
+== kn_Kspawn_w3e2+1.txt
+row 8290 258 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 22, 1 in 10 over 23
+row 8600 317 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8640 319 km/h | game: widest nose 14 | practice lost 25/64, widest nose: middle 22, 1 in 10 over 24
+row 8660 318 km/h | game: widest nose 13 | practice lost 8/64, widest nose: middle 22, 1 in 10 over 23
+row 8680 318 km/h | game: widest nose 11 | practice lost 2/64, widest nose: middle 21, 1 in 10 over 22
+== kn_Kspawn_w5e2+1.txt
+row 8290 258 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8600 317 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8640 319 km/h | game: widest nose 14 | practice lost 27/64, widest nose: middle 21, 1 in 10 over 23
+row 8660 318 km/h | game: widest nose 13 | practice lost 11/64, widest nose: middle 22, 1 in 10 over 23
+row 8680 318 km/h | game: widest nose 11 | practice lost 3/64, widest nose: middle 21, 1 in 10 over 22
+== kn_Kspawn_w8+1.txt
+row 8290 258 km/h | game: widest nose 23 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8600 317 km/h | game: widest nose 21 | practice lost 0/64, widest nose: middle 23, 1 in 10 over 23
+row 8640 319 km/h | game: widest nose 14 | practice lost 22/64, widest nose: middle 22, 1 in 10 over 23
+row 8660 318 km/h | game: widest nose 13 | practice lost 18/64, widest nose: middle 22, 1 in 10 over 24
+row 8680 318 km/h | game: widest nose 11 | practice lost 5/64, widest nose: middle 21, 1 in 10 over 24
+== ns_hcalm5_0.5_1.txt: 8290:7 8305:64 8310:64 8326:64 
+== ns_hcalm5_0_1.2.txt: 8290:64 8305:64 8310:64 8326:64 
+== ns_hcalm5_0_1.txt: 8290:64 8305:64 8310:64 8326:64 
+== ns_hcalm5_1_0.93.txt: 8290:0 8305:0 8310:44 8326:1 
+== ns_hcalm5_1_1.2.txt: 8290:64 8305:64 8310:64 8326:64 
+== ns_hcalm5_1_1.txt: 8290:0 8305:0 8310:64 8326:31 
+== ns_kmore1_0.5_1.txt: 8640:64 8660:64 8680:64 
+== ns_kmore1_0_1.2.txt: 8640:64 8660:64 8680:64 
+== ns_kmore1_0_1.txt: 8640:64 8660:64 8680:64 
+== ns_kmore1_1_0.93.txt: 8640:2 8660:0 8680:0 
+== ns_kmore1_1_1.2.txt: 8640:64 8660:64 8680:64 
+== ns_kmore1_1_1.txt: 8640:21 8660:18 8680:5 

@@ -1,0 +1,4 @@
+// game.cjs <drive.tsv>: seconds, override and whole gas in the game by the same stretches
+const fs=require('fs');const L=fs.readFileSync(process.argv[2],'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift();const c=k=>h.indexOf(k);const M=[300,1300,2300,3300,4300,5300,6300,7300];let from=null,last=null;const out=[];let seen=false;
+for(const r of L){const o={t:+r[c('t')],row:+r[c('row')],over:+r[c('p_burner')],gas:+r[c('p_gas')],b:+r[c('burner')]};if(last&&last.row>o.row+4000)seen=true;if(seen||(last&&o.row<9000&&o.row>250&&!process.env.SPAWN)){for(const k of M)if(last&&last.row<k&&o.row>=k&&o.row-last.row<60){if(from)out.push([from.k,(o.t-from.t).toFixed(2),(from.o/from.n).toFixed(3),(from.g/from.n).toFixed(3)]);from={k,t:o.t,o:0,g:0,n:0}}if(from){from.n++;from.o+=o.over>0?1:0;from.g+=o.gas>.9?1:0}}last=o}
+console.log(process.argv[2]);console.log(out.map(x=>x.join(' ')).join(' | '));

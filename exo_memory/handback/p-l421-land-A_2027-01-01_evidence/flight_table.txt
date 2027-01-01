@@ -1,0 +1,8 @@
+old H: before the touch d 4.7|4.2 way +1.7|+0.6 nose +18|+13 km/h 369|353 || at 5440 d 11.2|8.4 nose -5|-8
+old N: before the touch d 3.9|3.0 way +1.6|+0.4 nose +17|+10 km/h 376|361 || at 5440 d 10.5|6.1 nose -7|-4
+old K: before the touch d 2.8|3.6 way +0.8|+0.4 nose +13|+6 km/h 341|333 || at 5440 d 5.7|5.7 nose -2|+1
+old T: before the touch d 2.7|2.0 way +1.5|+0.7 nose +10|-2 km/h 367|356 || at 5440 d 6.4|2.1 nose +1|+5
+k H: before the touch d 4.7|5.4 way +1.7|+2.1 nose +18|+12 km/h 369|365 || LOST    practice: over the edge after 2.36 s
+k N: before the touch d 3.9|3.9 way +1.6|+1.4 nose +17|+9 km/h 376|372 || at 5440 d 10.5|6.6 nose -7|-8
+k K: before the touch d 2.8|4.3 way +0.8|+1.6 nose +13|+6 km/h 341|346 || at 5440 d 5.7|6.6 nose -2|+1
+k T: before the touch d 2.7|2.4 way +1.5|+1.1 nose +10|-4 km/h 367|367 || at 5440 d 6.4|2.4 nose +1|+6

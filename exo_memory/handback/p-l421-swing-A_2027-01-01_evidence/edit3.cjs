@@ -1,0 +1,3 @@
+const fs=require('fs');let f='hook/src/main.rs',s=fs.readFileSync(f,'utf8');const r=(a,b)=>{if(s.split(a).length!==2)throw Error('not once '+a.slice(0,90));s=s.replace(a,()=>b)};
+r('2 => { let q: Vec<f32> = dr[i0..].iter().take_while(|q| q.row < 5188.0).map(|q| q.stick).collect(); if o.row < 5188.0 { q.iter().sum::<f32>() / q.len() as f32 } else { o.stick } }','2 | 3 => { let q: Vec<f32> = dr[i0..].iter().take_while(|q| q.row.rem_euclid(n) < 5188.0).map(|q| q.stick).collect(); if o.row.rem_euclid(n) < 5188.0 { if still == 3 { 0.0 } else { q.iter().sum::<f32>() / q.len() as f32 } } else { o.stick } }');
+fs.writeFileSync(f,s);

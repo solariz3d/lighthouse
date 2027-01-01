@@ -1,0 +1,31 @@
+big2      8388 front rod sign 1 size 11.8 off 0.54 ratio 0.984 | rear rod sign 1 size 14.9 off 0.54 ratio 1.015 | front slip sign -1 size 7.0 off 5.60 ratio 0.612 | rear slip sign -1 size 5.3 off 6.78 ratio 0.385
+big2g     7340 front rod sign 1 size 12.2 off 0.53 ratio 0.984 | rear rod sign 1 size 15.4 off 0.57 ratio 1.016 | front slip sign -1 size 7.2 off 2.99 ratio 0.874 | rear slip sign -1 size 5.4 off 3.64 ratio 0.669
+big2r    10037 front rod sign 1 size 11.4 off 0.53 ratio 0.983 | rear rod sign 1 size 14.6 off 0.52 ratio 1.016 | front slip sign -1 size 6.9 off 1.33 ratio 0.995 | rear slip sign -1 size 4.9 off 2.10 ratio 0.810
+big2s     9195 front rod sign 1 size 11.7 off 0.51 ratio 0.985 | rear rod sign 1 size 14.5 off 0.58 ratio 1.016 | front slip sign -1 size 6.7 off 3.80 ratio 0.771 | rear slip sign -1 size 5.1 off 4.63 ratio 0.544
+good2     8470 front rod sign 1 size 11.6 off 0.55 ratio 0.982 | rear rod sign 1 size 14.9 off 0.54 ratio 1.017 | front slip sign -1 size 7.0 off 2.88 ratio 0.879 | rear slip sign -1 size 4.9 off 3.49 ratio 0.650
+held2     8478 front rod sign 1 size 12.6 off 0.53 ratio 0.989 | rear rod sign 1 size 15.3 off 0.55 ratio 1.013 | front slip sign -1 size 10.2 off 8.35 ratio 0.581 | rear slip sign -1 size 10.3 off 6.25 ratio 0.675
+up        8682 front rod sign 1 size 10.7 off 0.48 ratio 0.985 | rear rod sign 1 size 13.7 off 0.51 ratio 1.016 | front slip sign -1 size 6.4 off 7.87 ratio 0.399 | rear slip sign -1 size 4.7 off 8.57 ratio 0.240
+oca13     8332 front rod sign 1 size 11.5 off 0.57 ratio 0.985 | rear rod sign 1 size 14.5 off 0.56 ratio 1.016 | front slip sign -1 size 6.9 off 8.93 ratio 0.370 | rear slip sign -1 size 5.0 off 9.24 ratio 0.240
+oca13h    8420 front rod sign 1 size 10.6 off 0.51 ratio 0.983 | rear rod sign 1 size 14.0 off 0.53 ratio 1.016 | front slip sign -1 size 6.6 off 3.65 ratio 0.781 | rear slip sign -1 size 4.4 off 3.96 ratio 0.547
+p2own3    8398 front rod sign 1 size 11.6 off 0.52 ratio 0.985 | rear rod sign 1 size 14.6 off 0.56 ratio 1.016 | front slip sign -1 size 6.9 off 5.24 ratio 0.640 | rear slip sign -1 size 5.2 off 5.88 ratio 0.445
+own3      8368 front rod sign 1 size 11.0 off 0.54 ratio 0.984 | rear rod sign 1 size 14.4 off 0.54 ratio 1.017 | front slip sign -1 size 6.8 off 2.45 ratio 0.908 | rear slip sign -1 size 4.6 off 3.14 ratio 0.663
+own3g     7358 front rod sign 1 size 11.7 off 0.53 ratio 0.985 | rear rod sign 1 size 14.9 off 0.56 ratio 1.016 | front slip sign -1 size 7.1 off 4.09 ratio 0.761 | rear slip sign -1 size 5.1 off 5.00 ratio 0.514
+himend    8511 front rod sign 1 size 11.7 off 0.56 ratio 0.983 | rear rod sign 1 size 15.2 off 0.58 ratio 1.016 | front slip sign -1 size 7.2 off 5.47 ratio 0.641 | rear slip sign -1 size 5.0 off 5.84 ratio 0.430
+him4      8408 front rod sign 1 size 11.4 off 0.56 ratio 0.983 | rear rod sign 1 size 14.7 off 0.55 ratio 1.016 | front slip sign -1 size 7.1 off 4.26 ratio 0.746 | rear slip sign -1 size 5.0 off 4.81 ratio 0.515
+wcb24     6240 front rod sign 1 size 10.9 off 0.55 ratio 0.985 | rear rod sign 1 size 14.5 off 0.54 ratio 1.014 | front slip sign -1 size 7.3 off 3.35 ratio 0.839 | rear slip sign -1 size 5.1 off 3.21 ratio 0.700
+box       8407 front rod sign 1 size 11.7 off 0.52 ratio 0.984 | rear rod sign 1 size 14.9 off 0.54 ratio 1.016 | front slip sign -1 size 7.0 off 3.08 ratio 0.854 | rear slip sign -1 size 5.0 off 3.74 ratio 0.632
+clock     3004 front rod sign 1 size 13.1 off 0.46 ratio 0.995 | rear rod sign 1 size 14.9 off 0.56 ratio 1.005 | front slip sign -1 size 8.8 off 3.18 ratio 0.884 | rear slip sign -1 size 9.0 off 2.93 ratio 0.880
+again    10018 front rod sign 1 size 12.7 off 0.84 ratio 0.988 | rear rod sign 1 size 15.4 off 0.64 ratio 1.013 | front slip sign -1 size 9.5 off 9.87 ratio 0.482 | rear slip sign -1 size 9.1 off 7.99 ratio 0.552
+red2      8660 front rod sign 1 size 10.8 off 0.52 ratio 0.984 | rear rod sign 1 size 14.0 off 0.53 ratio 1.017 | front slip sign -1 size 6.6 off 3.88 ratio 0.755 | rear slip sign -1 size 4.6 off 4.46 ratio 0.518
+## slips, moments with the recorded slip under 25 deg at both ends: middle and 90th of the miss, deg
+of 154714 kept 153474
+front middle of size 0.16 90th 1.04 99th 19.34 sign -1 size 6.8 off 3.81 ratio 0.774
+   load 0 20 14238 middle 0.29 90th 20.35 bias to slip side 0.00
+   load 20 50 61006 middle 0.12 90th 0.47 bias to slip side -0.03
+   load 50 90 48729 middle 0.32 90th 1.36 bias to slip side -0.21
+   load 90 200 29499 middle 0.07 90th 0.44 bias to slip side 0.01
+rear middle of size 0.17 90th 1.31 99th 22.09 sign -1 size 4.6 off 4.42 ratio 0.517
+   load 0 20 14238 middle 1.16 90th 21.63 bias to slip side 0.09
+   load 20 50 61006 middle 0.14 90th 0.72 bias to slip side -0.01
+   load 50 90 48729 middle 0.30 90th 1.21 bias to slip side 0.22
+   load 90 200 29499 middle 0.07 90th 0.36 bias to slip side 0.01

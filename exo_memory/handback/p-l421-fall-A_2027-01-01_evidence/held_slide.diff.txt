@@ -1,0 +1,40 @@
+--- a/driver/brain/net/drives/src/lib.rs
++++ b/driver/brain/net/drives/src/lib.rs
+@@ -23,6 +23,11 @@
+ /// rad the nose is out, and decisions before it, from which a moment teaches nothing: that car is lost
+ const LOST: f64 = 1.3;
+ const BEFORE: usize = 125;
++/// a nose past LOST that is back under BACK within a second, never past ROUND, at speed all the while, was held: that is a slide, and it teaches
++const BACK: f32 = 1.0;
++const ROUND: f32 = 1.6;
++const HELD_FOR: usize = 83;
++const MOVING: f32 = 33.0;
+ /// a stretch shorter than this many decisions is left out
+ const SHORT: usize = 100;
+ /// how many numbers the judge is shown by the practice car: a version taught here must fit there
+@@ -200,7 +205,7 @@
+         });
+     }
+     for i in 0..n {
+-        if (all[i].nose.abs() as f64) > LOST {
++        if (all[i].nose.abs() as f64) > LOST && !held(&all, i) {
+             all[i.saturating_sub(BEFORE)..=i].iter_mut().for_each(|m| m.counts = false);
+         }
+     }
+@@ -413,3 +418,16 @@
+     all.sort();
+     if all.is_empty() { Err(format!("{folder}: no recordings")) } else { Ok(all) }
+ }
++
++/// Whether the slide around moment i, its nose past LOST, was held to its end.
++fn held(all: &[Moment], i: usize) -> bool {
++    for m in &all[i..all.len().min(i + HELD_FOR)] {
++        if m.nose.abs() > ROUND || m.speed < MOVING || m.air {
++            return false;
++        }
++        if m.nose.abs() < BACK {
++            return true;
++        }
++    }
++    false
++}

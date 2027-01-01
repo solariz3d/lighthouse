@@ -1,0 +1,8 @@
+// patch_b.js: after patch.js: the springs and the revs as the recording has them at the start; PUTSPRING=0 leaves them to the car's own guess
+const fs=require('fs');const P=(F,L)=>{let s=fs.readFileSync(F,'utf8');for(const[a,b]of L){if(s.split(a).length!==2)throw Error('not once: '+a.slice(0,70));s=s.replace(a,()=>b)}fs.writeFileSync(F,s)};
+P('place/src/lib.rs',[['    /// over the road already, and how fast\n','    /// the weight on its springs and how fast it grows, m/s2 and m/s3, air in it; and its revs\n    pub fn sprung(&mut self, car: usize, load: f32, grows: f32, rpm: f32) { let c = &mut self.cars[car]; let air = self.world.tracks[c.track].car.air(c.v.max(3.0)); let w0 = 2.0 * std::f32::consts::PI / c.secret.beat; c.spring = Some(((load - air) / (w0 * w0), grows / (w0 * w0))); c.weight = load; c.rpm = rpm; self.tell(car); }\n    /// over the road already, and how fast\n']]);
+P('src/main.rs',[['pub on: f32, pub up: f32 }','pub on: f32, pub up: f32, pub rpm: f32, pub grows: f32 }'],
+['"p_burner", "p_jacks"].map(c);','"p_burner", "p_jacks", "rpm"].map(c);'],['Vec<[f64; 19]>','Vec<[f64; 20]>'],
+['jacks: x[18] as f32, ..*o };','jacks: x[18] as f32, rpm: x[19] as f32, ..*o };'],
+['o.up = fit(&t, &hh, i, h).1 as f32; }','o.up = fit(&t, &hh, i, h).1 as f32; let ll: Vec<f64> = (i - h..=i + h).map(|k| (7..11).map(|j| q[k][j]).sum::<f64>() / mass as f64).collect(); let tt: Vec<f64> = t[i - h..=i + h].to_vec(); o.grows = fit(&tt, &ll, h, 2).1 as f32; }'],
+['if down < 2.0 && hop > 0.1 {','if std::env::var("PUTSPRING").map_or(true, |x| x != "0") && down >= 2.0 { p.sprung(0, down, o.grows, o.rpm); } if down < 2.0 && hop > 0.1 {']]);

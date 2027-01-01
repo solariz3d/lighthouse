@@ -1,0 +1,4 @@
+sak 0.6 s 317 k_1t speed 2.18 km/h nose 1.31 place 0.271 m | wheels speed 1.82 km/h nose 2.43 place 0.537 m
+sak 1 s 314 k_1t speed 3.35 km/h nose 1.61 place 0.769 m | wheels speed 2.86 km/h nose 2.71 place 1.283 m
+cen 0.6 s 103 k_1t speed 2.83 km/h nose 0.73 place 0.398 m | wheels speed 3.05 km/h nose 1.55 place 0.593 m
+cen 1 s 101 k_1t speed 3.55 km/h nose 1.13 place 0.898 m | wheels speed 3.31 km/h nose 1.86 place 1.410 m

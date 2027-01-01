@@ -1,0 +1,56 @@
+## outside the swing
+stops, 1/s, whole brake, standing .1 to .6, by load: 0-6: NaN (0)  6-10: 3.3 (17)  10-15: 2.4 (104)  15-20: 1.5 (297)  20-25: 0.9 (520)  25-30: 0.3 (544)  30-40: -0.1 (607)  40-60: -0.1 (456)
+the same, brake .3 to .9: 0-10: 1.8 (187)  10-20: 0.8 (478)  20-30: -0.1 (448)  30-60: -1.0 (304)
+turns up, no brake, standing over .15: 0-10: -0.3 (181)  10-20: -0.7 (152)  20-30: -0.4 (84)  30-40: -0.4 (27)  40-60: 2.5 (9)  60-120: -0.4 (5)
+holds across, game over file (nose over 5, load over 12), and along m/s2 per load, by how far it stands (whole brake):
+  -0.1 to 0.05 nose 5-12: across 1.09  along -0.49 (file -0.48)  load 67  n 616
+  -0.1 to 0.05 nose 12-25: across 0.99  along -0.36 (file -0.38)  load 137  n 329
+  -0.1 to 0.05 nose 25-45: across 1.02  along -0.26 (file -0.35)  load 118  n 30
+  0.05 to 0.1 nose 5-12: across 0.95  along -0.72 (file -0.75)  load 42  n 684
+  0.05 to 0.1 nose 12-25: across 1.04  along -0.54 (file -0.65)  load 55  n 233
+  0.05 to 0.1 nose 25-45: across 1.08  along -0.45 (file -0.51)  load 61  n 80
+  0.1 to 0.15 nose 5-12: across 0.87  along -0.75 (file -0.84)  load 39  n 302
+  0.1 to 0.15 nose 12-25: across 0.94  along -0.70 (file -0.84)  load 41  n 77
+  0.15 to 0.25 nose 5-12: across 0.83  along -0.78 (file -0.85)  load 37  n 587
+  0.15 to 0.25 nose 12-25: across 0.84  along -0.71 (file -0.84)  load 36  n 61
+  0.25 to 0.4 nose 5-12: across 0.78  along -1.06 (file -1.07)  load 26  n 414
+  0.25 to 0.4 nose 12-25: across 0.75  along -0.65 (file -0.69)  load 54  n 15
+  0.4 to 0.6 nose 5-12: across 0.25  along -1.11 (file -0.87)  load 29  n 211
+  0.6 to 1 nose 5-12: across 0.15  along -1.13 (file -1.04)  load 24  n 76
+in neutral, by how far it stood before and how long ago:
+  -0.1 to 0.1, 0-0.05 s: across 1.02 along 0.02 (file 0.16) load 59 n 1094
+  -0.1 to 0.1, 0.05-0.1 s: across 1.01 along -0.01 (file 0.14) load 55 n 1178
+  -0.1 to 0.1, 0.1-0.16 s: across 1.01 along -0.03 (file 0.12) load 55 n 1522
+  0.1 to 0.3, 0-0.05 s: across 0.83 along -0.64 (file -0.65) load 42 n 73
+  0.1 to 0.3, 0.05-0.1 s: across 0.91 along -0.60 (file -0.46) load 41 n 67
+  0.1 to 0.3, 0.1-0.16 s: across 0.89 along -0.38 (file -0.15) load 34 n 80
+  0.3 to 0.5, 0-0.05 s: across 0.67 along -0.86 (file -0.71) load 38 n 13
+  0.3 to 0.5, 0.05-0.1 s: across 0.76 along -0.86 (file -0.55) load 24 n 12
+  0.3 to 0.5, 0.1-0.16 s: across 0.87 along -0.25 (file 0.16) load 22 n 13
+  0.5 to 1, 0-0.05 s: across 0.43 along -0.87 (file -0.70) load 46 n 9
+  0.5 to 1, 0.05-0.1 s: across 0.61 along -0.78 (file -0.73) load 36 n 16
+  0.5 to 1, 0.1-0.16 s: across 0.72 along -0.68 (file -0.10) load 18 n 15
+## the swing
+stops, 1/s, whole brake, standing .1 to .6, by load: 0-6: NaN (0)  6-10: 3.8 (2)  10-15: 3.4 (21)  15-20: 2.7 (19)  20-25: 2.3 (14)  25-30: 1.5 (23)  30-40: 1.1 (29)  40-60: 0.1 (49)
+the same, brake .3 to .9: 0-10: 2.5 (159)  10-20: 2.6 (33)  20-30: -4.2 (5)  30-60: -3.8 (3)
+turns up, no brake, standing over .15: 0-10: 0.3 (413)  10-20: 2.1 (6)  20-30: -2.5 (4)  30-40: -3.8 (2)  40-60: -3.8 (9)  60-120: -5.5 (10)
+holds across, game over file (nose over 5, load over 12), and along m/s2 per load, by how far it stands (whole brake):
+  -0.1 to 0.05 nose 12-25: across 1.17  along -0.24 (file -0.56)  load 63  n 18
+  0.05 to 0.1 nose 5-12: across 0.96  along -0.71 (file -0.81)  load 44  n 62
+  0.05 to 0.1 nose 12-25: across 1.21  along -0.58 (file -0.83)  load 45  n 32
+  0.1 to 0.15 nose 5-12: across 0.93  along -0.76 (file -0.92)  load 37  n 52
+  0.1 to 0.15 nose 12-25: across 1.04  along -0.80 (file -0.87)  load 41  n 19
+  0.15 to 0.25 nose 5-12: across 1.04  along -0.82 (file -0.97)  load 34  n 67
+  0.25 to 0.4 nose 5-12: across 1.74  along -0.99 (file -1.70)  load 15  n 11
+  0.4 to 0.6 nose 5-12: across 0.35  along -0.77 (file -0.41)  load 87  n 12
+  0.6 to 1 nose 5-12: across 0.97  along -1.09 (file -0.97)  load 34  n 90
+in neutral, by how far it stood before and how long ago:
+  -0.1 to 0.1, 0-0.05 s: across 1.19 along -0.30 (file -0.49) load 49 n 55
+  -0.1 to 0.1, 0.05-0.1 s: across 1.11 along -0.68 (file -0.77) load 38 n 52
+  -0.1 to 0.1, 0.1-0.16 s: across 0.96 along -0.74 (file -0.83) load 37 n 74
+  0.3 to 0.5, 0-0.05 s: across 0.44 along -0.37 (file -0.15) load 108 n 13
+  0.3 to 0.5, 0.05-0.1 s: across 0.77 along -0.11 (file 0.03) load 55 n 15
+  0.3 to 0.5, 0.1-0.16 s: across 0.90 along -0.14 (file 0.04) load 94 n 9
+  0.5 to 1, 0-0.05 s: across 0.57 along -0.54 (file -0.32) load 83 n 28
+  0.5 to 1, 0.05-0.1 s: across 0.57 along -0.29 (file -0.10) load 76 n 31
+  0.5 to 1, 0.1-0.16 s: across 0.73 along -0.13 (file 0.06) load 48 n 25

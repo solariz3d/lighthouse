@@ -1,0 +1,97 @@
+diff --git a/driver/brain/place/src/bin/practice.rs b/driver/brain/place/src/bin/practice.rs
+index ec2cff0..af61431 100644
+--- a/driver/brain/place/src/bin/practice.rs
++++ b/driver/brain/place/src/bin/practice.rs
+@@ -16,7 +16,7 @@ fn follow(w: &World, drive: &str, springs: &str, hold: f32) {
+     let (mut lost, mut added, mut nose, mut aside, mut t) = (vec![], vec![], vec![], vec![], 0f64);
+     for b in &parts { let mut i = 0; let mut fresh = true;
+         while i + 1 < b.len() {
+-            if fresh { let a = &b[i]; p.put(0, &Start { track: 0, row: a[1], d: a[2] as f32, speed: a[3] as f32, way: a[4] as f32, nose: a[5] as f32 }); p.give(0, Secret { late: 0.0, hold, ..Secret::measured(0.0) }); fresh = false; }
++            if fresh { let a = &b[i]; p.put(0, &Start { track: 0, row: a[1], d: a[2] as f32, speed: a[3] as f32, way: a[4] as f32, nose: a[5] as f32 }); p.give(0, Secret { late: 0.0, hold, ..Secret::measured(0.0, w.tracks[0].car.springs) }); fresh = false; }
+             // the drive at the place where the car is now
+             let row = p.truth()[0].row as f64; let past = |k: usize| (row - b[k][1] + 1.5 * n).rem_euclid(n) - n / 2.0; while i + 1 < b.len() && past(i + 1) >= 0.0 { i += 1; } if i + 1 >= b.len() { break; }
+             let k = (past(i) / (past(i) - past(i + 1)).max(1e-6)).clamp(0.0, 1.0); let at = |c: usize| (b[i][c] * (1.0 - k) + b[i + 1][c] * k) as f32; let c = p.truth()[0];
+diff --git a/driver/brain/place/src/car.rs b/driver/brain/place/src/car.rs
+index a061ecf..7ca84a1 100644
+--- a/driver/brain/place/src/car.rs
++++ b/driver/brain/place/src/car.rs
+@@ -1,6 +1,7 @@
+ //! The car learnt from drives: what it holds across, how it goes on, and what the stick does, by foot, nose, press and speed. The same sums as the
+ //! driver's own reader of that file; a test holds the two together step by step.
+ use crate::axles::Axles;
++use crate::draw::Springs;
+ use crate::jacks::Jacks;
+ use crate::leap::Leaps;
+ use crate::road::{num, numbers, parse, At, Row};
+@@ -13,7 +14,8 @@ impl Axis { #[inline] fn at(&self, x: f32) -> (usize, f32) { let q = ((x - self.
+ 
+ pub struct CarFile { nose: Axis, load: Axis, speed: Axis, t: Vec<[[f32; 6]; 4]>, pub down: f32, pub more: f32, pub dead: f32, pub lag: f32, pub light: f32, pub under: f32, pub most: f32, pub swing: f32, pub axles: Option<Axles>, /// how it flies over a gap, where the file has it
+     pub leaps: Option<Leaps>, /// what its folded jacks do where it hangs, where the file has it
+-    pub jacks: Option<Jacks>, turn: Vec<[[f32; 4]; 4]> }
++    pub jacks: Option<Jacks>, /// how its weight swings
++    pub springs: Springs, turn: Vec<[[f32; 4]; 4]> }
+ /// What it holds: m/s2 across (towards the side the nose is out to) and along, rad/s the whole stick turns the nose out and home, the stick at which it keeps, how sure 0..1
+ #[derive(Clone, Copy, Debug, Default)] pub struct Hold { pub across: f32, pub along: f32, pub out: f32, pub home: f32, pub keep: f32, pub sure: f32 }
+ 
+@@ -26,7 +28,7 @@ impl CarFile {
+             let Some(c) = KEYS.iter().position(|x| *x == k) else { continue }; let v = numbers(rest)?; if v.len() != 4 * sz { return Err(format!("the car's {k} is cut short")); } for (i, x) in v.iter().enumerate() { t[i % sz][i / sz][c] = *x; } seen[c] = true; }
+         if let Some(c) = seen.iter().position(|s| !s) { return Err(format!("the car has no {}", KEYS[c])); }
+         if two && (axles.is_none() || told != 15) { return Err("a car of the second kind without its axles or their tables".into()); }
+-        let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0), axles, leaps: o.get("leap").map(|l| Leaps::read(l)).transpose()?, jacks: o.get("jacks").map(|l| Jacks::read(l)).transpose()?, turn })
++        let f = |k: &str| num(&o, k).map(|x| x as f32); Ok(CarFile { nose, load, speed, t, down: f("down")?, more: f("more")?, dead: f("dead")?, lag: f("lag")?, light: f("light")?, under: f("under")?, most: f("most")?, swing: f("swing").unwrap_or(9.0), axles, leaps: o.get("leap").map(|l| Leaps::read(l)).transpose()?, jacks: o.get("jacks").map(|l| Jacks::read(l)).transpose()?, springs: o.get("springs").map(|l| Springs::read(l)).transpose()?.unwrap_or_default(), turn })
+     }
+     /// the air on the car, m/s2
+     #[inline] pub fn air(&self, v: f32) -> f32 { self.down * v + self.more * v * v }
+diff --git a/driver/brain/place/src/door.rs b/driver/brain/place/src/door.rs
+index f28ad9d..eb3f241 100644
+--- a/driver/brain/place/src/door.rs
++++ b/driver/brain/place/src/door.rs
+@@ -17,7 +17,7 @@ unsafe fn text(p: *const c_char) -> String { if p.is_null() { String::new() } el
+ #[no_mangle] pub unsafe extern "C" fn place_why(out: *mut u8, room: i32) -> i32 { let w = WHY.lock().unwrap(); let n = w.len().min(room.max(0) as usize); std::ptr::copy_nonoverlapping(w.as_ptr(), out, n); n as i32 }
+ /// put the car down; beat and damp of its springs, s more lateness, share of the hold
+ #[no_mangle] pub unsafe extern "C" fn place_put(o: *mut std::ffi::c_void, row: f64, d: f32, speed: f32, way: f32, nose: f32, beat: f32, damp: f32, late: f32, hold: f32, out: *mut f32) {
+-    let o = &mut *(o as *mut One); o.p.put(0, &Start { track: 0, row, d, speed, way, nose }); let m = Secret::measured(o.p.world.tracks[0].car.dead); o.p.give(0, Secret { beat, damp, late: m.late + late, hold, ..m }); give(o, out);
++    let o = &mut *(o as *mut One); o.p.put(0, &Start { track: 0, row, d, speed, way, nose }); let c = &o.p.world.tracks[0].car; let m = Secret::measured(c.dead, c.springs); o.p.give(0, Secret { beat, damp, late: m.late + late, hold, ..m }); give(o, out);
+ }
+ /// 3 ms with five presses -> why it ended, 0 while it drives
+ #[no_mangle] pub unsafe extern "C" fn place_step(o: *mut std::ffi::c_void, presses: *const f32, out: *mut f32) -> i32 { let o = &mut *(o as *mut One); let p = &*(presses as *const [f32; 5]); o.p.step_small(std::slice::from_ref(p)); give(o, out); o.p.ended[0] as i32 }
+diff --git a/driver/brain/place/src/draw.rs b/driver/brain/place/src/draw.rs
+index c4a63a0..83deefe 100644
+--- a/driver/brain/place/src/draw.rs
++++ b/driver/brain/place/src/draw.rs
+@@ -44,7 +44,16 @@ impl Widths {
+ /// The springs as measured: the car swings about once in this time (its weight, five drives), and how soon it comes to rest: the middle of four that were tried
+ pub const BEAT: f32 = 0.28;
+ pub const DAMP: f32 = 0.20;
++/// The springs of one car file: s of one swing, and how soon it comes to rest. A file may have its own in a row `springs`; without it the two above
++#[derive(Clone, Copy, Debug, PartialEq)] pub struct Springs { pub beat: f32, pub damp: f32 }
++impl Default for Springs { fn default() -> Springs { Springs { beat: BEAT, damp: DAMP } } }
++impl Springs {
++    pub fn read(text: &str) -> Result<Springs, String> {
++        let p = crate::road::numbers(text)?; if p.len() != 2 { return Err(format!("the car's springs have {} numbers, not 2", p.len())); } if !(p[0] >= 0.1 && p[0] <= 1.0 && p[1] >= 0.0 && p[1] < 1.0) { return Err("the car's springs have a number out of range".into()); } Ok(Springs { beat: p[0], damp: p[1] })
++    }
++}
+ impl Secret {
+-    pub fn measured(late: f32) -> Secret { Secret { hold: 1.0, stick: 1.0, late, beat: BEAT, damp: DAMP } }
+-    pub fn draw(late: f32, w: &Widths, c: &mut Chance) -> Secret { let m = Secret::measured(late); Secret { hold: m.hold + w.hold * c.both(), stick: m.stick + w.stick * c.both(), late: (m.late + w.late * c.both()).max(0.0), beat: (m.beat + w.beat * c.both()).max(0.1), damp: (m.damp + w.damp * c.both()).max(0.0) } }
++    pub fn measured(late: f32, s: Springs) -> Secret { Secret { hold: 1.0, stick: 1.0, late, beat: s.beat, damp: s.damp } }
++    /// a copy's damping lies as far either way, by share, as it does on the springs without a row
++    pub fn draw(late: f32, s: Springs, w: &Widths, c: &mut Chance) -> Secret { let m = Secret::measured(late, s); Secret { hold: m.hold + w.hold * c.both(), stick: m.stick + w.stick * c.both(), late: (m.late + w.late * c.both()).max(0.0), beat: (m.beat + w.beat * c.both()).max(0.1), damp: (m.damp + w.damp * (m.damp / DAMP) * c.both()).max(0.0) } }
+ }
+diff --git a/driver/brain/place/src/lib.rs b/driver/brain/place/src/lib.rs
+index 9e1d760..9837306 100644
+--- a/driver/brain/place/src/lib.rs
++++ b/driver/brain/place/src/lib.rs
+@@ -100,10 +100,10 @@ struct Car {
+ }
+ impl Car {
+     fn new(chance: Chance) -> Car { Car { track: 0, row: Row::default(), d: 0.0, v: 0.0, way: 0.0, nose: 0.0, rate: 0.0, body_yaw: None, yaw: 0.0, turn: 0.0, across: 0.0, onward: 0.0, weight: 0.0, road_press: 0.0, flown: false, high: 0.0, off: 0.0, tilt: 0.0, tips: 0.0, flyer: flight::Hand::default(), leap: None, leapt: false, touched: 0.0, spring: None, body: None, shake: jacks::Shake::default(), sticks: [0.0; RING], k: 0, late: 1, works: 0.0,
+-        gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0 } }
++        gear: 1, to: 0, change: 0.0, cut: 0.0, since: 0.0, stood_at: 0.0, going: 0.0, rpm: 0.0, turbine: 0.0, burner: 0.0, stick: 0.0, foot: 0.0, over: false, jacks: false, held: 0.0, secret: Secret::measured(0.0, draw::Springs::default()), hold_now: 0.0, along_now: 0.0, shove: 0.0, chance, tick: 0, t: 0.0, gained: 0.0, driven: false, stood: 0.0, ended: Ended::Stands, sum: 0.0, least: 0.0 } }
+ 
+     fn put(&mut self, w: &World, s: &Start, widths: &Widths) {
+-        let mut chance = self.chance; let t = &w.tracks[s.track]; let secret = Secret::draw(t.car.dead, widths, &mut chance); *self = Car::new(chance);
++        let mut chance = self.chance; let t = &w.tracks[s.track]; let secret = Secret::draw(t.car.dead, t.car.springs, widths, &mut chance); *self = Car::new(chance);
+         self.track = s.track; self.row = t.road.wrap(Row::new(s.row)); self.d = s.d; self.v = s.speed.max(1.0); self.way = s.way; self.nose = s.nose; self.tips = t.road.at(self.row, self.d).pressed(self.way) * self.v; self.give(secret);
+         self.gear = w.figures.gear_for(self.v); self.rpm = 5000.0; self.since = 9.0; self.turbine = w.figures.open(0.7, 0.0); self.ended = Ended::No;       // a turbine that has been running at 0.7 for a while
+     }

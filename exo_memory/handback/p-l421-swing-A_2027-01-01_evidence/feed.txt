@@ -1,0 +1,102 @@
+H_calm5-end on hcalm5-grid.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 2.76
+  as recorded          2.93   as before 1.00
+  bounce               2.28   as before 0.25
+  - weight alone       2.53   as before 0.31
+  - road's press here  2.94   as before 1.00
+  - push along         2.74   as before 0.95
+  - high, off_speed    2.93   as before 1.00
+  roll                 2.93   as before 1.00
+  bounce+roll          2.28   as before 0.25
+  turning              3.23   as before 0.94
+  nose, wheels' slip   2.68   as before 0.98
+  push across          3.00   as before 1.00
+  turning+nose+push    3.13   as before 0.90
+  way, place           2.97   as before 0.99
+  road ahead           3.28   as before 0.77
+  own last press       2.93   as before 1.00
+  all but the road     1.82   as before 0.28
+K_more-1 on e_d903_kmore1.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 3.15
+  as recorded          3.25   as before 1.00
+  bounce               2.02   as before 0.32
+  - weight alone       2.47   as before 0.44
+  - road's press here  3.21   as before 1.00
+  - push along         2.87   as before 0.90
+  - high, off_speed    3.25   as before 1.00
+  roll                 3.25   as before 1.00
+  bounce+roll          2.02   as before 0.32
+  turning              3.58   as before 0.93
+  nose, wheels' slip   2.97   as before 1.00
+  push across          3.39   as before 1.00
+  turning+nose+push    3.52   as before 0.90
+  way, place           3.23   as before 1.00
+  road ahead           2.80   as before 0.83
+  own last press       3.25   as before 1.00
+  all but the road     1.96   as before 0.29
+l2_him-4 on e_d421_none3.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 3.29
+  as recorded          3.09   as before 1.00
+  bounce               2.83   as before 0.91
+  - weight alone       3.17   as before 0.85
+  - road's press here  3.06   as before 1.00
+  - push along         3.26   as before 0.94
+  - high, off_speed    3.09   as before 1.00
+  roll                 3.09   as before 1.00
+  bounce+roll          2.83   as before 0.91
+  turning              2.22   as before 0.56
+  nose, wheels' slip   2.93   as before 0.98
+  push across          3.08   as before 1.00
+  turning+nose+push    2.32   as before 0.44
+  way, place           3.21   as before 0.99
+  road ahead           3.51   as before 0.79
+  own last press       3.12   as before 1.00
+  all but the road     1.97   as before 0.31
+l2_him-4 on hcalm5-grid.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 2.76
+  as recorded          2.99   as before 1.00
+  bounce               2.78   as before 0.95
+  - weight alone       3.21   as before 0.89
+  - road's press here  2.94   as before 1.00
+  - push along         3.07   as before 0.93
+  - high, off_speed    2.99   as before 1.00
+  roll                 2.99   as before 1.00
+  bounce+roll          2.78   as before 0.95
+  turning              2.24   as before 0.76
+  nose, wheels' slip   2.97   as before 0.99
+  push across          2.98   as before 1.00
+  turning+nose+push    2.40   as before 0.68
+  way, place           2.99   as before 0.99
+  road ahead           2.59   as before 0.74
+  own last press       3.03   as before 1.00
+  all but the road     1.93   as before 0.66
+l2_own-4 on hcalm5-grid.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 2.76
+  as recorded          3.94   as before 1.00
+  bounce               2.73   as before 0.29
+  - weight alone       3.33   as before 0.47
+  - road's press here  3.90   as before 1.00
+  - push along         3.40   as before 0.95
+  - high, off_speed    3.94   as before 1.00
+  roll                 3.94   as before 1.00
+  bounce+roll          2.73   as before 0.29
+  turning              4.04   as before 0.95
+  nose, wheels' slip   3.67   as before 0.99
+  push across          4.07   as before 1.00
+  turning+nose+push    3.98   as before 0.92
+  way, place           4.00   as before 0.99
+  road ahead           3.90   as before 0.82
+  own last press       3.92   as before 1.00
+  all but the road     1.97   as before 0.31
+long_none-3 on e_d421_none3.tsv rows 5090-5187: stick to and fro, % (sd about its own mean over a swing); in the game 3.29
+  as recorded          3.89   as before 1.00
+  bounce               2.83   as before 0.14
+  - weight alone       2.89   as before 0.31
+  - road's press here  3.84   as before 1.00
+  - push along         3.40   as before 0.95
+  - high, off_speed    3.89   as before 1.00
+  roll                 3.89   as before 1.00
+  bounce+roll          2.83   as before 0.14
+  turning              4.41   as before 0.94
+  nose, wheels' slip   3.53   as before 0.99
+  push across          3.84   as before 1.00
+  turning+nose+push    4.14   as before 0.89
+  way, place           3.92   as before 0.99
+  road ahead           4.48   as before 0.86
+  own last press       3.88   as before 1.00
+  all but the road     2.29   as before 0.10

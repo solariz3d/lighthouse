@@ -1,0 +1,2 @@
+# forces.sh <exe> <name=list>..: -> f/<name>/<drive>.tsv
+cd C:/consonance-scratch/a-l421-out/fast; X=$1; shift; for z in "$@"; do c=${z%%=*}; L=${z#*=}; mkdir -p ../real/f/$c; while read -r n k f; do echo "./$X forces $L thunderhead_raceway__no_dogbowls $f > ../real/f/$c/$n.tsv"; done < drives.txt; done | xargs -P8 -d '\n' -I{} nice -n 15 bash -c '{}'

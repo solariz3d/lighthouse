@@ -1,0 +1,12 @@
+// trail.cjs: does the push of a wheel act behind its middle by half the length it lies on the road (radius and stiffness from tyres.ini)? against the recorded turning
+const{C,Y,P,med,solve}=require('./base.cjs');const J=1632,K=270000,R=.395;
+const half=N=>{const z=Math.min(.2,N/K);return Math.sqrt(Math.max(0,2*R*z-z*z))};
+const Q=Y.filter(o=>o.load>3);const u=(w,N)=>Math.min(1,Math.hypot(Math.tan(w.al),w.s)/C.peak(N));
+const T={none:()=>0,'half the length':(w,N)=>half(N),'half, gone past the best slip':(w,N)=>half(N)*(1-u(w,N)),'half, half gone':(w,N)=>half(N)*(1-.5*u(w,N)),'third':(w,N)=>half(N)/3};
+const base=o=>o.w.reduce((s,w,i)=>s+P[i][0]*w.le-P[i][1]*w.on,0);
+const G=[['gas',o=>o.gas>.5&&o.brake<.05&&o.burner<.1],['override',o=>o.burner>.5&&o.brake<.05],['neither',o=>o.brake<.05&&o.gas<.1&&o.burner<.1],['brake',o=>o.brake>.5]];
+for(const[n,t]of Object.entries(T)){for(const o of Q)o.e=(base(o)-o.w.reduce((s,w,i)=>s+t(w,o.N[i])*w.y*Math.cos(w.al),0))/J-o.dy;let s=`## ${n}`;console.log(s);for(const[g,f]of G)console.log('  '+g.padEnd(9),[[0,8],[8,15],[15,25],[25,45]].map(([a,b])=>{const w=Q.filter(o=>f(o)&&Math.abs(o.nose)*57.3>=a&&Math.abs(o.nose)*57.3<b);return`${a}-${b}: out by ${med(w.map(o=>o.e*Math.sign(o.nose))).toFixed(1)} rms ${Math.sqrt(w.reduce((s,o)=>s+o.e**2,0)/w.length).toFixed(1)} of ${Math.sqrt(w.reduce((s,o)=>s+o.dy**2,0)/w.length).toFixed(1)}`}).join(' | '))}
+// free: how much of it and the turning weight, where the brake is off
+const V=Q.filter(o=>o.load>12&&o.brake<.05);const reg=(F,N)=>{const n=F.length,A=Array.from({length:n},()=>Array(n).fill(0)),b=Array(n).fill(0);for(const o of V){const x=F.map(f=>f(o));for(let i=0;i<n;i++){b[i]+=x[i]*o.dy;for(let j=0;j<n;j++)A[i][j]+=x[i]*x[j]}}const w=solve(A,b);let e=0;for(const o of V)e+=(o.dy-F.reduce((s,f,i)=>s+w[i]*f(o),0))**2;console.log('free fit:',N.map((k,i)=>k+' '+w[i].toFixed(2)).join(', '),' rms',Math.sqrt(e/V.length).toFixed(2),'of',Math.sqrt(V.reduce((s,o)=>s+o.dy**2,0)/V.length).toFixed(2))};
+const arms=o=>(1.715*(o.w[0].le+o.w[1].le)-1.715*(o.w[2].le+o.w[3].le))/J,sides=o=>-.9*(o.w[0].on-o.w[1].on+o.w[2].on-o.w[3].on)/J,tr=f=>o=>-o.w.reduce((s,w,i)=>s+f(w,o.N[i])*w.y*Math.cos(w.al),0)/J;
+reg([arms,sides,tr(T['half the length'])],['arms','sides','half']);reg([arms,sides,tr((w,N)=>half(N)*(1-u(w,N))),tr((w,N)=>half(N)*u(w,N))],['arms','sides','half at no slip','half at the best']);reg([arms,sides,tr(T['half the length']),o=>o.yaw-o.turn,o=>o.yaw,o=>Math.sin(o.nose)*o.v*o.v/1e4],['arms','sides','half','nose turning','turning','air']);

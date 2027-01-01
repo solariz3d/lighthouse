@@ -1,0 +1,8 @@
+sak 0.24 all    603 | k_1s 0.98 km/h 0.73 deg 0.048 m | k_1t 0.95 km/h 0.73 deg 0.048 m
+sak 0.24 brake  62 | k_1s 1.41 km/h 1.15 deg 0.057 m | k_1t 1.26 km/h 1.10 deg 0.058 m
+sak 0.6 all    597 | k_1s 2.30 km/h 1.34 deg 0.269 m | k_1t 2.23 km/h 1.33 deg 0.273 m
+sak 0.6 brake  66 | k_1s 2.22 km/h 1.34 deg 0.268 m | k_1t 1.91 km/h 1.38 deg 0.274 m
+cen 0.24 all    200 | k_1s 1.94 km/h 0.73 deg 0.093 m | k_1t 1.77 km/h 0.85 deg 0.091 m
+cen 0.24 brake  13 | k_1s 0.56 km/h 0.84 deg 0.086 m | k_1t 0.55 km/h 0.84 deg 0.086 m
+cen 0.6 all    194 | k_1s 3.08 km/h 0.89 deg 0.420 m | k_1t 3.12 km/h 1.29 deg 0.392 m
+cen 0.6 brake  13 | k_1s 1.80 km/h 1.03 deg 0.349 m | k_1t 1.79 km/h 1.03 deg 0.347 m

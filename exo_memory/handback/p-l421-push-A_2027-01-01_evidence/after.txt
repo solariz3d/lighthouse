@@ -1,0 +1,44 @@
+moments | gap middle [1 in 4, 3 in 4], lost | roll_m | roll_n1 | roll_n2 | roll_n3
+his flat, nose 10-20, 5-8 g, 320-999           85 -0.01 [-0.24 0.34] dd96 0.3 lost 1 |   86 -0.01 [-0.23 0.32] dd96 0.5 lost 1 |   85  0.00 [-0.17 0.34] dd96 0.5 lost 1 |   86 -0.01 [-0.22 0.32] dd96 0.5 lost 2
+his flat, nose 10-20, 8-14 g, 320-999          87  0.18 [-0.09 0.44] dd96 0.3 lost 1 |   89  0.16 [-0.09 0.44] dd96 0.4 lost 1 |   89  0.16 [-0.09 0.44] dd96 0.4 lost 1 |   89  0.16 [-0.09 0.44] dd96 0.4 lost 1
+his flat, nose 20-35, 8-14 g, 0-320            93 -0.13 [-0.49 0.07] dd96 -0.8 lost 6 |   93 -0.13 [-0.44 0.07] dd96 -0.8 lost 6 |   93 -0.13 [-0.44 0.07] dd96 -0.8 lost 6 |   93 -0.13 [-0.44 0.07] dd96 -0.8 lost 5
+his flat, nose 35-60, 5-8 g, 0-320             41 -0.13 [-0.37 0.34] dd96 -0.9 lost 0 |   41 -0.13 [-0.37 0.34] dd96 -0.9 lost 0 |   41 -0.13 [-0.37 0.34] dd96 -0.9 lost 0 |   41 -0.13 [-0.37 0.34] dd96 -0.9 lost 0
+kept lap flat, all over 200 km/h              240 -0.13 [-0.37 0.09] dd96 -0.5 lost 6 |  240 -0.12 [-0.37 0.09] dd96 -0.5 lost 6 |  240 -0.12 [-0.37 0.09] dd96 -0.5 lost 6 |  241 -0.13 [-0.37 0.09] dd96 -0.5 lost 7
+ours flat                                     441  0.00 [-0.18 0.17] dd96 0.9 lost 0 |  441  0.00 [-0.19 0.17] dd96 0.9 lost 0 |  441  0.00 [-0.19 0.17] dd96 0.9 lost 0 |  441  0.00 [-0.19 0.17] dd96 0.9 lost 0
+other road x_none3c flat                       47  0.33 [0.10 0.50] dd96 1.8 lost 0 |   47  0.33 [0.10 0.50] dd96 1.8 lost 0 |   47  0.33 [0.10 0.50] dd96 1.8 lost 0 |   47  0.33 [0.10 0.50] dd96 1.8 lost 0
+other road x_him4sh flat                      150 -0.14 [-0.27 0.00] dd96 0.1 lost 0 |  150 -0.14 [-0.27 0.00] dd96 0.1 lost 0 |  150 -0.14 [-0.27 0.00] dd96 0.1 lost 0 |  150 -0.14 [-0.27 0.00] dd96 0.1 lost 0
+his override, nose 10-20, 5-8 g, 320-999      295 -0.64 [-0.98 -0.39] dd96 -1.2 lost 37 |  324 -0.14 [-0.40 0.10] dd96 -0.0 lost 9 |  327 -0.03 [-0.28 0.19] dd96 0.2 lost 5 |  333 -0.05 [-0.27 0.19] dd96 0.2 lost 4
+his override, nose 10-20, 8-14 g, 320-999     192 -0.55 [-0.98 -0.24] dd96 -0.7 lost 37 |  225 -0.07 [-0.37 0.19] dd96 0.4 lost 11 |  234  0.05 [-0.24 0.29] dd96 0.6 lost 4 |  238  0.03 [-0.23 0.28] dd96 0.5 lost 4
+his override, nose 20-35, 8-14 g, 0-320        46 -0.54 [-0.68 -0.43] dd96 -2.6 lost 16 |   44 -0.27 [-0.48 -0.08] dd96 -2.0 lost 10 |   43 -0.22 [-0.39 -0.05] dd96 -2.0 lost 9 |   43 -0.18 [-0.35 0.00] dd96 -1.9 lost 8
+his override, nose 35-60, 5-8 g, 0-320         18 -0.28 [-0.32 -0.19] dd96 -1.8 lost 1 |   17 -0.15 [-0.24 -0.08] dd96 -1.5 lost 0 |   17 -0.17 [-0.23 -0.06] dd96 -1.6 lost 0 |   17 -0.16 [-0.26 -0.06] dd96 -1.6 lost 0
+kept lap override, all over 200 km/h          162 -0.46 [-0.78 -0.20] dd96 -1.2 lost 30 |  168 -0.15 [-0.33 0.02] dd96 -0.2 lost 11 |  171 -0.09 [-0.28 0.07] dd96 -0.1 lost 7 |  170 -0.11 [-0.27 0.06] dd96 -0.1 lost 7
+ours override                                 339 -0.07 [-0.25 0.08] dd96 -0.2 lost 1 |  340  0.07 [-0.10 0.26] dd96 0.3 lost 1 |  339  0.06 [-0.10 0.21] dd96 0.3 lost 1 |  340  0.02 [-0.11 0.15] dd96 0.2 lost 1
+other road x_none3c override                    9  0.11 [-0.18 0.30] dd96 0.6 lost 0 |    9  0.17 [-0.12 0.33] dd96 0.7 lost 0 |    9  0.14 [-0.15 0.29] dd96 0.6 lost 0 |    9  0.12 [-0.15 0.28] dd96 0.6 lost 0
+other road x_him4sh override                 0 - | 0 - | 0 - | 0 -
+his brake or part gas                         506  0.16 [-0.13 0.42] dd96 0.3 lost 5 |  506  0.16 [-0.13 0.42] dd96 0.3 lost 5 |  506  0.16 [-0.13 0.42] dd96 0.3 lost 5 |  506  0.16 [-0.13 0.42] dd96 0.3 lost 5
+all rolls, lost in 1 s, his                  488 of 4546; override 254 of 1187; nose off over .24 s, middle miss 1.75, override 1.13 | 374 of 4602; override 148 of 1241; nose off over .24 s, middle miss 1.70, override 1.08 | 353 of 4616; override 127 of 1256; nose off over .24 s, middle miss 1.69, override 1.06 | 342 of 4628; override 117 of 1267; nose off over .24 s, middle miss 1.70, override 1.08
+all rolls, lost in 1 s, kept lap             123 of 973; override 55 of 237; nose off over .24 s, middle miss 1.85, override 1.06 | 101 of 979; override 34 of 243; nose off over .24 s, middle miss 1.82, override 0.96 | 96 of 979; override 29 of 243; nose off over .24 s, middle miss 1.79, override 0.97 | 97 of 983; override 29 of 246; nose off over .24 s, middle miss 1.78, override 0.95
+all rolls, lost in 1 s, ours                 14 of 2343; override 4 of 486; nose off over .24 s, middle miss 0.75, override 0.52 | 12 of 2343; override 2 of 486; nose off over .24 s, middle miss 0.75, override 0.48 | 12 of 2343; override 2 of 486; nose off over .24 s, middle miss 0.76, override 0.52 | 12 of 2343; override 2 of 486; nose off over .24 s, middle miss 0.75, override 0.53
+
+== the second track, his recordings of 25 December, override guessed
+moments | gap middle [1 in 4, 3 in 4], lost | groll_m | groll_n
+his flat, nose 10-20, 5-8 g, 320-999           43 -0.21 [-0.39 0.13] dd96 -0.1 lost 2 |   43 -0.21 [-0.39 0.11] dd96 -0.1 lost 2
+his flat, nose 10-20, 8-14 g, 320-999          25 -0.02 [-0.15 0.44] dd96 0.1 lost 1 |   25 -0.02 [-0.15 0.40] dd96 0.1 lost 1
+his flat, nose 20-35, 8-14 g, 0-320             6 -0.29 [-0.45 -0.21] dd96 -1.5 lost 0 |    6 -0.29 [-0.45 -0.21] dd96 -1.5 lost 0
+his flat, nose 35-60, 5-8 g, 0-320           1 - | 1 -
+kept lap flat, all over 200 km/h             0 - | 0 -
+ours flat                                    0 - | 0 -
+other road x_none3c flat                     0 - | 0 -
+other road x_him4sh flat                     0 - | 0 -
+his override, nose 10-20, 5-8 g, 320-999       17  0.29 [-0.13 1.21] dd96 -0.0 lost 0 |   18  0.31 [0.07 0.84] dd96 0.4 lost 0
+his override, nose 10-20, 8-14 g, 320-999      10  0.31 [0.19 0.56] dd96 0.1 lost 0 |   10  0.28 [0.18 0.46] dd96 0.0 lost 0
+his override, nose 20-35, 8-14 g, 0-320      0 - | 0 -
+his override, nose 35-60, 5-8 g, 0-320       0 - | 0 -
+kept lap override, all over 200 km/h         0 - | 0 -
+ours override                                0 - | 0 -
+other road x_none3c override                 0 - | 0 -
+other road x_him4sh override                 0 - | 0 -
+his brake or part gas                         172  0.17 [-0.05 0.38] dd96 0.1 lost 2 |  172  0.17 [-0.05 0.38] dd96 0.1 lost 2
+all rolls, lost in 1 s, his                  101 of 1082; override 11 of 202; nose off over .24 s, middle miss 2.39, override 1.49 | 97 of 1080; override 8 of 199; nose off over .24 s, middle miss 2.36, override 1.53
+all rolls, lost in 1 s, kept lap             0 of 0; override 0 of 0; nose off over .24 s, middle miss NaN, override NaN | 0 of 0; override 0 of 0; nose off over .24 s, middle miss NaN, override NaN
+all rolls, lost in 1 s, ours                 0 of 0; override 0 of 0; nose off over .24 s, middle miss NaN, override NaN | 0 of 0; override 0 of 0; nose off over .24 s, middle miss NaN, override NaN

@@ -1,0 +1,27 @@
+1 190-195: his 17.3 at 8296 revs, slip -1.9% (42) | ours 17.3 at 8763 revs, slip 3.6% (72) | gear 2: his - ours -
+1 195-200: his 16.7 at 8506 revs, slip -1.9% (41) | ours 16.3 at 8926 revs, slip 3.0% (63) | gear 2: his 12.8 at 6355 revs, slip 4.0% (8) ours 9.7 at 6219 revs, slip 2.9% (11)
+1 200-205: his 15.9 at 8731 revs, slip -1.9% (42) | ours 11.7 at 9107 revs, slip 2.5% (44) | gear 2: his - ours -
+1 205-210: his 14.6 at 8948 revs, slip -1.3% (44) | ours 2.0 at 9148 revs, slip 0.0% (16) | gear 2: his - ours 13.0 at 6579 revs, slip 3.2% (26)
+1 210-215: his 9.2 at 9035 revs, slip -2.7% (43) | ours - | gear 2: his 13.4 at 6560 revs, slip -0.1% (16) ours 13.4 at 6719 revs, slip 2.7% (136)
+1 215-220: his 5.4 at 9042 revs, slip -4.4% (11) | ours - | gear 2: his 10.7 at 6986 revs, slip 5.3% (56) ours 13.4 at 6845 revs, slip 2.6% (181)
+1 220-225: his - | ours - | gear 2: his 13.3 at 6838 revs, slip 0.3% (63) ours 14.0 at 6992 revs, slip 2.5% (160)
+2 280-285: his 13.1 at 8535 revs, slip -0.9% (76) | ours 12.8 at 8756 revs, slip 1.7% (239) | gear 3: his 10.8 at 7224 revs, slip 0.8% (12) ours -
+2 285-290: his 12.6 at 8670 revs, slip -1.0% (86) | ours 12.5 at 8898 revs, slip 1.6% (215) | gear 3: his 10.6 at 7346 revs, slip 0.7% (17) ours 12.0 at 7443 revs, slip 1.7% (13)
+2 290-295: his 12.0 at 8818 revs, slip -1.0% (102) | ours 12.1 at 9042 revs, slip 1.6% (199) | gear 3: his 10.1 at 7464 revs, slip 0.6% (17) ours 12.4 at 7554 revs, slip 1.8% (28)
+2 295-300: his 11.7 at 8959 revs, slip -1.1% (81) | ours 8.6 at 9134 revs, slip 1.4% (66) | gear 3: his 11.2 at 7603 revs, slip 0.7% (22) ours 12.2 at 7724 revs, slip 2.2% (37)
+2 300-305: his 11.2 at 9095 revs, slip -1.0% (81) | ours - | gear 3: his 11.1 at 7700 revs, slip 0.5% (25) ours 12.4 at 7814 revs, slip 1.6% (115)
+2 305-310: his 3.8 at 9120 revs, slip -2.0% (62) | ours - | gear 3: his 6.1 at 7957 revs, slip 1.8% (124) ours 12.3 at 7930 revs, slip 1.6% (185)
+2 310-315: his - | ours - | gear 3: his 11.3 at 7976 revs, slip 0.6% (104) ours 12.1 at 8039 revs, slip 1.5% (218)
+3 340-345: his 11.0 at 8674 revs, slip 0.2% (78) | ours 10.6 at 8765 revs, slip 1.3% (221) | gear 4: his - ours 10.2 at 6977 revs, slip 1.0% (18)
+3 345-350: his 10.0 at 8785 revs, slip 0.1% (89) | ours 10.6 at 8887 revs, slip 1.3% (167) | gear 4: his 9.4 at 7175 revs, slip 2.1% (10) ours 10.0 at 7117 revs, slip 1.2% (21)
+3 350-355: his 8.4 at 8900 revs, slip 0.1% (79) | ours 10.5 at 8991 revs, slip 1.2% (145) | gear 4: his 7.8 at 7264 revs, slip 1.8% (22) ours 10.1 at 7215 revs, slip 1.2% (26)
+3 355-360: his 8.6 at 9006 revs, slip 0.0% (42) | ours 9.7 at 9114 revs, slip 1.2% (145) | gear 4: his 8.0 at 7361 revs, slip 1.9% (52) ours 8.4 at 7288 revs, slip 1.1% (71)
+3 360-365: his 9.3 at 9114 revs, slip -0.0% (20) | ours 3.6 at 9171 revs, slip 0.8% (28) | gear 4: his 8.6 at 7458 revs, slip 1.9% (70) ours 9.0 at 7392 revs, slip 1.2% (76)
+3 365-370: his 2.9 at 9113 revs, slip -1.2% (10) | ours - | gear 4: his 9.4 at 7544 revs, slip 1.7% (87) ours 9.8 at 7491 revs, slip 1.1% (213)
+3 370-375: his - | ours - | gear 4: his 8.7 at 7642 revs, slip 1.7% (124) ours 9.8 at 7581 revs, slip 1.1% (257)
+4 435-440: his 8.9 at 8873 revs, slip 1.4% (114) | ours 8.7 at 8821 revs, slip 0.9% (129) | gear 5: his - ours -
+4 440-445: his 8.7 at 8970 revs, slip 1.4% (87) | ours 8.6 at 8926 revs, slip 0.9% (114) | gear 5: his - ours -
+4 445-450: his 7.8 at 9051 revs, slip 1.4% (59) | ours 8.1 at 9018 revs, slip 0.9% (129) | gear 5: his 2.6 at 7955 revs, slip 12.1% (56) ours -
+4 450-455: his 3.6 at 9146 revs, slip 1.3% (27) | ours 8.2 at 9110 revs, slip 0.9% (69) | gear 5: his 7.4 at 7346 revs, slip 2.7% (99) ours -
+4 455-460: his - | ours 6.6 at 9178 revs, slip 0.9% (10) | gear 5: his 8.5 at 7405 revs, slip 2.7% (83) ours 7.8 at 7300 revs, slip 0.9% (19)
+4 460-465: his - | ours - | gear 5: his 8.5 at 7487 revs, slip 2.7% (78) ours 8.0 at 7353 revs, slip 0.9% (69)

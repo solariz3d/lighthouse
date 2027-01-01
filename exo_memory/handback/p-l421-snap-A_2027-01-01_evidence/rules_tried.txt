@@ -1,0 +1,13 @@
+time                   all 0.0480 1.000 0.006 1.018 | left out, miss with the rule of the others (and with no heat, level 1.01): hotlap spawn 0.0391 (0.0605), other roads 0.0465 (0.0479), grid, the older brains 0.0573 (0.0666), grid, the newer 0.0371 (0.0503)
+v                      all 0.0485 1.019 0.048 1.035 | left out, miss with the rule of the others (and with no heat, level 1.01): hotlap spawn 0.0400 (0.0605), other roads 0.0472 (0.0479), grid, the older brains 0.0577 (0.0666), grid, the newer 0.0387 (0.0503)
+push x v x sin nose    all 0.0498 2.423 0.049 1.010 | left out, miss with the rule of the others (and with no heat, level 1.01): hotlap spawn 0.0536 (0.0605), other roads 0.0491 (0.0479), grid, the older brains 0.0600 (0.0666), grid, the newer 0.0382 (0.0503)
+load x v               all 0.0495 0.397 0.050 1.005 | left out, miss with the rule of the others (and with no heat, level 1.01): hotlap spawn 0.0516 (0.0605), other roads 0.0508 (0.0479), grid, the older brains 0.0598 (0.0666), grid, the newer 0.0346 (0.0503)
+seconds                                      2-6         6-10        10-14        14-20        20-30        30-60       60-200
+across / file, nose 8 on               0.93(820)   0.94(3537)   0.96(4672)   0.99(5892)   1.02(6242)  1.02(16232)   1.03(5550)
+brake over .8, nose under 15: game/file      1.01(37)    0.99(196)            -    0.98(414)    1.01(552)   0.99(1263)   0.99(1007)
+brake .3-.8: game/file                 1.00(563)    1.00(374)            -    0.96(746)   0.95(1389)   1.00(2408)   0.99(1104)
+flat foot, nose under 8: game-file     3.14(381)    0.89(500)    0.74(233)   0.70(1045)    0.47(831)   0.74(2195)   0.93(2252)
+turning missing, nose 10-20           -0.36(154)   -0.12(460)    0.11(707)   0.13(1032)   0.05(1085)  -0.04(2064)    0.18(630)
+turning missing, nose 20-30             0.08(38)   -0.21(156)   -1.15(100)    0.36(132)    0.09(196)   -0.15(827)    0.05(305)
+turning missing, nose 30 on            -0.72(13)     0.61(57)    -0.94(50)            -     0.96(42)    0.46(219)    0.18(206)
+the same, stick holds out >.2          -0.78(17)   -0.45(210)   -0.01(370)    0.11(898)    0.29(416)  -0.01(1105)    0.18(511)

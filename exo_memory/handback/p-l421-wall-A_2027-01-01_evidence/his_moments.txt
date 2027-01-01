@@ -1,0 +1,9 @@
+1900 moments [33m55[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 1 | km/h 302 nose 23 | after 1 s: km/h 9 aside m -1 | flat foot 0.64 override 0.00
+2000 moments [33m128[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 0 | km/h 250 nose 33 | after 1 s: km/h -16 aside m -1 | flat foot 0.87 override 0.00
+2100 moments [33m87[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 0 | km/h 286 nose 26 | after 1 s: km/h -1 aside m -1 | flat foot 1.00 override 0.01
+2200 moments [33m94[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 6 | km/h 299 nose 24 | after 1 s: km/h -2 aside m -1 | flat foot 1.00 override 0.53
+2300 moments [33m40[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 3 5 | km/h 338 nose 14 | after 1 s: km/h 0 aside m 0 | flat foot 1.00 override 1.00
+2400 moments [33m79[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 2 | km/h 371 nose 27 | after 1 s: km/h -14 aside m -0 | flat foot 1.00 override 0.03
+2500 moments [33m74[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 0 | km/h 380 nose 16 | after 1 s: km/h -13 aside m -0 | flat foot 1.00 override 0.08
+2600 moments [33m47[39m of [33m8[39m recordings | lost in .24 .48 .96 s: 0 0 0 | km/h 403 nose 14 | after 1 s: km/h -11 aside m -0 | flat foot 1.00 override 0.00
+2700 moments [33m5[39m of [33m4[39m recordings | lost in .24 .48 .96 s: 0 0 0 | km/h 412 nose 12 | after 1 s: km/h -12 aside m -2 | flat foot 0.80 override 0.00

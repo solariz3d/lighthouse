@@ -1,0 +1,12 @@
+H from 5138 its stick        | turning last 50 m: game -18 to 3 practice -15 to -1 | at 5180 nose -2|-2 | at the lip d 3.5|3.4 turning 9|5 nose -1|-2 way -0.8|-0.6
+H from 5138 evened           | turning last 50 m: game -18 to 3 practice -10 to 2 | at 5180 nose -2|-2 | at the lip d 3.5|3.5 turning 9|11 nose -1|-1 way -0.8|-0.4
+H from 5138 still, its mean  | turning last 50 m: game -18 to 3 practice -9 to -6 | at 5180 nose -2|-2 | at the lip d 3.5|3.5 turning 9|-8 nose -1|-2 way -0.8|-0.5
+H from 5138 at 0             | turning last 50 m: game -18 to 3 practice -5 to 0 | at 5180 nose -2|0 | at the lip d 3.5|3.8 turning 9|-1 nose -1|0 way -0.8|0.4
+N from 5138 its stick        | turning last 50 m: game -21 to 12 practice -22 to 9 | at 5180 nose -1|-1 | at the lip d 2.8|2.8 turning 11|3 nose -1|-2 way -0.7|-0.5
+N from 5138 evened           | turning last 50 m: game -21 to 12 practice -10 to -1 | at 5180 nose -1|-2 | at the lip d 2.8|2.9 turning 11|4 nose -1|-1 way -0.7|-0.4
+N from 5138 still, its mean  | turning last 50 m: game -21 to 12 practice -9 to -6 | at 5180 nose -1|-2 | at the lip d 2.8|2.7 turning 11|-6 nose -1|-2 way -0.7|-0.7
+N from 5138 at 0             | turning last 50 m: game -21 to 12 practice -8 to 0 | at 5180 nose -1|0 | at the lip d 2.8|3 turning 11|0 nose -1|0 way -0.7|0
+K from 5138 its stick        | turning last 50 m: game -19 to 2 practice -17 to 1 | at 5180 nose -2|-2 | at the lip d 3.4|3.5 turning 4|2 nose -1|-1 way -0.7|-0.6
+K from 5138 evened           | turning last 50 m: game -19 to 2 practice -11 to 1 | at 5180 nose -2|-2 | at the lip d 3.4|3.6 turning 4|9 nose -1|-1 way -0.7|-0.5
+K from 5138 still, its mean  | turning last 50 m: game -19 to 2 practice -9 to -1 | at 5180 nose -2|-1 | at the lip d 3.4|3.6 turning 4|-8 nose -1|-2 way -0.7|-0.3
+K from 5138 at 0             | turning last 50 m: game -19 to 2 practice -1 to 1 | at 5180 nose -2|1 | at the lip d 3.4|4 turning 4|-1 nose -1|1 way -0.7|0.9

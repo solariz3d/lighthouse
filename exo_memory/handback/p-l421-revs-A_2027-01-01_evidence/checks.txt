@@ -1,0 +1,94 @@
+# speed after 1 s and 2 s, practice less the game, k_1p and k_1q
+after 1 s, practice less the game: km/h middle, mean size, place, nose | k_1p | k_1q
+fitted all                              4155 |  -1.84   4.59  0.99m 2.3 |  -0.09   3.43  0.97m 2.3
+fitted straight, flat                    270 |  -4.75   6.78  0.65m 0.8 |  -0.98   3.95  0.64m 0.8
+fitted out of a corner, flat             453 |  -4.79   6.91  0.99m 2.1 |  -1.42   4.52  0.96m 2.0
+fitted button                            617 |   2.29   4.66  1.08m 1.0 |   1.92   3.12  1.07m 1.0
+fitted deep slide                        584 |  -4.57   5.53  1.27m 4.5 |  -2.05   3.91  1.24m 4.5
+fitted brake                             689 |  -1.19   3.64  0.89m 3.3 |  -0.41   3.40  0.89m 3.3
+KEPT all                                2142 |  -2.57   5.17  0.91m 3.0 |  -0.10   3.96  0.89m 3.0
+KEPT straight, flat                      303 |  -4.10   5.72  0.50m 0.5 |  -0.70   3.16  0.49m 0.5
+KEPT out of a corner, flat               328 |  -4.61   6.35  0.99m 2.7 |  -0.99   4.36  0.96m 2.7
+KEPT button                              263 |   4.18   5.98  0.83m 1.3 |   2.50   4.05  0.82m 1.2
+KEPT deep slide                          482 |  -3.81   5.97  1.28m 6.8 |  -0.69   4.81  1.23m 6.8
+KEPT brake                               400 |  -1.97   4.06  0.84m 2.4 |  -0.82   4.07  0.83m 2.4
+Centrifuge all                           101 |   0.73   3.75  0.90m 0.9 |   0.65   3.41  0.90m 0.9
+Centrifuge button                         24 |   0.73   2.99  0.71m 0.7 |   2.97   3.17  0.70m 0.7
+Sakura all                               315 |  -2.68   5.17  0.78m 1.7 |  -0.17   3.44  0.77m 1.7
+Sakura straight, flat                    135 |  -3.92   5.39  0.53m 0.3 |  -0.72   2.46  0.51m 0.3
+Sakura out of a corner, flat              48 |  -1.99   3.25  0.90m 1.3 |  -1.15   2.25  0.90m 1.4
+Sakura deep slide                         33 |  -0.29   6.87  2.07m 3.8 |   0.27   5.56  2.02m 3.8
+Sakura brake                              37 |   1.03   4.72  0.76m 3.0 |   1.04   4.52  0.76m 3.0
+after 2 s, practice less the game: km/h middle, mean size, place, nose | k_1p | k_1q
+fitted all                              3677 |  -3.46   7.16  2.50m 2.9 |  -0.36   4.99  2.34m 2.8
+fitted straight, flat                    170 |  -7.20  11.12  2.00m 1.0 |  -1.41   6.57  1.90m 0.9
+fitted out of a corner, flat             264 |  -9.43  12.03  3.25m 1.9 |  -2.83   6.62  3.02m 1.6
+fitted button                            401 |   3.87   6.64  1.99m 1.3 |   3.00   4.90  1.90m 1.2
+fitted deep slide                        477 |  -7.95   8.60  3.59m 4.0 |  -2.39   5.27  3.35m 3.9
+fitted brake                             569 |  -3.13   5.56  2.01m 3.4 |  -0.85   4.28  1.97m 3.3
+KEPT all                                1890 |  -4.39   7.80  2.36m 3.1 |  -0.09   5.34  2.21m 3.1
+KEPT straight, flat                      166 |  -6.29  10.30  1.48m 0.8 |  -0.91   6.45  1.38m 0.7
+KEPT out of a corner, flat               161 |  -9.04  11.26  3.75m 2.0 |  -2.28   6.92  3.52m 1.9
+KEPT button                              213 |   7.39   8.41  1.87m 1.1 |   4.45   5.32  1.80m 1.0
+KEPT deep slide                          390 |  -6.77   8.44  3.43m 4.4 |  -1.06   5.67  3.15m 4.3
+KEPT brake                               353 |  -3.81   5.65  2.00m 3.5 |  -0.95   4.54  1.98m 3.5
+Centrifuge all                            96 |   1.09   5.69  2.19m 1.5 |   1.22   5.49  2.23m 1.6
+Centrifuge button                         17 |  -1.30   3.45  2.93m 0.5 |   5.20   5.86  2.85m 0.5
+Sakura all                               299 |  -5.24   8.04  2.25m 1.9 |  -1.35   4.91  2.17m 1.9
+Sakura straight, flat                    113 |  -8.82  10.02  2.36m 0.3 |  -2.05   4.17  2.20m 0.3
+Sakura out of a corner, flat              40 |  -4.21   6.19  2.56m 1.1 |  -1.94   2.95  2.37m 1.1
+Sakura deep slide                         26 |  -2.60   5.94  2.73m 1.7 |  -1.43   3.92  2.60m 1.8
+Sakura brake                              30 |   3.84  13.50  2.32m 8.4 |   4.43  12.93  2.30m 8.4
+
+# k_1q, k_1r (both feet across), k_1s (light foot only); his lap; thirteen judged drives; whole laps
+1331 numbers of 5808
+after 1 s, practice less the game: km/h middle, mean size, place, nose | k_1q | k_1r | k_1s
+fitted all                              4155 |  -0.09   3.43  0.97m 2.3 |  -0.08   3.41  0.94m 2.3 |  -0.10   3.42  0.92m 2.3
+KEPT all                                2142 |  -0.10   3.96  0.89m 3.0 |  -0.09   3.96  0.86m 2.9 |  -0.10   3.96  0.83m 2.9
+KEPT straight, flat                      303 |  -0.70   3.16  0.49m 0.5 |  -0.69   3.16  0.49m 0.5 |  -0.70   3.17  0.49m 0.5
+KEPT out of a corner, flat               328 |  -0.99   4.36  0.96m 2.7 |  -0.91   4.34  1.05m 2.7 |  -0.99   4.36  0.95m 2.7
+KEPT button                              263 |   2.50   4.05  0.82m 1.2 |   2.50   4.05  0.81m 1.2 |   2.50   4.05  0.81m 1.2
+KEPT deep slide                          482 |  -0.69   4.81  1.23m 6.8 |  -0.63   4.80  1.28m 6.8 |  -0.66   4.81  1.17m 6.8
+KEPT brake                               400 |  -0.82   4.07  0.83m 2.4 |  -0.82   4.06  0.79m 2.4 |  -0.82   4.05  0.78m 2.4
+after 2 s, practice less the game: km/h middle, mean size, place, nose | k_1q | k_1r | k_1s
+fitted all                              3671 |  -0.35   5.00  2.33m 2.8 |  -0.25   4.96  2.32m 2.8 |  -0.26   4.97  2.21m 2.7
+KEPT all                                1890 |  -0.09   5.35  2.20m 3.0 |  -0.03   5.36  2.20m 2.9 |  -0.02   5.35  2.12m 2.9
+KEPT straight, flat                      166 |  -0.91   6.45  1.38m 0.7 |  -0.88   6.48  1.35m 0.6 |  -0.88   6.44  1.41m 0.7
+KEPT out of a corner, flat               160 |  -2.17   6.96  3.45m 1.9 |  -2.10   6.90  3.61m 1.8 |  -2.17   6.99  3.43m 1.9
+KEPT button                              212 |   4.45   5.30  1.77m 1.0 |   4.45   5.29  1.77m 1.0 |   4.45   5.29  1.75m 1.0
+KEPT deep slide                          386 |  -1.05   5.73  3.12m 4.3 |  -0.74   5.78  3.31m 4.3 |  -0.89   5.76  3.04m 4.2
+KEPT brake                               353 |  -0.94   4.51  1.96m 3.4 |  -0.97   4.51  1.90m 3.4 |  -0.95   4.52  1.89m 3.4
+his/k_1q_land_lap26_166.out all                      7841   1517   5465   -10.4 -0.8 +10.4   -6.3 -0.0 +5.4   1.82 6.73
+his/k_1q_land_lap26_83.out all                      8200    406   6921   -9.3 -0.1 +7.6   -6.0 -0.1 +5.2   1.01 3.20
+his/k_1q_lapfile_166.out all                      1555    441    952   -10.9 +0.7 +13.1   -6.6 -0.2 +5.2   1.61 6.55
+his/k_1q_lapfile_83.out all                      1612    148   1290   -9.4 +0.6 +8.7   -7.0 -0.2 +5.2   1.03 3.20
+his/k_1s_land_lap26_166.out all                      7849   1512   5503   -10.3 -0.7 +10.3   -6.4 -0.1 +5.1   1.75 6.65
+his/k_1s_land_lap26_83.out all                      8206    403   6956   -9.3 -0.1 +7.6   -5.9 -0.1 +5.1   0.98 3.14
+his/k_1s_lapfile_166.out all                      1569    452    962   -10.7 +0.7 +12.7   -6.6 -0.2 +5.0   1.54 6.51
+his/k_1s_lapfile_83.out all                      1627    152   1303   -9.3 +0.5 +8.6   -7.0 -0.3 +4.9   0.98 3.06
+drive      the game      qs93000  qs94000  ss93000  ss94000
+him4_H     7400-7700        9/48    12/48     4/48    11/48
+own_G      300-600          2/48     1/48     3/48     4/48
+none3_G    5300-5600        1/48     5/48     2/48     1/48
+copy4_H    5300-5600        2/48     1/48     4/48     1/48
+H_G        5300-5600        6/48     8/48     7/48    14/48
+K_G        through         38/48    39/48    41/48    38/48
+H_H        8200-8500       11/48    12/48    14/48    17/48
+K_H        8600-8900        5/48    10/48     9/48    16/48
+big2_H     7400-7700        6/48     8/48     5/48     9/48
+big2_G     7400-7700        6/48     6/48     5/48     6/48
+own3_H     7400-7700        3/48     4/48     3/48     3/48
+own3_G     7400-7700        6/48     4/48    10/48     3/48
+hend_H     7400-7700       13/48    10/48    10/48    14/48
+log of the odds, higher is better qs93000 -27.0  qs94000 -25.5  ss93000 -25.4  ss94000 -24.5
+n_big1-2 G k_1p hold       round 59/96  middle 112.80 s best 110.00  at 7,340: 265 km/h  1,500 to 5,190 by clock 44.80 s  lost 8100:16 7500:11 2100:3 5400:3 2400:2 1200:1
+n_big1-2 G k_1p now        round 63/96  middle 113.10 s best 110.20  at 7,340: 268 km/h  1,500 to 5,190 by clock 44.80 s  lost 8100:9 7500:8 5400:4 2100:3 2400:2 6600:2
+n_big1-2 G k_1q hold       round 81/192  middle 111.80 s best 108.70  at 7,340: 269 km/h  1,500 to 5,190 by clock 44.30 s  lost 8100:45 7500:23 2100:12 5400:10 3600:6 2400:3
+n_big1-2 G k_1q now        round 75/192  middle 111.70 s best 109.10  at 7,340: 271 km/h  1,500 to 5,190 by clock 44.10 s  lost 8100:38 7500:32 2100:12 5400:12 2400:5 3600:4
+n_big1-2 G k_1s now        round 75/192  middle 111.70 s best 109.50  at 7,340: 268 km/h  1,500 to 5,190 by clock 44.30 s  lost 7500:35 8100:35 2100:14 5400:13 2400:5 3600:3
+n_big1-2 H k_1p hold       round 55/96  middle 127.60 s best 125.70  at 7,340: 273 km/h  1,500 to 5,190 by clock 44.70 s  lost 8100:21 1500:5 2100:4 7500:4 5400:2 5700:2
+n_big1-2 H k_1p now        round 56/96  middle 127.80 s best 124.30  at 7,340: 263 km/h  1,500 to 5,190 by clock 44.90 s  lost 8100:18 5400:8 1500:5 2100:4 4200:2 1200:1
+n_big1-2 H k_1q hold       round 87/192  middle 125.80 s best 123.30  at 7,340: 267 km/h  1,500 to 5,190 by clock 44.10 s  lost 8100:55 7500:17 5400:12 2400:6 2100:5 5700:3
+n_big1-2 H k_1q now        round 81/192  middle 125.50 s best 123.00  at 7,340: 272 km/h  1,500 to 5,190 by clock 44.30 s  lost 8100:46 7500:26 5400:14 2100:6 2400:4 1500:3
+n_big1-2 H k_1s now        round 74/192  middle 125.80 s best 122.80  at 7,340: 267 km/h  1,500 to 5,190 by clock 44.30 s  lost 8100:45 7500:23 5400:12 4500:10 2100:9 2400:5
+Fri Jan  1 06:15:07 CCST 2027

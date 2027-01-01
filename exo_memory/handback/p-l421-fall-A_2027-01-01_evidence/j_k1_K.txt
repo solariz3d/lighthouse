@@ -1,0 +1,1 @@
+K_more-1 at 7440 the game 210 km/h nose -17 | from 7200: lost 0/64, 210 km/h | from 7320: lost 0/64, 210 km/h | from 7360: lost 5/64, 209 km/h | from 7400: lost 4/64, 209 km/h | from 7440: lost 3/64, NaN km/h |

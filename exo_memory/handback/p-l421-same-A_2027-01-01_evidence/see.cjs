@@ -1,0 +1,4 @@
+// see.cjs <x.read> <from row> <to row> <step rows>: game push to the side beside the file's at the game's own load, loads per wheel, room at the edge
+const fs=require('fs'),[,,f,a,b,st]=process.argv;const L=fs.readFileSync(f,'utf8').trim().split('\n').map(l=>l.split('\t')),h=L.shift();const c=k=>h.indexOf(k);let nx=-1e9;
+console.log('row\tt\tkmh\tnose\tyaw\tway\td\tright\tleft\t|across\tfileG\tfileR\t|load\troad\tl0 l1 l2 l3\t|onw\talongG\tstick\tgas\tbrake\thop');
+for(const r of L){const g=k=>+r[c(k)];if(g('row')<+a||g('row')>+b||g('row')<nx)continue;nx=g('row')+ +st;const o=(k,n=1)=>g(k).toFixed(n);console.log([o('row',0),o('t',2),(g('v')*3.6).toFixed(0),(g('nose')*57.3).toFixed(0),(g('yaw')*57.3).toFixed(0),(g('way')*57.3).toFixed(1),o('d'),o('right'),o('left'),'|'+o('across'),o('file_g'),o('file_r'),'|'+o('load'),o('road'),[0,1,2,3].map(i=>o('l'+i)).join(' '),'|'+o('onward'),o('along_g'),o('stick',2),o('gas'),o('brake'),o('hop',2)].join('\t'))}

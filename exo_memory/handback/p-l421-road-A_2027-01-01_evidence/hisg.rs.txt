@@ -1,0 +1,24 @@
+// scratch: hisg <roads.txt> <page.txt> <folder of recordings> <road id> <out begins> <out look.tsv>: the practice car put down where he was, as practice puts it down, and given his presses for 1 s; beside where he was then
+use drives::*; use lesson::{text, All}; use net::weights::Grip; use place::Ended; use coach::record::{put_down, Seen, BEFORE}; use std::fmt::Write;
+fn q(v: &mut Vec<f32>, p: f32) -> f32 { if v.is_empty() { return f32::NAN } v.sort_by(f32::total_cmp); v[((v.len() - 1) as f32 * p).round() as usize] }
+fn main() {
+    let a: Vec<String> = std::env::args().skip(1).collect(); let all = All::read(&a[0], &a[1], Grip::Own).unwrap(); let tr = all.track(&a[3]).unwrap(); let n = all.ground.world.road(tr).n as f64;
+    let mut out = String::new(); let mut look = String::from("file\tt\trow\td\tkmh\tnose\tneed\tcounts\tlost\tended\tkmh_1\tnose_1\tm_1\tkept\n"); let mut all_m = vec![]; let (mut secs, mut laid, mut not) = (0usize, 0usize, 0usize);
+    for f in recordings(&a[2]).unwrap() { for d in drive(all.ground, tr, &text(&f).unwrap(), LATE).unwrap() { secs += d.len(); let name = f.rsplit(['/', '\\']).next().unwrap().to_string(); let seen: Vec<Seen> = d.iter().map(|m| Seen { t: m.t as f32, row: m.row, d: m.d, v: m.speed, nose: m.nose, way: m.way, yaw: 0.0, stick: m.press[0], foot: m.press[1], over: m.press[2], p_stick: m.press[0], p_foot: m.press[1], p_over: m.press[2], phase: if m.air { 2.0 } else { 1.0 }, ..Seen::default() }).collect(); let mut i = 26;
+        while i + 84 < d.len() { let z = &d[i]; let w = &d[i + 83]; let here = i; i += 8; if !z.counts { continue } laid += 1;
+            let air = (here - BEFORE..here + 84).any(|j| d[j].air); let b = z.start(tr); let Some((mut p, _)) = put_down(&all.ground.world, tr, &seen, here, 1) else { not += 1; continue };
+            let mut lost = Ended::No; for m in 0..83 { p.step(&[d[here + m].press]); if p.ended()[0] != Ended::No { lost = p.ended()[0]; break } }
+            let y = p.truth()[0]; let side = if z.nose < 0.0 { -1.0 } else { 1.0 }; let mut r = y.row as f64 - w.row; if r > n / 2.0 { r -= n } if r < -n / 2.0 { r += n }
+            let (kv, dn, dd) = ((y.speed - w.speed) * 3.6, side * (y.nose - w.nose).to_degrees(), y.d - w.d); let ok = lost == Ended::No;
+            // a start: on the ground all along, held for the second, no more than 10 km/h down, and the nose still where his was to 15 degrees (a nose read wrong at the start parts from his)
+            let keep = !air && ok && kv > -10.0 && dn.abs() < 15.0;
+            if keep { let s = b.start; let _ = writeln!(out, "{}\t{:.1}\t{:.2}\t{:.2}\t{:.4}\t{:.4}\t{:.3}\t{:.3}", a[3], s.row, s.d, s.speed, s.way, s.nose, b.rate, b.stick); }
+            let _ = writeln!(look, "{name}\t{:.2}\t{:.1}\t{:.2}\t{:.0}\t{:.1}\t{:.2}\t{}\t{}\t{}\t{kv:.1}\t{dn:.1}\t{dd:.2}\t{}", z.t, z.row, z.d, z.speed * 3.6, z.nose.to_degrees(), z.need, air as u8, !ok as u8, lost.words().replace('\t', " "), keep as u8);
+            all_m.push((z.nose.abs().to_degrees(), z.need.abs(), z.speed * 3.6, air, ok, kv, dn, dd, keep)); } } }
+    std::fs::write(&a[4], out).unwrap(); std::fs::write(&a[5], look).unwrap();
+    println!("{} s laid, {laid} moments, {not} could not be put down; starts kept {}", (secs as f32 * 0.012).round(), all_m.iter().filter(|m| m.8).count());
+    println!("{:<22} {:>6} {:>6} {:>6}   after 1 s, beside him: km/h 1 in 10, middle, 9 in 10; nose the same; m across, middle miss, 9 in 10", "on the ground", "n", "lost", "kept");
+    let show = |name: &str, f: &dyn Fn(&(f32, f32, f32, bool, bool, f32, f32, f32, bool)) -> bool| { let v: Vec<_> = all_m.iter().filter(|m| f(m)).collect(); let c = |g: fn(&(f32, f32, f32, bool, bool, f32, f32, f32, bool)) -> f32| v.iter().filter(|m| m.4).map(|m| g(m)).collect::<Vec<f32>>(); let (mut k, mut o, mut d) = (c(|m| m.5), c(|m| m.6), c(|m| m.7.abs()));
+        println!("{name:<22} {:>6} {:>6} {:>6}   {:+.1} {:+.1} {:+.1}   {:+.1} {:+.1} {:+.1}   {:.2} {:.2}", v.len(), v.iter().filter(|m| !m.4).count(), v.iter().filter(|m| m.8).count(), q(&mut k, 0.1), q(&mut k, 0.5), q(&mut k, 0.9), q(&mut o, 0.1), q(&mut o, 0.5), q(&mut o, 0.9), q(&mut d, 0.5), q(&mut d, 0.9)); };
+    show("straight", &|m| !m.3 && m.0 < 20.0 && m.1 <= 1.0); show("bend", &|m| !m.3 && m.0 < 20.0 && m.1 > 1.0); show("over 340 km/h", &|m| !m.3 && m.2 > 340.0); show("nose 20 to 35", &|m| !m.3 && m.0 >= 20.0 && m.0 < 35.0); show("nose over 35", &|m| !m.3 && m.0 >= 35.0); show("all", &|m| !m.3); show("air near", &|m| m.3);
+}

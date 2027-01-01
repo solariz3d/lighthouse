@@ -1,0 +1,20 @@
+// hooks.cjs: fresh scratch tree of today's repository code with the measuring hooks; tools of brink built on it
+const fs=require('fs'),cp=require('child_process');const SRC='C:/consonance-scratch/a-l420/driver/brain',B='../brink/';const skip=p=>!/[\\/](target|node_modules)([\\/]|$)/.test(p);
+fs.cpSync(SRC,'tree/brain',{recursive:true,filter:skip,force:true});fs.cpSync(B+'tools','tools',{recursive:true,filter:skip,force:true});fs.cpSync(B+'hook/src','tools/roll/src',{recursive:true,force:true});
+for(const t of['wall','hisg']){const f=`tools/${t}/Cargo.toml`;fs.writeFileSync(f,fs.readFileSync(f,'utf8').replaceAll('a-l421-out/brink/tree','a-l421-out/revs/tree'))}
+fs.writeFileSync('tools/roll/Cargo.toml','[package]\nname = "roll"\nversion = "0.1.0"\nedition = "2021"\n[dependencies]\nplace = { path = "C:/consonance-scratch/a-l421-out/revs/tree/brain/place" }\n');const ct='tools/Cargo.toml';fs.writeFileSync(ct,fs.readFileSync(ct,'utf8').replace('"hisg"]','"hisg", "roll"]'));
+const old=f=>fs.readFileSync(B+f,'utf8').replace(/\r/g,'').split('\n');const line=(f,k)=>{const q=old(f).filter(l=>l.includes(k));if(q.length!==1)throw Error(k+' '+q.length);return q[0]};
+const ed=(f,rs)=>{let s=fs.readFileSync(f,'utf8').replace(/\r/g,'');for(const[a,b]of rs){if(s.split(a).length!==2)throw Error(f+' not once: '+a.slice(0,80)+' '+(s.split(a).length-1));s=s.replace(a,()=>b)}fs.writeFileSync(f,s)};
+const H='hook/place/src/lib.rs',T='tree/brain/place/src/lib.rs';
+ed('tree/brain/place/src/lib.rs',[
+['struct Car {\n    track','struct Car {\n    force: Force, track'],['Car { Car { track: 0','Car { Car { force: Force::default(), track: 0'],
+['/// The state of one car.\n',line(H,'pub struct Force')+'\n/// The state of one car.\n'],
+['        let tr = &w.tracks[self.track]; let (road, file) = (&tr.road, &tr.car); let v = self.v.max(3.0);','        if let Some(v) = self.force.speed { self.v = v; } if let Some((n, y)) = self.force.nose { self.nose = n; self.body_yaw = Some(y); self.rate = y - self.turn; }\n        if let Some(q) = self.force.gear { if q > 0 { if self.gear != q || self.to != 0 { self.gear = q; self.to = 0; self.cut = 0.05; self.since = 0.0; } self.since = self.since.min(0.05); self.stood_at = 0.0; } else if self.to == 0 { self.to = self.gear; self.change = -9.0; } }\n        let tr = &w.tracks[self.track]; let (road, file) = (&tr.road, &tr.car); let v = self.v.max(3.0);'],
+['        let press = if self.high > 0.0 { 0.0 } else { (on + air).max(0.0) };','        let mut press = if self.high > 0.0 { 0.0 } else { (on + air).max(0.0) }; if let Some(l) = self.force.load { press = l; on = l - air; }'],
+['self.across, ends); } self.turn = ','self.across, ends); } if let Some(x) = self.force.across { self.across = x; } if let Some(x) = self.force.onward { self.onward = x; } self.turn = '],
+['    /// right after put: it has been driving','    pub fn force(&mut self, car: usize, f: Force) { self.cars[car].force = f; }\n'+line(T,'pub fn set(')+'\n'+line(T,'pub fn sprung(')+'\n'+line(T,'pub fn drawn(')+'\n'+line(H,'pub fn lift(')+'\n    /// right after put: it has been driving']]);
+ed('tree/brain/place/src/lib.rs',[['pub speed: Option<f32> }','pub speed: Option<f32>, pub gear: Option<i32> }']]);
+const J='tree/brain/net/join/src/lib.rs',o=old('tree/brain/net/join/src/lib.rs');const a=o.findIndex(l=>l.includes('scratch: after lay_turning'));let e=a;while(o[e]!=='    }')e++;
+{let s=fs.readFileSync(J,'utf8').replace(/\r/g,'');const k=s.indexOf('    pub fn lay_turning');if(k<0)throw Error('lay_turning');const at=s.lastIndexOf('\n\n',k)+1;s=s.slice(0,at)+'\n'+line('tree/brain/net/join/src/lib.rs','pub fn drawn(')+'\n'+o.slice(a,e+1).join('\n')+'\n'+s.slice(at);fs.writeFileSync(J,s)}
+// the rolls take the game's own gear with GEARS=game
+ed('tools/roll/src/main.rs',[['hold(&mut f, o, &g); p.force(0, f);','hold(&mut f, o, &g); if std::env::var("GEARS").is_ok() { f.gear = Some(o.gear); } p.force(0, f);']]);

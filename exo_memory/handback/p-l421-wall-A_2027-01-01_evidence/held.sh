@@ -1,0 +1,4 @@
+# held.sh: what the game held, from every 350 rows, 2.5 s, 64 cars, in the three spreads; 2 side by side
+L=C:/consonance-scratch/a-l421-out/roads_k_1n.txt; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; N=C:/consonance-scratch/c-l421-out/versions; mkdir -p held
+for s in full=1,1,1,1,1,1,1,1 hold=.38,.38,1,1,1,1,1,1 third=.35,.35,.35,.35,.35,.35,.35,.35; do echo "WIDE=${s#*=} nice -n 15 ./wall.exe many $L $PG $N/l2_him-4 C:/consonance-scratch/e-l421-out/read/e_d421_him4.tsv 2.5 99999 $(seq -s' ' 300 350 7000) > held/${s%%=*}_him4.txt"; echo "WIDE=${s#*=} nice -n 15 ./wall.exe many $L $PG Z:/consonance/c-d1004/versions/K_more-1 Z:/consonance/e-d1003/drives/e_d903_kmore1.tsv 2.5 99999 $(seq -s' ' 300 350 9000) > held/${s%%=*}_K.txt"; done | xargs -P2 -d '\n' -I{} bash -c '{}'
+for f in held/*.txt; do echo "$f $(grep -o 'lost [0-9]*' $f | awk '{s+=$2} END{print s, "of", NR*64}')"; done

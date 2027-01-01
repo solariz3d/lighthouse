@@ -1,0 +1,2 @@
+1.0 s lapfile whole lap | k_1t lost 147 of 1666, km/h 4.5, m 0.95 | C0 lost 115 of 1588, km/h 5.0, m 1.56
+1.0 s lapfile rows 7,000 to 7,700 | k_1t lost 10 of 99, km/h 3.8, m 0.67 | C0 lost 2 of 85, km/h 6.5, m 1.03
