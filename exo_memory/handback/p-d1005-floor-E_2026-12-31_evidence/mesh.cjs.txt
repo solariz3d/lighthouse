@@ -1,0 +1,4 @@
+// mesh.cjs <track folder> <out.json> <kn5> ...: every triangle a car can touch (a mesh whose name begins with a number), kept small: for box.cjs. Made from a track: stays in scratch
+const fs=require('fs'),path=require('path'),{readKn5}=require('C:/Users/nname/Desktop/t180-track-builder/tools/kn5.cjs'),[dir,out,...F]=process.argv.slice(2);
+const names=[],V=[],M=[];for(const f of F)for(const m of readKn5(path.join(dir,f)).meshes){if(!/^\d/.test(m.name))continue;const id=names.push(m.name)-1;for(const i of m.idx){V.push(m.pos[3*i],m.pos[3*i+1],m.pos[3*i+2])}for(let k=0;k<m.idx.length/3;k++)M.push(id)}
+fs.writeFileSync(out+'.pos',Buffer.from(new Float32Array(V).buffer));fs.writeFileSync(out+'.id',Buffer.from(new Int32Array(M).buffer));fs.writeFileSync(out,JSON.stringify(names));console.log(out,M.length,'triangles,',names.length,'meshes:',[...new Set(names.map(n=>n.replace(/[\d_.]+$/,'')))].slice(0,20).join(' | '))

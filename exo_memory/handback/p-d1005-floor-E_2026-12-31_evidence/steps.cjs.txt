@@ -1,0 +1,9 @@
+// steps.cjs <car>: each physics step of a drive (frames that repeat a speed are dropped): writes steps/<car>.json with the steps that lose over 1.5 km/h, each with the car's place and pose; prints how big they are
+const fs=require('fs'),n=process.argv[2];const R=`Z:/consonance/b-d1002/car/${n}/runs/C-1-${n}/rec/`;let C,I,p=null,N=0;const H={},out=[];
+const keep=['t','kmh','x','y','z','pitch','roll','hdg','vdir','coll','brake','st0','st1','st2','st3','wv0','gear'];
+for(const f of fs.readdirSync(R).filter(f=>/^rec_\d+\.tsv$/.test(f)).sort())for(const l of fs.readFileSync(R+f,'utf8').split(/\r?\n/)){
+ if(l[0]=='H'){const x=l.split('\t');if(x[1]=='cols_S'){C=x[2].split(',');I=keep.map(k=>C.indexOf(k)+1)}continue}
+ if(l[0]!='A')continue;const x=l.split('\t');if(x[2]!='1')continue;const q=I.map(i=>+x[i]);if(q[0]<12)continue;
+ if(p&&q[1]===p[1])continue;if(p){N++;const d=p[1]-q[1],dt=q[0]-p[0];if(d>1.5&&dt<.02){out.push({d,dt,...Object.fromEntries(keep.map((k,i)=>[k,p[i]]))});const b=(Math.round(d*2)/2).toFixed(1);H[b]=(H[b]||0)+1}}p=q}
+fs.writeFileSync(`Z:/consonance/e-d1005/steps/${n}.json`,JSON.stringify(out));
+console.log(n,'steps',N,'losing over 1.5:',out.length,'marked',out.filter(o=>o.coll>0).length,'|',Object.entries(H).sort((a,b)=>a[0]-b[0]).map(x=>x.join(':')).join(' '))

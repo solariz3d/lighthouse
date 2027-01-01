@@ -1,0 +1,53 @@
+## cen
+lfree3c   1474-1589: told 44 touches 140 km/h, game 40 and 139 | 13530-13564: told 33 touches 31 km/h, game 5 and 5
+lfree3cg  1458-1553: told 69 touches 169 km/h, game 51 and 137 | 13530-13560: told 77 touches 71 km/h, game 3 and 3
+lfree3ch  1474-1579: told 68 touches 176 km/h, game 50 and 138
+lfree4c   1474-1585: told 56 touches 155 km/h, game 49 and 152
+pchcen    1405-1486: told 43 touches 59 km/h, game 43 and 63 | 13531-13566: told 34 touches 33 km/h, game 6 and 6
+pchcenb   1405-1466: told 24 touches 28 km/h, game 27 and 36 | 13531-13573: told 100 touches 110 km/h, game 0 and 0
+pchceng   1405-1550: told 52 touches 93 km/h, game 54 and 103 | 13530-13566: told 29 touches 27 km/h, game 11 and 11
+pchcenh   1409-1595: told 85 touches 209 km/h, game 62 and 157
+ufarcen   1409-1550: told 77 touches 151 km/h, game 69 and 146 | 4491-4492: told 3 touches 1 km/h, game 4 and 1 | 13525-13558: told 36 touches 37 km/h, game 5 and 5
+ufarcenb  1428-1470: told 16 touches 22 km/h, game 13 and 21 | 1535-1607: told 48 touches 137 km/h, game 24 and 76
+## th
+kmore1    4227-4283: told 49 touches 33 km/h, game 16 and 12
+kmore1g   4228-4284: told 39 touches 21 km/h, game 16 and 16
+mmore2    4228-4296: told 35 touches 31 km/h, game 6 and 9
+pchth     4230-4288: told 41 touches 27 km/h, game 12 and 20
+ufar      4231-4296: told 33 touches 37 km/h, game 14 and 21
+ufarb     4232-4288: told 7 touches 2 km/h, game 3 and 3
+lrule1    4231-4289: told 10 touches 6 km/h, game 2 and 2
+## sak
+ufarsak   10335-10369: told 22 touches 11 km/h, game 7 and 3 | 12666-12692: told 13 touches 5 km/h, game 5 and 3
+ufarsakb  10337-10366: told 28 touches 12 km/h, game 10 and 5 | 12670-12673: told 9 touches 2 km/h, game 0 and 0
+ufarsakg  10338-10362: told 19 touches 9 km/h, game 12 and 5 | 12670-12693: told 15 touches 7 km/h, game 11 and 7
+roof -1.01 to -0.4: steps 6966, told 237, game 259
+roof -0.4 to -0.2: steps 2880, told 258, game 153
+roof -0.2 to -0.1: steps 2302, told 215, game 123
+roof -0.1 to 0: steps 2672, told 371, game 95
+mean height of the four mounts, m | steps | touches a step in the game | told | a mount that is at all near
+ -0.18    12 0.250 0.000
+ -0.16    67 0.194 0.000
+ -0.14   395 0.005 0.000
+ -0.12   819 0.000 0.000
+ -0.10  1711 0.001 0.000
+ -0.08  1271 0.009 0.006
+ -0.06  1234 0.033 0.035
+ -0.04  1028 0.079 0.113
+ -0.02   554 0.276 0.379
+  0.00   414 0.222 0.382
+  0.02   705 0.091 0.142
+  0.04   967 0.042 0.041
+  0.06  1035 0.014 0.012
+  0.08  1254 0.004 0.003
+  0.10   498 0.028 0.038
+  0.12   139 0.000 0.000
+  0.14    39 0.000 0.000
+  0.16     6 0.000 0.000
+mount over the road = 0.327 - 2.03 x spring there - 0.192 x v^2/1e5 (m/s); left over, sd 0.025 m, n [33m76640[39m
+ the left over after [33m1[39m steps ( 0.4 m at 450 km/h) goes together 0.97
+ the left over after [33m2[39m steps ( 0.8 m at 450 km/h) goes together 0.92
+ the left over after [33m4[39m steps ( 1.5 m at 450 km/h) goes together 0.83
+ the left over after [33m8[39m steps ( 3.0 m at 450 km/h) goes together 0.72
+ the left over after [33m16[39m steps ( 6.0 m at 450 km/h) goes together 0.60
+ the left over after [33m32[39m steps ( 12.0 m at 450 km/h) goes together 0.48
