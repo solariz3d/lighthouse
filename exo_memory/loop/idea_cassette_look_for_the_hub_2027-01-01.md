@@ -7,3 +7,14 @@
 **Agrees with our own direction** (`research/speed_racer_ui_direction_2026-12-09.md`): slanted keys, one big DRIVE, hard edges, no blur, nothing of the film's. **Goes against it:** rule 3, no gradient letters. His word is newer.
 **If he says go:** an eighth look beside `hub.css`; fonts Righteous, Bowlby One (OFL) and Yellowtail (check its licence text) bundled with their licences; the cassette needs the hub to draw a car on a clear ground; the world's own menus and the builder wear it too. The covers themselves go into nothing we ship.
 **His to choose:** dark, white, or both.
+
+## His answer, 03:55 and 03:56
+**HIS:** "i love the cassette ideas for the media shot of the cars, yes like that in EVERY THEME. but for the global theme of the aesthetic, mix it with Dark Aero, Aesthetics Wiki (https://aesthetics.fandom.com/wiki/Dark_Aero) - Draincore, Aesthetics Wiki (https://aesthetics.fandom.com/wiki/Draincore)" · then: "NOT for every theme that exists, but the cassettes will be the same with our style we made with the euro one regardless of which theme is equipped, but there will also be a new theme that adopts what we are going for, u get what i mean"
+
+**So, decided by him:**
+1. THE CASSETTE, one style, the eurodisco one, the same whichever theme is on. Shown with the Hub theme and with Aqua: it stands by itself (`.euro-card` in `nova.css` carries its own colours).
+2. ONE NEW THEME beside those there are, none of which changes: eurodisco + Dark Aero + Draincore. Black glass, four lit stripes, slanted keys lit from under, waves of light, chrome blades with split colours, gleams, DRIVE burning behind glass.
+
+**Shown 04:0x:** the same artifact, new version. Files: `C:/consonance-scratch/lib-euro-0101/app/themes/nova.css` over `euro.css`, textures `tex/nova-*`, made by `lib-euro-0101-work/tex2.py`; photographed by `shoot2.sh <name>`.
+**Open:** his eye on the new theme, and its name ("nova" is only the file's).
+**For the build:** the cassette's car needs a clear-ground picture of every car from the hub's own renderer; fields from `ui_car.json` (maker, name, power, torque, weight, top speed), missing ones left out; long names must fit the front and the spine. The glass blur lies over the live world: its cost on the laptop is not measured.
