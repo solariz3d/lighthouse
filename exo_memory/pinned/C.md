@@ -6,7 +6,7 @@
 - Edit by a node script that counts its matches. A "prove it" piece runs its own test; the rest is Harmonia's.
 - On D evidence goes to `Z:/consonance/c-<lap>`; pictures of real places stay in scratch.
 
-**NOW: D1014 `pops` handed on GREEN** (`p-d1014-pops-C_2027-01-01`, HUB): T-180 `c-d1014` 925fbca9 in `C:/consonance-scratch/c-d988`, records `c-d1014-rec`. Lamps and fountains came at a stroke after the hall; now `areas/veil.js` fades them in over the land alone, asked of the frame's depth, so no car is there twice. Open: hall at 12.6 s before, 15.1 and 12.8 after; lamps some 5 s later, cause unknown; four tests not run. Tools `Z:/consonance/c-d1014`: `watch2.js` names all that comes into the picture and what covered it, `ramp.cjs` follows the light of one spot on a film.
+**NOW: D1014 `pops` handed on GREEN** (`p-d1014-pops-C_2027-01-01`, HUB): T-180 `c-d1014` e387961f in `C:/consonance-scratch/c-d988`, records `c-d1014-rec`. Lamps and fountains came at a stroke after the hall; now `areas/veil.js` fades them in over the land alone, asked of the frame's depth, so no car is there twice. Open: hall at 12.6 s before, 15.1 and 12.8 after; lamps some 5 s later, cause unknown; four tests not run. Tools `Z:/consonance/c-d1014`: `watch2.js` names all that comes into the picture and what covered it, `ramp.cjs` follows the light of one spot on a film.
 
 **D1013 `laps`** (`p-d1013-laps-C_2027-01-01`, records `c-d1013-rec`): Cup Corner: only `push_along` decides whether the foot goes back on the brake. Rule to try, with Echo: a brake begun with the nose out is held 0.6 s. Tools `Z:/consonance/c-d1013/laps`: `net.py` runs a drive's own network again, `swap.py A:B` gives it one number of another lap.
 
