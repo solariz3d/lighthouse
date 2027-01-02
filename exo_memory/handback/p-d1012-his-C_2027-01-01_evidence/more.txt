@@ -1,0 +1,28 @@
+pass | last moment fewer than 3 wheels carry, s after touch | brake on, off (s after touch), row off, km/h off | nose, stick at off
+he   043346X | 1.66 | on 1.21 off 1.88, row 5595, 340 km/h | nose -17 stick 95.88
+he   043910X | 0.37 | on 1.10 off 1.87, row 5604, 338 km/h | nose -38 stick 145.32
+he   044056X | 1.70 | on nan off nan, row 5100, 373 km/h | nose -1 stick 0.03
+he   044329  | 0.33 | on 0.92 off 2.02, row 5596, 301 km/h | nose -17 stick 119.52
+he   044329  | 0.34 | on 0.82 off 1.81, row 5591, 310 km/h | nose -20 stick 135.21
+ours dr_ca  | 0.79 | on 0.40 off 2.11, row 5592, 231 km/h | nose -6 stick -0.20
+ours dr_ca  | 0.79 | on 0.40 off 1.98, row 5586, 255 km/h | nose -5 stick -0.18
+ours dr_cd  | 0.78 | on 0.38 off 1.88, row 5582, 273 km/h | nose -4 stick -0.18
+ours dr_cd  | 0.76 | on 0.37 off 1.85, row 5581, 274 km/h | nose -4 stick -0.18
+ours dr_ceX | 0.30 | on 0.38 off 1.60, row 5584, 360 km/h | nose -18 stick -0.74
+ours dr_pc  | 0.48 | on 0.37 off 1.74, row 5580, 283 km/h | nose -5 stick -0.23
+ours dr_pcX | 0.78 | on 0.37 off 2.35, row 5636, 292 km/h | nose -57 stick -0.81
+ours dr_pd  | 0.78 | on 0.38 off 1.98, row 5586, 254 km/h | nose -6 stick -0.22
+ours dr_pd  | 0.30 | on 0.37 off 1.80, row 5580, 278 km/h | nose -5 stick -0.22
+ours dr_peX | 0.51 | on 0.38 off 1.68, row 5581, 353 km/h | nose -14 stick -0.61
+
+within one driver: rank of the lost ones by each thing at the touch (chance that a split this clean, either way, is luck)
+d0 | parent43 21 of 21 pairs higher | P 6 of 6 pairs higher | C 4 of 4 pairs higher
+v0 | parent43 20 of 21 pairs higher | P 2 of 6 pairs higher | C 4 of 4 pairs higher
+nose0 | parent43 2 of 21 pairs higher | P 3 of 6 pairs higher | C 0 of 4 pairs higher
+yr0 | parent43 18 of 21 pairs higher | P 6 of 6 pairs higher | C 2 of 4 pairs higher
+down | parent43 21 of 21 pairs higher | P 1 of 6 pairs higher | C 4 of 4 pairs higher
+touch | parent43 21 of 21 pairs higher | P 2 of 6 pairs higher | C 4 of 4 pairs higher
+c0 | parent43 12 of 21 pairs higher | P 1 of 6 pairs higher | C 3 of 4 pairs higher
+parent43 metres left at the touch: lost [-0.72, -0.1, -0.03] home [-1.98, -1.93, -1.8, -1.78, -1.78, -1.09, -1.04]
+P metres left at the touch: lost [0.05, 1.38] home [-0.65, -0.41, -0.4]
+C metres left at the touch: lost [1.69] home [-0.23, -0.13, 0.54, 0.91]

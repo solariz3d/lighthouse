@@ -1,0 +1,40 @@
+HIS D1012 (C, 2027-01-01). For Echo, in the game now. Alpha: do not open before you have chosen your car; there are causes in here.
+Read: 7 flights of his (26 recordings of 30 December), 22 passes of ours over the jump, all on the same rows. Nothing driven.
+
+1. THE CURE HAS TO LATCH. Passing the driver's wish through is not enough.
+   From the first brake to row 5,580, seconds:          the 16 that came home | the 6 that were lost
+   brake over half pressed                               1.19 to 1.44         | 0.46 to 0.60
+   the driver itself wished GAS                          0.00 to 0.02         | 0.32 to 0.54
+   it wished brake (over .3) and we pressed under .15    0.00 to 0.14         | 0.02 to 0.08
+   So in the lost ones the DRIVER changes its mind, and our 0.3 is the small part. Taking only the 0.3 away would leave most of it.
+   To try: once it has asked for more than half a brake after a touch, keep the hardest brake it asked for until it turns in
+   (stick past about 0.2, which is where the good passes let go: 1.3 to 1.7 s later, rows 5,580 to 5,592).
+
+2. HIS FOOT, the two laps that came through the bends:
+   touch        422, 425 km/h, nose 1 and 2 degrees out, turning under 1 degree a second
+   first 0.8 to 0.9 s   gas flat, through every hop; he gains some 20 km/h
+   brake        0.92 and 0.82 s after the touch, at 443 and 438 km/h; the hops were over 0.5 s before; all wheels carry, none hangs while he brakes
+   how          full, one press of 1.1 and 1.0 s, never let go; 3.6 g on average (ours, the good ones, 2.8 to 3.4)
+   nose then    1.9 and 1.5 degrees out; 4 to 7 at the worst before he turns in
+   off          at 301 and 310 km/h, with the turn of the wheel, nose already 17 to 20 in
+   row 5,540    381, 382 km/h.  row 5,580: 327, 327
+
+3. HIS LOST ONES SAY THE SAME. Two braked 1.21 and 1.10 s after the touch, were at 371 and 373 at row 5,580, and were lost.
+   (One of those two had also swung 20 out before.) A third landed turning 25 degrees a second and never had its wheels down.
+
+4. THE LIMIT is better read at row 5,580 than at 5,540:  came through: ours 234 to 282, he 327.  lost: ours 347 to 364, he 371 and 373.
+   He passes 5,540 at 381, so 350 there is a limit for our brake, not for the car.
+
+5. OURS LANDS AS STRAIGHT AS HE DOES NOW: nose 0 to 1.5 degrees, home or lost. The 18 degrees were an older driver's.
+
+6. What goes with the change of mind: WHERE ACROSS THE ROAD IT COMES DOWN. Metres left of the middle at the touch, each driver by itself:
+   parent  lost -0.7 -0.1 0.0 | home -2.0 to -1.0
+   P301-2  lost 0.1 1.4       | home -0.7 -0.4 -0.4
+   C312    lost 1.7           | home -0.2 -0.1 0.5 0.9
+   No overlap in any of the three. Seen afterwards, among seven things looked at; your bench can test it: write down that column.
+   He comes down at 2.5 and 6.3 left and brakes all the same.
+
+Scripts: lay.py (puts all on the rows), events.py, wish.py, more.py, tab.py here; events.txt and more.txt are their answers.
+
+7. Jacks, weak: today's drivers held 0.42 to 0.44 s in 5 flights, all home; 0.54 s in 5, of which 3 lost. But the parent held 0.50 to 0.52 home
+   and lost alike, so point 6 is the better one. He holds 0.48 to 0.61 whether he comes home or not.
