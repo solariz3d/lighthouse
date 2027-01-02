@@ -1,0 +1,17 @@
+11 passes, 11 in the decisions
+pass       | 7300 km/h d nose | 7355 km/h d | full brake s | widest out | end
+Cfree.1    |  263  3.64   25 |  208 -1.51 | 0.34 |  -6.01 | through
+Cfree.2    |  263  3.71   25 |  208 -1.45 | 0.33 |  -5.95 | through
+Ckeep.1    |  263  3.69   25 |  208 -1.43 | 0.34 |  -5.93 | through
+Ckeep.2    |  263  3.81   25 |  234 -1.13 | 0.15 |  -7.93 | through
+Ckeep.3    |  259  3.25   24 |  263 -0.26 | 0.00 | -20.40 | LOST, last row 7565
+Pfree.1    |  263  3.74   24 |  242 -1.60 | 0.08 | -13.96 | through
+Pfree.3    |  264  3.82   25 |  242 -1.48 | 0.07 | -13.33 | LOST, last row 7573
+Pfree.2    |  265  3.83   25 |  242 -1.48 | 0.09 | -14.14 | LOST, last row 7572
+Pkeep.3    |  264  3.81   25 |  243 -1.51 | 0.08 | -14.21 | through
+Pkeep.1    |  264  3.81   24 |  243 -1.51 | 0.07 | -14.72 | LOST, last row 7572
+Pkeep.2    |  264  3.78   24 |  244 -1.47 | 0.07 | -15.06 | LOST, last row 7568
+Ckeep: 3 begun, lost before the Cup 0, at the Cup lost 1 of 3; 7,300: 259 to 263; 7,355: middle 234, 208 to 263, 236 or more 1; full brake 0.00 to 0.34, middle 0.15 s
+Cfree: 2 begun, lost before the Cup 0, at the Cup lost 0 of 2; 7,300: 263 to 263; 7,355: middle 208, 208 to 208, 236 or more 0; full brake 0.33 to 0.34, middle 0.34 s
+Pkeep: 3 begun, lost before the Cup 0, at the Cup lost 2 of 3; 7,300: 264 to 264; 7,355: middle 243, 243 to 244, 236 or more 3; full brake 0.07 to 0.08, middle 0.07 s
+Pfree: 3 begun, lost before the Cup 0, at the Cup lost 2 of 3; 7,300: 263 to 265; 7,355: middle 242, 242 to 242, 236 or more 3; full brake 0.07 to 0.09, middle 0.08 s

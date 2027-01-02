@@ -1,0 +1,31 @@
+de_c 2 most heat: core 903 of 1740, frame 465 of 960
+he: 14 presses
+part                    | time, pressed, flat without | he, then de_c:2
+Back Straight to Spiral  4.53  0.00  1.81 |  3.77  0.00  0.22
+The Spiral               9.45  8.32  1.09 | 10.75  8.86  0.53
+Follow Through           3.72  0.00  2.58 |  3.94  0.00  1.08
+The Bus Stop             3.64  0.00  2.36 |  3.98  0.00  0.37
+Underpass                2.82  1.03  1.79 |  2.88  1.60  0.79
+to the Parabola          3.57  0.19  3.38 |  3.82  0.00  2.13
+Parabola                 2.12  0.23  1.11 |  3.01  0.00  1.22
+Skyline Straight         3.57  1.41  1.59 |  4.20  0.00  2.31
+Chicane                  3.69  0.00  2.06 |  4.25  0.00  1.18
+Switchback               3.10  0.00  3.10 |  3.68  1.63  0.97
+to the Corkscrew         2.95  2.67  0.28 |  2.75  1.90  0.83
+Corkscrew                1.67  0.00  1.67 |  1.76  0.00  1.74
+Eagle                    2.07  0.00  1.92 |  2.56  0.00  0.77
+Ascent                   2.27  0.00  1.41 |  2.94  0.00  0.38
+Springboard              1.96  0.00  0.92 |  2.57  1.21  0.29
+Dreadnought Jump         3.80  3.36  0.19 |  2.86  2.24  0.00
+Landing Strip            2.41  0.32  1.39 |  2.57  0.10  0.00
+Bridge Turns             5.55  0.00  3.66 |  8.52  0.00  2.94
+Crowd Pleaser            6.60  0.97  4.07 |  7.32  0.97  3.00
+to Studio Straight       3.46  0.44  2.17 |  3.61  0.00  1.96
+Studio Straight          2.04  0.11  1.60 |  2.15  0.00  1.03
+Cup Corner               4.02  0.00  3.64 |  5.86  0.00  1.03
+out of the Cup           1.98  0.00  0.99 |  2.34  0.07  1.63
+Dogbowl Straight         4.27  2.56  0.80 |  3.50  0.00  2.84
+Rising Hook              1.73  0.40  0.72 |  2.65  0.00  1.20
+Taper Turns              6.65  0.31  3.42 |  6.48  0.24  3.13
+to the line              6.80  2.02  4.31 |  6.70  0.00  5.25
+all                     104.0  24.3  57.6 | 111.4  18.8  38.8
