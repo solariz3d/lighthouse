@@ -1,0 +1,3 @@
+// the way the camera really took in the hub, against everything solid there
+import fs from 'node:fs'; const s = fs.readFileSync('air.mjs', 'utf8').split('\nlet all = []')[0]; fs.writeFileSync('air_only.mjs', s); process.argv[3] = '14'; process.argv[4] = '3';
+const { clear } = await import('./air_only.mjs'); const way = JSON.parse(fs.readFileSync('walk.log', 'utf8').split('\n').find((l) => l.includes('fly.js: {')).split('fly.js: ')[1]).way; const all = way.map((p) => ({ ...clear(p), p })).sort((a, b) => a.least - b.least); console.log(way.length, 'points; nearest', all.slice(0, 3).map((q) => `${q.least.toFixed(2)} ${q.what} at ${q.p}`).join(' | '));

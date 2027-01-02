@@ -1,0 +1,18 @@
+   3.3 before it opens: processor 7 % busy, the card (use, MB, of) 3, 1239, 16303
+  20.1 the hub stands, 14 cars in the ring
+  60.3 places in and quiet for 4 s: {"n":50,"failed":0,"all":{"in":59,"of":59},"making":"store_west"}; the card 99, 6057, 16303
+  60.3 pictures and shapes {"texMB":733,"geoMB":78,"sharp":3,"cars":14,"widest":4096}
+  66.4 flight 1 to a car from before          middle 2.5  p95 3.7  longest 12  over 25: 0 of 2275; set off after 12 ms, took 5929, now there; places 50>50 store_west; card 99, 5443, 16303
+  72.8 flight 1 back                          middle 2.6  p95 4.1  longest 104  over 25: 5 of 2241; set off after 5 ms, took 6318, now hub; places 50>50 store_west; card 99, 5522, 16303
+  72.8     late: 103.3 ms at 0.2 s (store_west), 93.7 ms at 0.2 s (store_west), 74.8 ms at 0.3 s (store_west), 104 ms at 0.4 s (store_west), 64.8 ms at 0.5 s (store_west)
+  80.4 flight 2 to a car from before          middle 2.5  p95 3.7  longest 6.4  over 25: 0 of 2271; set off after 6 ms, took 5937, now there; places 50>50 store_west; card 99, 5374, 16303
+  86.2 at the car from before, still          middle 2.8  p95 4  longest 8.3  over 25: 0 of 1448; 629 draws, 6.03 M tris; page 2.5 ms; world look; places 50>50 store_west; card 99, 5518, 16303
+  92.3 flight 2 back                          middle 2.7  p95 4.2  longest 19.5  over 25: 0 of 2119; set off after 7 ms, took 6008, now hub; places 50>50 store_west; card 99, 5537, 16303
+  99.4 hub view, cars, still                  middle 2.5  p95 3.5  longest 4.7  over 25: 0 of 1567; 271 draws, 2.63 M tris; page 2.3 ms; world held; places 50>50 store_west; card 99, 6064, 16303
+ 105.0 hub view, cars, the car turned by hand middle 2.4  p95 3.4  longest 4.7  over 25: 0 of 1594; 270 draws, 2.63 M tris; page 2.2 ms; world held; places 50>50 store_west; card 99, 6064, 16303
+ 110.6 hub view, NO cars (18 hidden), still   middle 1.7  p95 2.6  longest 3.9  over 25: 0 of 2227; 180 draws, 1.88 M tris; page 1.6 ms; world held; places 50>50 store_west; card 99, 6064, 16303
+ 116.2 hub view, NO cars, the car turned by hand middle 1.7  p95 2.1  longest 3.7  over 25: 0 of 2304; 180 draws, 1.88 M tris; page 1.5 ms; world held; places 50>50 store_west; card 99, 6135, 16303
+ 122.7 hub view, cars, still                  middle 2.4  p95 3.5  longest 4.9  over 25: 0 of 1599; 271 draws, 2.63 M tris; page 2.2 ms; world held; places 50>50 store_west; card 99, 6150, 16303
+ 128.3 hub view, cars, the car turned by hand middle 2.4  p95 3.5  longest 11.7  over 25: 0 of 1586; 269 draws, 2.63 M tris; page 2.2 ms; world held; places 50>50 store_west; card 99, 6080, 16303
+ 128.3 near view: from undefined m
+ 128.3 page faults 2 | a car could not be read: not a file of the cars | error: Failed to load resource: the server responded with a status of 403 (Forbidden)

@@ -1,0 +1,28 @@
+100 round the stage: degrees, ms, draws, triangles [["0",3.1,381,2843079],["45",2.6,300,2463269],["90",2.8,237,1773328],["135",2.6,230,1628405],["180",2.4,202,1346399],["225",2.6,212,1389159],["270",2.8,285,1363608],["315",3,407,2342084]]
+132 the scene [380,2830829] [33m967[39m things
+139 202 desert                                                       draws 145 tris 602k  2.5 > 1.4  saves 1.10 ms
+143  38 Group                                                        draws 16 tris 266k  2.6 > 2.5  saves 0.10 ms
+147  39 Group/Group                                                  draws 15 tris 265k  3.3 > 3.3  saves 0.00 ms
+151  41 Group/Group/Group                                            draws 13 tris 253k  2.9 > 3  saves -0.10 ms
+155  74 Group                                                        draws 4 tris 26k  3 > 3  saves 0.00 ms
+159  13 Group                                                        draws 4 tris 26k  3 > 3  saves 0.00 ms
+163   3 Group/Group                                                  draws 3 tris 27k  3.1 > 3.2  saves -0.10 ms
+167  75 Group/Group                                                  draws 3 tris 26k  3 > 3  saves 0.00 ms
+171  23 Group                                                        draws 3 tris 22k  3 > 3  saves 0.00 ms
+175  33 Group                                                        draws 3 tris 22k  2.9 > 3  saves -0.10 ms
+179  28 Group                                                        draws 3 tris 21k  3.1 > 3  saves 0.10 ms
+182  64 Group                                                        draws 3 tris 21k  3 > 2.9  saves 0.10 ms
+186  59 Group                                                        draws 3 tris 20k  2.9 > 3  saves -0.10 ms
+189  54 Group                                                        draws 3 tris 19k  3 > 3.1  saves -0.10 ms
+193   5 Group/Group/car-far                                          draws 2 tris 27k  2.7 > 2.4  saves 0.30 ms
+197  67 Group/Group/car-far                                          draws 2 tris 26k  2.7 > 3.1  saves -0.40 ms
+201 144 hub-garden/hub-green-edge-5                                  draws 1 tris 34k  3 > 2.5  saves 0.50 ms
+205  77 Group/Group/car-far                                          draws 2 tris 25k  2.9 > 2.6  saves 0.30 ms
+209 143 hub-garden/hub-green-edge-4                                  draws 1 tris 32k  3 > 2.9  saves 0.10 ms
+213  24 Group/Group                                                  draws 2 tris 22k  2.7 > 2.9  saves -0.20 ms
+217  34 Group/Group                                                  draws 2 tris 21k  3 > 3  saves 0.00 ms
+221  29 Group/Group                                                  draws 2 tris 21k  3 > 3  saves 0.00 ms
+225  49 Group                                                        draws 3 tris 10k  2.7 > 2.7  saves 0.00 ms
+229  69 Group                                                        draws 3 tris 8k  3 > 3  saves 0.00 ms
+233  26 Group/Group/car-far                                          draws 1 tris 21k  2.9 > 2.8  saves 0.10 ms
+237  36 Group/Group/car-far                                          draws 1 tris 21k  3 > 3.2  saves -0.20 ms

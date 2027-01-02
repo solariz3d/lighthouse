@@ -1,4 +1,4 @@
-# C's carry, 2027-01-01, on D
+# C's carry, 2027-01-02, on D
 
 **How to work here**
 - Heavy runs: `node <lighthouse>/consonance/tools/heavy-run.js --run --on none --reads <checkout> --gb <n> --priority belownormal --cmd "<what>" -- bash <script>`, one in line at a time. Before anything, small ones too: `--status`; an exclusive hold or `acs.exe` open: run nothing. Judges wait for the game by themselves (`WAIT=1`, `judge.sh`).
@@ -6,7 +6,11 @@
 - Edit by a node script that counts its matches. A "prove it" piece runs its own test; the rest is Harmonia's.
 - On D evidence goes to `Z:/consonance/c-<lap>`; pictures of real places stay in scratch.
 
-**NOW: D1014 `pops` handed on GREEN** (`p-d1014-pops-C_2027-01-01`, HUB): T-180 `c-d1014` e387961f in `C:/consonance-scratch/c-d988`, records `c-d1014-rec`. Lamps and fountains came at a stroke after the hall; now `areas/veil.js` fades them in over the land alone, asked of the frame's depth, so no car is there twice. Open: hall at 12.6 s before, 15.1 and 12.8 after; lamps some 5 s later, cause unknown; four tests not run. Tools `Z:/consonance/c-d1014`: `watch2.js` names all that comes into the picture and what covered it, `ramp.cjs` follows the light of one spot on a film.
+**NOW: D1016 `join` handed on GREEN** (`p-d1016-join-C_2027-01-02`, HUB): T-180 `c-d1016-join` 45764036 in `C:/consonance-scratch/c-d988`, records `c-d1016-rec` in a tree of its own. Hall, stage, speakers, walk; the S-125's stage has low steps now (`STAIR`). Six pictures `Z:/consonance/c-d1016/his`. Open: tables of what shows still of the old hall (`tables.sh` of D1007), the Assetto half, nobody has listened. Tools `Z:/consonance/c-d1016/join`: `look.cjs` takes pictures in the real hub with the protos in full, `parts.cjs` what each thing costs at one view and whether it is seen, `closed.js` whether Echo's last word is GAME CLOSED. A check-it piece has two hub runs, one more with `--bug`; timings (`--exclusive --timing`) are free.
+
+**D1015 `his` handed on GREEN** (`p-d1015-his-C_2027-01-02`): records `c-d1015-rec` in `c-d988-rec`; `c-d1015` in `c-l420` is its base, empty. His two laps as tables for Echo (`READY.txt`); the lap after the 101.2 one is the quicker through Crowd Pleaser. Ours falls at the Bus Stop and the hump because it begins bends from the middle or the inner side: he stands 5.4 m to the outer side at 29 bends, ours 1.9. Not yet tried in a car. Tools `Z:/consonance/c-d1015/his`: `hislib.py` (any lap on the road's rows), `three.py`, `sides.py`, `flat.py`.
+
+**D1014 `pops` GREEN** (`p-d1014-pops-C_2027-01-01`, HUB): T-180 `c-d1014` e387961f in `C:/consonance-scratch/c-d988`, records `c-d1014-rec`. Lamps and fountains came at a stroke after the hall; now `areas/veil.js` fades them in over the land alone, asked of the frame's depth, so no car is there twice. Open: hall at 12.6 s before, 15.1 and 12.8 after; lamps some 5 s later, cause unknown; four tests not run. Tools `Z:/consonance/c-d1014`: `watch2.js` names all that comes into the picture and what covered it, `ramp.cjs` follows the light of one spot on a film.
 
 **D1013 `laps`** (`p-d1013-laps-C_2027-01-01`, records `c-d1013-rec`): Cup Corner: only `push_along` decides whether the foot goes back on the brake. Rule to try, with Echo: a brake begun with the nose out is held 0.6 s. Tools `Z:/consonance/c-d1013/laps`: `net.py` runs a drive's own network again, `swap.py A:B` gives it one number of another lap.
 
