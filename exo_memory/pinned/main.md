@@ -31,9 +31,9 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## State, 2027-01-01 21:3x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
 - Driver on Thunderhead: `C312-end`, best 111.43 (he 101.22), home 8 laps of 9. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2` (the brake kept after the jump). Newly practised drivers: home 0 of 6, five lost at the Cup Corner, which practice calls safe. Practise in `k_1y`.
-- **OPEN, ASSETTO: graph_D1013** (orders say `LAP: D1002`): `cup` E (the Cup Corner on the bench, kept brake or not), `brake` A (why practice brakes longer there), `laps` C (the lost laps, his line), then `drive` E. Landing: `packet_d1013_landing_2027-01-01.md`. After it, on the list: no change up with the nose out, the Switchback, his sideways last bend at the Bridge Turns (1.2 s); then two drivers that see each other (Bravo is free).
+- **OPEN, ASSETTO: graph_D1013** (orders say `LAP: D1002`): `cup` E (the Cup Corner on the bench, kept brake or not), `brake` A (why practice brakes longer there), `laps` C (the lost laps, his line), then `drive` E. Landing: `packet_d1013_landing_2027-01-01.md`. Then: no change up with the nose out, the Switchback, his sideways Bridge Turns (1.2 s), two drivers that see each other (Bravo is free).
 - **WAITS FOR HIS LOOK, HUB: D1007, the canyon walls** (`Z:/consonance/c-d1007/page/1_better.jpg`, `2_still_wrong.jpg`; branch c-d1007-ribs f843cf18, not pushed). Better in every group; the librarian would land it. No third round, no landing before his word.
-- D1010 landed: hub 071a49bc installed 14:50 (cards, Night Tape); T-180 main 257f670a. Leftovers, the hold hook, the faster map: the list in the one-inquiry rule.
+- D1010 landed: hub 071a49bc installed 14:50; T-180 main 257f670a. Leftovers: the list in the one-inquiry rule.
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
 - Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
@@ -60,7 +60,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).
 - worktrees_dirs; raw pane log trim; programs left running when a seat closes; Q1 publish at close, Q2 git state set, Q3 staged-exe deletes (map_d758:46-48).
-- backup/pre-redact-73e1429: never push; keep or delete is his. The exe backup of L402 and 60 older ones, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
+- backup/pre-redact-73e1429: never push; keep or delete is his. The exe backups, 1,083 MB; C:\consonance-scratch\.build\R, 7.7 GB.
 - D's state push is blocked by size: board.jsonl was 226 MB on 12-22, GitHub refuses over 100; board-compact.js needs the app closed.
 - The librarian's E §3(a), §3(b); D's 53 JS reds of 12-14.
 - Slider, launcher six, R3 STOP, fused-sense, design/films, harmonia/ ship-or-private, P's 122 evidence files, all deletes and worktree cleanup.
