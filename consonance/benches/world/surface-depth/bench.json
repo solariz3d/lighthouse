@@ -1,0 +1,69 @@
+{
+  "use_when": "You want to know which of the kit's surfaces gain from real depth in the cracks (parallax occlusion mapping), and what it costs the card.",
+  "words": [
+    "parallax occlusion mapping on or off for each texture",
+    "how deep are the cracks a slope picture shows, in millimetres",
+    "which textures would gain most from relief",
+    "compare a shader on and off for each surface and time it"
+  ],
+  "inputs": {
+    "checkout": {
+      "what": "the T-180 checkout whose kit pictures are used; it is only read",
+      "required": true
+    },
+    "surfaces": {
+      "what": "names out of the kit's surfaces.json, with commas; nothing: all of them",
+      "default": ""
+    },
+    "eyes": {
+      "what": "foot (standing, looking a little down), driver (low, looking ahead), close (crouched over it), with commas",
+      "default": "foot,driver,close"
+    },
+    "sun": {
+      "what": "how high the sun stands, in degrees",
+      "default": "24"
+    },
+    "steps": {
+      "what": "the most steps a look takes into the depth, 4 to 128; fewer when looked at straight",
+      "default": "32"
+    },
+    "near": {
+      "what": "metres at which the depth has faded out",
+      "default": "20"
+    },
+    "scale": {
+      "what": "times the true depth",
+      "default": "1"
+    },
+    "size": {
+      "what": "width x height of a picture, and of what is timed",
+      "default": "1280x720"
+    }
+  },
+  "out": "<surface>_<eye>_flat.jpg and _deep.jpg for each, and depth.json: each surface's true depth in mm, the share of its slopes the height does not explain, how much of the picture changes, and the card's time for a whole screen of it flat and deep.",
+  "reset": "The hidden browser and its small server are ended; the checkout is only read.",
+  "variations": [
+    {
+      "id": "every-surface",
+      "what": "all of the kit's surfaces at their true depth",
+      "set": {
+        "eyes": "foot,driver,close"
+      },
+      "job": "the keeper's question of 2027-01-02: which textures would most benefit"
+    },
+    {
+      "id": "one-deeper",
+      "what": "one surface with its depth made more of",
+      "set": {
+        "surfaces": "sandstone",
+        "scale": "2"
+      },
+      "job": "the keeper's question of 2027-01-02: how much is enough"
+    }
+  ],
+  "notes": [
+    "The time is one pass over a whole screen of that surface alone: the worst case, not what the hub's frame gains. Something else on the card spoils it: read flat and deep only beside each other.",
+    "It is a plain floor: a wall in the hub is looked at straighter, and the kit's second layer of the same scan is left out, which would double the depth's cost where two layers mix.",
+    "An edge against the sky stays flat with this way of drawing; no picture here shows it."
+  ]
+}
