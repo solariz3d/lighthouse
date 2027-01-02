@@ -1,0 +1,3 @@
+# warm.sh <out dir> <folder> <warm|own> <rows>..: 48 cars a pass, LEAD 100 (1.2 s by the recorded hands)
+cd /z/consonance/a-d1012/b/fast; O=$1 D=$2 W=$3; shift 3; mkdir -p $O; export CARS=48 LEAD=${LEAD:-100} EACH=1 MASS=872 LOOKS="5460 5540 5620"; [ $W = warm ] && export WARM=1; V=Z:/consonance/e-d1011/drive/versions
+for c in ${CARN:-Y B135}; do for f in $D/*.tsv; do d=$(basename $f .tsv); case $d in dr_p*) v=$V/P301-2;; *) v=$V/C312-end;; esac; echo "./wall_z10w.exe many ../real/roads_${c}_g35.txt C:/consonance-scratch/a-l420/driver/brain/page/page.txt $v $f 6 99999 $* > $O/${c}_$d.txt 2>&1"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'

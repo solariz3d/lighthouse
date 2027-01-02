@@ -1,0 +1,35 @@
+# under.py <from row> <to row> [drives..]: the road as the wheels felt it. The ground under each wheel, out of the body's place, its slopes, each spring and each tyre's press,
+# less the road file's surface; laid by row, one line a pass, so that what comes back at the same row in every pass is the road's and what does not is the car's.
+import sys, numpy as np
+from rec import *
+A,B=int(sys.argv[1]),int(sys.argv[2]); D=sys.argv[3:] or DR; R=Road(); base,side=3.43/2,.9; G=np.arange(A,B,1.0)
+def hp(x,w):  # less its own running mean over w samples
+    k=np.ones(w)/w; return x-np.convolve(np.pad(x,(w//2,w-1-w//2),'edge'),k,'valid')
+out=[]; names=[]; V=[]; W=[]
+for n in D:
+    for li,l in enumerate(laps(drive(n))):
+        q=(l['row']>A-60)&(l['row']<B+60)
+        if q.sum()<50 or l['row'][q].max()<B-5 or l['row'][q].min()>A+5: continue
+        o={k:v[q] for k,v in l.items()}
+        if np.any(np.diff(o['row'])<-1): continue
+        p,f,u,le=R.frame(o['row']); pos=np.stack([o['x'],o['y'],o['z']],1); c,s=np.cos(o['way']+o['nose']),np.sin(o['way']+o['nose'])
+        rel=((pos-p)*u).sum(1)   # m the body's middle is over the line's plane there
+        high=R.at('high',o['row'],o['d'])
+        # slopes of the body against the road's frame: nose_y and left_y are the world heights of its directions; the road's own beside them
+        fw=f*c[:,None]+le*s[:,None]; lw=le*c[:,None]-f*s[:,None]; sp=o['nose_y']-fw[:,1]; sr=o['left_y']-lw[:,1]
+        uy=u[:,1]
+        g=[]
+        for i in range(4):
+            a=base if i<2 else -base; b=side if i%2==0 else -side; dr=a*c-b*s; dd=a*s+b*c
+            g.append(rel+sp/np.maximum(uy,.3)*a+sr/np.maximum(uy,.3)*b+o['spring%d'%i]+o['load%d'%i]/270000-R.at('high',o['row']+dr,o['d']+dd)-0)
+        mid=sum(g)/4; w=sum(o['load%d'%i] for i in range(4))/850/9.81
+        out.append(np.interp(G,o['row'],mid)); W.append(np.interp(G,o['row'],w)); V.append(np.interp((A+B)/2,o['row'],o['v'])*3.6); names.append(n+'.%d'%li)
+out=np.array(out); W=np.array(W)
+H=np.array([hp(x,25) for x in out]); HW=np.array([hp(x,25) for x in W])
+ok=np.abs(H).max(1)<1.0; print('passes',len(names),'kept',ok.sum()); H,HW,W=H[ok],HW[ok],W[ok]; names=[n for n,k in zip(names,ok) if k]; V=[v for v,k in zip(V,ok) if k]
+m=H.mean(0); mw=HW.mean(0)
+print('ground over a 25 m mean: size of the shared part %.4f m, of what is left a pass %.4f m'%(m.std(),(H-m).std())); print('weight over its 25 m mean: shared %.2f g, left %.2f g'%(mw.std(),(HW-mw).std()))
+print('mean correlation of a pass with the mean of the others: ground %.2f, weight %.2f'%tuple(np.mean([np.corrcoef(X[i],np.delete(X,i,0).mean(0))[0,1] for i in range(len(X))]) for X in(H,HW)))
+for n,v in zip(names,V): print(n,round(v),end='; ')
+print('\nrow | ground cm shared, spread | weight g mean, spread')
+for i in range(0,len(G),int(max(1,(B-A)//60))): print('%5d %6.1f %5.1f | %5.1f %5.1f'%(G[i],m[i]*100,(H-m)[:,i].std()*100,W[:,i].mean(),W[:,i].std()))

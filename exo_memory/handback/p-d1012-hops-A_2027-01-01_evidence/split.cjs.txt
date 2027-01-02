@@ -1,0 +1,9 @@
+// split.cjs: Echo's seat logs pass by pass; each run of rising rows is matched to a pass of forces.tsv by the place in the world
+const fs=require('fs');const out='Z:/consonance/a-d1012/b/land/';const ref=fs.readFileSync(out+'../ten/dr_cd2.tsv','utf8').split('\n')[0].split('\t');
+for(const s of['long','long_flights']){const B=`Z:/consonance/e-d1012/land/${s}/`;const L=fs.readFileSync(B+'seat.tsv','utf8').trim().split('\n'),h=L[0].split('\t'),ir=h.indexOf('row'),it=h.indexOf('t');console.log(s,'columns missing beside the whole laps:',ref.filter(x=>!h.includes(x)).join(',')||'none','| order same',ref.every((x,i)=>h[i]===x));
+const R=[];let c=null,pr=1e9,pt=0;for(const l of L.slice(1)){const w=l.split('\t'),r=+w[ir],t=+w[it];if(r<pr-60||t<pt||t-pt>1||r>pr+60){c=[];R.push(c)}c.push(l);pr=r;pt=t}
+const long=R.filter(c=>c.length>60);console.log('runs',R.length,'long',long.length,long.slice(0,6).map(c=>c[0].split('\t')[ir]+'-'+c[c.length-1].split('\t')[ir]+' '+c.length).join(' | '));
+const F=fs.readFileSync(B+'forces.tsv','utf8').split('\n'),fh=F[0].split('\t'),P={};const order=[];for(const l of F.slice(1)){if(!l)continue;const w=l.split('\t');if(!P[w[0]]){P[w[0]]={lost:w[1],at:{}};order.push(w[0])}P[w[0]].at[w[2]]=+w[7]}
+fs.writeFileSync(out+s+'.json',JSON.stringify({order,lost:Object.fromEntries(order.map(o=>[o,P[o].lost]))}));
+const iv=h.indexOf('v'),used={};for(const c of long){const q={};for(const l of c){const w=l.split('\t');q[Math.round(+w[ir])]=+w[iv]*3.6}let best=null;for(const o of order){if(used[o])continue;let e=0,n=0;for(const r of Object.keys(q))if(r>4100&&r<5380&&P[o].at[r]){e+=Math.abs(q[r]-P[o].at[r]);n++}if(n>40){e/=n;if(!best||e<best[0])best=[e,o,n]}}if(best&&best[0]<3){used[best[1]]=1;if(best[1].startsWith('asis'))fs.writeFileSync(`${out}${s}_${best[1]}${P[best[1]].lost==='1'?'_L':''}.tsv`,[L[0],...c].join('\n')+'\n')}}
+console.log('matched',Object.keys(used).length,'of',order.length)}

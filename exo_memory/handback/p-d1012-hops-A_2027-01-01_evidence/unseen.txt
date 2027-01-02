@@ -1,0 +1,4 @@
+Y long_asis from 5160 | clean 11 0.11 | lost 0 -  | 5 0.06 6 0.10 7 0.15 9 0.06 10 0.13 11 0.13 13 0.04 14 0.23 15 0.04 16 0.15 19 0.15
+Y long_flights_asis from 5160 | clean 7 0.27 | lost 7 0.30 | a lost one ranks above a clean one in 0.67 | 1 0.31 4 0.17 5 0.21 6 0.29 7 0.29 11 0.31 14 0.33 10_L 0.33 12_L 0.33 13_L 0.40 2_L 0.35 3_L 0.23 8_L 0.23 9_L 0.23
+B135 long_asis from 5160 | clean 11 0.82 | lost 0 -  | 5 0.73 6 0.77 7 0.83 9 0.81 10 0.79 11 0.85 13 0.73 14 0.98 15 0.77 16 0.88 19 0.90
+B135 long_flights_asis from 5160 | clean 7 0.85 | lost 7 0.88 | a lost one ranks above a clean one in 0.72 | 1 0.88 4 0.75 5 0.81 6 0.88 7 0.88 11 0.90 14 0.88 10_L 0.90 12_L 0.88 13_L 0.88 2_L 0.90 3_L 0.96 8_L 0.79 9_L 0.90
