@@ -1,0 +1,29 @@
+diff --git a/app/home/world/held.js b/app/home/world/held.js
+index c8d1bee9..8100f895 100644
+--- a/app/home/world/held.js
++++ b/app/home/world/held.js
+@@ -109,9 +109,10 @@ export function createHeld({ renderer, scene, camera, pass, lives, time, say = (
+   // the whole scene in a list, taken before the drawings are looked at, or what came in between the two would be in neither; and what is held and what is live, once every drawing is known
+   // What stands under a hidden thing is left out: nobody sees it, and the frame that shows it has the hidden thing itself looked at (came), and all of this made anew. The near version of every place
+   // he has been to stands so in the scene, some 15,000 things in all by the end of a round of the map
+-  const list = () => { const own = new Set(lives()); all = []; at = 0; lamps = []; const down = (o) => { if (own.has(o)) return; if (o.isLight) lamps.push(o); all.push([o, o.visible, o.children.length, drawable(o) ? placeOf(o) : 0]); if (o.visible) for (const c of o.children) down(c); }; down(scene);
++  const lastOf = (o) => o.children[o.children.length - 1];
++  const list = () => { const own = new Set(lives()); all = []; at = 0; lamps = []; const down = (o) => { if (own.has(o)) return; if (o.isLight) lamps.push(o); all.push([o, o.visible, o.children.length, drawable(o) ? placeOf(o) : 0, lastOf(o)]); if (o.visible) for (const c of o.children) down(c); }; down(scene);
+     for (const g of own) g.traverse((o) => { if (o.isLight) lamps.push(o); }); };
+-  const came = () => { for (const a of all) if (a[0].visible !== a[1] || a[0].children.length !== a[2]) return true; return false; };   // something shows, comes in or goes
++  const came = () => { for (const a of all) if (a[0].visible !== a[1] || a[0].children.length !== a[2] || lastOf(a[0]) !== a[4]) return true; return false; };   // something shows, comes in or goes; or one goes as another comes, and there are as many as before: what comes stands last
+   // in steps, SORT ms of them a frame: thousands of things and the numbers they read, all in one frame, was a stop of its own once everything stood
+   let sorting = null; const sortSome = () => { const t0 = performance.now(); sorting = sorting || sort(); for (;;) { if (sorting.next().done) { sorting = null; return; } if (performance.now() - t0 >= SORT) return; } };
+   function* sort() {
+diff --git a/app/test/world-held.test.js b/app/test/world-held.test.js
+index bdc68c3a..b77ec745 100644
+--- a/app/test/world-held.test.js
++++ b/app/test/world-held.test.js
+@@ -29,6 +29,7 @@ test('a held thing that begins to move is painted at once, told of once, and liv
+ test('a thing that is hidden, worn anew or written to is painted anew at once', async () => { for (const change of [(w) => { w.visible = false; }, (w) => { w.material = w.material.clone(); }, (w) => { w.geometry.setIndex([0, 0, 0]); w.geometry.index.needsUpdate = true; }]) { const h = await settled(); change(h.by('wall')); assert.ok(h.step().screen.includes('desert-land-1')); } });
+ test('a place that comes in, or shows again, is on the screen in that same frame', async () => { const h = await settled(); const t = h.thing('tower'); assert.ok(h.step().screen.includes('tower')); t.visible = false; h.step(80); t.visible = true; assert.ok(h.step().screen.includes('tower')); });
+ // the near version of every place he has been to stands in the scene, hidden, thousands of things in all: looking at each in every frame made the hub slower the more of the map he had seen
++test('a place that goes in for another in one and the same frame is on the screen in that frame, and the other is not', async () => { const h = await settled(); h.thing('tower'); h.scene.remove(h.by('wall')); const { screen } = h.step(); assert.ok(screen.includes('tower'), screen.join()); assert.ok(!screen.includes('wall'), screen.join()); });
+ test('what stands under a hidden group is not looked at while it is hidden, and is on the screen in the frame that shows it', async () => {
+   const h = await hub(), near = new h.THREE.Group(); near.visible = false; h.scene.add(near); let looks = 0;
+   for (let i = 0; i < 20; i++) { const m = h.thing('part' + i, { parent: near }); let seen = true; Object.defineProperty(m, 'visible', { get: () => { looks++; return seen; }, set: (v) => { seen = v; } }); }
