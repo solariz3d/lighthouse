@@ -7,8 +7,8 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - Tier check before every dispatch, mine and not only the librarian's: visible work is "just do it"; raise the tier only after a miss. Prove it stays for export, core geometry, saved formats, installs, pushes, releases, credentials, hooks/gates.
 - **Less proving (his 04:14 on 12-23).** One check that can fail, once. No run without its own end at 6 minutes. Nobody holds the machine alone while others wait on something he can see.
 - While his game runs: the light-work rule below, no frame-time figure, and never close it. G: is read-only. Worktrees under C:\consonance-scratch; on D all else to Z:/consonance/<letter>-<lap>.
-- Pane screens can be stale: check transcript mtime and heavy-run --status. A board post wakes nobody.
-- This carry: under 9,500 B.
+- A board post wakes nobody.
+- This carry: under 9,500 B, or its end is cut.
 
 ## Graph and dispatch lessons (each one cost a replan)
 - **Allow lists: `dir/**/*.js`, never `dir/**`, on any node the map gate can reach** (two reds on L403). `dir/` matches nothing.
@@ -30,18 +30,15 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 ## State, 2027-01-02 01:2x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
 - Driver on Thunderhead: best 111.43 (he 101.22), and no driver is safe over a whole lap: lost at the Switchback hump and the Bus Stop. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2`, `KEEP_BRAKE=0.35`; practise in `k_1y` with `keep_brake=0.35`. one-brain 2bdc9928.
-- **OPEN, ASSETTO: graph_D1015** (orders say `LAP: D1002`): `way` E (his way from the jump through Crowd Pleaser; he 15.5 s, ours 18.4; 28.0/32.6 is to past the Cup), `his` C (his laps as a table), `slide` A (the practice car in big slides), then `drive` E. Landing: `packet_d1015_landing_2027-01-02.md`, with T-180 `lib-rev-all` 8644e941. Then: the hump, the Bus Stop, the turbine, two drivers that see each other.
-- D1015: `slide` and `his` are green, `way` runs with Echo; `drive` mends the real car first (wheels' end 40 to 55, stabiliser -4).
-- **OPEN, HUB: graph_D1016** (his go 01:07): `hall` A then `shade` A, `stage` C, `foot` B, `join` C; landing `packet_d1016_landing_2027-01-02.md`, base 8644e941, his hub d5dd323f. OWED after his look: its Assetto half.
-- D1007, D1013, D1014 are landed and closed.
-- **A graph lists every base its packets order a branch from** (D1014: a private one was missing, good work went red; cure: name it in the landing packet).
-- T-180 main 696d49c3.
+- **OPEN, ASSETTO: graph_D1015** (orders say `LAP: D1002`): `way` E (his way from the jump through Crowd Pleaser; he 15.5 s, ours 18.4; 28.0/32.6 is to past the Cup), `his` C and `slide` A green, then `drive` E: mends the real car first (wheels' end 40 to 55, stabiliser -4). Landing: `packet_d1015_landing_2027-01-02.md`, with T-180 `lib-rev-all` 8644e941. Then: the hump, the Bus Stop, the turbine, two drivers that see each other.
+- **OPEN, HUB: graph_D1016** (his go 01:07): `hall` A then `shade` A, `stage` C, `foot` B, `join` C; landing `packet_d1016_landing_2027-01-02.md`, base 8644e941, T-180 main 696d49c3, his hub d5dd323f. OWED after his look: its Assetto half.
+- **A graph lists every base its packets order a branch from** (D1014; cure: name it in the landing packet).
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
 - A count from one practice car is never set beside another's.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - Never pushed: L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 records. Never merged: a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
-- LAP.md first: old row closed, new one open, before the packets (skipped again on D1016: six packets written twice); orders only through the Write tool. Harmonia is pane R on D, Q on L.
+- LAP.md first: old row closed, new one open, before the packets (skipped on D1016); orders only through the Write tool. Harmonia is pane R on D, Q on L.
 - T-180: bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The map goes public at his word.
 - **A hub build's packet names his own use first:** open it cold with his cars, fly, build.
@@ -50,14 +47,13 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - **A red on form twice rings nobody**, and a pane waiting for his go stops whole: look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on** (loop/change_light_work_while_he_drives_2026-12-26.md).
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. On it, private page only: 5c7e0c68, d306fc84, bd640809, c7be659a, 34f0a745, de99335e, a2d03750 (his hub now).
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. On it, private page only: 5c7e0c68, d306fc84, bd640809, c7be659a, 34f0a745, de99335e, a2d03750, d5dd323f (his hub now).
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`.
 - HOLD for his yes: O D939, A D940, C D942.
 - HELD until D940's world is written: Assetto's general light, `loop/map_assetto_general_light_2026-12-26.md`.
 - **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Research goes in READ FIRST. A registration can say registered and deliver nothing: look for "root delivery … delivered".
-- **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
-- Assetto as good-looking as the hub (his).
+- **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, Assetto as good-looking as the hub, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).
