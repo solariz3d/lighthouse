@@ -26,14 +26,14 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - **Orders make the test creep (his 03:30):** no test named, one look, split. Pictures name the bench `world/map-stills`. Swarm OFF since 12-25 (usage). His builder or hub open: only a timing and an install over it wait, and on L what its memory leaves no room for.
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
-- His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
 ## State, 2027-01-01 21:3x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
 - Driver on Thunderhead: `C312-end`, best 111.43 (he 101.22), home 8 laps of 9. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2` (the brake kept after the jump). Newly practised ones: home 0 of 6, five lost at the Cup Corner. Practise in `k_1y`.
 - **OPEN, ASSETTO: graph_D1013** (orders say `LAP: D1002`): `cup` E (the Cup Corner on the bench, kept brake or not), `brake` A (why practice brakes longer there), `laps` C (the lost laps, his line), then `drive` E. Landing: `packet_d1013_landing_2027-01-01.md`. Then: no change up with the nose out, the Switchback, his sideways Bridge Turns (1.2 s), two drivers that see each other.
-- **D1007, HIS YES 21:19 (canyon walls), out 21:2x:** Harmonia lands c-d1007-ribs and installs his hub (`packet_d1007_landing_walls`); Bravo writes the Assetto map from T-180 MAIN + walls (his private branch lacks `worldcarry.js`); LIB lays it in. He wants one word when both are in.
-- D1010 landed: hub 071a49bc installed 14:50; T-180 main 257f670a. Leftovers: the list in the one-inquiry rule.
+- **D1007 (canyon walls):** his hub has them since 22:01 (da09c158, branch a2d03750). Map written 22:43 by Bravo from T-180 MAIN (his private branch lacks `worldcarry.js`); LIB lays it in.
+- **OPEN, HUB: graph_D1014** (his 22:37): A the white (smoke film ends white and stands till the load is done), C the pops, then Harmonia with `lib-car-shots`. Echo's game waits for the map and "FILMED D1014", or asks at 23:13.
+- T-180 main 1bb33ab6.
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
 - A count from one practice car is never set beside another's.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
@@ -48,7 +48,7 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - **A red on form twice rings nobody**, and a pane waiting for his go stops whole: look at each owing pane's last row at every wake.
 - **Every drive of his, from now on: while acs.exe runs, no hidden hub, browser or Blender, nothing over 3 GB; code and small runs go on** (loop/change_light_work_while_he_drives_2026-12-26.md).
 - **HUB and ASSETTO are never confused (his 23:06):** every order, hand-back and report says which.
-- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. On it, private page only: 5c7e0c68, d306fc84, bd640809, c7be659a, 34f0a745, de99335e (his hub now, `his-d1010-NEVER-PUSH`).
+- **No push of fb68932f or 028f7e0a (his songs) or anything on them, 121104df included,** until he says the songs may be public. On it, private page only: 5c7e0c68, d306fc84, bd640809, c7be659a, 34f0a745, de99335e, a2d03750 (his hub now).
 - **From now on** a hub piece that draws something new asks for its Assetto half or a named OWED row, and every hub build order also writes a world, or says why none.
 - **ONE hidden hub of ours at a time while his hub or game is open**: every run that opens one says `--on C:/consonance-scratch/one-hidden-hub`.
 - HOLD for his yes: O D939, A D940, C D942.
