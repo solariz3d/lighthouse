@@ -1,0 +1,67 @@
+picked ma_t180_grx whole 15.07 intro gone 15.41 [-28.5,1.7,-31.7] [0.67,-0.09,0.74]
+15.07 INTRO, 15.24 BARE, 31.54 SOFT, 33.38 BARE, 34.89 SOFT, 36.72 BARE, 38.70 SOFT, 40.54 BARE, 49.26 SOFT, 51.10 BARE, 58.89 SOFT, 60.73 BARE, 62.70 SOFT, 64.55 BARE, 70.35 SOFT, 72.18 BARE, 72.79 SOFT, 74.61 BARE, 74.92 SOFT, 76.92 BARE
+the street lamps ready 29.55 shown 31.42 soft
+the Ring ready 34.76 shown 34.79 soft
+a car in the Ring ready 35.61 shown 35.62 unseen
+a car in the Ring ready 36.6 shown 36.6 unseen
+a car in the Ring ready 38.55 shown 38.56 unseen
+the green along the drive ready 38.57 shown 38.59 soft
+dam ready 49.21 shown 49.22 soft
+farms ready 58.85 shown 58.86 soft
+lines ready 62.58 shown 62.59 soft
+nuclear ready 70.25 shown 70.26 soft
+town_streets ready 72.72 shown 72.73 soft
+gaswest ready 74.9 shown 74.91 soft
+-0.17 | BARE | goes | 1 | desert / wild-grass#-inner | 540 | 0
+1.06 | BARE | comes | 1 | car-far | 44 | 63
+1.06 | BARE | goes | 16 | Mesh | 44 | 63
+3.05 | BARE | comes | 2 | car-far | 45 | 60
+3.05 | BARE | goes | 10 | Mesh | 42 | 68
+3.20 | BARE | comes | 1 | car-far | 41 | 71
+3.51 | BARE | comes | 1 | car-far | 38 | 72
+3.51 | BARE | goes | 14 | Mesh | 39 | 72
+3.97 | BARE | comes | 1 | car-far | 38 | 70
+21.31 | BARE | shape | 1 | ring-near / ring-near-hub / ring-stone | 540 | 0
+{"BARE":10,"SOFT":171}
+
+picked ma_t180_typee whole 12.83 intro gone 13.16 [24,1.7,35.3] [-0.56,-0.09,-0.82]
+12.83 INTRO, 13.00 BARE, 21.19 SOFT, 23.04 BARE, 29.73 SOFT, 31.87 BARE, 32.17 SOFT, 34.00 BARE, 34.61 SOFT, 38.27 BARE, 38.59 SOFT, 42.38 BARE, 42.72 SOFT, 46.54 BARE, 56.89 SOFT, 58.86 BARE
+the Ring ready 21.13 shown 21.14 soft
+a car in the Ring ready 21.82 shown 21.82 unseen
+a car in the Ring ready 22.65 shown 22.65 unseen
+a car in the Ring ready 24.34 shown 24.35 unseen
+the street lamps ready 28.13 shown 29.77 soft
+solartower ready 29.33 shown 29.78 soft
+the green along the drive ready 32.07 shown 32.08 soft
+lines ready 34.54 shown 34.55 soft
+loop_bridge ready 35.63 shown 36.41 soft
+cinema ready 38.54 shown 38.55 soft
+rim_gap ready 39.52 shown 40.41 soft
+protos ready 42.65 shown 42.66 soft
+lookout ready 43.51 shown 44.55 soft
+round_terraces ready 45.69 shown 45.7 unseen
+solarfarm ready 51.52 shown 51.52 unseen
+garden ready 52.36 shown 52.36 unseen
+gaseast ready 53.79 shown 53.79 unseen
+grandstand ready 56.86 shown 56.88 soft
+town_streets ready 58.19 shown 58.19 unseen
+motel ready 59.62 shown 59.62 unseen
+nuclear ready 65.72 shown 65.72 unseen
+mine ready 66.51 shown 66.51 unseen
+store_north ready 67.91 shown 67.91 unseen
+-0.16 | BARE | comes | 1 | desert / wild-joshua#-outer | 540 | 0
+-0.16 | BARE | goes | 1 | desert / wild-grass#-inner | 540 | 0
+-0.00 | BARE | goes | 1 | desert / wild-joshua#-outer | 540 | 0
+2.21 | BARE | comes | 1 | car-far | 46 | 63
+2.52 | BARE | comes | 1 | car-far | 40 | 69
+2.99 | BARE | comes | 1 | car-far | 38 | 72
+3.16 | BARE | comes | 2 | car-far | 46 | 63
+3.16 | BARE | goes | 41 | Mesh | 45 | 63
+11.25 | BARE | shape | 1 | ring-near / ring-near-hub / ring-stone | 540 | 0
+39.63 | BARE | shape | 1 | area-solartower / solartower-far / heliostats-far | 464 | 1636
+46.46 | BARE | shape | 1 | desert / wild-pebble## | 540 | 0
+49.66 | BARE | shape | 1 | area-solartower / solartower-far / heliostats-far | 464 | 1636
+53.45 | BARE | shape | 1 | desert / wild-stone## | 540 | 0
+53.45 | BARE | shape | 1 | desert / wild-pebble## | 540 | 0
+59.60 | BARE | shape | 1 | area-solartower / solartower-far / heliostats-far | 464 | 1636
+{"BARE":34,"SOFT":173}
