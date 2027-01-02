@@ -1,4 +1,4 @@
-# A's carry (written 2027-01-01 20:0x, D, D1012 hops handed on)
+# A's carry (written 2027-01-01 22:0x, D, D1013 brake handed on)
 
 Open the file before trusting a line here; main's copy may be older than my -rec folder's. Older threads: `git show a952cef1e:exo_memory/pinned/A.md`, and `git show 1d5af7c47:exo_memory/pinned/A.md` for D1006 to D1011. L408 (bfc91eaad): do not merge.
 
@@ -17,8 +17,12 @@ Open the file before trusting a line here; main's copy may be older than my -rec
 - Nothing waits for his game but a frame-time figure and an install. No AC by me unless the packet says so.
 - Verdict line bare. Copy figures from the output. No bare `cat >`.
 
+- **The number that decides may only carry the fault** (D1013): pin the state under it, part by part. Compare counts only at the same spread of cars (judging uses 0.35, practice 1).
+- **Look for `acs.exe` before every run, not once:** Echo opened the game under my 6 threads.
+
 ## Live threads (`…` is `exo_memory/handback`)
-- **D1012 hops, handed on:** `…/p-d1012-hops-A_2027-01-01.md`, its part 7 is the order to go on by; `a-d1012` a04b469. Practise in `k_1y` (`Z:/consonance/a-d1011/practise`); `k_1z` (`Z:/consonance/a-d1012/practise`, the body on four springs and flat road pieces) is right at the Bus Stop and the dip, far too hard after the jump. Tools in `Z:/consonance/a-d1012/b`: `real/build_w.sh` (build), `mkcar.cjs`, `fast/nine.sh` with `apart.cjs`, `fast/warm.sh` with `ten.cjs` and `landed_w.cjs` (landings, driver's memory filled by practice), `fast/guard.sh` (4 min, run it in the background), `laps/side.cjs` (whole laps), `fast/fo.sh` with `spl.cjs` (loads), `w/dyn.cjs` (a body carried on recorded laps).
+- **D1013 brake, handed on:** `…/p-d1013-brake-A_2027-01-01.md`, its part 7 is the order to go on by; no code. Tools in `Z:/consonance/a-d1013/b`: `cup/all.sh` with `tab.cjs` (laps laid down; `KINDS` feeds the game's words, `@nose,@load,@split,@speed` pin its state), `cup/rolls.sh` with `foot.py` and `side2.py`, `laps/whole.cjs`, `laps/spread.cjs`, `mkside.cjs`. OPEN: why today's cars hold 3 in 100 less to the side than last night's; the Bus Stop fitted again after that.
+- **D1012 hops:** `…/p-d1012-hops-A_2027-01-01.md`, its part 7 is the order to go on by; `a-d1012` a04b469. Practise in `k_1y` (`Z:/consonance/a-d1011/practise`); `k_1z` (`Z:/consonance/a-d1012/practise`, the body on four springs and flat road pieces) is right at the Bus Stop and the dip, far too hard after the jump. Tools in `Z:/consonance/a-d1012/b`: `real/build_w.sh` (build), `mkcar.cjs`, `fast/nine.sh` with `apart.cjs`, `fast/warm.sh` with `ten.cjs` and `landed_w.cjs` (landings, driver's memory filled by practice), `fast/guard.sh` (4 min, run it in the background), `laps/side.cjs` (whole laps), `fast/fo.sh` with `spl.cjs` (loads), `w/dyn.cjs` (a body carried on recorded laps).
 - **D1010 cards:** `…/p-d1010-cards-A_2027-01-01.md`; `a-d1010-cards` d93fb372; `a-d1010-pictures-NEVER-PUSH`. OPEN: the curve is stored, not read live.
 - **L406 the south's dig, desktop:** `…/p-l406-rimbuild-A_2026-12-25.md`. Waits for his yes; `a-l406-nextbake` 565c4911 not without a bake.
 - "Check it" runs no tests here; "prove it" may. One branch per node.

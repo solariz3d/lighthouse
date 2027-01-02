@@ -1,0 +1,3 @@
+// short.cjs: each lap's file cut to the drive's first row (the clock) and the rows from 40 s before row 7,200 on
+const fs=require('fs');for(const f of fs.readdirSync('cup/laps').filter(f=>!/dd_a|dr_cc/.test(f))){const L=fs.readFileSync('cup/laps/'+f,'utf8').trimEnd().split('\n');const h=L[0].split('\t'),R=h.indexOf('row'),T=h.indexOf('t');const q=L.map(l=>l.split('\t',4));let i=L.length-1;while(!(+q[i][R]>=7200&&+q[i-1][R]<7200))i--;const t=+q[i][T];let k=i;while(k>2&&+q[k][T]>t-40)k--;fs.writeFileSync('cup/short/'+f,[L[0],L[1],...L.slice(k)].join('\n')+'\n')}
+console.log(fs.readdirSync('cup/short').length,'laps');
