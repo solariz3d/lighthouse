@@ -1,0 +1,20 @@
+sb_a.2 C312 kept awake rows [(5389, 5579)] | pressed not wished 7000-7360: brake 0 gas 1 [7052] [7052] 7360-7450 0
+sb_a.3 C312 kept awake rows [(5390, 5539)] | pressed not wished 7000-7360: brake 0 gas 1 [7359] [7359] 7360-7450 6
+sb_b.2 C312 kept awake rows [(5388, 5539)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+sb_b.3 C312 kept awake rows [(5388, 5538)] | pressed not wished 7000-7360: brake 0 gas 2 [7047] [7355] 7360-7450 8
+de_a.2 C312 kept awake rows [(5386, 5460)] | pressed not wished 7000-7360: brake 0 gas 2 [7051] [7357] 7360-7450 6
+de_a.3 C312 kept awake rows [(5388, 5461)] | pressed not wished 7000-7360: brake 0 gas 2 [7052] [7357] 7360-7450 6
+de_c.2 C312 kept awake rows [(5389, 5540)] | pressed not wished 7000-7360: brake 0 gas 1 [7353] [7353] 7360-7450 5
+de_c.3 C312 kept awake rows [(5401, 5489)] | pressed not wished 7000-7360: brake 0 gas 2 [7051] [7358] 7360-7450 6
+dr_ca.2 C312 awake rows [(5388, 5558)] | pressed not wished 7000-7360: brake 0 gas 1 [7359] [7359] 7360-7450 6
+dr_ca.3 C312 awake rows [(5388, 5539)] | pressed not wished 7000-7360: brake 0 gas 1 [7358] [7358] 7360-7450 6
+dr_cd.2 C312 awake rows [(5388, 5540)] | pressed not wished 7000-7360: brake 0 gas 1 [7359] [7359] 7360-7450 6
+dr_cd.3 C312 awake rows [(5391, 5539)] | pressed not wished 7000-7360: brake 0 gas 2 [7052] [7359] 7360-7450 6
+dr_pc.2 P301 awake rows [(5398, 5486)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dr_pd.2 P301 awake rows [(5389, 5538)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dr_pd.3 P301 awake rows [(5393, 5518)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dd_b.2 C411 kept awake rows [(5384, 5555)] | pressed not wished 7000-7360: brake 0 gas 25 [7259] [7280] 7360-7450 0
+dd_c.2 C411 kept awake rows [(5385, 5537)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dg_a.2 P401 kept awake rows [(5390, 5556)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dg_b.2 P401 kept awake rows [(5388, 5557)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
+dg_c.2 P401 kept awake rows [(5388, 5539)] | pressed not wished 7000-7360: brake 0 gas 0 [] [] 7360-7450 0
