@@ -27,7 +27,7 @@
 - **Then the practice car's hops** (Alpha's question, and the dip at 4,145 with it), so that practice teaches the landing.
 - On the list, not now: `C312-end` taught the Switchback by its parent; the gas held in slow bends only.
 **Wrong if** the brake is held and the car still passes row 5,540 above 350 km/h.
-**Absent:** nobody has yet put his landing and ours side by side at the Bridge Turns in one table; I searched the hand-backs by name only.
+**There already, for an older driver:** his jump beside ours on this very lip (5,200 to 5,480), in `find_it_turns_in_the_air_2027-01-01.md`, with its correction at the foot: the wheels there are the old flight part's, not the net's. **Absent:** the same table for today's drivers, and from 5,480 to 5,600, where they are lost.
 
 Assetto is announced, not asked; never while he plays. Who does what is the chair's.
 TIER: check it — seen at once: yes; cheap to undo: yes
