@@ -1,0 +1,78 @@
+14 cars, 0 protos, stage 1: 87 ways
+   turn                 3.10 m  sand  plate 5
+   turn in the hall     3.10 m  sand  plate 5
+   out                  1.14 m  plinth  car 0 to 5
+   out in the hall      2.81 m  roof  car 6 to 5
+   home                 1.14 m  plinth  5 at 0.00 to car 0
+   home in the hall     2.81 m  roof  5 at 2.09 to car 0
+   least to each: stage 2.86, light ring 5.75, S-125 5.24, proto 3.26, pillar 4.98, name block 10.06, roof 2.81, parapet 2.35, hub car 1.33
+14 cars, 1 protos, stage 1: 492 ways
+   turn                 0.48 m  name block  plate 0
+   turn in the hall     0.48 m  name block  plate 0
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      2.36 m  sand  car 5 to 1
+   home                 0.45 m  name block  0 at 3.67 to car 0
+   home in the hall     0.45 m  name block  0 at 3.67 to car 0
+   across               0.41 m  name block  0 at 1.57 to 1
+   across in the hall   0.41 m  name block  0 at 1.57 to 1
+   least to each: stage 1.93, light ring 5.75, S-125 4.57, proto 1.67, pillar 1.73, name block 0.41, roof 2.81, parapet 2.34, hub car 1.33
+14 cars, 3 protos, stage 1: 492 ways
+   turn                 0.48 m  name block  plate 0
+   turn in the hall     0.48 m  name block  plate 0
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      2.36 m  sand  car 5 to 1
+   home                 0.45 m  name block  0 at 3.67 to car 0
+   home in the hall     0.45 m  name block  0 at 3.67 to car 0
+   across               0.41 m  name block  0 at 1.57 to 1
+   across in the hall   0.41 m  name block  0 at 1.57 to 1
+   least to each: stage 1.93, light ring 5.75, S-125 4.57, proto 1.67, pillar 1.73, name block 0.41, roof 2.81, parapet 2.34, hub car 1.33
+14 cars, 3 protos, stage 0: 333 ways
+   turn                 0.48 m  name block  plate 0
+   turn in the hall     0.48 m  name block  plate 0
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      2.36 m  sand  car 8 to 1
+   home                 0.45 m  name block  0 at 3.67 to car 0
+   home in the hall     0.45 m  name block  0 at 3.67 to car 0
+   across               0.41 m  name block  0 at 1.57 to 1
+   across in the hall   0.41 m  name block  0 at 1.57 to 1
+   least to each: stage -, light ring -, S-125 -, proto 1.67, pillar 1.73, name block 0.41, roof 3.42, parapet 2.34, hub car 1.33
+14 cars, 9 protos, stage 1: 1275 ways
+   turn                 1.93 m  proto  plate 7
+   turn in the hall     1.93 m  proto  plate 7
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      1.44 m  proto  car 8 to 3
+   home                 1.14 m  plinth  0 at -1.33 to car 0
+   home in the hall     1.44 m  proto  3 at -2.28 to car 0
+   across               1.64 m  stage  9 at 4.19 to 5
+   across in the hall   1.64 m  stage  9 at 4.19 to 5
+   least to each: stage 1.64, light ring 5.71, S-125 4.20, proto 1.54, pillar 4.98, name block 7.74, roof 2.81, parapet 2.52, hub car 1.33
+15 cars, 1 protos, stage 1: 496 ways
+   turn                 0.48 m  name block  plate 2
+   turn in the hall     0.48 m  name block  plate 2
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      2.36 m  sand  car 0 to 1
+   home                 0.45 m  name block  2 at 2.62 to car 14
+   home in the hall     0.45 m  name block  2 at 2.62 to car 14
+   across               0.41 m  name block  0 at 1.57 to 1
+   across in the hall   0.41 m  name block  0 at 1.57 to 1
+   least to each: stage 1.93, light ring 5.75, S-125 4.57, proto 1.67, pillar 1.73, name block 0.41, roof 2.81, parapet 2.31, hub car 1.34
+15 cars, 3 protos, stage 1: 496 ways
+   turn                 0.48 m  name block  plate 2
+   turn in the hall     0.48 m  name block  plate 2
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      2.36 m  sand  car 0 to 1
+   home                 0.45 m  name block  2 at 2.62 to car 14
+   home in the hall     0.45 m  name block  2 at 2.62 to car 14
+   across               0.41 m  name block  0 at 1.57 to 1
+   across in the hall   0.41 m  name block  0 at 1.57 to 1
+   least to each: stage 1.93, light ring 5.75, S-125 4.57, proto 1.67, pillar 1.73, name block 0.41, roof 2.81, parapet 2.31, hub car 1.34
+15 cars, 9 protos, stage 1: 1285 ways
+   turn                 1.93 m  proto  plate 7
+   turn in the hall     1.93 m  proto  plate 7
+   out                  1.14 m  plinth  car 0 to 0
+   out in the hall      1.44 m  proto  car 1 to 3
+   home                 1.14 m  plinth  0 at -1.33 to car 0
+   home in the hall     1.44 m  proto  5 at 2.51 to car 14
+   across               1.64 m  stage  9 at 5.24 to 8
+   across in the hall   1.64 m  stage  9 at 5.24 to 8
+   least to each: stage 1.64, light ring 5.71, S-125 4.20, proto 1.54, pillar 4.98, name block 7.74, roof 2.81, parapet 2.50, hub car 1.34

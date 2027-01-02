@@ -1,0 +1,23 @@
+// the least free air over every way. node air.mjs <checkout> <N> <protos> [stage 1|0]
+import { pathToFileURL } from 'node:url';
+const [, , root, N0, C0, part = '0'] = process.argv, N = +N0, cars = +C0, at = (f) => import(pathToFileURL(`${root}/app/home/world/${f}`).href);
+const { hubSizes } = await at('hub/sizes.js'), { hubSolids } = await at('walk/feet.js'), PL = await at('areas/protos/plan.js'), SP = await at('areas/protos/stage_plan.js'), Fl = await at('areas/protos/flight.js');
+const S = hubSizes(N), P0 = PL.protosPlan({ edge: S.gate.r1, back: S.back.a, ...(cars ? { cars } : {}) }), P = true ? SP.withStage(P0) : P0, wrap = (a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), sol = [...hubSolids(S)], val = (v, t) => (typeof v === 'function' ? v(t) : v);
+S.bays.forEach((a) => sol.push({ kind: 'disc', name: 'hub car', x: S.rr * Math.cos(a), z: S.rr * Math.sin(a), r: 3.25, y0: 0, y1: 2 }));
+const put = (name, x, z, r, y0, y1) => { const [X, Z] = PL.place(P, x, z); sol.push({ kind: 'disc', name, x: X, z: Z, r, y0, y1 }); };
+for (const b of P0.bays) { put('proto', b.x, b.z, 3.25, 0, P.top + 1.6); const a = Math.atan2(b.z, b.x), k = PL.CARS_R + PL.BLOCK.out; put('name block', k * Math.cos(a), k * Math.sin(a), 1.35, 0, P.top + PL.BLOCK.high); }
+for (const p of P.pillars) put('pillar', p.x, p.z, p.half + 0.35, 0, 9); for (const s of [-1, 1]) for (let r = P.bridge.from; r < P.c - 28; r += 0.5) put('parapet', r - P.c, s * (P.bridge.half + 0.25), 0.25, 0, PL.liftAt(P, r) + P.bridge.high);
+if (true) { sol.push(...SP.stageSolids(P)); put('S-125', 0, 0, 3, 0, P.top + 1 + 1.4); }
+const box = (s, x, z) => { const c = Math.cos(s.a), n = Math.sin(s.a), u = Math.abs((x - s.x) * c + (z - s.z) * n) - s.hx, w = Math.abs(-(x - s.x) * n + (z - s.z) * c) - s.hz; return Math.max(u, w) > 0 ? Math.hypot(Math.max(0, u), Math.max(0, w)) : Math.max(u, w); };
+export function clear([x, y, z]) { let least = Infinity, what = ''; const got = (d, n) => { if (d < least) { least = d; what = n; } };
+  for (const s of sol) { let d, t = 0; if (s.kind === 'disc') d = Math.hypot(x - s.x, z - s.z) - s.r; else if (s.kind === 'box') d = box(s, x, z); else { const r = Math.hypot(x, z); d = Math.max(s.r0 - r, r - s.r1); if (s.sweep !== undefined) { t = wrap(Math.atan2(z, x) - s.a0); if (t > s.sweep) { d = Math.hypot(Math.max(0, d), Math.min(t - s.sweep, 2 * Math.PI - t) * r); } } }
+    const v = Math.max(val(s.y0, t) - y, y - val(s.y1, t)); got(v > 0 && d > 0 ? Math.hypot(v, d) : Math.max(d, v), s.name); }
+  const [mx, mz] = PL.place(P, 0, 0), r = Math.hypot(x - mx, z - mz); if (r > P.open && r < 27.3) got(PL.roofAt(P, r) - 0.62 - y, 'roof'); if (true) got(Math.hypot(r - SP.HALO.r, y - P.top - SP.HALO.y) - SP.HALO.wide, 'light ring'); return { least, what }; }
+
+const F0=()=>Fl.createFlight({S,P,plates:[...Array(cars).keys(),P.bays.length-1]});
+const D=1/60, m=P.bays.length-1, rnd=(()=>{let q=7+ +part;return()=>{q=(q*16807)%2147483647;return q/2147483647;};})(); let worst=[], n=0, pull=0; const t0=Date.now();
+const plates=[...Array(cars).keys(),m], L=plates.length; while(Date.now()-t0<25000){ const F=F0(), picks=[]; let t=0; for(let j=0;j<4;j++){ picks.push([t, rnd()<0.35?{car:Math.floor(rnd()*N)}:{k:rnd()<0.5?L-1:Math.floor(rnd()*L)}]); t+=0.2+rnd()*(rnd()<0.5?5:14); }
+  let home=Math.floor(rnd()*N), least={least:Infinity}, was=null, v0=null, end=null, top=0; const say=JSON.stringify([home,...picks]); for(let q=0;q<60*70;q++){ const s=q*D; while(picks.length&&s>=picks[0][0]){const [,to]=picks.shift(); if(to.car!==undefined){F.home(to.car);home=to.car;}else F.to(home,to.k); end=to;}
+    const f=F.frame(D)||{pos:Fl.hubPose(S,home).pos}; if(q%3===0){const c=clear(f.pos); if(c.least<least.least) least={...c,s};} const st=F.state().at; if(st==='hub') {was=null;v0=null;} if(was){const v=f.pos.map((x,a)=>(x-was[a])/D); if(v0) top=Math.max(top,Math.hypot(...v.map((x,a)=>x-v0[a]))); v0=v;} was=st==='hub'?null:f.pos; const at=F.state().at; if(!picks.length&&s>1&&(at==='hub'||at==='there')) break; }
+  n++; pull=Math.max(pull,top); const ok=end.car!==undefined?F.state().at==='hub':F.state().at==='there'&&F.state().k===end.k; worst.push({...least,say,ok,top}); }
+worst.sort((a,b)=>a.least-b.least); console.log(`${N} cars, ${cars} protos: ${n} flights with 4 picks at any moment; not where it was sent: ${worst.filter(w=>!w.ok).length}; under 0.3 m: ${worst.filter(w=>w.least<0.3).length}; hardest change of speed in one picture ${pull.toFixed(1)} m/s (${worst.reduce((a,b)=>b.top>a.top?b:a).say})`); for(const w of worst.filter(w=>!w.ok).slice(0,4)) console.log('   WRONG END',w.say); for(const w of worst.slice(0,3)) console.log(`   ${w.least.toFixed(2)} m ${w.what} at ${w.s.toFixed(1)} s ${w.say}`);
