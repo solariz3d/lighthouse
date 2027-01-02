@@ -23,7 +23,7 @@ TIER: check it — seen at once: yes; cheap to undo: yes
 - The podium under the ramp goes, its START HERE sign with it.
 
 ## Pieces, by what each touches
-1. **The hall:** `app/home/world/areas/protos/plan.js`, `index.js`. Sizes stand as bare numbers in several lines of `index.js`; the diff names each. Also ask `protosPlan`: `outside/desert.js:415` (the ground cleared), `roadside/ring/jets.js`, `world.js:768`.
+1. **The hall:** `app/home/world/areas/protos/plan.js`, `index.js`. Sizes stand as bare numbers in several lines of `index.js`; the diff names each. Also read the plan: `outside/desert.js:415` (the ground cleared), `roadside/ring/jets.js`, `world.js:767`.
 2. **The stage and the car's place:** today `hub/novice.js`, `hub/novice_plan.js`; `noviceSpot` is asked by `world.js:756`, `areas/protos/flight.js:54` and `themes/solar_carpark.js:155`. The camera's way to the car changes from the spiral to the hall, and it must turn round the stage under the light ring. On foot: the stage is solid, and one can stand by the car. Revving works there (lib-rev-all).
 3. **Speakers:** `hub/speakers_plan.js` (`speakerSpots` knows only the hub's wall), `hub/speakers.js`, `sound/speakers.js`, `sound/music.js`, `walk/feet.js`.
 Seams: 1 gives 2 and 3 the hall's numbers. 2 touches `flight.js`, which 1 does not.
