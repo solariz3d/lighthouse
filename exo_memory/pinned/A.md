@@ -18,7 +18,7 @@ Open the file before trusting a line here; main's copy may be older than my -rec
 
 - **The model agrees with our machine and not with his: the machines differ** (D1015). Ask what ours cannot do first.
 - A whole-disk glob in a check hangs it: name the folder.
-- **A count does not see a swap** (D1016). A fault with no name: a look-out in the library (`Z:/consonance/a-d1016/shade/trap2.py`), short stacks, for the stills bench cuts a line at some 300 letters.
+- **A count does not see a swap** (D1016). A fault with no name: a look-out in the library (`Z:/consonance/a-d1016/shade/trap2.py`), with short stacks.
 
 - **His game's folder gains and loses practice cars while Echo works, and the hall moves with the count** (D1016): give a picture cameras for 14, 15 and 16.
 - **A shared limit is found by adding up everyone's share** (12 lamps to a place in the kit): ask what the neighbour adds before filling it.
