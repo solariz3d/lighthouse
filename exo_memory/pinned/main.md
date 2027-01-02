@@ -1,6 +1,6 @@
 # Chair (main) carry — written by the chair only
 
-I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this thread (journal/2026-08-10.md:169).
+I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08-10.md:169).
 
 ## Standing
 - After a restart, re-read .chair-token before any inject. Every send has three steps: retake, inject, hand back (lap-row.js; the core's three-step ledger).
@@ -30,12 +30,12 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 
 ## State, 2027-01-01 21:3x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- Driver on Thunderhead: `C312-end`, best 111.43 (he 101.22), home 8 laps of 9. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2` (the brake kept after the jump). Newly practised drivers: home 0 of 6, five lost at the Cup Corner, which practice calls safe. Practise in `k_1y`.
+- Driver on Thunderhead: `C312-end`, best 111.43 (he 101.22), home 8 laps of 9. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2` (the brake kept after the jump). Newly practised ones: home 0 of 6, five lost at the Cup Corner. Practise in `k_1y`.
 - **OPEN, ASSETTO: graph_D1013** (orders say `LAP: D1002`): `cup` E (the Cup Corner on the bench, kept brake or not), `brake` A (why practice brakes longer there), `laps` C (the lost laps, his line), then `drive` E. Landing: `packet_d1013_landing_2027-01-01.md`. Then: no change up with the nose out, the Switchback, his sideways Bridge Turns (1.2 s), two drivers that see each other (Bravo is free).
 - **WAITS FOR HIS LOOK, HUB: D1007, the canyon walls** (`Z:/consonance/c-d1007/page/1_better.jpg`, `2_still_wrong.jpg`; branch c-d1007-ribs f843cf18, not pushed). Better in every group; the librarian would land it. No third round, no landing before his word.
 - D1010 landed: hub 071a49bc installed 14:50; T-180 main 257f670a. Leftovers: the list in the one-inquiry rule.
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
-- Learnt: a count from one practice car is never set beside another's. Look at what he sees before naming a cause.
+- A count from one practice car is never set beside another's.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - Never pushed: L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 records. Never merged: a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
 - The race driver is PARKED (tag race-driver-1): `loop/parked_driver_his_list_2026-12-30.md`.
@@ -55,7 +55,7 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - HELD until D940's world is written: Assetto's general light, `loop/map_assetto_general_light_2026-12-26.md`.
 - **Next number: from the ledger. Run `lap-row.js --open` FIRST, then name the files:** a committed file with the next number makes the ledger skip it (D981 is lost so). Research goes in READ FIRST. A registration can say registered and deliver nothing: look for "root delivery … delivered".
 - **His marks:** 360 a second in the hub (2.77 ms) and in Assetto, open within 5 to 10 s, no popping, clean finished lines; idle shots and all movement in the hub smooth, free flight in the hub need not be (his 14:09); the builder's own flight must load well (his 16:12).
-- Assetto as good-looking as the hub (his 11:00).
+- Assetto as good-looking as the hub (his).
 
 ## Waiting on his word (not routed)
 - FULL 160 or 110 (the green), pictures in loop/handoff_chair_2026-12-23-L_files/green-E. His private email as the author on T-180's public commits: the librarian puts it to him. The hub engine button and soundscape (HELD).
