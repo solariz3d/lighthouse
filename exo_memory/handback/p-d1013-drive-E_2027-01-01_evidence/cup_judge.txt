@@ -1,0 +1,9 @@
+C312-end   312 cars, lost before 7,355 0, at the Cup lost 40, never braked 226, over 237 224; km/h at 7,355: 208 250 279
+P401-end   312 cars, lost before 7,355 0, at the Cup lost 31, never braked 250, over 237 234; km/h at 7,355: 211 248 276
+P503-3     312 cars, lost before 7,355 0, at the Cup lost 29, never braked 236, over 237 222; km/h at 7,355: 205 250 275
+P503-2     312 cars, lost before 7,355 0, at the Cup lost 21, never braked 214, over 237 184; km/h at 7,355: 202 244 269
+C512-1     312 cars, lost before 7,355 0, at the Cup lost 21, never braked 228, over 237 216; km/h at 7,355: 208 246 271
+P501-1     312 cars, lost before 7,355 0, at the Cup lost 23, never braked 258, over 237 212; km/h at 7,355: 212 243 269
+C513-3     312 cars, lost before 7,355 0, at the Cup lost 23, never braked 220, over 237 218; km/h at 7,355: 210 245 270
+C511-3     312 cars, lost before 7,355 0, at the Cup lost 28, never braked 232, over 237 228; km/h at 7,355: 211 249 275
+C512-3     312 cars, lost before 7,355 0, at the Cup lost 37, never braked 239, over 237 219; km/h at 7,355: 217 244 268
