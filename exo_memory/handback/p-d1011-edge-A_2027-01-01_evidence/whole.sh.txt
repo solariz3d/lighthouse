@@ -1,0 +1,3 @@
+# whole.sh "<cars>" "<version paths>": whole laps on Thunderhead from Echo's two starts, 96 cars each, as in judge5.sh; one thread a job, six at once -> out/
+cd /z/consonance/a-d1011/w/judge2; export MASS=872; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt
+for v in $2; do for c in $1; do echo "./judge2.exe ../real/roads_${c}_box.txt $PG $v --starts Z:/consonance/e-d1008/starts_th.txt --cars 96 --threads 1 --seed 91000 --spread 0.35 > out/${c}_$(basename $v).txt 2>out/${c}_$(basename $v).err"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'

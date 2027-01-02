@@ -1,0 +1,5 @@
+Written 2027-01-01 16:01, before the judging run. Cars: X0 (k_1x), XA (k_1x, wheels that go on in the air), R50 (XA, body rocks), V12 and V0 (R50, the wheels' word from 12 and from 0 degrees). All with the gear rule for the nine; without it for the older drives, which had none.
+APART: the nine passes laid down at 2,000 and 2,020 (12 steps of the game's own presses first) and at 2,009 and 2,016 (none), 120 cars. A car puts the two apart when, over the four starts, the lost passes are lost at least twice as often as the clean ones AND the clean ones less than half of the time. Starts from 1,900 are shown, not counted: practice drives in wrong by more than the nine differ.
+GUARDS: this morning's eight from 2,000, 5 or more of 8 lost; his own moments there lost no oftener than in k_1w; from 4,150 and from 7,200 no farther from the game than k_1w by more than 0.5 of a drive; after 1 s on Thunderhead and Centrifuge speed, nose and place no worse than k_1w by more than 5 %.
+CHOICE: of the cars that are apart and pass the guards, the best log odds over the nine. None passes: say so, and name the lesser harm.
+NOT LOOKED AT: Z:/consonance/e-d1011/bend.
