@@ -1,0 +1,13 @@
+// side.cjs <set name> <roads,..> <version>.. [--th 96] [--ce 24] [--seed 91000]: judged side by side, 3 programs of 2 threads, longest first, no shell between, each stopped after 120 s.
+// Thunderhead (two known starts): home, median, where lost; Centrifuge (8 starts): metres before a car is lost. Ends at once under a hold or with the game open
+const fs=require('fs'),path=require('path'),{spawn,execSync}=require('child_process');process.chdir('Z:/consonance/e-d1012/drive');
+const A=process.argv.slice(2),o={th:96,ce:24,seed:91000,starts:'starts_th.txt'};for(let i=0;i<A.length;)if(A[i].startsWith('--')){o[A[i].slice(2)]=A[i+1];A.splice(i,2)}else i++;
+const set=A[0],roads=A[1].split(','),vs=A.slice(2);if(fs.existsSync('C:/Consonance/data/heavy-run.hold')||/acs\.exe/i.test(execSync('tasklist').toString())){console.error('a hold stands or the game is open');process.exit(9)}
+const J=[];for(const v of vs)for(const r of roads){if(+o.ce)J.push({v,r,t:'ce',s:'new_ce.txt',n:o.ce});if(+o.th)J.push({v,r,t:'th',s:o.starts,n:o.th})}J.sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+const R={};let on=0,k=0,bad=0;const go=()=>{while(on<3&&k<J.length){const j=J[k++],n=`${set}_${j.t}_${j.r}_${path.basename(j.v)}`;on++;let s='',e='';
+ const p=spawn('exe/pace.exe',[`roads/${j.r}.txt`,'C:/consonance-scratch/e-l420/driver/brain/page/page.txt',j.v,'--starts',j.s,'--cars',j.n,'--threads','2','--spread','0.35','--seed',o.seed,'--trace',`out/${n}.tsv`],{env:{...process.env,MASS:'872'}});
+ const w=setTimeout(()=>{e+=' over 120 s';p.kill()},120000);p.stdout.on('data',d=>s+=d);p.stderr.on('data',d=>e+=d);p.on('close',c=>{clearTimeout(w);on--;if(c){bad=1;console.log('FAILED',n,c,e.slice(0,300))}else read(j,n,s);go();if(!on&&k>=J.length)end()})}};
+function read(j,n,s){const key=path.basename(j.v)+' '+j.r,q=R[key]??={};if(j.t==='th'){const D=s.split('\n').filter(x=>x[0]==='{').map(x=>JSON.parse(x)),h={};q.home=D.map(d=>d.times.length);q.of=D.reduce((a,d)=>a+d.cars,0);q.med=D.map(d=>d.times[d.times.length>>1]||0);for(const d of D)for(const f of d.falls){const b=Math.floor(f/250)*250;h[b]=(h[b]||0)+1}q.fell=h}
+ else{q.far=n}}
+function end(){fs.writeFileSync(`out/${set}.json`,JSON.stringify(R,null,1));for(const[k2,q]of Object.entries(R)){let far='';if(q.far)far=execSync(`node tools/far.cjs out/${q.far}.tsv`).toString().match(/mean (\d+) m/)?.[1]||'?';
+ console.log(k2.padEnd(16),q.home?`${String(q.home.reduce((a,b)=>a+b)).padStart(3)}/${q.of} (${q.home})  med ${q.med.map(x=>x.toFixed(1))}  fell ${Object.entries(q.fell).map(([a,b])=>a+':'+b).join(' ')}`:'',far&&` Centrifuge ${(far/1000).toFixed(1)} km`)}process.exit(bad)}go();

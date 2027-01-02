@@ -1,0 +1,48 @@
+Cup Corner, by speed at row 7,355: km/h 7355 | 7300 | 7450 | full brake s 7,300 to 7,360 | d at 7,450 | widest d out of it
+ 204 |  261 |  221 | 0.36 |  0.47 |  -5.96 through de_a.2
+ 204 |  263 |  220 | 0.37 |  0.54 |  -5.97 through dr_ca.2
+ 205 |  262 |  221 | 0.35 |  0.12 |  -5.53 through sb_a.3
+ 206 |  260 |  222 | 0.31 |  0.38 |  -5.93 through sb_b.3
+ 206 |  263 |  222 | 0.35 |  0.29 |  -5.45 through dr_cd.3
+ 207 |  263 |  221 | 0.34 |  0.41 |  -5.86 through dr_ca.3
+ 207 |  263 |  223 | 0.33 |  0.30 |  -5.88 through de_c.3
+ 207 |  263 |  221 | 0.34 |  0.50 |  -6.00 through dr_cd.2
+ 209 |  264 |  223 | 0.32 |  0.25 |  -5.99 through de_a.3
+ 211 |  259 |  214 | 0.26 |  0.07 |  -5.35 through dr_pd.3
+ 213 |  260 |  232 | 0.21 |  0.75 |  -5.16 through dr_pd.2
+ 215 |  261 |  233 | 0.20 |  0.84 |  -5.34 through dr_pc.2
+ 216 |  263 |  239 | 0.25 |  1.02 |  -6.24 through de_c.2
+ 236 |  264 |  247 | 0.13 |  2.62 |  -7.91 through sb_b.2
+ 237 |  263 |  249 | 0.12 |  2.62 |  -7.98 through sb_a.2
+ 238 |  266 |  248 | 0.08 |  2.35 | -10.75 LOST    dd_c.2
+ 242 |  264 |  253 | 0.08 |  3.25 | -13.80 LOST    dg_b.2
+ 245 |  264 |  254 | 0.07 |  3.47 | -14.22 LOST    dg_a.2
+ 245 |  264 |  254 | 0.07 |  3.45 | -14.53 LOST    dg_c.2
+ 252 |  269 |  253 | 0.03 |  2.46 | -12.72 LOST    dd_b.2
+Switchback hump, by place at row 3,640
+-0.54 m  242 km/h through dg_c.2
+-0.45 m  242 km/h through dr_pd.3
+-0.43 m  242 km/h through dr_pd.2
+-0.37 m  242 km/h through dr_pe.2
+-0.17 m  241 km/h through dr_pc.2
+-0.14 m  241 km/h through dr_pc.3
+ 0.54 m  239 km/h through dg_b.2
+ 0.87 m  238 km/h through dg_a.2
+ 8.00 m  197 km/h through sb_b.3
+ 8.00 m  191 km/h through dr_cd.3
+ 8.21 m  191 km/h through dr_ca.3
+ 8.37 m  190 km/h through de_a.2
+ 8.44 m  192 km/h through sb_a.2
+ 8.51 m  190 km/h through sb_b.2
+ 8.52 m  192 km/h through de_c.3
+ 8.53 m  191 km/h through de_c.2
+ 8.57 m  192 km/h through sb_a.3
+ 8.58 m  195 km/h through de_a.3
+ 8.60 m  193 km/h through dr_ce.2
+ 8.61 m  191 km/h through dr_ca.2
+ 8.62 m  191 km/h through dr_cd.2
+ 8.67 m  198 km/h through dd_b.2
+ 8.76 m  194 km/h through dd_c.2
+ 9.52 m  182 km/h LOST    dr_cc.2
+ 9.73 m  185 km/h LOST    dd_a.2
+15.03 m   73 km/h LOST    de_b.2

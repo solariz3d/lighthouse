@@ -1,0 +1,7 @@
+C312-end.tsv   Switchback hump: 5.81, 5.20 (89) | out of the Cup: 2.33, 0.87 (84) | Taper Turns: 1.66, 1.02 (136)
+C411-1.tsv     Switchback hump: 5.20, 4.47 (132) | out of the Cup: 2.11, 1.66 (128) | Taper Turns: 0.89, 0.23 (151)
+C411-2.tsv     Switchback hump: 5.26, 4.55 (141) | out of the Cup: 1.96, 0.87 (141) | Taper Turns: 1.11, 0.58 (155)
+C411-end.tsv   Switchback hump: 5.16, 4.23 (154) | out of the Cup: 1.63, 0.12 (151) | Taper Turns: 0.86, 0.31 (162)
+P301-2.tsv     Switchback hump: 5.58, 5.20 (192) | out of the Cup: 2.81, 2.28 (189) | Taper Turns: 1.25, 0.40 (189)
+P401-1.tsv     Switchback hump: 5.85, 5.45 (192) | out of the Cup: 2.94, 2.43 (192) | Taper Turns: 1.46, 0.88 (192)
+P401-end.tsv   Switchback hump: 5.99, 5.79 (188) | out of the Cup: 3.00, 2.34 (188) | Taper Turns: 2.10, 1.47 (190)
