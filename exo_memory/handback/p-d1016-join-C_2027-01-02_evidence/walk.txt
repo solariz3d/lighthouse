@@ -1,0 +1,21 @@
+1280x720: live0.js: {"s":52,"hall":false,"protos":{"done":true,"of":4,"standing":4,"shown":4,"sharp":1,"far":{"on":true,"made":4,"shown":4,"mirrored":0,"failed":0,"hidden":[],"cars":[{"i":1,"shown":true,"mirrored":false,"tris":12675,"was":124113,"cell":0.091,"ms":226,"bytes":592644},{"i":0,"shown":true,"mirrored":false,"tris":12927,"was":98902,"cell":0.069,"ms":79,"bytes":635812},{"i":2,"shown":true,"mirrored":false,"tris":13350,"was":248079,"cell":0.105,"ms":373,"bytes":636676},{"i":3,"shown":true,"mirrored":false,"tris":11798,"was":44284,"cell":0.06,"ms":29,"bytes":630220}]}},"names":["Mach 4","Type R Proto","Uniron Proto"]}
+1280x720: fly.js: {"n":4,"legs":[["stage",7.1,"there"],["proto",0.9,"there"],["home",6.3,"hub"]],"frames":7651,"longestStep":0.22,"way":[[-1.81,0.5,31.38],[-2.49,0.59,32.11],[-4.2,0.81,33.92],[-6.42,1.1,36.28],[-8.97,1.43,38.99],[-10.58,1.64,40.7],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.03,1.7,41.18],[-11.1,1.7,41.11],[-11.36,1.7,40.86],[-11.81,1.69,40.43],[-12.45,1.68,39.81],[-13.28,1.65,39.01],[-14.3,1.6,38.03],[-15.5,1.53,36.87],[-16.88,1.45,35.54],[-18.43,1.37,34.05],[-20.16,1.31,32.38],[-22.05,1.3,30.56],[-24.09,1.3,28.57],[-26.24,1.3,26.4],[-28.43,1.3,23.98],[-30.52,1.3,21.24],[-32.45,1.3,18.16],[-34.13,1.3,14.75],[-35.51,1.3,11.04],[-36.51,1.3,7.06],[-37.07,1.3,2.86],[-37.15,1.3,-1.49],[-36.71,1.3,-5.94],[-35.71,1.3,-10.37],[-34.15,1.3,-14.72],[-32.02,1.3,-18.9],[-2
+1280x720: on.js: {"home":{"x":-9.809973892413899,"y":0.015,"z":36.61132098741288,"face":-1.3089969389957474},"sounding":true,"ctx":"running","at":2.207096,"err":null}
+1280x720: to_bridge.js: 1
+1280x720: live1.js: {"to":"bridge","s":22.8,"lost":null,"own":[-33.6,0],"y":0.9,"fromHome":106.04,"line":"","engine":""}
+1280x720: to_hall.js: 1
+1280x720: live1.js: {"to":"hall","s":4.4,"lost":null,"own":[-9.55,0],"y":0.9,"fromHome":130.04,"line":"","engine":""}
+1280x720: to_stage.js: 1
+1280x720: live1.js: {"to":"stage","s":2.6,"lost":null,"own":[-2.42,-2.5],"y":1.9,"fromHome":137.03,"line":"","engine":"F · start the engine"}
+Z:\consonance\c-d1016\join\walk\stage_1280x720.png
+1280x720: rev.js: {"before":"F · start the engine","after":"F · switch it off · hold R or the left mouse button to rev, longer is more","sounding":true,"rev":true,"quiet":-39.2,"down":-43.5,"up":-39.1}
+1280x720: to_down.js: 1
+1280x720: live1.js: {"to":"down","s":2.5,"lost":null,"own":[-9.63,0.02],"y":0.9,"fromHome":129.96,"line":"","engine":""}
+1280x720: to_speaker.js: 1
+1280x720: live1.js: {"to":"speaker","s":3.6,"lost":null,"own":[-15.16,-17.78],"y":0.9,"fromHome":124.56,"line":"M · stop the music · N · next\nFirst light","engine":""}
+Z:\consonance\c-d1016\join\walk\speaker_1280x720.png
+1280x720: to_back.js: 1
+1280x720: live1.js: {"to":"back","s":26.8,"lost":null,"own":[-139.28,-7.99],"y":0.01,"fromHome":0.1,"line":"","engine":"F · start the engine"}
+Z:\consonance\c-d1016\join\walk\back_1280x720.png
+1280x720: live9.js: {"players":1,"plays":1,"loads":["First light.flac"],"rows":576,"state":"running","clockSlips":0,"worstSlip":0.02,"levelByMetresOut":{"40":[-120,-40.5],"45":[-46.4,-44],"50":[-44.6,-42.6],"55":[-44,-41.8],"60":[-43.9,-42.4],"65":[-44,-42.1],"70":[-43.4,-41.4],"75":[-42.5,-41.5],"80":[-41.8,-39.2],"85":[-41.4,-34.9],"90":[-41.3,-34.5],"95":[-41.3,-38.7],"100":[-39.6,-37.7]},"tail":[]}
+results: Z:\consonance\c-d1016\join\walk
