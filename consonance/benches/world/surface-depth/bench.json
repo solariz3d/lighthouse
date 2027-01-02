@@ -38,6 +38,10 @@
     "size": {
       "what": "width x height of a picture, and of what is timed",
       "default": "1280x720"
+    },
+    "folder": {
+      "what": "the folder of scans under app/home/world/assets: kit, or ground for the canyon walls' own",
+      "default": "kit"
     }
   },
   "out": "<surface>_<eye>_flat.jpg and _deep.jpg for each, and depth.json: each surface's true depth in mm, the share of its slopes the height does not explain, how much of the picture changes, and the card's time for a whole screen of it flat and deep.",
@@ -59,6 +63,15 @@
         "scale": "2"
       },
       "job": "the keeper's question of 2027-01-02: how much is enough"
+    },
+    {
+      "id": "canyon-wall",
+      "what": "the scan the canyon walls wear, which is not the kit's sandstone",
+      "set": {
+        "folder": "ground",
+        "surfaces": "cliff"
+      },
+      "job": "the keeper's word of 2027-01-02: depth on the canyon rock"
     }
   ],
   "notes": [

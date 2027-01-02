@@ -35,3 +35,9 @@ Bench `world/surface-depth` (new); all pictures and figures `Z:/consonance/lib-d
 - Not covered: the bare desert has a shader of its own (`outside/desert.js`), which these ten do not dress; the kit's second layer of a scan, which costs again where two mix; a wall; an edge against the sky.
 - Mine, to put right: I told him concrete, "the stone floor in the new proto hall", would be among the best. It is among the least.
 - Next, at his word: clay, rock and gravel in the hub itself at 16 steps, `frame-times` with and without.
+
+## 01:2x, frames first; the canyon rock
+**HIS, 01:20:** "well damn i want to optimize for frames just as much as i want it to look as good as possible, and last time i tried the world in assetto, mind you i havent even tried the most recent, it went to over 300 frames easily outside the hub in random areas, but dropped below 200 in some dense areas which is not bad, but it needs to run 300+ everywhere". Then: "maybe add it to the canyon rock?"
+- **Mine, to put right:** the "canyon rock" on my page is the kit's sandstone. The canyon walls wear another scan, `cliff` (`app/home/world/outside/landskin.js`, `assets/ground`), read at three sizes.
+- That scan weighed (bench, `--folder ground --surfaces cliff`; `Z:/consonance/lib-depth/cliff.jpg`): 100 mm deep; 15 % of the picture changed close, 14 at 0.4 of the depth. 0.7 to 1.3 ms more for a whole screen of it at 16 steps, ONE size of the three; the card was not quiet (the flat times jump), so this is rough.
+- Order: the frames of the Assetto map first (`result_faster_map_full_2027-01-01.md`: the faster map must stream with Full on; then the hall by day with each effect off). Depth on the cliff after it, close to the eye only, in the hub first, and only if the worst view keeps its rate.
