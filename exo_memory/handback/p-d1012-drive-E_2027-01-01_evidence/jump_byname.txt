@@ -1,0 +1,63 @@
+from.1    ok   through   5540  329  5580  265  brake>half 1.27 s  gas 0.38 s | down 5403 427 km/h d -1.3, gas wished 0.01, over a wished brake 0.00 | -
+one.1     ok   through   5540  320  5580  257  brake>half 1.20 s  gas 0.43 s | no decisions | -
+end.1     ok   through   5540  317  5580  251  brake>half 1.37 s  gas 0.48 s | no decisions | -
+one.2     ok   through   5540  322  5580  258  brake>half 1.32 s  gas 0.41 s | down 5396 429 km/h d -0.6, gas wished 0.00, over a wished brake 0.00 | -
+end.2     ok   through   5540  327  5580  266  brake>half 1.27 s  gas 0.49 s | down 5398 432 km/h d -1.6, gas wished 0.00, over a wished brake 0.00 | -
+from.2    ok   through   5540  327  5580  264  brake>half 1.34 s  gas 0.47 s | down 5387 429 km/h d  0.3, gas wished 0.00, over a wished brake 0.00 | -
+end.3     ok   through   5540  342  5580  282  brake>half 1.24 s  gas 0.37 s | no decisions | -
+from.3    ok   through   5540  335  5580  270  brake>half 1.23 s  gas 0.35 s | down 5402 432 km/h d  0.6, gas wished 0.01, over a wished brake 0.00 | -
+one.3     ok   through   5540  326  5580  263  brake>half 1.38 s  gas 0.46 s | down 5400 428 km/h d -1.2, gas wished 0.00, over a wished brake 0.00 | -
+from.4    ok   through   5540  326  5580  262  brake>half 1.30 s  gas 0.40 s | down 5389 430 km/h d  0.5, gas wished 0.00, over a wished brake 0.00 | -
+one.4     ok   through   5540  337  5580  277  brake>half 1.27 s  gas 0.44 s | no decisions | -
+end.4     ok   through   5540  322  5580  257  brake>half 1.36 s  gas 0.48 s | down 5386 418 km/h d -1.5, gas wished 0.00, over a wished brake 0.00 | -
+one.5     ok   through   5540  336  5580  274  brake>half 1.29 s  gas 0.47 s | no decisions | -
+end.5     ok   through   5540  326  5580  265  brake>half 1.24 s  gas 0.46 s | down 5399 428 km/h d -1.5, gas wished 0.00, over a wished brake 0.00 | -
+from.5    ok   through   5540  323  5580  258  brake>half 1.35 s  gas 0.46 s | down 5393 428 km/h d -1.3, gas wished 0.00, over a wished brake 0.00 | -
+end.6     ok   through   5540  308  5580  234  brake>half 1.55 s  gas 0.48 s | no decisions | -
+from.6    ok   through   5540  331  5580  267  brake>half 1.24 s  gas 0.37 s | down 5388 429 km/h d -1.5, gas wished 0.00, over a wished brake 0.00 | -
+one.6     ok   through   5540  320  5580  255  brake>half 1.28 s  gas 0.41 s | down 5395 427 km/h d -0.5, gas wished 0.00, over a wished brake 0.00 | -
+from.7    ok   through   5540  345  5580  287  brake>half 1.10 s  gas 0.35 s | no decisions | -
+one.7     ok   through   5540  329  5580  268  brake>half 1.30 s  gas 0.46 s | down 5403 428 km/h d -0.1, gas wished 0.00, over a wished brake 0.00 | -
+end.7     ok   through   5540  327  5580  264  brake>half 1.27 s  gas 0.48 s | down 5399 430 km/h d -2.0, gas wished 0.16, over a wished brake 0.00 | -
+one.8     ok   through   5540  329  5580  264  brake>half 1.29 s  gas 0.34 s | down 5402 429 km/h d -1.4, gas wished 0.00, over a wished brake 0.00 | -
+end.8     ok   through   5540  318  5580  253  brake>half 1.40 s  gas 0.47 s | no decisions | -
+from.8    ok   through   5540  338  5580  274  brake>half 1.22 s  gas 0.33 s | no decisions | -
+end.9     ok   through   5540  333  5580  273  brake>half 1.15 s  gas 0.47 s | down 5400 430 km/h d -1.5, gas wished 0.00, over a wished brake 0.00 | -
+from.9    ok   through   5540  324  5580  259  brake>half 1.32 s  gas 0.47 s | down 5388 429 km/h d  0.9, gas wished 0.00, over a wished brake 0.00 | -
+one.9     ok   through   5540  327  5580  265  brake>half 1.30 s  gas 0.43 s | down 5398 428 km/h d -0.4, gas wished 0.00, over a wished brake 0.00 | -
+from.10   ok   through   5540  325  5580  259  brake>half 1.23 s  gas 0.47 s | down 5399 432 km/h d -1.3, gas wished 0.00, over a wished brake 0.00 | -
+one.10    ok   through   5540  337  5580  276  brake>half 1.26 s  gas 0.47 s | no decisions | -
+end.10    ok   through   5540  329  5580  268  brake>half 1.28 s  gas 0.47 s | no decisions | -
+one.11    ok   through   5540  328  5580  266  brake>half 1.28 s  gas 0.46 s | no decisions | -
+end.11    ok   through   5540  331  5580  270  brake>half 1.29 s  gas 0.47 s | no decisions | -
+from.11   ok   through   5540  324  5580  259  brake>half 1.34 s  gas 0.47 s | no decisions | -
+end.12    ok   through   5540  314  5580  248  brake>half 1.39 s  gas 0.47 s | no decisions | -
+from.12   ok   through   5540  328  5580  266  brake>half 1.31 s  gas 0.48 s | no decisions | -
+one.12    ok   through   5540  291  5580  220  brake>half 1.52 s  gas 0.48 s | down 5386 424 km/h d -1.5, gas wished 0.00, over a wished brake 0.00 | -
+from.13   ok   through   5540  298  5580  224  brake>half 1.63 s  gas 0.46 s | down 5389 430 km/h d -1.3, gas wished 0.00, over a wished brake 0.00 | -
+one.13    ok   through   5540  323  5580  259  brake>half 1.35 s  gas 0.47 s | no decisions | -
+end.13    ok   through   5540  298  5580  225  brake>half 1.63 s  gas 0.44 s | no decisions | -
+one.14    ok   through   5540  303  5580  226  brake>half 1.60 s  gas 0.51 s | no decisions | -
+end.14    ok   through   5540  328  5580  265  brake>half 1.22 s  gas 0.35 s | no decisions | -
+from.14   ok   through   5540  350  5580  289  brake>half 1.15 s  gas 0.23 s | no decisions | -
+end.15    ok   through   5540  319  5580  255  brake>half 1.39 s  gas 0.48 s | no decisions | -
+from.15   ok   through   5540  332  5580  269  brake>half 1.24 s  gas 0.36 s | no decisions | -
+one.15    ok   through   5540  340  5580  282  brake>half 1.18 s  gas 0.40 s | no decisions | -
+from.16   ok   through   5540  339  5580  280  brake>half 1.26 s  gas 0.39 s | no decisions | -
+one.16    ok   through   5540  330  5580  270  brake>half 1.21 s  gas 0.45 s | no decisions | -
+end.16    ok   through   5540  328  5580  267  brake>half 1.26 s  gas 0.47 s | no decisions | -
+one.17    ok   through   5540  335  5580  275  brake>half 1.25 s  gas 0.46 s | no decisions | -
+end.17    ok   through   5540  327  5580  263  brake>half 1.23 s  gas 0.38 s | no decisions | -
+from.17   ok   through   5540  338  5580  278  brake>half 1.25 s  gas 0.42 s | no decisions | -
+end.18    ok   through   5540  297  5580  222  brake>half 1.64 s  gas 0.50 s | no decisions | -
+from.18   ok   through   5540  324  5580  259  brake>half 1.33 s  gas 0.40 s | no decisions | -
+one.18    ok   through   5540  324  5580  261  brake>half 1.38 s  gas 0.47 s | no decisions | -
+from.19   ok   through   5540  326  5580  260  brake>half 1.33 s  gas 0.49 s | no decisions | -
+one.19    ok   through   5540  333  5580  273  brake>half 1.27 s  gas 0.44 s | no decisions | -
+end.19    ok   through   5540  319  5580  253  brake>half 1.35 s  gas 0.44 s | no decisions | -
+one.20    ok   through   5540  321  5580  258  brake>half 1.29 s  gas 0.42 s | no decisions | -
+end.20    ok   through   5540  308  5580  236  brake>half 1.54 s  gas 0.49 s | no decisions | -
+from.20   ok   through   5540  328  5580  265  brake>half 1.32 s  gas 0.48 s | no decisions | -
+from: 20 passes, 20 came to the landing; lost before the jump 0; 5,540: 298 to 350, over 350: 1; lost in the bend behind it or past it: 0
+one: 20 passes, 20 came to the landing; lost before the jump 0; 5,540: 291 to 340, over 350: 0; lost in the bend behind it or past it: 0
+end: 20 passes, 20 came to the landing; lost before the jump 0; 5,540: 297 to 342, over 350: 0; lost in the bend behind it or past it: 0

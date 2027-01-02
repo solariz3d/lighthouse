@@ -1,0 +1,45 @@
+asis.1    ok   through   5540  320  5580  256  brake>half 1.45 s  gas 0.46 s | no decisions | -
+quiet.1   ok   through   5540  326  5580  263  brake>half 1.37 s  gas 0.47 s | down 5387 429 km/h d -0.5, gas wished 0.00, over a wished brake 0.00 | -
+held.1    ok   through   5540  301  5580  225  brake>half 1.61 s  gas 0.51 s | down 5390 426 km/h d -0.9, gas wished 0.00, over a wished brake 0.00 | -
+quiet.2   LOST through   5540  340  5580  277  brake>half 1.24 s  gas 0.52 s | down 5390 430 km/h d -0.1, gas wished 0.00, over a wished brake 0.00 | over 90 at row 5860, last row 5900
+held.2    ok   through   5540  303  5580  228  brake>half 1.61 s  gas 0.48 s | down 5386 431 km/h d  0.9, gas wished 0.00, over a wished brake 0.00 | -
+asis.2    LOST stands    5540  399  5580  356  brake>half 0.63 s  gas 0.71 s | down 5387 431 km/h d  0.6, gas wished 0.32, over a wished brake 0.18 | stood, last row 5675
+held.3    ok   through   5540  336  5580  276  brake>half 1.15 s  gas 0.27 s | down 5386 427 km/h d -0.4, gas wished 0.00, over a wished brake 0.00 | -
+asis.3    LOST through   5540  340  5580  278  brake>half 1.21 s  gas 0.36 s | down 5387 430 km/h d  0.5, gas wished 0.00, over a wished brake 0.00 | over 90 at row 5858, last row 5900
+quiet.3   LOST through   5540  339  5580  279  brake>half 1.19 s  gas 0.34 s | down 5384 428 km/h d -0.8, gas wished 0.00, over a wished brake 0.00 | over 90 at row 5851, last row 5900
+asis.4    ok   through   5540  312  5580  247  brake>half 1.46 s  gas 0.47 s | down 5385 425 km/h d -1.4, gas wished 0.00, over a wished brake 0.00 | -
+quiet.4   ok   through   5540  347  5580  288  brake>half 1.15 s  gas 0.33 s | down 5387 430 km/h d  0.5, gas wished 0.01, over a wished brake 0.00 | -
+held.4    ok   through   5540  327  5580  262  brake>half 1.30 s  gas 0.32 s | down 5387 429 km/h d -0.5, gas wished 0.00, over a wished brake 0.00 | -
+quiet.5   ok   through   5540  341  5580  282  brake>half 1.17 s  gas 0.29 s | down 5386 429 km/h d -0.1, gas wished 0.00, over a wished brake 0.00 | -
+held.5    ok   through   5540  324  5580  258  brake>half 1.37 s  gas 0.48 s | down 5388 430 km/h d  0.5, gas wished 0.00, over a wished brake 0.00 | -
+asis.5    ok   through   5540  311  5580  245  brake>half 1.56 s  gas 0.47 s | down 5385 427 km/h d -0.7, gas wished 0.00, over a wished brake 0.00 | -
+held.6    ok   through   5540  327  5580  263  brake>half 1.27 s  gas 0.39 s | down 5387 428 km/h d  0.5, gas wished 0.00, over a wished brake 0.00 | -
+asis.6    ok   through   5540  322  5580  258  brake>half 1.42 s  gas 0.48 s | down 5387 431 km/h d  1.1, gas wished 0.00, over a wished brake 0.00 | -
+quiet.6   ok   through   5540  332  5580  268  brake>half 1.25 s  gas 0.50 s | down 5391 429 km/h d -0.3, gas wished 0.00, over a wished brake 0.00 | -
+asis.7    ok   through   5540  337  5580  275  brake>half 1.24 s  gas 0.36 s | down 5386 430 km/h d  0.5, gas wished 0.00, over a wished brake 0.00 | -
+quiet.7   ok   through   5540  333  5580  269  brake>half 1.28 s  gas 0.48 s | down 5387 429 km/h d  0.6, gas wished 0.00, over a wished brake 0.00 | -
+held.7    ok   through   5540  331  5580  267  brake>half 1.29 s  gas 0.35 s | down 5387 430 km/h d -0.6, gas wished 0.01, over a wished brake 0.00 | -
+quiet.8   LOST stands    5540  402  5580  355  brake>half 0.58 s  gas 0.51 s | down 5408 432 km/h d  0.9, gas wished 0.36, over a wished brake 0.00 | stood, last row 5670
+held.8    ok   through   5540  333  5580  272  brake>half 1.22 s  gas 0.29 s | down 5391 430 km/h d  0.8, gas wished 0.00, over a wished brake 0.00 | -
+asis.8    LOST through   5540  339  5580  277  brake>half 1.20 s  gas 0.40 s | down 5387 428 km/h d -0.2, gas wished 0.01, over a wished brake 0.01 | over 90 at row 5872, last row 5900
+held.9    ok   through   5540  341  5580  282  brake>half 1.23 s  gas 0.40 s | down 5402 433 km/h d  1.5, gas wished 0.00, over a wished brake 0.00 | -
+asis.9    LOST stands    5540  389  5580  351  brake>half 0.62 s  gas 0.81 s | down 5388 429 km/h d  0.1, gas wished 0.30, over a wished brake 0.25 | stood, last row 5677
+quiet.9   LOST stands    5540  401  5580  355  brake>half 0.63 s  gas 0.47 s | down 5397 440 km/h d  0.8, gas wished 0.37, over a wished brake 0.00 | stood, last row 5665
+asis.10   LOST stands    5540  395  5580  354  brake>half 0.66 s  gas 0.68 s | down 5388 431 km/h d  0.9, gas wished 0.31, over a wished brake 0.18 | stood, last row 5676
+quiet.10  ok   through   5540  325  5580  262  brake>half 1.36 s  gas 0.46 s | down 5386 427 km/h d -0.4, gas wished 0.00, over a wished brake 0.00 | -
+held.10   ok   through   5540  333  5580  272  brake>half 1.33 s  gas 0.43 s | down 5398 431 km/h d -0.5, gas wished 0.00, over a wished brake 0.00 | -
+quiet.11  ok   through   5540  339  5580  277  brake>half 1.22 s  gas 0.53 s | down 5387 427 km/h d  1.5, gas wished 0.01, over a wished brake 0.00 | -
+held.11   ok   through   5540  331  5580  268  brake>half 1.25 s  gas 0.36 s | down 5387 430 km/h d  0.3, gas wished 0.00, over a wished brake 0.00 | -
+asis.11   ok   through   5540  325  5580  260  brake>half 1.26 s  gas 0.48 s | down 5388 431 km/h d  1.0, gas wished 0.00, over a wished brake 0.00 | -
+held.12   ok   through   5540  334  5580  271  brake>half 1.22 s  gas 0.35 s | down 5391 429 km/h d  0.5, gas wished 0.01, over a wished brake 0.00 | -
+asis.12   LOST through   5540  342  5580  282  brake>half 1.19 s  gas 0.49 s | down 5386 428 km/h d -0.0, gas wished 0.00, over a wished brake 0.05 | over 90 at row 5836, last row 5900
+quiet.12  ok   through   5540  341  5580  281  brake>half 1.16 s  gas 0.38 s | down 5388 430 km/h d  0.8, gas wished 0.01, over a wished brake 0.00 | -
+asis.13   LOST stands    5540  394  5580  353  brake>half 0.64 s  gas 0.72 s | down 5387 431 km/h d  0.7, gas wished 0.31, over a wished brake 0.20 | stood, last row 5676
+quiet.13  ok   through   5540  341  5580  280  brake>half 1.09 s  gas 0.33 s | down 5387 429 km/h d  0.1, gas wished 0.01, over a wished brake 0.00 | -
+held.13   ok   through   5540  325  5580  261  brake>half 1.30 s  gas 0.42 s | down 5387 429 km/h d -0.0, gas wished 0.00, over a wished brake 0.00 | -
+quiet.14  ok   through   5540  322  5580  257  brake>half 1.41 s  gas 0.49 s | down 5390 429 km/h d  0.7, gas wished 0.00, over a wished brake 0.00 | -
+held.14   ok   through   5540  308  5580  237  brake>half 1.55 s  gas 0.45 s | no decisions | -
+asis.14   ok   through   5540  319  5580  253  brake>half 1.43 s  gas 0.49 s | no decisions | -
+asis: 14 passes, 14 came to the landing; lost before the jump 0; 5,540: 311 to 399, over 350: 4; lost in the bend behind it or past it: 7
+quiet: 14 passes, 14 came to the landing; lost before the jump 0; 5,540: 322 to 402, over 350: 2; lost in the bend behind it or past it: 4
+held: 14 passes, 14 came to the landing; lost before the jump 0; 5,540: 301 to 341, over 350: 0; lost in the bend behind it or past it: 0

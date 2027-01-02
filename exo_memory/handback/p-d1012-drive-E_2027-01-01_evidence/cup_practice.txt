@@ -1,0 +1,40 @@
+C312-end.tsv
+ row 7350 84 d -1.0 kmh 222 nose -15 foot 0.55 left 10.7 right 8.3
+ row 7400 84 d -0.6 kmh 229 nose -32 foot 0.66 left 10.6 right 7.8
+ row 7450 84 d 0.3 kmh 240 nose -14 foot -0.23 left 7.5 right 10.6
+ row 7500 84 d 2.3 kmh 212 nose 23 foot 0.76 left 5.6 right 10.6
+ row 7530 84 d -1.6 kmh 215 nose 34 foot 1.00 left 10.1 right 5.7
+ row 7555 84 d -4.8 kmh 229 nose 29 foot 1.00 left 13.2 right 2.4
+ row 7580 83 d -4.1 kmh 243 nose 8 foot 1.00 left 12.4 right 3.3
+ row 7605 83 d -0.6 kmh 265 nose -7 foot 1.00 left 8.7 right 7.2
+ row 7655 83 d 0.5 kmh 295 nose -2 foot 1.00 left 7.5 right 8.5
+C411-1.tsv
+ row 7350 128 d -1.3 kmh 216 nose -20 foot -0.34 left 11.1 right 8.0
+ row 7400 128 d -1.5 kmh 215 nose -29 foot 0.48 left 11.5 right 6.8
+ row 7450 128 d -0.2 kmh 229 nose -14 foot 0.35 left 7.9 right 10.2
+ row 7500 128 d 1.4 kmh 210 nose 22 foot 0.77 left 6.5 right 9.7
+ row 7530 128 d -2.3 kmh 215 nose 34 foot 1.00 left 10.8 right 5.1
+ row 7555 128 d -5.0 kmh 229 nose 26 foot 1.00 left 13.5 right 2.2
+ row 7580 128 d -4.2 kmh 244 nose 4 foot 1.00 left 12.6 right 3.2
+ row 7605 128 d -1.1 kmh 265 nose -7 foot 1.00 left 9.3 right 6.6
+ row 7655 128 d -0.5 kmh 296 nose -2 foot 1.00 left 8.5 right 7.5
+P401-end.tsv
+ row 7350 188 d -1.2 kmh 214 nose -19 foot 0.13 left 11.0 right 8.1
+ row 7400 188 d -1.6 kmh 219 nose -28 foot 0.50 left 11.6 right 6.8
+ row 7450 188 d 0.2 kmh 231 nose -14 foot -1.00 left 7.5 right 10.5
+ row 7500 188 d 2.4 kmh 193 nose 19 foot 0.74 left 5.4 right 10.7
+ row 7530 188 d -1.3 kmh 211 nose 30 foot 1.00 left 9.8 right 6.1
+ row 7555 188 d -4.2 kmh 220 nose 28 foot 1.00 left 12.6 right 3.1
+ row 7580 188 d -3.4 kmh 233 nose 7 foot 1.00 left 11.8 right 3.9
+ row 7605 188 d 0.2 kmh 255 nose -8 foot 1.00 left 8.0 right 7.9
+ row 7655 188 d 1.1 kmh 288 nose -1 foot 1.00 left 7.0 right 9.1
+P301-2.tsv
+ row 7350 189 d -1.7 kmh 213 nose -20 foot -0.39 left 11.4 right 7.6
+ row 7400 189 d -1.8 kmh 211 nose -27 foot 0.42 left 11.8 right 6.6
+ row 7450 189 d 0.0 kmh 228 nose -14 foot -1.00 left 7.7 right 10.3
+ row 7500 189 d 1.7 kmh 195 nose 19 foot 0.75 left 6.2 right 10.0
+ row 7530 189 d -1.8 kmh 213 nose 29 foot 1.00 left 10.3 right 5.6
+ row 7555 189 d -4.4 kmh 222 nose 26 foot 1.00 left 12.8 right 2.8
+ row 7580 189 d -3.5 kmh 235 nose 4 foot 1.00 left 11.9 right 3.8
+ row 7605 187 d -0.4 kmh 258 nose -7 foot 1.00 left 8.5 right 7.3
+ row 7655 187 d 0.3 kmh 290 nose -1 foot 1.00 left 7.8 right 8.3

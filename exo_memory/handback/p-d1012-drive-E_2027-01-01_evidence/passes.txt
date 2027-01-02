@@ -1,0 +1,11 @@
+dd_a lap 1: Bus Stop gears [2, 3, 4], nose 38, through |  | last row 8575 at 62.6 s
+dd_b lap 1: Bus Stop gears [2, 3, 4], nose 40, through | Bridge: brake over 0.7 from 5431, 286 km/h at 5,540, through | last row 7744 at 113.6 s
+dd_c lap 1: Bus Stop gears [2, 3], nose 48, through | Bridge: brake over 0.7 from 5432, 318 km/h at 5,540, through | last row 7727 at 113.6 s
+dg_a lap 1: Bus Stop gears [2, 3], nose 48, through | Bridge: brake over 0.7 from 5435, 330 km/h at 5,540, through | last row 7708 at 113.6 s
+dg_b lap 1: Bus Stop gears [2, 3], nose 47, through | Bridge: brake over 0.7 from 5435, 329 km/h at 5,540, through | last row 7714 at 113.6 s
+dg_c lap 1: Bus Stop gears [2, 3], nose 48, through | Bridge: brake over 0.7 from 5435, 328 km/h at 5,540, through | last row 7705 at 113.6 s
+de_a lap 1: Bus Stop gears [2, 3, 4], nose 37, through | Bridge: brake over 0.7 from 5432, 300 km/h at 5,540, through | last row 9393 at 131.1 s
+de_a lap 2: Bus Stop gears [2, 3], nose 41, through | Bridge: brake over 0.7 from 5433, 301 km/h at 5,540, through | last row 9392 at 244.1 s
+de_b lap 1: Bus Stop gears [2, 3], nose 43, through |  | last row 3711 at 62.2 s
+de_c lap 1: Bus Stop gears [2, 3, 4], nose 36, through | Bridge: brake over 0.7 from 5433, 327 km/h at 5,540, through | last row 9393 at 130.5 s
+de_c lap 2: Bus Stop gears [2, 3, 4], nose 36, through | Bridge: brake over 0.7 from 5446, 337 km/h at 5,540, through | last row 9393 at 241.9 s

@@ -1,0 +1,9 @@
+# E's carry (D1012, land handed on, 2027-01-01 19:5x)
+- **The brake after the jump is solved in the game:** SETTLE=2 in the seat (branch e-d1012 0fa5d15). Hard landings: as it is 7 of 14 lost, kept 0 of 14; whole laps 4 of 4 home: 113.36, 112.22, 112.07, 111.68. Not quicker than 111.65 (D1011). He: 101.22.
+- **What makes a landing hard:** planned 416 km/h at the lip the jacks are held 0.56 s, at 415 0.43. Long hold: brake let go 6 of 14; short: 0 of 42. The short hold over 416 is not driven.
+- **The next loss:** a change up to third with the nose 59 to 62 out at row 5,780, all five that spun at 5,836 to 5,872. No change up with the nose out: small, beside FIRST_NOSE (t180_feet.lua). Not built.
+- **It can brake too deep:** 232 km/h at row 5,580 costs 0.7 s in the Bridge Turns; he has 327 there, one full press 0.8 to 0.9 s after the touch, once the hops are over.
+- The practice car has no SETTLE (Alpha's driver/brain/place; through.rs is its neighbour). A driver practised without it meets it in the game.
+- **Bench before the jump:** row 3,980, --more 12, --end 5900, 21 s a pass; row 4,640 did not match. Hard landings: shown 0.55 in t180_car.txt (carg_long.sh). All in Z:/consonance/e-d1012/land: plan.sh, build.sh, open.sh, laps.sh <settle> <names>, then byname.py <set> (names from the physics; landings.py alone can slip names). Spin: spin.py.
+- drive3.sh wants the full name: e_d906_sb_a:thunderhead_raceway:no_dogbowls. named.cjs: <name>=<tsv>@t0-t1.
+- Hold guard at the head of EVERY shell command. Read a recording once, not once a row. He watches: answer him first, plainly.
