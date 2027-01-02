@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# the whole map, then the one carried by its own script, both packed. $1: how many GB the writing may take (14: one hand; 30: two)
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo HOLD; exit 9; }
+export NO_COLOR=1; unset FORCE_COLOR; D=Z:/consonance/b-d1007-map; cd C:/consonance-scratch/b-d988 || exit 1
+[ -z "$(git status --porcelain -- src app tools)" ] || { echo "not committed"; exit 8; }
+mkdir -p $D/map $D/carried; git rev-parse HEAD > $D/map/written_from.txt; t=$SECONDS
+node C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "B D1007 map: the whole map written, up to $1 GB, 15 to 40 minutes" -- node --no-warnings tools/world-make.cjs --out $D/map/t180b_world_look --look $D/paint --once --jobs 2 --gb $1 --no-small --carry $D/carried/t180b_world_look > $D/write.log 2>&1; rc=$?; echo "rc $rc after $((SECONDS-t)) s"; tail -12 $D/write.log; exit $rc

@@ -1,0 +1,18 @@
+ridden: roads 106 points 2100805 | holes, kinks, walls new [0, 1221, 13] old [0, 1221, 13] | unlike the old map: []
+drawn: roads 106 points 2100805 past 12.5 mm 138 nothing drawn 0 [('the gooseneck', 2), ('to the nuclear plant', 1), ('town, side street 1', 1), ('canyon, north arm', 1), ('behind the stands', 2), ('the tower way', 5), ("the town's main street", 18), ('the road north', 48), ('town, main street', 59), ('canyon, second loop', 1)]
+felt0: FELT, mm: how far apart the two heights are under a wheel (half of the points, 99 %, 99.9 %, the worst), and how much more half a metre throws it (99 %, 99.9 %, the worst):
+  the rim loop, north: 241840 of 241840 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the west rim: 130120 of 130120 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  rim road: 98680 of 98680 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the gooseneck: 76880 of 76880 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the rim loop, south past the gap: 52490 of 52490 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the north descent: 46560 of 46560 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  over the river: 43200 of 43200 points; height 0.00
+felt1: FELT, mm: how far apart the two heights are under a wheel (half of the points, 99 %, 99.9 %, the worst), and how much more half a metre throws it (99 %, 99.9 %, the worst):
+  the rim loop, south: 143065 of 143065 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the south loop: 140760 of 140760 points; height 0.00 0.05 0.37, 0.43 at -1413.1,-1027; thrown 0.00 0.00, 0.08 at -1421,-1033.9
+  the east rim: 112120 of 112120 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the north rim: 95640 of 95640 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the rim loop, south to the gap: 71320 of 71320 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the south face: 49320 of 49320 points; height 0.00 0.00 0.00, 0.00 at null; thrown 0.00 0.00, 0.00 at null
+  the mountain road: 45200 of 4

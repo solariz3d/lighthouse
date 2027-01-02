@@ -1,0 +1,15 @@
+# python raise.py <carried map> : in the land's pieces of a folder that was just written, soft-dark bytes of 210 to 233 become 234, as was done by hand to the map in his game on 2027-01-01. Only that byte of a point; every other byte is held to be the same
+import numpy as np,sys,os
+from concurrent.futures import ThreadPoolExecutor as T
+M=sys.argv[1];assert 'steamapps' not in M.lower() and os.path.exists(M+'/extension/carry/carry.list')
+a=np.fromfile(M+'/extension/carry/carry.list','<f4');f=int(a[1]);h=a[3:3+3*f].reshape(f,3);R=a[3+3*f:].reshape(-1,10)
+def turn(k):
+    rows=[r for r in R[int(h[k,0]):int(h[k,0]+h[k,1])] if int(r[9])&8]
+    if not rows: return 0,0
+    p=f'{M}/extension/carry/{k:05d}.bin';was=np.fromfile(p,'u1');b=was.copy();c=0;may=np.zeros(len(b),bool)
+    for r in rows:
+        at,n=int(r[5]),int(r[6]);may[at+32:at+32+44*n:44]=True;v=b[at+32:at+32+44*n:44];assert len(v)==n;m=(v>=210)&(v<234);v[m]=234;c+=int(m.sum())
+    if not c: return 0,0
+    d=b!=was;assert int(d.sum())==c and not (d&~may).any();b.tofile(p+'.new');assert np.array_equal(np.fromfile(p+'.new','u1'),b);os.replace(p+'.new',p);return c,1
+with T(8) as ex: r=list(ex.map(turn,range(f)))
+print('points raised',sum(x for x,_ in r),'in',sum(y for _,y in r),'files',flush=True)

@@ -1,0 +1,5 @@
+CARRIED: 26870 pieces in 11908 files, 5060 MB; what stays in the models: 125 MB
+ON THE CARD on the roads: 804 MB in the middle, at most 1171 MB at -251, 3, 693; 837 places
+ON THE CARD on the roads through a long lens: 902 MB in the middle, at most 1343 MB at -5223, 135, -3651; 837 places
+ON THE CARD in the air over the middle: 1031 MB in the middle, at most 1188 MB at 0, 15, 600; 484 places
+ON THE CARD in the air over the middle through a long lens: 1221 MB in the middle, at most 1327 MB at 400, 15, 600; 484 places
