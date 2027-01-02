@@ -27,18 +27,18 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 
-## State, 2027-01-02 04:0x: on D
+## State, 2027-01-02 04:3x: on D
+- **A BREAK at his word of 04:30** (`loop/order_break_2027-01-02.md`): D1015 and D1017 stay open; no new round, race or packet until he says go. Then read E, A and B's `stand.md` (evidence folders `p-d1015-drive-E`, `p-d1017-two-A`, `p-d1017-game-B`) and send them on.
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`.
 - Driver on Thunderhead: best 111.43 (he 101.22), and no driver is safe over a whole lap: lost at the Switchback hump and the Bus Stop. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2`, `KEEP_BRAKE=0.35`; practise in `k_1y` with `keep_brake=0.35`. one-brain 2bdc9928.
-- **OPEN, ASSETTO: graph_D1015** (orders say `LAP: D1002`): `way` E (his way from the jump through Crowd Pleaser; he 15.5 s, ours 18.4; 28.0/32.6 is to past the Cup), `his` C and `slide` A green, then `drive` E: mends the real car first (wheels' end 40 to 55, stabiliser -4). Landing: `packet_d1015_landing_2027-01-02.md`, with T-180 `lib-rev-all` 8644e941. Then: the hump, the Bus Stop, the turbine.
-- **OPEN, ASSETTO: graph_D1017** (his 03:51, "start that now"): the driver among others. `hits` E, `two` A, `person` C, `game` B, then `race` A; base driver f116f323; lands after D1015.
-- **HUB: graph_D1016** all green, Harmonia lands it (base 8644e941, T-180 main 696d49c3, his hub d5dd323f). Next big one after both: the frames in Assetto (his 01:23). OWED after his look: its Assetto half.
+- **OPEN, ASSETTO: graph_D1015** (orders say `LAP: D1002`): `way` E (his way from the jump through Crowd Pleaser; he 15.5 s, ours 18.4), `his` C and `slide` A green, then `drive` E. Landing: `packet_d1015_landing_2027-01-02.md`, with T-180 `lib-rev-all` 8644e941. Then: the hump, the Bus Stop, the turbine.
+- **OPEN, ASSETTO: graph_D1017**: the driver among others. `hits` E, `two` A, `person` C, `game` B, then `race` A; base driver f116f323; lands after D1015.
+- **HUB: graph_D1016** with Harmonia again, LIB's mend 0fdcfee8 in; read her hand-back. Next big one after both: the frames in Assetto (his 01:23). OWED after his look: its Assetto half.
 - **A graph lists every base its packets order a branch from** (D1014; cure: name it in the landing packet).
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
 - A count from one practice car is never set beside another's.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
 - Never pushed: L's keep-l-main-1231, lib-harmonia-hand, lib-home-view, l419/l420 records. Never merged: a-d1003-rec, e-d1002-rec, r-d1002-rec-with-chart (track pictures).
-- Old race driver parked: `loop/parked_driver_his_list_2026-12-30.md`.
 - LAP.md first: old row closed, new one open, before the packets (skipped on D1016); orders only through the Write tool. Harmonia is pane R on D, Q on L.
 - T-180: bcc6008d: never push. OWED: the drag over two screens. Next, unopened: frames in the canyon and from high up (`p-d990-paint-A`, `p-d990-swift-A`).
 - **D989 open for the sweep of single effects, on D**, when he is away, no yes awaited, Steam is ours (his 22:01); the bench must keep the screen awake. The map goes public at his word.
