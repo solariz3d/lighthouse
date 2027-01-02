@@ -1,0 +1,21 @@
+dr_cd 1 s 46.4 lip 415 hold 0.43 flight part after 5,700: none heat 273 273 7300: 263 d 3.77 7355: 207
+dr_cd 2 s 46.4 lip 412 hold 0.46 flight part after 5,700: none heat 273 273 7300: 263 d 3.68 7355: 206
+dr_ca 1 s 46.8 lip 415 hold 0.43 flight part after 5,700: none heat 273 273 7300: 263 d 3.74 7355: 204
+dr_ca 2 s 46.6 lip 415 hold 0.43 flight part after 5,700: none heat 273 273 7300: 263 d 3.66 7355: 207
+sb_a 1 s 47.4 lip 416 hold 0.55 flight part after 5,700: (7591, 7594, 5) heat 273 273 7300: 263 d 3.71 7355: 237
+sb_a 2 s 46.6 lip 416 hold 0.55 flight part after 5,700: none heat 273 273 7300: 262 d 3.54 7355: 205
+sb_b 1 s 46.2 lip 416 hold 0.56 flight part after 5,700: none heat 273 273 7300: 264 d 3.83 7355: 236
+sb_b 2 s 46.2 lip 415 hold 0.43 flight part after 5,700: none heat 273 273 7300: 260 d 3.25 7355: 206
+de_a 1 s 47.2 lip 416 hold 0.55 flight part after 5,700: none heat 273 273 7300: 261 d 3.53 7355: 204
+de_a 2 s 47.5 lip 416 hold 0.55 flight part after 5,700: none heat 273 273 7300: 264 d 3.75 7355: 209
+de_c 1 s 46.4 lip 415 hold 0.43 flight part after 5,700: none heat 273 273 7300: 263 d 3.78 7355: 216
+de_c 2 s 46.2 lip 416 hold 0.55 flight part after 5,700: none heat 273 273 7300: 263 d 3.73 7355: 207
+dg_a 1 s 46.8 lip 414 hold 0.43 flight part after 5,700: (7576, 7649, 104) heat 273 273 7300: 264 d 3.78 7355: 245
+dg_b 1 s 46.7 lip 414 hold 0.43 flight part after 5,700: (7577, 7649, 102) heat 273 273 7300: 264 d 3.82 7355: 242
+dg_c 1 s 46.5 lip 413 hold 0.43 flight part after 5,700: (7577, 7649, 101) heat 273 273 7300: 264 d 3.79 7355: 245
+dd_b 1 s 47.0 lip 411 hold 0.46 flight part after 5,700: (7589, 7649, 76) heat 273 273 7300: 269 d 3.85 7355: 252
+dd_c 1 s 46.7 lip 410 hold 0.47 flight part after 5,700: (7597, 7649, 70) heat 273 273 7300: 266 d 3.78 7355: 238
+dr_pd 1 s 46.7 lip 414 hold 0.43 flight part after 5,700: none heat 273 273 7300: 260 d 3.40 7355: 213
+dr_pd 2 s 46.4 lip 415 hold 0.55 flight part after 5,700: none heat 273 273 7300: 259 d 3.33 7355: 211
+dr_pc 1 s 46.3 lip 415 hold 0.55 flight part after 5,700: none heat 273 273 7300: 261 d 3.44 7355: 215
+dr_pc 2 s -177.7 lip 416 hold 0.55 flight part after 5,700: (5700, 5795, 149) heat 0 0 7300: 0 d 0.00 7355: 0

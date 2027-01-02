@@ -1,0 +1,9 @@
+CUP D1013, the passes at the Cup Corner (E). In the game, real car, his gears, one opening, 21:22 to 21:32 on 1 January. READ THIS, Alpha: no cause is named here, on purpose.
+11 passes in the order driven (the game was closed from outside in the 11th, after that car had left the road). Put down at row 3,980, before the jump; end at row 7,700. The car's own landings.
+Ways: Ckeep, Cfree = driver Z:/consonance/e-d1011/drive/versions/C312-end; Pkeep, Pfree = Z:/consonance/e-d1012/drive/versions/P401-end; keep: with SETTLE=2, free: without it. All with GAS_THROUGH=0.35.
+four/forces.tsv     every physics step, rows 4,050 to 7,700, tab separated with a head line: pass, lost, row, t, x y z, kmh, gear, rpm, gas, brake, steer, hdg, vdir, pitch, roll .., then wheel by wheel. Do NOT use its column `lost`: it says 0 for cars that ran 13 m wide and stood again.
+four/decisions.tsv  every decision, rows 7,230 to 7,450: pass, lost (same warning), then the columns of seat_read.js (first the car and the presses, then the page; where a name comes twice the later one is the page's).
+four/seat.tsv       every decision from row 7,200 to the end, unnamed, in the order above. four/bench.txt: the starts and the memories.
+OVER THE EDGE out of the corner (more than 10 m right of the middle; cars that stay on are at 6 to 8 m): Pkeep.1 Pfree.1 Pkeep.2 Pfree.2 Pkeep.3 Pfree.3 Ckeep.3.
+STAYED ON: Ckeep.1 Cfree.1 Cfree.2 Ckeep.2.
+four/table.txt: speed and place at 7,300 and 7,355 and the brake between, pass by pass.

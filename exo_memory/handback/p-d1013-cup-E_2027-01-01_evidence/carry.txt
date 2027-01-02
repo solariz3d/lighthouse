@@ -1,0 +1,8 @@
+# E's carry (D1013, cup handed on, 2027-01-01 22:0x)
+- **The Cup Corner is solved for P401-end: KEEP_BRAKE=0.35** in the seat (branch e-d1013 7b236a0). Over the edge 0 of 6 with it (bench 3, laps 3), 9 of 9 without. Whole laps 3 of 4 home, 113.75 to 113.79. Half a brake spins it. The 288 km/h limit came after the drives: not driven yet.
+- It was the practice, not SETTLE: P401-end goes over with and without it alike.
+- **C312-end (best 111.43) is less safe than "8 of 9":** out of Crowd Pleaser at 232+ km/h (row 6,480; else 214) it begins no brake at the Cup, 3 of 5 times. No rule of ours helps that.
+- **The keeper wants, in his words:** the bend before Crowd Pleaser sent (rows 5,885 to 6,080: he 203 to 229 at the least, 80 degrees sideways, second, flat; ours 100, first) and the turbine used more on straights and at an angle, never hot (he 24.3 s a lap, ours 18.8; our heat is half of the limit). He watches the passes and closes the game when he has seen enough; he asked why the same one falls again: say early that bench passes learn nothing.
+- Bench from the jump past the Cup: Z:/consonance/e-d1013/cup: plan.sh <folder> <starts> <seed> <name>=<weights>@<lap>+<settle>[:<brake kept>], build_bench.sh, open.sh, cup_table.py, live.py (each pass while it runs), 49 s a pass. Six passes settle a driver that always falls: look with live.py and stop (<plan>/bench.txt.stop).
+- laps.sh <weights> <names> builds whole laps with all three rules; then e-d1006/drive3.sh, two_places.py, acted.py (where the kept brake pressed).
+- Hold guard at the head of EVERY shell command. Never grep -r over Z:/consonance. His recordings' rows never into a repository (before_pleaser.txt stays on Z).

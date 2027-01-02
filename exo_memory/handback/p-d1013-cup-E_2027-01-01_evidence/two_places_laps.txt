@@ -1,0 +1,10 @@
+Cup Corner, by speed at row 7,355: km/h 7355 | 7300 | 7450 | full brake s 7,300 to 7,360 | d at 7,450 | widest d out of it
+ 208 |  264 |  204 | 0.16 | -1.21 |  -5.95 through eb_p2.2
+ 208 |  263 |  208 | 0.18 |  0.14 |  -6.04 through eb_p1.2
+ 211 |  264 |  214 | 0.18 |  0.53 |  -6.02 through eb_p1.3
+ 262 |  259 |  257 | 0.00 |  5.74 | -19.01 LOST    eb_c1.2
+Switchback hump, by place at row 3,640
+ 0.57 m  239 km/h through eb_p2.2
+ 0.86 m  238 km/h through eb_p1.2
+ 1.46 m  236 km/h through eb_p1.3
+ 8.44 m  188 km/h through eb_c1.2
