@@ -1,10 +1,9 @@
-# E's carry (D1012, drive handed on, 2027-01-01 21:1x)
-- **The driver to drive: C312-end, GAS_THROUGH=0.35, SETTLE=2.** Home 8 laps of 9 in the game, best **111.43** (de_c, lap 2). He: 101.22. Weights Z:/consonance/e-d1011/drive/versions/C312-end. Branch e-d1012-join e4b49da (Alpha's a-d1012 in it; the practice car has the row settle=2).
-- **Today's practice in k_1y made drivers the game loses:** C411-1 0 of 3, P401-end 0 of 3; five of the six out of the Cup Corner. The jump: 0 of 60 lost on hard landings, all three drivers.
-- **The Cup Corner in one number:** km/h at row 7,355. To 237 through (15 of 15), from 238 lost (5 of 5). Full brake from 7,300 to 7,360: home 0.12 to 0.37 s, lost 0.03 to 0.08. Practice passes there at 214 to 222 and sees no danger. C312-end was at 236 and 237 twice (sb_a, sb_b, first laps). NEXT PIECE: why the brake is short there in the game.
-- **The Switchback hump:** over 9.5 m out at row 3,640 lost (3 of 3: dr_cc, dd_a, de_b), to 8.8 through. Only C312-end's line has it; P's line goes by at -0.5 to 0.9 m and 242 km/h.
-- k_1z (Alpha) is for the Bus Stop and the dip only; k_1y stays the one to practise in, and its word on a new driver is not enough.
-- Before whole laps: bench the Cup Corner (start well before 7,000), as the jump was benched. two_places.py <drives> sorts both places.
-- Tools, all in Z:/consonance/e-d1012/drive: six.sh, side.cjs <set> s2 <versions> --th 96 --ce 24 --seed N (--th in 24s), plan.sh and build_bench.sh (several drivers, one opening), laps.sh <weights> <names>, tail.py, hold.py, sections.py. cargo needs ~/.cargo/bin in PATH; heavy-run wants the full path of bash.exe.
-- named.cjs: he = C:/consonance-scratch/lib-research-1231/data/new_2026-12-30_044329_thunderhead.tsv@17-121.
-- Never grep -r over Z:/consonance. Hold guard at the head of EVERY shell command. He watches: answer him first, plainly.
+# E's carry (D1013, drive handed on, 2027-01-02 00:2x)
+- **No new driver came out of D1013.** C512-1 (practised from C312-end with the kept brake in the practice car) passed the Cup bench 11 of 11 and came home 1 lap of 3, 113.92; C312-end with the kept brake 0 of 3. Best lap is still 111.43 (de_c); he 101.22.
+- **Three places lose the cars, each by one number:** Switchback hump, row 3,620: to 8.8 m left through (14 of 14), from 9.0 lost (5 of 5). Bus Stop, km/h at row 1,990: to 254 through (17 of 17), 256 one of two, 268 spun. Cup, row 7,355: 237/238. C512-1 and the P drivers go by the hump at 1 to 4 m, quicker too.
+- **The keeper, 01-01 23:16: "LOOK at my thunderhead lines bro to reference for the model"; 01-02: it slows far too much after the jump and in the turns behind it; too slow before Crowd Pleaser.** What sets him apart is the foot: flat 79 % of the lap for our 45, part gas 9 for 41. Jump to past the Cup he 28.0 s, ours 32.6 to 33.3.
+- **Tried tonight:** practice from starts of his lap with the foot let go (F60., G61.): six seeds, none flatter (44 to 50), none quicker. Taught before (D1008): his line, his button: no gain. NEXT: his way from the jump to Crowd Pleaser put straight on the controls, on the bench (one hard brake, then flat, nose thrown out, second gear); then a practice that pays for doing as he does.
+- **His recording's own row numbers are not ours** (off by up to 217 rows late in the lap): lay x, y, z on the road first (line/look2.py, named.cjs). I told him a wrong row by it once.
+- Practice car: row keep_brake=0.35 (branch e-d1013-join e80f530). roads/s3.txt. side.cjs has --spread; cup_judge.cjs judges the Cup from today's starts.
+- Board watcher: match on text and on role "harmonia" in any field, not on pane names; mine missed HUB IN. Read the board itself after 20 minutes.
+- Hold guard at the head of EVERY shell command. Never grep -r over Z:/consonance. His rows (line/line.pkl, begins_his.txt) never into a repository.
