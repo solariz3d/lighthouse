@@ -1,0 +1,20 @@
+Written 2027-01-01, before any car with the new row was built or run.
+
+THE ROW: wheels_slow=a,b: from a brake of a to one of b (0..1, what has come to the wheels) the four wheels take over the push to the side and the turning
+from the learnt tables. a and b are chosen ONLY on rolls of 0.12 and 0.36 s outside rows 7,280 to 7,380, by the turning missed on the brake with the nose 5 to 40 degrees out.
+
+MENDED, today's 20 laps laid down from 7,200 to 7,290, a third of the gas held, the lap's own driver:
+ BEGINS  the brake begins within 24 ms of the game's in the middle, and fewer than 15 in 100 never brake (k_1y 59 ms, 30 in 100; plain car)
+ LENGTH  brake s, 7,300 to 7,360, over the fifteen clean within 0.06 of the game's 0.28, and the five lost shorter than the clean
+ ORDER   the five lost laps are lost more often in practice than the fifteen others (drawn cars), by a margin over its own error
+ 7,200   the fifteen older drives from 7,200, where the game lost 12: nearer 12 than k_1y's 6.2
+NO WORSE THAN k_1y (beside it, same program, same seeds):
+ BUS STOP  whole laps lost, rows 2,000 to 2,250, 0.35 held, none, flat: not further from the game's 0 of 40, 6 of 20, 15 of 15 by more than 10 in 100; C312-end reported
+ JUMP      Echo's unseen passes, clean and lost: 0.11 and 0.28; each not more than 0.10 further from the game's 1 of 20 and 7 of 14
+ HIS       of his 47 moments lost after 1, 2, 2.7 s: not more than 3 more than 1, 6, 25
+ ROLLS     after 1 s on Thunderhead and Centrifuge: speed +0.15 km/h, nose +0.15 deg, place +0.05 m at most
+A car that misses is handed on as the lesser harm or not at all, and the miss is named.
+chosen on rolls outside the Cup: S2, wheels_slow=0,0.2 (21:34)
+CHOSEN 21:46, before any outcome of Z:/consonance/e-d1013/cup was laid down in a car (READY.txt, which names the lost passes, was read): Y98 = k_1y with the tables' side push times 0.98 and the wheels' side hold 0.9365 (the recorded forces' own figure). To be called k_2a.
+OUT: wheels_slow (right on the brake by itself, but more cars never brake), 0.96 (speed after 1 s 0.3 km/h worse), the springs (after the jump 0.61 of the clean landings lost).
+MISSED already: 'fewer than 15 in 100 never brake' (17 plain, 36 drawn), ORDER (lost 0.22 and 0.22).
