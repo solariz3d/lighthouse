@@ -31,7 +31,7 @@ Bench `world/surface-depth` (new); all pictures and figures `Z:/consonance/lib-d
 | timber, asphalt, sand | 12, 10, 12 | 7 to 8 |
 | concrete, adobe, paint, steel | 10, 8, 1.4, 1.6 | 3 to 4.5: not worth it |
 
-- Cost on his card, 2560 x 1440 with the whole screen one such surface, Assetto closed: 0.35 to 0.73 ms more at 16 steps, 0.33 to 1.1 at 32. His frame at 360 Hz is 2.78 ms. So NOT free in the worst view; less as less of the screen is near ground.
+- Cost on his card, 2560 x 1440 with the whole screen one such surface, Assetto closed: 0.27 to 0.73 ms more at 16 steps (four surfaces), 0.33 to 1.1 at 32. His frame at 360 Hz is 2.78 ms. So NOT free in the worst view; less as less of the screen is near ground.
 - Not covered: the bare desert has a shader of its own (`outside/desert.js`), which these ten do not dress; the kit's second layer of a scan, which costs again where two mix; a wall; an edge against the sky.
 - Mine, to put right: I told him concrete, "the stone floor in the new proto hall", would be among the best. It is among the least.
 - Next, at his word: clay, rock and gravel in the hub itself at 16 steps, `frame-times` with and without.
