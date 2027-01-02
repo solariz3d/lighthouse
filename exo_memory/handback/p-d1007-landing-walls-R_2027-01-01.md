@@ -33,7 +33,7 @@ The built program on a hidden desktop with its own data folder: it opens, 0 page
 Scans of what went up: 171 objects opened, none of the songs; 0 key-shaped lines; 0 film names. "Mail-like 2" and "server numbers 8" are bytes inside the land's `.bin` files.
 
 ## My corrections
-- I said on the board that the build would stay under 3 GB. It takes up to 6.6, so it cannot lie beside a game. Four tries were ended by my own guard as a game stood open or opened; the fifth went through, 21:55 to 21:59. He waited some half an hour longer for that.
+- I said on the board that the build would stay under 3 GB. It takes up to 6.6, so it cannot lie beside a game. Five tries were ended by my own guard, the first beside an open game and four as one opened; the sixth went through, 21:55 to 21:59. He waited some half an hour longer for that.
 - The first failed build was reported as "exit code 0": that was the last command of the line, not the build. The log said otherwise.
 
 ## What waits
