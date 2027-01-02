@@ -1,0 +1,18 @@
+CORRECTED 2027-01-01 by C, after a finer look: in 19 of 20 laps the foot eases 0.01 to 0.05 s BEFORE the push comes back, in clean laps too. So the returning push does not start the letting go; it decides, after 0.16 s, whether the foot goes back on. Why one lap goes back and its twin not: not known. The rule below stands.
+
+LAPS D1013 for Echo (C). From the record only; no game, no practice.
+1. The kept brake was NOT awake between rows 7,000 and 7,360 in any of the 20 laps. It wakes only on the landing behind the Thunderhead jump and is asleep again by row 5,579 at the latest. It has no part in this. Nor has the net's memory of it: a lap given another lap's memory 1.0 s or 0.3 s before the brake presses the same.
+2. WRONG IF, answered: inside C312 (12 laps, 2 quick) nothing before row 7,300 sets the quick ones apart by more than chance. It is the corner itself.
+3. What happens. Every lap begins the brake at row 7,299 to 7,306. For 0.1 to 0.2 s all feel `push_along` fall to about nought, all but dd_b press 0.45 to 0.66. Then it comes back:
+   clean C312: mostly under 330, the foot goes back on the brake, no gas for 0.73 to 0.91 s
+   clean P301: it comes back to 440 to 500 and the foot lets go for a moment, but brakes again
+   the lost: back at 300 to 600 by 0.24 s, the foot is on the gas after 0.23 to 0.55 s.
+   Only `push_along` does it: the same net given a clean lap's `push_along`, all else its own, brakes 0.15 to 0.26 s of full brake instead of 0.02 to 0.08. Speed, place, nose, turning, own foot, road: nothing.
+4. He, one pass: full brake from row 7,317 to 7,363, 0.63 s, from 335 to 235 km/h, nose 28 out when he begins. Never eased.
+THE RULE TO TRY: a brake pressed while the nose is already more than 20 degrees out is kept at the hardest it has been for 0.6 s from the press.
+   - Trigger at 0.25 of brake, not 0.5: dd_b never asked more than 0.27.
+   - On the record the five would have 0.16 to 0.32 s of full brake in those 0.6 s, the clean C312 have 0.18 to 0.23 (the quick ones 0.11, 0.13). dd_b at 0.16 is the doubtful one.
+   AGAINST IT: it also speaks at about five or six other places in every CLEAN lap, near rows 1,550 1,949 2,187 3,630 4,468 5,800 8,761. There a short brake is right. Count the time and the cars there too, not only the Cup. Need over press of the road ahead does not tell those bends from this one.
+   Not known: whether a kept brake with the nose out still turns in. The record cannot say.
+5. dd_b only: the held gas (GAS_THROUGH) had the foot from row 7,259 to 7,280, and it came to the corner 3 to 10 km/h quicker than the others.
+Files: Z:/consonance/c-d1013/laps (held.py, swap.py, t1.txt)

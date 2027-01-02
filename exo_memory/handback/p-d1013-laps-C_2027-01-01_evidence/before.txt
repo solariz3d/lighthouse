@@ -1,0 +1,8 @@
+['sb_a.2', 'sb_a.3', 'sb_b.2', 'sb_b.3', 'de_a.2', 'de_a.3', 'de_c.2', 'de_c.3', 'dr_ca.2', 'dr_ca.3', 'dr_cd.2', 'dr_cd.3']
+quick pair: share of (kind,row) where both lie outside the other ten, same side: 0.011; of all 66 pairs, as much or more: 43; middle pair 0.016
+5600 6400 0.004 as much or more 57
+6400 7000 0.016 as much or more 31
+7000 7300 0.022 as much or more 19
+kinds most outside 7000-7300: [(0.1, 'weight'), (0.1, 'way'), (0.1, 'foot'), (0.07, 'turbine'), (0.03, 'yaw'), (0.03, 'stick')]
+first laps beside second: kinds and rows where all six of one lie beyond all six of the other
+[('slip0', 1)]
