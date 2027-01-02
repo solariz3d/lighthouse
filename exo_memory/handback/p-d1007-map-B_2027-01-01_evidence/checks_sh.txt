@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# the new map beside the old one: parts that do not need each other, at the same time; each with its log and its longest time
+[ -f /c/Consonance/data/heavy-run.hold ] && exit 9
+export NO_COLOR=1; D=Z:/consonance/b-d1007-map; N=$D/map/t180b_world_look; O=Z:/consonance/c-d990/map/t180b_world_look; C=$D/carried/t180b_world_look; T=C:/consonance-scratch/b-d988; K=$D/checks; mkdir -p $K; cd C:/consonance-scratch/b-d988-rec || exit 1
+part() { local n=$1 cap=$2 b=$3 t0=$SECONDS; shift 3; timeout -k 10 $cap node --no-warnings --max-old-space-size=8000 consonance/benches/bench.js use world/$b --seat B${n//_/} --out $K/$n "$@" > $K/$n.txt 2>&1; echo "$n rc $? after $((SECONDS-t0)) s"; }
+G="--new $N/ground.kn5 --checkout $T"
+case $1 in
+ roads) for k in 0 1; do part felt$k 600 two-grounds $G --old $O/ground.kn5 --ask felt,roads --ways Z:/consonance/b-d989/ways_$k.json --rows 20 & part drawn$k 600 two-grounds $G --ask drawn --drawn $N --wide 0.0125 --thin 0.03 --ways Z:/consonance/b-d989/ways_$k.json --rows 60 & done; wait;;
+ things) part gone 600 gone-or-new --old $O --new $N --cell 1 --jobs 4 --rows 80 --least 5 & part floors 900 two-grounds $G --old $O/ground.kn5 --ask floors,kinds --rows 40 & part weight 600 kn5-weight --kn5 $O,$N --by file --same no --top 90 & wait;;
+ eyes) for w in new; do F=$N; [ $w = old ] && F=$O; part pic_$w 600 kn5-picture --kn5 $F --checkout $T --stops $D/views.json --air yes --size 1280x720 --reach 3 & done; wait;;
+ carried) cd $T; G0=G:/SteamLibrary/steamapps/common/assettocorsa/content/tracks/t180b_world_look
+  for p in old:$O new:$N; do node --no-warnings --max-old-space-size=3000 tools/world-stream.cjs ${p#*:} --way script --tell > $K/card_${p%%:*}.txt 2>&1 & done
+  node --no-warnings C:/Users/nname/Desktop/lighthouse/exo_memory/handback/p-d990-paint-A_2026-12-29_evidence/stands_once.cjs $T $N $C > $K/stands_once.txt 2>&1 &
+  for p in new:$C; do node --no-warnings tools/world-make.cjs --weigh ${p#*:} > $K/drive_${p%%:*}.txt 2>&1 & done
+  python $D/farlight.py $G0 $C > $K/farlight.txt 2>&1 & wait; tail -n 9 $K/card_*.txt $K/drive_*.txt $K/farlight.txt | cut -c1-260; tail -3 $K/stands_once.txt;;
+esac

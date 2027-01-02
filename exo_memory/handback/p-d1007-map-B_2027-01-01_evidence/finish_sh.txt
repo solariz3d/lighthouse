@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# what is left, each step only when nobody holds the machine: the near copies' light as in his map today, packed again, sums and label anew, the roads in sum, the pictures in one sheet
+D=Z:/consonance/b-d1007-map; M=$D/carried/t180b_world_look; export NO_COLOR=1; cd /z/consonance/b-d1007-map || exit 1
+H=/c/Consonance/data/heavy-run.hold
+clear() { for i in $(seq 1 180); do [ -f $H ] || return 0; sleep 5; done; echo "the hold stood 15 minutes"; exit 9; }
+clear; echo "begin $(date +%H:%M:%S)"
+[ -f $H ] && exit 9; python raise.py $M || exit 1
+( clear; python farlight.py $M ) &
+( clear; python roads.py ) &
+( clear; cd checks && ffmpeg -v error -y $(for n in w080 w047 w017 w124; do echo -i pic_old/$n.png -i pic_new/$n.png; done) -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[4][5]hstack[c];[6][7]hstack[d];[a][b][c][d]vstack=4,scale=1600:-1" -q:v 3 ../walls_old_left_new_right.jpg; echo "sheet rc $?" ) &
+wait; clear
+cd C:/consonance-scratch/b-d988 || exit 1
+node C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "B D1007 map: packed again, 4 minutes at most" -- node --no-warnings tools/world-make.cjs --pack $M > $D/pack.log 2>&1; echo "pack rc $?"; grep "on the drive" $D/pack.log
+cd /z/consonance/b-d1007-map; clear
+node label.cjs $M $D/t180b_world_look.sha256 "2027-01-01 new canyon walls" || exit 1
+wc -l < t180b_world_look.sha256; echo "end $(date +%H:%M:%S)"

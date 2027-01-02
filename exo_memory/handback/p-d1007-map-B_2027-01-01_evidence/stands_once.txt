@@ -1,0 +1,11 @@
+dressed by a template: look_glow, look_water_63_89_89, look_window_20, look_window_110, look_window_100, look_window_46, look_window_15, look_window_150, river_water
+  look_glow: 851 meshes in their models
+  look_water_63_89_89: 248 meshes in their models
+  look_window_46: 46 meshes in their models
+  look_window_20: 20 meshes in their models
+  look_window_15: 19 meshes in their models
+  look_window_100: 44 meshes in their models
+  look_window_110: 4 meshes in their models
+  look_window_150: 9 meshes in their models
+  river_water: 18 meshes in their models
+each as it was, once; paints of carried pieces: 830, of them dressed by a template: 0

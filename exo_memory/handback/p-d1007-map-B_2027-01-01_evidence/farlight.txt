@@ -1,0 +1,1 @@
+carried/t180b_world_look land points under 210: 5243465, 210 to 233: 0 (at 210 itself 0), 234 and over: 26194557

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# the land's eight pictures, painted for the new walls, four programs at a time (some 16 GB)
+[ -f /c/Consonance/data/heavy-run.hold ] && { echo HOLD; exit 9; }
+export NO_COLOR=1; unset FORCE_COLOR; D=Z:/consonance/b-d1007-map; cd C:/consonance-scratch/b-d988 || exit 1
+[ -z "$(git status --porcelain -- src app tools)" ] || { echo "not committed"; exit 8; }
+git rev-parse HEAD > $D/painted_from.txt; t=$SECONDS
+node C:/Users/nname/Desktop/lighthouse/consonance/tools/heavy-run.js --run --priority belownormal --cmd "B D1007 map: the land painted, 4 programs, some 16 GB" -- node --no-warnings tools/world-ac.cjs --paint $D/paint --jobs 4 > $D/paint.log 2>&1; rc=$?; echo "rc $rc after $((SECONDS-t)) s"; ls $D/paint | wc -l; exit $rc

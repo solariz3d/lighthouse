@@ -1,0 +1,2 @@
+const T='C:/consonance-scratch/b-d988/',C=require(T+'src/export/worldcarry.js'),K=C.rules();const eyes={seat:[-20,1.5,20],hub:[-60,12,60],'hub, 300 m up':[0,300,0],'rim loop':[-7280,30,-4500],'canyon road':[2016,10,-1280],'town':[66,6,-1428]};
+console.log(JSON.stringify(K));const p=C.planOf(process.argv[2]);console.log(process.argv[3],'stays',(p.stay/1e6).toFixed(0),Object.entries(eyes).map(([n,e])=>`${n}: ${(C.heldAt(p,e,K.KEEP,K.WIDE)/1e6).toFixed(0)}`).join(', '));

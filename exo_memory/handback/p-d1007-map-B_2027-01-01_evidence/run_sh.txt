@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# waits until no game has run for a minute and there is room; then the paint, then the two maps. It ends its own run if the machine falls under 4 GB free twice in a row; what is finished is kept, and the next start goes on from there
+D=Z:/consonance/b-d1007-map; free() { powershell -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB)" | tr -d '\r'; }
+game() { tasklist //NH | grep -qiE '^(acs|acs_x86)\.exe'; }
+ready() { q=0; for i in $(seq 1 700); do if game || [ -f /c/Consonance/data/heavy-run.hold ]; then q=0; else q=$((q+1)); [ $q -ge 6 ] && [ "$(free)" -ge "$1" ] && return 0; fi; sleep 10; done; echo "no room in two hours"; exit 7; }
+guarded() { "$@" & local p=$! low=0 w f; while kill -0 $p 2>/dev/null; do sleep 4; f=$(free); [[ "$f" =~ ^[0-9]+$ ]] || continue; if [ "$f" -lt 4 ]; then low=$((low+1)); else low=0; fi
+  if game; then w=$(cat /proc/$p/winpid); echo "a game opened at $(date +%H:%M:%S): I give way"; taskkill //PID $w //T //F >/dev/null; return 5; fi
+  if [ $low -ge 2 ]; then w=$(cat /proc/$p/winpid); echo "only $f GB free at $(date +%H:%M:%S): I end my run"; taskkill //PID $w //T //F >/dev/null; return 6; fi; done; wait $p; }
+if [ "$(ls $D/paint/*.dds 2>/dev/null | wc -l)" -lt 16 ]; then ready 22; echo "paint $(date +%H:%M:%S), $(free) GB free"; guarded bash $D/paint.sh || exit $?; fi
+ready 28; f=$(free); gb=14; [ "$f" -ge 44 ] && gb=30; echo "write $(date +%H:%M:%S), $f GB free, up to $gb"; guarded bash $D/write.sh $gb
