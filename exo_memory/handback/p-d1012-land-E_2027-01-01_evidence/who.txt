@@ -1,0 +1,18 @@
+drive       no  v touch  v5440  v5540  landing ends  s to 5540 | s: brake wished, brake pressed, gas over a brake wish, of it rule, gas wished after first brake
+lg43a     1    409    408    302    5454   1.54 |  1.06  1.06  0.00  0.00  0.00  first brake at row 5442
+lg43a     2    411    412    305    5471   1.55 |  1.06  1.03  0.00  0.00  0.00  first brake at row 5441
+lg43b     1    411    412    323    5529   1.50 |  0.95  0.86  0.00  0.00  0.00  first brake at row 5449
+lg43b     2    411    410    314    5509   1.49 |  1.04  0.94  0.00  0.00  0.00  first brake at row 5440
+gr43a     1    415    417    396    5508   1.36 |  0.38  0.35  0.04  0.00  0.52  first brake at row 5442
+gr43b     1    411    412    305    5471   1.55 |  1.01  1.01  0.00  0.00  0.00  first brake at row 5446
+gr43b     2    415    416    389    5506   1.38 |  0.64  0.54  0.08  0.00  0.29  first brake at row 5442
+dr_ca     1    426    417    315    5454   1.48 |  1.10  1.10  0.00  0.00  0.00  first brake at row 5432
+dr_ca     2    425    415    328    5531   1.46 |  1.09  0.96  0.00  0.00  0.00  first brake at row 5432
+dr_cd     1    426    415    338    5506   1.44 |  1.07  0.96  0.04  0.04  0.01  first brake at row 5431
+dr_cd     2    424    416    335    5533   1.42 |  1.07  0.91  0.02  0.02  0.00  first brake at row 5433
+dr_ce     1    434    433    411    5492   1.22 |  0.41  0.28  0.08  0.08  0.49  first brake at row 5441
+dr_pc     1    431    429    341    5487   1.33 |  0.98  0.95  0.02  0.02  0.01  first brake at row 5439
+dr_pc     2    431    420    393    5510   1.38 |  0.70  0.41  0.24  0.24  0.31  first brake at row 5432
+dr_pd     1    424    413    326    5506   1.45 |  1.06  0.94  0.01  0.01  0.02  first brake at row 5433
+dr_pd     2    434    427    340    5483   1.38 |  1.06  1.00  0.00  0.00  0.00  first brake at row 5433
+dr_pe     1    429    420    402    5512   1.33 |  0.50  0.30  0.18  0.18  0.46  first brake at row 5434
