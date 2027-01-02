@@ -1,13 +1,11 @@
-# E's carry (D1008, drive handed on, 2027-01-01 15:2x)
-- **In the game, Thunderhead, his gears, two laps whole for the first time, twice:** q1_as1_43-end with FIRST_NOSE=15 and the landing mend: 114.28, 114.28, 114.07, 113.92. He: 101.2. Branch e-d1008-join 8440210.
-- **The landing mend:** after a jump a brake asked for came out as 0.3 of gas (t180_air.lua). It was the seat, not the driver. Lost laps: ask first who had the pedals (who_has_the_foot.py: what the net asked beside what was pressed, by phase).
-- **The Bus Stop is not safe, only wider:** 7 of 7 in second, but the nose goes to 58 and the edge is there; seed 101 went to 60 and was lost twice, in second, flat. He stays at 30 to 34: gas BEFORE the nose goes.
-- **Neither practice car knows that edge:** k_1x loses 56 of 96 of the good one and the bad one alike, k_1w nobody. Do not choose a version for the Bus Stop by either.
-- Seed 102 (Z:/consonance/e-d1008/versions/joinw102-end): 2 s quicker in practice, falls only at 4,500-4,750 and 7,500-7,750.
-- Where the 13 s are: Bridge Turns 1.95, Crowd Pleaser 1.37, Spiral 1.28, Cup 0.83, Springboard 0.72.
-- Tried and out: gas flat or off. Survivors look quick; count who comes home beside the time.
-- A swap of one input: only what was felt BEFORE the act, or the act's own echo is named the cause.
-- Build: SET="TOP_RPM=5 --set FIRST_NOSE=15" LAPS=2 bash Z:/consonance/e-d1006/carg.sh <version folder>/weights.txt e_d906_<name> thunderhead_raceway__no_dogbowls hotlap-pits C:/consonance-scratch/l416-base/lines/t180_pit_thunderhead_raceway__no_dogbowls.csv; drive3.sh <name>:thunderhead_raceway:no_dogbowls in the background; then passes.py <name>, named.cjs, stop.cjs.
-- Judge: Z:/consonance/e-d1008/judge5.sh <threads> <version>, 20 s; practise: runjoinw.sh, 5 min for three seeds side by side (batch5.sh). cargo is in ~/.cargo/bin, not on the path.
-- Before the game: no lock may name one-hidden-hub. Hold guard at the head of EVERY shell command: test ! -e /c/Consonance/data/heavy-run.hold || { echo HOLD; exit 0; }
-- He watches: answer him first, plainly. His research pages first (research/his_replays_2027-01-01/, 3 and 4). His Hearthstone is no reason to wait with Assetto.
+# E's carry (D1011, drive handed on, 2027-01-01 18:4x)
+- **The Bus Stop is solved in the game:** GAS_THROUGH=0.35 in the seat (and the row gas_through=0.35 in the practice car): bench 0 of 20 and 0 of 20 lost, the parent as it was 14 of 20; whole laps 11 of 11 with the mended rule or Charlie's line. Nose 21 to 46 at row 2,080.
+- **Best lap 111.65** (C312-end, from Charlie's B212-3), P301-2 112.53. Before 113.92. He: 101.2. Versions: Z:/consonance/e-d1011/drive/versions/{C312-end,P301-2}. Branch e-d1011-join b017b0d.
+- **But home only 7 laps of 11** (the parent without the rule 4 of 4). Three of the four lost at the Bridge Turns: after the jump the brake wish flickers off in the first 0.5 s while the car hops; 393 to 411 km/h at row 5,540, good laps 315 to 341. Practice does not hop like that and loses nobody there. NEXT PIECE: the first half second after the jump.
+- The fourth: C312-end at the Switchback, 9.8 m out over the hump at 3,640 (good laps 8.5 to 8.8); it is 0.4 s slower there than P301-2 too.
+- The rule's faults so far: it must not hold where the nose does not go out within 0.65 s (1,413: 0.84 s; everywhere else under 0.6). Only under 300 km/h: practice says home 185 of 192 for 90, and 1.1 to 1.7 s slower; not driven.
+- Springboard 2.53 to 2.59 s as his 2.56 (was 3.24): that is the rule. Most left: Bridge Turns 1.5, Crowd Pleaser 1.2, Spiral 0.9, Cup 0.8, Switchback 0.7.
+- Judge: node side.cjs <set> y0.35 <versions> --seed N (50 s for 8; no xargs: Git Bash children hang). Practise: six.sh (6 seeds, 3 min). Who had the pedals: where.py. Where the rule bites: bites.py. All in Z:/consonance/e-d1011/drive.
+- Build: SET="TOP_RPM=5 --set FIRST_NOSE=15 --set GAS_THROUGH=0.35" LAPS=2 bash Z:/consonance/e-d1006/carg.sh <weights> e_d906_<name> thunderhead_raceway__no_dogbowls hotlap-pits <pit csv>; drive3.sh; passes.py <name>.
+- k_1y is the car to practise in; it is far too hard on Charlie's line at the Bus Stop (93 of 192; the game 0 of 20).
+- Hold guard at the head of EVERY shell command. He watches: answer him first, plainly.
