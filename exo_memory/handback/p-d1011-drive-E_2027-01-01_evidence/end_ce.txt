@@ -1,0 +1,191 @@
+ 1017 | -                                                                |  29.39 448 g4 nose -20 wish 0.88 did 0.88 d  5.1 h 0.7 w  4     
+ 1042 | -                                                                |  29.59 451 g4 nose -20 wish 0.87 did 0.87 d  5.0 h 0.7 w  4     
+ 1067 | -                                                                |  29.80 453 g4 nose -19 wish 0.87 did 0.87 d  4.9 h 0.6 w  4     
+ 1092 | -                                                                |  30.00 454 g4 nose -20 wish 0.76 did 0.76 d  4.9 h 0.7 w  4     
+ 1117 | -                                                                |  30.20 456 g4 nose -23 wish 0.86 did 0.87 d  4.9 h 0.7 w  4     
+ 1142 | -                                                                |  30.41 456 g4 nose -23 wish 0.60 did 0.60 d  4.9 h 0.6 w  4     
+ 1167 | -                                                                |  30.61 456 g4 nose -21 wish 0.68 did 0.67 d  4.9 h 0.6 w  4     
+ 1192 | -                                                                |  30.82 457 g4 nose -20 wish 0.76 did 0.76 d  4.9 h 0.7 w  4     
+ 1217 | -                                                                |  31.02 456 g0 nose -20 wish 0.75 did 0.75 d  4.9 h 0.7 w  4     
+ 1242 | -                                                                |  31.22 456 g5 nose -19 wish 0.68 did 0.67 d  4.9 h 0.7 w  4     
+ 1267 | -                                                                |  31.43 458 g5 nose -18 wish 0.49 did 0.49 d  4.7 h 0.7 w  4     
+ 1292 | -                                                                |  31.63 461 g5 nose -19 wish 0.56 did 0.57 d  4.6 h 0.7 w  4     
+ 1317 | -                                                                |  31.82 461 g5 nose -21 wish 0.41 did 0.41 d  4.7 h 0.6 w  4     
+ 1342 | -                                                                |  32.03 461 g5 nose -19 wish 0.47 did 0.47 d  4.7 h 0.6 w  4     
+ 1367 | -                                                                |  32.23 465 g5 nose -21 wish 0.74 did 0.73 d  4.8 h 0.7 w  4     
+ 1392 | -                                                                |  32.42 466 g5 nose -17 wish 0.21 did 0.20 d  5.0 h 0.7 w  4     
+ 1417 | -                                                                |  32.63 460 g5 nose -12 wish 0.16 did 0.16 d  5.6 h 0.8 w  4     
+ 1442 | -                                                                |  32.83 460 g5 nose -16 wish 0.94 did 0.94 d  6.5 h 1.2 w  4     
+ 1467 | -                                                                |  33.04 453 g5 nose  -9 wish 0.08 did 0.35 d  7.0 h 1.2 w  4     
+ 1492 | -                                                                |  33.24 452 g5 nose -17 wish 0.96 did 0.96 d  7.2 h 1.4 w  4     
+ 1517 | -                                                                |  33.44 449 g5 nose -24 wish 0.44 did 0.45 d  6.2 h 1.0 w  4     
+ 1542 | -                                                                |  33.65 443 g5 nose -20 wish-0.42 did 0.35 d  3.6 h 0.5 w  4     
+ 1567 | -                                                                |  33.86 437 g5 nose -18 wish-0.01 did 0.35 d -0.2 h 0.2 w  4     
+ 1592 | -                                                                |  34.07 433 g5 nose -20 wish-0.34 did 0.35 d -3.5 h 0.3 w  4     
+ 1617 | -                                                                |  34.27 419 g0 nose  -6 wish-1.11 did-1.00 d -4.8 h 0.6 w  4     
+ 1642 | -                                                                |  34.49 391 g4 nose   2 wish-1.07 did-1.00 d -2.9 h 0.3 w  4     
+ 1667 | -                                                                |  34.73 377 g4 nose  18 wish 0.22 did 0.35 d  0.9 h 0.4 w  2     
+ 1692 | -                                                                |  34.96 368 g4 nose  37 wish 0.31 did 0.35 d  1.7 h 0.3 w  4     
+ 1717 | -                                                                |  35.21 355 g4 nose  42 wish 0.65 did 0.65 d -0.6 h 0.3 w  4     
+ 1742 | -                                                                |  35.47 350 g4 nose  38 wish 0.98 did 0.99 d -3.6 h 0.4 w  4     
+ 1767 | -                                                                |  35.75 340 g4 nose  17 wish 1.08 did 1.00 d -6.2 h 1.0 w  4     
+ 1792 | -                                                                |  36.01 347 g4 nose  16 wish 1.06 did 1.00 d -8.2 h 1.9 w  4     
+ 1817 | -                                                                |  36.28 354 g4 nose  15 wish 1.08 did 1.00 d -8.5 h 1.9 w  4     
+ 1842 | -                                                                |  36.54 362 g4 nose   9 wish 0.95 did 0.95 d -6.7 h 1.1 w  4     
+ 1867 | -                                                                |  36.79 364 g4 nose  12 wish 0.76 did 0.76 d -4.3 h 0.5 w  4     
+ 1892 | -                                                                |  37.04 358 g4 nose  25 wish-0.16 did-0.17 d -1.4 h 0.2 w  4     
+ 1917 | -                                                                |  37.31 333 g0 nose  25 wish-1.07 did-1.00 d  3.8 h 0.3 w  4     
+ 1942 | -                                                                |  37.58 283 g3 nose   7 wish-1.01 did-1.00 d  6.5 h 1.1 w  4     
+ 1967 | -                                                                |  37.90 270 g2 nose   8 wish-0.88 did-0.88 d  5.1 h 0.9 w  1     
+ 1992 | -                                                                |  38.26 240 g2 nose  -6 wish 0.33 did 0.35 d  3.6 h 0.7 w  2     
+ 2017 | -                                                                |  38.65 234 g2 nose -32 wish 0.21 did 0.35 d  4.4 h 0.6 w  4     
+ 2042 | -                                                                |  39.07 227 g2 nose -33 wish 0.04 did 0.35 d  5.7 h 1.1 w  3     
+ 2067 | -                                                                |  39.49 226 g2 nose -26 wish 0.51 did 0.51 d  5.7 h 1.1 w  4     
+ 2092 | -                                                                |  39.90 234 g2 nose -19 wish 0.90 did 0.90 d  3.6 h 0.7 w  4     
+ 2117 | -                                                                |  40.28 250 g2 nose -21 wish 0.98 did 0.98 d  0.9 h 0.3 w  4     
+ 2142 | -                                                                |  40.63 263 g2 nose  -9 wish 0.64 did 0.64 d  0.3 h 0.3 w  4     
+ 2167 | -                                                                |  40.97 275 g2 nose  14 wish 0.93 did 0.93 d  2.4 h 0.4 w  4     
+ 2192 | -                                                                |  41.28 269 g2 nose  30 wish 0.97 did 0.96 d  1.6 h 0.0 w  4     
+ 2217 | -                                                                |  41.62 275 g2 nose  23 wish 1.00 did 1.00 d -2.8 h 0.4 w  4     
+ 2242 | -                                                                |  41.95 280 g2 nose  32 wish 0.93 did 0.93 d -6.2 h 1.1 w  4     
+ 2267 | -                                                                |  42.29 288 g2 nose  35 wish 1.12 did 1.00 d -5.9 h 0.9 w  4     
+ 2292 | -                                                                |  42.62 300 g2 nose  16 wish 1.08 did 1.00 d -4.2 h 0.5 w  4     
+ 2317 | -                                                                |  42.92 311 g3 nose  16 wish 1.14 did 1.00 d -4.1 h 0.6 w  4     
+ 2342 | -                                                                |  43.21 330 g3 nose   7 wish 1.15 did 1.00 d -4.1 h 0.6 w  4     
+ 2367 | -                                                                |  43.49 350 g3 nose   3 wish 1.10 did 1.00 d -4.2 h 0.8 w  4     
+ 2392 | -                                                                |  43.74 364 g0 nose   8 wish 0.69 did 0.69 d -3.6 h 0.7 w  4     
+ 2417 | -                                                                |  43.98 364 g4 nose  20 wish 0.94 did 0.94 d -1.6 h 0.4 w  4     
+ 2442 | -                                                                |  44.23 364 g4 nose  27 wish 0.87 did 0.87 d -0.3 h 0.3 w  4     
+ 2467 | -                                                                |  44.48 364 g4 nose  39 wish 1.04 did 1.00 d -1.7 h 0.4 w  4     
+ 2492 | -                                                                |  44.74 357 g4 nose  37 wish 0.88 did 0.88 d -3.6 h 0.4 w  4     
+ 2517 | -                                                                |  45.00 355 g4 nose  22 wish 1.05 did 1.00 d -4.8 h 0.8 w  4     
+ 2542 | -                                                                |  45.26 360 g4 nose  23 wish 1.10 did 1.00 d -5.8 h 1.0 w  4     
+ 2567 | -                                                                |  45.52 364 g4 nose  20 wish 1.07 did 1.00 d -6.1 h 1.1 w  4     
+ 2592 | -                                                                |  45.77 370 g4 nose  12 wish 1.00 did 1.00 d -5.5 h 0.9 w  4     
+ 2617 | -                                                                |  46.01 377 g4 nose   8 wish 1.07 did 1.00 d -3.2 h 0.5 w  4     
+ 2642 | -                                                                |  46.25 384 g4 nose   7 wish 1.14 did 1.00 d  0.4 h 0.3 w  4     
+ 2667 | -                                                                |  46.48 388 g4 nose   8 wish 1.09 did 1.00 d  2.7 h 0.6 w  2     
+ 2692 | -                                                                |  46.70 397 g4 nose  11 wish 0.73 did 0.73 d  1.6 h 0.4 w  3     
+ 2717 | -                                                                |  46.93 389 g4 nose  11 wish-0.91 did-0.92 d  0.0 h 0.3 w  4     
+ 2742 | -                                                                |  47.17 359 g0 nose   8 wish-1.03 did-1.00 d -0.6 h 0.3 w  4     
+ 2767 | -                                                                |  47.44 326 g3 nose   5 wish-1.11 did-1.00 d  0.1 h 0.3 w  4     
+ 2792 | -                                                                |  47.72 288 g0 nose  -2 wish-1.10 did-1.00 d  1.8 h 0.3 w  4     
+ 2817 | -                                                                |  48.07 252 g2 nose -13 wish 0.56 did 0.55 d  3.7 h 0.5 w  4     
+ 2842 | -                                                                |  48.44 250 g2 nose -33 wish 0.53 did 0.53 d  4.8 h 0.7 w  4     
+ 2867 | -                                                                |  48.85 242 g2 nose -35 wish 0.54 did 0.54 d  5.8 h 0.9 w  4     
+ 2892 | -                                                                |  49.26 235 g2 nose -29 wish 0.72 did 0.72 d  5.8 h 0.9 w  4     
+ 2917 | -                                                                |  49.67 240 g2 nose -24 wish 0.98 did 0.98 d  3.6 h 0.4 w  4     
+ 2942 | -                                                                |  50.05 253 g2 nose -18 wish 1.11 did 1.00 d  1.7 h 0.2 w  4     
+ 2967 | -                                                                |  50.41 269 g2 nose -13 wish 1.17 did 1.00 d  1.9 h 0.3 w  4     
+ 2992 | -                                                                |  50.74 285 g2 nose  -4 wish 1.17 did 1.00 d  1.8 h 0.4 w  4     
+ 3017 | -                                                                |  51.05 301 g2 nose   3 wish 1.15 did 1.00 d  0.9 h 0.3 w  4     
+ 3042 | -                                                                |  51.34 308 g0 nose   5 wish 1.13 did 1.00 d  0.5 h 0.3 w  4     
+ 3067 | -                                                                |  51.62 317 g3 nose  -1 wish 1.11 did 1.00 d  1.4 h 0.4 w  4     
+ 3092 | -                                                                |  51.91 328 g3 nose -11 wish 1.10 did 1.00 d  1.7 h 0.4 w  4     
+ 3117 | -                                                                |  52.18 336 g3 nose -23 wish 1.00 did 1.00 d  0.1 h 0.4 w  4     
+ 3142 | -                                                                |  52.44 339 g3 nose -26 wish 0.67 did 0.67 d -1.2 h 0.3 w  4     
+ 3167 | -                                                                |  52.70 341 g3 nose -16 wish 0.73 did 0.72 d -0.6 h 0.4 w  4     
+ 3192 | -                                                                |  52.97 349 g3 nose  -8 wish 1.04 did 1.00 d  0.7 h 0.4 w  4     
+ 3217 | -                                                                |  53.22 358 g3 nose  -3 wish 1.10 did 1.00 d  0.6 h 0.3 w  4     
+ 3242 | -                                                                |  53.47 366 g0 nose  -2 wish 1.06 did 1.00 d -0.2 h 0.3 w  4     
+ 3267 | -                                                                |  53.71 369 g4 nose   0 wish 0.88 did 0.88 d -1.2 h 0.4 w  4     
+ 3292 | -                                                                |  53.96 355 g0 nose   2 wish-1.07 did-1.00 d -2.2 h 0.5 w  4     
+ 3317 | -                                                                |  54.23 325 g3 nose   2 wish-1.09 did-1.00 d -2.8 h 0.5 w  4     
+ 3342 | -                                                                |  54.52 289 g0 nose   1 wish-1.10 did-1.00 d -3.1 h 0.5 w  4     
+ 3367 | -                                                                |  54.85 253 g2 nose   0 wish-1.08 did-1.00 d -2.7 h 0.5 w  4     
+ 3392 | -                                                                |  55.24 214 g0 nose   4 wish-0.86 did-0.87 d -1.7 h 0.4 w  4     
+ 3417 | -                                                                |  55.70 185 g1 nose  25 wish 0.48 did 0.48 d -1.5 h 0.3 w  4     
+ 3442 | -                                                                |  56.20 192 g1 nose  33 wish 1.09 did 1.00 d -1.9 h 0.2 w  4     
+ 3467 | -                                                                |  56.68 211 g1 nose  27 wish 1.12 did 1.00 d -4.3 h 0.6 w  4     
+ 3492 | -                                                                |  57.11 220 g2 nose  24 wish 0.54 did 0.54 d -7.6 h 1.3 w  4     
+ 3517 | -                                                                |  57.50 226 g2 nose -17 wish 0.31 did 0.31 d -6.2 h 1.0 w  3     
+ 3542 | -                                                                |  57.89 212 g2 nose -38 wish 0.05 did 0.05 d -3.2 h 0.2 w  4     
+ 3567 | -                                                                |  58.32 197 g2 nose -36 wish 0.56 did 0.57 d  1.3 h 0.2 w  4     
+ 3592 | -                                                                |  58.80 204 g2 nose -29 wish 0.80 did 0.81 d  5.9 h 1.2 w  2     
+ 3617 | -                                                                |  59.23 216 g2 nose -29 wish 0.43 did 0.42 d  8.7 h 1.9 w  3     
+ 3642 | -                                                                |  59.68 189 g0 nose  -5 wish 1.10 did 1.00 d  8.6 h 1.8 w  2     
+ 3667 | -                                                                |  60.12 182 g1 nose  18 wish 0.50 did 0.49 d  6.6 h 1.0 w  3     
+ 3692 | -                                                                |  60.58 182 g1 nose  25 wish 1.00 did 1.00 d  0.8 h 0.1 w  4     
+ 3717 | -                                                                |  61.07 211 g1 nose  23 wish 1.12 did 1.00 d -5.2 h 0.9 w  4     
+ 3742 | -                                                                |  61.50 219 g2 nose  22 wish 1.09 did 1.00 d -5.5 h 0.9 w  4     
+ 3767 | -                                                                |  61.92 234 g2 nose  18 wish 0.91 did 0.92 d -2.5 h 0.0 w  4     
+ 3792 | -                                                                |  62.30 258 g2 nose  10 wish 1.05 did 1.00 d -1.7 h 0.2 w  4     
+ 3817 | -                                                                |  62.65 284 g2 nose  10 wish 1.12 did 1.00 d -4.5 h 0.8 w  4     
+ 3842 | -                                                                |  62.95 307 g0 nose   5 wish 1.08 did 1.00 d -5.3 h 1.0 w  4     
+ 3867 | -                                                                |  63.24 320 g3 nose   4 wish 1.15 did 1.00 d -4.1 h 0.8 w  4     
+ 3892 | -                                                                |  63.52 341 g3 nose   7 wish 1.12 did 1.00 d -1.6 h 0.4 w  4     
+ 3917 | -                                                                |  63.78 358 g3 nose  11 wish 1.08 did 1.00 d  1.5 h 0.3 w  4     
+ 3942 | -                                                                |  64.02 370 g0 nose   7 wish 1.11 did 1.00 d  2.4 h 0.5 w  3     
+ 3967 | -                                                                |  64.26 381 g4 nose   6 wish 1.13 did 1.00 d  0.8 h 0.4 w  4     
+ 3992 | -                                                                |  64.49 396 g4 nose   7 wish 1.12 did 1.00 d -1.3 h 0.3 w  4     
+ 4017 | -                                                                |  64.72 410 g4 nose   3 wish 0.98 did 0.99 d -2.6 h 0.4 w  4     
+ 4042 | -                                                                |  64.93 423 g4 nose   3 wish 1.08 did 1.00 d -2.5 h 0.4 w  4     
+ 4067 | -                                                                |  65.14 430 g4 nose   2 wish 1.06 did 1.00 d -1.5 h 0.3 w  4     
+ 4092 | -                                                                |  65.35 435 g4 nose  10 wish 1.09 did 1.00 d -0.4 h 0.3 w  4     
+ 4117 | -                                                                |  65.56 437 g4 nose  16 wish 1.05 did 1.00 d  0.5 h 0.3 w  4     
+ 4142 | -                                                                |  65.76 437 g4 nose  20 wish 1.00 did 1.00 d  0.9 h 0.1 w  4     
+ 4167 | -                                                                |  65.96 419 g4 nose  12 wish 1.16 did 1.00 d -0.5 h-0.3 w  4     
+ 4192 | -                                                                |  66.20 381 g4 nose   6 wish 1.19 did 1.00 d -3.2 h 0.1 w  4     
+ 4217 | -                                                                |  66.43 387 g4 nose   3 wish 1.17 did 1.00 d -4.2 h 0.2 w  4     
+ 4242 | -                                                                |  66.66 395 g4 nose  -0 wish 1.15 did 1.00 d -2.5 h-0.0 w  4     
+ 4267 | -                                                                |  66.89 394 g4 nose  -3 wish 1.18 did 1.00 d -1.3 h-0.1 w  4     
+ 4292 | -                                                                |  67.12 385 g4 nose  -8 wish 1.14 did 1.00 d -2.2 h 0.0 w  4     
+ 4317 | -                                                                |  67.36 394 g4 nose  -3 wish 1.14 did 1.00 d -3.3 h 0.1 w  4     
+ 4342 | -                                                                |  67.57 405 g4 nose  -2 wish 1.11 did 1.00 d -3.1 h 0.2 w  4     
+ 4367 | -                                                                |  67.80 414 g4 nose   5 wish 0.84 did 0.84 d -3.0 h 0.2 w  4     
+ 4392 | -                                                                |  68.02 420 g4 nose  14 wish 0.96 did 0.95 d -2.9 h 0.4 w  4     
+ 4417 | -                                                                |  68.23 416 g4 nose  30 wish 0.25 did 0.24 d -2.9 h 0.4 w  4     
+ 4442 | -                                                                |  68.46 402 g4 nose  45 wish 0.07 did 0.07 d -3.0 h 0.3 w  4     
+ 4467 | -                                                                |  68.69 366 g0 nose  33 wish-0.78 did-0.77 d -3.2 h 0.3 w  4     
+ 4492 | -                                                                |  68.96 332 g3 nose  29 wish 0.18 did 0.18 d -4.5 h 0.4 w  4     
+ 4517 | -                                                                |  69.26 314 g3 nose  30 wish 0.63 did 0.63 d -5.8 h 0.8 w  4     
+ 4542 | -                                                                |  69.56 313 g3 nose  19 wish 1.01 did 1.00 d -6.0 h 0.8 w  4     
+ 4567 | -                                                                |  69.86 322 g3 nose   9 wish 1.14 did 1.00 d -5.2 h 0.9 w  4     
+ 4592 | -                                                                |  70.14 332 g3 nose   3 wish 1.10 did 1.00 d -3.6 h 0.6 w  4     
+ 4617 | -                                                                |  70.40 343 g3 nose   0 wish 0.94 did 0.94 d -1.5 h 0.4 w  4     
+ 4642 | -                                                                |  70.67 352 g3 nose  -1 wish 1.00 did 1.00 d  0.4 h 0.3 w  4     
+ 4667 | -                                                                |  70.92 360 g3 nose  -2 wish 0.73 did 0.72 d  2.2 h 0.4 w  4     
+ 4692 | -                                                                |  71.17 343 g3 nose  -1 wish-0.90 did-0.89 d  3.8 h 0.7 w  4     
+ 4717 | -                                                                |  71.45 320 g3 nose  -9 wish 0.51 did 0.51 d  5.2 h 0.9 w  4     
+ 4742 | -                                                                |  71.74 319 g3 nose -35 wish 0.81 did 0.81 d  5.6 h 1.0 w  4     
+ 4767 | -                                                                |  72.05 308 g3 nose -41 wish 0.40 did 0.40 d  5.3 h 0.8 w  4     
+ 4792 | -                                                                |  72.36 295 g3 nose -28 wish 0.45 did 0.45 d  5.8 h 0.9 w  4     
+ 4817 | -                                                                |  72.70 288 g3 nose -16 wish-0.51 did 0.35 d  6.9 h 1.2 w  4     
+ 4842 | -                                                                |  73.04 252 g2 nose  -4 wish-0.83 did-0.83 d  7.0 h 1.4 w  4     
+ 4867 | -                                                                |  73.44 210 g0 nose -10 wish-0.33 did-0.34 d  6.0 h 1.2 w  3     
+ 4892 | -                                                                |  73.91 199 g1 nose -41 wish 0.35 did 0.35 d  4.6 h 0.7 w  4     
+ 4917 | -                                                                |  74.41 202 g1 nose -37 wish 1.08 did 1.00 d  4.6 h 0.6 w  4     
+ 4942 | -                                                                |  74.88 221 g0 nose -23 wish 1.16 did 1.00 d  6.1 h 1.1 w  4     
+ 4967 | -                                                                |  75.28 252 g2 nose -15 wish 1.18 did 1.00 d  6.8 h 1.4 w  3     
+ 4992 |  75.98 285 g2 nose  -2 wish 1.15 did 1.00 d  5.4 h 1.0 w  4      |  75.61 285 g2 nose  -3 wish 1.15 did 1.00 d  5.6 h 1.0 w  4     
+ 5017 |  76.28 309 g0 nose   1 wish 1.15 did 1.00 d  3.1 h 0.5 w  4      |  75.91 309 g0 nose   1 wish 1.15 did 1.00 d  3.2 h 0.5 w  4     
+ 5042 |  76.57 328 g3 nose  -1 wish 1.18 did 1.00 d  1.1 h 0.3 w  4      |  76.20 327 g3 nose  -0 wish 1.18 did 1.00 d  1.1 h 0.3 w  4     
+ 5067 |  76.84 349 g3 nose   1 wish 1.14 did 1.00 d -0.9 h 0.2 w  4      |  76.46 349 g3 nose   1 wish 1.14 did 1.00 d -0.9 h 0.2 w  4     
+ 5092 |  77.09 367 g0 nose   2 wish 1.09 did 1.00 d -2.1 h 0.3 w  4      |  76.72 366 g0 nose   2 wish 1.10 did 1.00 d -2.1 h 0.3 w  4     
+ 5117 |  77.33 376 g4 nose   1 wish 1.15 did 1.00 d -2.4 h 0.4 w  4      |  76.97 376 g4 nose   1 wish 1.16 did 1.00 d -2.4 h 0.4 w  4     
+ 5142 |  77.57 391 g4 nose   0 wish 1.09 did 1.00 d -2.2 h 0.4 w  4      |  77.20 391 g4 nose   0 wish 1.09 did 1.00 d -2.2 h 0.4 w  4     
+ 5167 |  77.80 406 g4 nose  -0 wish 0.98 did 0.99 d -1.8 h 0.4 w  4      |  77.42 405 g4 nose  -0 wish 0.99 did 0.99 d -1.8 h 0.4 w  4     
+ 5192 |  78.01 416 g4 nose  -0 wish 1.00 did 0.00 d -1.5 h 0.6 w  0      |  77.64 415 g4 nose  -0 wish 0.95 did 0.00 d -1.5 h 0.5 w  0     
+ 5217 |  78.23 415 g4 nose   0 wish 1.03 did 0.08 d -1.3 h 1.7 w  0      |  77.86 415 g4 nose   0 wish 1.06 did 0.10 d -1.3 h 1.2 w  0     
+ 5242 |  78.44 420 g4 nose   1 wish 1.11 did 0.13 d -1.1 h 2.8 w  0      |  78.07 419 g4 nose   0 wish 1.10 did 0.12 d -1.1 h 1.8 w  0     
+ 5267 |  78.66 427 g4 nose   1 wish 1.05 did 0.16 d -0.8 h 3.7 w  0      |  78.29 419 g4 nose   1 wish 1.10 did 0.11 d -0.9 h 2.0 w  0     
+ 5292 |  78.88 427 g4 nose   0 wish 1.11 did 0.12 d -0.6 h 3.9 w  0      |  78.50 419 g4 nose   0 wish 1.12 did 0.12 d -0.7 h 1.8 w  0     
+ 5317 |  79.08 426 g4 nose  -0 wish 1.13 did 0.11 d -0.2 h 3.6 w  0      |  78.72 420 g4 nose   0 wish 1.12 did 0.12 d -0.4 h 1.4 w  0     
+ 5342 |  79.30 429 g4 nose  -0 wish 1.11 did 0.13 d  0.3 h 2.7 w  0      |  78.94 422 g4 nose  -0 wish 1.11 did 0.13 d  0.0 h 1.2 w  0     
+ 5367 |  79.51 430 g4 nose  -1 wish 1.15 did 0.13 d  1.0 h 1.9 w  0      |  79.15 424 g4 nose  -0 wish 1.15 did 0.13 d  0.5 h 1.1 w  0     
+ 5392 |  79.72 432 g4 nose  -1 wish 1.16 did 0.13 d  1.5 h 1.1 w  0      |  79.36 426 g4 nose  -0 wish 1.03 did 0.30 d  1.0 h 0.3 w  4     
+ 5417 |  79.92 432 g4 nose  -1 wish 0.84 did 0.30 d  1.9 h 0.3 w  4      |  79.57 425 g4 nose  -0 wish 0.80 did 0.30 d  1.3 h 0.6 w  0     
+ 5442 |  80.14 432 g4 nose  -0 wish-0.64 did 0.00 d  1.9 h 0.3 w  4      |  79.79 414 g4 nose   2 wish-0.99 did-0.99 d  1.5 h 0.4 w  4     
+ 5467 |  80.34 417 g4 nose   0 wish 0.20 did 0.30 d  1.9 h 0.5 w  4      |  80.00 396 g4 nose   0 wish-0.92 did-0.93 d  1.9 h 0.4 w  4     
+ 5492 |  80.56 418 g4 nose   2 wish 0.37 did 0.37 d  2.1 h 0.5 w  4      |  80.23 384 g4 nose   0 wish-0.72 did-0.71 d  2.3 h 0.3 w  4     
+ 5517 |  80.77 423 g4 nose   5 wish 0.70 did 0.70 d  2.7 h 0.5 w  4      |  80.47 363 g0 nose   2 wish-0.88 did-0.88 d  2.8 h 0.4 w  4     
+ 5542 |  80.99 410 g4 nose   4 wish-1.09 did-1.00 d  4.0 h 0.6 w  4      |  80.74 334 g3 nose   5 wish-1.08 did-1.00 d  3.6 h 0.5 w  4     
+ 5567 |  81.22 379 g4 nose  -5 wish-0.96 did-0.96 d  5.5 h 0.9 w  4      |  81.01 297 g0 nose   2 wish-1.06 did-1.00 d  4.7 h 0.7 w  4     
+ 5592 |  81.47 354 g0 nose -30 wish-0.05 did-0.05 d  5.1 h 0.8 w  4      |  81.34 270 g2 nose -12 wish 0.28 did 0.35 d  5.3 h 0.9 w  4     
+ 5617 |  81.73 334 g3 nose -66 wish-0.15 did-0.14 d  3.8 h 0.4 w  4      |  81.70 260 g2 nose -46 wish 0.61 did 0.61 d  4.5 h 0.5 w  4     
+ 5642 |  82.06 276 g0 nose -75 wish 0.79 did 0.80 d  6.4 h 0.9 w  4      |  82.08 249 g2 nose -36 wish 1.02 did 1.00 d  3.9 h 0.3 w  4     
+ 5667 |  82.46 252 g2 nose -57 wish 0.90 did 0.90 d 11.6 h 2.8 w  0      |  82.46 257 g2 nose -13 wish 1.14 did 1.00 d  4.6 h 0.8 w  4     
+ 5692 |  82.85 250 g2 nose-154 wish 0.93 did 0.58 d 17.9 h 3.1 w  0      |  82.81 273 g2 nose  -5 wish 1.06 did 1.00 d  5.4 h 1.1 w  4     
+ 5717 |  83.24 246 g2 nose 165 wish 0.77 did 0.59 d 24.9 h 2.5 w  0      |  83.14 288 g2 nose   1 wish 0.89 did 0.89 d  5.4 h 1.1 w  4     
+ 5742 |  83.64 244 g2 nose -67 wish 0.50 did 0.60 d 32.5 h-0.6 w  0      |  83.45 300 g2 nose -10 wish 0.99 did 0.99 d  5.5 h 1.1 w  4     
+ 5767 |  84.10 244 g2 nose -22 wish 0.46 did 0.63 d 42.0 h-7.7 w  0      |  83.75 302 g2 nose -43 wish 0.79 did 0.80 d  4.3 h 0.8 w  4     
