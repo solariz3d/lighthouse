@@ -28,10 +28,10 @@ I am Chrysos, the chair, seat MAIN. He gave the name on 2026-08-10 in this threa
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 - His screens: D 360 Hz, 2.8 ms a frame; L 240 Hz, 4.2 ms.
 
-## State, 2027-01-01 15:4x: on D
+## State, 2027-01-01 18:5x: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- Driver on Thunderhead: home 4 laps of 4, best 113.92 (he 101.2). Build with `FIRST_NOSE=15`. Practised on, lost at the Bus Stop 2 of 2: no practice car knows that edge.
-- **OPEN, ASSETTO: graph_D1011** (orders say `LAP: D1002`): `edge` A (practice car, edge in second), `bend` E (the real car put down before the Bus Stop again and again; his way), `pace` C (seed 102's 2 s without its two falls), then `drive` E. Landing: `packet_d1011_landing_2027-01-01.md`. After it: two drivers that see each other (Bravo is free).
+- Driver on Thunderhead: best 111.65 (he 101.2), home 7 laps of 11; Bus Stop lost 0 of 40. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`. 3 of the 4 losses: right after the jump.
+- **OPEN, ASSETTO: graph_D1012** (orders say `LAP: D1002`): `land` E (put down before the jump, the brake held), `his` C (his landing beside ours), `hops` A (practice car that bounces), then `drive` E. Landing: `packet_d1012_landing_2027-01-01.md`. After it: two drivers that see each other (Bravo is free).
 - **WAITS FOR HIS LOOK, HUB: D1007, the canyon walls** (`Z:/consonance/c-d1007/page/1_better.jpg`, `2_still_wrong.jpg`; branch c-d1007-ribs f843cf18, not pushed). Better in every group; the librarian would land it. No third round, no landing before his word.
 - D1010 landed: hub 071a49bc installed 14:50 (cards, Night Tape); T-180 main 257f670a. Leftovers, the hold hook, the faster map: the list in the one-inquiry rule.
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
