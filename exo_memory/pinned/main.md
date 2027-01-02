@@ -27,13 +27,13 @@ I am Chrysos, the chair, seat MAIN. His name for me, 2026-08-10 (journal/2026-08
 - T-180 never gets the old land files in its past. L's branches never go to the public repo.
 - **In a timing hold run no shell.** Look with Read/Glob first, in a turn of its own.
 
-## State, 2027-01-01 21:3x: on D
+## State, 2027-01-02 00:28: on D
 - **ASSETTO, one inquiry: ONE network with a memory drives the real Mach 6, any track, better by practising (his 12-31 04:34).** Driver's handoff, begin there: `loop/handoff_chair_2027-01-01-L.md`; the room's: `loop/handoff_lighthouse_2027-01-01-L.md`. Files git does not hold: driver repo's private page `l-to-d-private-2027-01-01` (HOW.md) and `...-room`.
-- Driver on Thunderhead: `C312-end`, best 111.43 (he 101.22), home 8 laps of 9. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2` (the brake kept after the jump). Newly practised ones: home 0 of 6, five lost at the Cup Corner. Practise in `k_1y`.
-- **OPEN, ASSETTO: graph_D1013** (orders say `LAP: D1002`): `cup` E (the Cup Corner on the bench, kept brake or not), `brake` A (why practice brakes longer there), `laps` C (the lost laps, his line), then `drive` E. Landing: `packet_d1013_landing_2027-01-01.md`. Then: no change up with the nose out, the Switchback, his sideways Bridge Turns (1.2 s), two drivers that see each other.
-- **D1007 (canyon walls):** his hub has them since 22:01 (da09c158, branch a2d03750). Map written 22:43 by Bravo from T-180 MAIN (his private branch lacks `worldcarry.js`); LIB lays it in.
-- **OPEN, HUB: graph_D1014** (his 22:37): A the white (smoke film ends white and stands till the load is done), C the pops, then Harmonia with `lib-car-shots`. Echo's game waits for the map and "FILMED D1014", or asks at 23:13.
-- T-180 main 1bb33ab6.
+- Driver on Thunderhead: best 111.43 (he 101.22), and no driver is safe over a whole lap: lost at the Switchback hump and the Bus Stop. Build with `FIRST_NOSE=15`, `GAS_THROUGH=0.35`, `SETTLE=2`, `KEEP_BRAKE=0.35`; practise in `k_1y` with `keep_brake=0.35`. one-brain 2bdc9928.
+- **OPEN, ASSETTO: graph_D1015** (orders say `LAP: D1002`): `way` E (his way from the jump through Crowd Pleaser; he 15.5 s, ours 18.4; 28.0/32.6 is to past the Cup), `his` C (his laps as a table), `slide` A (the practice car in big slides), then `drive` E. Landing: `packet_d1015_landing_2027-01-02.md`, with T-180 `lib-rev-all` 8644e941. Then: the hump, the Bus Stop, the turbine, two drivers that see each other.
+- D1007, D1013, D1014 are landed; the walls are in his hub and in Assetto. The Sportsman's stage waits for HIS word.
+- **A graph lists every base its packets order a branch from** (D1014: a private one was missing, good work went red; cure: name it in the landing packet).
+- T-180 main 696d49c3.
 - tier-gate takes only the bare word: `prove it (stored data)`; the why goes on a line below. A series of practices needs prove it, or the run count stops it at two.
 - A count from one practice car is never set beside another's.
 - Assetto opens without asking, told in a line (his 02:00). Code: private driver repo, branch `one-brain`; `main` and `d992-ai-car` do not move.
