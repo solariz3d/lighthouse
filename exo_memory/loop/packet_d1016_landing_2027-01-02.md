@@ -26,6 +26,9 @@ Name in the hand-back what you opened.
 3. **One look at the built hub before the install:** it opens with no white and nothing popping in, flies to the S-125 and back, and the song plays in the hall.
 4. **Installed** when neither `t180-track-builder.exe` nor `acs.exe` runs; the old one kept beside it as `.before-d1016`, its sum held against the installed file first; both sha256 read back. Close neither program. Do not open it on his own browser folder: his first opening is a slow one, say so for the librarian.
 5. **Tests, once, on the trees you push and build:** `protos-flight`, `world-protocars`, `hub-sound-music`, `hub-walk*`, `world-walk*`, `home-controller`, `home-content`, and those of the export that read the hall's plan (`src/export/look/crossings_rows.js` and `table.js` have rows for it). No full suite, no release.
+   Added 02:2x: `roadside-meet` (four new ones of Alpha's, never run) and `world-held`.
+   **Ordered by the chair, 02:2x: Alpha's mend in `held.js` goes in with this landing,** on T-180 main and in his hub's branch, as a commit of its own before the tests and the build: `C:/consonance-scratch/a-d1016-rec/exo_memory/handback/p-d1016-shade-A_2027-01-02_evidence/held_swap.patch.txt`, with its test, and the "Fixed" line of Alpha's page for the changelog. A place swapped for its whole version went on being drawn after it was freed, one graphics fault a frame. No hub has run with it yet: in your one look at the built hub, fly out over the land and let the eye rest, and read the log for "Index range". If it goes wrong, it comes out alone and the rest goes in.
+   Hall, stage, foot and shade land together with the join, in one build. The red of 02:13 at `stage` is mended (c-d1016 e1c8246d).
 6. **Lighthouse main:** the `-d1016-rec` branches and the commits waiting there.
 
 If `shade` is red and `join` green, the join goes in without it, and the other way round.
