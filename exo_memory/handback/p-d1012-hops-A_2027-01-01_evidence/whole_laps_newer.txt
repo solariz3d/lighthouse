@@ -1,0 +1,9 @@
+# node side.cjs newer Y_g35,B135_g35 C312-end P301-2 --th 48: home of 96, where lost by 250 rows (Y is k_1y, B135 is k_1z)
+P301-2 B135_g35    2/96 (1,1)  med 112.5,116.0  fell 2500:2 4750:12 5000:2 5500:75 8500:1 8750:2
+C312-end Y_g35    41/96 (18,23)  med 111.1,115.1  fell 2000:54 4500:1
+C312-end B135_g35   4/96 (2,2)  med 111.5,115.5  fell 2250:2 3500:1 5500:89
+P301-2 Y_g35      93/96 (47,46)  med 113.1,116.8  fell 4500:1 7500:2
+# node side.cjs cen .. --th 0 --ce 24: Centrifuge, mean way before a car is lost
+parent Y 8.3 km, B135 28.5 | C312-end Y 9.4, B135 14.6 | P301-2 Y 11.2, B135 27.8
+# the dip, 4,145 to 4,195, ten laps put down at 4,100, 24 cars each, km/h lost: game 42.1, Y -4.0, B135 32.4
+# speed.exe, one thread, decisions a second: k_1y 350118 350599, k_1z 313439 313524

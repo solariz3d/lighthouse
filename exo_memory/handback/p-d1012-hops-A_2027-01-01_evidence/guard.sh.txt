@@ -1,0 +1,7 @@
+# guard.sh <exe suffix> <cars> <name>..: the guards of rule.txt: older drives without the gear rule (<name>n), his 47 moments, rolls of 1 s on Thunderhead, Centrifuge and Sakura
+cd /z/consonance/a-d1012/b/fast; X=$1 N=$2; shift 2; A=""; for c in "$@"; do A="$A ${c}n"; done; export MASS=872; PG=C:/consonance-scratch/a-l420/driver/brain/page/page.txt; mkdir -p cal calh n4 his n oo; unset ROLLS
+for c in $A; do for s in 83 166 225; do echo "ROWS=1960,2140 LONG=$s ./hisg_$X.exe ../real/roads_${c}_box.txt $PG lapfile thunderhead_raceway__no_dogbowls his/${c}_$s.beg his/${c}_$s.tsv > his/${c}_$s.out"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'
+bash ns.sh roll_$X.exe 1 0.5 $(for c in "$@"; do echo $c=../real/roads_$c.txt; done)
+export GEARS=game EVERY=1; for c in "$@"; do for z in "sak sakura_speedway him4sh" "cen centrifuge none3c"; do read -r k r d <<< "$z"; echo "./roll_$X.exe noses ../real/roads_$c.txt $r C:/consonance-scratch/e-l421-out/read/e_d421_$d.tsv 1 > oo/${c}_${k}_1.tsv"; done; done | xargs -P6 -d '\n' -I{} nice -n 15 bash -c '{}'; unset GEARS EVERY
+bash step2.sh $X $N $A
+for c in $A; do echo "$c his moments, of 47 lost at 1, 2, 2.7 s: $(for s in 83 166 225; do grep -E '^all ' his/${c}_$s.out | awk '{printf "%s of %s  ",$3,$2}'; done)"; done; node one.cjs "$@"; node cal2.cjs $A; node calh2.cjs $A 2>&1 | head -12

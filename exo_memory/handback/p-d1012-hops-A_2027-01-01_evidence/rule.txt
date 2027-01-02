@@ -1,0 +1,10 @@
+Written 2027-01-01, before any whole car with the new body was run (only the body alone, along recorded laps).
+HOPS, over the landing (5,430 to 5,600) and the Bus Stop (1,950 to 2,150): the swing of the weight, and of front less rear, within a third of the game's; the weight goes with the game's better than k_1y's does.
+JUMP: the ten landings of dr_*, put down before the lip, their own driver: the three lost ones lost at least 1.5 times as often as the seven clean ones, and the clean ones in less than a third of their cars.
+BUS STOP: the parent with 0.35 held lost in 15 of 100 or fewer (k_1y 42 of 192; the game 0 of 40), and the order stays: 0.35 least, none between, flat most.
+DIP: speed lost from 4,145 to 4,195 within a third of the game's.
+GUARDS: his 47 moments, none lost at 1, 2 and 2.7 s; after 1 s on Thunderhead and Centrifuge speed, nose and place no worse than k_1y by more than 5 in 100; last night's drives from 4,150 no farther from the game than k_1y by more than 1 of 15.
+CHOICE: of the cars that pass the guards, the one that meets most of HOPS, JUMP, BUS STOP, DIP; of two alike, the better order at the jump. None passes: say so first, and name the lesser harm.
+NOT LOOKED AT until a car is chosen: Z:/consonance/e-d1012/land.
+
+WRITTEN BEFORE e-d1012/land IS OPENED (20:0x): no car passes the guards (B135: nose after 1 s on Thunderhead 2.79 against 2.11 degrees, speed on Centrifuge 3.72 against 2.90 km/h). "None of his 47 lost" in the rule was built on a count that could only print 0 (pick.cjs reads the text column); the true k_1y is 1, 6, 25. Nearest to the rule: B135. Judged on the two asis sets, once, beside k_1y (Y): B135 and no other; the tip share is not fitted again after it.
