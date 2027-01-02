@@ -1,4 +1,4 @@
-# B's carry (2027-01-01, on D). Under 4,000 bytes, the hook cuts the rest. Older: 185a9b3e2
+# B's carry (2027-01-02, on D). Under 4,000 bytes, the hook cuts the rest. Older: 7b70517c4
 
 **How to work here (standing).**
 - Newest carry is on my record branch, not on main: `git log --all -3 -- exo_memory/pinned/B.md`.
@@ -7,17 +7,16 @@
 - HAND-BACK FORM: `VERDICT: GREEN` with NOTHING after it, then `BRIEF: held`, first block 15 lines at most, or the packet's number. MAP.md, CHANGELOG.md in the graph's `allow`: its rows go in the BRANCH (L414 red). Every path, evidence too, must fit `allow` (`.rs` goes as `.txt`, L420 red). Say "handed on" only after a green.
 - Check with a tool that measures the thing itself; a test that compares with the code's own constants sees nothing. Bench `break-code` before saying "tested". Whole pictures: T-180 `test/same.js`; `NODE_OPTIONS=--max-old-space-size=1500` before a test run.
 
-**D1007 map newest (ASSETTO): `p-d1007-map-B`: the map with the new walls, `Z:/consonance/b-d1007-map/carried`. Next writing: `run.sh`, `checks.sh`, `finish.sh` there; `raise.py` after each until `stepsOf` counts the land's 3. Paint takes 4 GB a program.**
+**D1016 foot newest (HUB): `p-d1016-foot-B`: the hall behind the hub on foot, four speakers in it. T-180 `b-d1016`; `walk/hall.js`, `hallSpots`, `OPEN` (how loud). Live walk: `Z:/consonance/b-d1016/live.sh`. His ear has not judged it.**
+**D1007 map (ASSETTO): `p-d1007-map-B`: the map with the new walls, `Z:/consonance/b-d1007-map/carried`. Next writing: `run.sh`, `checks.sh`, `finish.sh` there; `raise.py` after each until `stepsOf` counts the land's 3. Paint takes 4 GB a program.**
 **D1010: `p-d1010-water-B`: `b-d1010-water` 9b2b2937. Owed: the soft coming-in (`b-d1010-veil`; the fade must read the live depth). `p-d1010-theme-B`: dd8cab4f; owed: what its glass costs. Song 8: `b-song8`.**
 **D1007: `p-d1007-land-B`: the canyon walls (`b-d1007-land`; `tools/land/faces.cjs`, `holdAll` in `hub-land.cjs`). Bake: `Z:/consonance/b-d1007/bake.sh`. Owed: the walls under `the rim loop, north`.**
-**D1006: `p-d1006-seam-B`: nothing between seat and practice costs; the button not pressed costs 1.5 s.
-Before: `p-l421-chain-B` (NEXT `packet_l421_send`, only if "CLIMB L421:" climbs), `-starts-B` (starts in his slides FAILED).**
+**D1006: `p-d1006-seam-B`: nothing between seat and practice costs; the button not pressed costs 1.5 s.**
 **D1002 seat (ASSETTO): `handback/p-d1002-seat-B_2026-12-31.md`.** t180-ai-driver `b-d1002` 3f463cd. Any weights to a car on D: `Z:/consonance/b-d1002/brain_car.sh`; the seat on four recordings: `check4.sh`; a drive read: `seat_look.js`. Not driven yet.
 
 **D991 gates (ROOM): `handback/p-d991-gates-B_2026-12-30.md`.** Open: `a & git push` is not seen.
 
 **D990 white (HUB): see `handback/p-d990-white-B_2026-12-29.md`.** T-180 `b-d990-white` in `C:/consonance-scratch/b-d988`; out `Z:/consonance/b-d990`.
-- OPEN: the drag between his two screens (one was off): `seen.sh s_two …`, in its point 4.
 
 **L418 (ASSETTO): `handback/p-l418-hands-B_2026-12-31.md`.** `b-l418` af740f3: throw, mend, start. OPEN there: NOSE (`_evidence/nose.patch`), drive 5's two questions (`replay.js`), drive 0's bend.
 
